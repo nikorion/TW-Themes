@@ -1,0 +1,17 @@
+title: $:/plugins/nikorion/palette/language/fr-FR/readme
+type: text/vnd.tiddlywiki
+
+La palette de couleurs de nikorion, basée sur la palette par défaut (Vanilla) de TiddlyWiki. Elle est sélectionnée par défaut : le plugin fournit `$:/palette`, qui pointe vers elle.
+
+! Ce qu'il fournit
+
+* `$:/palettes/nikorion` : la palette, copie de celle par défaut à ajuster couleur par couleur (//Panneau de contrôle → Apparence → Palette//, ou en éditant le tiddler).
+* `$:/palette` : la sélectionne.
+
+! Usage avec le plugin Theme
+
+En plus des clés standard, la palette porte les couleurs du plugin [[Theme|https://github.com/nikorion/TW-PKM-Theme]] (`nk-site-title`, `nk-hljs-*`, `nk-info-*`…). Le thème lit chaque clé comme variable CSS `--tpc-<clé>` : il ne contient aucune couleur en dur, changez une valeur ici et le thème suit. Les autres thèmes utilisent les clés standard via `<<colour nom>>`.
+
+! Prérequis
+
+TiddlyWiki >= 5.3.5.
