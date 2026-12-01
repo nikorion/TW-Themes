@@ -1,5 +1,0 @@
-title: $:/nikorion/language/en-GB/PaletteNotice/
-
-Title: ! Edits here become the palette
-Rule: ''In this dev wiki, whatever you change from the web interface is written into the plugin.'' Edit `$:/palettes/nikorion` (Control Panel → Appearance → Palette, or the tiddler itself): the change is copied into `src/palette/palette.tid` and the saved file is removed from `wiki/tiddlers/`. The theme is loaded too: edits to the tiddlers it ships go to the TW-PKM-Theme plugin. Anything unknown to the two plugins stays in the wiki. Only works while `pnpm dev` runs; drafts and session state are never taken.
-Manual: ''Creating a file by hand in `wiki/tiddlers/` while `pnpm dev` runs would make the plugin swallow it.'' Create wiki content before starting `pnpm dev`, or stop the server while you do it.
