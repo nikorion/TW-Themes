@@ -1,4 +1,4 @@
 title: $:/themes/nikorion/folio/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
-* ''0.1.0'' (2026-12-01) -- Bonjour ! Folio prend la suite du thème PKM (0.3.0) et du plugin PKM Palette (0.1.0), réunis en un seul thème qui livre sa palette (`$:/palettes/nikorion/folio-light`) et la sélectionne. Même apparence qu'avant ; la refonte vient ensuite.
+* ''0.1.0'' (2026-12-01) -- Bonjour ! Folio prend la suite du thème PKM (0.3.0) et du plugin PKM Palette (0.1.0), réunis en un seul thème qui livre sa palette (`$:/themes/nikorion/folio/palettes/light`) et la sélectionne. Même apparence qu'avant ; la refonte vient ensuite.

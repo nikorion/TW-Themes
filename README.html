@@ -932,7 +932,7 @@
 <li>Vanilla stays loaded as a dependency (<code>dependents</code> in <code>plugin.info</code>), and nothing of it is copied. So there is nothing to update by hand when TiddlyWiki itself is updated.</li>
 <li><code>src/folio/overrides/vanilla-settings.multids</code> holds the author's values of the Vanilla settings: fonts, sizes, sidebar width, background image.</li>
 <li><code>src/folio/styles/</code> holds 7 stylesheets, titled <code>$:/themes/nikorion/folio/styles/*</code> like the source tree. They hard-code no colour: they read the palette keys as CSS variables (<code>--tpc-&lt;key&gt;</code>).</li>
-<li><code>src/folio/palettes/</code> holds the <em>Folio Light</em> palette (<code>$:/palettes/nikorion/folio-light</code>) and a <code>$:/palette</code> tiddler that selects it while Folio is the active theme.</li>
+<li><code>src/folio/palettes/</code> holds the <em>Folio Light</em> palette (<code>$:/themes/nikorion/folio/palettes/light</code>) and a <code>$:/palette</code> tiddler that selects it while Folio is the active theme.</li>
 <li><code>src/folio/overrides/</code> holds tiddlers that share the title of a shadow tiddler of the core, the Vanilla theme or a third-party plugin, and so replace it.</li>
 <li><code>plugin-priority</code> 100 makes the plugin register after the core (0), the other themes and all ordinary plugins (1), so its shadow tiddlers always win.</li>
 </ul>
@@ -1026,7 +1026,7 @@
 <li>Vanilla reste chargé comme dépendance (<code>dependents</code> de <code>plugin.info</code>) et rien n’en est copié. Il n’y a donc rien à mettre à jour à la main quand TiddlyWiki lui-même est mis à jour.</li>
 <li><code>src/folio/overrides/vanilla-settings.multids</code> contient les valeurs de l’auteur pour les réglages de Vanilla&nbsp;: polices, tailles, largeur de la barre latérale, image de fond.</li>
 <li><code>src/folio/styles/</code> contient 7 feuilles de style, titrées <code>$:/themes/nikorion/folio/styles/*</code> comme l’arborescence des sources. Elles ne contiennent aucune couleur en dur&nbsp;: elles lisent les clés de la palette comme variables CSS (<code>--tpc-&lt;clé&gt;</code>).</li>
-<li><code>src/folio/palettes/</code> contient la palette <em>Folio Light</em> (<code>$:/palettes/nikorion/folio-light</code>) et un tiddler <code>$:/palette</code> qui la sélectionne tant que Folio est le thème actif.</li>
+<li><code>src/folio/palettes/</code> contient la palette <em>Folio Light</em> (<code>$:/themes/nikorion/folio/palettes/light</code>) et un tiddler <code>$:/palette</code> qui la sélectionne tant que Folio est le thème actif.</li>
 <li><code>src/folio/overrides/</code> contient des tiddlers qui portent le titre d’un shadow tiddler du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.</li>
 <li><code>plugin-priority</code> 100 fait enregistrer le plugin après le cœur (0), les autres thèmes et tous les plugins ordinaires (1)&nbsp;: ses shadow tiddlers l’emportent toujours.</li>
 </ul>

@@ -9,7 +9,7 @@ A complete theme (plugin type //theme//): select it in //Control Panel → Appea
 
 ! Its palette
 
-Folio ships the //Folio Light// palette (`$:/palettes/nikorion/folio-light`), a copy of the default Vanilla palette with the theme's own colours added. While Folio is the active theme, it is selected automatically (the theme ships `$:/palette`); if your wiki already has its own `$:/palette` tiddler, pick //Folio Light// in //Control Panel → Appearance → Palette//.
+Folio ships the //Folio Light// palette (`$:/themes/nikorion/folio/palettes/light`), a copy of the default Vanilla palette with the theme's own colours added. While Folio is the active theme, it is selected automatically (the theme ships `$:/palette`); if your wiki already has its own `$:/palette` tiddler, pick //Folio Light// in //Control Panel → Appearance → Palette//.
 
 Beyond the standard keys, the palette carries keys of its own (`nk-site-title`, `nk-hljs-*`, `nk-info-*`…). The stylesheets read every key as a CSS variable `--tpc-<key>` and hard-code no colour: change a value in the palette and the theme follows. With another palette, these extra keys are missing and the parts that use them lose their colours.
 

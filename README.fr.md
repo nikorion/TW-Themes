@@ -15,7 +15,7 @@ Folio est un thème TiddlyWiki pensé pour la lecture. Il s’appuie sur le thè
 - Vanilla reste chargé comme dépendance (`dependents` de `plugin.info`) et rien n’en est copié. Il n’y a donc rien à mettre à jour à la main quand TiddlyWiki lui-même est mis à jour.
 - `src/folio/overrides/vanilla-settings.multids` contient les valeurs de l’auteur pour les réglages de Vanilla : polices, tailles, largeur de la barre latérale, image de fond.
 - `src/folio/styles/` contient 7 feuilles de style, titrées `$:/themes/nikorion/folio/styles/*` comme l’arborescence des sources. Elles ne contiennent aucune couleur en dur : elles lisent les clés de la palette comme variables CSS (`--tpc-<clé>`).
-- `src/folio/palettes/` contient la palette *Folio Light* (`$:/palettes/nikorion/folio-light`) et un tiddler `$:/palette` qui la sélectionne tant que Folio est le thème actif.
+- `src/folio/palettes/` contient la palette *Folio Light* (`$:/themes/nikorion/folio/palettes/light`) et un tiddler `$:/palette` qui la sélectionne tant que Folio est le thème actif.
 - `src/folio/overrides/` contient des tiddlers qui portent le titre d’un shadow tiddler du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.
 - `plugin-priority` 100 fait enregistrer le plugin après le cœur (0), les autres thèmes et tous les plugins ordinaires (1) : ses shadow tiddlers l’emportent toujours.
 

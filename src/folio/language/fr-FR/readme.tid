@@ -9,7 +9,7 @@ Un thème complet (type de plugin //theme//) : sélectionnez-le dans //Panneau d
 
 ! Sa palette
 
-Folio livre la palette //Folio Light// (`$:/palettes/nikorion/folio-light`), copie de la palette Vanilla par défaut à laquelle s'ajoutent les couleurs propres au thème. Tant que Folio est le thème actif, elle est sélectionnée d'office (le thème livre `$:/palette`) ; si votre wiki a déjà son propre tiddler `$:/palette`, choisissez //Folio Light// dans //Panneau de contrôle → Apparence → Palette//.
+Folio livre la palette //Folio Light// (`$:/themes/nikorion/folio/palettes/light`), copie de la palette Vanilla par défaut à laquelle s'ajoutent les couleurs propres au thème. Tant que Folio est le thème actif, elle est sélectionnée d'office (le thème livre `$:/palette`) ; si votre wiki a déjà son propre tiddler `$:/palette`, choisissez //Folio Light// dans //Panneau de contrôle → Apparence → Palette//.
 
 En plus des clés standard, la palette porte des clés propres (`nk-site-title`, `nk-hljs-*`, `nk-info-*`…). Les feuilles lisent chaque clé comme variable CSS `--tpc-<clé>` et ne contiennent aucune couleur en dur : changez une valeur dans la palette et le thème suit. Avec une autre palette, ces clés manquent et les parties qui s'en servent perdent leurs couleurs.
 
