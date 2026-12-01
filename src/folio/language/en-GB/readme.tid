@@ -1,0 +1,37 @@
+title: $:/themes/nikorion/folio/language/en-GB/readme
+type: text/vnd.tiddlywiki
+
+Folio is a Vanilla-based TiddlyWiki theme made for reading: the author's stylesheets, the overrides of third-party shadow tiddlers (Vanilla theme settings, Kookma plugins) and the palette the theme reads its colours from, gathered in one plugin.
+
+! What it is
+
+A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It builds on Vanilla, which stays loaded as a dependency (nothing is copied), and adds the author's setting values, stylesheets and overrides on top. The layout is not provided: use any layout (Layout for instance).
+
+! Its palette
+
+Folio ships the //Folio Light// palette (`$:/palettes/nikorion/folio-light`), a copy of the default Vanilla palette with the theme's own colours added. While Folio is the active theme, it is selected automatically (the theme ships `$:/palette`); if your wiki already has its own `$:/palette` tiddler, pick //Folio Light// in //Control Panel → Appearance → Palette//.
+
+Beyond the standard keys, the palette carries keys of its own (`nk-site-title`, `nk-hljs-*`, `nk-info-*`…). The stylesheets read every key as a CSS variable `--tpc-<key>` and hard-code no colour: change a value in the palette and the theme follows. With another palette, these extra keys are missing and the parts that use them lose their colours.
+
+! What it changes
+
+|!Part |!Tiddlers |
+|Body text |`$:/themes/nikorion/folio/styles/body-text`: foreground and background colours, Inter font, no ligatures in code |
+|Headings |`$:/themes/nikorion/folio/styles/headings`: Palatino headings with rules, site title |
+|Rules |`$:/themes/nikorion/folio/styles/hr`: `<hr>` with a central logo (logo shipped with the plugin) |
+|Code highlighting |`$:/themes/nikorion/folio/styles/highlight`: Obsidian colours for highlight.js |
+|Frames |`$:/themes/nikorion/folio/styles/layout-vanilla`: tiddler frame and sidebar borders |
+|Coloured blocks |`$:/themes/nikorion/folio/styles/infobox`: `info0`, `interro0`, `alert0` classes |
+|Palette variables |`$:/themes/nikorion/folio/styles/properties`: CSS variables for the palette keys the core does not emit |
+|Vanilla settings |font families, sizes, sidebar width, background image (shipped with the plugin), sticky titles |
+|Third-party overrides |Kookma Refnotes footnote counter, Kookma Tweaks headings (emptied), Shiraz Formatter highlight colours |
+
+! Loading order
+
+The plugin declares `plugin-priority` 100. TiddlyWiki registers the shadow tiddlers of plugins in ascending priority, the last one winning: the core has 0, ordinary plugins and themes 1, so this plugin always overrides them, whatever their alphabetical order.
+
+! Requirements
+
+* The Vanilla theme must be listed in the wiki's themes (it is, by default).
+* TiddlyWiki >= 5.3.5.
+* The fonts //Inter//, //Palatino Linotype// and //JetBrains Mono// are not shipped: install them on the machine or with the Font Manager plugin.

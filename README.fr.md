@@ -1,45 +1,53 @@
-# TW-PKM-Theme
+# TW-Folio
 
 [English](README.md) · **Français**
 
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.3.5-blue)
 
-Un thème TiddlyWiki basé sur Vanilla (type de plugin theme) avec l'habillage personnel de l'auteur : feuilles de style et réglages de Vanilla, feuilles de l'auteur, et surcharges de shadow tiddlers (styles des plugins Kookma, propriétés CSS du cœur) qui étaient auparavant des tiddlers libres du wiki de production. Les couleurs viennent du plugin compagnon TW-PKM-Palette ; le layout reste celui de Layout.
+Folio est un thème TiddlyWiki pensé pour la lecture. Il s’appuie sur le thème Vanilla et livre sa propre palette, si bien qu’un seul plugin apporte toute l’apparence : feuilles de style, réglages de Vanilla, surcharges de shadow tiddlers tiers et couleurs.
 
-## Vue d'ensemble
+> [!WARNING]
+> Folio est expérimental. La version 0.1.0 réunit deux plugins plus anciens, PKM Theme et PKM Palette, sans changer leur apparence. La refonte, avec une variante claire et une variante sombre, vient ensuite.
 
-- `dependents` de `plugin.info` : Vanilla reste chargé ; rien n'en est copié.
-- `src/pkm-theme/overrides/vanilla-settings.multids` : les valeurs de l'auteur des réglages de Vanilla.
-- `src/pkm-theme/styles/` : six feuilles de style (texte courant, titres, filets, coloration du code, cadres, blocs colorés), titrées `$:/themes/nikorion/pkm/styles/*`, comme l'arborescence des sources.
-- `src/pkm-theme/overrides/` : tiddlers qui portent le titre d'un shadow tiddler du cœur, du thème Vanilla ou d'un plugin tiers, et le remplacent donc.
-- `plugin-priority` 100 : le plugin s'enregistre après le cœur (0), les thèmes et tous les plugins ordinaires (1), donc ses shadows l'emportent toujours.
+## Comment le thème est construit
 
-## Installation
+- Vanilla reste chargé comme dépendance (`dependents` de `plugin.info`) et rien n’en est copié. Il n’y a donc rien à mettre à jour à la main quand TiddlyWiki lui-même est mis à jour.
+- `src/folio/overrides/vanilla-settings.multids` contient les valeurs de l’auteur pour les réglages de Vanilla : polices, tailles, largeur de la barre latérale, image de fond.
+- `src/folio/styles/` contient 7 feuilles de style, titrées `$:/themes/nikorion/folio/styles/*` comme l’arborescence des sources. Elles ne contiennent aucune couleur en dur : elles lisent les clés de la palette comme variables CSS (`--tpc-<clé>`).
+- `src/folio/palettes/` contient la palette *Folio Light* (`$:/palettes/nikorion/folio-light`) et un tiddler `$:/palette` qui la sélectionne tant que Folio est le thème actif.
+- `src/folio/overrides/` contient des tiddlers qui portent le titre d’un shadow tiddler du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.
+- `plugin-priority` 100 fait enregistrer le plugin après le cœur (0), les autres thèmes et tous les plugins ordinaires (1) : ses shadow tiddlers l’emportent toujours.
 
-Installez-le depuis la [bibliothèque de plugins nikorion](https://nikorion.github.io/TW-Plugin-Library/), ou depuis les sources : reliez `src/pkm-theme` comme `nikorion/pkm-theme` dans `TIDDLYWIKI_PLUGIN_PATH` et listez `"nikorion/pkm-theme"` dans les `plugins` du `tiddlywiki.info` du wiki.
+Un thème ne peut pas se sélectionner lui-même : TiddlyWiki lit `$:/theme` avant de charger les plugins de thème. Sélectionnez Folio dans *Panneau de contrôle > Apparence > Thème*, ou créez un tiddler `$:/theme` dont le texte est `$:/themes/nikorion/folio`.
 
-Nécessite TiddlyWiki ≥ 5.3.5 et les polices Inter, Palatino Linotype et JetBrains Mono sur la machine.
+## Installer le thème
 
-## Développement
+Depuis les sources, reliez `src/folio` sous le nom `nikorion/folio` dans le dossier désigné par `TIDDLYWIKI_PLUGIN_PATH`, puis ajoutez `"nikorion/folio"` aux `plugins` du `tiddlywiki.info` du wiki. Gardez `tiddlywiki/vanilla` dans ses `themes` : Folio en a besoin.
 
-```
+Folio demande TiddlyWiki 5.3.5 ou plus récent, et les polices Inter, Palatino Linotype et JetBrains Mono installées sur la machine.
+
+## Travailler sur le thème
+
+```bash
 pnpm install
-pnpm dev      # wiki de dev + rechargement à chaud ; l'URL (port libre aléatoire) s'affiche au démarrage
-pnpm build    # dist/TW-PKM-Theme-Plugin.json + docs/
+pnpm dev      # wiki de dev avec rechargement à chaud ; l’URL (port libre aléatoire) s’affiche au démarrage
+pnpm build    # dist/TW-Folio-Plugin.json et la démo dans docs/
 ```
 
-Les sources sont dans `src/pkm-theme/` ; le wiki de dev (`wiki/`) montre chaque partie dans son Playground.
+Dans le wiki de dev (`wiki/`), tout ce que vous créez ou modifiez dans le navigateur est réécrit dans `src/folio/` tant que `pnpm dev` tourne. Le tiddler *Edits here become the theme* en explique les règles, et le tiddler *Playground* montre chaque partie du thème.
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `src/pkm-theme/plugin.info` | Métadonnées du plugin, `plugin-priority` |
-| `src/pkm-theme/styles/*.tid` | Feuilles de style taguées `$:/tags/Stylesheet` |
-| `src/pkm-theme/images/` | Logo du filet horizontal et fond d'écran (inlinés en data URI, aucun fichier servi) |
-| `src/pkm-theme/overrides/*` | Surcharges de shadow tiddlers (titre imposé par le tiddler surchargé) |
+| `src/folio/plugin.info` | Métadonnées du plugin et `plugin-priority` |
+| `src/folio/styles/*.tid` | Feuilles de style taguées `$:/tags/Stylesheet` |
+| `src/folio/palettes/*.tid` | La palette et sa sélection par défaut |
+| `src/folio/images/` | Logo du filet horizontal et image de fond |
+| `src/folio/overrides/*` | Surcharges de shadow tiddlers |
+| `src/folio/language/` | Readme, licence et historique en anglais et en français |
 
 ## Licence
 
-Licence MIT — voir `LICENSE`. `highlight.css` est le thème Obsidian de highlight.js (BSD 3-Clause, porté par Alexander Marenin).
+Licence MIT, voir `LICENSE`. La feuille de coloration du code est le thème Obsidian de highlight.js, porté par Alexander Marenin (licence BSD 3-Clause).

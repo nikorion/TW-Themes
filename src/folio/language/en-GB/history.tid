@@ -1,0 +1,4 @@
+title: $:/themes/nikorion/folio/language/en-GB/history
+type: text/vnd.tiddlywiki
+
+* ''0.1.0'' (2026-12-01) -- Hello! Folio takes over from the PKM theme (0.3.0) and the PKM Palette plugin (0.1.0), merged into one theme that ships its palette (`$:/palettes/nikorion/folio-light`) and selects it. Same look as before; the redesign comes next.

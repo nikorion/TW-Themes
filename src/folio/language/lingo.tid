@@ -1,0 +1,11 @@
+title: $:/themes/nikorion/folio/language/lingo
+tags: $:/tags/Global
+
+\procedure folio-lingo(title)
+\whitespace trim
+<$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
+<$transclude $tiddler={{{ [[$:/themes/nikorion/folio/language/]addsuffix<_lang>addsuffix[/]addsuffix<title>] }}}>
+<$transclude $tiddler={{{ [[$:/themes/nikorion/folio/language/en-GB/]addsuffix<title>] }}}/>
+</$transclude>
+</$let>
+\end

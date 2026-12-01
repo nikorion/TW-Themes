@@ -5,5 +5,5 @@ modifier: nikorion
 title: $:/DefaultTiddlers
 type: text/vnd.tiddlywiki
 
-$:/themes/nikorion/pkm
+$:/themes/nikorion/folio
 [[Edits here become the theme]is[tiddler]] [[Playground]is[tiddler]]
