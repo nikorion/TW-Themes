@@ -4,10 +4,11 @@ type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
 
-/* CSS variables for the keys of the current palette that the core does not
-   emit (it only emits the keys of the Vanilla palette): --tpc-nk-site-title… */
+/* CSS variables for the optional keys of Folio (nk-…), which the core does not emit
+   (it only emits the keys of the Vanilla palette). Taken from the current palette when
+   it has them, otherwise from $:/themes/nikorion/folio/palettes/fallbacks: any palette works. */
 :root {
-<$list filter="[{$:/palette}indexes[]] -[[$:/palettes/Vanilla]indexes[]]" variable="key">
-	--tpc-<<key>>: <$transclude $variable="colour" $mode="inline" name=<<key>>/>;
+<$list filter="[[$:/themes/nikorion/folio/palettes/fallbacks]indexes[]]" variable="key">
+	--tpc-<<key>>: <$transclude tiddler={{$:/palette}} index=<<key>>><$transclude tiddler="$:/themes/nikorion/folio/palettes/fallbacks" index=<<key>>/></$transclude>;
 </$list>
 }

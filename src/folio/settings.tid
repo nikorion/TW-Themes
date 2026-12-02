@@ -3,4 +3,22 @@ tags: $:/tags/ControlPanel/SettingsTab
 caption: <<folio-lingo Configs/Caption>>
 type: text/vnd.tiddlywiki
 
-Coming soon.
+\procedure nk-folio-palette-select(scheme)
+<$select tiddler=`$:/config/nikorion/folio/palette-$(scheme)$`>
+<$list filter="[all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] -[[$:/themes/nikorion/folio/palettes/auto]] :filter[get[color-scheme]else<scheme>match<scheme>] :sort[get[name]else{!!title}]">
+<option value=<<currentTiddler>>><$text text={{{ [<currentTiddler>get[name]else<currentTiddler>] }}}/></option>
+</$list>
+</$select>
+\end
+
+! <<folio-lingo Settings/Palettes/Heading>>
+
+<<folio-lingo Settings/Palettes/Hint>>
+
+<<folio-lingo Settings/Palettes/Light>> <<nk-folio-palette-select light>>
+
+<<folio-lingo Settings/Palettes/Dark>> <<nk-folio-palette-select dark>>
+
+<%if [{$:/palette}!match[$:/themes/nikorion/folio/palettes/auto]] %>
+<<folio-lingo Settings/Palettes/NotAuto>> <$button set="$:/palette" setTo="$:/themes/nikorion/folio/palettes/auto"><<folio-lingo Settings/Palettes/UseAuto>></$button>
+<%endif%>

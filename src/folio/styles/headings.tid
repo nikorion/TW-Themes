@@ -14,7 +14,7 @@ type: text/css
 	font-weight: normal;
 	font-size: 3em;
 	/*text-wrap: balance;*/
-	color: var(--tpc-nk-site-title);
+	color: var(--tpc-site-title-foreground);
 	text-shadow:-1px -1px 0   var(--tpc-nk-site-title-shadow),
 				 1px -1px 0   var(--tpc-nk-site-title-shadow),
 	            -1px  1px 0   var(--tpc-nk-site-title-shadow),

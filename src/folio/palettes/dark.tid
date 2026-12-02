@@ -1,0 +1,150 @@
+title: $:/themes/nikorion/folio/palettes/dark
+name: Folio Dark
+description: Soft dark palette of the Folio theme: deep blue-grey page, lighter tiddlers, no pure white or black
+tags: $:/tags/Palette
+type: application/x-tiddler-dictionary
+color-scheme: dark
+
+alert-background: #3a3016
+alert-border: #8a7230
+alert-highlight: #ffb7c4
+alert-muted-foreground: #e6d29a
+background: #1c1e2c
+blockquote-bar: #4a4f6a
+button-background:
+button-foreground:
+button-border:
+code-background: #252840
+code-border: #30344a
+code-foreground: #ffc48d
+diff-delete-background: #4a2129
+diff-delete-foreground: <<colour foreground>>
+diff-equal-background:
+diff-equal-foreground: <<colour foreground>>
+diff-insert-background: #1f3f2c
+diff-insert-foreground: <<colour foreground>>
+diff-invisible-background:
+diff-invisible-foreground: <<colour muted-foreground>>
+dirty-indicator: #ff8f9f
+download-background: #86e3b0
+download-foreground: #14151f
+dragger-background: <<colour foreground>>
+dragger-foreground: <<colour background>>
+dropdown-background: #242739
+dropdown-border: #4a4f6a
+dropdown-tab-background-selected: #242739
+dropdown-tab-background: #1c1e2c
+dropzone-background: rgba(134,227,176,0.5)
+external-link-background-hover: inherit
+external-link-background-visited: inherit
+external-link-background: inherit
+external-link-foreground-hover: inherit
+external-link-foreground-visited: #d4c8ff
+external-link-foreground: #9fd6ff
+footnote-target-background: #2a3150
+foreground: #cacedc
+highlight-background: #5c4d16
+highlight-foreground: #eef0f8
+message-background: #1f2c45
+message-border: #34507a
+message-foreground: #c4dcff
+modal-backdrop: #000000
+modal-background: #1c1e2c
+modal-border: #30344a
+modal-footer-background: #242739
+modal-footer-border: #30344a
+modal-header-border: #30344a
+muted-foreground: #a9aec2
+network-activity-foreground: #86e3b0
+notification-background: #2e2a1c
+notification-border: #8a7230
+page-background: #14151f
+pre-background: #161722
+pre-border: #30344a
+primary: #9fd6ff
+selection-background:
+selection-foreground:
+select-tag-background:
+select-tag-foreground:
+sidebar-button-foreground: <<colour foreground>>
+sidebar-controls-foreground-hover: #eef0f8
+sidebar-controls-foreground: #8d92a8
+sidebar-foreground-shadow: transparent
+sidebar-foreground: #a9aec2
+sidebar-muted-foreground-hover: #cacedc
+sidebar-muted-foreground: #8d92a8
+sidebar-tab-background-selected: <<colour page-background>>
+sidebar-tab-background: #1c1e2c
+sidebar-tab-border-selected: <<colour tab-border-selected>>
+sidebar-tab-border: <<colour tab-border>>
+sidebar-tab-divider: #30344a
+sidebar-tab-foreground-selected:
+sidebar-tab-foreground: <<colour tab-foreground>>
+sidebar-tiddler-link-foreground-hover: <<colour primary>>
+sidebar-tiddler-link-foreground: #b4b9cb
+site-title-foreground: #ff9fcf
+stability-stable: #86e3b0
+stability-experimental: #ffc778
+stability-deprecated: #ff8f9f
+stability-legacy: #9fd6ff
+static-alert-foreground: #8d92a8
+tab-background-selected: <<colour background>>
+tab-background: #14151f
+tab-border-selected: #30344a
+tab-border: #30344a
+tab-divider: #30344a
+tab-foreground-selected: <<colour tab-foreground>>
+tab-foreground: #b4b9cb
+table-border: #30344a
+table-footer-background: #242739
+table-header-background: #242739
+tag-background: #2e3248
+tag-foreground: #cacedc
+testcase-accent-level-1: #2f5d80
+testcase-accent-level-2: #8a7230
+testcase-accent-level-3: #2f7a4a
+tiddler-background: <<colour background>>
+tiddler-border: #383c54
+tiddler-controls-foreground-hover: #cacedc
+tiddler-controls-foreground: #7d8299
+tiddler-controls-foreground-selected: #eef0f8
+tiddler-editor-background: #191b28
+tiddler-editor-border-image: <<colour background>>
+tiddler-editor-border: #30344a
+tiddler-editor-fields-even: #242739
+tiddler-editor-fields-odd: #1f2232
+tiddler-info-background: #242739
+tiddler-info-border: #30344a
+tiddler-info-tab-background: #242739
+tiddler-link-background: <<colour background>>
+tiddler-link-foreground: <<colour primary>>
+tiddler-subtitle-foreground: #a9aec2
+tiddler-title-foreground: #e4e8f8
+toolbar-new-button:
+toolbar-options-button:
+toolbar-save-button:
+toolbar-info-button:
+toolbar-edit-button:
+toolbar-close-button:
+toolbar-delete-button:
+toolbar-cancel-button:
+toolbar-done-button:
+untagged-background: #5a5f78
+very-muted-foreground: #8d92a8
+wikilist-background: #14151f
+wikilist-item: <<colour background>>
+wikilist-info: <<colour foreground>>
+wikilist-title: #b4b9cb
+wikilist-title-svg: <<colour wikilist-title>>
+wikilist-url: #8d92a8
+wikilist-button-open: #86e3b0
+wikilist-button-open-hover: #b5f0cf
+wikilist-button-reveal: #9fd6ff
+wikilist-button-reveal-hover: #c4e6ff
+wikilist-button-remove: #ff8f9f
+wikilist-button-remove-hover: #ffb7c4
+wikilist-toolbar-background: #242739
+wikilist-toolbar-foreground: #a9aec2
+wikilist-droplink-dragover: #4a2129
+wikilist-button-background: #30344a
+wikilist-button-foreground: #eef0f8

@@ -10,6 +10,9 @@ type: text/css
  * Obsidian style
  * ported by Alexander Marenin (http://github.com/ioncreature)
  * (highlight.js theme, see the licence note of the plugin)
+ *
+ * Colours: optional nk-hljs-* keys of the palette, otherwise the Obsidian values of
+ * $:/themes/nikorion/folio/palettes/fallbacks (emitted by styles/properties).
  */
 
 .hljs {

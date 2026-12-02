@@ -9,24 +9,16 @@ type: text/css
 /* --logo-goat-mech is defined by hr.tid ($:/themes/nikorion/folio/styles/hr), which
    inlines the logo of the plugin as a data URI. Only consumed there. */
 
-:root {
-	--nk-foreground: var(--tpc-foreground);
-	--nk-background: var(--tpc-nk-background);
-}
+/* Colours: only keys that every palette has (those of $:/palettes/Vanilla), so that the
+   theme works with any palette. Tiddler and editor backgrounds come from Vanilla itself. */
 
 html .tc-body {
-	color: var(--nk-foreground);
-}
-
-.tc-tiddler-frame,
-.tc-titlebar, .tc-tiddler-title,
-.tc-tiddler-body, .tc-edit-texteditor {
-	background: var(--nk-background);
+	color: var(--tpc-foreground);
 }
 
 .tc-tab-content, .tc-tab-content div a {
 	/* Darker text in the sidebar tabs (the default colour is too pale) */
-	color: var(--nk-foreground) !important;
+	color: var(--tpc-foreground) !important;
 }
 
 .hljs, .cm-scroller, code, pre, .tc-edit-texteditor {

@@ -7,11 +7,16 @@ Folio is a Vanilla-based TiddlyWiki theme made for reading: the author's stylesh
 
 A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It builds on Vanilla, which stays loaded as a dependency (nothing is copied), and adds the author's setting values, stylesheets and overrides on top. The layout is not provided: use any layout (Layout for instance).
 
-! Its palette
+! Its palettes
 
-Folio ships the //Folio Light// palette (`$:/themes/nikorion/folio/palettes/light`), a copy of the default Vanilla palette with the theme's own colours added. While Folio is the active theme, it is selected automatically (the theme ships `$:/palette`); if your wiki already has its own `$:/palette` tiddler, pick //Folio Light// in //Control Panel → Appearance → Palette//.
+Folio works with any palette: pick one in //Control Panel → Appearance → Palette//. It also ships three palettes of its own:
 
-Beyond the standard keys, the palette carries keys of its own (`nk-site-title`, `nk-hljs-*`, `nk-info-*`…). The stylesheets read every key as a CSS variable `--tpc-<key>` and hard-code no colour: change a value in the palette and the theme follows. With another palette, these extra keys are missing and the parts that use them lose their colours.
+* //Folio Light// and //Folio Dark//: soft colours, no pure white or black, text contrast of 7:1 or more.
+* //Folio Auto//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → Folio// (Folio Light and Folio Dark by default; Solarized Light and Solarized Dark, for instance, work too).
+
+While Folio is the active theme, //Folio Auto// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Folio Auto// in the list of palettes.
+
+The stylesheets hard-code no colour: they read the palette. Code highlighting uses optional keys (`nk-hljs-*`); a palette without them gets the dark Obsidian colours.
 
 ! What it changes
 
@@ -22,7 +27,7 @@ Beyond the standard keys, the palette carries keys of its own (`nk-site-title`, 
 |Code highlighting |`$:/themes/nikorion/folio/styles/highlight`: Obsidian colours for highlight.js |
 |Frames |`$:/themes/nikorion/folio/styles/layout-vanilla`: tiddler frame and sidebar borders |
 |Coloured blocks |`$:/themes/nikorion/folio/styles/infobox`: `info0`, `interro0`, `alert0` classes |
-|Palette variables |`$:/themes/nikorion/folio/styles/properties`: CSS variables for the palette keys the core does not emit |
+|Palette variables |`$:/themes/nikorion/folio/styles/properties`: CSS variables for the optional keys of Folio, which the core does not emit |
 |Vanilla settings |font families, sizes, sidebar width, background image (shipped with the plugin), sticky titles |
 |Third-party overrides |Kookma Refnotes footnote counter, Kookma Tweaks headings (emptied), Shiraz Formatter highlight colours |
 

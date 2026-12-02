@@ -6,10 +6,11 @@ tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/layout-vanilla
 type: text/css
 
+/* Derived from standard palette keys only, so that any palette works */
 :root {
-	--nk-light-background: var(--tpc-nk-light-background);
-	--nk-light-border: solid 1px var(--tpc-nk-light-border);
-	--nk-tiddler-border: double 4px var(--tpc-nk-tiddler-border);
+	--nk-light-background: color-mix(in srgb, var(--tpc-page-background) 25%, transparent);
+	--nk-light-border: solid 1px color-mix(in srgb, var(--tpc-foreground) 5%, transparent);
+	--nk-tiddler-border: double 4px var(--tpc-tiddler-border);
 }
 
 .tc-tiddler-frame {

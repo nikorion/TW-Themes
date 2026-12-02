@@ -16,18 +16,19 @@ border-radius: 6px;
 /*font-family: patrickhand;*/
 font-family: Verdana;
 }
+/* Standard palette keys only (message, notification, alert), plain colours, no gradient */
 .info0{
-background: linear-gradient(var(--tpc-nk-info-from), var(--tpc-nk-info-to));
-color: var(--tpc-nk-info-foreground);
-border: outset var(--tpc-nk-info-foreground) 1px;
+background: var(--tpc-message-background);
+color: var(--tpc-message-foreground);
+border: solid var(--tpc-message-border) 1px;
 }
 .interro0{
-background: linear-gradient(var(--tpc-nk-interro-from), var(--tpc-nk-interro-to));
-color: var(--tpc-nk-interro-foreground);
-border: outset var(--tpc-nk-interro-foreground) 1px;
+background: var(--tpc-notification-background);
+color: var(--tpc-foreground);
+border: solid var(--tpc-notification-border) 1px;
 }
 .alert0{
-background: linear-gradient(var(--tpc-nk-alert-from), var(--tpc-nk-alert-to));
-color: var(--tpc-nk-alert-foreground);
-border: outset var(--tpc-nk-alert-foreground) 1px;
+background: var(--tpc-alert-background);
+color: var(--tpc-foreground);
+border: solid var(--tpc-alert-border) 1px;
 }

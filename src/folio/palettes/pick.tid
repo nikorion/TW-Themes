@@ -1,0 +1,6 @@
+title: $:/themes/nikorion/folio/palettes/pick
+type: text/vnd.tiddlywiki
+
+\parameters (key)
+\whitespace trim
+<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then{$:/config/nikorion/folio/palette-dark}else{$:/config/nikorion/folio/palette-light}] :filter[get[type]match[application/x-tiddler-dictionary]] -[[$:/themes/nikorion/folio/palettes/auto]] ~[[$:/themes/nikorion/folio/palettes/light]] }}} index=<<key>>><$transclude tiddler="$:/themes/nikorion/folio/palettes/fallbacks" index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>/></$transclude></$transclude>

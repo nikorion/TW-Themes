@@ -2,3 +2,9 @@ title: $:/themes/nikorion/folio/language/fr-FR/
 type: text/vnd.tiddlywiki
 
 Configs/Caption: Folio
+Settings/Palettes/Heading: Palettes claire et sombre
+Settings/Palettes/Hint: La palette //Folio Auto// suit le réglage clair ou sombre de votre système, avec les deux palettes ci-dessous. Vous pouvez choisir n'importe quelle palette ; celles qui n'indiquent pas si elles sont claires ou sombres figurent dans les deux listes.
+Settings/Palettes/Light: Palette claire :
+Settings/Palettes/Dark: Palette sombre :
+Settings/Palettes/NotAuto: Ces palettes ne s'appliquent que si la palette actuelle est //Folio Auto//.
+Settings/Palettes/UseAuto: Utiliser Folio Auto

@@ -1,0 +1,4 @@
+title: $:/config/nikorion/folio/
+
+palette-light: $:/themes/nikorion/folio/palettes/light
+palette-dark: $:/themes/nikorion/folio/palettes/dark
