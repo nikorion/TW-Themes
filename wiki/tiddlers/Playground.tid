@@ -4,25 +4,25 @@ modified: 20261011190000000
 modifier: nikorion
 title: Playground
 
-<<detect-language-lingo "Playground/Title" mode="block">>
+<<dev-lingo "Playground/Title" mode="block">>
 
-! <<detect-language-lingo "Playground/Headings">>
+! <<dev-lingo "Playground/Headings">>
 
-!! <<detect-language-lingo "Playground/H2">>
+!! <<dev-lingo "Playground/H2">>
 
-!!! <<detect-language-lingo "Playground/H3">>
+!!! <<dev-lingo "Playground/H3">>
 
-<<detect-language-lingo "Playground/Body" mode="block">>
+<<dev-lingo "Playground/Body" mode="block">>
 
 ---
 
-<<detect-language-lingo "Playground/Blocks" mode="block">>
+<<dev-lingo "Playground/Blocks" mode="block">>
 
 <div class="info0">info0</div>
 <div class="interro0">interro0</div>
 <div class="alert0">alert0</div>
 
-<<detect-language-lingo "Playground/Code" mode="block">>
+<<dev-lingo "Playground/Code" mode="block">>
 
 ```js
 const answer = 42; // highlight.js, Obsidian colours

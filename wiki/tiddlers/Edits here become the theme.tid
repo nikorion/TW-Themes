@@ -5,12 +5,12 @@ modifier: nikorion
 title: Edits here become the theme
 type: text/vnd.tiddlywiki
 
-<<detect-language-lingo "ThemeNotice/Title" mode="block">>
+<<dev-lingo "ThemeNotice/Title" mode="block">>
 
-<<detect-language-lingo "ThemeNotice/Rule" mode="block">>
+<<dev-lingo "ThemeNotice/Rule" mode="block">>
 
-<<detect-language-lingo "ThemeNotice/Why" mode="block">>
+<<dev-lingo "ThemeNotice/Why" mode="block">>
 
-<<detect-language-lingo "ThemeNotice/Where" mode="block">>
+<<dev-lingo "ThemeNotice/Where" mode="block">>
 
-<<detect-language-lingo "ThemeNotice/Manual" mode="block">>
+<<dev-lingo "ThemeNotice/Manual" mode="block">>
