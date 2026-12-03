@@ -21,3 +21,7 @@ CLAUDE.local.md
 
 # Demo wiki, built and published by CI (never committed)
 docs/
+
+# Active theme and palette of the dev wiki, chosen in the Dashboard (the demo sets its own in demo/)
+wiki/tiddlers/system/$__theme.tid
+wiki/tiddlers/system/$__palette.tid

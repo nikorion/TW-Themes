@@ -1,0 +1,47 @@
+title: $:/nikorion/language/en-GB/Specimen/
+
+Intro: Common elements of a tiddler and of the interface, to check a theme on the same text.
+H1: First-level heading
+Body: Running text with ''bold'', //italic//, `inline code`, a [[link to the control panel|$:/ControlPanel]] and a [[missing link|Nowhere]]. A paragraph long enough to wrap over several lines shows the measure, the line height and the colour of the text against its background, which decide most of the reading comfort.
+Styles: Other inline styles: __underlined__, ~~struck through~~, @@highlighted@@, E = mc^^2^^, H,,2,,O, the shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> and an external link to the [[TiddlyWiki website|https://tiddlywiki.com]].
+H2: Second-level heading
+Item1: A first item
+Item2: A second item
+Item3: A nested item
+Step1: A first step
+Step2: A second step
+Term: Theme
+Definition: A plugin that sets the look of the whole wiki: layout, fonts, colours and spacing.
+H3: Third-level heading
+Quote: A block quote, set apart from the running text.
+H4: Fourth-level heading
+H5: Fifth-level heading
+H6: Sixth-level heading
+Caption: A table with its caption
+Col1: Row
+Col2: Note
+Col3: Number
+Row1Name: First
+Row1: Text aligned on the left
+Row2Name: Second
+Row2: Numbers aligned on the right
+Row3Name: Third
+Row3: A last row before the footer
+Total: Total
+Figure: A picture with its caption.
+H2Controls: Interface controls
+Notify: Show a notification
+Notice: A notification, to check its colours and its position.
+OpenModal: Open a modal
+ModalTitle: A modal
+ModalText: A modal window, to check its frame, its shadow and its buttons.
+Placeholder: Type some text
+Check: A checkbox
+Option1: A first choice
+Option2: A second choice
+Summary: Click to show more
+Details: Hidden content, shown on demand.
+Tab1: First tab
+Tab2: Second tab
+Tab1Text: Content of the first tab.
+Tab2Text: Content of the second tab.

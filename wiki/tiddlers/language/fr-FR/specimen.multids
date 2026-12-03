@@ -1,0 +1,47 @@
+title: $:/nikorion/language/fr-FR/Specimen/
+
+Intro: Les éléments courants d'un tiddler et de l'interface, pour vérifier un thème sur un même texte.
+H1: Titre de premier niveau
+Body: Texte courant avec du ''gras'', de l'//italique//, du `code en ligne`, un [[lien vers le panneau de contrôle|$:/ControlPanel]] et un [[lien manquant|Nulle part]]. Un paragraphe assez long pour tenir sur plusieurs lignes montre la mesure, l'interligne et la couleur du texte sur son fond, qui font l'essentiel du confort de lecture.
+Styles: Autres styles en ligne : __souligné__, ~~barré~~, @@surligné@@, E = mc^^2^^, H,,2,,O, le raccourci <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> et un lien externe vers le [[site de TiddlyWiki|https://tiddlywiki.com]].
+H2: Titre de deuxième niveau
+Item1: Un premier élément
+Item2: Un deuxième élément
+Item3: Un élément imbriqué
+Step1: Une première étape
+Step2: Une deuxième étape
+Term: Thème
+Definition: Un plugin qui fixe l'apparence de tout le wiki : mise en page, polices, couleurs et espacements.
+H3: Titre de troisième niveau
+Quote: Une citation en bloc, détachée du texte courant.
+H4: Titre de quatrième niveau
+H5: Titre de cinquième niveau
+H6: Titre de sixième niveau
+Caption: Un tableau et sa légende
+Col1: Ligne
+Col2: Remarque
+Col3: Nombre
+Row1Name: Première
+Row1: Texte aligné à gauche
+Row2Name: Deuxième
+Row2: Nombres alignés à droite
+Row3Name: Troisième
+Row3: Une dernière ligne avant le pied
+Total: Total
+Figure: Une image et sa légende.
+H2Controls: Commandes de l'interface
+Notify: Afficher une notification
+Notice: Une notification, pour vérifier ses couleurs et sa position.
+OpenModal: Ouvrir une fenêtre modale
+ModalTitle: Une fenêtre modale
+ModalText: Une fenêtre modale, pour vérifier son cadre, son ombre et ses boutons.
+Placeholder: Saisissez du texte
+Check: Une case à cocher
+Option1: Un premier choix
+Option2: Un deuxième choix
+Summary: Cliquez pour en voir plus
+Details: Un contenu masqué, affiché à la demande.
+Tab1: Premier onglet
+Tab2: Deuxième onglet
+Tab1Text: Contenu du premier onglet.
+Tab2Text: Contenu du deuxième onglet.

@@ -1,0 +1,31 @@
+created: 20261203120000000
+creator: nikorion
+modified: 20261203120000000
+modifier: nikorion
+tags: $:/tags/Global
+title: $:/nikorion/themes/procedures
+type: text/vnd.tiddlywiki
+
+<!--
+Shared by the Dashboard, the theme picker and the light/dark switch.
+
+A theme's palettes: tagged $:/tags/Palette, titled under the theme title followed by "/"
+(for example $:/themes/nikorion/folio/palettes/dark). Light and dark variants: field
+color-scheme exactly "light" or "dark"; "light dark" = a palette that follows the system.
+
+TiddlyWiki registers the shadow tiddlers of the ACTIVE theme only: the palettes of another
+theme do not exist until it is activated. So activating a theme deletes $:/palette instead
+of setting it: the $:/palette shadow of the new theme (Folio Auto for Folio) then applies,
+else the core one (Vanilla).
+-->
+
+\function nk-themes.list() [all[shadows+tiddlers]plugin-type[theme]prefix[$:/themes/nikorion/]sort[name]] [[$:/themes/tiddlywiki/vanilla]]
+
+\function nk-themes.current() [{$:/theme}!is[blank]] ~[[$:/themes/tiddlywiki/vanilla]]
+
+\function nk-themes.palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] :filter[removeprefix<theme>prefix[/]] :sort[get[name]else{!!title}]
+
+\procedure nk-themes-activate(theme)
+<$action-setfield $tiddler="$:/theme" text=<<theme>>/>
+<$action-deletetiddler $tiddler="$:/palette"/>
+\end

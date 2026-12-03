@@ -1,0 +1,37 @@
+caption: {{$:/nikorion/themes/images/moon}} <<dev-lingo "Scheme/Caption">>
+created: 20261203120000000
+creator: nikorion
+description: <<dev-lingo "Scheme/Description">>
+modified: 20261203120000000
+modifier: nikorion
+tags: $:/tags/PageControls
+title: $:/nikorion/themes/scheme-button
+type: text/vnd.tiddlywiki
+
+<!--
+Light/dark switch of the active theme, in the page controls. Shown only when the theme
+has both a light and a dark palette (see $:/nikorion/themes/procedures); a theme with a
+single variant keeps it. When the current palette follows the system ("light dark"),
+the current scheme is the system one.
+-->
+\whitespace trim
+<$let _theme=<<nk-themes.current>>
+      _light={{{ [function[nk-themes.palettes],<_theme>field:color-scheme[light]] }}}
+      _dark={{{ [function[nk-themes.palettes],<_theme>field:color-scheme[dark]] }}}
+      _system={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]] +[then[dark]else[light]] }}}
+      _palette={{{ [{$:/palette}get[color-scheme]] }}}
+      _current={{{ [<_palette>match[dark]] [<_palette>match[light]] +[limit[1]] :else[<_system>] }}}>
+<%if [<_light>!is[blank]then<_dark>!is[blank]] %>
+<%if [<_current>match[dark]] %>
+<$button set="$:/palette" setTo=<<_light>> tooltip=<<dev-lingo-text "Scheme/ToLight">> aria-label=<<dev-lingo-text "Scheme/ToLight">> class=<<tv-config-toolbar-class>>>
+<%if [<tv-config-toolbar-icons>match[yes]] %>{{$:/nikorion/themes/images/sun}}<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %><span class="tc-btn-text"><$text text=<<dev-lingo-text "Scheme/ToLight">>/></span><%endif%>
+</$button>
+<%else%>
+<$button set="$:/palette" setTo=<<_dark>> tooltip=<<dev-lingo-text "Scheme/ToDark">> aria-label=<<dev-lingo-text "Scheme/ToDark">> class=<<tv-config-toolbar-class>>>
+<%if [<tv-config-toolbar-icons>match[yes]] %>{{$:/nikorion/themes/images/moon}}<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %><span class="tc-btn-text"><$text text=<<dev-lingo-text "Scheme/ToDark">>/></span><%endif%>
+</$button>
+<%endif%>
+<%endif%>
+</$let>

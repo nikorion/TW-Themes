@@ -1,0 +1,8 @@
+created: 20261203120000000
+creator: nikorion
+modified: 20261203120000000
+modifier: nikorion
+title: $:/nikorion/themes/images/sun
+type: text/vnd.tiddlywiki
+
+<svg class="tc-image-nk-themes-sun tc-image-button" width="22pt" height="22pt" viewBox="0 0 128 128"><circle cx="64" cy="64" r="26"/><rect x="58" y="2" width="12" height="24" rx="6"/><rect x="58" y="102" width="12" height="24" rx="6"/><rect x="2" y="58" width="24" height="12" rx="6"/><rect x="102" y="58" width="24" height="12" rx="6"/><rect x="58" y="2" width="12" height="24" rx="6" transform="rotate(45 64 64)"/><rect x="58" y="102" width="12" height="24" rx="6" transform="rotate(45 64 64)"/><rect x="2" y="58" width="24" height="12" rx="6" transform="rotate(45 64 64)"/><rect x="102" y="58" width="24" height="12" rx="6" transform="rotate(45 64 64)"/></svg>

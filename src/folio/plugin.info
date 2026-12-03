@@ -8,7 +8,7 @@
   "core-version": ">=5.3.5",
   "plugin-priority": "100",
   "list": "readme license history",
-  "source": "https://github.com/nikorion/TW-Folio",
+  "source": "https://github.com/nikorion/TW-Themes",
   "type": "application/json",
   "plugin-type": "theme",
   "dependents": "$:/themes/tiddlywiki/vanilla"

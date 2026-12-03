@@ -1,0 +1,36 @@
+created: 20261203120000000
+creator: nikorion
+modified: 20261203120000000
+modifier: nikorion
+title: $:/nikorion/themes/picker
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<$let _current=<<nk-themes.current>>>
+<p>
+<strong><<dev-lingo "Themes/Theme">></strong>
+<$list filter="[function[nk-themes.list]]" variable="theme">
+&#32;&#32;
+<%if [<theme>match<_current>] %>
+<strong><$text text={{{ [<theme>get[name]else<theme>] }}}/></strong>
+<%else%>
+<$button tooltip=<<dev-lingo-text "Themes/Use">>><$transclude $variable="nk-themes-activate" theme=<<theme>>/><$text text={{{ [<theme>get[name]else<theme>] }}}/></$button>
+<%endif%>
+</$list>
+</p>
+<p>
+<strong><<dev-lingo "Themes/Palette">></strong>
+<%if [function[nk-themes.palettes],<_current>count[]compare:number:gt[1]] %>
+<$list filter="[function[nk-themes.palettes],<_current>]" variable="palette">
+&#32;&#32;
+<%if [<palette>match{$:/palette}] %>
+<strong><$text text={{{ [<palette>get[name]else<palette>] }}}/></strong>
+<%else%>
+<$button set="$:/palette" setTo=<<palette>>><$text text={{{ [<palette>get[name]else<palette>] }}}/></$button>
+<%endif%>
+</$list>
+<%else%>
+&#32;&#32;<<dev-lingo "Themes/SinglePalette">>
+<%endif%>
+</p>
+</$let>

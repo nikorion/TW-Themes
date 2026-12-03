@@ -1,0 +1,86 @@
+created: 20261203120000000
+creator: nikorion
+modified: 20261203120000000
+modifier: nikorion
+title: Specimen
+type: text/vnd.tiddlywiki
+
+{{$:/nikorion/themes/picker}}
+
+<<dev-lingo "Specimen/Intro" mode="block">>
+
+! <<dev-lingo "Specimen/H1">>
+
+<<dev-lingo "Specimen/Body" mode="block">>
+
+<<dev-lingo "Specimen/Styles" mode="block">>
+
+!! <<dev-lingo "Specimen/H2">>
+
+* <<dev-lingo "Specimen/Item1">>
+* <<dev-lingo "Specimen/Item2">>
+** <<dev-lingo "Specimen/Item3">>
+
+# <<dev-lingo "Specimen/Step1">>
+# <<dev-lingo "Specimen/Step2">>
+
+; <<dev-lingo "Specimen/Term">>
+: <<dev-lingo "Specimen/Definition">>
+
+!!! <<dev-lingo "Specimen/H3">>
+
+<<<
+<<dev-lingo "Specimen/Quote">>
+<<<
+
+!!!! <<dev-lingo "Specimen/H4">>
+
+!!!!! <<dev-lingo "Specimen/H5">>
+
+!!!!!! <<dev-lingo "Specimen/H6">>
+
+|<<dev-lingo "Specimen/Caption">>|c
+|!<<dev-lingo "Specimen/Col1">> |!<<dev-lingo "Specimen/Col2">> |!<<dev-lingo "Specimen/Col3">>|h
+|<<dev-lingo "Specimen/Row1Name">> |<<dev-lingo "Specimen/Row1">> | 1,234|
+|<<dev-lingo "Specimen/Row2Name">> |<<dev-lingo "Specimen/Row2">> | 56|
+|<<dev-lingo "Specimen/Row3Name">> |<<dev-lingo "Specimen/Row3">> | 7,890|
+|<<dev-lingo "Specimen/Total">> |<| 9,180|f
+
+---
+
+```js
+// highlight.js
+const specimen = { checks: ["contrast", "measure"], answer: 42 };
+```
+
+```
+plain text, no language
+```
+
+$$e^{i\pi} + 1 = 0$$
+
+<figure>
+[img[Specimen/Picture]]
+<figcaption><<dev-lingo "Specimen/Figure">></figcaption>
+</figure>
+
+!! <<dev-lingo "Specimen/H2Controls">>
+
+<$button message="tm-notify" param="Specimen/Notice"><<dev-lingo "Specimen/Notify">></$button>
+<$button message="tm-modal" param="Specimen/Modal"><<dev-lingo "Specimen/OpenModal">></$button>
+
+<$edit-text tiddler="$:/state/specimen/text" tag="input" placeholder=<<dev-lingo-text "Specimen/Placeholder">>/>
+
+<$checkbox tiddler="$:/state/specimen/check" field="text" checked="yes" unchecked="no" default="no"> <<dev-lingo "Specimen/Check">></$checkbox>
+
+<$select tiddler="$:/state/specimen/choice" default="one">
+<option value="one"><<dev-lingo "Specimen/Option1">></option>
+<option value="two"><<dev-lingo "Specimen/Option2">></option>
+</$select>
+
+<details>
+<summary><<dev-lingo "Specimen/Summary">></summary>
+<<dev-lingo "Specimen/Details">>
+</details>
+
+<<tabs "[[Specimen/Tab 1]] [[Specimen/Tab 2]]" "Specimen/Tab 1" "$:/state/specimen/tabs">>
