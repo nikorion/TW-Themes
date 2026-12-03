@@ -1,6 +1,6 @@
 # Le design visuel de TiddlyWiki
 
-Ce dossier rassemble un savoir qui évolue : l’ergonomie, l’esthétique, le confort de lecture et l’accessibilité propres à TiddlyWiki. Il sert à concevoir des thèmes comme à faire évoluer le labo qui les compare, mais il ne dépend d’aucun de ces projets. Le design en général est déjà écrit ailleurs ; ce dossier y renvoie au lieu de le recopier.
+Ce dossier rassemble un savoir qui évolue : l’ergonomie, l’esthétique, le confort de lecture et l’accessibilité propres à TiddlyWiki. Il sert à concevoir des thèmes et les outils qui les vérifient, mais il ne dépend d’aucun de ces projets. Le design en général est déjà écrit ailleurs ; ce dossier y renvoie au lieu de le recopier.
 
 ## Ce que contient ce dossier
 
@@ -30,8 +30,7 @@ Le thème habille aussi l’éditeur, l’aperçu, la barre d’outils et le pan
 
 ### Projets TiddlyWiki
 
-- **Labo des thèmes** (`C:\projects\tw\nikorion\TW-Theme-Lab\`) : un wiki pour essayer les thèmes et les comparer sur un même texte.
-- **Thème Folio** (`C:\projects\tw\nikorion\TW-Folio\`) : le premier thème conçu avec ce savoir.
+- **Thèmes et leurs outils** (`C:\projects\tw\nikorion\TW-Themes\`) : tous les thèmes, dont Folio, le premier conçu avec ce savoir, et leurs outils : le tableau de bord qui choisit le thème actif et sa palette, la page Specimen et la bascule entre mode clair et mode sombre.
 
 ### Le design en général
 
