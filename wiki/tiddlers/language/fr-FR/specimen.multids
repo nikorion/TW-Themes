@@ -1,9 +1,9 @@
 title: $:/nikorion/language/fr-FR/Specimen/
 
-Intro: Les éléments courants d'un tiddler et de l'interface, pour vérifier un thème sur un même texte.
+Intro: Les éléments courants d’un tiddler et de l’interface, pour vérifier un thème sur un même texte.
 H1: Titre de premier niveau
-Body: Texte courant avec du ''gras'', de l'//italique//, du `code en ligne`, un [[lien vers le panneau de contrôle|$:/ControlPanel]] et un [[lien manquant|Nulle part]]. Un paragraphe assez long pour tenir sur plusieurs lignes montre la mesure, l'interligne et la couleur du texte sur son fond, qui font l'essentiel du confort de lecture.
-Styles: Autres styles en ligne : __souligné__, ~~barré~~, @@surligné@@, E = mc^^2^^, H,,2,,O, le raccourci <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> et un lien externe vers le [[site de TiddlyWiki|https://tiddlywiki.com]].
+Body: Texte courant avec du ''gras'', de l'//italique//, du `code en ligne`, un [[lien vers le panneau de contrôle|$:/ControlPanel]] et un [[lien manquant|Nulle part]]. Un paragraphe assez long pour tenir sur plusieurs lignes montre la mesure, l’interligne et la couleur du texte sur son fond, qui font l’essentiel du confort de lecture.
+Styles: Autres styles en ligne : __souligné__, ~~barré~~, @@surligné@@, E = mc^^2^^, H,,2,,O, le raccourci <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> et un lien externe vers le [[site de TiddlyWiki|https://tiddlywiki.com]].
 H2: Titre de deuxième niveau
 Item1: Un premier élément
 Item2: Un deuxième élément
@@ -11,7 +11,7 @@ Item3: Un élément imbriqué
 Step1: Une première étape
 Step2: Une deuxième étape
 Term: Thème
-Definition: Un plugin qui fixe l'apparence de tout le wiki : mise en page, polices, couleurs et espacements.
+Definition: Un plugin qui fixe l’apparence de tout le wiki : mise en page, polices, couleurs et espacements.
 H3: Titre de troisième niveau
 Quote: Une citation en bloc, détachée du texte courant.
 H4: Titre de quatrième niveau
@@ -29,7 +29,7 @@ Row3Name: Troisième
 Row3: Une dernière ligne avant le pied
 Total: Total
 Figure: Une image et sa légende.
-H2Controls: Commandes de l'interface
+H2Controls: Commandes de l’interface
 Notify: Afficher une notification
 Notice: Une notification, pour vérifier ses couleurs et sa position.
 OpenModal: Ouvrir une fenêtre modale
