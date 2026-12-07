@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14151f">
+<title>Les clés de la palette Vanilla</title>
+<meta name="description" content="La palette Vanilla est la palette par défaut de TiddlyWiki. Ses 143 clés nomment toutes les couleurs que lisent le cœur et le thème Vanilla. Cette page les…">
+<meta name="generator" content="markdown-html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23b8a4ff'/%3E%3Cstop%20offset='.55'%20stop-color='%236fd3f2'/%3E%3Cstop%20offset='1'%20stop-color='%23ff9fcf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%2314151f'/%3E%3Cpath%20d='M9%208h9a5%205%200%200%201%200%2010h-4l6%206'%20fill='none'%20stroke='url(%23g)'%20stroke-width='3.2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M9%208v16'%20stroke='url(%23g)'%20stroke-width='3.2'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@layer reset, base, mise-en-page, composants, code, utilitaires;
+
+/* ---------- Jetons de design ----------
+   Deux mesures sur --fond (#14151f) : WCAG 2 (ratio) et APCA (Lc, candidat pour WCAG 3).
+   Texte 11,6:1 / Lc 76 (doux, sans blanc pur, comme le chapô) ; titres Lc 97 ; chapô Lc 76 ;
+   liens, survol, code en ligne Lc 74 (suffisant pour 19 px en graisse 400) ;
+   atténué Lc 70 (sommaire, étiquettes) ; commentaires de code Lc 60. */
+:root {
+  color-scheme: dark;
+  --fond: #14151f;
+  --fond-haut: #191a28;
+  --surface: #1c1e2c;
+  --surface-2: #242739;
+  --bordure: #30344a;
+  --bordure-douce: #262a3c;
+
+  --texte: #cacedc; /* même teinte que le chapô : moins d'éblouissement sur fond sombre */
+  --texte-fort: #eef0f8;
+  --texte-attenue: #c0c4d3;
+
+  --violet: #bdaaff; /* >= 7:1 sur toutes les surfaces (surface-2 : 7,27), critère AAA 1.4.6 */
+  --cyan: #6fd3f2;
+  --rose: #ff9fcf;
+  --ambre: #ffc778;
+  --vert: #86e3b0;
+  --lien: #96d2ff;
+  --lien-survol: #ffb7cc; /* rose tiré vers le rouge */
+  --degrade: linear-gradient(100deg, var(--violet) 0%, var(--cyan) 52%, var(--rose) 100%);
+
+  --code-fond: #10111a;
+  --code-inline-fond: #252840;
+  --code-inline: #ffc48d;
+
+  --police: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Inter", "Noto Sans", Roboto, Ubuntu, sans-serif;
+  --police-sous-titre: Cambria, Georgia, "Sitka Text", "Palatino Linotype", serif;
+  --police-titre: "Sitka Heading", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, Georgia, serif;
+  --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  --mesure: 32.5em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
+  --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
+  --rayon: 0.75rem;
+  --rayon-petit: 0.4rem;
+  --marge: clamp(1rem, 4vw, 2.5rem);
+  --haut-fixe: 1.5rem;
+}
+/* Hors couche, comme les jetons : bouton Sommaire fixe en haut à gauche (bas à ≈ 3,75 rem) tant qu'il est
+   visible ; l'élément focalisé ne doit pas passer dessous (WCAG 2.4.11 et 2.4.12). */
+@media (max-width: 84.99rem) { :root[data-sommaire-js] { --haut-fixe: 4.5rem; } }
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  img, svg { display: block; max-inline-size: 100%; block-size: auto; }
+  button { font: inherit; color: inherit; }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    scrollbar-color: var(--bordure) var(--fond);
+    scroll-padding-block-start: var(--haut-fixe);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    isolation: isolate;
+    min-block-size: 100dvh;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: var(--police);
+    font-size: 1.1875rem; /* 19 px à toute largeur, mobile compris (décision 2026-10-21, comme GOV.UK) */
+    line-height: 1.72;
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+  }
+  ::selection { background: rgb(184 164 255 / 0.32); color: var(--texte-fort); }
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: var(--rayon-petit);
+  }
+  a { color: var(--lien); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.26em; text-decoration-color: rgb(150 210 255 / 0.3); }
+  a:hover { color: var(--lien-survol); text-decoration-color: currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Entrée rapide, sortie lente : le rose s'efface en douceur */
+    /* Durées (NN/g, Material) : entrée un peu plus longue que la sortie, 400 ms au plus. */
+    a { transition: color 0.15s ease, text-decoration-color 0.15s ease; }
+    a:hover { transition-duration: 0.2s; }
+    .ancre { transition: opacity 0.2s ease, color 0.2s ease; }
+    :is(h2, h3, h4, h5, h6):hover .ancre, .ancre:focus-visible { transition-duration: 0.3s, 0.2s; }
+  }
+}
+
+@layer mise-en-page {
+  /* Une seule colonne centrée, toujours (en-tête, corps, pied identiques) : le sommaire n'est plus
+     une colonne fixe dans cette grille, voir plus bas — c'est ce qui permet au débordement des
+     tableaux/code (plus bas) de se centrer par un calcul CSS fiable, sans plus avoir à deviner la
+     largeur d'une colonne latérale. */
+  .grille {
+    display: grid;
+    grid-template-columns: minmax(0, var(--mesure));
+    justify-content: center;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    padding-inline: var(--marge);
+  }
+
+  .entete { position: relative; overflow: clip; padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3.5rem); }
+  /* Halo d'aurore : taches de couleur unie floutées (pas de dégradé), pour que les outils
+     mesurent le contraste réel du texte posé dessus — au plus clair, il garde > 10:1. */
+  .aurore { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .aurore span { position: absolute; border-radius: 50%; filter: blur(90px); }
+  .aurore span:nth-child(1) { inset: -9rem auto auto -6rem; inline-size: 38rem; block-size: 20rem; background-color: rgb(184 164 255 / 0.16); }
+  .aurore span:nth-child(2) { inset: -8rem -6rem auto auto; inline-size: 32rem; block-size: 18rem; background-color: rgb(111 211 242 / 0.12); }
+  .aurore span:nth-child(3) { inset: 2rem auto auto 45%; inline-size: 24rem; block-size: 12rem; background-color: rgb(255 159 207 / 0.07); }
+  .entete h1 {
+    font-family: var(--police-titre);
+    font-size: clamp(2.3rem, 1.5rem + 3.6vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    color: var(--texte-fort);
+    text-wrap: balance;
+    margin-block-end: 1.1rem;
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .entete h1 {
+      background: var(--degrade);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .chapo { font-size: 1.18em; line-height: 1.62; color: #cacedc; max-inline-size: 40rem; text-wrap: pretty; }
+  .chapo > * + * { margin-block-start: 0.8em; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1.5rem; }
+  .badges img { block-size: 1.25rem; inline-size: auto; border-radius: 0.25rem; }
+
+  .langues ul { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin-block-end: 1.6rem; }
+  .langues :is(a, span, button) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.2rem 0.8rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    color: var(--texte-attenue);
+    background: none;
+  }
+  .langues button { cursor: pointer; }
+  .langues :is(a, button):hover { color: var(--texte-fort); border-color: var(--violet); }
+  .langues [aria-current], .langues [aria-pressed="true"] { color: var(--fond); background: var(--texte-fort); border-color: var(--texte-fort); }
+
+  .corps { padding-block-end: 4rem; }
+  main:focus { outline: none; }
+  /* Arrivée par le lien d'évitement : liseré cyan à gauche du premier titre, une seconde, puis fondu. */
+  .prose :is(h2, h3, h4)[data-arrivee] { box-shadow: -0.5rem 0 0 0 var(--fond), -0.7rem 0 0 0 var(--cyan); }
+  @media (prefers-reduced-motion: no-preference) { .prose :is(h2, h3, h4) { transition: box-shadow 0.6s ease-out; } }
+  .sommaire {
+    /* Pas de font-size ici (reste hérité du corps, comme .grille) : var(--mesure) est en em et doit
+       se résoudre dans le MÊME contexte de taille que la colonne de texte, pour le positionnement en
+       marge plus bas (calc(50vw - var(--mesure)/2 …)) — sinon le panneau se décale (vécu 2026-10-20 :
+       chevauchait le titre, var(--mesure) valait alors ~22 % de moins que prévu). Taille 0.9rem reportée
+       sur .sommaire ol (rem, indépendant de ce contexte) : rendu visuel inchangé. */
+    line-height: 1.5;
+    margin-block-end: 2.5rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--bordure-douce);
+    border-radius: var(--rayon);
+  }
+  .sommaire h2 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texte-attenue);
+    margin-block-end: 0.7rem;
+  }
+  .sommaire ol { font-size: 0.9rem; list-style: none; padding: 0; display: grid; gap: 0.1rem; }
+  .sommaire ol ol { padding-inline-start: 0.85rem; margin-block: 0.1rem 0.3rem; }
+  .sommaire a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem; /* cible >= 44 px, WCAG AAA 2.5.5 */
+    padding: 0.28rem 0.7rem;
+    border-inline-start: 2px solid transparent;
+    border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+    color: var(--texte-attenue);
+    text-decoration: none;
+  }
+  .sommaire a:hover { color: var(--texte-fort); background: var(--surface-2); }
+  /* Contour de focus calé sur le bord du lien (décalage -2px = épaisseur de la bordure gauche, coins
+     gauches droits) : son côté gauche se superpose à la barre cyan de la section en cours au lieu de
+     la doubler. */
+  .sommaire a:focus-visible { outline-offset: -2px; border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0; }
+  .sommaire a[aria-current] { color: var(--texte-fort); border-inline-start-color: var(--cyan); background: rgb(111 211 242 / 0.08); }
+
+  /* Accordéon natif (<details name=…>) : un seul sous-groupe ouvert à la fois, pas de JS requis.
+     Le lien du h2 reste hors du <summary> (ne porte que le chevron) pour ne pas mélanger navigation
+     et dépli/repli sur un même clic — le chevron est superposé en absolu plutôt que mis en ligne par
+     flex sur <details> lui-même (display: contents y est mal supporté pour garder le dépli natif). */
+  .sommaire li:has(> details) { position: relative; }
+  .sommaire li:has(> details) > a { padding-inline-end: 3.1rem; }
+  .sommaire summary {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: var(--rayon-petit);
+    color: var(--texte-attenue);
+    cursor: pointer;
+    list-style: none;
+  }
+  .sommaire summary::-webkit-details-marker { display: none; }
+  .sommaire summary:hover { color: var(--texte-fort); background: var(--surface-2); }
+  .sommaire summary svg {
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (prefers-reduced-motion: no-preference) { .sommaire summary svg { transition: rotate 0.15s ease; } }
+  .sommaire details[open] > summary svg { rotate: 90deg; }
+
+  /* Panneau superposé, replié par défaut : seulement si le JS a pu s'initialiser (attribut posé par
+     page.js sur <html>). Sans JS, le sommaire reste affiché normalement en haut du contenu — aucune
+     règle ci-dessous ne s'applique alors, donc toujours utilisable. */
+  :root[data-sommaire-js] .sommaire {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 30;
+    inline-size: min(var(--sommaire-largeur), 86vw);
+    max-block-size: none;
+    margin: 0;
+    /* padding-block-start : dégage le bouton « Sommaire » (fixe, même coin), avec la même marge de
+       recul que .entete un peu plus bas (3.25rem) plus un peu d'air sous le bouton. */
+    padding-block: 4.25rem 1.5rem;
+    padding-inline: 1.25rem;
+    border-radius: 0;
+    border-inline-end: 1px solid var(--bordure-douce);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    translate: -100% 0;
+    visibility: hidden;
+    box-shadow: 0.5rem 0 2rem rgb(0 0 0 / 0.35);
+    /* Légère transparence (panneau superposé seulement : ici recouvert par le rideau sombre déjà
+       assez opaque derrière, donc sans risque pour le contraste du texte) ; redevient pleine
+       opacité une fois posé en marge (>= 85rem, voir plus bas), où le panneau n'est plus un calque
+       mais un bloc normal du fond de page. */
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+  }
+  /* Le bouton dit déjà « Sommaire » : ne pas le répéter juste en dessous une fois le panneau ouvert.
+     Gardé pour le sans-JS (pas de bouton) et pour la version fixe en marge (>= 85rem, voir plus bas),
+     où rien d'autre n'identifie ce bloc. */
+  :root[data-sommaire-js] .sommaire h2 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root[data-sommaire-js] .sommaire[data-ouvert] { translate: 0 0; visibility: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-sommaire-js] .sommaire { transition: translate 0.2s ease, visibility 0s linear 0.2s; }
+    :root[data-sommaire-js] .sommaire[data-ouvert] { transition: translate 0.25s ease, visibility 0s linear 0s; }
+  }
+  .sommaire-rideau {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: rgb(0 0 0 / 0.5);
+  }
+  :root[data-sommaire-js] .sommaire[data-ouvert] ~ .sommaire-rideau { display: block; }
+
+  /* Assez large pour que la marge gauche de la colonne centrée tienne le sommaire sans la recouvrir :
+     posé là en continu (plus besoin de l'ouvrir). Seuil approximatif (dépend de --mesure, qu'un
+     @media ne peut pas lire). La formule elle-même donne un espacement exact (2,5rem) entre le bord
+     droit du panneau et le bord gauche de la colonne, quelle que soit la valeur de --mesure (les deux
+     utilisent le même terme « 50vw - mesure/2 ») — espacement élargi de 1,5 à 2,5rem suite à un
+     chevauchement constaté 2026-10-20 (trop juste). position: fixed + calc(50vw …) plutôt qu'une
+     colonne de grille : indépendant du flux, aucun calcul de centrage à deviner (cf. le débordement
+     des tableaux plus haut, pour la même raison). */
+  @media (min-width: 85rem) {
+    /* Posé en marge, sans bouton pour l'annoncer : le libellé redevient utile ici. */
+    :root[data-sommaire-js] .sommaire h2 { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; }
+    :root[data-sommaire-js] .sommaire {
+      inset-block-start: 2rem;
+      inset-block-end: 2rem;
+      inset-inline-start: calc(50vw - var(--mesure) / 2 - var(--sommaire-largeur) - 2.5rem);
+      inline-size: var(--sommaire-largeur);
+      max-block-size: none;
+      padding-block: 1.1rem;
+      translate: 0 0;
+      visibility: visible;
+      box-shadow: none;
+      border-inline-end: 0;
+      background: var(--surface);
+    }
+    .sommaire-rideau { display: none !important; }
+    .sommaire-bouton { display: none !important; }
+  }
+
+  .sommaire-bouton {
+    position: fixed;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    z-index: 31;
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    min-block-size: 2.75rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--texte-fort);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  :root[data-sommaire-js] .sommaire-bouton { display: inline-flex; }
+  .sommaire-bouton:hover { border-color: var(--violet); }
+  .sommaire-bouton svg { inline-size: 1.1em; block-size: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* Fenêtre très étroite : le bouton mord sur la colonne de lecture → icône seule (rond), libellé et
+     raccourci réapparaissent au survol, au focus clavier ou panneau ouvert. Le libellé reste dans
+     l'arbre d'accessibilité (masquage visuel, pas display:none). */
+  @media (max-width: 60.99rem) { /* mesuré : bouton déployé avec « Alt+S » (bord droit à 184 px) mord sur le texte jusqu'à ≈ 950 px */
+    :root[data-sommaire-js] .sommaire-bouton:not(:hover, :focus-visible, [aria-expanded="true"]) {
+      padding-inline: 0;
+      inline-size: 2.75rem;
+      justify-content: center;
+    }
+    :root[data-sommaire-js] .sommaire-bouton:not(:hover, :focus-visible, [aria-expanded="true"]) > :is(span, kbd) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Le bouton est en position fixe, rien ne réserve sa place dans le flux : sans cette marge, il
+     recouvre le titre (vécu 2026-10-20, mobile). Seulement tant qu'il est visible (< 85rem). */
+  @media (max-width: 84.99rem) {
+    :root[data-sommaire-js] .entete { padding-block-start: calc(clamp(3rem, 9vw, 6.5rem) + 3.25rem); }
+  }
+
+  .pied { border-block-start: 1px solid var(--bordure-douce); padding-block: 2rem 3rem; font-size: 0.875rem; color: var(--texte-attenue); }
+  .pied code { font-family: var(--police-code); font-size: 0.92em; color: var(--texte); }
+  .pied a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+
+  /* Icônes des normes respectées. Libellé toujours présent pour les lecteurs d'écran ; affiché au
+     survol ou au focus clavier, sans disparaître quand le pointeur le survole (WCAG 1.4.13), et
+     masquable avec Échap (voir page.js). Ancré sur la liste (pas sur chaque icône) pour ne jamais
+     dépasser de l'écran. */
+  .normes { position: relative; display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; padding: 0; margin-block-start: 0.75rem; }
+  .norme { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--bordure-douce); border-radius: 999px; color: var(--texte-attenue); cursor: default; }
+  .norme:hover, .norme:focus-visible { color: var(--texte-fort); border-color: var(--violet); }
+  .norme svg { inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .norme-libelle {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: calc(100% + 0.5rem);
+    inline-size: max-content;
+    max-inline-size: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--surface-2);
+    color: var(--texte-fort);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .norme:is(:hover, :focus-visible) .norme-libelle { opacity: 1; pointer-events: auto; }
+  :root[data-sans-infobulle] .norme-libelle { opacity: 0 !important; pointer-events: none !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .norme-libelle { transition: opacity 0.2s ease; }
+    .norme:is(:hover, :focus-visible) .norme-libelle { transition-duration: 0.25s; }
+  }
+
+  .progression {
+    position: fixed;
+    inset: 0 0 auto;
+    block-size: 3px;
+    background: var(--degrade);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 10;
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .progression { display: block; animation: progression linear both; animation-timeline: scroll(root); }
+  }
+  @keyframes progression { to { transform: scaleX(1); } }
+}
+
+@layer composants {
+  /* Semi-light (350) : choix de l'utilisateur, plus fin sur fond sombre ; chapô et interface restent en 400 */
+  .prose { font-weight: 350; text-wrap: pretty; hanging-punctuation: first; }
+  .prose > * + * { margin-block-start: 1.15em; }
+  /* Espacement entre deux paragraphes >= 1,5 x l'interligne (1,72 -> 2,6em), WCAG AAA 1.4.8 : ne
+     concerne que des paragraphes consécutifs (pas ceux voisins d'une liste, d'un tableau, etc.). */
+  .prose p + p { margin-block-start: 2.6em; }
+  /* Paragraphe réduit à un texte en gras (« **Discord** » suivi d'une liste) : c'est un intertitre.
+     Même espace qu'un titre de niveau 5 au-dessus, collé à son contenu en dessous — quel que soit
+     l'élément qui le précède. */
+  .prose p.intertitre { margin-block-start: 1.6rem; }
+  .prose p.intertitre + * { margin-block-start: 0.5em; }
+  .prose :is(h2, h3, h4, h5, h6) + p.intertitre { margin-block-start: 0.75em; }
+
+  .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+    position: relative;
+    font-family: var(--police-sous-titre);
+    color: var(--texte-fort);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    scroll-margin-block-start: var(--haut-fixe);
+  }
+  .prose h2 {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+    font-weight: 700;
+    margin-block-start: 4.2rem;
+  }
+  .prose > h2:first-child { margin-block-start: 0; }
+  .prose h2::before {
+    content: "";
+    display: block;
+    inline-size: 2.25rem;
+    block-size: 3px;
+    border-radius: 3px;
+    background: var(--degrade);
+    margin-block-end: 0.9rem;
+  }
+  /* Couleurs des titres tirées de la palette du thème (celles du dégradé du h1) : h2 violet, h3 cyan */
+  .prose h2 { color: var(--violet); }
+  .prose h3 { font-size: 1.28em; font-weight: 650; margin-block-start: 2.2rem; color: var(--cyan); }
+  /* h4 en police du texte (sans serif) : se distingue du h3 (serif, plus grand) au premier coup d'œil */
+  .prose h4 { font-family: var(--police); font-size: 1.02em; font-weight: 600; margin-block-start: 1.8rem; }
+  .prose :is(h5, h6) { font-size: 1em; font-weight: 650; margin-block-start: 1.6rem; color: var(--texte); }
+  .prose :is(h2, h3, h4, h5, h6) + * { margin-block-start: 0.75em; }
+
+  kbd {
+    font-family: var(--police-code);
+    font-size: 0.72em;
+    font-weight: 500;
+    padding: 0.1em 0.45em;
+    border: 1px solid var(--bordure);
+    border-radius: 0.3rem;
+    color: var(--texte-attenue);
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .sommaire-bouton kbd { margin-inline-start: 0.15rem; }
+
+  .icone-marque {
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    display: inline-block;
+    vertical-align: -0.1em;
+    fill: currentColor;
+  }
+
+  .ancre {
+    margin-inline-start: 0.45em;
+    color: var(--texte-attenue);
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0;
+  }
+  :is(h2, h3, h4, h5, h6):hover .ancre, .ancre:focus-visible { opacity: 1; }
+  .ancre:hover { color: var(--cyan); }
+  @media (hover: none) { .ancre { opacity: 0.95; } }
+
+  .prose strong { color: var(--texte-fort); font-weight: 400; }
+  .prose em { color: inherit; }
+
+  .prose :is(ul, ol) { padding-inline-start: 1.4em; }
+  .prose li + li, .prose li > :is(ul, ol) { margin-block-start: 0.45em; }
+  .prose li > p + p { margin-block-start: 1.5lh; }
+  .prose ul > li::marker { color: var(--violet); }
+  .prose ol > li::marker { color: var(--cyan); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .prose li:has(> input[type="checkbox"]) { list-style: none; margin-inline-start: -1.4em; }
+  .prose input[type="checkbox"] { accent-color: var(--violet); margin-inline-end: 0.5em; vertical-align: -0.1em; }
+
+  .prose a.externe::after, .prose a.externe .mot-fin::after {
+    content: "↗";
+    content: "↗" / "";
+    display: inline-block;
+    margin-inline-start: 0.12em;
+    font-size: 0.78em;
+    text-decoration: none;
+    color: var(--texte-attenue);
+  }
+  /* Lien dont le dernier mot est enveloppé (.mot-fin) : la flèche s'y accroche et ne peut pas passer seule à la
+     ligne. Même idée pour le logo d'une marque (.icone-mot : logo + espace fine + premier mot). */
+  .prose a.externe.avec-fin::after { content: none; }
+  .mot-fin, .icone-mot { white-space: nowrap; }
+  .icone-mot .gloss-bulle { white-space: normal; }
+
+  .prose blockquote {
+    padding: 0.9rem 1.25rem;
+    border-inline-start: 3px solid var(--violet);
+    background: var(--surface);
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+    color: #c9ccdb;
+  }
+  .prose blockquote > * + * { margin-block-start: 0.7em; }
+  .prose blockquote > p + p { margin-block-start: 1.5lh; }
+
+  .alerte {
+    --teinte: var(--cyan);
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--teinte) 30%, transparent);
+    border-inline-start: 3px solid var(--teinte);
+    border-radius: var(--rayon-petit) var(--rayon) var(--rayon) var(--rayon-petit);
+    background: color-mix(in srgb, var(--teinte) 7%, var(--fond));
+  }
+  .alerte > * + * { margin-block-start: 0.6em; }
+  .alerte > p:not(.alerte-titre) + p { margin-block-start: 1.5lh; }
+  .alerte-titre { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--teinte); }
+  .alerte-icone { inline-size: 1.15em; block-size: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .alerte-tip { --teinte: var(--vert); }
+  .alerte-important { --teinte: var(--violet); }
+  .alerte-warning { --teinte: var(--ambre); }
+  .alerte-caution { --teinte: #ff9a9a; }
+
+  .prose hr { border: 0; block-size: 1px; background: linear-gradient(90deg, transparent, var(--bordure), transparent); margin-block: 2.5rem; }
+
+  .prose img { border-radius: var(--rayon-petit); }
+  .prose p > img:only-child { margin-inline: auto; }
+
+  /* Débordement contrôlé, aligné à gauche sur le texte (jamais vers la gauche : un débordement
+     centré mordait côté gauche jusque dans la marge du sommaire, vécu 2026-10-20). Tableaux et blocs
+     de code peuvent dépasser --mesure jusqu'à --mesure-large, sans jamais dépasser la marge droite
+     de la page : max-width = distance entre le bord gauche de la colonne de texte (50vw - mesure/2)
+     et le bord droit de la zone de contenu (100vw - marge). Pur CSS (min(), calc()), recalculé par
+     le navigateur à chaque redimensionnement — pas de mesure figée par convertir.mjs. Fiable depuis
+     que le sommaire n'est plus une colonne de la grille (ci-dessus) : plus de centrage asymétrique à
+     deviner, la formule n'a plus qu'à connaître --mesure, --mesure-large et --marge, tous fixes. */
+  .prose > :is(.tableau, .code) {
+    /* fit-content (mot-clé nu, pas la forme fonction fit-content(<cap>) : pas supportée pour
+       inline-size/width hors grille sur ce moteur, vérifié — CSS.supports la rejette) + un plafond en
+       max-inline-size : le bloc ne prend que la largeur dont son contenu a besoin, jusqu'à ce
+       plafond — un tableau compact reste compact, seul un tableau dense déborde réellement jusque là.
+       Avant, inline-size fixait TOUJOURS la largeur au plafond, donc le navigateur (table-layout:
+       auto) devait répartir cet espace entre les colonnes même sans besoin, gonflant au passage toute
+       colonne à l'en-tête long (vécu 2026-10-20). min-inline-size : jamais plus étroit que la colonne
+       de texte (--mesure), pour qu'un petit tableau ne paraisse pas incongru, plus étroit que la
+       prose qui l'entoure. */
+    min-inline-size: min(var(--mesure), 100%);
+    /* Plafond : du bord gauche réel de la colonne (max(marge, 50vw - mesure/2), donc la marge quand la fenêtre
+       est plus étroite que --mesure) jusqu'à la marge droite de la page. */
+    max-inline-size: min(var(--mesure-large), calc(100vw - var(--marge) - max(var(--marge), 50vw - var(--mesure) / 2)));
+    inline-size: fit-content;
+  }
+
+  /* Section « Sources » : une puce = un lien sur une seule ligne, quitte à dépasser la colonne de texte (même
+     plafond que les tableaux). Texte de lien de 80 caractères au plus (convertir.mjs le signale) : assez large dès
+     70 em de fenêtre ; en deçà, retour à la ligne normal plutôt qu'un débordement de la page. */
+  @media (min-width: 70em) {
+    .prose > ul.sources {
+      min-inline-size: min(var(--mesure), 100%);
+      max-inline-size: min(var(--mesure-large), calc(100vw - var(--marge) - max(var(--marge), 50vw - var(--mesure) / 2)));
+      inline-size: fit-content;
+    }
+    .prose > ul.sources li { white-space: nowrap; }
+  }
+
+  /* position: relative : les textes réservés aux lecteurs d'écran (.visuellement-cache, en absolu) restent dans le
+     tableau défilant au lieu de prolonger la page vers la droite (débordement horizontal à 375 px, mesuré). */
+  .tableau {
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid var(--bordure-douce);
+    border-radius: var(--rayon);
+    background: var(--surface);
+  }
+  /* Pas d'inline-size: 100% ici : une largeur en % empêche le navigateur d'utiliser la taille de
+     contenu réelle de la table (max-content) pour calculer le fit-content du conteneur .tableau
+     ci-dessus — toutes les tables retombaient alors sur le plancher --mesure, qu'elles en aient
+     besoin ou non (vécu 2026-10-20). Laissée libre, la table dicte sa propre largeur ; min-inline-size
+     évite seulement qu'elle s'écrase sous celle du conteneur si son contenu est plus étroit. */
+  .tableau table { min-inline-size: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .tableau th, .tableau td { padding: 0.65rem 1rem; text-align: start; vertical-align: top; }
+  .tableau thead th { background: var(--surface-2); color: var(--texte-fort); font-weight: 650; white-space: nowrap; }
+  .tableau tbody tr + tr { border-block-start: 1px solid var(--bordure-douce); }
+  .tableau tbody tr:hover { background: rgb(255 255 255 / 0.025); }
+  .tableau :is(th, td).aligne-center { text-align: center; }
+  .tableau :is(th, td).aligne-right { text-align: end; }
+
+  /* Notes de cellules trop longues (voir --lignes-cellule dans convertir.mjs) */
+  .note-marque { color: var(--violet); font-weight: 650; text-decoration: none; }
+  .note-marque:hover, .note-marque:focus-visible { color: var(--cyan); }
+  .notes-tableau { margin-block-start: 0.6rem; display: grid; gap: 0.35rem; }
+  .prose .notes-tableau { list-style: none; padding: 0; }
+  .prose .notes-tableau li + li { margin-block-start: 0; }
+  .notes-tableau li { font-size: 0.92em; color: var(--texte-attenue); }
+  .notes-tableau em { color: var(--texte); font-style: italic; }
+
+  /* Lien d'évitement : tombe du haut du viewport, centré sur la colonne de texte, à la même distance
+     du bord haut que le bouton « Sommaire » (1rem). Chute rapide puis ralentie sur le dernier dixième
+     du trajet. Caché au-dessus du viewport tant qu'il n'a pas le focus (reste focusable). */
+  /* Glossaire : termes liés à leur première occurrence (trait pointillé, hérite la couleur du texte pour
+     ne pas être confondus avec un lien externe) et liste de définitions avec lien de retour. */
+  .gloss { color: inherit; text-decoration-style: dotted; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.26em; }
+  .gloss:hover { color: var(--lien-survol); text-decoration-color: currentColor; }
+  /* Infobulle de la définition, en plus du lien vers le glossaire (qui reste le chemin accessible au
+     tactile et sans survol). Positionnée par page.js en position fixe (ne dépasse jamais d'un tableau
+     défilant ni de l'écran). Masquée aux lecteurs d'écran (aria-hidden) : la définition leur est donnée
+     par aria-describedby sur le lien. WCAG 1.4.13 respecté : survolable (un pont invisible de 1,5 rem
+     comble l'écart avec le mot, le pointeur peut y passer sans la fermer), masquable avec Échap,
+     persistante. Confort : la boîte visible est décalée du mot, donc le pointeur posé sur le mot ne la
+     recouvre pas. Largeur : s'étend jusqu'à 34 rem (~80 caractères, AAA 1.4.8) ou jusqu'à la marge
+     droite si elle est plus proche (page.js), avant de passer à la ligne. */
+  .gloss-bulle {
+    display: block;
+    position: fixed;
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.4;
+    pointer-events: none;
+    z-index: 40;
+    inline-size: max-content;
+    max-inline-size: min(34rem, calc(100vw - 1rem));
+    padding: 0.6rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--violet) 65%, var(--surface-2));
+    border-radius: var(--rayon);
+    background: var(--surface-2);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 0.5);
+    color: var(--texte-fort);
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: start;
+    text-decoration: none;
+    white-space: normal; /* le mot (.gloss-mot) est en nowrap : sans ça le texte ne passe jamais à la ligne et déborde */
+    text-wrap: pretty;
+  }
+  /* Pont invisible entre le mot et la boîte (même hauteur que l'écart posé par page.js) : le pointeur
+     peut le traverser sans fermer l'infobulle. */
+  .gloss-bulle::before { content: ""; position: absolute; inset-inline: 0; block-size: 1.5rem; }
+  .gloss-bulle[data-cote="bas"]::before { inset-block-start: -1.5rem; }
+  .gloss-bulle[data-cote="haut"]::before { inset-block-end: -1.5rem; }
+  :root[data-sans-infobulle] .gloss-bulle { display: none !important; }
+  /* Apparition / disparition : fondu et zoom depuis le mot (départ lent, arrivée vive), ~0,3 s dans les
+     deux sens. page.js pose visibility:visible à l'ouverture et la retire à la fermeture ; la visibilité
+     bascule après le fondu à la fermeture (délai) pour que l'effet inverse soit visible. Sans animation
+     si l'utilisateur préfère moins de mouvement. */
+  .gloss-bulle { transition: opacity 0.2s cubic-bezier(0.6, 0, 0.2, 1), scale 0.2s cubic-bezier(0.6, 0, 0.2, 1), visibility 0s linear 0.2s; }
+  .gloss-bulle[style*="visible"] { opacity: 1; scale: 1; pointer-events: auto; transition-duration: 0.3s, 0.3s, 0s; transition-delay: 0s; }
+  .gloss-bulle[data-cote="bas"] { transform-origin: top left; }
+  .gloss-bulle[data-cote="haut"] { transform-origin: bottom left; }
+  @media (prefers-reduced-motion: reduce) { .gloss-bulle { transition: none; } }
+  :is(.glossaire, .prose dl) dt { margin-block-start: 1.1em; font-weight: 650; color: var(--texte-fort); }
+  :is(.glossaire, .prose dl) dt:first-child { margin-block-start: 0; }
+  :is(.glossaire, .prose dl) dd { margin-inline-start: 0; margin-block-start: 0.2em; }
+
+  /* Surlignage ==x==, indices/exposants, notes de bas de page [^1]. Surlignage : #f4e9b8 sur #3d3300 = 10,3:1. */
+  .prose mark { background: #3d3300; color: #f4e9b8; padding-inline: 0.2em; border-radius: 0.2em; }
+  .prose :is(sub, sup) { line-height: 0; }
+  /* Formules (MathML rendu à la génération) : héritent la couleur du texte ; la formule en bloc défile si trop large. */
+  .prose math { font-size: 1.1em; }
+  .prose .formule { margin-block: 1.4rem; overflow-x: auto; padding-block: 0.4rem; }
+  .prose .formule:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .note-ref a { color: var(--violet); font-weight: 650; text-decoration: underline; padding-inline: 0.1em; }
+  .note-ref a:hover, .note-ref a:focus-visible { color: var(--cyan); }
+  .notes-bas { margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--bordure-douce); }
+  .notes-bas li { font-size: 0.92em; color: var(--texte-attenue); }
+  .note-retour { margin-inline-start: 0.3em; text-decoration: underline; color: var(--violet); }
+  .note-retour:hover, .note-retour:focus-visible { color: var(--cyan); }
+  .gloss-retour { margin-inline-start: 0.4em; text-decoration: none; }
+  .gloss-retour:hover { text-decoration: underline; }
+
+  .evitement {
+    position: fixed;
+    inset-block-start: 1rem;
+    inset-inline-start: 50%;
+    translate: -50% -300%;
+    z-index: 32;
+    padding: 0.5rem 0.9rem;
+    min-block-size: 2.75rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--texte-fort);
+    font-size: 0.85rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+  }
+  .evitement:hover { border-color: var(--violet); }
+  .evitement:focus { translate: -50% 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .evitement:focus { animation: chute 0.4s both; }
+  }
+  @keyframes chute {
+    0% { translate: -50% -300%; animation-timing-function: cubic-bezier(0.3, 0.6, 0.8, 0.9); }
+    60% { translate: -50% -30%; animation-timing-function: cubic-bezier(0.2, 0.9, 0.4, 1); }
+    100% { translate: -50% 0; }
+  }
+  /* Colonne étroite (téléphone) : le lien centré chevauche le bouton « Sommaire » ; le bouton descend
+     alors sous lui tant que le lien a le focus. */
+  @media (max-width: 34rem) {
+    :root[data-sommaire-js]:has(.evitement:focus) .sommaire-bouton { inset-block-start: 4rem; }
+  }
+}
+
+@layer code {
+  :not(pre) > code {
+    font-family: var(--police-code);
+    font-size: 0.87em;
+    padding: 0.1em 0.32em;
+    border-radius: 0.3rem;
+    background: var(--code-inline-fond);
+    color: var(--code-inline);
+    box-shadow: inset 0 0 0 1px rgb(255 180 110 / 0.13);
+    font-variant-ligatures: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  a > code { color: inherit; }
+
+  .code {
+    border: 1px solid var(--bordure-douce);
+    border-radius: var(--rayon);
+    background: var(--code-fond);
+    overflow: hidden;
+  }
+  .code-tete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0.5rem 0.35rem 1rem;
+    border-block-end: 1px solid var(--bordure-douce);
+    background: var(--surface);
+  }
+  .code-langue svg { inline-size: 1.1em; block-size: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .code-langue { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-attenue); }
+  /* Métadonnées d'un bloc : système (icône + libellé) et nom de fichier, à côté du langage ou des onglets,
+     chacun séparé par un filet. En largeur étroite, le libellé d'un système à icône se masque (reste lu). */
+  .code-gauche { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.75rem; min-inline-size: 0; }
+  .code-meta, .code-meta-actif { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 0; min-inline-size: 0; }
+  .code-meta-actif { flex: 1; }
+  .code-meta-actif[hidden] { display: none; }
+  /* Filet entre les onglets et le langage de l'onglet actif. */
+  .code-meta-actif > .code-langue { padding-inline-start: 0.75rem; border-inline-start: 1px solid var(--bordure); }
+  .code-meta-actif > .code-meta { margin-inline-start: 0.75rem; }
+  .code-systeme, .code-titre { display: inline-flex; align-items: center; gap: 0.4rem; padding-inline-start: 0.75rem; border-inline-start: 1px solid var(--bordure); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: var(--texte-attenue); }
+  .code-meta > :nth-child(n + 2) { margin-inline-start: 0.75rem; }
+  .code-titre { font-family: var(--police-code); font-size: 0.78rem; overflow-wrap: anywhere; }
+  .code-systeme svg.icone-systeme { inline-size: 1.05em; block-size: 1.05em; flex: none; fill: currentColor; stroke: none; }
+  .code-systeme svg.icone-systeme.trait { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .code-systemes-liste { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .code-systemes-liste svg.icone-systeme { margin-inline: 0.1rem; }
+  @media (max-width: 30rem) {
+    .code-systeme.avec-icone .code-systeme-texte { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  /* Ligne mise en valeur ({2,5-7} dans l'info string) : fond teinté + liseré, sans atténuer les autres lignes. */
+  .ligne-vive { display: inline-block; min-inline-size: calc(100% + 2.3rem); margin-inline: -1.15rem; padding-inline: 1.15rem; background: rgb(111 211 242 / 0.12); box-shadow: inset 3px 0 0 var(--cyan); }
+  .copier {
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texte-attenue);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+  .copier { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; }
+  .copier svg { inline-size: 1em; block-size: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .copier[data-etat="ok"] svg { display: none; }
+  .copier:hover { color: var(--texte-fort); border-color: var(--violet); background: var(--surface-2); }
+  .copier[data-etat="ok"] { color: var(--vert); border-color: currentColor; }
+
+  /* Onglets d'un bloc de code (un langage / interpréteur par onglet). Sans JS : tous les panneaux affichés l'un
+     sous l'autre, chacun précédé de son titre ; avec JS (data-onglets-js sur <html>) : onglets. */
+  .onglets { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .onglet {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    min-block-size: 2.75rem; padding: 0.2rem 0.9rem;
+    border: 1px solid transparent; border-radius: 999px;
+    background: none; color: var(--texte-attenue);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer;
+  }
+  .onglet svg { inline-size: 1.1em; block-size: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .onglet:hover { color: var(--texte-fort); }
+  .onglet[aria-selected="true"] { color: var(--texte-fort); background: var(--surface-2); border-color: var(--bordure); box-shadow: inset 0 -2px 0 var(--cyan); }
+  .onglet-titre { display: flex; align-items: center; gap: 0.45rem; margin: 0; padding: 0.5rem 1.15rem; border-block-end: 1px solid var(--bordure-douce); background: var(--surface); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-attenue); }
+  .onglet-titre svg { inline-size: 1.1em; block-size: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .onglet-panneau + .onglet-panneau { border-block-start: 1px solid var(--bordure-douce); }
+  :root[data-onglets-js] .onglet-titre { display: none; }
+  :root:not([data-onglets-js]) .code-onglets > .code-tete { display: none; }
+
+  .code pre {
+    margin: 0;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    font-family: var(--police-code);
+    font-size: 0.88em;
+    line-height: 1.65;
+    tab-size: 2;
+    color: #dfe2ee;
+    font-variant-ligatures: none;
+  }
+  /* Le <code> imbriqué reprend la police et la taille du <pre> : sans cela, la feuille UA lui impose le
+     générique « monospace » (pile --police-code ignorée, taille réduite par le navigateur). */
+  .code pre code { font-family: inherit; font-size: inherit; }
+  .code pre:focus-visible { outline-offset: -2px; border-radius: 0; }
+
+  /* Coloration highlight.js : chaque teinte >= 7:1 sur --code-fond, commentaires >= 5,5:1 */
+  .hljs-comment, .hljs-quote { color: #aeb2c4; font-style: italic; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #c3b1ff; }
+  .hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-tag { color: #9fe3b4; }
+  .hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link { color: #ffc98a; }
+  .hljs-title, .hljs-title.function_, .hljs-section { color: #8fc2ff; }
+  .hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-meta { color: #79d8f2; }
+  .hljs-attr, .hljs-attribute, .hljs-name, .hljs-selector-class, .hljs-selector-id { color: #ffabd6; }
+  .hljs-variable, .hljs-template-variable, .hljs-params, .hljs-property { color: #f5c595; }
+  .hljs-deletion { color: #ffa3a3; }
+  /* Shell (posés par colorerCommandes, pas par highlight.js) : programme appelé, et options -x / --xxx. */
+  .hljs-commande { color: #a8d0ff; font-weight: 600; } /* Lc 75 sur --code-fond */
+  .hljs-option { color: #e6cb94; } /* Lc 76 */
+  .hljs-emphasis { font-style: italic; }
+  .hljs-strong { font-weight: 700; }
+}
+
+@layer utilitaires {
+  .visuellement-cache {
+    position: absolute !important;
+    inline-size: 1px; block-size: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (forced-colors: active) {
+    .entete h1 { color: CanvasText; background: none; }
+    .progression, .prose h2::before { display: none; }
+    .sommaire a[aria-current] { border-inline-start-color: Highlight; }
+  }
+
+  @media print {
+    :root { --fond: #fff; --texte: #1a1a1a; --texte-fort: #000; --texte-attenue: #444; --lien: #0645ad; --code-fond: #f6f6f8; --code-inline-fond: #eee; --code-inline: #6b2c00; --surface: #f6f6f8; --surface-2: #ececf0; --bordure: #ccc; --bordure-douce: #ddd; color-scheme: light; }
+    body { background: #fff; font-size: 11pt; }
+    .entete h1 { color: #000; background: none; }
+    .sommaire, .progression, .copier, .ancre, .evitement, .gloss-bulle, .onglets { display: none !important; }
+    :root[data-onglets-js] .onglet-panneau[hidden] { display: block !important; }
+    :root[data-onglets-js] .onglet-titre { display: flex !important; }
+    .grille { grid-template-columns: 1fr !important; }
+    .prose > :is(.tableau, .code) { width: auto; max-width: 100%; inline-size: auto; }
+  .code pre { white-space: pre-wrap; color: #1a1a1a; }
+    .prose a.externe::after, .prose a.externe.avec-fin::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+    .prose a.externe .mot-fin::after { content: none; }
+    .prose :is(h2, h3) { break-after: avoid; }
+    .code, .tableau, .alerte { break-inside: avoid; }
+  }
+}
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="progression" aria-hidden="true"></div>
+<header class="entete">
+<div class="aurore" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grille">
+<div class="entete-texte">
+
+<h1>Les clés de la palette Vanilla</h1>
+<div class="chapo">
+<p>La palette Vanilla est la palette par défaut de TiddlyWiki. Ses 143 clés nomment toutes les couleurs que lisent le cœur et le thème Vanilla. Cette page les range par zone de l’interface, avec leur rôle et leur valeur, puis explique comment le cœur s’en sert et ce que cela impose aux thèmes de ce dépôt. Les faits viennent du clone de TiddlyWiki&nbsp;5.4.1 (<code>C:\projects\_clones\tiddlywiki5--tiddlywiki</code>, révision <code>d6613220f</code>) ; le fichier source est cité à chaque fois.</p>
+</div>
+
+</div>
+</div>
+</header>
+<div class="grille corps">
+<nav class="sommaire" aria-labelledby="sommaire-titre">
+<h2 id="sommaire-titre">Sommaire</h2>
+<ol><li><a href="#palette-et-thème-deux-choses-distinctes">Palette et thème&nbsp;: deux choses distinctes</a></li><li><a href="#comment-le-cœur-lit-une-couleur">Comment le cœur lit une couleur</a></li><li><a href="#la-règle-pour-les-thèmes-de-ce-dépôt">La règle pour les thèmes de ce dépôt</a></li><li><a href="#les-clés-zone-par-zone">Les clés, zone par zone</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Les clés, zone par zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#les-couleurs-de-base">Les couleurs de base</a></li><li><a href="#le-tiddler">Le tiddler</a></li><li><a href="#léditeur">L'éditeur</a></li><li><a href="#la-barre-latérale">La barre latérale</a></li><li><a href="#les-onglets-hors-de-la-barre-latérale">Les onglets hors de la barre latérale</a></li><li><a href="#les-icônes-des-barres-doutils">Les icônes des barres d'outils</a></li><li><a href="#les-liens-externes">Les liens externes</a></li><li><a href="#le-code-et-les-citations">Le code et les citations</a></li><li><a href="#les-tableaux-et-les-tags">Les tableaux et les tags</a></li><li><a href="#les-boutons-menus-et-champs">Les boutons, menus et champs</a></li><li><a href="#les-messages-et-les-fenêtres">Les messages et les fenêtres</a></li><li><a href="#le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l'état et le surlignage</a></li><li><a href="#la-comparaison-de-textes">La comparaison de textes</a></li><li><a href="#la-documentation-et-les-scénarios-de-test">La documentation et les scénarios de test</a></li><li><a href="#les-clés-que-le-thème-vanilla-ne-lit-pas">Les clés que le thème Vanilla ne lit pas</a></li></ol></details></li><li><a href="#le-contraste-des-couleurs-de-vanilla">Le contraste des couleurs de Vanilla</a></li><li><a href="#les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs</a></li><li><a href="#glossaire">Glossaire</a></li><li><a href="#sources-consultées">Sources consultées</a></li></ol>
+</nav>
+<main id="contenu" tabindex="-1">
+<article class="prose">
+<h2 id="palette-et-thème-deux-choses-distinctes">Palette et thème&nbsp;: deux choses distinctes<a class="ancre" href="#palette-et-thème-deux-choses-distinctes"><span class="visuellement-cache">Lien vers la section « Palette et thème&nbsp;: deux choses distinctes »</span><span aria-hidden="true">#</span></a></h2>
+<p>Le mot « Vanilla » désigne 2 objets différents, qu’on peut changer l’un sans l’autre&nbsp;:</p>
+<ul>
+<li><strong>la <span class="gloss-mot"><a class="gloss" href="#glossaire-palette" id="glossaire-ref-palette" aria-describedby="glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-palette" aria-hidden="true">Un ensemble de couleurs nommées, choisi à part du thème. On peut changer de palette sans changer de thème.</span></span> Vanilla</strong> (<code>core/palettes/Vanilla.tid</code>) ne contient que des noms et des couleurs, par exemple <code>tag-background: #eecc66</code>&nbsp;;</li>
+<li><strong>le thème Vanilla</strong> (<code>themes/tiddlywiki/vanilla/base.tid</code>) contient les feuilles de style, qui disent où chaque couleur s’applique, par exemple <code>.tc-tag-label { background: &lt;&lt;colour tag-background&gt;&gt; }</code>.</li>
+</ul>
+<p>Le thème Vanilla lit 124 des 143 clés et aucune <span class="gloss-mot"><a class="gloss" href="#glossaire-cle" id="glossaire-ref-cle" aria-describedby="glossaire-bulle-cle">clé<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-cle" aria-hidden="true">Le nom d’une couleur dans une palette, comme <code>tag-background</code>. Les feuilles de style demandent une couleur par sa clé.</span></span> extérieure à la palette. Les 19 autres servent ailleurs&nbsp;: au plugin Markdown, au thème Snow White et, pour les 16 clés <code>wikilist-…</code>, probablement à la liste des wikis de TiddlyDesktop, absente du clone.</p>
+<h2 id="comment-le-cœur-lit-une-couleur">Comment le cœur lit une couleur<a class="ancre" href="#comment-le-cœur-lit-une-couleur"><span class="visuellement-cache">Lien vers la section « Comment le cœur lit une couleur »</span><span aria-hidden="true">#</span></a></h2>
+<p>Une feuille de style obtient une couleur de 2 façons.</p>
+<p><strong>La macro <code>colour</code></strong> (<code>core/wiki/macros/CSS.tid</code>) cherche la clé dans la palette active, désignée par <code>$:/palette</code>. Si la clé y manque, elle prend la valeur de la palette Vanilla, puis celle du tiddler <code>$:/config/DefaultColourMappings/&lt;clé&gt;</code>. Le <span class="gloss-mot"><a class="gloss" href="#glossaire-c-ur" id="glossaire-ref-c-ur" aria-describedby="glossaire-bulle-c-ur">cœur<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-c-ur" aria-hidden="true">La partie de TiddlyWiki toujours présente, quel que soit le thème ou les plugins (dossier <code>core</code> des sources).</span></span> ne livre aucun de ces tiddlers.</p>
+<p><strong>Les variables CSS <code>--tpc-&lt;clé&gt;</code></strong> viennent de la feuille <code>$:/core/stylesheets/custom-properties</code> (<code>core/stylesheets/custom-properties.tid</code>, depuis la version&nbsp;5.4.0). Elle crée une variable pour chaque <strong>nom</strong> de clé de la palette Vanilla, avec la <strong>valeur</strong> de la palette active, obtenue par la macro <code>colour</code> et donc avec le même <span class="gloss-mot"><a class="gloss" href="#glossaire-repli" id="glossaire-ref-repli" aria-describedby="glossaire-bulle-repli">repli<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-repli" aria-hidden="true">La valeur utilisée quand la valeur voulue manque.</span></span>. Une clé absente de la palette Vanilla n’a pas de variable, même si la palette active la définit.</p>
+<h2 id="la-règle-pour-les-thèmes-de-ce-dépôt">La règle pour les thèmes de ce dépôt<a class="ancre" href="#la-règle-pour-les-thèmes-de-ce-dépôt"><span class="visuellement-cache">Lien vers la section « La règle pour les thèmes de ce dépôt »</span><span aria-hidden="true">#</span></a></h2>
+<p>Un thème de TW-Themes doit fonctionner avec n’importe quelle palette, et toute couleur doit retomber sur Vanilla&nbsp;:</p>
+<ol>
+<li>Les feuilles ne lisent que les clés de la palette Vanilla, par <code>var(--tpc-&lt;clé&gt;)</code>. Aucune couleur n’est écrite en dur.</li>
+<li>Une nuance de plus se calcule à partir de ces clés, avec <code>color-mix()</code>, plutôt que d’ajouter une clé.</li>
+<li>Une clé propre au thème (<code>nk-…</code>) n’est créée que si aucune clé de Vanilla ne convient. Elle a toujours un repli, dans le fichier <code>palettes/fallbacks.tid</code> du thème, et le thème crée lui-même sa variable <code>--tpc-nk-…</code>, puisque le cœur ne le fait pas.</li>
+<li>Ce repli vise de préférence une clé de Vanilla (<code>var(--tpc-primary)</code>, ou un mélange par <code>color-mix()</code>) plutôt qu’une couleur fixe&nbsp;: la couleur suit alors la palette active, claire ou sombre.</li>
+<li>Les palettes d’un thème ne portent que les clés de Vanilla.</li>
+</ol>
+<p>Folio applique déjà les points 1, 2, 3 et 5. Ses 13 replis actuels sont des couleurs fixes&nbsp;: 12 couleurs de coloration du code (<code>nk-hljs-…</code>) et l’ombre du titre du site.</p>
+<h2 id="les-clés-zone-par-zone">Les clés, zone par zone<a class="ancre" href="#les-clés-zone-par-zone"><span class="visuellement-cache">Lien vers la section « Les clés, zone par zone »</span><span aria-hidden="true">#</span></a></h2>
+<p>Dans les tableaux, « → clé » signifie que la valeur reprend celle d’une autre clé&nbsp;; « (vide) » signifie qu’il n’y a pas de valeur, et la règle CSS est alors ignorée&nbsp;: le navigateur garde son rendu par défaut. Les rôles viennent de la documentation officielle (<code>languages/fr-FR/Docs/PaletteColours.multids</code>), corrigée d’après <code>base.tid</code>&nbsp;: les clés <code>tiddler-title-foreground</code> et <code>tiddler-subtitle-foreground</code> visent le tiddler et non le wiki, et les clés <code>toolbar-…-button</code> colorent les icônes des barres d’outils, pas celles de la barre latérale.</p>
+<h3 id="les-couleurs-de-base">Les couleurs de base<a class="ancre" href="#les-couleurs-de-base"><span class="visuellement-cache">Lien vers la section « Les couleurs de base »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-1">
+<table data-tableau="1">
+<caption id="tableau-titre-1" class="visuellement-cache">Les couleurs de base</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>background</code></td>
+<td data-cell="0-1">fond général</td>
+<td data-cell="0-2"><code>#ffffff</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>foreground</code></td>
+<td data-cell="1-1">texte principal</td>
+<td data-cell="1-2"><code>#333333</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>muted-foreground</code></td>
+<td data-cell="2-1">texte atténué</td>
+<td data-cell="2-2"><code>#bbbbbb</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>very-muted-foreground</code></td>
+<td data-cell="3-1">texte très atténué</td>
+<td data-cell="3-2"><code>#888888</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>primary</code></td>
+<td data-cell="4-1">couleur d'accent : liens, focus, éléments actifs</td>
+<td data-cell="4-2"><code>#5778d8</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>page-background</code></td>
+<td data-cell="5-1">fond de la page, derrière les tiddlers</td>
+<td data-cell="5-2"><code>#f4f4f4</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>selection-background</code></td>
+<td data-cell="6-1">fond du texte sélectionné</td>
+<td data-cell="6-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>selection-foreground</code></td>
+<td data-cell="7-1">texte sélectionné</td>
+<td data-cell="7-2">(vide)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="le-tiddler">Le tiddler<a class="ancre" href="#le-tiddler"><span class="visuellement-cache">Lien vers la section « Le tiddler »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-2">
+<table data-tableau="2">
+<caption id="tableau-titre-2" class="visuellement-cache">Le tiddler</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>tiddler-background</code></td>
+<td data-cell="0-1">fond du tiddler</td>
+<td data-cell="0-2">→ <code>background</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>tiddler-border</code></td>
+<td data-cell="1-1">bordure du tiddler</td>
+<td data-cell="1-2">→ <code>background</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>tiddler-title-foreground</code></td>
+<td data-cell="2-1">titre du tiddler</td>
+<td data-cell="2-2"><code>#182955</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>tiddler-subtitle-foreground</code></td>
+<td data-cell="3-1">sous-titre : auteur et date</td>
+<td data-cell="3-2"><code>#c0c0c0</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>tiddler-controls-foreground</code></td>
+<td data-cell="4-1">icônes de la barre du tiddler</td>
+<td data-cell="4-2"><code>#cccccc</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>tiddler-controls-foreground-hover</code></td>
+<td data-cell="5-1">ces icônes au survol</td>
+<td data-cell="5-2"><code>#888888</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>tiddler-controls-foreground-selected</code></td>
+<td data-cell="6-1">icône active de cette barre</td>
+<td data-cell="6-2"><code>#444444</code></td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>tiddler-link-foreground</code></td>
+<td data-cell="7-1">lien vers un tiddler</td>
+<td data-cell="7-2">→ <code>primary</code></td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>tiddler-link-background</code></td>
+<td data-cell="8-1">fond d'un lien vers un tiddler</td>
+<td data-cell="8-2">→ <code>background</code></td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>tiddler-info-background</code></td>
+<td data-cell="9-1">fond du panneau Info</td>
+<td data-cell="9-2"><code>#f8f8f8</code></td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>tiddler-info-border</code></td>
+<td data-cell="10-1">bordure du panneau Info</td>
+<td data-cell="10-2"><code>#dddddd</code></td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>tiddler-info-tab-background</code></td>
+<td data-cell="11-1">fond des onglets du panneau Info</td>
+<td data-cell="11-2"><code>#f8f8f8</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="léditeur">L'éditeur<a class="ancre" href="#léditeur"><span class="visuellement-cache">Lien vers la section « L'éditeur »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-3">
+<table data-tableau="3">
+<caption id="tableau-titre-3" class="visuellement-cache">L'éditeur</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>tiddler-editor-background</code></td>
+<td data-cell="0-1">fond de l'éditeur</td>
+<td data-cell="0-2"><code>#f8f8f8</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>tiddler-editor-border</code></td>
+<td data-cell="1-1">bordure de l'éditeur</td>
+<td data-cell="1-2"><code>#cccccc</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>tiddler-editor-border-image</code></td>
+<td data-cell="2-1">bordure de l'aperçu d'image</td>
+<td data-cell="2-2"><code>#ffffff</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>tiddler-editor-fields-even</code></td>
+<td data-cell="3-1">lignes paires de la liste des champs</td>
+<td data-cell="3-2"><code>#e0e8e0</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>tiddler-editor-fields-odd</code></td>
+<td data-cell="4-1">lignes impaires de la liste des champs</td>
+<td data-cell="4-2"><code>#f0f4f0</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="la-barre-latérale">La barre latérale<a class="ancre" href="#la-barre-latérale"><span class="visuellement-cache">Lien vers la section « La barre latérale »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-4">
+<table data-tableau="4">
+<caption id="tableau-titre-4" class="visuellement-cache">La barre latérale</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>site-title-foreground</code></td>
+<td data-cell="0-1">titre du wiki</td>
+<td data-cell="0-2">→ <code>tiddler-title-foreground</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>sidebar-foreground</code></td>
+<td data-cell="1-1">texte de la barre</td>
+<td data-cell="1-2"><code>#acacac</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>sidebar-foreground-shadow</code></td>
+<td data-cell="2-1">ombre du texte (lue par Snow White seul)</td>
+<td data-cell="2-2"><code>#ffffff</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>sidebar-muted-foreground</code></td>
+<td data-cell="3-1">texte atténué</td>
+<td data-cell="3-2"><code>#c0c0c0</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>sidebar-muted-foreground-hover</code></td>
+<td data-cell="4-1">texte atténué au survol</td>
+<td data-cell="4-2"><code>#444444</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>sidebar-controls-foreground</code></td>
+<td data-cell="5-1">icônes de commande du haut</td>
+<td data-cell="5-2"><code>#aaaaaa</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>sidebar-controls-foreground-hover</code></td>
+<td data-cell="6-1">ces icônes au survol</td>
+<td data-cell="6-2"><code>#000000</code></td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>sidebar-button-foreground</code></td>
+<td data-cell="7-1">boutons de la barre</td>
+<td data-cell="7-2">→ <code>foreground</code></td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>sidebar-tiddler-link-foreground</code></td>
+<td data-cell="8-1">liens des listes, comme Récents</td>
+<td data-cell="8-2"><code>#999999</code></td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>sidebar-tiddler-link-foreground-hover</code></td>
+<td data-cell="9-1">ces liens au survol</td>
+<td data-cell="9-2"><code>#444444</code></td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>sidebar-tab-background</code></td>
+<td data-cell="10-1">fond d'un onglet</td>
+<td data-cell="10-2"><code>#e0e0e0</code></td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>sidebar-tab-background-selected</code></td>
+<td data-cell="11-1">fond de l'onglet choisi</td>
+<td data-cell="11-2"><code>#f4f4f4</code></td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>sidebar-tab-border</code></td>
+<td data-cell="12-1">bordure d'un onglet</td>
+<td data-cell="12-2">→ <code>tab-border</code></td>
+</tr>
+<tr>
+<td data-cell="13-0"><code>sidebar-tab-border-selected</code></td>
+<td data-cell="13-1">bordure de l'onglet choisi</td>
+<td data-cell="13-2">→ <code>tab-border-selected</code></td>
+</tr>
+<tr>
+<td data-cell="14-0"><code>sidebar-tab-foreground</code></td>
+<td data-cell="14-1">texte d'un onglet</td>
+<td data-cell="14-2">→ <code>tab-foreground</code></td>
+</tr>
+<tr>
+<td data-cell="15-0"><code>sidebar-tab-foreground-selected</code></td>
+<td data-cell="15-1">texte de l'onglet choisi</td>
+<td data-cell="15-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="16-0"><code>sidebar-tab-divider</code></td>
+<td data-cell="16-1">séparateur des onglets</td>
+<td data-cell="16-2"><code>#e4e4e4</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="les-onglets-hors-de-la-barre-latérale">Les onglets hors de la barre latérale<a class="ancre" href="#les-onglets-hors-de-la-barre-latérale"><span class="visuellement-cache">Lien vers la section « Les onglets hors de la barre latérale »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-5">
+<table data-tableau="5">
+<caption id="tableau-titre-5" class="visuellement-cache">Les onglets hors de la barre latérale</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>tab-background</code></td>
+<td data-cell="0-1">fond d'un onglet</td>
+<td data-cell="0-2"><code>#d8d8d8</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>tab-background-selected</code></td>
+<td data-cell="1-1">fond de l'onglet choisi</td>
+<td data-cell="1-2"><code>#ffffff</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>tab-border</code></td>
+<td data-cell="2-1">bordure d'un onglet</td>
+<td data-cell="2-2"><code>#cccccc</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>tab-border-selected</code></td>
+<td data-cell="3-1">bordure de l'onglet choisi</td>
+<td data-cell="3-2"><code>#d8d8d8</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>tab-foreground</code></td>
+<td data-cell="4-1">texte d'un onglet</td>
+<td data-cell="4-2"><code>#666666</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>tab-foreground-selected</code></td>
+<td data-cell="5-1">texte de l'onglet choisi</td>
+<td data-cell="5-2">→ <code>tab-foreground</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>tab-divider</code></td>
+<td data-cell="6-1">séparateur des onglets</td>
+<td data-cell="6-2"><code>#d8d8d8</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="les-icônes-des-barres-doutils">Les icônes des barres d'outils<a class="ancre" href="#les-icônes-des-barres-doutils"><span class="visuellement-cache">Lien vers la section « Les icônes des barres d'outils »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-6">
+<table data-tableau="6">
+<caption id="tableau-titre-6" class="visuellement-cache">Les icônes des barres d'outils</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>toolbar-new-button</code></td>
+<td data-cell="0-1">Nouveau tiddler, barre de la page</td>
+<td data-cell="0-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>toolbar-options-button</code></td>
+<td data-cell="1-1">Options, barre de la page</td>
+<td data-cell="1-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>toolbar-save-button</code></td>
+<td data-cell="2-1">Enregistrer, barre de la page</td>
+<td data-cell="2-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>toolbar-info-button</code></td>
+<td data-cell="3-1">Info, barre du tiddler</td>
+<td data-cell="3-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>toolbar-edit-button</code></td>
+<td data-cell="4-1">Modifier, barre du tiddler</td>
+<td data-cell="4-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>toolbar-close-button</code></td>
+<td data-cell="5-1">Fermer, barre du tiddler</td>
+<td data-cell="5-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>toolbar-delete-button</code></td>
+<td data-cell="6-1">Supprimer, barre du tiddler</td>
+<td data-cell="6-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>toolbar-cancel-button</code></td>
+<td data-cell="7-1">Annuler, barre du tiddler</td>
+<td data-cell="7-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>toolbar-done-button</code></td>
+<td data-cell="8-1">Terminé, barre du tiddler</td>
+<td data-cell="8-2">(vide)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="les-liens-externes">Les liens externes<a class="ancre" href="#les-liens-externes"><span class="visuellement-cache">Lien vers la section « Les liens externes »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-7">
+<table data-tableau="7">
+<caption id="tableau-titre-7" class="visuellement-cache">Les liens externes</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>external-link-foreground</code></td>
+<td data-cell="0-1">lien externe</td>
+<td data-cell="0-2"><code>#0000ee</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>external-link-foreground-visited</code></td>
+<td data-cell="1-1">lien externe déjà visité</td>
+<td data-cell="1-2"><code>#0000aa</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>external-link-foreground-hover</code></td>
+<td data-cell="2-1">lien externe au survol</td>
+<td data-cell="2-2"><code>inherit</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>external-link-background</code></td>
+<td data-cell="3-1">fond d'un lien externe</td>
+<td data-cell="3-2"><code>inherit</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>external-link-background-visited</code></td>
+<td data-cell="4-1">fond d'un lien déjà visité</td>
+<td data-cell="4-2"><code>inherit</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>external-link-background-hover</code></td>
+<td data-cell="5-1">fond d'un lien au survol</td>
+<td data-cell="5-2"><code>inherit</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="le-code-et-les-citations">Le code et les citations<a class="ancre" href="#le-code-et-les-citations"><span class="visuellement-cache">Lien vers la section « Le code et les citations »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-8">
+<table data-tableau="8">
+<caption id="tableau-titre-8" class="visuellement-cache">Le code et les citations</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>code-background</code></td>
+<td data-cell="0-1">fond du code en ligne</td>
+<td data-cell="0-2"><code>#f7f7f9</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>code-border</code></td>
+<td data-cell="1-1">bordure du code en ligne</td>
+<td data-cell="1-2"><code>#e1e1e8</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>code-foreground</code></td>
+<td data-cell="2-1">texte du code en ligne</td>
+<td data-cell="2-2"><code>#dd1144</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>pre-background</code></td>
+<td data-cell="3-1">fond d'un bloc de code</td>
+<td data-cell="3-2"><code>#f5f5f5</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>pre-border</code></td>
+<td data-cell="4-1">bordure d'un bloc de code</td>
+<td data-cell="4-2"><code>#cccccc</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>blockquote-bar</code></td>
+<td data-cell="5-1">barre à gauche d'une citation</td>
+<td data-cell="5-2">→ <code>muted-foreground</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="les-tableaux-et-les-tags">Les tableaux et les tags<a class="ancre" href="#les-tableaux-et-les-tags"><span class="visuellement-cache">Lien vers la section « Les tableaux et les tags »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-9">
+<table data-tableau="9">
+<caption id="tableau-titre-9" class="visuellement-cache">Les tableaux et les tags</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>table-border</code></td>
+<td data-cell="0-1">bordure des tableaux</td>
+<td data-cell="0-2"><code>#dddddd</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>table-header-background</code></td>
+<td data-cell="1-1">fond de l'en-tête</td>
+<td data-cell="1-2"><code>#f0f0f0</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>table-footer-background</code></td>
+<td data-cell="2-1">fond du pied</td>
+<td data-cell="2-2"><code>#a8a8a8</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>tag-background</code></td>
+<td data-cell="3-1">fond d'une pastille de tag</td>
+<td data-cell="3-2"><code>#eecc66</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>tag-foreground</code></td>
+<td data-cell="4-1">texte d'une pastille de tag</td>
+<td data-cell="4-2"><code>#ffffff</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>untagged-background</code></td>
+<td data-cell="5-1">pastille d'un tag sans couleur propre</td>
+<td data-cell="5-2"><code>#999999</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="les-boutons-menus-et-champs">Les boutons, menus et champs<a class="ancre" href="#les-boutons-menus-et-champs"><span class="visuellement-cache">Lien vers la section « Les boutons, menus et champs »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-10">
+<table data-tableau="10">
+<caption id="tableau-titre-10" class="visuellement-cache">Les boutons, menus et champs</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>button-background</code></td>
+<td data-cell="0-1">fond du bouton par défaut</td>
+<td data-cell="0-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>button-foreground</code></td>
+<td data-cell="1-1">texte du bouton par défaut</td>
+<td data-cell="1-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>button-border</code></td>
+<td data-cell="2-1">bordure du bouton par défaut</td>
+<td data-cell="2-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>dropdown-background</code></td>
+<td data-cell="3-1">fond d'un menu déroulant</td>
+<td data-cell="3-2">→ <code>background</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>dropdown-border</code></td>
+<td data-cell="4-1">bordure d'un menu déroulant</td>
+<td data-cell="4-2">→ <code>muted-foreground</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>dropdown-tab-background</code></td>
+<td data-cell="5-1">onglet dans un menu</td>
+<td data-cell="5-2"><code>#ececec</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>dropdown-tab-background-selected</code></td>
+<td data-cell="6-1">onglet choisi dans un menu</td>
+<td data-cell="6-2"><code>#ffffff</code></td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>select-tag-background</code></td>
+<td data-cell="7-1">fond d'une liste de choix</td>
+<td data-cell="7-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>select-tag-foreground</code></td>
+<td data-cell="8-1">texte d'une liste de choix</td>
+<td data-cell="8-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>download-background</code></td>
+<td data-cell="9-1">fond du bouton de téléchargement</td>
+<td data-cell="9-2"><code>#34c734</code></td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>download-foreground</code></td>
+<td data-cell="10-1">texte de ce bouton</td>
+<td data-cell="10-2">→ <code>background</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="les-messages-et-les-fenêtres">Les messages et les fenêtres<a class="ancre" href="#les-messages-et-les-fenêtres"><span class="visuellement-cache">Lien vers la section « Les messages et les fenêtres »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-11">
+<table data-tableau="11">
+<caption id="tableau-titre-11" class="visuellement-cache">Les messages et les fenêtres</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>alert-background</code></td>
+<td data-cell="0-1">fond d'une alerte (erreur)</td>
+<td data-cell="0-2"><code>#ffe476</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>alert-border</code></td>
+<td data-cell="1-1">bordure d'une alerte</td>
+<td data-cell="1-2"><code>#b99e2f</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>alert-highlight</code></td>
+<td data-cell="2-1">texte mis en valeur dans une alerte</td>
+<td data-cell="2-2"><code>#881122</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>alert-muted-foreground</code></td>
+<td data-cell="3-1">texte atténué d'une alerte</td>
+<td data-cell="3-2"><code>#b99e2f</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>static-alert-foreground</code></td>
+<td data-cell="4-1">alerte de la version statique</td>
+<td data-cell="4-2"><code>#aaaaaa</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>message-background</code></td>
+<td data-cell="5-1">fond d'une boîte de message</td>
+<td data-cell="5-2"><code>#ecf2ff</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>message-border</code></td>
+<td data-cell="6-1">bordure d'une boîte de message</td>
+<td data-cell="6-2"><code>#cfd6e6</code></td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>message-foreground</code></td>
+<td data-cell="7-1">texte d'une boîte de message</td>
+<td data-cell="7-2"><code>#547599</code></td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>notification-background</code></td>
+<td data-cell="8-1">fond d'une notification</td>
+<td data-cell="8-2"><code>#ffffdd</code></td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>notification-border</code></td>
+<td data-cell="9-1">bordure d'une notification</td>
+<td data-cell="9-2"><code>#999999</code></td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>modal-backdrop</code></td>
+<td data-cell="10-1">voile derrière une fenêtre</td>
+<td data-cell="10-2">→ <code>foreground</code></td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>modal-background</code></td>
+<td data-cell="11-1">fond d'une fenêtre</td>
+<td data-cell="11-2">→ <code>background</code></td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>modal-border</code></td>
+<td data-cell="12-1">bordure d'une fenêtre</td>
+<td data-cell="12-2"><code>#999999</code></td>
+</tr>
+<tr>
+<td data-cell="13-0"><code>modal-header-border</code></td>
+<td data-cell="13-1">trait sous l'en-tête</td>
+<td data-cell="13-2"><code>#eeeeee</code></td>
+</tr>
+<tr>
+<td data-cell="14-0"><code>modal-footer-background</code></td>
+<td data-cell="14-1">fond du pied de fenêtre</td>
+<td data-cell="14-2"><code>#f5f5f5</code></td>
+</tr>
+<tr>
+<td data-cell="15-0"><code>modal-footer-border</code></td>
+<td data-cell="15-1">trait au-dessus du pied</td>
+<td data-cell="15-2"><code>#dddddd</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l'état et le surlignage<a class="ancre" href="#le-glisser-déposer-létat-et-le-surlignage"><span class="visuellement-cache">Lien vers la section « Le glisser-déposer, l'état et le surlignage »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-12">
+<table data-tableau="12">
+<caption id="tableau-titre-12" class="visuellement-cache">Le glisser-déposer, l'état et le surlignage</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>dragger-background</code></td>
+<td data-cell="0-1">fond de l'élément glissé</td>
+<td data-cell="0-2">→ <code>foreground</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>dragger-foreground</code></td>
+<td data-cell="1-1">texte de l'élément glissé</td>
+<td data-cell="1-2">→ <code>background</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>dropzone-background</code></td>
+<td data-cell="2-1">zone où déposer un fichier</td>
+<td data-cell="2-2"><code>rgba(0,200,0,0.7)</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>dirty-indicator</code></td>
+<td data-cell="3-1">modifications non enregistrées</td>
+<td data-cell="3-2"><code>#ff0000</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>network-activity-foreground</code></td>
+<td data-cell="4-1">activité réseau, synchronisation</td>
+<td data-cell="4-2"><code>#448844</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>highlight-background</code></td>
+<td data-cell="5-1">fond du texte surligné</td>
+<td data-cell="5-2"><code>#ffff00</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>highlight-foreground</code></td>
+<td data-cell="6-1">texte surligné</td>
+<td data-cell="6-2"><code>#000000</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="la-comparaison-de-textes">La comparaison de textes<a class="ancre" href="#la-comparaison-de-textes"><span class="visuellement-cache">Lien vers la section « La comparaison de textes »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-13">
+<table data-tableau="13">
+<caption id="tableau-titre-13" class="visuellement-cache">La comparaison de textes</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>diff-insert-background</code></td>
+<td data-cell="0-1">fond d'un ajout</td>
+<td data-cell="0-2"><code>#aaefad</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>diff-insert-foreground</code></td>
+<td data-cell="1-1">texte d'un ajout</td>
+<td data-cell="1-2">→ <code>foreground</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>diff-delete-background</code></td>
+<td data-cell="2-1">fond d'une suppression</td>
+<td data-cell="2-2"><code>#ffc9c9</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>diff-delete-foreground</code></td>
+<td data-cell="3-1">texte d'une suppression</td>
+<td data-cell="3-2">→ <code>foreground</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>diff-equal-background</code></td>
+<td data-cell="4-1">fond d'une partie inchangée</td>
+<td data-cell="4-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>diff-equal-foreground</code></td>
+<td data-cell="5-1">texte d'une partie inchangée</td>
+<td data-cell="5-2">→ <code>foreground</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>diff-invisible-background</code></td>
+<td data-cell="6-1">fond des caractères invisibles</td>
+<td data-cell="6-2">(vide)</td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>diff-invisible-foreground</code></td>
+<td data-cell="7-1">caractères invisibles</td>
+<td data-cell="7-2">→ <code>muted-foreground</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="la-documentation-et-les-scénarios-de-test">La documentation et les scénarios de test<a class="ancre" href="#la-documentation-et-les-scénarios-de-test"><span class="visuellement-cache">Lien vers la section « La documentation et les scénarios de test »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-14">
+<table data-tableau="14">
+<caption id="tableau-titre-14" class="visuellement-cache">La documentation et les scénarios de test</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>stability-stable</code></td>
+<td data-cell="0-1">badge « stable »</td>
+<td data-cell="0-2"><code>#00b700</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>stability-experimental</code></td>
+<td data-cell="1-1">badge « expérimental »</td>
+<td data-cell="1-2"><code>#c07c00</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>stability-deprecated</code></td>
+<td data-cell="2-1">badge « obsolète »</td>
+<td data-cell="2-2"><code>#ff0000</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>stability-legacy</code></td>
+<td data-cell="3-1">badge « ancien »</td>
+<td data-cell="3-2"><code>#0000ff</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>testcase-accent-level-1</code></td>
+<td data-cell="4-1">cadre d'un scénario de test</td>
+<td data-cell="4-2"><code>#c1eaff</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>testcase-accent-level-2</code></td>
+<td data-cell="5-1">scénario imbriqué une fois</td>
+<td data-cell="5-2"><code>#E3B740</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>testcase-accent-level-3</code></td>
+<td data-cell="6-1">scénario imbriqué deux fois ou plus</td>
+<td data-cell="6-2"><code>#5FD564</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="les-clés-que-le-thème-vanilla-ne-lit-pas">Les clés que le thème Vanilla ne lit pas<a class="ancre" href="#les-clés-que-le-thème-vanilla-ne-lit-pas"><span class="visuellement-cache">Lien vers la section « Les clés que le thème Vanilla ne lit pas »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-15">
+<table data-tableau="15">
+<caption id="tableau-titre-15" class="visuellement-cache">Les clés que le thème Vanilla ne lit pas</caption>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Rôle</th>
+<th>Valeur dans Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>footnote-target-background</code></td>
+<td data-cell="0-1">note de bas de page ciblée (plugin Markdown)</td>
+<td data-cell="0-2"><code>#ecf2ff</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>wikilist-background</code></td>
+<td data-cell="1-1">liste des wikis : fond</td>
+<td data-cell="1-2"><code>#e5e5e5</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>wikilist-item</code></td>
+<td data-cell="2-1">liste des wikis : fond d'un wiki</td>
+<td data-cell="2-2"><code>#ffffff</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>wikilist-info</code></td>
+<td data-cell="3-1">liste des wikis : informations</td>
+<td data-cell="3-2"><code>#000000</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>wikilist-title</code></td>
+<td data-cell="4-1">liste des wikis : titre</td>
+<td data-cell="4-2"><code>#666666</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>wikilist-title-svg</code></td>
+<td data-cell="5-1">liste des wikis : icône du titre</td>
+<td data-cell="5-2">→ <code>wikilist-title</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>wikilist-url</code></td>
+<td data-cell="6-1">liste des wikis : adresse</td>
+<td data-cell="6-2"><code>#aaaaaa</code></td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>wikilist-droplink-dragover</code></td>
+<td data-cell="7-1">liste des wikis : dépôt d'un lien</td>
+<td data-cell="7-2"><code>#ffc0c0</code></td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>wikilist-toolbar-background</code></td>
+<td data-cell="8-1">liste des wikis : fond de la barre d'outils</td>
+<td data-cell="8-2"><code>#d3d3d3</code></td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>wikilist-toolbar-foreground</code></td>
+<td data-cell="9-1">liste des wikis : texte de la barre d'outils</td>
+<td data-cell="9-2"><code>#888888</code></td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>wikilist-button-background</code></td>
+<td data-cell="10-1">liste des wikis : fond des boutons</td>
+<td data-cell="10-2"><code>#acacac</code></td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>wikilist-button-foreground</code></td>
+<td data-cell="11-1">liste des wikis : texte des boutons</td>
+<td data-cell="11-2"><code>#000000</code></td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>wikilist-button-open</code></td>
+<td data-cell="12-1">liste des wikis : bouton Ouvrir</td>
+<td data-cell="12-2"><code>#4fb82b</code></td>
+</tr>
+<tr>
+<td data-cell="13-0"><code>wikilist-button-open-hover</code></td>
+<td data-cell="13-1">ce bouton au survol</td>
+<td data-cell="13-2"><code>#009300</code></td>
+</tr>
+<tr>
+<td data-cell="14-0"><code>wikilist-button-reveal</code></td>
+<td data-cell="14-1">liste des wikis : bouton Montrer</td>
+<td data-cell="14-2"><code>#5778d8</code></td>
+</tr>
+<tr>
+<td data-cell="15-0"><code>wikilist-button-reveal-hover</code></td>
+<td data-cell="15-1">ce bouton au survol</td>
+<td data-cell="15-2"><code>#0000ff</code></td>
+</tr>
+<tr>
+<td data-cell="16-0"><code>wikilist-button-remove</code></td>
+<td data-cell="16-1">liste des wikis : bouton Retirer</td>
+<td data-cell="16-2"><code>#d85778</code></td>
+</tr>
+<tr>
+<td data-cell="17-0"><code>wikilist-button-remove-hover</code></td>
+<td data-cell="17-1">ce bouton au survol</td>
+<td data-cell="17-2"><code>#ff0000</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="le-contraste-des-couleurs-de-vanilla">Le contraste des couleurs de Vanilla<a class="ancre" href="#le-contraste-des-couleurs-de-vanilla"><span class="visuellement-cache">Lien vers la section « Le contraste des couleurs de Vanilla »</span><span aria-hidden="true">#</span></a></h2>
+<p>Les rapports de contraste ci-dessous sont calculés avec la formule des WCAG (Web Content Accessibility Guidelines, les règles d’accessibilité du web), version&nbsp;2. Le seuil est de 4,5:1 pour du texte courant (niveau <span class="gloss-mot"><a class="gloss" href="#glossaire-aa" id="glossaire-ref-aa" aria-describedby="glossaire-bulle-aa">AA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-aa" aria-hidden="true">Le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant.</span></span>), 7:1 pour le niveau <span class="gloss-mot"><a class="gloss" href="#glossaire-aaa" id="glossaire-ref-aaa" aria-describedby="glossaire-bulle-aaa">AAA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-aaa" aria-hidden="true">Le niveau de conformité le plus exigeant des WCAG ; il exige un contraste de 7:1 pour le texte courant.</span></span>, et 3:1 pour une icône ou un contour de focus.</p>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-16">
+<table data-tableau="16">
+<caption id="tableau-titre-16" class="visuellement-cache">Le contraste des couleurs de Vanilla</caption>
+<thead>
+<tr>
+<th>Texte ou icône</th>
+<th>Sur</th>
+<th>Rapport</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>foreground</code></td>
+<td data-cell="0-1"><code>tiddler-background</code></td>
+<td data-cell="0-2">12,6:1</td>
+<td data-cell="0-3">AAA</td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>tiddler-title-foreground</code></td>
+<td data-cell="1-1"><code>tiddler-background</code></td>
+<td data-cell="1-2">14,1:1</td>
+<td data-cell="1-3">AAA</td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>external-link-foreground</code></td>
+<td data-cell="2-1"><code>tiddler-background</code></td>
+<td data-cell="2-2">9,4:1</td>
+<td data-cell="2-3">AAA</td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>alert-highlight</code></td>
+<td data-cell="3-1"><code>alert-background</code></td>
+<td data-cell="3-2">7,7:1</td>
+<td data-cell="3-3">AAA</td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>code-foreground</code></td>
+<td data-cell="4-1"><code>code-background</code></td>
+<td data-cell="4-2">4,6:1</td>
+<td data-cell="4-3">AA de justesse</td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>primary</code> (contour de focus)</td>
+<td data-cell="5-1"><code>tiddler-background</code></td>
+<td data-cell="5-2">4,1:1</td>
+<td data-cell="5-3">conforme</td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>tiddler-link-foreground</code></td>
+<td data-cell="6-1"><code>tiddler-background</code></td>
+<td data-cell="6-2">4,1:1</td>
+<td data-cell="6-3">échec</td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>tab-foreground</code></td>
+<td data-cell="7-1"><code>tab-background</code></td>
+<td data-cell="7-2">4,0:1</td>
+<td data-cell="7-3">échec</td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>message-foreground</code></td>
+<td data-cell="8-1"><code>message-background</code></td>
+<td data-cell="8-2">4,3:1</td>
+<td data-cell="8-3">échec</td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>very-muted-foreground</code></td>
+<td data-cell="9-1"><code>tiddler-background</code></td>
+<td data-cell="9-2">3,5:1</td>
+<td data-cell="9-3">échec</td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>sidebar-tiddler-link-foreground</code></td>
+<td data-cell="10-1"><code>page-background</code></td>
+<td data-cell="10-2">2,6:1</td>
+<td data-cell="10-3">échec</td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>sidebar-foreground</code></td>
+<td data-cell="11-1"><code>page-background</code></td>
+<td data-cell="11-2">2,1:1</td>
+<td data-cell="11-3">échec</td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>muted-foreground</code></td>
+<td data-cell="12-1"><code>tiddler-background</code></td>
+<td data-cell="12-2">1,9:1</td>
+<td data-cell="12-3">échec</td>
+</tr>
+<tr>
+<td data-cell="13-0"><code>tiddler-subtitle-foreground</code></td>
+<td data-cell="13-1"><code>tiddler-background</code></td>
+<td data-cell="13-2">1,8:1</td>
+<td data-cell="13-3">échec</td>
+</tr>
+<tr>
+<td data-cell="14-0"><code>tag-foreground</code></td>
+<td data-cell="14-1"><code>tag-background</code></td>
+<td data-cell="14-2">1,6:1</td>
+<td data-cell="14-3">échec</td>
+</tr>
+<tr>
+<td data-cell="15-0"><code>tiddler-controls-foreground</code> (icône)</td>
+<td data-cell="15-1"><code>tiddler-background</code></td>
+<td data-cell="15-2">1,6:1</td>
+<td data-cell="15-3">échec</td>
+</tr>
+<tr>
+<td data-cell="16-0"><code>sidebar-controls-foreground</code> (icône)</td>
+<td data-cell="16-1"><code>page-background</code></td>
+<td data-cell="16-2">2,1:1</td>
+<td data-cell="16-3">échec</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Le texte principal et les titres sont très lisibles. En revanche, les liens internes, la barre latérale, les sous-titres, les tags et les icônes de commande échouent, souvent de loin. La palette Vanilla sert donc de <strong>liste de clés</strong>, pas de <strong>modèle de valeurs</strong>&nbsp;: une palette de ce dépôt reprend ses clés mais choisit ses propres couleurs, mesurées.</p>
+<h2 id="les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs<a class="ancre" href="#les-variables-qui-ne-sont-pas-des-couleurs"><span class="visuellement-cache">Lien vers la section « Les variables qui ne sont pas des couleurs »</span><span aria-hidden="true">#</span></a></h2>
+<p>La même feuille <code>custom-properties</code> crée aussi 16 variables <code>--tp-…</code>, lues directement dans les réglages du thème Vanilla (<code>$:/themes/tiddlywiki/vanilla/…</code>) et dans <code>$:/config/AnimationDuration</code>&nbsp;:</p>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-17">
+<table data-tableau="17">
+<caption id="tableau-titre-17" class="visuellement-cache">Les variables qui ne sont pas des couleurs</caption>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Réglage lu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>--tp-font-family</code></td>
+<td data-cell="0-1"><code>settings/fontfamily</code></td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>--tp-code-font-family</code></td>
+<td data-cell="1-1"><code>settings/codefontfamily</code></td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>--tp-editor-font-family</code></td>
+<td data-cell="2-1"><code>settings/editorfontfamily</code></td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>--tp-font-size</code></td>
+<td data-cell="3-1"><code>metrics/fontsize</code></td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>--tp-line-height</code></td>
+<td data-cell="4-1"><code>metrics/lineheight</code></td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>--tp-body-font-size</code></td>
+<td data-cell="5-1"><code>metrics/bodyfontsize</code></td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>--tp-body-line-height</code></td>
+<td data-cell="6-1"><code>metrics/bodylineheight</code></td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>--tp-story-left</code></td>
+<td data-cell="7-1"><code>metrics/storyleft</code></td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>--tp-story-top</code></td>
+<td data-cell="8-1"><code>metrics/storytop</code></td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>--tp-story-right</code></td>
+<td data-cell="9-1"><code>metrics/storyright</code></td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>--tp-story-width</code></td>
+<td data-cell="10-1"><code>metrics/storywidth</code></td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>--tp-tiddler-width</code></td>
+<td data-cell="11-1"><code>metrics/tiddlerwidth</code></td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>--tp-sidebar-breakpoint</code></td>
+<td data-cell="12-1"><code>metrics/sidebarbreakpoint</code></td>
+</tr>
+<tr>
+<td data-cell="13-0"><code>--tp-sidebar-width</code></td>
+<td data-cell="13-1"><code>metrics/sidebarwidth</code></td>
+</tr>
+<tr>
+<td data-cell="14-0"><code>--tp-code-wrapping</code></td>
+<td data-cell="14-1"><code>options/codewrapping</code></td>
+</tr>
+<tr>
+<td data-cell="15-0"><code>--tp-animation-duration</code></td>
+<td data-cell="15-1"><code>$:/config/AnimationDuration</code>, suivi de <code>ms</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Ces variables sont un miroir en lecture seule&nbsp;: ni le cœur ni le thème Vanilla ne les lisent. <code>base.tid</code> continue d’insérer les réglages eux-mêmes, par exemple <code>{{$:/themes/tiddlywiki/vanilla/metrics/fontsize}}</code>. Redéfinir <code>--tp-font-size</code> ne change donc rien à l’affichage de Vanilla&nbsp;; seules les feuilles qui lisent la variable en tiennent compte.</p>
+<p>Contrairement aux couleurs, ces réglages n’ont ni liste partagée entre thèmes, ni repli, ni documentation des unités&nbsp;: ce sont les réglages propres à Vanilla. Un thème qui ne repose pas sur Vanilla n’a pas ces réglages, et les variables restent vides.</p>
+<div class="alerte alerte-warning" role="note" aria-label="Attention">
+<div class="alerte-titre"><svg class="alerte-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Attention</div>
+<p>Dans TiddlyWiki&nbsp;5.4.0 et 5.4.1, 2 de ces variables sont fausses&nbsp;: <code>--tp-story-width</code> lit un réglage mal orthographié (<code>storyrwidth</code>) et reste vide, et <code>--tp-animation-duration</code> contient le filtre écrit en toutes lettres, parce que la règle <code>filteredtranscludeinline</code> manque dans la feuille. Le correctif (#9958) sort avec la version&nbsp;5.5.0. D’ici là, ne pas s’appuyer sur ces 2 variables.</p>
+</div>
+<p>Une <span class="gloss-mot"><a class="gloss" href="#glossaire-variable-css" id="glossaire-ref-variable-css" aria-describedby="glossaire-bulle-variable-css">variable CSS<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-variable-css" aria-hidden="true">Une valeur nommée, écrite <code>--nom</code>, qu’une feuille de style relit ailleurs par <code>var(--nom)</code>.</span></span> ne peut pas servir dans une <span class="gloss-mot"><a class="gloss" href="#glossaire-requete-media" id="glossaire-ref-requete-media" aria-describedby="glossaire-bulle-requete-media">requête média<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-requete-media" aria-hidden="true">Une partie d’une feuille de style qui ne s’applique que dans certaines conditions, par exemple une fenêtre étroite.</span></span> (<code>@media</code>)&nbsp;: <code>--tp-sidebar-breakpoint</code> ne permet donc pas de régler le point de rupture de la barre latérale.</p>
+<h2 id="glossaire">Glossaire<a class="ancre" href="#glossaire"><span class="visuellement-cache">Lien vers la section « Glossaire »</span><span aria-hidden="true">#</span></a></h2>
+<dl class="glossaire">
+<dt id="glossaire-aa">AA</dt>
+<dd>le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant. <a class="gloss-retour" href="#glossaire-ref-aa" aria-label="Retour au texte : AA"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-aaa">AAA</dt>
+<dd>le niveau de conformité le plus exigeant des WCAG ; il exige un contraste de 7:1 pour le texte courant. <a class="gloss-retour" href="#glossaire-ref-aaa" aria-label="Retour au texte : AAA"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-c-ur">cœur</dt>
+<dd>la partie de TiddlyWiki toujours présente, quel que soit le thème ou les plugins (dossier <code>core</code> des sources). <a class="gloss-retour" href="#glossaire-ref-c-ur" aria-label="Retour au texte : cœur"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-cle">clé</dt>
+<dd>le nom d’une couleur dans une palette, comme <code>tag-background</code>. Les feuilles de style demandent une couleur par sa clé. <a class="gloss-retour" href="#glossaire-ref-cle" aria-label="Retour au texte : clé"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-palette">palette</dt>
+<dd>un ensemble de couleurs nommées, choisi à part du thème. On peut changer de palette sans changer de thème. <a class="gloss-retour" href="#glossaire-ref-palette" aria-label="Retour au texte : palette"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-repli">repli</dt>
+<dd>la valeur utilisée quand la valeur voulue manque. <a class="gloss-retour" href="#glossaire-ref-repli" aria-label="Retour au texte : repli"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-variable-css">variable CSS</dt>
+<dd>une valeur nommée, écrite <code>--nom</code>, qu’une feuille de style relit ailleurs par <code>var(--nom)</code>. <a class="gloss-retour" href="#glossaire-ref-variable-css" aria-label="Retour au texte : variable CSS"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-requete-media">requête média</dt>
+<dd>une partie d’une feuille de style qui ne s’applique que dans certaines conditions, par exemple une fenêtre étroite. <a class="gloss-retour" href="#glossaire-ref-requete-media" aria-label="Retour au texte : requête média"><span aria-hidden="true">↩</span></a></dd>
+</dl>
+<h2 id="sources-consultées">Sources consultées<a class="ancre" href="#sources-consultées"><span class="visuellement-cache">Lien vers la section « Sources consultées »</span><span aria-hidden="true">#</span></a></h2>
+<ul class="sources">
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/palettes/Vanilla.tid" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Palette</span> Vanilla, <span class="mot-fin">core/palettes/Vanilla.tid</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/wiki/macros/CSS.tid" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Macro</span> colour et son repli, <span class="mot-fin">core/wiki/macros/CSS.tid</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/stylesheets/custom-properties.tid" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Variables</span> CSS du cœur, <span class="mot-fin">core/stylesheets/custom-properties.tid</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/themes/tiddlywiki/vanilla/base.tid" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Feuille</span> principale du thème Vanilla, <span class="mot-fin">base.tid</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/languages/fr-FR/Docs/PaletteColours.multids" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Rôle</span> des clés, PaletteColours.multids <span class="mot-fin">(fr-FR)</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/pull/9333" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Ajout</span> des variables CSS, demande de fusion <span class="mot-fin">#9333</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/pull/9958" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Correctif</span> de --tp-story-width, demande de fusion <span class="mot-fin">#9958</span></a></li>
+<li><a href="https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio" class="externe avec-fin" rel="noopener">Formule du rapport de contraste, WCAG <span class="mot-fin">2.2</span></a></li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="pied">
+<div class="grille">
+<p>Page générée depuis <code>palette-vanilla.md</code> · <time datetime="2026-12-08">8 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
+<ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
+</div>
+</footer>
+<p class="visuellement-cache" role="status" id="annonce"></p>
+<script type="module" data-copie-ok="Code copié dans le presse-papiers" data-copie-echec="Copie impossible : le code est sélectionné, utilisez Ctrl+C" data-sommaire="Sommaire">
+// Amélioration progressive : la page reste complète sans JavaScript.
+const reglages = document.querySelector('script[data-copie-ok]').dataset;
+// Textes d'interface dans la langue d'un élément : sur une page qui fusionne plusieurs langues, chaque
+// bloc .lang-page porte les siens ; sinon, ceux de la page (attributs data- du <script>).
+const textes = (el) => el.closest('.lang-page')?.dataset ?? reglages;
+const annonce = document.getElementById('annonce');
+const dire = (texte) => { annonce.textContent = ''; requestAnimationFrame(() => { annonce.textContent = texte; }); };
+
+// Boutons « Copier » des blocs de code
+for (const bouton of document.querySelectorAll('[data-copier]')) {
+  const texte = bouton.querySelector('.copier-texte');
+  const libelle = texte.textContent;
+  bouton.hidden = false;
+  bouton.addEventListener('click', async () => {
+    const bloc = bouton.closest('.code');
+    const code = bloc.querySelector('.onglet-panneau:not([hidden]) code') ?? bloc.querySelector('code');
+    try {
+      await navigator.clipboard.writeText(code.innerText.replace(/\n$/, ''));
+      bouton.dataset.etat = 'ok';
+      texte.textContent = '✓';
+      dire(textes(bouton).copieOk);
+    } catch {
+      getSelection().selectAllChildren(code);
+      dire(textes(bouton).copieEchec);
+    }
+    setTimeout(() => { texte.textContent = libelle; delete bouton.dataset.etat; }, 1800);
+  });
+}
+
+// Sommaire : panneau superposé repliable (en dessous de 85rem ; au-dessus, posé dans la marge
+// gauche en continu par le CSS seul, ce bloc ne fait alors plus qu'ouvrir/fermer un attribut inerte).
+// Page qui fusionne plusieurs langues : un sommaire par bloc de langue, donc un bouton par bloc, posé
+// en tête du bloc (masqué avec lui) ; les raccourcis clavier n'agissent que sur la langue affichée.
+for (const sommaire of document.querySelectorAll('.sommaire')) {
+  const bloc = sommaire.closest('.lang-page');
+  const affiche = () => !bloc?.hidden;
+  sommaire.id ||= bloc ? `${bloc.dataset.lang}-sommaire-panneau` : 'sommaire-panneau';
+  document.documentElement.dataset.sommaireJs = '';
+
+  const bouton = document.createElement('button');
+  bouton.type = 'button';
+  bouton.className = 'sommaire-bouton';
+  bouton.setAttribute('aria-expanded', 'false');
+  bouton.setAttribute('aria-controls', sommaire.id);
+  bouton.setAttribute('aria-keyshortcuts', 'Alt+S');
+  // Sur Mac, la touche Alt s'appelle Option (⌥).
+  const touches = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌥ S' : 'Alt+S';
+  bouton.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h11"/></svg><span>${textes(sommaire).sommaire}</span><kbd aria-hidden="true">${touches}</kbd>`;
+  sommaire.querySelector('h2')?.insertAdjacentHTML('beforeend', ` <kbd aria-hidden="true">${touches}</kbd>`);
+  // Après le lien d'évitement, qui doit rester le premier élément atteint par Tab (page fusionnée : en
+  // tête du bloc de langue, qui suit ce lien).
+  const evitement = document.querySelector('.evitement');
+  if (bloc) bloc.prepend(bouton);
+  else if (evitement) evitement.after(bouton);
+  else document.body.prepend(bouton);
+
+  const rideau = document.createElement('div');
+  rideau.className = 'sommaire-rideau';
+  sommaire.insertAdjacentElement('afterend', rideau);
+
+  // Panneau ouvert : tout le reste de la page (hors panneau, bouton, rideau, annonces) devient inert, comme
+  // derrière une fenêtre de dialogue : ni clavier ni lecteur d'écran n'en sortent.
+  let inertes = [];
+  const rendreInerte = () => {
+    for (let n = sommaire; n && n !== document.body; n = n.parentElement) {
+      for (const frere of n.parentElement.children) {
+        if (frere === n || frere === bouton || frere === rideau || frere.matches('script, #annonce') || frere.inert) continue;
+        frere.inert = true; inertes.push(frere);
+      }
+    }
+  };
+  const fermer = () => {
+    if (!sommaire.hasAttribute('data-ouvert')) return;
+    for (const n of inertes) n.inert = false;
+    inertes = [];
+    sommaire.removeAttribute('data-ouvert');
+    bouton.setAttribute('aria-expanded', 'false');
+    // Rend le focus au bouton seulement s'il était dans le panneau (sinon il resterait coincé dans un
+    // panneau caché).
+    if (sommaire.contains(document.activeElement)) bouton.focus();
+  };
+  const ouvrir = () => {
+    sommaire.setAttribute('data-ouvert', '');
+    bouton.setAttribute('aria-expanded', 'true');
+    rendreInerte();
+    sommaire.querySelector('a')?.focus();
+  };
+  bouton.addEventListener('click', () => (sommaire.hasAttribute('data-ouvert') ? fermer() : ouvrir()));
+  // Raccourci Alt+S (WCAG 2.1.4 : une lettre seule gênerait la dictée vocale, qui tape des lettres).
+  // Sur Mac, Option+S produit « ß » : la touche physique (KeyS) est acceptée quand e.key n'est pas une
+  // lettre simple. Ctrl exclu, car AltGr = Ctrl+Alt sous Windows. Ouvre le sommaire et y place le
+  // focus ; le referme si déjà ouvert (bouton visible, < 85rem), sinon (panneau fixe en marge) place
+  // simplement le focus sur la section en cours.
+  document.addEventListener('keydown', (e) => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const k = e.key?.toLowerCase();
+    if (k !== 's' && !(e.code === 'KeyS' && !/^[a-z]$/.test(k ?? ''))) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]') || !affiche()) return;
+    e.preventDefault();
+    if (bouton.getClientRects().length > 0) {
+      if (sommaire.hasAttribute('data-ouvert')) fermer();
+      else ouvrir();
+    } else {
+      (sommaire.querySelector('a[aria-current]') ?? sommaire.querySelector('a'))?.focus();
+    }
+  });
+  rideau.addEventListener('click', fermer);
+  sommaire.addEventListener('click', (e) => { if (e.target.closest('a')) fermer(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !sommaire.hasAttribute('data-ouvert')) return;
+    fermer();
+  });
+  // Confort : flèches Haut/Bas (et Début/Fin) parcourent les liens d'un même niveau, en plus de Tab.
+  // Entrée sur un lien le suit toujours. Pour un élément à sous-éléments : Droite déplie son groupe et
+  // entre dans le premier sous-élément ; Gauche, depuis un sous-élément, replie le groupe et remonte au
+  // parent. Bas sur un élément dont le groupe est déjà déplié entre dedans ; Bas depuis le dernier
+  // sous-élément passe au suivant du niveau supérieur, Haut depuis le premier remonte au parent, et Haut
+  // sur l'élément qui suit un groupe déplié arrive sur son dernier sous-élément. Simple raccourci : aucun rôle ARIA ajouté.
+  sommaire.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const actif = document.activeElement;
+    if (!actif?.matches?.('a') || !sommaire.contains(actif)) return;
+    const lienDe = (li) => li?.querySelector(':scope > a');
+    const li = actif.closest('li');
+    const groupe = li.querySelector(':scope > details');
+    const groupeParent = li.parentElement.closest('details');
+
+    if (e.key === 'ArrowRight' && groupe) {
+      e.preventDefault();
+      groupe.open = true;
+      groupe.querySelector('a')?.focus();
+      return;
+    }
+    if (e.key === 'ArrowLeft' && groupeParent) {
+      e.preventDefault();
+      groupeParent.open = false;
+      lienDe(groupeParent.closest('li')).focus();
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+
+    const fratrie = [...li.parentElement.children].map(lienDe).filter((a) => a?.offsetParent !== null);
+    const i = fratrie.indexOf(actif);
+    let cible;
+    if (e.key === 'Home') cible = fratrie[0];
+    else if (e.key === 'End') cible = fratrie.at(-1);
+    else if (e.key === 'ArrowDown') {
+      // Groupe déjà déplié : Bas entre directement dans ses sous-éléments.
+      if (groupe?.open) cible = groupe.querySelector('a');
+      else {
+        cible = fratrie[i + 1];
+        if (!cible && groupeParent) cible = lienDe(groupeParent.closest('li').nextElementSibling);
+      }
+    } else {
+      cible = fratrie[i - 1];
+      if (!cible && groupeParent) cible = lienDe(groupeParent.closest('li'));
+      // Symétrique : en remontant sur un élément dont le groupe est déplié, on arrive sur son dernier sous-élément.
+      else if (cible) {
+        const precedent = cible.closest('li').querySelector(':scope > details[open]');
+        if (precedent) cible = [...precedent.querySelectorAll('a')].at(-1);
+      }
+    }
+    if (!cible) return;
+    e.preventDefault();
+    cible.focus();
+  });
+}
+
+// Sommaire : section en cours de lecture
+const liens = new Map([...document.querySelectorAll('.sommaire a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+if (liens.size && 'IntersectionObserver' in window) {
+  const titres = [...document.querySelectorAll('.prose :is(h2, h3)[id]')].filter((h) => liens.has(h.id));
+  const visibles = new Set();
+  let actif = null;
+  const activer = (id) => {
+    if (id === actif) return;
+    liens.get(actif)?.removeAttribute('aria-current');
+    actif = id;
+    const lien = liens.get(id);
+    if (!lien) return;
+    lien.setAttribute('aria-current', 'location');
+    const groupe = lien.closest('details');
+    const sommaire = lien.closest('.sommaire');
+    // Replie tout accordéon resté ouvert d'une section précédente : l'exclusivité native de
+    // <details name=…> ne joue que si un AUTRE groupe du même nom s'ouvre ; elle ne se déclenche
+    // pas quand la section active n'a elle-même aucun groupe (lien de h2 hors accordéon).
+    for (const autre of sommaire.querySelectorAll('details[open]')) {
+      if (autre !== groupe) autre.open = false;
+    }
+    if (groupe && !groupe.open) groupe.open = true;
+    if (sommaire.scrollHeight > sommaire.clientHeight) lien.scrollIntoView({ block: 'nearest' });
+  };
+  // Page fusionnée : seuls comptent les titres de la langue affichée ; changer de langue recalcule
+  // aussitôt la section en cours (sinon le sommaire de la nouvelle langue n'en marque aucune avant
+  // le prochain défilement).
+  const recalculer = () => {
+    const affiches = titres.filter((h) => !h.closest('.lang-page[hidden]'));
+    const premier = affiches.find((h) => visibles.has(h));
+    if (premier) return activer(premier.id);
+    const dessus = affiches.filter((h) => h.getBoundingClientRect().top < 0).at(-1);
+    activer(dessus?.id ?? affiches[0]?.id);
+  };
+  const observateur = new IntersectionObserver((entrees) => {
+    for (const e of entrees) e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target);
+    recalculer();
+  }, { rootMargin: '0px 0px -65% 0px' });
+  titres.forEach((h) => observateur.observe(h));
+  const bascule = new MutationObserver(recalculer);
+  for (const bloc of document.querySelectorAll('.lang-page')) bascule.observe(bloc, { attributeFilter: ['hidden'] });
+}
+
+// Infobulles des normes (pied de page) : Échap les masque (WCAG 1.4.13, « dismissible »), jusqu'au
+// moment où le pointeur entre dans un autre élément que celui survolé, ou au prochain changement de focus.
+// Un simple mouvement sur le même mot ne la fait pas revenir (sinon Échap ne servait à rien à la souris).
+{
+  const racine = document.documentElement;
+  let survole = null;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    racine.dataset.sansInfobulle = '';
+    survole = [...document.querySelectorAll(':hover')].at(-1) ?? null;
+  });
+  const reafficher = () => { racine.removeAttribute('data-sans-infobulle'); survole = null; };
+  document.addEventListener('pointerover', (e) => { if (!survole || !survole.contains(e.target)) reafficher(); });
+  document.addEventListener('focusin', reafficher);
+}
+
+// Infobulles des termes du glossaire : positionnées en fixe sous (ou au-dessus du) mot, bornées à
+// l'écran ; visibles au survol et au focus du lien, masquées par Échap (voir plus haut). Sans JS,
+// le lien vers le glossaire reste le seul accès, ce qui suffit.
+{
+  const bulles = [...document.querySelectorAll('.gloss-bulle')];
+  // Marge de page (variable CSS --marge, peut être une expression) mesurée via un padding.
+  const marges = () => {
+    const sonde = document.createElement('div');
+    // Propriété par propriété, pas cssText : compatible avec une CSP stricte (style-src sans unsafe-inline).
+    sonde.style.position = 'absolute';
+    sonde.style.visibility = 'hidden';
+    sonde.style.setProperty('padding-inline-end', 'var(--marge, 1rem)');
+    document.body.append(sonde);
+    const droite = parseFloat(getComputedStyle(sonde).paddingRight) || 16;
+    sonde.remove();
+    return { droite };
+  };
+  const cacher = () => { for (const b of bulles) { b.style.visibility = ''; } };
+  window.addEventListener('scroll', cacher, { passive: true });
+  for (const mot of document.querySelectorAll('.gloss-mot')) {
+    const bulle = mot.querySelector('.gloss-bulle');
+    const placer = () => requestAnimationFrame(() => {
+      const r = mot.querySelector('a').getClientRects()[0];
+      if (!r) return;
+      // Largeur : au plus 34 rem (lisibilité, ~80 caractères), et jamais au-delà de la marge droite de la
+      // page ; si le mot est trop près de cette marge, la bulle recule vers la gauche (pas moins de 16 rem).
+      // L'écart avec le mot est comblé par un pont invisible (::before, CSS) : survolable, WCAG 1.4.13.
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      bulle.style.inlineSize = '';
+      bulle.style.maxInlineSize = `${Math.min(34 * rem, innerWidth - 16)}px`;
+      const marge = 8, droite = innerWidth - marges().droite, mini = Math.min(16 * rem, droite - marge);
+      const gauche = Math.max(marge, Math.min(r.left, droite - Math.min(bulle.offsetWidth, mini)));
+      bulle.style.left = `${gauche}px`;
+      bulle.style.maxInlineSize = `${Math.min(34 * rem, droite - gauche)}px`;
+      // Resserre la boîte sur sa ligne la plus longue (le CSS ne sait pas le faire après un retour à la
+      // ligne) : étendue du texte mesurée avec les rectangles de ses lignes, hors zoom d'animation en cours.
+      const plage = document.createRange();
+      plage.selectNodeContents(bulle);
+      const rects = [...plage.getClientRects()].filter((c) => c.width > 0);
+      if (rects.length) {
+        const zoom = bulle.getBoundingClientRect().width / bulle.offsetWidth || 1;
+        const etendue = (Math.max(...rects.map((c) => c.right)) - Math.min(...rects.map((c) => c.left))) / zoom;
+        const st = getComputedStyle(bulle);
+        const cadre = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight) + parseFloat(st.borderLeftWidth) + parseFloat(st.borderRightWidth);
+        bulle.style.inlineSize = `${Math.ceil(etendue + cadre) + 1}px`;
+      }
+      const haut = bulle.offsetHeight, ecart = 1.5 * rem; // = hauteur du pont invisible (CSS)
+      const dessous = r.bottom + ecart + haut + marge <= innerHeight;
+      bulle.dataset.cote = dessous ? 'bas' : 'haut';
+      bulle.style.top = `${dessous ? r.bottom + ecart : r.top - ecart - haut}px`;
+      bulle.style.visibility = 'visible';
+    });
+    mot.addEventListener('mouseenter', placer);
+    mot.addEventListener('focusin', placer);
+    mot.addEventListener('mouseleave', () => { bulle.style.visibility = ''; });
+    mot.addEventListener('focusout', () => { bulle.style.visibility = ''; });
+  }
+}
+
+// Onglets des blocs de code (WAI-ARIA tabs : flèches gauche/droite, Début/Fin, onglet actif seul dans l'ordre
+// de tabulation, activation au focus). Choisir un système change tous les blocs qui ont le même onglet ; le langage de l'onglet actif s'affiche à droite des onglets.
+{
+  const groupes = [...document.querySelectorAll('.code-onglets')];
+  if (groupes.length) document.documentElement.dataset.ongletsJs = '';
+  const choisir = (groupe, onglet) => {
+    for (const t of groupe.querySelectorAll('[role="tab"]')) {
+      const actif = t === onglet;
+      t.setAttribute('aria-selected', String(actif));
+      t.tabIndex = actif ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !actif;
+    }
+    for (const m of groupe.querySelectorAll('[data-pour]')) m.hidden = m.dataset.pour !== onglet.id;
+    const copier = groupe.querySelector('[data-copier]');
+    if (copier) copier.setAttribute('aria-labelledby', `${copier.id} ${onglet.id}`);
+  };
+  const synchroniser = (onglet) => {
+    for (const g of groupes) {
+      const pareil = g.querySelector(`[role="tab"][data-onglet="${CSS.escape(onglet.dataset.onglet)}"]`);
+      if (pareil) choisir(g, pareil);
+    }
+  };
+  for (const g of groupes) {
+    const liste = g.querySelector('[role="tablist"]');
+    liste.hidden = false;
+    for (const t of liste.querySelectorAll('[role="tab"]')) {
+      t.hidden = false;
+      const panneau = document.getElementById(t.getAttribute('aria-controls'));
+      panneau.setAttribute('role', 'tabpanel');
+      panneau.setAttribute('aria-labelledby', t.id);
+    }
+    choisir(g, g.querySelector('[role="tab"][aria-selected="true"]'));
+    liste.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) synchroniser(t); });
+    liste.addEventListener('keydown', (e) => {
+      const onglets = [...liste.querySelectorAll('[role="tab"]')];
+      const i = onglets.indexOf(document.activeElement);
+      if (i < 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const cible = { ArrowRight: onglets[(i + 1) % onglets.length], ArrowLeft: onglets[(i - 1 + onglets.length) % onglets.length], Home: onglets[0], End: onglets.at(-1) }[e.key];
+      if (!cible) return;
+      e.preventDefault();
+      cible.focus();
+      synchroniser(cible);
+    });
+  }
+}
+
+// Lien d'évitement : main reçoit le focus sans contour ; le premier titre affiche un liseré cyan une
+// seconde (CSS [data-arrivee]) pour montrer où la lecture reprend.
+{
+  for (const lien of document.querySelectorAll('.evitement')) {
+    lien.addEventListener('click', () => {
+      const cible = document.querySelector(lien.getAttribute('href'));
+      const titre = cible?.querySelector('.prose :is(h2, h3, h4)');
+      if (!titre) return;
+      titre.dataset.arrivee = '';
+      setTimeout(() => delete titre.dataset.arrivee, 1000);
+    });
+  }
+}
+</script>
+</body>
+</html>
