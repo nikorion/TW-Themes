@@ -1,12 +1,12 @@
 # Le design visuel de TiddlyWiki
 
-Ce dossier rassemble un savoir qui évolue : l’ergonomie, l’esthétique, le confort de lecture et l’accessibilité propres à TiddlyWiki. Il sert à concevoir des thèmes et les outils qui les vérifient, mais il ne dépend d’aucun de ces projets. Le design en général est déjà écrit ailleurs ; ce dossier y renvoie au lieu de le recopier.
+Ce dossier rassemble un savoir qui évolue : l’ergonomie, l’esthétique, le confort de lecture et l’accessibilité propres à TiddlyWiki. Il fait partie de TW-Themes, le dépôt de vos thèmes, et sert à concevoir les thèmes, leurs outils et les plugins qui ont une interface. Le design en général est déjà écrit ailleurs ; ce dossier y renvoie au lieu de le recopier.
 
 ## Ce que contient ce dossier
 
 Ce fichier sert de point d’entrée. Chaque sujet approfondi aura son propre fichier, listé ici.
 
-Le dossier `sources` contient des notes reprises de vos trois wikis : kms, praxisland et wiki-pi. Wiki-pi est l’ancien wiki du Raspberry Pi, appelé W: jusqu’au 4 décembre 2026. Les trois wikis sont maintenant sur votre ordinateur, dans `C:\Users\Nico\tw\`. Ce sont des copies : rien n’a été modifié dans les wikis. Leur liste, avec la date et l’état de chaque note, est dans `sources/index.md`.
+Le dossier `sources` contient des notes reprises de vos trois wikis : kms, praxisland et wiki-pi. Wiki-pi est l’ancien wiki du Raspberry Pi, appelé W: jusqu’au 4 décembre 2026. Les trois wikis sont maintenant sur votre ordinateur, dans `C:\Users\Nico\tw\`. Ce sont des copies : rien n’a été modifié dans les wikis. Leur liste, avec la date et l’état de chaque note, est dans `sources/index.md`. Ce dossier disparaîtra quand les trois wikis seront fusionnés et que leurs notes auront été reprises ici.
 
 ## Questions propres à TiddlyWiki
 
@@ -30,7 +30,7 @@ Le thème habille aussi l’éditeur, l’aperçu, la barre d’outils et le pan
 
 ### Projets TiddlyWiki
 
-- **Thèmes et leurs outils** (`C:\projects\tw\nikorion\TW-Themes\`) : tous les thèmes, dont Folio, le premier conçu avec ce savoir, et leurs outils : le tableau de bord qui choisit le thème actif et sa palette, la page Specimen et la bascule entre mode clair et mode sombre.
+- **Thèmes et leurs outils**, dans le reste de ce dépôt (dossiers `src` et `wiki`) : tous les thèmes, dont Folio, le premier conçu avec ce savoir, et leurs outils : le tableau de bord qui choisit le thème actif et sa palette, la page Specimen et la bascule entre mode clair et mode sombre.
 
 ### Le design en général
 

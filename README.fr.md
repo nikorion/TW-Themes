@@ -91,6 +91,7 @@ Folio demande TiddlyWiki 5.3.5 ou plus récent, et les polices Inter, Palatino L
 | `src/<thème>/` | Sources d’un plugin de thème |
 | `wiki/` | Wiki de dev : Dashboard, Specimen, boutons de thème et de palette |
 | `demo/` | Réglages de la démo : thème, page d’ouverture, boutons masqués |
+| `design/` | Savoir sur le design visuel de TiddlyWiki, en français |
 | `package.json` | Scripts et règles de réécriture (`twDev.writeBack`) |
 | `scripts/palettes.mjs` | Génère *Folio Auto*, vérifie les clés et les contrastes |
 | `src/folio/styles/*.tid` | Feuilles de style taguées `$:/tags/Stylesheet` |

@@ -91,6 +91,7 @@ Folio needs TiddlyWiki 5.3.5 or later, and the fonts Inter, Palatino Linotype an
 | `src/<theme>/` | Sources of a theme plugin |
 | `wiki/` | Dev wiki: Dashboard, Specimen, theme and palette buttons |
 | `demo/` | Settings of the demo: theme, opening page, hidden buttons |
+| `design/` | Notes on the visual design of TiddlyWiki, in French |
 | `package.json` | Scripts and write-back rules (`twDev.writeBack`) |
 | `scripts/palettes.mjs` | Generates *Folio Auto*, checks keys and contrasts |
 | `src/folio/styles/*.tid` | Stylesheets tagged `$:/tags/Stylesheet` |
