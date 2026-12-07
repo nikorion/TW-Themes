@@ -6,7 +6,7 @@ Ce dossier rassemble un savoir qui évolue : l’ergonomie, l’esthétique, le
 
 Ce fichier sert de point d’entrée. Chaque sujet approfondi aura son propre fichier, listé ici.
 
-Le dossier `sources` contient des notes reprises de vos trois wikis : kms, W: et praxisland. Ce sont des copies : rien n’a été modifié dans les wikis. Leur liste, avec la date et l’état de chaque note, est dans `sources/index.md`.
+Le dossier `sources` contient des notes reprises de vos trois wikis : kms, praxisland et wiki-pi. Wiki-pi est l’ancien wiki du Raspberry Pi, appelé W: jusqu’au 4 décembre 2026. Les trois wikis sont maintenant sur votre ordinateur, dans `C:\Users\Nico\tw\`. Ce sont des copies : rien n’a été modifié dans les wikis. Leur liste, avec la date et l’état de chaque note, est dans `sources/index.md`.
 
 ## Questions propres à TiddlyWiki
 
