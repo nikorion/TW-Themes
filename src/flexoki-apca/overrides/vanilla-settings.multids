@@ -1,10 +1,10 @@
 title: $:/themes/tiddlywiki/vanilla/
 type: text/vnd.tiddlywiki
 
-metrics/bodyfontsize: 15px
-metrics/bodylineheight: 22px
-metrics/fontsize: 14px
-metrics/lineheight: 20px
+metrics/bodyfontsize: 18px
+metrics/bodylineheight: 29px
+metrics/fontsize: 16px
+metrics/lineheight: 24px
 metrics/sidebarbreakpoint: 960px
 metrics/sidebarwidth: 350px
 metrics/storyleft: 0px
@@ -12,5 +12,6 @@ metrics/storyright: 770px
 metrics/storytop: 0px
 metrics/storywidth: 770px
 metrics/tiddlerwidth: 686px
-settings/codefontfamily: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace
-settings/fontfamily: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"
+settings/codefontfamily: "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace
+settings/editorfontfamily: "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace
+settings/fontfamily: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Noto Sans", "Source Sans 3", "DejaVu Sans", system-ui, sans-serif

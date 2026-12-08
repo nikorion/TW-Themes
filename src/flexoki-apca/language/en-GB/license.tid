@@ -16,3 +16,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ! Third-party components
 
 * The palettes use the colours of [[Flexoki|https://stephango.com/flexoki]] by Steph Ango (MIT, Copyright (©) 2023 Steph Ango), with other steps of its scales chosen for contrast.
+* The headings use the font Domitian, a free clone of Palatino, shipped with the theme: Copyright (©) 2014, 2015 (URW)++ Design & Development, Copyright (©) 2019–2020 Daniel Benjamin Miller, under the SIL Open Font License 1.1 ([[full text|$:/themes/nikorion/flexoki-apca/fonts/Domitian-OFL.txt]]).

@@ -18,3 +18,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ! Composants tiers
 
 * Les palettes utilisent les couleurs de [[Flexoki|https://stephango.com/flexoki]] de Steph Ango (MIT, Copyright (©) 2023 Steph Ango), avec d’autres paliers de ses gammes, choisis pour le contraste.
+* Les titres utilisent la police Domitian, un clone libre de Palatino, livrée avec le thème : Copyright (©) 2014, 2015 (URW)++ Design & Development, Copyright (©) 2019–2020 Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 ([[texte complet|$:/themes/nikorion/flexoki-apca/fonts/Domitian-OFL.txt]]).

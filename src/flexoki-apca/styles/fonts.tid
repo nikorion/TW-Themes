@@ -1,0 +1,26 @@
+created: 20261209130000000
+creator: nikorion
+modified: 20261209130000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/fonts
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+/* Domitian, a free clone of Palatino (SIL Open Font License 1.1, see fonts/Domitian-OFL.txt),
+   shipped with the theme so that headings keep a Palatino design where Palatino is not installed.
+   Roman and italic only: headings are not bold. An installed Domitian is used first (local). */
+@font-face {
+	font-family: "Domitian";
+	src: local("Domitian Roman"), local("Domitian-Roman"), url("<<datauri "$:/themes/nikorion/flexoki-apca/fonts/Domitian-Roman.otf">>") format("opentype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Domitian";
+	src: local("Domitian Italic"), local("Domitian-Italic"), url("<<datauri "$:/themes/nikorion/flexoki-apca/fonts/Domitian-Italic.otf">>") format("opentype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}

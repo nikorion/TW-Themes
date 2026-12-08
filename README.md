@@ -26,7 +26,7 @@ The commands rely on the sibling repository `tw-dev`, which runs the dev server.
 The dev wiki (`wiki/`) opens on 4 tiddlers:
 
 - *Dashboard* lists the themes with their version, their source folder and the names of their palettes (for Vanilla, the Vanilla palette of the core). Its buttons select the active theme and its palette.
-- *Specimen* shows every part of the interface the theme styles: headings, text, lists, quotes, tables, code, a picture, buttons, form fields, a collapsible block, tabs, a modal window and a notification. It starts with the same buttons as the Dashboard.
+- *Specimen* shows every part of the interface the theme styles: headings, text, lists, quotes, tables, code, a picture, buttons, form fields, a collapsible block, tabs, a modal window and a notification.
 - *Edits here become the theme* explains how the browser edits reach the sources (next section).
 - *Playground* is the earlier showcase of Folio.
 
@@ -43,7 +43,7 @@ While `pnpm dev` runs, whatever you create or edit in the browser is written int
 - a new tiddler goes to the theme its title belongs to (`$:/themes/nikorion/<theme>/…`), otherwise to the active theme (Flexoki-APCA when Vanilla is active);
 - in that theme, an override (a title the core, Vanilla or a third-party plugin of the wiki already ships, or a title under `$:/core/`, `$:/language/`, `$:/palettes/`, `$:/plugins/`) goes to `overrides/`, an image to `images/`, a stylesheet to `styles/`, a palette to `palettes/`, procedures (tag `$:/tags/Global` or `$:/tags/Macro`) to `procedures/`, an interface piece (another `$:/tags/…` tag) to `ui/`, a `$:/config/…` setting to `config/`, anything else to `content/`. The server cannot see the shadow tiddlers of the browser: it recognises an override by reading the core, Vanilla and the plugin files of the wiki from disk.
 
-The tiddlers that were already files of the dev wiki when the server started stay in the wiki, and so do `$:/theme` and `$:/palette`. These 2 hold the choice made in the Dashboard: git ignores them, so each computer keeps its own. The rules are set in the `twDev.writeBack` field of `package.json` and applied by `tw-dev`. The Dashboard of the dev wiki repeats them, with their warnings, under the table of themes.
+The tiddlers that were already files of the dev wiki when the server started stay in the wiki, and so do `$:/theme` and `$:/palette`. These 2 hold the choice made in the Dashboard: git ignores them, so each computer keeps its own. The rules are set in the `twDev.writeBack` field of `package.json` and applied by `tw-dev`. The Dashboard of the dev wiki sums them up under the table of themes and links to the tiddler *Edits here become the theme*, which gives them in full.
 
 ## Add a theme
 
@@ -57,7 +57,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## The demo
 
-`pnpm build` writes the demo into `docs/`. It is the dev wiki without the Dashboard, the Playground and the editing tools: it opens on the Specimen page with Folio, and its buttons switch theme and palette. The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
+`pnpm build` writes the demo into `docs/`. It is the dev wiki without the Playground and the editing tools: it opens on the Dashboard, whose buttons switch theme and palette, and on the Specimen page, with Flexoki-APCA. The Dashboard of the demo leaves out what only holds in the dev wiki (where edits go). The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
 
 ## Folio
 
@@ -91,9 +91,10 @@ Folio needs TiddlyWiki 5.3.5 or later, and the fonts Inter, Palatino Linotype an
 
 ## Flexoki-APCA
 
-Flexoki-APCA is the Vanilla theme with the colours of [Flexoki](https://stephango.com/flexoki), reworked for contrast. It is built like Folio, so that it can grow: `plugin-priority` 100, the Vanilla settings in `overrides/vanilla-settings.multids` (at the values of Vanilla for now: fonts, sizes, line heights, widths), a settings tab (empty for now), and `styles/properties.tid`, which emits the internal keys of its palettes as CSS variables (`--tpc-nk-flexoki-tx-2`…) for its stylesheets. Its stylesheets are, so far, the 3 it shares with Folio: page backdrop, link icons and focus of edit fields. It ships 3 palettes: *Flexoki-APCA Light*, *Flexoki-APCA Dark*, and *Flexoki-APCA Auto*, which follows the system. They are not the Flexoki palettes of the core, which keep the original steps of Flexoki.
+Flexoki-APCA is the Vanilla theme with the colours of [Flexoki](https://stephango.com/flexoki), reworked for contrast. It is built like Folio, so that it can grow: `plugin-priority` 100, the Vanilla settings in `overrides/vanilla-settings.multids` (its fonts, sizes and line heights), a settings tab (empty for now), and `styles/properties.tid`, which emits the internal keys of its palettes as CSS variables (`--tpc-nk-flexoki-tx-2`…) for its stylesheets. Its stylesheets are the 3 it shares with Folio (page backdrop, link icons, focus of edit fields) and its typography. It ships 3 palettes: *Flexoki-APCA Light*, *Flexoki-APCA Dark*, and *Flexoki-APCA Auto*, which follows the system. They are not the Flexoki palettes of the core, which keep the original steps of Flexoki.
 
 - *Flexoki-APCA Light* and *Flexoki-APCA Dark* (generated) are built in 3 layers, like the Flexoki palettes of the core: base colours of Flexoki, roles (text, muted text, link…), then the Vanilla keys, each layer pointing to the previous one with `<<colour …>>`. Their internal keys (`nk-flexoki-*`) are read by the palette and, as CSS variables, by the stylesheets of the theme; with another palette these variables are not defined, so a stylesheet that reads one gives a Vanilla key as fallback.
+- Typography (`styles/typography.tid` and the Vanilla settings): body text at 18px, weight 350, in Segoe UI Variable; headings in Palatino Linotype; code in JetBrains Mono. Each font stack puts that font first where it is installed, then free fonts found on Linux: Noto Sans, Source Sans 3 and DejaVu Sans for the text, the Palatino clones Domitian, TeX Gyre Pagella and P052 for headings (Domitian, roman and italic, is shipped in `src/flexoki-apca/fonts/`, so headings keep a Palatino design everywhere; an installed Domitian is used first), Cascadia Mono, DejaVu Sans Mono and Noto Sans Mono for code, brought to the x-height of the text so that inline code does not look bigger than the words around it. Headings of the tiddler text follow the TiddlyWiki convention (`!` is h1): each level is smaller than the tiddler title and distinct from the next. Text blocks are at most 32.8em wide, so lines keep to 80 characters (WCAG 1.4.8); tables and code keep the whole width.
 - *Flexoki-APCA Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads *Flexoki-APCA Dark* or *Flexoki-APCA Light* according to `$:/info/browser/darkmode`. It also lists the internal keys, so that their `<<colour …>>` links still resolve when it is the current palette.
 
 The palettes are not edited by hand: change the roles or the keys in `scripts/flexoki-palettes.mjs`, then run `pnpm flexoki` and `pnpm palettes`. For each text role, the script starts from the Flexoki step and moves one step at a time towards more contrast, until every pair the role belongs to reaches its threshold: 7:1 (WCAG AAA) and the APCA level of the role. Body text Lc 90 in light mode and Lc 75 in dark mode, links, titles and code Lc 75, secondary text Lc 60, very muted text and icons Lc 45, borders Lc 15; links are never underlined. On the secondary backgrounds (page, tabs, notices), muted text needs only 4.5:1 and Lc 45, so that it stays lighter than the body text. `pnpm palettes` checks the same levels. The border of edit fields (role `ui-field`) reaches 3:1 against the tiddler (WCAG 1.4.11), and `pnpm palettes` checks it in every palette, Folio included, along with the focus outline (colour `primary`), 3:1 against the field, the tiddler and the page. Accents of text (links, visited links, code) do not change step: the darker or lighter steps of Flexoki are greyer, so these roles keep the hue and chroma of their Flexoki accent and only their OKLCH lightness moves (base colour `nk-flexoki-<hue>-l<lightness in %>`).
@@ -127,4 +128,4 @@ Install it like Folio: link `src/flexoki-apca` as `nikorion/flexoki-apca`, list 
 
 ## Licence
 
-MIT licence, see `LICENSE`. The code highlighting stylesheet of Folio is the Obsidian theme of highlight.js, ported by Alexander Marenin (BSD 3-Clause licence).
+MIT licence, see `LICENSE`. The code highlighting stylesheet of Folio is the Obsidian theme of highlight.js, ported by Alexander Marenin (BSD 3-Clause licence). The Domitian font shipped with Flexoki-APCA is by (URW)++ Design & Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (`src/flexoki-apca/fonts/Domitian-OFL.txt`).
