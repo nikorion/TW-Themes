@@ -1,0 +1,8 @@
+created: 20261209110000000
+creator: nikorion
+modified: 20261209110000000
+modifier: nikorion
+title: $:/SiteSubtitle
+type: text/vnd.tiddlywiki
+
+<%if [[Edits here become the theme]is[tiddler]] %><<dev-lingo "Site/Subtitle">><%else%><<dev-lingo "Site/SubtitleDemo">><%endif%>

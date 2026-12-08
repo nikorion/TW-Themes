@@ -1,11 +1,9 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261203120000000
+modified: 20261209100000000
 modifier: nikorion
 title: Specimen
 type: text/vnd.tiddlywiki
-
-{{$:/nikorion/themes/picker}}
 
 <<dev-lingo "Specimen/Intro" mode="block">>
 

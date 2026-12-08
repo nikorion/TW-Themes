@@ -1,11 +1,15 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261208170000000
+modified: 20261209100000000
 modifier: nikorion
 title: Dashboard
 type: text/vnd.tiddlywiki
 
 <<dev-lingo "Dashboard/Intro" mode="block">>
+
+<%if [[Edits here become the theme]is[tiddler]] %>
+<<dev-lingo "Dashboard/IntroDev" mode="block">>
+<%endif%>
 
 {{$:/nikorion/themes/picker}}
 
@@ -27,8 +31,16 @@ type: text/vnd.tiddlywiki
 </table>
 </$let>
 
+<%if [[Edits here become the theme]is[tiddler]] %>
+
 <<dev-lingo "Dashboard/Edit" mode="block">>
 
-{{$:/nikorion/themes/writeback-notice}}
+* <<dev-lingo "Dashboard/EditWhere">>
+* <<dev-lingo "Dashboard/EditNever">>
+* <<dev-lingo "Dashboard/EditCare">>
+
+<<dev-lingo "Dashboard/EditMore" mode="block">>
+
+<%endif%>
 
 <<dev-lingo "Dashboard/Specimen" mode="block">>

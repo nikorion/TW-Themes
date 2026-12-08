@@ -8,7 +8,10 @@ Scheme/Caption: clair/sombre
 Scheme/Description: Fait passer le thème actif de sa palette claire à sa palette sombre, et inversement
 Scheme/ToDark: Mode sombre
 Scheme/ToLight: Mode clair
-Dashboard/Intro: Choisissez le thème sur lequel vous travaillez et sa palette. Le choix reste sur cet ordinateur.
+Site/Subtitle: Atelier des thèmes TiddlyWiki de nikorion : les choisir, les vérifier et les modifier dans le navigateur
+Site/SubtitleDemo: Les thèmes TiddlyWiki de nikorion : choisissez-en un et vérifiez son rendu
+Dashboard/Intro: Choisissez le thème actif et sa palette.
+Dashboard/IntroDev: Le choix reste sur cet ordinateur.
 Dashboard/Theme: Thème
 Dashboard/Version: Version
 Dashboard/Sources: Sources
@@ -16,4 +19,8 @@ Dashboard/Palettes: Palettes
 Dashboard/Active: actif
 Dashboard/Core: cœur de TiddlyWiki, en référence
 Dashboard/Edit: !! Où vont vos modifications
+Dashboard/EditWhere: Pendant `pnpm dev`, ce que vous créez ou modifiez ici va dans les sources d’un thème (`src/<thème>/`), pas dans le wiki.
+Dashboard/EditNever: Jamais pris : les brouillons, le thème et la palette actifs, les tiddlers de ce wiki (Dashboard, Specimen…).
+Dashboard/EditCare: Ne créez pas de fichier à la main dans `wiki/tiddlers/` pendant ce temps. Rien n’est commité tout seul.
+Dashboard/EditMore: Où va chaque tiddler : [[Edits here become the theme]].
 Dashboard/Specimen: Le [[Specimen]] montre les éléments courants d’un tiddler et de l’interface.
