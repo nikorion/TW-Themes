@@ -32,6 +32,22 @@ html .tc-titlebar .tc-title,
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 }
 
+/* Site title in Rochester, a script font (choice of the user, 2026-12-09); the serif headings
+   font where it fails to load. Larger than the serif title (2.35em in Vanilla): a script font
+   needs size to stay legible, and Rochester has lowercase letters 13% lower than Palatino's. */
+html .tc-site-title {
+	font-family: Rochester, var(--nk-flexoki-serif);
+	font-size: 3.2em;
+	line-height: 1.1;
+	font-variant-ligatures: common-ligatures;
+	/* The swashes of a script font reach past the box of the text (4px left of the T of
+	   "TW-Themes"); the metallic paint (styles/metal) is clipped to that box. A padding widens it,
+	   the negative start margin keeps the title where it was (a negative end margin too would make
+	   the sidebar scroll sideways). */
+	padding-inline: 0.15em;
+	margin-inline-start: -0.15em;
+}
+
 /* Headings of the tiddler text follow the TiddlyWiki convention (! = h1, !! = h2…), so that
    existing wikis need no rewriting. Each level is smaller than the tiddler title (2.35em of the
    tiddler frame, set by Vanilla) and distinct from the next: h2 has a thin rule, h3 no rule,
