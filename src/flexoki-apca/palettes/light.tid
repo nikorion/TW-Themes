@@ -72,7 +72,7 @@ nk-flexoki-info: <<colour nk-flexoki-blue-800>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>
 nk-flexoki-success: <<colour nk-flexoki-green-600>>
 nk-flexoki-download-bg: <<colour nk-flexoki-green-700>>
-nk-flexoki-gloss: rgba(255, 255, 255, 0.5)
+nk-flexoki-gloss: rgba(255, 255, 255, 0)
 
 alert-background: <<colour nk-flexoki-alert-bg>>
 alert-border: <<colour nk-flexoki-yellow-600>>

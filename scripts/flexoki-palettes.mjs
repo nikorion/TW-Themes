@@ -34,10 +34,11 @@ const opacityMatch = /tiddler-background\) (\d+)%, transparent/
 	.exec(readFileSync(join(root, "src", "flexoki-apca", "styles", "tiddlers.tid"), "utf8"));
 const TIDDLER_OPACITY = opacityMatch ? Number(opacityMatch[1]) / 100 : 1;
 // Glazed paper (choice of the user, 2026-12-08): a white, partly transparent, over a part of each
-// tiddler cut by a sharp diagonal, barely visible. Alpha by mode: the light tiddler is already near
-// white, so it needs much more alpha to show at all. Written as the key nk-flexoki-gloss, and text
-// on the tiddlers is checked over it too (in dark mode it lowers the contrast a little).
-const GLOSS = { light: 0.5, dark: 0.035 };
+// tiddler cut by a sharp diagonal, barely visible. Written as the key nk-flexoki-gloss, and text
+// on the tiddlers is checked over it too (it lowers the contrast a little). Dark mode only (choice
+// of the user, 2026-12-08): on the near-white light paper it could not be seen, even at 0.5, so 0
+// there; dark 0.025 (0.035 before, a little less visible as asked).
+const GLOSS = { light: 0, dark: 0.025 };
 
 // ---------- Flexoki scales (README of kepano/flexoki, MIT licence, Copyright (c) 2023 Steph Ango) ----------
 

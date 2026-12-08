@@ -20,7 +20,10 @@ html body.tc-body .tc-tiddler-frame {
    are not jagged), the broad one brighter towards its middle. It is fixed to the window, like the
    reflection of a light: the tiddlers slide under it when the story scrolls or a tiddler moves, so the
    sheen travels across them. Barely visible; never brighter than the key nk-flexoki-gloss of the
-   palette (alpha by mode), which scripts/flexoki-palettes.mjs checks the text against. */
+   palette (alpha by mode), which scripts/flexoki-palettes.mjs checks the text against. Dark mode only:
+   alpha 0 in the light palette, where it could not be seen on the near-white paper (choice of the
+   user, 2026-12-08). Laid over the text, then put back under it the same day: over the text, the
+   light mode had to darken all its text to keep the contrast. */
 :root {
 	--nk-tiddler-gloss: linear-gradient(118deg,
 		transparent 0 20%,
