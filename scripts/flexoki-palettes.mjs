@@ -103,6 +103,14 @@ const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title",
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
 
 const TEXT_BGS = ["bg", "bg-2", "inset", "surface"];
+// Hues of the holographic sparkles (choice of the user, 2026-12-08), written as nk-flexoki-holo-1…8.
+// Decorative: one-pixel glints, no text on them. The stylesheet blends them in mode difference,
+// which shows |paper - value|: in dark mode the value is the accent itself, at a light step so that
+// the glints keep the brightness of the former white ones; in light mode it is the complement of the
+// accent to the paper (paper - accent, channel by channel), so that a glint shows the accent, not
+// its opposite.
+const HOLO = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "magenta"];
+const HOLO_STEP = { light: "600", dark: "300" };
 const ROLES = [
 	// Backgrounds and borders (fixed)
 	["bg", "base", "paper", "950"], // tiddlers
@@ -134,6 +142,16 @@ const ROLES = [
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 75]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
+	// Metallic paint of the tiddler titles and of the h1 headings, dark mode only (choice of the user,
+	// 2026-12-08): three tones of a gradient fixed to the window, the reflection sliding over the
+	// titles as the story scrolls; each tone is checked like a title. In light mode the keys are
+	// written currentColor (see METAL below): the titles keep their own colour.
+	["metal-lo", "base", "950", "300", [["bg", 7, 75]]],
+	["metal-mid", "base", "950", "100", [["bg", 7, 75]]],
+	["metal-hi", "base", "950", "paper", [["bg", 7, 75]]],
+	// A cool tint between the warm greys: with every tone at Lc 75 or more, the lightness range is
+	// narrow, and a change of hue makes the sheen readable.
+	["metal-tint", "blue", "950", "100", [["bg", 7, 75]]],
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
 	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
@@ -250,6 +268,12 @@ function build(mode) {
 		return m ? `${m[1]}-${dark ? m[3] : m[2]}` : null;
 	};
 	for (const v of Object.values(KEYS)) if (direct(v)) used.add(direct(v));
+	if (dark) for (const h of HOLO) used.add(`${h}-${HOLO_STEP.dark}`);
+	const holo = (h) => {
+		if (dark) return `<<colour nk-flexoki-${h}-${HOLO_STEP.dark}>>`;
+		const p = parse(hex("bg")), a = parse(FLEXOKI[h][HOLO_STEP.light]);
+		return "#" + ["r", "g", "b"].map((k) => Math.max(0, p[k] - a[k]).toString(16).padStart(2, "0")).join("").toUpperCase();
+	};
 	const value = (v) => {
 		if (v.startsWith("=")) return `<<colour ${v.slice(1)}>>`;
 		if (roles.has(v)) return `<<colour nk-flexoki-${v}>>`;
@@ -268,8 +292,9 @@ function build(mode) {
 		"",
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
-		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: <<colour nk-flexoki-${hue}-${step}>>`),
+		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${r.startsWith("metal-") && !dark ? "currentColor" : `<<colour nk-flexoki-${hue}-${step}>>`}`),
 		`nk-flexoki-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
+		...HOLO.map((h, i) => `nk-flexoki-holo-${i + 1}: ${holo(h)}`),
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
 	].join("\n");

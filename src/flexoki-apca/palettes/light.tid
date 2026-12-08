@@ -34,6 +34,7 @@ nk-flexoki-cyan-l42: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-800: #163B66
+nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l46: #18579E
 nk-flexoki-purple-600: #5E409D
 nk-flexoki-magenta-600: #A02F6F
@@ -58,6 +59,10 @@ nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-50>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-paper>>
 nk-flexoki-tx: <<colour nk-flexoki-base-900>>
 nk-flexoki-title: <<colour nk-flexoki-base-950>>
+nk-flexoki-metal-lo: currentColor
+nk-flexoki-metal-mid: currentColor
+nk-flexoki-metal-hi: currentColor
+nk-flexoki-metal-tint: currentColor
 nk-flexoki-tx-2: <<colour nk-flexoki-base-l46>>
 nk-flexoki-tx-3: <<colour nk-flexoki-base-600>>
 nk-flexoki-tx-3-page: <<colour nk-flexoki-base-700>>
@@ -73,6 +78,14 @@ nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>
 nk-flexoki-success: <<colour nk-flexoki-green-600>>
 nk-flexoki-download-bg: <<colour nk-flexoki-green-700>>
 nk-flexoki-gloss: rgba(255, 255, 255, 0)
+nk-flexoki-holo-1: #50CCC7
+nk-flexoki-holo-2: #43AADB
+nk-flexoki-holo-3: #5279EF
+nk-flexoki-holo-4: #997CE5
+nk-flexoki-holo-5: #DB7975
+nk-flexoki-holo-6: #DF9E4A
+nk-flexoki-holo-7: #A1BC53
+nk-flexoki-holo-8: #5FCD81
 
 alert-background: <<colour nk-flexoki-alert-bg>>
 alert-border: <<colour nk-flexoki-yellow-600>>

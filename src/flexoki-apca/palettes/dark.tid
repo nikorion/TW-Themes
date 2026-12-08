@@ -5,6 +5,7 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
+nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-150: #DAD8CE
 nk-flexoki-base-400: #9F9D96
@@ -15,8 +16,11 @@ nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l77: #B7B5B0
 nk-flexoki-red-150: #FDB2A2
+nk-flexoki-red-300: #E8705F
 nk-flexoki-red-900: #3E1715
+nk-flexoki-orange-300: #EC8B49
 nk-flexoki-orange-l85: #FFBD99
+nk-flexoki-yellow-300: #DFB431
 nk-flexoki-yellow-400: #D0A215
 nk-flexoki-yellow-700: #8E6B01
 nk-flexoki-yellow-850: #503D02
@@ -27,12 +31,17 @@ nk-flexoki-green-300: #A0AF54
 nk-flexoki-green-700: #536907
 nk-flexoki-green-850: #313D07
 nk-flexoki-green-900: #252D09
+nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-l84: #76E0D5
+nk-flexoki-blue-100: #C6DDE8
 nk-flexoki-blue-200: #92BFDB
+nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l85: #A5D4FF
+nk-flexoki-purple-300: #A699D0
 nk-flexoki-purple-l86: #D0C9FF
+nk-flexoki-magenta-300: #E47DA8
 nk-flexoki-magenta-l78: #FF8CC4
 
 nk-flexoki-bg: <<colour nk-flexoki-base-950>>
@@ -55,6 +64,10 @@ nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-black>>
 nk-flexoki-tx: <<colour nk-flexoki-base-150>>
 nk-flexoki-title: <<colour nk-flexoki-base-100>>
+nk-flexoki-metal-lo: <<colour nk-flexoki-base-150>>
+nk-flexoki-metal-mid: <<colour nk-flexoki-base-100>>
+nk-flexoki-metal-hi: <<colour nk-flexoki-base-paper>>
+nk-flexoki-metal-tint: <<colour nk-flexoki-blue-100>>
 nk-flexoki-tx-2: <<colour nk-flexoki-base-l77>>
 nk-flexoki-tx-3: <<colour nk-flexoki-base-400>>
 nk-flexoki-tx-3-page: <<colour nk-flexoki-base-400>>
@@ -70,6 +83,14 @@ nk-flexoki-warning: <<colour nk-flexoki-yellow-400>>
 nk-flexoki-success: <<colour nk-flexoki-green-300>>
 nk-flexoki-download-bg: <<colour nk-flexoki-green-200>>
 nk-flexoki-gloss: rgba(255, 255, 255, 0.025)
+nk-flexoki-holo-1: <<colour nk-flexoki-red-300>>
+nk-flexoki-holo-2: <<colour nk-flexoki-orange-300>>
+nk-flexoki-holo-3: <<colour nk-flexoki-yellow-300>>
+nk-flexoki-holo-4: <<colour nk-flexoki-green-300>>
+nk-flexoki-holo-5: <<colour nk-flexoki-cyan-300>>
+nk-flexoki-holo-6: <<colour nk-flexoki-blue-300>>
+nk-flexoki-holo-7: <<colour nk-flexoki-purple-300>>
+nk-flexoki-holo-8: <<colour nk-flexoki-magenta-300>>
 
 alert-background: <<colour nk-flexoki-alert-bg>>
 alert-border: <<colour nk-flexoki-yellow-400>>
