@@ -939,10 +939,9 @@
 <h2 id="en-the-dev-wiki">The dev wiki<a class="ancre" href="#en-the-dev-wiki"><span class="visuellement-cache">Link to section « The dev wiki »</span><span aria-hidden="true">#</span></a></h2>
 <p>The dev wiki (<code>wiki/</code>) opens on 4 tiddlers:</p>
 <ul>
-<li><em>Dashboard</em> lists the themes with their version, their source folder and the names of their palettes (for Vanilla, the Vanilla <span class="gloss-mot"><a class="gloss" href="#en-glossaire-palette" id="en-glossaire-ref-palette" aria-describedby="en-glossaire-bulle-palette">palette<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-palette" aria-hidden="true">The set of named colours a wiki uses, one tiddler with a value for each key such as <code>page-background</code> or <code>foreground</code>.</span></span> of the core). Its buttons select the active theme and its palette.</li>
+<li><em>Dashboard</em> lists the themes with their version, their source folder and the names of their palettes (for Vanilla, the Vanilla <span class="gloss-mot"><a class="gloss" href="#en-glossaire-palette" id="en-glossaire-ref-palette" aria-describedby="en-glossaire-bulle-palette">palette<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-palette" aria-hidden="true">The set of named colours a wiki uses, one tiddler with a value for each key such as <code>page-background</code> or <code>foreground</code>.</span></span> of the core). Its radio buttons select the active theme and its palette. With Vanilla and Flexoki-APCA, the list of palettes also offers the original Flexoki palettes of TiddlyWiki (<em>Flexoki Light</em> and <em>Flexoki Dark</em>), to compare them with the reworked ones.</li>
 <li><em>Specimen</em> shows every part of the interface the theme styles: headings, text, lists, quotes, tables, code, a picture, buttons, form fields, a collapsible block, tabs, a modal window and a notification.</li>
 <li><em>Edits here become the theme</em> explains how the browser edits reach the sources (next section).</li>
-<li><em>Playground</em> is the earlier showcase of Folio.</li>
 </ul>
 <p>A sun and moon button in the page toolbar switches the active theme between its light and dark palettes. It appears only when the theme has both; a theme with a single palette keeps it. When the theme has several pairs, the button goes to the twin of the current palette: same title, with <code>light</code> and <code>dark</code> swapped (Flexoki-APCA Light and Flexoki-APCA Dark, for example).</p>
 <p>Activating a theme deletes <code>$:/palette</code> rather than setting it. TiddlyWiki registers the shadow tiddlers of the active theme only, so the palettes of another theme do not exist until it is active. Once <code>$:/palette</code> is gone, the new theme’s own <code>$:/palette</code> shadow applies (<em>Folio Auto</em> for Folio, <em>Flexoki-APCA Auto</em> for Flexoki-APCA), otherwise the one of the core (Vanilla). The Dashboard still lists the palettes of an inactive theme: it reads them from the plugin tiddler itself.</p>
@@ -965,7 +964,7 @@
 </ol>
 <p>The build then makes <code>dist/TW-&lt;Theme&gt;-Plugin.json</code> and adds the theme to the demo without any other change.</p>
 <h2 id="en-the-demo">The demo<a class="ancre" href="#en-the-demo"><span class="visuellement-cache">Link to section « The demo »</span><span aria-hidden="true">#</span></a></h2>
-<p><code>pnpm build</code> writes the demo into <code>docs/</code>. It is the dev wiki without the Playground and the editing tools: it opens on the Dashboard, whose buttons switch theme and palette, and on the Specimen page, with Flexoki-APCA. The Dashboard of the demo leaves out what only holds in the dev wiki (where edits go). The files of <code>demo/</code> set the theme and the opening page and hide the buttons that create or change tiddlers.</p>
+<p><code>pnpm build</code> writes the demo into <code>docs/</code>. It is the dev wiki without the editing tools: it opens on the Dashboard, whose radio buttons switch theme and palette, and on the Specimen page, with Flexoki-APCA. The Dashboard of the demo leaves out what only holds in the dev wiki (where edits go). The files of <code>demo/</code> set the theme and the opening page and hide the buttons that create or change tiddlers.</p>
 <h2 id="en-folio">Folio<a class="ancre" href="#en-folio"><span class="visuellement-cache">Link to section « Folio »</span><span aria-hidden="true">#</span></a></h2>
 <p>Folio is a theme made for reading. It builds on the Vanilla theme and works with any palette. It also ships 3 palettes: <em>Folio Light</em>, <em>Folio Dark</em>, and <em>Folio Auto</em>, which follows the light or dark setting of the system.</p>
 <div class="alerte alerte-warning" role="note" aria-label="Warning">
@@ -979,7 +978,7 @@
 <li><code>src/folio/styles/</code> holds 10 stylesheets, titled <code>$:/themes/nikorion/folio/styles/*</code> like the source tree. They hard-code no colour: they read the palette keys as CSS variables (<code>--tpc-&lt;key&gt;</code>), and only the keys every palette has (those of the Vanilla palette of the core), so that any palette works.</li>
 <li>A few optional keys of Folio (<code>nk-hljs-*</code> for code highlighting, <code>nk-site-title-shadow</code>) are not standard: <code>palettes/fallbacks.tid</code> gives their value when the current palette lacks them, and <code>styles/properties.tid</code> emits them as CSS variables.</li>
 <li><code>src/folio/palettes/</code> holds 3 palettes, and each one gives a value to every Vanilla key. <em>Folio Light</em> and <em>Folio Dark</em> carry those keys only. <em>Folio Auto</em> (<code>auto.tid</code>, generated) takes each value from <code>pick.tid</code>, which reads the light or dark palette named in <code>$:/config/nikorion/folio/palette-light</code> and <code>palette-dark</code> (Folio Light and Dark by default, any palette in the settings tab) according to <code>$:/info/browser/darkmode</code>; the switch is live when the system setting changes (TiddlyWiki 5.4 or later). A <code>$:/palette</code> tiddler selects <em>Folio Auto</em> while Folio is the active theme and the wiki has no <code>$:/palette</code> of its own.</li>
-<li><code>styles/backdrop.tid</code> gives the page a plain background, large rounded shapes and a brushed grain, all mixed from the Vanilla keys <code>page-background</code>, <code>tiddler-background</code> and <code>foreground</code>, so it follows any palette. Flexoki-APCA ships the same stylesheet.</li>
+<li><code>styles/backdrop.tid</code> gives the page a plain background, the Vanilla key <code>page-background</code>, under a grain of worn brushed steel, so it follows any palette: wear, a fine grain and 3 families of tilted streaks in patches, one SVG image the size of the window. Flexoki-APCA ships the same stylesheet. Both are written by <code>pnpm backdrop</code> (<code>scripts/backdrop.mjs</code>): change the script, not the stylesheets.</li>
 <li><code>styles/links.tid</code> puts a small icon after each link in the text of a tiddler: a chain for a tiddler, a broken chain for a tiddler that does not exist yet, an arrow leaving a box for another site. Links are not underlined, and with text and links both at 7:1 on the background, their lightness cannot differ from the text's by the 3:1 that WCAG 1.4.1 asks for: the icon is the cue that does not depend on colour. It is drawn on a no-break space, so it never moves alone to the next line. Flexoki-APCA ships the same stylesheet.</li>
 <li><code>styles/focus.tid</code> moves the keyboard focus outline of edit fields one pixel further in than Vanilla does. The border of a field must contrast 3:1 with the tiddler (WCAG 1.4.11); Vanilla's outline covered it and only half of the outline changed enough when the field gets the focus. Now the 2px of the outline lie on the background of the field (WCAG 2.4.13, level AAA). Flexoki-APCA ships the same stylesheet.</li>
 <li><code>src/folio/overrides/</code> holds tiddlers that share the title of a <span class="gloss-mot"><a class="gloss" href="#en-glossaire-shadow-tiddler" id="en-glossaire-ref-shadow-tiddler" aria-describedby="en-glossaire-bulle-shadow-tiddler">shadow tiddler<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-shadow-tiddler" aria-hidden="true">A tiddler that a plugin ships. A real tiddler with the same title replaces it while it exists.</span></span> of the core, the Vanilla theme or a third-party plugin, and so replace it.</li>
@@ -1016,7 +1015,7 @@
 </tr>
 <tr>
 <td data-cell="1-0"><code>wiki/</code></td>
-<td data-cell="1-1">Dev wiki: Dashboard, Specimen, theme and palette buttons</td>
+<td data-cell="1-1">Dev wiki: Dashboard, Specimen, theme and palette picker</td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>demo/</code></td>
@@ -1039,36 +1038,40 @@
 <td data-cell="6-1">Generates <em>Flexoki-APCA Light</em> and <em>Flexoki-APCA Dark</em></td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>scripts/contrast.mjs</code></td>
-<td data-cell="7-1">WCAG 2 ratio and APCA contrast, shared by the 2 scripts</td>
+<td data-cell="7-0"><code>scripts/backdrop.mjs</code></td>
+<td data-cell="7-1">Generates the page backdrop of both themes</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>src/flexoki-apca/palettes/*.tid</code></td>
-<td data-cell="8-1">The palettes of Flexoki-APCA (generated) and its default selection</td>
+<td data-cell="8-0"><code>scripts/contrast.mjs</code></td>
+<td data-cell="8-1">WCAG 2 ratio and APCA contrast, shared by the 2 scripts</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>src/folio/styles/*.tid</code></td>
-<td data-cell="9-1">Stylesheets tagged <code>$:/tags/Stylesheet</code></td>
+<td data-cell="9-0"><code>src/flexoki-apca/palettes/*.tid</code></td>
+<td data-cell="9-1">The palettes of Flexoki-APCA (generated) and its default selection</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>src/folio/palettes/*.tid</code></td>
-<td data-cell="10-1">The palettes, the fallbacks of the optional keys and the default selection</td>
+<td data-cell="10-0"><code>src/folio/styles/*.tid</code></td>
+<td data-cell="10-1">Stylesheets tagged <code>$:/tags/Stylesheet</code></td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>src/folio/default-config.multids</code></td>
-<td data-cell="11-1">Default light and dark palettes of <em>Folio Auto</em></td>
+<td data-cell="11-0"><code>src/folio/palettes/*.tid</code></td>
+<td data-cell="11-1">The palettes, the fallbacks of the optional keys and the default selection</td>
 </tr>
 <tr>
-<td data-cell="12-0"><code>src/folio/images/</code></td>
-<td data-cell="12-1">Logo of the horizontal rule</td>
+<td data-cell="12-0"><code>src/folio/default-config.multids</code></td>
+<td data-cell="12-1">Default light and dark palettes of <em>Folio Auto</em></td>
 </tr>
 <tr>
-<td data-cell="13-0"><code>src/folio/overrides/*</code></td>
-<td data-cell="13-1">Overrides of shadow tiddlers</td>
+<td data-cell="13-0"><code>src/folio/images/</code></td>
+<td data-cell="13-1">Logo of the horizontal rule</td>
 </tr>
 <tr>
-<td data-cell="14-0"><code>src/folio/language/</code></td>
-<td data-cell="14-1">Readme, licence and history in English and French</td>
+<td data-cell="14-0"><code>src/folio/overrides/*</code></td>
+<td data-cell="14-1">Overrides of shadow tiddlers</td>
+</tr>
+<tr>
+<td data-cell="15-0"><code>src/folio/language/</code></td>
+<td data-cell="15-1">Readme, licence and history in English and French</td>
 </tr>
 </tbody>
 </table>
@@ -1126,10 +1129,9 @@
 <h2 id="fr-le-wiki-de-dev">Le wiki de dev<a class="ancre" href="#fr-le-wiki-de-dev"><span class="visuellement-cache">Lien vers la section « Le wiki de dev »</span><span aria-hidden="true">#</span></a></h2>
 <p>Le wiki de dev (<code>wiki/</code>) s’ouvre sur 4 tiddlers&nbsp;:</p>
 <ul>
-<li><em>Dashboard</em> liste les thèmes avec leur version, leur dossier source et le nom de leurs palettes (pour Vanilla, la <span class="gloss-mot"><a class="gloss" href="#fr-glossaire-palette" id="fr-glossaire-ref-palette" aria-describedby="fr-glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-palette" aria-hidden="true">L’ensemble des couleurs nommées qu’utilise un wiki, un tiddler qui donne une valeur à chaque clé comme <code>page-background</code> ou <code>foreground</code>.</span></span> Vanilla du cœur). Ses boutons choisissent le thème actif et sa palette.</li>
+<li><em>Dashboard</em> liste les thèmes avec leur version, leur dossier source et le nom de leurs palettes (pour Vanilla, la <span class="gloss-mot"><a class="gloss" href="#fr-glossaire-palette" id="fr-glossaire-ref-palette" aria-describedby="fr-glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-palette" aria-hidden="true">L’ensemble des couleurs nommées qu’utilise un wiki, un tiddler qui donne une valeur à chaque clé comme <code>page-background</code> ou <code>foreground</code>.</span></span> Vanilla du cœur). Ses boutons radio choisissent le thème actif et sa palette. Avec Vanilla et Flexoki-APCA, la liste des palettes propose aussi les palettes Flexoki d’origine de TiddlyWiki (<em lang="en">Flexoki Light</em> et <em>Flexoki Dark</em>), pour les comparer aux palettes retravaillées.</li>
 <li><em>Specimen</em> montre chaque partie de l’interface que le thème met en forme&nbsp;: titres, texte, listes, citations, tableaux, code, une image, boutons, champs de formulaire, un bloc repliable, des onglets, une fenêtre modale et une notification.</li>
 <li><em>Edits here become the theme</em> explique comment les modifications faites dans le navigateur arrivent dans les sources (section suivante).</li>
-<li><em>Playground</em> est l’ancienne vitrine de Folio.</li>
 </ul>
 <p>Un bouton soleil et lune, dans la barre d’outils de la page, fait passer le thème actif de sa palette claire à sa palette sombre. Il n’apparait que si le thème a les deux ; un thème à palette unique la garde. Quand le thème a plusieurs paires, le bouton passe à la jumelle de la palette actuelle : même titre, avec <code>light</code> et <code>dark</code> échangés (par exemple Flexoki-APCA Light et Flexoki-APCA Dark).</p>
 <p>Activer un thème supprime <code>$:/palette</code> au lieu de le régler. TiddlyWiki n’enregistre que les shadow tiddlers du thème actif&nbsp;: les palettes d’un autre thème n’existent pas tant qu’il n’est pas actif. Une fois <code>$:/palette</code> supprimé, le shadow <code>$:/palette</code> du nouveau thème s’applique (<em lang="en">Folio Auto</em> pour Folio, <em>Flexoki-APCA Auto</em> pour Flexoki-APCA), sinon celui du cœur (Vanilla). Le Dashboard liste quand même les palettes d’un thème inactif&nbsp;: il les lit dans le tiddler du plugin lui-même.</p>
@@ -1152,7 +1154,7 @@
 </ol>
 <p>La construction produit alors <code>dist/TW-&lt;Thème&gt;-Plugin.json</code> et ajoute le thème à la démo sans autre changement.</p>
 <h2 id="fr-la-démo">La démo<a class="ancre" href="#fr-la-démo"><span class="visuellement-cache">Lien vers la section « La démo »</span><span aria-hidden="true">#</span></a></h2>
-<p><code>pnpm build</code> écrit la démo dans <code>docs/</code>. C’est le wiki de dev sans le Playground ni les outils de modification&nbsp;: elle s’ouvre sur le Dashboard, dont les boutons changent de thème et de palette, et sur la page Specimen, avec Flexoki-APCA. Le Dashboard de la démo omet ce qui ne vaut que dans le wiki de dev (où vont les modifications). Les fichiers de <code>demo/</code> fixent le thème et la page d’ouverture, et masquent les boutons qui créent ou modifient des tiddlers.</p>
+<p><code>pnpm build</code> écrit la démo dans <code>docs/</code>. C’est le wiki de dev sans les outils de modification : elle s’ouvre sur le Dashboard, dont les boutons radio changent de thème et de palette, et sur la page Specimen, avec Flexoki-APCA. Le Dashboard de la démo omet ce qui ne vaut que dans le wiki de dev (où vont les modifications). Les fichiers de <code>demo/</code> fixent le thème et la page d’ouverture, et masquent les boutons qui créent ou modifient des tiddlers.</p>
 <h2 id="fr-folio">Folio<a class="ancre" href="#fr-folio"><span class="visuellement-cache">Lien vers la section « Folio »</span><span aria-hidden="true">#</span></a></h2>
 <p>Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla et fonctionne avec n’importe quelle palette. Il livre aussi 3 palettes&nbsp;: <em>Folio Light</em>, <em>Folio Dark</em>, et <em>Folio Auto</em>, qui suit le réglage clair ou sombre du système.</p>
 <div class="alerte alerte-warning" role="note" aria-label="Attention">
@@ -1166,7 +1168,7 @@
 <li><code>src/folio/styles/</code> contient 10 feuilles de style, titrées <code>$:/themes/nikorion/folio/styles/*</code> comme l’arborescence des sources. Elles ne contiennent aucune couleur en dur&nbsp;: elles lisent les clés de la palette comme variables CSS (<code>--tpc-&lt;clé&gt;</code>), et seulement les clés que toute palette possède (celles de la palette Vanilla du cœur), pour que n’importe quelle palette fonctionne.</li>
 <li>Quelques clés optionnelles de Folio (<code>nk-hljs-*</code> pour la coloration du code, <code>nk-site-title-shadow</code>) ne sont pas standard&nbsp;: <code>palettes/fallbacks.tid</code> donne leur valeur quand la palette actuelle ne les a pas, et <code>styles/properties.tid</code> les émet comme variables CSS.</li>
 <li><code>src/folio/palettes/</code> contient 3 palettes, et chacune donne une valeur à toutes les clés de Vanilla. <em>Folio Light</em> et <em>Folio Dark</em> ne portent que ces clés. <em>Folio Auto</em> (<code>auto.tid</code>, généré) prend chaque valeur dans <code>pick.tid</code>, qui lit la palette claire ou sombre désignée par <code>$:/config/nikorion/folio/palette-light</code> et <code>palette-dark</code> (Folio Light et Dark par défaut, n’importe quelle palette dans l’onglet de réglages) selon <code>$:/info/browser/darkmode</code> ; la bascule se fait en direct quand le réglage du système change (TiddlyWiki 5.4 ou plus récent). Un tiddler <code>$:/palette</code> sélectionne <em>Folio Auto</em> tant que Folio est le thème actif et que le wiki n’a pas son propre <code>$:/palette</code>.</li>
-<li><code>styles/backdrop.tid</code> donne à la page un fond uni, de grands aplats arrondis et un grain brossé, tous mélangés à partir des clés de Vanilla <code>page-background</code>, <code>tiddler-background</code> et <code>foreground</code> : il suit n’importe quelle palette. Flexoki-APCA livre la même feuille.</li>
+<li><code>styles/backdrop.tid</code> donne à la page un fond uni, la clé de Vanilla <code>page-background</code>, sous un grain d’acier brossé usé : il suit n’importe quelle palette. Le grain réunit l’usure, un grain fin et 3 familles de liserés inclinés, par zones, en une seule image SVG à la taille de la fenêtre. Flexoki-APCA livre la même feuille. Les deux sont écrites par <code>pnpm backdrop</code> (<code>scripts/backdrop.mjs</code>) : modifiez le script, pas les feuilles.</li>
 <li><code>styles/links.tid</code> place une petite icône après chaque lien du texte d’un tiddler : un maillon pour un tiddler, un maillon brisé pour un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte pour un autre site. Les liens ne sont pas soulignés, et avec un texte et des liens tous deux à 7:1 sur le fond, leur clarté ne peut pas s’écarter de celle du texte des 3:1 que demande le critère WCAG 1.4.1 : l’icône est l’indice qui ne dépend pas de la couleur. Elle est dessinée sur une espace insécable, donc elle ne passe jamais seule à la ligne. Flexoki-APCA livre la même feuille.</li>
 <li><code>styles/focus.tid</code> place le contour du focus clavier des champs de saisie un pixel plus à l’intérieur que Vanilla. La bordure d’un champ doit contraster à 3:1 avec le tiddler (WCAG 1.4.11)&nbsp;; le contour de Vanilla la recouvrait, et seule la moitié du contour changeait assez quand le champ prend le focus. Les 2&nbsp;px du contour se posent maintenant sur le fond du champ (WCAG 2.4.13, niveau AAA). Flexoki-APCA livre la même feuille.</li>
 <li><code>src/folio/overrides/</code> contient des tiddlers qui portent le titre d’un <span class="gloss-mot"><a class="gloss" href="#fr-glossaire-shadow-tiddler" id="fr-glossaire-ref-shadow-tiddler" aria-describedby="fr-glossaire-bulle-shadow-tiddler">shadow tiddler<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-shadow-tiddler" aria-hidden="true">Un tiddler livré par un plugin. Un vrai tiddler du même titre le remplace tant qu’il existe.</span></span> du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.</li>
@@ -1203,7 +1205,7 @@
 </tr>
 <tr>
 <td data-cell="1-0"><code>wiki/</code></td>
-<td data-cell="1-1">Wiki de dev&nbsp;: Dashboard, Specimen, boutons de thème et de palette</td>
+<td data-cell="1-1">Wiki de dev : Dashboard, Specimen, choix du thème et de la palette</td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>demo/</code></td>
@@ -1226,36 +1228,40 @@
 <td data-cell="6-1">Génère <em>Flexoki-APCA Light</em> et <em>Flexoki-APCA Dark</em></td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>scripts/contrast.mjs</code></td>
-<td data-cell="7-1">Rapport WCAG 2 et contraste APCA, communs aux 2 scripts</td>
+<td data-cell="7-0"><code>scripts/backdrop.mjs</code></td>
+<td data-cell="7-1">Génère le fond de page des deux thèmes</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>src/flexoki-apca/palettes/*.tid</code></td>
-<td data-cell="8-1">Les palettes de Flexoki-APCA (générées) et sa sélection par défaut</td>
+<td data-cell="8-0"><code>scripts/contrast.mjs</code></td>
+<td data-cell="8-1">Rapport WCAG 2 et contraste APCA, communs aux 2 scripts</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>src/folio/styles/*.tid</code></td>
-<td data-cell="9-1">Feuilles de style taguées <code>$:/tags/Stylesheet</code></td>
+<td data-cell="9-0"><code>src/flexoki-apca/palettes/*.tid</code></td>
+<td data-cell="9-1">Les palettes de Flexoki-APCA (générées) et sa sélection par défaut</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>src/folio/palettes/*.tid</code></td>
-<td data-cell="10-1">Les palettes, les valeurs de repli des clés optionnelles et la sélection par défaut</td>
+<td data-cell="10-0"><code>src/folio/styles/*.tid</code></td>
+<td data-cell="10-1">Feuilles de style taguées <code>$:/tags/Stylesheet</code></td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>src/folio/default-config.multids</code></td>
-<td data-cell="11-1">Palettes claire et sombre par défaut de <em>Folio Auto</em></td>
+<td data-cell="11-0"><code>src/folio/palettes/*.tid</code></td>
+<td data-cell="11-1">Les palettes, les valeurs de repli des clés optionnelles et la sélection par défaut</td>
 </tr>
 <tr>
-<td data-cell="12-0"><code>src/folio/images/</code></td>
-<td data-cell="12-1">Logo du filet horizontal</td>
+<td data-cell="12-0"><code>src/folio/default-config.multids</code></td>
+<td data-cell="12-1">Palettes claire et sombre par défaut de <em>Folio Auto</em></td>
 </tr>
 <tr>
-<td data-cell="13-0"><code>src/folio/overrides/*</code></td>
-<td data-cell="13-1">Surcharges de shadow tiddlers</td>
+<td data-cell="13-0"><code>src/folio/images/</code></td>
+<td data-cell="13-1">Logo du filet horizontal</td>
 </tr>
 <tr>
-<td data-cell="14-0"><code>src/folio/language/</code></td>
-<td data-cell="14-1">Readme, licence et historique en anglais et en français</td>
+<td data-cell="14-0"><code>src/folio/overrides/*</code></td>
+<td data-cell="14-1">Surcharges de shadow tiddlers</td>
+</tr>
+<tr>
+<td data-cell="15-0"><code>src/folio/language/</code></td>
+<td data-cell="15-1">Readme, licence et historique en anglais et en français</td>
 </tr>
 </tbody>
 </table>

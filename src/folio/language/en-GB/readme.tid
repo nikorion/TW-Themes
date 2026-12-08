@@ -28,7 +28,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Frames |`$:/themes/nikorion/folio/styles/layout-vanilla`: tiddler frame and sidebar borders |
 |Coloured blocks |`$:/themes/nikorion/folio/styles/infobox`: `info0`, `interro0`, `alert0` classes |
 |Palette variables |`$:/themes/nikorion/folio/styles/properties`: CSS variables for the optional keys of Folio, which the core does not emit |
-|Page backdrop |`$:/themes/nikorion/folio/styles/backdrop`: a plain background matching the palette, large rounded shapes barely visible and a light grain of brushed steel |
+|Page backdrop |`$:/themes/nikorion/folio/styles/backdrop`: a plain background matching the palette, under a light grain of worn brushed steel |
 |Link icons |`$:/themes/nikorion/folio/styles/links`: a small icon after each link in the text of a tiddler, a chain for a link to a tiddler, a broken chain for a link to a tiddler that does not exist yet, an arrow leaving a box for a link to another site, so that links can be told apart without colour; links stay without underline |
 |Focus |`$:/themes/nikorion/folio/styles/focus`: keyboard focus outline of edit fields drawn inside their border, so that both stay visible |
 |Vanilla settings |font families, sizes, sidebar width, sticky titles |

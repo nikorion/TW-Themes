@@ -25,10 +25,9 @@ Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le s
 
 Le wiki de dev (`wiki/`) s’ouvre sur 4 tiddlers :
 
-- *Dashboard* liste les thèmes avec leur version, leur dossier source et le nom de leurs palettes (pour Vanilla, la palette Vanilla du cœur). Ses boutons choisissent le thème actif et sa palette.
+- *Dashboard* liste les thèmes avec leur version, leur dossier source et le nom de leurs palettes (pour Vanilla, la palette Vanilla du cœur). Ses boutons radio choisissent le thème actif et sa palette. Avec Vanilla et Flexoki-APCA, la liste des palettes propose aussi les palettes Flexoki d’origine de TiddlyWiki (*Flexoki Light* et *Flexoki Dark*), pour les comparer aux palettes retravaillées.
 - *Specimen* montre chaque partie de l’interface que le thème met en forme : titres, texte, listes, citations, tableaux, code, une image, boutons, champs de formulaire, un bloc repliable, des onglets, une fenêtre modale et une notification.
 - *Edits here become the theme* explique comment les modifications faites dans le navigateur arrivent dans les sources (section suivante).
-- *Playground* est l’ancienne vitrine de Folio.
 
 Un bouton soleil et lune, dans la barre d’outils de la page, fait passer le thème actif de sa palette claire à sa palette sombre. Il n’apparait que si le thème a les deux ; un thème à palette unique la garde. Quand le thème a plusieurs paires, le bouton passe à la jumelle de la palette actuelle : même titre, avec `light` et `dark` échangés (par exemple Flexoki-APCA Light et Flexoki-APCA Dark).
 
@@ -57,7 +56,7 @@ La construction produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème
 
 ## La démo
 
-`pnpm build` écrit la démo dans `docs/`. C’est le wiki de dev sans le Playground ni les outils de modification : elle s’ouvre sur le Dashboard, dont les boutons changent de thème et de palette, et sur la page Specimen, avec Flexoki-APCA. Le Dashboard de la démo omet ce qui ne vaut que dans le wiki de dev (où vont les modifications). Les fichiers de `demo/` fixent le thème et la page d’ouverture, et masquent les boutons qui créent ou modifient des tiddlers.
+`pnpm build` écrit la démo dans `docs/`. C’est le wiki de dev sans les outils de modification : elle s’ouvre sur le Dashboard, dont les boutons radio changent de thème et de palette, et sur la page Specimen, avec Flexoki-APCA. Le Dashboard de la démo omet ce qui ne vaut que dans le wiki de dev (où vont les modifications). Les fichiers de `demo/` fixent le thème et la page d’ouverture, et masquent les boutons qui créent ou modifient des tiddlers.
 
 ## Folio
 
@@ -73,7 +72,7 @@ Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla 
 - `src/folio/styles/` contient 10 feuilles de style, titrées `$:/themes/nikorion/folio/styles/*` comme l’arborescence des sources. Elles ne contiennent aucune couleur en dur : elles lisent les clés de la palette comme variables CSS (`--tpc-<clé>`), et seulement les clés que toute palette possède (celles de la palette Vanilla du cœur), pour que n’importe quelle palette fonctionne.
 - Quelques clés optionnelles de Folio (`nk-hljs-*` pour la coloration du code, `nk-site-title-shadow`) ne sont pas standard : `palettes/fallbacks.tid` donne leur valeur quand la palette actuelle ne les a pas, et `styles/properties.tid` les émet comme variables CSS.
 - `src/folio/palettes/` contient 3 palettes, et chacune donne une valeur à toutes les clés de Vanilla. *Folio Light* et *Folio Dark* ne portent que ces clés. *Folio Auto* (`auto.tid`, généré) prend chaque valeur dans `pick.tid`, qui lit la palette claire ou sombre désignée par `$:/config/nikorion/folio/palette-light` et `palette-dark` (Folio Light et Dark par défaut, n’importe quelle palette dans l’onglet de réglages) selon `$:/info/browser/darkmode` ; la bascule se fait en direct quand le réglage du système change (TiddlyWiki 5.4 ou plus récent). Un tiddler `$:/palette` sélectionne *Folio Auto* tant que Folio est le thème actif et que le wiki n’a pas son propre `$:/palette`.
-- `styles/backdrop.tid` donne à la page un fond uni, de grands aplats arrondis et un grain brossé, tous mélangés à partir des clés de Vanilla `page-background`, `tiddler-background` et `foreground` : il suit n’importe quelle palette. Flexoki-APCA livre la même feuille.
+- `styles/backdrop.tid` donne à la page un fond uni, la clé de Vanilla `page-background`, sous un grain d’acier brossé usé : il suit n’importe quelle palette. Le grain réunit l’usure, un grain fin et 3 familles de liserés inclinés, par zones, en une seule image SVG à la taille de la fenêtre. Flexoki-APCA livre la même feuille. Les deux sont écrites par `pnpm backdrop` (`scripts/backdrop.mjs`) : modifiez le script, pas les feuilles.
 - `styles/links.tid` place une petite icône après chaque lien du texte d’un tiddler : un maillon pour un tiddler, un maillon brisé pour un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte pour un autre site. Les liens ne sont pas soulignés, et avec un texte et des liens tous deux à 7:1 sur le fond, leur clarté ne peut pas s’écarter de celle du texte des 3:1 que demande le critère WCAG 1.4.1 : l’icône est l’indice qui ne dépend pas de la couleur. Elle est dessinée sur une espace insécable, donc elle ne passe jamais seule à la ligne. Flexoki-APCA livre la même feuille.
 - `styles/focus.tid` place le contour du focus clavier des champs de saisie un pixel plus à l’intérieur que Vanilla. La bordure d’un champ doit contraster à 3:1 avec le tiddler (WCAG 1.4.11) ; le contour de Vanilla la recouvrait, et seule la moitié du contour changeait assez quand le champ prend le focus. Les 2 px du contour se posent maintenant sur le fond du champ (WCAG 2.4.13, niveau AAA). Flexoki-APCA livre la même feuille.
 - `src/folio/overrides/` contient des tiddlers qui portent le titre d’un shadow tiddler du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.
@@ -106,12 +105,13 @@ Installez-le comme Folio : reliez `src/flexoki-apca` sous le nom `nikorion/flex
 | Fichier | Rôle |
 |---|---|
 | `src/<thème>/` | Sources d’un plugin de thème |
-| `wiki/` | Wiki de dev : Dashboard, Specimen, boutons de thème et de palette |
+| `wiki/` | Wiki de dev : Dashboard, Specimen, choix du thème et de la palette |
 | `demo/` | Réglages de la démo : thème, page d’ouverture, boutons masqués |
 | `design/` | Savoir sur le design visuel de TiddlyWiki, en français |
 | `package.json` | Scripts et règles de réécriture (`twDev.writeBack`) |
 | `scripts/palettes.mjs` | Génère la palette Auto de chaque thème, vérifie les clés et les contrastes |
 | `scripts/flexoki-palettes.mjs` | Génère *Flexoki-APCA Light* et *Flexoki-APCA Dark* |
+| `scripts/backdrop.mjs` | Génère le fond de page des deux thèmes |
 | `scripts/contrast.mjs` | Rapport WCAG 2 et contraste APCA, communs aux 2 scripts |
 | `src/flexoki-apca/palettes/*.tid` | Les palettes de Flexoki-APCA (générées) et sa sélection par défaut |
 | `src/folio/styles/*.tid` | Feuilles de style taguées `$:/tags/Stylesheet` |

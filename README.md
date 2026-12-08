@@ -25,10 +25,9 @@ The commands rely on the sibling repository `tw-dev`, which runs the dev server.
 
 The dev wiki (`wiki/`) opens on 4 tiddlers:
 
-- *Dashboard* lists the themes with their version, their source folder and the names of their palettes (for Vanilla, the Vanilla palette of the core). Its buttons select the active theme and its palette.
+- *Dashboard* lists the themes with their version, their source folder and the names of their palettes (for Vanilla, the Vanilla palette of the core). Its radio buttons select the active theme and its palette. With Vanilla and Flexoki-APCA, the list of palettes also offers the original Flexoki palettes of TiddlyWiki (*Flexoki Light* and *Flexoki Dark*), to compare them with the reworked ones.
 - *Specimen* shows every part of the interface the theme styles: headings, text, lists, quotes, tables, code, a picture, buttons, form fields, a collapsible block, tabs, a modal window and a notification.
 - *Edits here become the theme* explains how the browser edits reach the sources (next section).
-- *Playground* is the earlier showcase of Folio.
 
 A sun and moon button in the page toolbar switches the active theme between its light and dark palettes. It appears only when the theme has both; a theme with a single palette keeps it. When the theme has several pairs, the button goes to the twin of the current palette: same title, with `light` and `dark` swapped (Flexoki-APCA Light and Flexoki-APCA Dark, for example).
 
@@ -57,7 +56,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## The demo
 
-`pnpm build` writes the demo into `docs/`. It is the dev wiki without the Playground and the editing tools: it opens on the Dashboard, whose buttons switch theme and palette, and on the Specimen page, with Flexoki-APCA. The Dashboard of the demo leaves out what only holds in the dev wiki (where edits go). The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
+`pnpm build` writes the demo into `docs/`. It is the dev wiki without the editing tools: it opens on the Dashboard, whose radio buttons switch theme and palette, and on the Specimen page, with Flexoki-APCA. The Dashboard of the demo leaves out what only holds in the dev wiki (where edits go). The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
 
 ## Folio
 
@@ -73,7 +72,7 @@ Folio is a theme made for reading. It builds on the Vanilla theme and works with
 - `src/folio/styles/` holds 10 stylesheets, titled `$:/themes/nikorion/folio/styles/*` like the source tree. They hard-code no colour: they read the palette keys as CSS variables (`--tpc-<key>`), and only the keys every palette has (those of the Vanilla palette of the core), so that any palette works.
 - A few optional keys of Folio (`nk-hljs-*` for code highlighting, `nk-site-title-shadow`) are not standard: `palettes/fallbacks.tid` gives their value when the current palette lacks them, and `styles/properties.tid` emits them as CSS variables.
 - `src/folio/palettes/` holds 3 palettes, and each one gives a value to every Vanilla key. *Folio Light* and *Folio Dark* carry those keys only. *Folio Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads the light or dark palette named in `$:/config/nikorion/folio/palette-light` and `palette-dark` (Folio Light and Dark by default, any palette in the settings tab) according to `$:/info/browser/darkmode`; the switch is live when the system setting changes (TiddlyWiki 5.4 or later). A `$:/palette` tiddler selects *Folio Auto* while Folio is the active theme and the wiki has no `$:/palette` of its own.
-- `styles/backdrop.tid` gives the page a plain background, large rounded shapes and a brushed grain, all mixed from the Vanilla keys `page-background`, `tiddler-background` and `foreground`, so it follows any palette. Flexoki-APCA ships the same stylesheet.
+- `styles/backdrop.tid` gives the page a plain background, the Vanilla key `page-background`, under a grain of worn brushed steel, so it follows any palette: wear, a fine grain and 3 families of tilted streaks in patches, one SVG image the size of the window. Flexoki-APCA ships the same stylesheet. Both are written by `pnpm backdrop` (`scripts/backdrop.mjs`): change the script, not the stylesheets.
 - `styles/links.tid` puts a small icon after each link in the text of a tiddler: a chain for a tiddler, a broken chain for a tiddler that does not exist yet, an arrow leaving a box for another site. Links are not underlined, and with text and links both at 7:1 on the background, their lightness cannot differ from the text's by the 3:1 that WCAG 1.4.1 asks for: the icon is the cue that does not depend on colour. It is drawn on a no-break space, so it never moves alone to the next line. Flexoki-APCA ships the same stylesheet.
 - `styles/focus.tid` moves the keyboard focus outline of edit fields one pixel further in than Vanilla does. The border of a field must contrast 3:1 with the tiddler (WCAG 1.4.11); Vanilla's outline covered it and only half of the outline changed enough when the field gets the focus. Now the 2px of the outline lie on the background of the field (WCAG 2.4.13, level AAA). Flexoki-APCA ships the same stylesheet.
 - `src/folio/overrides/` holds tiddlers that share the title of a shadow tiddler of the core, the Vanilla theme or a third-party plugin, and so replace it.
@@ -106,12 +105,13 @@ Install it like Folio: link `src/flexoki-apca` as `nikorion/flexoki-apca`, list 
 | File | Role |
 |---|---|
 | `src/<theme>/` | Sources of a theme plugin |
-| `wiki/` | Dev wiki: Dashboard, Specimen, theme and palette buttons |
+| `wiki/` | Dev wiki: Dashboard, Specimen, theme and palette picker |
 | `demo/` | Settings of the demo: theme, opening page, hidden buttons |
 | `design/` | Notes on the visual design of TiddlyWiki, in French |
 | `package.json` | Scripts and write-back rules (`twDev.writeBack`) |
 | `scripts/palettes.mjs` | Generates the Auto palette of each theme, checks keys and contrasts |
 | `scripts/flexoki-palettes.mjs` | Generates *Flexoki-APCA Light* and *Flexoki-APCA Dark* |
+| `scripts/backdrop.mjs` | Generates the page backdrop of both themes |
 | `scripts/contrast.mjs` | WCAG 2 ratio and APCA contrast, shared by the 2 scripts |
 | `src/flexoki-apca/palettes/*.tid` | The palettes of Flexoki-APCA (generated) and its default selection |
 | `src/folio/styles/*.tid` | Stylesheets tagged `$:/tags/Stylesheet` |

@@ -9,7 +9,8 @@
     "dev": "node ../tw-dev/dev.cjs",
     "build": "tiddlywiki wiki --build plugin-json demo",
     "palettes": "node scripts/palettes.mjs",
-    "flexoki": "node scripts/flexoki-palettes.mjs"
+    "flexoki": "node scripts/flexoki-palettes.mjs",
+    "backdrop": "node scripts/backdrop.mjs"
   },
   "devDependencies": {
     "nodemon": "^3.0.0",
