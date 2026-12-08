@@ -1,0 +1,53 @@
+created: 20261209000000000
+creator: nikorion
+modified: 20261209000000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/metal
+type: text/css
+
+/* Metallic paint, dark mode only (choices of the user, 2026-12-08): the tiddler titles and the h1
+   headings of the text in silver, the site title in magenta. The text is filled with bands repeating
+   every 360 px (seamless, unlike a tiled gradient), fixed to the window, so their bright streak and
+   their tint slide over the titles as the story or the sidebar scrolls. Tones from the palette, each
+   one checked by scripts/flexoki-palettes.mjs like the text it paints: nk-flexoki-metal-lo, -mid,
+   -hi, -tint (titles: Lc 75, 7:1, hence a narrow range of lightness and a cool tint so that the sheen
+   shows), nk-flexoki-site-metal-lo, -hi, -tint around nk-flexoki-site-title (Lc 60, 4.5:1). In the
+   light palette they are currentColor: the gradient is plain and the titles keep their colour; with
+   another palette too. Only where the text can be clipped (a browser without it keeps plain titles),
+   never in forced colours. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+	@media not (forced-colors: active) {
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h1:not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-metal-lo: var(--tpc-nk-flexoki-metal-lo, currentColor);
+			--nk-metal-mid: var(--tpc-nk-flexoki-metal-mid, currentColor);
+			--nk-metal-hi: var(--tpc-nk-flexoki-metal-hi, currentColor);
+			--nk-metal-tint: var(--tpc-nk-flexoki-metal-tint, currentColor);
+		}
+		html body.tc-body .tc-site-title {
+			--nk-metal-lo: var(--tpc-nk-flexoki-site-metal-lo, currentColor);
+			--nk-metal-mid: var(--tpc-nk-flexoki-site-title, currentColor);
+			--nk-metal-hi: var(--tpc-nk-flexoki-site-metal-hi, currentColor);
+			--nk-metal-tint: var(--tpc-nk-flexoki-site-metal-tint, currentColor);
+		}
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h1:not(.tc-control-panel *, .tc-plugin-info *),
+		html body.tc-body .tc-site-title {
+			background: repeating-linear-gradient(115deg,
+				var(--nk-metal-mid) 0,
+				var(--nk-metal-lo) 60px,
+				var(--nk-metal-hi) 92px,
+				var(--nk-metal-hi) 98px,
+				var(--nk-metal-lo) 112px,
+				var(--nk-metal-mid) 170px,
+				var(--nk-metal-tint) 230px,
+				var(--nk-metal-mid) 280px,
+				var(--nk-metal-lo) 330px,
+				var(--nk-metal-mid) 360px) fixed;
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+	}
+}

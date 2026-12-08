@@ -71,6 +71,9 @@ nk-flexoki-link: <<colour nk-flexoki-cyan-l42>>
 nk-flexoki-link-ext: <<colour nk-flexoki-blue-l46>>
 nk-flexoki-link-visited: <<colour nk-flexoki-purple-600>>
 nk-flexoki-site-title: <<colour nk-flexoki-magenta-600>>
+nk-flexoki-site-metal-lo: currentColor
+nk-flexoki-site-metal-hi: currentColor
+nk-flexoki-site-metal-tint: currentColor
 nk-flexoki-code: <<colour nk-flexoki-orange-l44>>
 nk-flexoki-danger: <<colour nk-flexoki-red-700>>
 nk-flexoki-info: <<colour nk-flexoki-blue-800>>

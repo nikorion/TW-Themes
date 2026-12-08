@@ -96,7 +96,7 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2"]);
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "site-metal-lo", "tx-2"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
@@ -162,6 +162,12 @@ const ROLES = [
 	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75]]],
 	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]],
+	// Metallic paint of the site title, dark mode only (choice of the user, 2026-12-08): magenta tones
+	// around the site title, with a purple tint, each checked like the site title; currentColor in
+	// light mode, like the metal- roles.
+	["site-metal-lo", "magenta", "600", "400", [["bg-2", 4.5, 60]]],
+	["site-metal-hi", "magenta", "600", "100", [["bg-2", 4.5, 60]]],
+	["site-metal-tint", "purple", "600", "200", [["bg-2", 4.5, 60]]],
 	["code", "orange", "600", "400", [["inset", 7, 75]]],
 	["danger", "red", "600", "400", [["alert-bg", 7, 60], ["bg", 3, 45]]],
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
@@ -292,7 +298,7 @@ function build(mode) {
 		"",
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
-		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${r.startsWith("metal-") && !dark ? "currentColor" : `<<colour nk-flexoki-${hue}-${step}>>`}`),
+		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${/^(site-)?metal-/.test(r) && !dark ? "currentColor" : `<<colour nk-flexoki-${hue}-${step}>>`}`),
 		`nk-flexoki-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
 		...HOLO.map((h, i) => `nk-flexoki-holo-${i + 1}: ${holo(h)}`),
 		"",

@@ -77,32 +77,3 @@ html body.tc-body .tc-tiddler-frame::before {
 	mask: var(--nk-sparkle-dots) 0 0 / 240px 240px repeat;
 	mix-blend-mode: difference;
 }
-
-/* Metallic paint on the tiddler titles and the h1 headings of the text, dark mode only (choice of the
-   user, 2026-12-08): the text is filled with a silver gradient fixed to the window, so its bright
-   streaks slide over the titles as the story scrolls. Bands repeating every 360 px (seamless, unlike
-   a tiled gradient), with a sharp bright streak and a cool tint. Tones from the palette
-   (nk-flexoki-metal-lo, -mid, -hi, -tint), each one checked like a title by scripts/flexoki-palettes.mjs; in the light palette
-   they are currentColor, so the gradient is plain and the titles keep their colour. Only where the
-   text can be clipped (a browser without it keeps plain titles), never in forced colours. */
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-	@media not (forced-colors: active) {
-		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h1:not(.tc-control-panel *, .tc-plugin-info *) {
-			background: repeating-linear-gradient(115deg,
-				var(--tpc-nk-flexoki-metal-mid, currentColor) 0,
-				var(--tpc-nk-flexoki-metal-lo, currentColor) 60px,
-				var(--tpc-nk-flexoki-metal-hi, currentColor) 92px,
-				var(--tpc-nk-flexoki-metal-hi, currentColor) 98px,
-				var(--tpc-nk-flexoki-metal-lo, currentColor) 112px,
-				var(--tpc-nk-flexoki-metal-mid, currentColor) 170px,
-				var(--tpc-nk-flexoki-metal-tint, currentColor) 230px,
-				var(--tpc-nk-flexoki-metal-mid, currentColor) 280px,
-				var(--tpc-nk-flexoki-metal-lo, currentColor) 330px,
-				var(--tpc-nk-flexoki-metal-mid, currentColor) 360px) fixed;
-			-webkit-background-clip: text;
-			background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-	}
-}
