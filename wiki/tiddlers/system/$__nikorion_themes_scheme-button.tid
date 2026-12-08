@@ -2,7 +2,7 @@ caption: {{$:/nikorion/themes/images/moon}} <<dev-lingo "Scheme/Caption">>
 created: 20261203120000000
 creator: nikorion
 description: <<dev-lingo "Scheme/Description">>
-modified: 20261208120000000
+modified: 20261208163000000
 modifier: nikorion
 tags: $:/tags/PageControls
 title: $:/nikorion/themes/scheme-button
@@ -14,12 +14,13 @@ has both a light and a dark palette (see $:/nikorion/themes/procedures); a theme
 single variant keeps it. When the current palette follows the system ("light dark"),
 the current scheme is the system one. A theme may have several light/dark pairs (Folio
 Light/Dark, Flexoki-APCA Light/Dark): the twin of the current palette, same title with
-"light" and "dark" swapped, wins over the first palette of the other scheme.
+"light" and "dark" (or "Light" and "Dark") swapped, wins over the first palette of the other scheme.
+The original Flexoki palettes offered for comparison count too: they give Vanilla a switch.
 -->
 \whitespace trim
 <$let _theme=<<nk-themes.current>>
-      _light={{{ [{$:/palette}search-replace[dark],[light]] :filter[get[color-scheme]match[light]] ~[function[nk-themes.palettes],<_theme>field:color-scheme[light]] }}}
-      _dark={{{ [{$:/palette}search-replace[light],[dark]] :filter[get[color-scheme]match[dark]] ~[function[nk-themes.palettes],<_theme>field:color-scheme[dark]] }}}
+      _light={{{ [{$:/palette}search-replace[dark],[light]search-replace[Dark],[Light]] :filter[get[color-scheme]match[light]] ~[function[nk-themes.palettes],<_theme>] [function[nk-themes.compare-palettes],<_theme>] +[field:color-scheme[light]first[]] }}}
+      _dark={{{ [{$:/palette}search-replace[light],[dark]search-replace[Light],[Dark]] :filter[get[color-scheme]match[dark]] ~[function[nk-themes.palettes],<_theme>] [function[nk-themes.compare-palettes],<_theme>] +[field:color-scheme[dark]first[]] }}}
       _system={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]] +[then[dark]else[light]] }}}
       _palette={{{ [{$:/palette}get[color-scheme]] }}}
       _current={{{ [<_palette>match[dark]] [<_palette>match[light]] +[limit[1]] :else[<_system>] }}}>

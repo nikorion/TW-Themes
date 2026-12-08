@@ -1,9 +1,8 @@
 title: $:/nikorion/language/fr-FR/
 
-Themes/Theme: Thème :
-Themes/Use: Utiliser ce thème, avec sa palette par défaut
-Themes/Palette: Palette :
-Themes/NoPalette: le thème n’a pas de palette propre.
+Themes/Theme: Thème
+Themes/Palette: Palette
+Themes/NoPalette: Le thème n’a pas de palette propre.
 Scheme/Caption: clair/sombre
 Scheme/Description: Fait passer le thème actif de sa palette claire à sa palette sombre, et inversement
 Scheme/ToDark: Mode sombre

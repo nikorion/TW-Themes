@@ -1,10 +1,31 @@
 created: 20261208180000000
 creator: nikorion
-modified: 20261208180000000
+modified: 20261208161500000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/nikorion/themes/styles
 type: text/css
+
+/* Dev wiki only: the theme and palette picker, one group of radio buttons per line */
+.nk-themes-picker {
+	border: 0;
+	margin: 0 0 0.75em;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1.5em;
+}
+.nk-themes-picker legend {
+	padding: 0;
+	margin-block-end: 0.25em;
+	font-weight: 600;
+}
+.nk-themes-picker .tc-radio {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	cursor: pointer;
+}
 
 /* Dev wiki only: the sun and moon before the palette names of the picker */
 .nk-themes-scheme-icon svg {

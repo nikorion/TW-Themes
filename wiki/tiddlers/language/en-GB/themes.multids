@@ -1,9 +1,8 @@
 title: $:/nikorion/language/en-GB/
 
-Themes/Theme: Theme:
-Themes/Use: Use this theme, with its default palette
-Themes/Palette: Palette:
-Themes/NoPalette: the theme has no palette of its own.
+Themes/Theme: Theme
+Themes/Palette: Palette
+Themes/NoPalette: The theme has no palette of its own.
 Scheme/Caption: light/dark
 Scheme/Description: Switch the active theme between its light and its dark palette
 Scheme/ToDark: Dark mode

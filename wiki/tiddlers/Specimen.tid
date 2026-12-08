@@ -1,6 +1,6 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261209100000000
+modified: 20261208160600000
 modifier: nikorion
 title: Specimen
 type: text/vnd.tiddlywiki
@@ -61,6 +61,14 @@ $$e^{i\pi} + 1 = 0$$
 [img[Specimen/Picture]]
 <figcaption><<dev-lingo "Specimen/Figure">></figcaption>
 </figure>
+
+!! <<dev-lingo "Specimen/H2Blocks">>
+
+<<dev-lingo "Specimen/Blocks" mode="block">>
+
+<div class="info0">info0</div>
+<div class="interro0">interro0</div>
+<div class="alert0">alert0</div>
 
 !! <<dev-lingo "Specimen/H2Controls">>
 

@@ -1,36 +1,28 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261208170000000
+modified: 20261208163000000
 modifier: nikorion
 title: $:/nikorion/themes/picker
 type: text/vnd.tiddlywiki
 
 \whitespace trim
+<!-- Radio buttons: one choice among several, with the current one shown as selected.
+Choosing a theme deletes $:/palette, so the theme opens on its default palette. -->
 <$let _current=<<nk-themes.current>>>
-<p>
-<strong><<dev-lingo "Themes/Theme">></strong>
+<fieldset class="nk-themes-picker">
+<legend><<dev-lingo "Themes/Theme">></legend>
 <$list filter="[function[nk-themes.list]]" variable="theme">
-&#32;&#32;
-<%if [<theme>match<_current>] %>
-<strong><$text text={{{ [<theme>get[name]else<theme>] }}}/></strong>
-<%else%>
-<$button tooltip=<<dev-lingo-text "Themes/Use">>><$transclude $variable="nk-themes-activate" theme=<<theme>>/><$text text={{{ [<theme>get[name]else<theme>] }}}/></$button>
-<%endif%>
+<$radio tiddler="$:/theme" value=<<theme>> default=<<_current>> actions="""<$action-deletetiddler $tiddler="$:/palette"/>"""><$text text={{{ [<theme>get[name]else<theme>] }}}/></$radio>
 </$list>
-</p>
-<p>
-<strong><<dev-lingo "Themes/Palette">></strong>
+</fieldset>
+<fieldset class="nk-themes-picker">
+<legend><<dev-lingo "Themes/Palette">></legend>
 <%if [function[nk-themes.palettes],<_current>count[]compare:number:gt[0]] %>
-<$list filter="[function[nk-themes.palettes],<_current>]" variable="palette">
-&#32;&#32;
-<%if [<palette>match{$:/palette}] %>
-<strong><<nk-themes-scheme-icon palette=<<palette>> >><$text text={{{ [function[nk-themes.palette-name],<_current>,<palette>] }}}/></strong>
-<%else%>
-<$button set="$:/palette" setTo=<<palette>> tooltip={{{ [<palette>get[name]else<palette>] }}}><<nk-themes-scheme-icon palette=<<palette>> >><$text text={{{ [function[nk-themes.palette-name],<_current>,<palette>] }}}/></$button>
-<%endif%>
+<$list filter="[function[nk-themes.palettes],<_current>] [function[nk-themes.compare-palettes],<_current>]" variable="palette">
+<$radio tiddler="$:/palette" value=<<palette>>><<nk-themes-scheme-icon palette=<<palette>> >><$text text={{{ [function[nk-themes.palette-name],<_current>,<palette>] }}}/></$radio>
 </$list>
 <%else%>
-&#32;&#32;<<dev-lingo "Themes/NoPalette">>
+<<dev-lingo "Themes/NoPalette">>
 <%endif%>
-</p>
+</fieldset>
 </$let>
