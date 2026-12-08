@@ -5,7 +5,7 @@
 // The grain is one SVG image the size of the window (background-size: cover, fixed, not tiled: tilted
 // streaks would show the seams of a tile), drawn by SVG filters, black and white with a low alpha so
 // that it suits any palette:
-//   - base: wear (broad blotches) and a fine even grain, everywhere;
+//   - base: a fine even grain everywhere, plus wear (broad blotches) in its white part only;
 //   - 3 families of streaks, each with its own angle, length and strength, shown in soft patches cut
 //     from a broad noise, patches that sometimes overlap.
 // Both stylesheets are written with the same body: do not edit them by hand, change this script and
@@ -31,6 +31,9 @@ const ID = "1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1";
 // BASE_LIGHT: strength of its white part, the only one seen on a dark page (lowered from 0.14 to
 // 0.105 on 2026-12-08: grain too present in dark mode, fine in light mode).
 const BASE_LIGHT = 0.105;
+// Its black part, the only one seen on a light page, is drawn from the fine grain alone: the broad
+// blotches of the wear looked like an out of focus picture there (removed on 2026-12-09). The matrix
+// is the former one with the wear replaced by its mean, so the grain keeps the same strength.
 const base =
 	"<filter id='base' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>" +
 	"<feTurbulence type='fractalNoise' baseFrequency='0.006 0.02' numOctaves='3' seed='3' result='w0'/>" +
@@ -38,15 +41,16 @@ const base =
 	"<feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='11' result='g0'/>" +
 	`<feColorMatrix in='g0' values='${ID}' result='grain'/>` +
 	"<feComposite in='wear' in2='grain' operator='arithmetic' k1='0' k2='0.6' k3='0.35' k4='0.05' result='n'/>" +
-	"<feColorMatrix in='n' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0 0 0 -0.11' result='dark'/>" +
+	"<feColorMatrix in='grain' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.077 0 0 0 -0.033' result='dark'/>" +
 	`<feColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 ${-BASE_LIGHT} 0 0 0 ${BASE_LIGHT / 2}' result='light'/>` +
 	"<feMerge><feMergeNode in='dark'/><feMergeNode in='light'/></feMerge></filter>";
 
 // A family: dark and light streaks from one noise, kept only inside its patches. Black streaks only
 // show on a light page and white ones only on a dark page: LIGHT sets the white ones, so the strength
 // of the streaks on a dark page (2026-12-08: raised from 0.15 to 0.45, too faint in dark mode, then
-// lowered to 0.34 with BASE_LIGHT, the whole grain a little too present in dark mode).
-const DARK = 0.5, LIGHT = 0.34;
+// lowered to 0.34 with BASE_LIGHT, the whole grain a little too present in dark mode). DARK sets the
+// black ones, so the strength on a light page (raised from 0.5 to 1.1 on 2026-12-09: too faint there).
+const DARK = 1.1, LIGHT = 0.34;
 // Glints: a few streaks with more shine (choice of 2026-12-08: about 0.1% of the page). They are the
 // lowest values of each family's noise, where its white streaks already are, drawn in white with a
 // steep alpha and outside the patches too. GLINT_BELOW sets how many there are: the share of the
