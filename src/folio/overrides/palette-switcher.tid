@@ -1,0 +1,80 @@
+created: 20261208230000000
+creator: nikorion
+modified: 20261208230000000
+modifier: nikorion
+title: $:/snippets/paletteswitcher
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<!-- Palette chooser (ControlPanel > Appearance > Palette, palette button of the page controls),
+replacing the single list of the core: two tabs, the palettes of TiddlyWiki (by light and dark)
+and the others (by theme or plugin, then those of this wiki), each palette as a card with its
+preview. Opens on the tab of the current palette. Auto palettes (color-scheme "light dark") are left out:
+a theme selects its own (choice of the user, 2026-12-08). Identical copy in Folio and Flexoki-APCA. -->
+\procedure nk-palette-lingo(key)
+<$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/]addsuffix<_lang>addsuffix[/]addsuffix<key>] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/en-GB/]addsuffix<key>] }}}/>
+</$transclude>
+</$let>
+\end nk-palette-lingo
+\function nk-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]!field:color-scheme[light dark]]
+\function nk-palettes-core() [function[nk-palettes]] :filter[shadowsource[]match[$:/core]]
+\function nk-palettes-others() [function[nk-palettes]] -[function[nk-palettes-core]]
+\procedure nk-palette-card()
+<$let _chosen={{{ [all[current]match{$:/palette}then[yes]] }}}>
+<div class={{{ [[nk-palette-card]] [<_chosen>match[yes]then[nk-palette-card-chosen]] +[join[ ]] }}}>
+<$link to=<<currentTiddler>>>
+<span class="nk-palette-card-name">
+<%if [<_chosen>match[yes]] %><span class="nk-palette-card-mark">✓</span><%endif%>
+<$view field="name" format="text"><$view field="title"/></$view>
+</span>
+<span class="nk-palette-card-description"><$view field="description" format="text"/></span>
+{{||$:/snippets/currpalettepreview}}
+</$link>
+</div>
+</$let>
+\end nk-palette-card
+\procedure nk-palette-group(filter, key, caption)
+<%if [subfilter<filter>first[]] %>
+<div class="nk-palette-group">
+<div class="nk-palette-group-caption"><%if [<key>!match[]] %><$transclude $variable="nk-palette-lingo" key=<<key>>/><%else%><<caption>><%endif%></div>
+<div class="nk-palette-grid">
+<$list filter="[subfilter<filter>sort[name]]"><<nk-palette-card>></$list>
+</div>
+</div>
+<%endif%>
+\end nk-palette-group
+<$linkcatcher to="$:/palette">
+<$let
+	_state=<<qualify "$:/state/nikorion/palette-chooser/tab">>
+	_default={{{ [{$:/palette}shadowsource[]match[$:/core]then[tiddlywiki]else[others]] }}}
+	_tab={{{ [<_state>get[text]else<_default>] }}}
+>
+<div class="tc-tab-set nk-palette-chooser">
+<div class="tc-tab-buttons">
+<$button set=<<_state>> setTo="tiddlywiki" default=<<_default>> selectedClass="tc-tab-selected" role="switch">
+TiddlyWiki&#32;<span class="nk-palette-count"><$text text={{{ [function[nk-palettes-core]count[]] }}}/></span>
+</$button>
+<$button set=<<_state>> setTo="others" default=<<_default>> selectedClass="tc-tab-selected" role="switch">
+<<nk-palette-lingo Tab/Others>>&#32;<span class="nk-palette-count"><$text text={{{ [function[nk-palettes-others]count[]] }}}/></span>
+</$button>
+</div>
+<div class="tc-tab-divider"/>
+<div class="tc-tab-content">
+<%if [<_tab>match[tiddlywiki]] %>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]] :filter[get[color-scheme]!match[dark]]" key="Group/Light"/>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]] :filter[get[color-scheme]match[dark]]" key="Group/Dark"/>
+<%else%>
+<$list filter="[function[nk-palettes-others]is[shadow]shadowsource[]each:value[]sort[]]" variable="_source">
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]] :filter[shadowsource[]match<_source>]" caption={{{ [<_source>get[name]else<_source>] }}}/>
+</$list>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]!is[shadow]]" key="Group/ThisWiki"/>
+<%if [function[nk-palettes-others]count[]match[0]] %>
+<p class="nk-palette-empty"><<nk-palette-lingo Empty>></p>
+<%endif%>
+<%endif%>
+</div>
+</div>
+</$let>
+</$linkcatcher>
