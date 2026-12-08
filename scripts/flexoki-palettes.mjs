@@ -142,16 +142,16 @@ const ROLES = [
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 75]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
-	// Metallic paint of the tiddler titles and of the h1 headings, dark mode only (choice of the user,
-	// 2026-12-08): three tones of a gradient fixed to the window, the reflection sliding over the
-	// titles as the story scrolls; each tone is checked like a title. In light mode the keys are
-	// written currentColor (see METAL below): the titles keep their own colour.
-	["metal-lo", "base", "950", "300", [["bg", 7, 75]]],
+	// Metallic paint of the tiddler titles and of the h1 and h2 headings (choices of the user,
+	// 2026-12-08: dark mode first, then both modes): tones of a gradient fixed to the window, the
+	// reflection sliding over the titles as the story scrolls; each tone is checked like a title.
+	// Light mode: gunmetal, the streak as light as a title allows; dark mode: silver.
+	["metal-lo", "base", "black", "300", [["bg", 7, 75]]],
 	["metal-mid", "base", "950", "100", [["bg", 7, 75]]],
-	["metal-hi", "base", "950", "paper", [["bg", 7, 75]]],
+	["metal-hi", "base", "500", "paper", [["bg", 7, 75]]],
 	// A cool tint between the warm greys: with every tone at Lc 75 or more, the lightness range is
 	// narrow, and a change of hue makes the sheen readable.
-	["metal-tint", "blue", "950", "100", [["bg", 7, 75]]],
+	["metal-tint", "blue", "500", "100", [["bg", 7, 75]]],
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
 	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
@@ -162,12 +162,11 @@ const ROLES = [
 	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75]]],
 	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]],
-	// Metallic paint of the site title, dark mode only (choice of the user, 2026-12-08): magenta tones
-	// around the site title, with a purple tint, each checked like the site title; currentColor in
-	// light mode, like the metal- roles.
-	["site-metal-lo", "magenta", "600", "400", [["bg-2", 4.5, 60]]],
-	["site-metal-hi", "magenta", "600", "100", [["bg-2", 4.5, 60]]],
-	["site-metal-tint", "purple", "600", "200", [["bg-2", 4.5, 60]]],
+	// Metallic paint of the site title (choices of the user, 2026-12-08, both modes): magenta tones
+	// around the site title, with a purple tint, each checked like the site title.
+	["site-metal-lo", "magenta", "850", "400", [["bg-2", 4.5, 60]]],
+	["site-metal-hi", "magenta", "400", "100", [["bg-2", 4.5, 60]]],
+	["site-metal-tint", "purple", "400", "200", [["bg-2", 4.5, 60]]],
 	["code", "orange", "600", "400", [["inset", 7, 75]]],
 	["danger", "red", "600", "400", [["alert-bg", 7, 60], ["bg", 3, 45]]],
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
@@ -298,7 +297,7 @@ function build(mode) {
 		"",
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
-		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${/^(site-)?metal-/.test(r) && !dark ? "currentColor" : `<<colour nk-flexoki-${hue}-${step}>>`}`),
+		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
 		`nk-flexoki-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
 		...HOLO.map((h, i) => `nk-flexoki-holo-${i + 1}: ${holo(h)}`),
 		"",
