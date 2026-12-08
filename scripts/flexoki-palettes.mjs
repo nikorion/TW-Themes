@@ -95,6 +95,7 @@ const ROLES = [
 	["ui", "base", "150", "850"], // subtle borders and dividers
 	["ui-2", "base", "200", "800", [["bg", 0, 15]]], // borders of tiddlers, fields, menus (APCA: Lc 15)
 	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // blockquote bar, scrollbars
+	["ui-field", "base", "300", "700", [["bg", 3, 0]]], // border of the edit fields: 3:1 (WCAG 1.4.11), the field has nearly the colour of the tiddler
 	["alert-bg", "yellow", "50", "950"],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "yellow", "150", "850"],
@@ -172,7 +173,7 @@ const KEYS = {
 	"testcase-accent-level-1": "blue-L150-D800", "testcase-accent-level-2": "yellow-L200-D700", "testcase-accent-level-3": "green-L200-D700",
 	"tiddler-background": "=background", "tiddler-border": "ui-2",
 	"tiddler-controls-foreground-hover": "tx", "tiddler-controls-foreground": "icon", "tiddler-controls-foreground-selected": "title",
-	"tiddler-editor-background": "inset", "tiddler-editor-border-image": "=background", "tiddler-editor-border": "ui-2",
+	"tiddler-editor-background": "inset", "tiddler-editor-border-image": "=background", "tiddler-editor-border": "ui-field",
 	"tiddler-editor-fields-even": "inset", "tiddler-editor-fields-odd": "bg",
 	"tiddler-info-background": "inset", "tiddler-info-border": "ui", "tiddler-info-tab-background": "inset",
 	"tiddler-link-background": "=background", "tiddler-link-foreground": "=primary",

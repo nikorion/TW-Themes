@@ -110,7 +110,7 @@ tiddler-controls-foreground: #7d8299
 tiddler-controls-foreground-selected: #eef0f8
 tiddler-editor-background: #191b28
 tiddler-editor-border-image: <<colour background>>
-tiddler-editor-border: #30344a
+tiddler-editor-border: #636880
 tiddler-editor-fields-even: #242739
 tiddler-editor-fields-odd: #1f2232
 tiddler-info-background: #242739

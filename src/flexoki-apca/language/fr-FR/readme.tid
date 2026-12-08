@@ -1,7 +1,7 @@
 title: $:/themes/nikorion/flexoki-apca/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Flexoki-APCA est le thème Vanilla avec les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, retravaillé pour le contraste. Il ajoute seulement un fond de page (un fond uni assorti à la palette, de grands aplats arrondis à peine visibles et un léger grain d’acier brossé) et des icônes de lien : une petite icône après chaque lien du texte d’un tiddler, un maillon pour un lien vers un tiddler, une flèche qui sort d’une boîte pour un lien vers un autre site, pour reconnaitre les liens sans se fier à la couleur. La mise en page, les polices et les réglages sont ceux de Vanilla.
+Flexoki-APCA est le thème Vanilla avec les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, retravaillé pour le contraste. Il ajoute seulement un fond de page (un fond uni assorti à la palette, de grands aplats arrondis à peine visibles et un léger grain d’acier brossé) et des icônes de lien : une petite icône après chaque lien du texte d’un tiddler, un maillon pour un lien vers un tiddler, un maillon brisé pour un lien vers un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte pour un lien vers un autre site, pour reconnaitre les liens sans se fier à la couleur. Les bordures des champs de saisie et le focus clavier se voient nettement. La mise en page, les polices et les tailles sont, pour l’instant, celles de Vanilla.
 
 ! Ses palettes
 

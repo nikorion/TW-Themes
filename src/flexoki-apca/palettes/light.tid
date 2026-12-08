@@ -45,6 +45,7 @@ nk-flexoki-surface-2: <<colour nk-flexoki-base-150>>
 nk-flexoki-ui: <<colour nk-flexoki-base-150>>
 nk-flexoki-ui-2: <<colour nk-flexoki-base-200>>
 nk-flexoki-ui-3: <<colour nk-flexoki-base-300>>
+nk-flexoki-ui-field: <<colour nk-flexoki-base-500>>
 nk-flexoki-alert-bg: <<colour nk-flexoki-yellow-50>>
 nk-flexoki-message-bg: <<colour nk-flexoki-blue-50>>
 nk-flexoki-highlight-bg: <<colour nk-flexoki-yellow-150>>
@@ -176,7 +177,7 @@ tiddler-controls-foreground: <<colour nk-flexoki-icon>>
 tiddler-controls-foreground-selected: <<colour nk-flexoki-title>>
 tiddler-editor-background: <<colour nk-flexoki-inset>>
 tiddler-editor-border-image: <<colour background>>
-tiddler-editor-border: <<colour nk-flexoki-ui-2>>
+tiddler-editor-border: <<colour nk-flexoki-ui-field>>
 tiddler-editor-fields-even: <<colour nk-flexoki-inset>>
 tiddler-editor-fields-odd: <<colour nk-flexoki-bg>>
 tiddler-info-background: <<colour nk-flexoki-inset>>

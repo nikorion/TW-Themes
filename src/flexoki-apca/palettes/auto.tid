@@ -152,6 +152,7 @@ nk-flexoki-base-100: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/pale
 nk-flexoki-base-150: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-150"/>
 nk-flexoki-base-300: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-300"/>
 nk-flexoki-base-400: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-400"/>
+nk-flexoki-base-600: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-600"/>
 nk-flexoki-base-700: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-700"/>
 nk-flexoki-base-850: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-850"/>
 nk-flexoki-base-900: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-900"/>
@@ -185,6 +186,7 @@ nk-flexoki-surface-2: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/pal
 nk-flexoki-ui: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-ui"/>
 nk-flexoki-ui-2: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-ui-2"/>
 nk-flexoki-ui-3: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-ui-3"/>
+nk-flexoki-ui-field: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-ui-field"/>
 nk-flexoki-alert-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-alert-bg"/>
 nk-flexoki-message-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-message-bg"/>
 nk-flexoki-highlight-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-highlight-bg"/>
@@ -214,7 +216,6 @@ nk-flexoki-base-paper: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/pa
 nk-flexoki-base-50: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-50"/>
 nk-flexoki-base-200: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-200"/>
 nk-flexoki-base-500: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-500"/>
-nk-flexoki-base-600: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-600"/>
 nk-flexoki-red-100: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-red-100"/>
 nk-flexoki-red-700: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-red-700"/>
 nk-flexoki-orange-l44: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-orange-l44"/>

@@ -104,6 +104,11 @@ function resolve(pal, fallbacks, key, seen = new Set()) {
 // ---------- Pairs to check: [text key, background key, minimum WCAG ratio, minimum |Lc|] ----------
 // Text 7:1 (WCAG 1.4.6, AAA). Body text, links and code also APCA Lc >= 74 (markdown-html rules).
 // Icons and UI boundaries 3:1 (1.4.11). Code comments Lc >= 60.
+// Edit fields: the field has nearly the colour of the tiddler, so its border is what shows where it
+// is, 3:1 against the tiddler (1.4.11). Focus: a 2px outline in the primary colour, inside the
+// element (on fields, inside the border: styles/focus.tid); it needs 3:1 against what it covers,
+// whether field, tiddler or page (1.4.11, and the change between unfocused and focused states of
+// 2.4.13, level AAA).
 
 const pairs = [
 	["foreground", "background", 7, 74],
@@ -152,6 +157,10 @@ const pairs = [
 	["stability-experimental", "background", 3, 0],
 	["stability-deprecated", "background", 3, 0],
 	["stability-legacy", "background", 3, 0],
+	["tiddler-editor-border", "background", 3, 0],
+	["primary", "tiddler-editor-background", 3, 0],
+	["primary", "background", 3, 0],
+	["primary", "page-background", 3, 0],
 	["nk-hljs-foreground", "nk-hljs-background", 7, 74],
 	["nk-hljs-keyword", "nk-hljs-background", 7, 0],
 	["nk-hljs-number", "nk-hljs-background", 7, 0],

@@ -45,6 +45,15 @@ type: text/css
 .tc-tiddler-body :is(p, li, dd, dt, td, th, blockquote, figcaption) a.tc-tiddlylink-external:not(.tc-btn-invisible, :has(img, svg)):is(:hover, :focus-visible) {
 	text-decoration: underline;
 }
+/* One weight for every link of the text: Vanilla gives 500 to links to tiddlers, bold to links to
+   shadow tiddlers and the weight of the text to external links; the icons now tell them apart. Links
+   inside bold text take its weight (Vanilla brings them down to 500). */
+.tc-tiddler-body :is(p, li, dd, dt, td, th, blockquote, figcaption) a:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, .tc-plugin-info, :is(strong, b, th, dt) a) {
+	font-weight: 500;
+}
+.tc-tiddler-body :is(strong, b, th, dt) a:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, .tc-plugin-info) {
+	font-weight: inherit;
+}
 /* Navigation inside a tiddler: table of contents, tabs, lists of links built by the list widget in
    a menu */
 :is(.tc-table-of-contents, .tc-tab-buttons, .tc-menu-list, .tc-tag-list-item) a::after {

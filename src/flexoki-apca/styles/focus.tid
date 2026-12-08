@@ -1,0 +1,21 @@
+created: 20261208220000000
+creator: nikorion
+modified: 20261208220000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/focus
+type: text/css
+
+/* Focus of the edit fields. Vanilla draws a 2px outline in the primary colour, 2px inside the
+   element: on a field it covers the 1px border, which must itself contrast 3:1 with the tiddler
+   (WCAG 1.4.11), so only half of the outline changed enough between unfocused and focused states.
+   One pixel further in, the 2px of the outline lie on the background of the field, 7:1 or more,
+   and the border stays visible (WCAG 2.4.13, level AAA: 2px that change by 3:1). Buttons have no
+   border and keep the outline of Vanilla. "html" outweighs the rule of Vanilla, whose stylesheet
+   comes after the theme's. */
+html :is(input, textarea, select):focus-visible {
+	outline-offset: -3px;
+}
+html :is(input, textarea, select):-moz-focusring {
+	outline-offset: -3px;
+}
