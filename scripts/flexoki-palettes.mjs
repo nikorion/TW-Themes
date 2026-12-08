@@ -26,12 +26,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = join(root, "src", "flexoki-apca", "palettes");
 const prefix = "$:/themes/nikorion/flexoki-apca/palettes/";
 
-// The tiddlers let the page show through (src/flexoki-apca/styles/tiddlers.tid, read here so that
-// it stays the only place of the opacity): text on a tiddler sits on a mix of bg and bg-2, so a
-// check against bg is also made against that mix (choice of the user, 2026-12-08: darken the links
-// rather than make the tiddlers less transparent).
-const TIDDLER_OPACITY = Number(/tiddler-background\) (\d+)%, transparent/
-	.exec(readFileSync(join(root, "src", "flexoki-apca", "styles", "tiddlers.tid"), "utf8"))[1]) / 100;
+// Opacity of the tiddlers, read in src/flexoki-apca/styles/tiddlers.tid so that it stays the only
+// place of it: if their background is a color-mix of tiddler-background with transparent, text on
+// a tiddler sits on a mix of bg and bg-2, and a check against bg is also made against that mix.
+// Opaque since 2026-12-08 (the user tried 65%, then removed the transparency): no mix, 1.
+const opacityMatch = /tiddler-background\) (\d+)%, transparent/
+	.exec(readFileSync(join(root, "src", "flexoki-apca", "styles", "tiddlers.tid"), "utf8"));
+const TIDDLER_OPACITY = opacityMatch ? Number(opacityMatch[1]) / 100 : 1;
 // Glazed paper (choice of the user, 2026-12-08): a white, partly transparent, over a part of each
 // tiddler cut by a sharp diagonal, barely visible. Alpha by mode: the light tiddler is already near
 // white, so it needs much more alpha to show at all. Written as the key nk-flexoki-gloss, and text
@@ -94,11 +95,11 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title"]); // site-title: 2026-12-08, the step 200 it reached in dark mode looked pale
-// Muted text of the light palette too (choice of the user, 2026-12-08): on the transparent tiddlers
-// base 700 misses 7:1 and the next step, 800, came near the body text; a grey between the two keeps
-// the hierarchy of the text. The dark palette keeps its Flexoki step.
-const OKLCH_LIGHT = new Set(["tx-2"]);
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2"]);
+// site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
+// tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
+// text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
+// between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
 
 const TEXT_BGS = ["bg", "bg-2", "inset", "surface"];
 const ROLES = [
@@ -223,7 +224,7 @@ function build(mode) {
 			const [t, b] = under ? [o, me] : [me, o];
 			return ratio(t, b) >= min && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
 		}));
-		if ((OKLCH.has(name) || (!dark && OKLCH_LIGHT.has(name))) && !passes(FLEXOKI[hue][steps[i]])) {
+		if (OKLCH.has(name) && !passes(FLEXOKI[hue][steps[i]])) {
 			const [L0, C, h] = toOklch(FLEXOKI[hue][steps[i]]);
 			let L = L0, c;
 			while (!passes(c = inGamut(L, C, h))) {
