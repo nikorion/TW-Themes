@@ -28,8 +28,8 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Frames |`$:/themes/nikorion/folio/styles/layout-vanilla`: tiddler frame and sidebar borders |
 |Coloured blocks |`$:/themes/nikorion/folio/styles/infobox`: `info0`, `interro0`, `alert0` classes |
 |Palette variables |`$:/themes/nikorion/folio/styles/properties`: CSS variables for the optional keys of Folio, which the core does not emit |
-|Page backdrop |`$:/themes/nikorion/folio/styles/backdrop`: for the palettes that have the keys `nk-page-shape-1` and `nk-page-shape-2` (Flexoki 2.0), a plain background with large rounded shapes and a brushed grain, in place of the background image |
-|Vanilla settings |font families, sizes, sidebar width, background image (shipped with the plugin), sticky titles |
+|Page backdrop |`$:/themes/nikorion/folio/styles/backdrop`: a plain background matching the palette, large rounded shapes barely visible and a light grain of brushed steel |
+|Vanilla settings |font families, sizes, sidebar width, sticky titles |
 |Third-party overrides |Kookma Refnotes footnote counter, Kookma Tweaks headings (emptied), Shiraz Formatter highlight colours |
 
 ! Loading order

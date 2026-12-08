@@ -20,7 +20,7 @@
       "dirs": [
         "src/*"
       ],
-      "default": "src/folio",
+      "default": "src/flexoki-apca",
       "keep": [
         "$:/theme",
         "$:/palette"

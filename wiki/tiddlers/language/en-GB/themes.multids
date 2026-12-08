@@ -3,7 +3,7 @@ title: $:/nikorion/language/en-GB/
 Themes/Theme: Theme:
 Themes/Use: Use this theme, with its default palette
 Themes/Palette: Palette:
-Themes/SinglePalette: the theme has a single palette.
+Themes/NoPalette: the theme has no palette of its own.
 Scheme/Caption: light/dark
 Scheme/Description: Switch the active theme between its light and its dark palette
 Scheme/ToDark: Dark mode
@@ -15,4 +15,5 @@ Dashboard/Sources: Sources
 Dashboard/Palettes: Palettes
 Dashboard/Active: active
 Dashboard/Core: TiddlyWiki core, for reference
-Dashboard/Edit: What you change in this wiki goes into the sources of the active theme: read [[Edits here become the theme]]. The [[Specimen]] shows the common elements of a tiddler and of the interface.
+Dashboard/Edit: !! Where your edits go
+Dashboard/Specimen: The [[Specimen]] shows the common elements of a tiddler and of the interface.

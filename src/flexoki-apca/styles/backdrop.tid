@@ -1,0 +1,25 @@
+created: 20261208180000000
+creator: nikorion
+modified: 20261208180000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/backdrop
+type: text/css
+
+/* Page backdrop: plain page background, large rounded shapes barely visible, and a light grain of
+   worn brushed steel. Colours from the Vanilla keys only, so it follows any palette. */
+:root {
+	--nk-shape-1: color-mix(in oklab, var(--tpc-tiddler-background) 55%, var(--tpc-page-background));
+	--nk-shape-2: color-mix(in oklab, var(--tpc-foreground) 4%, var(--tpc-page-background));
+	--nk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='brush'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.02' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='wear'/%3E%3CfeComposite in='brush' in2='wear' operator='arithmetic' k1='2' k2='0' k3='-0.7' k4='0.35' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0 0 0 -0.11' result='dark'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -0.14 0 0 0 0.07' result='light'/%3E%3CfeMerge%3E%3CfeMergeNode in='dark'/%3E%3CfeMergeNode in='light'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+html body.tc-body {
+	background:
+		var(--nk-grain) 0 0 / 512px 512px repeat,
+		radial-gradient(circle 20vmax at 88% 30%, var(--nk-shape-1) calc(100% - 1px), transparent 100%) no-repeat,
+		radial-gradient(circle 30vmax at 28% 104%, var(--nk-shape-2) calc(100% - 1px), transparent 100%) no-repeat,
+		radial-gradient(circle 44vmax at 6% -14%, var(--nk-shape-1) calc(100% - 1px), transparent 100%) no-repeat,
+		radial-gradient(circle 58vmax at 108% 116%, var(--nk-shape-2) calc(100% - 1px), transparent 100%) no-repeat,
+		var(--tpc-page-background);
+	background-attachment: fixed;
+}

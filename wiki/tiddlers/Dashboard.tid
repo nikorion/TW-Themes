@@ -1,6 +1,6 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261203120000000
+modified: 20261208170000000
 modifier: nikorion
 title: Dashboard
 type: text/vnd.tiddlywiki
@@ -20,7 +20,7 @@ type: text/vnd.tiddlywiki
 <td><$link to=<<theme>>><$text text={{{ [<theme>get[name]else<theme>] }}}/></$link><%if [<theme>match<_current>] %> (<<dev-lingo "Dashboard/Active">>)<%endif%></td>
 <td><$text text={{{ [<theme>get[version]] }}}/></td>
 <td><%if [<theme>prefix[$:/themes/nikorion/]] %><code><$text text={{{ [<theme>removeprefix[$:/themes/nikorion/]addprefix[src/]addsuffix[/]] }}}/></code><%else%><<dev-lingo "Dashboard/Core">><%endif%></td>
-<td><$text text={{{ [function[nk-themes.palettes],<theme>count[]] }}}/></td>
+<td><$list filter="[function[nk-themes.inventory],<theme>]" variable="palette" counter="n"><%if [<n-first>!match[yes]] %>, <%endif%><$text text={{{ [function[nk-themes.palette-name],<theme>,<palette>] }}}/></$list></td>
 </tr>
 </$list>
 </tbody>
@@ -28,3 +28,7 @@ type: text/vnd.tiddlywiki
 </$let>
 
 <<dev-lingo "Dashboard/Edit" mode="block">>
+
+{{$:/nikorion/themes/writeback-notice}}
+
+<<dev-lingo "Dashboard/Specimen" mode="block">>

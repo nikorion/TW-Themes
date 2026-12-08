@@ -48,7 +48,7 @@
   --police-titre: "Sitka Heading", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 32.1em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 31.5em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -918,7 +918,7 @@
 <div class="grille corps">
 <nav class="sommaire" aria-labelledby="sommaire-titre">
 <h2 id="sommaire-titre">Sommaire</h2>
-<ol><li><a href="#palette-et-thème-deux-choses-distinctes">Palette et thème&nbsp;: deux choses distinctes</a></li><li><a href="#comment-le-cœur-lit-une-couleur">Comment le cœur lit une couleur</a></li><li><a href="#la-règle-pour-les-thèmes-de-ce-dépôt">La règle pour les thèmes de ce dépôt</a></li><li><a href="#les-clés-zone-par-zone">Les clés, zone par zone</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Les clés, zone par zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#les-couleurs-de-base">Les couleurs de base</a></li><li><a href="#le-tiddler">Le tiddler</a></li><li><a href="#léditeur">L’éditeur</a></li><li><a href="#la-barre-latérale">La barre latérale</a></li><li><a href="#les-onglets-hors-de-la-barre-latérale">Les onglets hors de la barre latérale</a></li><li><a href="#les-icônes-des-barres-doutils">Les icônes des barres d’outils</a></li><li><a href="#les-liens-externes">Les liens externes</a></li><li><a href="#le-code-et-les-citations">Le code et les citations</a></li><li><a href="#les-tableaux-et-les-tags">Les tableaux et les tags</a></li><li><a href="#les-boutons-menus-et-champs">Les boutons, menus et champs</a></li><li><a href="#les-messages-et-les-fenêtres">Les messages et les fenêtres</a></li><li><a href="#le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l’état et le surlignage</a></li><li><a href="#la-comparaison-de-textes">La comparaison de textes</a></li><li><a href="#la-documentation-et-les-scénarios-de-test">La documentation et les scénarios de test</a></li><li><a href="#les-clés-que-le-thème-vanilla-ne-lit-pas">Les clés que le thème Vanilla ne lit pas</a></li></ol></details></li><li><a href="#le-contraste-des-couleurs-de-vanilla">Le contraste des couleurs de Vanilla</a></li><li><a href="#une-palette-conforme-et-moderne">Une palette conforme et moderne</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Une palette conforme et moderne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#minimale-ou-complète">Minimale ou complète ?</a></li><li><a href="#une-palette-conforme-pour-nos-thèmes-avec-repli-sur-vanilla">Une palette conforme pour nos thèmes, avec repli sur Vanilla</a></li></ol></details></li><li><a href="#les-palettes-flexoki">Les palettes Flexoki</a></li><li><a href="#les-palettes-flexoki-20-de-folio">Les palettes Flexoki 2.0 de Folio</a></li><li><a href="#les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs</a></li><li><a href="#glossaire">Glossaire</a></li><li><a href="#sources-consultées">Sources consultées</a></li></ol>
+<ol><li><a href="#palette-et-thème-deux-choses-distinctes">Palette et thème&nbsp;: deux choses distinctes</a></li><li><a href="#comment-le-cœur-lit-une-couleur">Comment le cœur lit une couleur</a></li><li><a href="#la-règle-pour-les-thèmes-de-ce-dépôt">La règle pour les thèmes de ce dépôt</a></li><li><a href="#les-clés-zone-par-zone">Les clés, zone par zone</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Les clés, zone par zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#les-couleurs-de-base">Les couleurs de base</a></li><li><a href="#le-tiddler">Le tiddler</a></li><li><a href="#léditeur">L’éditeur</a></li><li><a href="#la-barre-latérale">La barre latérale</a></li><li><a href="#les-onglets-hors-de-la-barre-latérale">Les onglets hors de la barre latérale</a></li><li><a href="#les-icônes-des-barres-doutils">Les icônes des barres d’outils</a></li><li><a href="#les-liens-externes">Les liens externes</a></li><li><a href="#le-code-et-les-citations">Le code et les citations</a></li><li><a href="#les-tableaux-et-les-tags">Les tableaux et les tags</a></li><li><a href="#les-boutons-menus-et-champs">Les boutons, menus et champs</a></li><li><a href="#les-messages-et-les-fenêtres">Les messages et les fenêtres</a></li><li><a href="#le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l’état et le surlignage</a></li><li><a href="#la-comparaison-de-textes">La comparaison de textes</a></li><li><a href="#la-documentation-et-les-scénarios-de-test">La documentation et les scénarios de test</a></li><li><a href="#les-clés-que-le-thème-vanilla-ne-lit-pas">Les clés que le thème Vanilla ne lit pas</a></li></ol></details></li><li><a href="#le-contraste-des-couleurs-de-vanilla">Le contraste des couleurs de Vanilla</a></li><li><a href="#une-palette-conforme-et-moderne">Une palette conforme et moderne</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Une palette conforme et moderne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#minimale-ou-complète">Minimale ou complète ?</a></li><li><a href="#une-palette-conforme-pour-nos-thèmes-avec-repli-sur-vanilla">Une palette conforme pour nos thèmes, avec repli sur Vanilla</a></li></ol></details></li><li><a href="#les-palettes-flexoki">Les palettes Flexoki</a></li><li><a href="#les-palettes-du-thème-flexoki-apca">Les palettes du thème Flexoki-APCA</a></li><li><a href="#les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs</a></li><li><a href="#glossaire">Glossaire</a></li><li><a href="#sources-consultées">Sources consultées</a></li></ol>
 </nav>
 <main id="contenu" tabindex="-1">
 <article class="prose">
@@ -942,7 +942,7 @@
 <li>Ce repli vise de préférence une clé de Vanilla (<code>var(--tpc-primary)</code>, ou un mélange par <code>color-mix()</code>) plutôt qu’une couleur fixe&nbsp;: la couleur suit alors la palette active, claire ou sombre.</li>
 <li>Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des clés internes, ses couleurs de base et ses rôles, que seule la palette lit&nbsp;: le thème ne les lit jamais.</li>
 </ol>
-<p>Folio applique déjà les 5 points. Ses palettes Flexoki Light 2.0 et Flexoki Dark 2.0, faites d’après Flexoki, ont des clés internes (voir « Les palettes Flexoki 2.0 de Folio » plus bas). Ses 13 replis actuels sont des couleurs fixes&nbsp;: 12 couleurs de coloration du code (<code>nk-hljs-…</code>) et l’ombre du titre du site.</p>
+<p>Folio applique déjà les 5 points&nbsp;; ses palettes n’ont pas de clés internes. Le thème Flexoki-APCA du dépôt, lui, en a&nbsp;: voir « Les palettes du thème Flexoki-APCA » plus bas. Les 13 replis actuels de Folio sont des couleurs fixes&nbsp;: 12 couleurs de coloration du code (<code>nk-hljs-…</code>) et l’ombre du titre du site.</p>
 <h2 id="les-clés-zone-par-zone">Les clés, zone par zone<a class="ancre" href="#les-clés-zone-par-zone"><span class="visuellement-cache">Lien vers la section « Les clés, zone par zone »</span><span aria-hidden="true">#</span></a></h2>
 <p>Dans les tableaux, « → clé » signifie que la valeur reprend celle d’une autre clé ; « (vide) » signifie qu’il n’y a pas de valeur, et la règle CSS est alors ignorée&nbsp;: le navigateur garde son rendu par défaut. Les rôles viennent de la documentation officielle (<code>languages/fr-FR/Docs/PaletteColours.multids</code>), corrigée d’après <code>base.tid</code>&nbsp;: les clés <code>tiddler-title-foreground</code> et <code>tiddler-subtitle-foreground</code> visent le tiddler et non le wiki, et les clés <code>toolbar-…-button</code> colorent les icônes des barres d’outils, pas celles de la barre latérale.</p>
 <h3 id="les-couleurs-de-base">Les couleurs de base<a class="ancre" href="#les-couleurs-de-base"><span class="visuellement-cache">Lien vers la section « Les couleurs de base »</span><span aria-hidden="true">#</span></a></h3>
@@ -2185,23 +2185,24 @@
 </ul>
 <p>Flexoki lui-même n’atteint pas non plus AAA partout&nbsp;: son texte atténué <code>tx-2</code> est à 5,0:1 et son cyan 600, choisi pour les liens, à 4,4:1. \g&lt;1&gt;</p>
 <p>Le calcul dans Oklab ne garantit pas non plus le contraste. Il sert à l’harmonie&nbsp;: des paliers régulièrement espacés et des teintes de même clarté apparente au même palier. Le contraste, lui, dépend des 2 couleurs qu’on met l’une sur l’autre&nbsp;: c’est le choix du palier pour chaque usage qui le règle. Flexoki a choisi les paliers 400 et 600 pour l’équilibre visuel des teintes, et ces paliers se trouvent sous le seuil AAA sur son papier. Flexoki est donc un modèle de <strong>structure</strong>, pas de <strong>valeurs</strong>&nbsp;: une palette de ce dépôt peut reprendre son organisation en 3 couches, en choisissant et en mesurant ses propres couleurs.</p>
-<h2 id="les-palettes-flexoki-20-de-folio">Les palettes Flexoki 2.0 de Folio<a class="ancre" href="#les-palettes-flexoki-20-de-folio"><span class="visuellement-cache">Lien vers la section « Les palettes Flexoki 2.0 de Folio »</span><span aria-hidden="true">#</span></a></h2>
-<p>Flexoki Light 2.0 et Flexoki Dark 2.0 mettent en pratique les sections précédentes. Elles reprennent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes <code>nk-flexoki-…</code>&nbsp;:</p>
+<h2 id="les-palettes-du-thème-flexoki-apca">Les palettes du thème Flexoki-APCA<a class="ancre" href="#les-palettes-du-thème-flexoki-apca"><span class="visuellement-cache">Lien vers la section « Les palettes du thème Flexoki-APCA »</span><span aria-hidden="true">#</span></a></h2>
+<p>Le thème Flexoki-APCA du dépôt est le thème Vanilla avec 3 palettes et le fond de page de Folio, sans rien d’autre&nbsp;: Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage du système.</p>
+<p>Flexoki-APCA Light et Flexoki-APCA Dark mettent en pratique les sections précédentes. Elles reprennent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes <code>nk-flexoki-…</code>&nbsp;:</p>
 <ul>
 <li>les couleurs de base&nbsp;: les paliers de Flexoki réellement utilisés, par exemple <code>nk-flexoki-cyan-800</code>&nbsp;;</li>
 <li>les rôles&nbsp;: <code>nk-flexoki-tx</code> (texte), <code>nk-flexoki-tx-2</code> (texte atténué), <code>nk-flexoki-link</code>, <code>nk-flexoki-bg</code> (fond des tiddlers), <code>nk-flexoki-bg-2</code> (fond de la page)…&nbsp;;</li>
-<li>les 143 clés de Vanilla et les clés optionnelles de Folio, qui désignent un rôle.</li>
+<li>les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.</li>
 </ul>
-<p>Elles sont produites par le script <code>scripts/flexoki-palettes.mjs</code> (commande <code>pnpm flexoki</code>). Pour chaque rôle de texte, il part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil&nbsp;: 7:1 pour le texte, Lc&nbsp;74 en plus pour le texte courant, les liens et le code, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Les vérifications de <code>pnpm palettes</code> passent toutes.</p>
+<p>Elles sont produites par le script <code>scripts/flexoki-palettes.mjs</code> (commande <code>pnpm flexoki</code>). Pour chaque rôle de texte, il part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil&nbsp;: 7:1 pour le texte (4,5:1 pour le texte très atténué, 3:1 pour les icônes), et le niveau APCA du rôle. Ces niveaux suivent la grille d’APCA par usage&nbsp;: Lc 90 conseillé et 75 au moins pour le texte courant, 60 pour le reste du texte de contenu, 45 pour le texte très atténué et les icônes, 15 pour les bordures. Les liens, les titres et le code restent à Lc 75 au moins dans les deux modes, sans soulignement des liens. Le texte courant atteint Lc 90 en clair, où cela ne coûte rien ; en sombre, Lc 90 demanderait un texte presque blanc, contraire à la règle du sombre doux, donc il s’arrête à 75. Les vérifications de <code>pnpm palettes</code> contrôlent les mêmes niveaux, et passent toutes.</p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-19">
 <table data-tableau="19">
-<caption id="tableau-titre-19" class="visuellement-cache">Les palettes Flexoki 2.0 de Folio</caption>
+<caption id="tableau-titre-19" class="visuellement-cache">Les palettes du thème Flexoki-APCA</caption>
 <thead>
 <tr>
 <th>Rôle</th>
 <th>Flexoki</th>
-<th>Light 2.0</th>
-<th>Dark 2.0</th>
+<th>Light</th>
+<th>Dark</th>
 </tr>
 </thead>
 <tbody>
@@ -2209,13 +2210,13 @@
 <td data-cell="0-0">texte</td>
 <td data-cell="0-1">noir / 200</td>
 <td data-cell="0-2">base 900</td>
-<td data-cell="0-3">base 200</td>
+<td data-cell="0-3">base 150</td>
 </tr>
 <tr>
 <td data-cell="1-0">texte atténué</td>
 <td data-cell="1-1">600 / 500</td>
 <td data-cell="1-2">base 800</td>
-<td data-cell="1-3">base 300</td>
+<td data-cell="1-3">base 200</td>
 </tr>
 <tr>
 <td data-cell="2-0">lien interne</td>
@@ -2239,19 +2240,18 @@
 <td data-cell="5-0">texte d’alerte</td>
 <td data-cell="5-1">rouge 600 / 400</td>
 <td data-cell="5-2">rouge 700</td>
-<td data-cell="5-3">rouge 200</td>
+<td data-cell="5-3">rouge 150</td>
 </tr>
 <tr>
 <td data-cell="6-0">titre du wiki</td>
 <td data-cell="6-1">magenta 600 / 400</td>
 <td data-cell="6-2">magenta 600</td>
-<td data-cell="6-3">magenta 400</td>
+<td data-cell="6-3">magenta 200</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Elles ont aussi 2 clés facultatives de Folio, <code>nk-page-shape-1</code> et <code>nk-page-shape-2</code>&nbsp;: la couleur des grands aplats arrondis du fond de page. Une palette qui les donne remplace l’image de fond par un fond uni, ces aplats à peine visibles et un grain d’acier brossé (feuille <code>styles/backdrop</code>)&nbsp;; ces clés n’ont pas de repli, puisque leur absence garde l’image.</p>
-<p>Les choix de mise en page suivent les notes visuelles de Folio&nbsp;: en clair, des tiddlers couleur papier sur une page un peu plus grise&nbsp;; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre reste au palier 200, gris clair chaud, plutôt que de monter au papier.</p>
+<p>Les choix des fonds suivent les notes visuelles de Folio&nbsp;: en clair, des tiddlers couleur papier sur une page un peu plus grise&nbsp;; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre monte au palier 150, gris clair chaud : le palier 200 n’atteint que Lc 74,5 sur le fond des tiddlers. Il reste loin du papier. Le texte atténué sombre monte au palier 200, faute de quoi il manquerait Lc 60 sur les onglets : en sombre, il se distingue donc peu du texte courant.</p>
 <h2 id="les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs<a class="ancre" href="#les-variables-qui-ne-sont-pas-des-couleurs"><span class="visuellement-cache">Lien vers la section « Les variables qui ne sont pas des couleurs »</span><span aria-hidden="true">#</span></a></h2>
 <div class="alerte alerte-note" role="note" aria-label="Note">
 <div class="alerte-titre"><svg class="alerte-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Note</div>

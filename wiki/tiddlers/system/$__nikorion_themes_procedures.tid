@@ -1,6 +1,6 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261203120000000
+modified: 20261208170000000
 modifier: nikorion
 tags: $:/tags/Global
 title: $:/nikorion/themes/procedures
@@ -14,7 +14,9 @@ A theme's palettes: tagged $:/tags/Palette, titled under the theme title followe
 color-scheme exactly "light" or "dark"; "light dark" = a palette that follows the system.
 
 TiddlyWiki registers the shadow tiddlers of the ACTIVE theme only: the palettes of another
-theme do not exist until it is activated. So activating a theme deletes $:/palette instead
+theme do not exist until it is activated. nk-themes.inventory reads them from the plugin
+tiddler itself (its JSON text), for every theme, active or not.
+Vanilla ships no palette: its palette is the core's $:/palettes/Vanilla. So activating a theme deletes $:/palette instead
 of setting it: the $:/palette shadow of the new theme (Folio Auto for Folio) then applies,
 else the core one (Vanilla).
 -->
@@ -23,9 +25,29 @@ else the core one (Vanilla).
 
 \function nk-themes.current() [{$:/theme}!is[blank]] ~[[$:/themes/tiddlywiki/vanilla]]
 
-\function nk-themes.palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] :filter[removeprefix<theme>prefix[/]] :sort[get[name]else{!!title}]
+\function nk-themes.own-palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] :filter[removeprefix<theme>prefix[/]] :sort[get[name]else{!!title}]
+
+\function nk-themes.palettes(theme) [<theme>match[$:/themes/tiddlywiki/vanilla]then[$:/palettes/Vanilla]] :else[function[nk-themes.own-palettes],<theme>]
+
+\function nk-themes.packed-palettes(theme) [<theme>get[text]jsonindexes[tiddlers]] :filter[removeprefix<theme>prefix[/]] :filter[<theme>get[text]jsonget[tiddlers],<currentTiddler>,[tags]enlist-input[]match[$:/tags/Palette]] :sort[function[nk-themes.palette-name],<theme>,<currentTiddler>]
+
+\function nk-themes.inventory(theme) [<theme>match[$:/themes/tiddlywiki/vanilla]then[$:/palettes/Vanilla]] :else[function[nk-themes.packed-palettes],<theme>]
+
+<!-- Name shown for a palette: the end of its title when it lies under the theme's palettes/
+("auto", "dark", "light"), else its name field (Vanilla), else its title. -->
+\function nk-themes.palette-name(theme,palette) [<palette>removeprefix<theme>removeprefix[/palettes/]] :else[<palette>get[name]] :else[<theme>get[text]jsonget[tiddlers],<palette>,[name]] :else[<palette>]
 
 \procedure nk-themes-activate(theme)
 <$action-setfield $tiddler="$:/theme" text=<<theme>>/>
 <$action-deletetiddler $tiddler="$:/palette"/>
+\end
+
+<!-- Sun or moon before the name of a palette, by its color-scheme (none for an Auto palette, "light dark") -->
+\procedure nk-themes-scheme-icon(palette)
+\whitespace trim
+<$let _scheme={{{ [<palette>get[color-scheme]] }}}>
+<%if [<_scheme>match[light]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/nikorion/themes/images/sun}}</span>
+<%elseif [<_scheme>match[dark]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/nikorion/themes/images/moon}}</span>
+<%endif%>
+</$let>
 \end

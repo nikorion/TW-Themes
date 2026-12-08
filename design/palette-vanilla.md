@@ -29,7 +29,7 @@ Un thème de TW-Themes doit fonctionner avec n’importe quelle palette, et tout
 4. Ce repli vise de préférence une clé de Vanilla (`var(--tpc-primary)`, ou un mélange par `color-mix()`) plutôt qu’une couleur fixe : la couleur suit alors la palette active, claire ou sombre.
 5. Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des clés internes, ses couleurs de base et ses rôles, que seule la palette lit : le thème ne les lit jamais.
 
-Folio applique déjà les 5 points. Ses palettes Flexoki Light 2.0 et Flexoki Dark 2.0, faites d’après Flexoki, ont des clés internes (voir « Les palettes Flexoki 2.0 de Folio » plus bas). Ses 13 replis actuels sont des couleurs fixes : 12 couleurs de coloration du code (`nk-hljs-…`) et l’ombre du titre du site.
+Folio applique déjà les 5 points ; ses palettes n’ont pas de clés internes. Le thème Flexoki-APCA du dépôt, lui, en a : voir « Les palettes du thème Flexoki-APCA » plus bas. Les 13 replis actuels de Folio sont des couleurs fixes : 12 couleurs de coloration du code (`nk-hljs-…`) et l’ombre du titre du site.
 
 ## Les clés, zone par zone
 
@@ -365,29 +365,29 @@ Flexoki lui-même n’atteint pas non plus AAA partout : son texte atténué `t
 
 Le calcul dans Oklab ne garantit pas non plus le contraste. Il sert à l’harmonie : des paliers régulièrement espacés et des teintes de même clarté apparente au même palier. Le contraste, lui, dépend des 2 couleurs qu’on met l’une sur l’autre : c’est le choix du palier pour chaque usage qui le règle. Flexoki a choisi les paliers 400 et 600 pour l’équilibre visuel des teintes, et ces paliers se trouvent sous le seuil AAA sur son papier. Flexoki est donc un modèle de **structure**, pas de **valeurs** : une palette de ce dépôt peut reprendre son organisation en 3 couches, en choisissant et en mesurant ses propres couleurs.
 
-## Les palettes Flexoki 2.0 de Folio
+## Les palettes du thème Flexoki-APCA
 
-Flexoki Light 2.0 et Flexoki Dark 2.0 mettent en pratique les sections précédentes. Elles reprennent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
+Le thème Flexoki-APCA du dépôt est le thème Vanilla avec 3 palettes et le fond de page de Folio, sans rien d’autre : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage du système.
+
+Flexoki-APCA Light et Flexoki-APCA Dark mettent en pratique les sections précédentes. Elles reprennent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
 
 - les couleurs de base : les paliers de Flexoki réellement utilisés, par exemple `nk-flexoki-cyan-800` ;
 - les rôles : `nk-flexoki-tx` (texte), `nk-flexoki-tx-2` (texte atténué), `nk-flexoki-link`, `nk-flexoki-bg` (fond des tiddlers), `nk-flexoki-bg-2` (fond de la page)… ;
-- les 143 clés de Vanilla et les clés optionnelles de Folio, qui désignent un rôle.
+- les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
 
-Elles sont produites par le script `scripts/flexoki-palettes.mjs` (commande `pnpm flexoki`). Pour chaque rôle de texte, il part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil : 7:1 pour le texte, Lc 74 en plus pour le texte courant, les liens et le code, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Les vérifications de `pnpm palettes` passent toutes.
+Elles sont produites par le script `scripts/flexoki-palettes.mjs` (commande `pnpm flexoki`). Pour chaque rôle de texte, il part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil : 7:1 pour le texte (4,5:1 pour le texte très atténué, 3:1 pour les icônes), et le niveau APCA du rôle. Ces niveaux suivent la grille d’APCA par usage : Lc 90 conseillé et 75 au moins pour le texte courant, 60 pour le reste du texte de contenu, 45 pour le texte très atténué et les icônes, 15 pour les bordures. Les liens, les titres et le code restent à Lc 75 au moins dans les deux modes, sans soulignement des liens. Le texte courant atteint Lc 90 en clair, où cela ne coûte rien ; en sombre, Lc 90 demanderait un texte presque blanc, contraire à la règle du sombre doux, donc il s’arrête à 75. Les vérifications de `pnpm palettes` contrôlent les mêmes niveaux, et passent toutes.
 
-| Rôle | Flexoki | Light 2.0 | Dark 2.0 |
+| Rôle | Flexoki | Light | Dark |
 |---|---|---|---|
-| texte | noir / 200 | base 900 | base 200 |
-| texte atténué | 600 / 500 | base 800 | base 300 |
+| texte | noir / 200 | base 900 | base 150 |
+| texte atténué | 600 / 500 | base 800 | base 200 |
 | lien interne | cyan 600 / 400 | cyan 800 | cyan 150 |
 | lien externe | bleu 600 / 400 | bleu 700 | bleu 100 |
 | code en ligne | orange 600 / 400 | orange 800 | orange 150 |
-| texte d’alerte | rouge 600 / 400 | rouge 700 | rouge 200 |
-| titre du wiki | magenta 600 / 400 | magenta 600 | magenta 400 |
+| texte d’alerte | rouge 600 / 400 | rouge 700 | rouge 150 |
+| titre du wiki | magenta 600 / 400 | magenta 600 | magenta 200 |
 
-Elles ont aussi 2 clés facultatives de Folio, `nk-page-shape-1` et `nk-page-shape-2` : la couleur des grands aplats arrondis du fond de page. Une palette qui les donne remplace l’image de fond par un fond uni, ces aplats à peine visibles et un grain d’acier brossé (feuille `styles/backdrop`) ; ces clés n’ont pas de repli, puisque leur absence garde l’image.
-
-Les choix de mise en page suivent les notes visuelles de Folio : en clair, des tiddlers couleur papier sur une page un peu plus grise ; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre reste au palier 200, gris clair chaud, plutôt que de monter au papier.
+Les choix des fonds suivent les notes visuelles de Folio : en clair, des tiddlers couleur papier sur une page un peu plus grise ; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre monte au palier 150, gris clair chaud : le palier 200 n’atteint que Lc 74,5 sur le fond des tiddlers. Il reste loin du papier. Le texte atténué sombre monte au palier 200, faute de quoi il manquerait Lc 60 sur les onglets : en sombre, il se distingue donc peu du texte courant.
 
 ## Les variables qui ne sont pas des couleurs
 
