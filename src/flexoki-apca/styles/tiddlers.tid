@@ -1,0 +1,55 @@
+created: 20261208235000000
+creator: nikorion
+modified: 20261208235000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/tiddlers
+type: text/css
+
+/* Tiddlers: their background lets the page and its brushed grain show through
+   (35%). scripts/flexoki-palettes.mjs reads this percentage and checks the text on the background
+   actually seen, a mix of tiddler-background and page-background. */
+html body.tc-body .tc-tiddler-frame {
+	background-color: color-mix(in srgb, var(--tpc-tiddler-background) 65%, transparent);
+	background-image: var(--nk-tiddler-gloss);
+	background-attachment: fixed;
+}
+
+/* Glazed paper: a white, partly transparent, cut by a sharp diagonal (one pixel of blend, so that
+   the edge is not jagged), barely visible. It is fixed to the window, like the reflection of a
+   light: the tiddlers slide under it when the story scrolls or a tiddler moves, so the sheen
+   travels across them (choice of the user, 2026-12-08). Its alpha is the key
+   nk-flexoki-gloss of the palette, by mode; scripts/flexoki-palettes.mjs checks the text over it. */
+:root {
+	--nk-tiddler-gloss: linear-gradient(108deg,
+		var(--tpc-nk-flexoki-gloss, transparent) 0 34%,
+		transparent calc(34% + 1px));
+}
+
+
+/* Sparkles: tiny silver glints on the tiddlers that twinkle while the story scrolls (choice of the
+   user, 2026-12-08). A pseudo-element behind the text paints soft white spots fixed to the window,
+   masked by sparse dots of one pixel that move with the tiddler (a mask follows its element, it
+   cannot be fixed): a dot only lights up while it crosses a spot, so the glints come and go as the
+   tiddlers move. Everything else is transparent, so the tiddler keeps its colour. Blend mode
+   difference: white lightens a dark tiddler and darkens a light one, so the same glints suit both
+   modes. */
+:root {
+	--nk-sparkle-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 12 0 0 0 -8.9'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
+	--nk-sparkle-spots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 8 0 0 0 -4.8'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+html body.tc-body .tc-tiddler-frame {
+	isolation: isolate;
+}
+html body.tc-body .tc-tiddler-frame::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: var(--nk-sparkle-spots) 0 0 / 400px 400px repeat fixed;
+	-webkit-mask: var(--nk-sparkle-dots) 0 0 / 240px 240px repeat;
+	mask: var(--nk-sparkle-dots) 0 0 / 240px 240px repeat;
+	mix-blend-mode: difference;
+	opacity: 0.7;
+}

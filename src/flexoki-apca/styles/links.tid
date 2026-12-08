@@ -26,8 +26,10 @@ type: text/css
 	padding-inline-start: 0.7em;
 	margin-inline-start: 0.1em;
 	background-color: currentColor;
-	-webkit-mask: var(--nk-link-icon-internal) no-repeat right 0 center / 0.72em;
-	mask: var(--nk-link-icon-internal) no-repeat right 0 center / 0.72em;
+	/* Position in two values: Gecko rejects the whole mask declaration with three (right 0 center),
+	   which Chromium accepts; the icon then lost its size and position in Firefox */
+	-webkit-mask: var(--nk-link-icon-internal) no-repeat right center / 0.72em;
+	mask: var(--nk-link-icon-internal) no-repeat right center / 0.72em;
 }
 .tc-tiddler-body :is(p, li, dd, dt, td, th, blockquote, figcaption) a.tc-tiddlylink-external:not(.tc-btn-invisible, :has(img, svg))::after {
 	-webkit-mask-image: var(--nk-link-icon-external);

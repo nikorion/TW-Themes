@@ -17,14 +17,26 @@
 // node scripts/palettes.mjs then confirm the result. Do not edit the generated files by hand:
 // change this script and run it again.
 
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse, ratio, apca } from "./contrast.mjs";
+import { parse, ratio, apca, over } from "./contrast.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = join(root, "src", "flexoki-apca", "palettes");
 const prefix = "$:/themes/nikorion/flexoki-apca/palettes/";
+
+// The tiddlers let the page show through (src/flexoki-apca/styles/tiddlers.tid, read here so that
+// it stays the only place of the opacity): text on a tiddler sits on a mix of bg and bg-2, so a
+// check against bg is also made against that mix (choice of the user, 2026-12-08: darken the links
+// rather than make the tiddlers less transparent).
+const TIDDLER_OPACITY = Number(/tiddler-background\) (\d+)%, transparent/
+	.exec(readFileSync(join(root, "src", "flexoki-apca", "styles", "tiddlers.tid"), "utf8"))[1]) / 100;
+// Glazed paper (choice of the user, 2026-12-08): a white, partly transparent, over a part of each
+// tiddler cut by a sharp diagonal, barely visible. Alpha by mode: the light tiddler is already near
+// white, so it needs much more alpha to show at all. Written as the key nk-flexoki-gloss, and text
+// on the tiddlers is checked over it too (in dark mode it lowers the contrast a little).
+const GLOSS = { light: 0.5, dark: 0.035 };
 
 // ---------- Flexoki scales (README of kepano/flexoki, MIT licence, Copyright (c) 2023 Steph Ango) ----------
 
@@ -82,7 +94,11 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code"]);
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title"]); // site-title: 2026-12-08, the step 200 it reached in dark mode looked pale
+// Muted text of the light palette too (choice of the user, 2026-12-08): on the transparent tiddlers
+// base 700 misses 7:1 and the next step, 800, came near the body text; a grey between the two keeps
+// the hierarchy of the text. The dark palette keeps its Flexoki step.
+const OKLCH_LIGHT = new Set(["tx-2"]);
 
 const TEXT_BGS = ["bg", "bg-2", "inset", "surface"];
 const ROLES = [
@@ -200,12 +216,14 @@ function build(mode) {
 	for (const [name, hue, lightStep, darkStep, checks = []] of ROLES) {
 		const steps = hue === "base" ? BASE_STEPS : STEPS;
 		let i = steps.indexOf(dark ? darkStep : lightStep);
-		const passes = (c) => checks.every(([other, min, lc, under]) => {
-			const me = parse(c), o = parse(hex(other));
+		const mixed = () => over({ ...parse(hex("bg")), a: TIDDLER_OPACITY }, parse(hex("bg-2")));
+		const seen = (o) => [o].concat(o === "bg" ? [mixed(), over({ r: 255, g: 255, b: 255, a: GLOSS[mode] }, mixed())] : []);
+		const passes = (c) => checks.every(([other, min, lc, under]) => seen(other).every((ob) => {
+			const me = parse(c), o = typeof ob === "string" ? parse(hex(ob)) : ob;
 			const [t, b] = under ? [o, me] : [me, o];
 			return ratio(t, b) >= min && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
-		});
-		if (OKLCH.has(name) && !passes(FLEXOKI[hue][steps[i]])) {
+		}));
+		if ((OKLCH.has(name) || (!dark && OKLCH_LIGHT.has(name))) && !passes(FLEXOKI[hue][steps[i]])) {
 			const [L0, C, h] = toOklch(FLEXOKI[hue][steps[i]]);
 			let L = L0, c;
 			while (!passes(c = inGamut(L, C, h))) {
@@ -249,6 +267,7 @@ function build(mode) {
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: <<colour nk-flexoki-${hue}-${step}>>`),
+		`nk-flexoki-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
 	].join("\n");
