@@ -48,7 +48,7 @@
   --police-titre: "Sitka Heading", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 32.5em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 32.1em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -909,7 +909,7 @@
 
 <h1>Les clés de la palette Vanilla</h1>
 <div class="chapo">
-<p>La palette Vanilla est la palette par défaut de TiddlyWiki. Ses 143 clés nomment toutes les couleurs que lisent le cœur et le thème Vanilla. Cette page les range par zone de l’interface, avec leur rôle et leur valeur, puis explique comment le cœur s’en sert et ce que cela impose aux thèmes de ce dépôt. Les faits viennent du clone de TiddlyWiki&nbsp;5.4.1 (<code>C:\projects\_clones\tiddlywiki5--tiddlywiki</code>, révision <code>d6613220f</code>) ; le fichier source est cité à chaque fois.</p>
+<p>La palette Vanilla est la palette par défaut de TiddlyWiki. Ses 143 clés nomment toutes les couleurs que lisent le cœur et le thème Vanilla. Cette page les range par zone de l’interface, avec leur rôle et leur valeur, puis explique comment le cœur s’en sert, ce que cela impose aux thèmes de ce dépôt et ce que serait une palette conforme et moderne. Les faits viennent du clone de TiddlyWiki&nbsp;5.4.1 (<code>C:\projects\_clones\tiddlywiki5--tiddlywiki</code>, révision <code>d6613220f</code>) ; le fichier source est cité à chaque fois.</p>
 </div>
 
 </div>
@@ -918,14 +918,14 @@
 <div class="grille corps">
 <nav class="sommaire" aria-labelledby="sommaire-titre">
 <h2 id="sommaire-titre">Sommaire</h2>
-<ol><li><a href="#palette-et-thème-deux-choses-distinctes">Palette et thème&nbsp;: deux choses distinctes</a></li><li><a href="#comment-le-cœur-lit-une-couleur">Comment le cœur lit une couleur</a></li><li><a href="#la-règle-pour-les-thèmes-de-ce-dépôt">La règle pour les thèmes de ce dépôt</a></li><li><a href="#les-clés-zone-par-zone">Les clés, zone par zone</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Les clés, zone par zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#les-couleurs-de-base">Les couleurs de base</a></li><li><a href="#le-tiddler">Le tiddler</a></li><li><a href="#léditeur">L'éditeur</a></li><li><a href="#la-barre-latérale">La barre latérale</a></li><li><a href="#les-onglets-hors-de-la-barre-latérale">Les onglets hors de la barre latérale</a></li><li><a href="#les-icônes-des-barres-doutils">Les icônes des barres d'outils</a></li><li><a href="#les-liens-externes">Les liens externes</a></li><li><a href="#le-code-et-les-citations">Le code et les citations</a></li><li><a href="#les-tableaux-et-les-tags">Les tableaux et les tags</a></li><li><a href="#les-boutons-menus-et-champs">Les boutons, menus et champs</a></li><li><a href="#les-messages-et-les-fenêtres">Les messages et les fenêtres</a></li><li><a href="#le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l'état et le surlignage</a></li><li><a href="#la-comparaison-de-textes">La comparaison de textes</a></li><li><a href="#la-documentation-et-les-scénarios-de-test">La documentation et les scénarios de test</a></li><li><a href="#les-clés-que-le-thème-vanilla-ne-lit-pas">Les clés que le thème Vanilla ne lit pas</a></li></ol></details></li><li><a href="#le-contraste-des-couleurs-de-vanilla">Le contraste des couleurs de Vanilla</a></li><li><a href="#les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs</a></li><li><a href="#glossaire">Glossaire</a></li><li><a href="#sources-consultées">Sources consultées</a></li></ol>
+<ol><li><a href="#palette-et-thème-deux-choses-distinctes">Palette et thème&nbsp;: deux choses distinctes</a></li><li><a href="#comment-le-cœur-lit-une-couleur">Comment le cœur lit une couleur</a></li><li><a href="#la-règle-pour-les-thèmes-de-ce-dépôt">La règle pour les thèmes de ce dépôt</a></li><li><a href="#les-clés-zone-par-zone">Les clés, zone par zone</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Les clés, zone par zone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#les-couleurs-de-base">Les couleurs de base</a></li><li><a href="#le-tiddler">Le tiddler</a></li><li><a href="#léditeur">L’éditeur</a></li><li><a href="#la-barre-latérale">La barre latérale</a></li><li><a href="#les-onglets-hors-de-la-barre-latérale">Les onglets hors de la barre latérale</a></li><li><a href="#les-icônes-des-barres-doutils">Les icônes des barres d’outils</a></li><li><a href="#les-liens-externes">Les liens externes</a></li><li><a href="#le-code-et-les-citations">Le code et les citations</a></li><li><a href="#les-tableaux-et-les-tags">Les tableaux et les tags</a></li><li><a href="#les-boutons-menus-et-champs">Les boutons, menus et champs</a></li><li><a href="#les-messages-et-les-fenêtres">Les messages et les fenêtres</a></li><li><a href="#le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l’état et le surlignage</a></li><li><a href="#la-comparaison-de-textes">La comparaison de textes</a></li><li><a href="#la-documentation-et-les-scénarios-de-test">La documentation et les scénarios de test</a></li><li><a href="#les-clés-que-le-thème-vanilla-ne-lit-pas">Les clés que le thème Vanilla ne lit pas</a></li></ol></details></li><li><a href="#le-contraste-des-couleurs-de-vanilla">Le contraste des couleurs de Vanilla</a></li><li><a href="#une-palette-conforme-et-moderne">Une palette conforme et moderne</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Une palette conforme et moderne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#minimale-ou-complète">Minimale ou complète ?</a></li><li><a href="#une-palette-conforme-pour-nos-thèmes-avec-repli-sur-vanilla">Une palette conforme pour nos thèmes, avec repli sur Vanilla</a></li></ol></details></li><li><a href="#les-palettes-flexoki">Les palettes Flexoki</a></li><li><a href="#les-palettes-flexoki-20-de-folio">Les palettes Flexoki 2.0 de Folio</a></li><li><a href="#les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs</a></li><li><a href="#glossaire">Glossaire</a></li><li><a href="#sources-consultées">Sources consultées</a></li></ol>
 </nav>
 <main id="contenu" tabindex="-1">
 <article class="prose">
 <h2 id="palette-et-thème-deux-choses-distinctes">Palette et thème&nbsp;: deux choses distinctes<a class="ancre" href="#palette-et-thème-deux-choses-distinctes"><span class="visuellement-cache">Lien vers la section « Palette et thème&nbsp;: deux choses distinctes »</span><span aria-hidden="true">#</span></a></h2>
 <p>Le mot « Vanilla » désigne 2 objets différents, qu’on peut changer l’un sans l’autre&nbsp;:</p>
 <ul>
-<li><strong>la <span class="gloss-mot"><a class="gloss" href="#glossaire-palette" id="glossaire-ref-palette" aria-describedby="glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-palette" aria-hidden="true">Un ensemble de couleurs nommées, choisi à part du thème. On peut changer de palette sans changer de thème.</span></span> Vanilla</strong> (<code>core/palettes/Vanilla.tid</code>) ne contient que des noms et des couleurs, par exemple <code>tag-background: #eecc66</code>&nbsp;;</li>
+<li><strong>la <span class="gloss-mot"><a class="gloss" href="#glossaire-palette" id="glossaire-ref-palette" aria-describedby="glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-palette" aria-hidden="true">Un ensemble de couleurs nommées, choisi à part du thème. On peut changer de palette sans changer de thème.</span></span> Vanilla</strong> (<code>core/palettes/Vanilla.tid</code>) ne contient que des noms et des couleurs, par exemple <code>tag-background: #eecc66</code> ;</li>
 <li><strong>le thème Vanilla</strong> (<code>themes/tiddlywiki/vanilla/base.tid</code>) contient les feuilles de style, qui disent où chaque couleur s’applique, par exemple <code>.tc-tag-label { background: &lt;&lt;colour tag-background&gt;&gt; }</code>.</li>
 </ul>
 <p>Le thème Vanilla lit 124 des 143 clés et aucune <span class="gloss-mot"><a class="gloss" href="#glossaire-cle" id="glossaire-ref-cle" aria-describedby="glossaire-bulle-cle">clé<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-cle" aria-hidden="true">Le nom d’une couleur dans une palette, comme <code>tag-background</code>. Les feuilles de style demandent une couleur par sa clé.</span></span> extérieure à la palette. Les 19 autres servent ailleurs&nbsp;: au plugin Markdown, au thème Snow White et, pour les 16 clés <code>wikilist-…</code>, probablement à la liste des wikis de TiddlyDesktop, absente du clone.</p>
@@ -940,11 +940,11 @@
 <li>Une nuance de plus se calcule à partir de ces clés, avec <code>color-mix()</code>, plutôt que d’ajouter une clé.</li>
 <li>Une clé propre au thème (<code>nk-…</code>) n’est créée que si aucune clé de Vanilla ne convient. Elle a toujours un repli, dans le fichier <code>palettes/fallbacks.tid</code> du thème, et le thème crée lui-même sa variable <code>--tpc-nk-…</code>, puisque le cœur ne le fait pas.</li>
 <li>Ce repli vise de préférence une clé de Vanilla (<code>var(--tpc-primary)</code>, ou un mélange par <code>color-mix()</code>) plutôt qu’une couleur fixe&nbsp;: la couleur suit alors la palette active, claire ou sombre.</li>
-<li>Les palettes d’un thème ne portent que les clés de Vanilla.</li>
+<li>Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des clés internes, ses couleurs de base et ses rôles, que seule la palette lit&nbsp;: le thème ne les lit jamais.</li>
 </ol>
-<p>Folio applique déjà les points 1, 2, 3 et 5. Ses 13 replis actuels sont des couleurs fixes&nbsp;: 12 couleurs de coloration du code (<code>nk-hljs-…</code>) et l’ombre du titre du site.</p>
+<p>Folio applique déjà les 5 points. Ses palettes Flexoki Light 2.0 et Flexoki Dark 2.0, faites d’après Flexoki, ont des clés internes (voir « Les palettes Flexoki 2.0 de Folio » plus bas). Ses 13 replis actuels sont des couleurs fixes&nbsp;: 12 couleurs de coloration du code (<code>nk-hljs-…</code>) et l’ombre du titre du site.</p>
 <h2 id="les-clés-zone-par-zone">Les clés, zone par zone<a class="ancre" href="#les-clés-zone-par-zone"><span class="visuellement-cache">Lien vers la section « Les clés, zone par zone »</span><span aria-hidden="true">#</span></a></h2>
-<p>Dans les tableaux, « → clé » signifie que la valeur reprend celle d’une autre clé&nbsp;; « (vide) » signifie qu’il n’y a pas de valeur, et la règle CSS est alors ignorée&nbsp;: le navigateur garde son rendu par défaut. Les rôles viennent de la documentation officielle (<code>languages/fr-FR/Docs/PaletteColours.multids</code>), corrigée d’après <code>base.tid</code>&nbsp;: les clés <code>tiddler-title-foreground</code> et <code>tiddler-subtitle-foreground</code> visent le tiddler et non le wiki, et les clés <code>toolbar-…-button</code> colorent les icônes des barres d’outils, pas celles de la barre latérale.</p>
+<p>Dans les tableaux, « → clé » signifie que la valeur reprend celle d’une autre clé ; « (vide) » signifie qu’il n’y a pas de valeur, et la règle CSS est alors ignorée&nbsp;: le navigateur garde son rendu par défaut. Les rôles viennent de la documentation officielle (<code>languages/fr-FR/Docs/PaletteColours.multids</code>), corrigée d’après <code>base.tid</code>&nbsp;: les clés <code>tiddler-title-foreground</code> et <code>tiddler-subtitle-foreground</code> visent le tiddler et non le wiki, et les clés <code>toolbar-…-button</code> colorent les icônes des barres d’outils, pas celles de la barre latérale.</p>
 <h3 id="les-couleurs-de-base">Les couleurs de base<a class="ancre" href="#les-couleurs-de-base"><span class="visuellement-cache">Lien vers la section « Les couleurs de base »</span><span aria-hidden="true">#</span></a></h3>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-1">
 <table data-tableau="1">
@@ -979,7 +979,7 @@
 </tr>
 <tr>
 <td data-cell="4-0"><code>primary</code></td>
-<td data-cell="4-1">couleur d'accent : liens, focus, éléments actifs</td>
+<td data-cell="4-1">couleur d’accent : liens, focus, éléments actifs</td>
 <td data-cell="4-2"><code>#5778d8</code></td>
 </tr>
 <tr>
@@ -1054,7 +1054,7 @@
 </tr>
 <tr>
 <td data-cell="8-0"><code>tiddler-link-background</code></td>
-<td data-cell="8-1">fond d'un lien vers un tiddler</td>
+<td data-cell="8-1">fond d’un lien vers un tiddler</td>
 <td data-cell="8-2">→ <code>background</code></td>
 </tr>
 <tr>
@@ -1075,10 +1075,10 @@
 </tbody>
 </table>
 </div>
-<h3 id="léditeur">L'éditeur<a class="ancre" href="#léditeur"><span class="visuellement-cache">Lien vers la section « L'éditeur »</span><span aria-hidden="true">#</span></a></h3>
+<h3 id="léditeur">L’éditeur<a class="ancre" href="#léditeur"><span class="visuellement-cache">Lien vers la section « L’éditeur »</span><span aria-hidden="true">#</span></a></h3>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-3">
 <table data-tableau="3">
-<caption id="tableau-titre-3" class="visuellement-cache">L'éditeur</caption>
+<caption id="tableau-titre-3" class="visuellement-cache">L’éditeur</caption>
 <thead>
 <tr>
 <th>Clé</th>
@@ -1089,17 +1089,17 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>tiddler-editor-background</code></td>
-<td data-cell="0-1">fond de l'éditeur</td>
+<td data-cell="0-1">fond de l’éditeur</td>
 <td data-cell="0-2"><code>#f8f8f8</code></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>tiddler-editor-border</code></td>
-<td data-cell="1-1">bordure de l'éditeur</td>
+<td data-cell="1-1">bordure de l’éditeur</td>
 <td data-cell="1-2"><code>#cccccc</code></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>tiddler-editor-border-image</code></td>
-<td data-cell="2-1">bordure de l'aperçu d'image</td>
+<td data-cell="2-1">bordure de l’aperçu d’image</td>
 <td data-cell="2-2"><code>#ffffff</code></td>
 </tr>
 <tr>
@@ -1179,32 +1179,32 @@
 </tr>
 <tr>
 <td data-cell="10-0"><code>sidebar-tab-background</code></td>
-<td data-cell="10-1">fond d'un onglet</td>
+<td data-cell="10-1">fond d’un onglet</td>
 <td data-cell="10-2"><code>#e0e0e0</code></td>
 </tr>
 <tr>
 <td data-cell="11-0"><code>sidebar-tab-background-selected</code></td>
-<td data-cell="11-1">fond de l'onglet choisi</td>
+<td data-cell="11-1">fond de l’onglet choisi</td>
 <td data-cell="11-2"><code>#f4f4f4</code></td>
 </tr>
 <tr>
 <td data-cell="12-0"><code>sidebar-tab-border</code></td>
-<td data-cell="12-1">bordure d'un onglet</td>
+<td data-cell="12-1">bordure d’un onglet</td>
 <td data-cell="12-2">→ <code>tab-border</code></td>
 </tr>
 <tr>
 <td data-cell="13-0"><code>sidebar-tab-border-selected</code></td>
-<td data-cell="13-1">bordure de l'onglet choisi</td>
+<td data-cell="13-1">bordure de l’onglet choisi</td>
 <td data-cell="13-2">→ <code>tab-border-selected</code></td>
 </tr>
 <tr>
 <td data-cell="14-0"><code>sidebar-tab-foreground</code></td>
-<td data-cell="14-1">texte d'un onglet</td>
+<td data-cell="14-1">texte d’un onglet</td>
 <td data-cell="14-2">→ <code>tab-foreground</code></td>
 </tr>
 <tr>
 <td data-cell="15-0"><code>sidebar-tab-foreground-selected</code></td>
-<td data-cell="15-1">texte de l'onglet choisi</td>
+<td data-cell="15-1">texte de l’onglet choisi</td>
 <td data-cell="15-2">(vide)</td>
 </tr>
 <tr>
@@ -1229,32 +1229,32 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>tab-background</code></td>
-<td data-cell="0-1">fond d'un onglet</td>
+<td data-cell="0-1">fond d’un onglet</td>
 <td data-cell="0-2"><code>#d8d8d8</code></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>tab-background-selected</code></td>
-<td data-cell="1-1">fond de l'onglet choisi</td>
+<td data-cell="1-1">fond de l’onglet choisi</td>
 <td data-cell="1-2"><code>#ffffff</code></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>tab-border</code></td>
-<td data-cell="2-1">bordure d'un onglet</td>
+<td data-cell="2-1">bordure d’un onglet</td>
 <td data-cell="2-2"><code>#cccccc</code></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>tab-border-selected</code></td>
-<td data-cell="3-1">bordure de l'onglet choisi</td>
+<td data-cell="3-1">bordure de l’onglet choisi</td>
 <td data-cell="3-2"><code>#d8d8d8</code></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>tab-foreground</code></td>
-<td data-cell="4-1">texte d'un onglet</td>
+<td data-cell="4-1">texte d’un onglet</td>
 <td data-cell="4-2"><code>#666666</code></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>tab-foreground-selected</code></td>
-<td data-cell="5-1">texte de l'onglet choisi</td>
+<td data-cell="5-1">texte de l’onglet choisi</td>
 <td data-cell="5-2">→ <code>tab-foreground</code></td>
 </tr>
 <tr>
@@ -1265,10 +1265,10 @@
 </tbody>
 </table>
 </div>
-<h3 id="les-icônes-des-barres-doutils">Les icônes des barres d'outils<a class="ancre" href="#les-icônes-des-barres-doutils"><span class="visuellement-cache">Lien vers la section « Les icônes des barres d'outils »</span><span aria-hidden="true">#</span></a></h3>
+<h3 id="les-icônes-des-barres-doutils">Les icônes des barres d’outils<a class="ancre" href="#les-icônes-des-barres-doutils"><span class="visuellement-cache">Lien vers la section « Les icônes des barres d’outils »</span><span aria-hidden="true">#</span></a></h3>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-6">
 <table data-tableau="6">
-<caption id="tableau-titre-6" class="visuellement-cache">Les icônes des barres d'outils</caption>
+<caption id="tableau-titre-6" class="visuellement-cache">Les icônes des barres d’outils</caption>
 <thead>
 <tr>
 <th>Clé</th>
@@ -1354,17 +1354,17 @@
 </tr>
 <tr>
 <td data-cell="3-0"><code>external-link-background</code></td>
-<td data-cell="3-1">fond d'un lien externe</td>
+<td data-cell="3-1">fond d’un lien externe</td>
 <td data-cell="3-2"><code>inherit</code></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>external-link-background-visited</code></td>
-<td data-cell="4-1">fond d'un lien déjà visité</td>
+<td data-cell="4-1">fond d’un lien déjà visité</td>
 <td data-cell="4-2"><code>inherit</code></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>external-link-background-hover</code></td>
-<td data-cell="5-1">fond d'un lien au survol</td>
+<td data-cell="5-1">fond d’un lien au survol</td>
 <td data-cell="5-2"><code>inherit</code></td>
 </tr>
 </tbody>
@@ -1399,17 +1399,17 @@
 </tr>
 <tr>
 <td data-cell="3-0"><code>pre-background</code></td>
-<td data-cell="3-1">fond d'un bloc de code</td>
+<td data-cell="3-1">fond d’un bloc de code</td>
 <td data-cell="3-2"><code>#f5f5f5</code></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>pre-border</code></td>
-<td data-cell="4-1">bordure d'un bloc de code</td>
+<td data-cell="4-1">bordure d’un bloc de code</td>
 <td data-cell="4-2"><code>#cccccc</code></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>blockquote-bar</code></td>
-<td data-cell="5-1">barre à gauche d'une citation</td>
+<td data-cell="5-1">barre à gauche d’une citation</td>
 <td data-cell="5-2">→ <code>muted-foreground</code></td>
 </tr>
 </tbody>
@@ -1434,7 +1434,7 @@
 </tr>
 <tr>
 <td data-cell="1-0"><code>table-header-background</code></td>
-<td data-cell="1-1">fond de l'en-tête</td>
+<td data-cell="1-1">fond de l’en-tête</td>
 <td data-cell="1-2"><code>#f0f0f0</code></td>
 </tr>
 <tr>
@@ -1444,17 +1444,17 @@
 </tr>
 <tr>
 <td data-cell="3-0"><code>tag-background</code></td>
-<td data-cell="3-1">fond d'une pastille de tag</td>
+<td data-cell="3-1">fond d’une pastille de tag</td>
 <td data-cell="3-2"><code>#eecc66</code></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>tag-foreground</code></td>
-<td data-cell="4-1">texte d'une pastille de tag</td>
+<td data-cell="4-1">texte d’une pastille de tag</td>
 <td data-cell="4-2"><code>#ffffff</code></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>untagged-background</code></td>
-<td data-cell="5-1">pastille d'un tag sans couleur propre</td>
+<td data-cell="5-1">pastille d’un tag sans couleur propre</td>
 <td data-cell="5-2"><code>#999999</code></td>
 </tr>
 </tbody>
@@ -1489,12 +1489,12 @@
 </tr>
 <tr>
 <td data-cell="3-0"><code>dropdown-background</code></td>
-<td data-cell="3-1">fond d'un menu déroulant</td>
+<td data-cell="3-1">fond d’un menu déroulant</td>
 <td data-cell="3-2">→ <code>background</code></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>dropdown-border</code></td>
-<td data-cell="4-1">bordure d'un menu déroulant</td>
+<td data-cell="4-1">bordure d’un menu déroulant</td>
 <td data-cell="4-2">→ <code>muted-foreground</code></td>
 </tr>
 <tr>
@@ -1509,12 +1509,12 @@
 </tr>
 <tr>
 <td data-cell="7-0"><code>select-tag-background</code></td>
-<td data-cell="7-1">fond d'une liste de choix</td>
+<td data-cell="7-1">fond d’une liste de choix</td>
 <td data-cell="7-2">(vide)</td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>select-tag-foreground</code></td>
-<td data-cell="8-1">texte d'une liste de choix</td>
+<td data-cell="8-1">texte d’une liste de choix</td>
 <td data-cell="8-2">(vide)</td>
 </tr>
 <tr>
@@ -1544,12 +1544,12 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>alert-background</code></td>
-<td data-cell="0-1">fond d'une alerte (erreur)</td>
+<td data-cell="0-1">fond d’une alerte (erreur)</td>
 <td data-cell="0-2"><code>#ffe476</code></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>alert-border</code></td>
-<td data-cell="1-1">bordure d'une alerte</td>
+<td data-cell="1-1">bordure d’une alerte</td>
 <td data-cell="1-2"><code>#b99e2f</code></td>
 </tr>
 <tr>
@@ -1559,7 +1559,7 @@
 </tr>
 <tr>
 <td data-cell="3-0"><code>alert-muted-foreground</code></td>
-<td data-cell="3-1">texte atténué d'une alerte</td>
+<td data-cell="3-1">texte atténué d’une alerte</td>
 <td data-cell="3-2"><code>#b99e2f</code></td>
 </tr>
 <tr>
@@ -1569,27 +1569,27 @@
 </tr>
 <tr>
 <td data-cell="5-0"><code>message-background</code></td>
-<td data-cell="5-1">fond d'une boîte de message</td>
+<td data-cell="5-1">fond d’une boîte de message</td>
 <td data-cell="5-2"><code>#ecf2ff</code></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>message-border</code></td>
-<td data-cell="6-1">bordure d'une boîte de message</td>
+<td data-cell="6-1">bordure d’une boîte de message</td>
 <td data-cell="6-2"><code>#cfd6e6</code></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>message-foreground</code></td>
-<td data-cell="7-1">texte d'une boîte de message</td>
+<td data-cell="7-1">texte d’une boîte de message</td>
 <td data-cell="7-2"><code>#547599</code></td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>notification-background</code></td>
-<td data-cell="8-1">fond d'une notification</td>
+<td data-cell="8-1">fond d’une notification</td>
 <td data-cell="8-2"><code>#ffffdd</code></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>notification-border</code></td>
-<td data-cell="9-1">bordure d'une notification</td>
+<td data-cell="9-1">bordure d’une notification</td>
 <td data-cell="9-2"><code>#999999</code></td>
 </tr>
 <tr>
@@ -1599,17 +1599,17 @@
 </tr>
 <tr>
 <td data-cell="11-0"><code>modal-background</code></td>
-<td data-cell="11-1">fond d'une fenêtre</td>
+<td data-cell="11-1">fond d’une fenêtre</td>
 <td data-cell="11-2">→ <code>background</code></td>
 </tr>
 <tr>
 <td data-cell="12-0"><code>modal-border</code></td>
-<td data-cell="12-1">bordure d'une fenêtre</td>
+<td data-cell="12-1">bordure d’une fenêtre</td>
 <td data-cell="12-2"><code>#999999</code></td>
 </tr>
 <tr>
 <td data-cell="13-0"><code>modal-header-border</code></td>
-<td data-cell="13-1">trait sous l'en-tête</td>
+<td data-cell="13-1">trait sous l’en-tête</td>
 <td data-cell="13-2"><code>#eeeeee</code></td>
 </tr>
 <tr>
@@ -1625,10 +1625,10 @@
 </tbody>
 </table>
 </div>
-<h3 id="le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l'état et le surlignage<a class="ancre" href="#le-glisser-déposer-létat-et-le-surlignage"><span class="visuellement-cache">Lien vers la section « Le glisser-déposer, l'état et le surlignage »</span><span aria-hidden="true">#</span></a></h3>
+<h3 id="le-glisser-déposer-létat-et-le-surlignage">Le glisser-déposer, l’état et le surlignage<a class="ancre" href="#le-glisser-déposer-létat-et-le-surlignage"><span class="visuellement-cache">Lien vers la section « Le glisser-déposer, l’état et le surlignage »</span><span aria-hidden="true">#</span></a></h3>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-12">
 <table data-tableau="12">
-<caption id="tableau-titre-12" class="visuellement-cache">Le glisser-déposer, l'état et le surlignage</caption>
+<caption id="tableau-titre-12" class="visuellement-cache">Le glisser-déposer, l’état et le surlignage</caption>
 <thead>
 <tr>
 <th>Clé</th>
@@ -1639,12 +1639,12 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>dragger-background</code></td>
-<td data-cell="0-1">fond de l'élément glissé</td>
+<td data-cell="0-1">fond de l’élément glissé</td>
 <td data-cell="0-2">→ <code>foreground</code></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>dragger-foreground</code></td>
-<td data-cell="1-1">texte de l'élément glissé</td>
+<td data-cell="1-1">texte de l’élément glissé</td>
 <td data-cell="1-2">→ <code>background</code></td>
 </tr>
 <tr>
@@ -1689,32 +1689,32 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>diff-insert-background</code></td>
-<td data-cell="0-1">fond d'un ajout</td>
+<td data-cell="0-1">fond d’un ajout</td>
 <td data-cell="0-2"><code>#aaefad</code></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>diff-insert-foreground</code></td>
-<td data-cell="1-1">texte d'un ajout</td>
+<td data-cell="1-1">texte d’un ajout</td>
 <td data-cell="1-2">→ <code>foreground</code></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>diff-delete-background</code></td>
-<td data-cell="2-1">fond d'une suppression</td>
+<td data-cell="2-1">fond d’une suppression</td>
 <td data-cell="2-2"><code>#ffc9c9</code></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>diff-delete-foreground</code></td>
-<td data-cell="3-1">texte d'une suppression</td>
+<td data-cell="3-1">texte d’une suppression</td>
 <td data-cell="3-2">→ <code>foreground</code></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>diff-equal-background</code></td>
-<td data-cell="4-1">fond d'une partie inchangée</td>
+<td data-cell="4-1">fond d’une partie inchangée</td>
 <td data-cell="4-2">(vide)</td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>diff-equal-foreground</code></td>
-<td data-cell="5-1">texte d'une partie inchangée</td>
+<td data-cell="5-1">texte d’une partie inchangée</td>
 <td data-cell="5-2">→ <code>foreground</code></td>
 </tr>
 <tr>
@@ -1764,7 +1764,7 @@
 </tr>
 <tr>
 <td data-cell="4-0"><code>testcase-accent-level-1</code></td>
-<td data-cell="4-1">cadre d'un scénario de test</td>
+<td data-cell="4-1">cadre d’un scénario de test</td>
 <td data-cell="4-2"><code>#c1eaff</code></td>
 </tr>
 <tr>
@@ -1804,7 +1804,7 @@
 </tr>
 <tr>
 <td data-cell="2-0"><code>wikilist-item</code></td>
-<td data-cell="2-1">liste des wikis : fond d'un wiki</td>
+<td data-cell="2-1">liste des wikis : fond d’un wiki</td>
 <td data-cell="2-2"><code>#ffffff</code></td>
 </tr>
 <tr>
@@ -1829,17 +1829,17 @@
 </tr>
 <tr>
 <td data-cell="7-0"><code>wikilist-droplink-dragover</code></td>
-<td data-cell="7-1">liste des wikis : dépôt d'un lien</td>
+<td data-cell="7-1">liste des wikis : dépôt d’un lien</td>
 <td data-cell="7-2"><code>#ffc0c0</code></td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>wikilist-toolbar-background</code></td>
-<td data-cell="8-1">liste des wikis : fond de la barre d'outils</td>
+<td data-cell="8-1">liste des wikis : fond de la barre d’outils</td>
 <td data-cell="8-2"><code>#d3d3d3</code></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>wikilist-toolbar-foreground</code></td>
-<td data-cell="9-1">liste des wikis : texte de la barre d'outils</td>
+<td data-cell="9-1">liste des wikis : texte de la barre d’outils</td>
 <td data-cell="9-2"><code>#888888</code></td>
 </tr>
 <tr>
@@ -2005,11 +2005,262 @@
 </table>
 </div>
 <p>Le texte principal et les titres sont très lisibles. En revanche, les liens internes, la barre latérale, les sous-titres, les tags et les icônes de commande échouent, souvent de loin. La palette Vanilla sert donc de <strong>liste de clés</strong>, pas de <strong>modèle de valeurs</strong>&nbsp;: une palette de ce dépôt reprend ses clés mais choisit ses propres couleurs, mesurées.</p>
-<h2 id="les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs<a class="ancre" href="#les-variables-qui-ne-sont-pas-des-couleurs"><span class="visuellement-cache">Lien vers la section « Les variables qui ne sont pas des couleurs »</span><span aria-hidden="true">#</span></a></h2>
-<p>La même feuille <code>custom-properties</code> crée aussi 16 variables <code>--tp-…</code>, lues directement dans les réglages du thème Vanilla (<code>$:/themes/tiddlywiki/vanilla/…</code>) et dans <code>$:/config/AnimationDuration</code>&nbsp;:</p>
+<h2 id="une-palette-conforme-et-moderne">Une palette conforme et moderne<a class="ancre" href="#une-palette-conforme-et-moderne"><span class="visuellement-cache">Lien vers la section « Une palette conforme et moderne »</span><span aria-hidden="true">#</span></a></h2>
+<p>Les systèmes de couleurs actuels ne nomment pas une couleur par élément d’interface, comme le fait Vanilla. Ils empilent 3 couches, où chaque couche renvoie à la précédente par un <span class="gloss-mot"><a class="gloss" href="#glossaire-alias" id="glossaire-ref-alias" aria-describedby="glossaire-bulle-alias">alias<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-alias" aria-hidden="true">Une couleur définie comme égale à une autre, par son nom plutôt que par sa valeur.</span></span>&nbsp;:</p>
+<ol>
+<li><strong>Les couleurs de base</strong>&nbsp;: une gamme de gris en plusieurs paliers de clarté, et quelques teintes d’accent, chacune en 2 paliers ou plus. Ce sont les seules valeurs écrites en hexadécimal.</li>
+<li><strong>Les rôles</strong>&nbsp;: fond, surface, texte, texte atténué, bordure, accent, texte posé sur l’accent, contour de focus, succès, avertissement, danger, information, sélection. Chaque rôle désigne une couleur de base.</li>
+<li><strong>Les composants</strong>&nbsp;: la couleur de chaque élément (un onglet, un tag, la barre latérale) désigne un rôle.</li>
+</ol>
+<p>Le format d’échange des <span class="gloss-mot"><a class="gloss" href="#glossaire-jetons-de-design" id="glossaire-ref-jetons-de-design" aria-describedby="glossaire-bulle-jetons-de-design">jetons de design<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-jetons-de-design" aria-hidden="true">Une valeur de base nommée (couleur, taille, espacement) qu’une interface réutilise partout.</span></span>, rédigé par un groupe communautaire du W3C (Design Tokens Community Group), prévoit ces alias&nbsp;: la valeur d’un jeton peut être une référence à un autre jeton. Une palette de TiddlyWiki permet la même chose, puisqu’une valeur peut être <code>&lt;&lt;colour autre-clé&gt;&gt;</code>.</p>
+<p>Une palette moderne et propre a aussi ces 4 qualités&nbsp;:</p>
+<ul>
+<li><strong>Un contraste mesuré par paire</strong>&nbsp;: chaque couple texte et fond prévu atteint son seuil, 4,5:1 ou 7:1 pour le texte, 3:1 pour une icône, une bordure de champ ou un contour de focus. Radix, par exemple, garantit pour ses 2 paliers de texte un contraste <span class="gloss-mot"><a class="gloss" href="#glossaire-apca" id="glossaire-ref-apca" aria-describedby="glossaire-bulle-apca">APCA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-apca" aria-hidden="true">Une méthode récente de calcul du contraste, qui tient compte de la taille et de la graisse du texte. Elle donne un score Lc&nbsp;; elle est candidate pour la future version&nbsp;3 des WCAG.</span></span> (Accessible Perceptual Contrast Algorithm) de Lc&nbsp;60 et Lc&nbsp;90 sur son fond de référence.</li>
+<li><strong>Les mêmes rôles en clair et en sombre</strong>&nbsp;: seules les couleurs de base changent d’une variante à l’autre.</li>
+<li><strong>Des états prévus</strong>&nbsp;: survol, appui, sélection, désactivé, focus. Radix réserve à chacun un palier de sa gamme de 12.</li>
+<li><strong>Des couleurs de statut</strong> distinctes pour succès, avertissement, danger et information. Le thème ne doit jamais faire porter un sens par la couleur seule (WCAG, critère 1.4.1)&nbsp;: une icône ou un mot accompagne la couleur.</li>
+</ul>
+<h3 id="minimale-ou-complète">Minimale ou complète ?<a class="ancre" href="#minimale-ou-complète"><span class="visuellement-cache">Lien vers la section « Minimale ou complète ? »</span><span aria-hidden="true">#</span></a></h3>
+<p>Une palette doit être <strong>minimale en couleurs de base</strong> et <strong>complète en rôles</strong>. Peu de valeurs choisies à la main donnent une palette cohérente et facile à décliner&nbsp;; mais chaque couleur dont le contraste compte doit être fixée par la palette, pas calculée par le thème.</p>
+<p>Le partage du travail est donc le suivant&nbsp;:</p>
+<ul>
+<li>la palette fixe tout ce qui doit rester lisible&nbsp;: texte, liens, icônes, bordures de champs, focus, couleurs de statut, avec leurs états&nbsp;;</li>
+<li>le thème peut dériver par <code>color-mix()</code> les nuances décoratives, comme un fond de survol léger ou un séparateur, dont le contraste n’est pas exigé.</li>
+</ul>
+<p>Un thème qui calculerait lui-même la couleur d’un texte ne pourrait plus garantir son contraste avec une palette qu’il ne connaît pas.</p>
+<h3 id="une-palette-conforme-pour-nos-thèmes-avec-repli-sur-vanilla">Une palette conforme pour nos thèmes, avec repli sur Vanilla<a class="ancre" href="#une-palette-conforme-pour-nos-thèmes-avec-repli-sur-vanilla"><span class="visuellement-cache">Lien vers la section « Une palette conforme pour nos thèmes, avec repli sur Vanilla »</span><span aria-hidden="true">#</span></a></h3>
+<p>Une telle palette est possible, et compatible avec la règle de repli des thèmes. Elle se construit ainsi&nbsp;:</p>
+<ol>
+<li>Elle donne une valeur à chacune des 143 clés de Vanilla, par alias vers ses rôles. Tout thème qui lit les clés de Vanilla fonctionne donc avec elle, Vanilla compris.</li>
+<li>Ses couleurs de base et ses rôles sont des clés internes que seule la palette lit, comme le font les palettes Flexoki. Le thème ne les lit jamais. Ces clés internes étaient d’abord interdites, puisque la règle ne permettait aux palettes que les clés de Vanilla. Ce point est réglé depuis le 8 décembre 2026 : la règle les autorise (point 5 de la règle ci-dessus).</li>
+<li>Les rôles absents de Vanilla dont le thème a besoin deviennent des clés <code>nk-…</code> de la palette, avec un repli sur une clé de Vanilla dans le thème (exemples ci-dessous).</li>
+</ol>
+<p>Avec cette palette, le thème est conforme. Avec la palette Vanilla ou une autre, il fonctionne encore, grâce aux replis, mais il hérite de leurs contrastes&nbsp;: la conformité appartient à la palette, pas au thème.</p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-17">
 <table data-tableau="17">
-<caption id="tableau-titre-17" class="visuellement-cache">Les variables qui ne sont pas des couleurs</caption>
+<caption id="tableau-titre-17" class="visuellement-cache">Une palette conforme pour nos thèmes, avec repli sur Vanilla</caption>
+<thead>
+<tr>
+<th>Rôle voulu</th>
+<th>Clé du thème</th>
+<th>Repli sur Vanilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0">texte posé sur l’accent</td>
+<td data-cell="0-1"><code>nk-on-primary</code></td>
+<td data-cell="0-2"><code>background</code></td>
+</tr>
+<tr>
+<td data-cell="1-0">contour de focus</td>
+<td data-cell="1-1"><code>nk-focus</code></td>
+<td data-cell="1-2"><code>primary</code></td>
+</tr>
+<tr>
+<td data-cell="2-0">succès</td>
+<td data-cell="2-1"><code>nk-success</code></td>
+<td data-cell="2-2"><code>download-background</code></td>
+</tr>
+<tr>
+<td data-cell="3-0">avertissement</td>
+<td data-cell="3-1"><code>nk-warning</code></td>
+<td data-cell="3-2"><code>alert-border</code></td>
+</tr>
+<tr>
+<td data-cell="4-0">danger</td>
+<td data-cell="4-1"><code>nk-danger</code></td>
+<td data-cell="4-2"><code>alert-highlight</code></td>
+</tr>
+<tr>
+<td data-cell="5-0">information</td>
+<td data-cell="5-1"><code>nk-info</code></td>
+<td data-cell="5-2"><code>message-foreground</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="les-palettes-flexoki">Les palettes Flexoki<a class="ancre" href="#les-palettes-flexoki"><span class="visuellement-cache">Lien vers la section « Les palettes Flexoki »</span><span aria-hidden="true">#</span></a></h2>
+<p>Flexoki est une palette créée par Steph Ango pour son site, décrite comme « an inky color scheme for prose and code », c’est-à-dire une palette couleur d’encre pour la prose et le code. Ses couleurs sont calculées dans l’espace <span class="gloss-mot"><a class="gloss" href="#glossaire-oklab" id="glossaire-ref-oklab" aria-describedby="glossaire-bulle-oklab">Oklab<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-oklab" aria-hidden="true">Une façon de décrire les couleurs dont les écarts suivent ceux que perçoit l’œil, utile pour bâtir des gammes régulières.</span></span>, qui suit la clarté perçue par l’œil. Elle comprend&nbsp;:</p>
+<ul>
+<li>une gamme de gris chauds, du papier (<code>paper</code>) au noir (<code>black</code>), en paliers de 50 à 950&nbsp;;</li>
+<li>8 teintes d’accent (rouge, orange, jaune, vert, cyan, bleu, violet, magenta), chacune en 2 paliers principaux, 600 et 400&nbsp;;</li>
+<li>8 rôles par variante&nbsp;: 3 textes (<code>tx</code>, <code>tx-2</code>, <code>tx-3</code>, du normal au plus pâle), 3 couleurs d’interface (<code>ui</code>, <code>ui-2</code>, <code>ui-3</code>, normal, survol, actif) et 2 fonds (<code>bg</code>, <code>bg-2</code>).</li>
+</ul>
+<p>Les palettes FlexokiLight et FlexokiDark de TiddlyWiki (<code>core/palettes/FlexokiLight.tid</code> et <code>FlexokiDark.tid</code>) suivent exactement les 3 couches décrites plus haut&nbsp;: couleurs de base <code>flexoki-…</code>, rôles <code>flexoki-tx</code>, <code>flexoki-ui</code>, <code>flexoki-bg</code>…, puis les clés de Vanilla par alias. C’est la structure la plus propre des palettes officielles, et un bon modèle à imiter.</p>
+<p>Leur contraste, en revanche, n’est pas conforme partout. La page de Flexoki parle d’une palette « high-contrast », sans citer les WCAG ni APCA. Mesures selon les WCAG&nbsp;2, avec les mêmes paires que pour Vanilla&nbsp;:</p>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-18">
+<table data-tableau="18">
+<caption id="tableau-titre-18" class="visuellement-cache">Les palettes Flexoki</caption>
+<thead>
+<tr>
+<th>Texte ou icône</th>
+<th>Sur</th>
+<th>FlexokiLight</th>
+<th>FlexokiDark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0"><code>foreground</code></td>
+<td data-cell="0-1"><code>tiddler-background</code></td>
+<td data-cell="0-2">18,6:1</td>
+<td data-cell="0-3">12,0:1</td>
+</tr>
+<tr>
+<td data-cell="1-0"><code>tiddler-title-foreground</code></td>
+<td data-cell="1-1"><code>tiddler-background</code></td>
+<td data-cell="1-2">6,5:1</td>
+<td data-cell="1-3">5,1:1</td>
+</tr>
+<tr>
+<td data-cell="2-0"><code>tiddler-link-foreground</code></td>
+<td data-cell="2-1"><code>tiddler-background</code></td>
+<td data-cell="2-2">4,4:1 échec</td>
+<td data-cell="2-3">6,7:1</td>
+</tr>
+<tr>
+<td data-cell="3-0"><code>external-link-foreground</code></td>
+<td data-cell="3-1"><code>tiddler-background</code></td>
+<td data-cell="3-2">3,8:1 échec</td>
+<td data-cell="3-3">4,9:1</td>
+</tr>
+<tr>
+<td data-cell="4-0"><code>muted-foreground</code></td>
+<td data-cell="4-1"><code>tiddler-background</code></td>
+<td data-cell="4-2">3,6:1 échec</td>
+<td data-cell="4-3">5,2:1</td>
+</tr>
+<tr>
+<td data-cell="5-0"><code>tiddler-subtitle-foreground</code></td>
+<td data-cell="5-1"><code>tiddler-background</code></td>
+<td data-cell="5-2">2,0:1 échec</td>
+<td data-cell="5-3">2,6:1 échec</td>
+</tr>
+<tr>
+<td data-cell="6-0"><code>sidebar-foreground</code></td>
+<td data-cell="6-1"><code>page-background</code></td>
+<td data-cell="6-2">1,8:1 échec</td>
+<td data-cell="6-3">8,4:1</td>
+</tr>
+<tr>
+<td data-cell="7-0"><code>sidebar-tiddler-link-foreground</code></td>
+<td data-cell="7-1"><code>page-background</code></td>
+<td data-cell="7-2">6,4:1</td>
+<td data-cell="7-3">4,7:1</td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>tab-foreground</code></td>
+<td data-cell="8-1"><code>tab-background</code></td>
+<td data-cell="8-2">16,7:1</td>
+<td data-cell="8-3">4,7:1</td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>tag-foreground</code></td>
+<td data-cell="9-1"><code>tag-background</code></td>
+<td data-cell="9-2">3,4:1 échec</td>
+<td data-cell="9-3">8,1:1</td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>alert-highlight</code></td>
+<td data-cell="10-1"><code>alert-background</code></td>
+<td data-cell="10-2">5,5:1</td>
+<td data-cell="10-3">2,5:1 échec</td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>tiddler-controls-foreground</code> (icône)</td>
+<td data-cell="11-1"><code>tiddler-background</code></td>
+<td data-cell="11-2">1,6:1 échec</td>
+<td data-cell="11-3">2,6:1 échec</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’est conforme au niveau AA partout.</p>
+<p>Une bonne part de ces échecs vient de l’adaptation de TiddlyWiki, pas de Flexoki&nbsp;:</p>
+<ul>
+<li>le texte de la barre latérale et les sous-titres utilisent <code>tx-3</code>, le texte « pâle » de Flexoki (2,0:1 sur le papier), qui n’est pas prévu pour du contenu à lire&nbsp;;</li>
+<li>les icônes de commande utilisent <code>ui-3</code>, une couleur de bordure (1,6:1)&nbsp;;</li>
+<li>les liens externes du mode clair utilisent le bleu 400, alors que Flexoki réserve le palier 600 au texte en mode clair. Le bleu 600 donne 6,4:1 sur le papier.</li>
+</ul>
+<p>Flexoki lui-même n’atteint pas non plus AAA partout&nbsp;: son texte atténué <code>tx-2</code> est à 5,0:1 et son cyan 600, choisi pour les liens, à 4,4:1. \g&lt;1&gt;</p>
+<p>Le calcul dans Oklab ne garantit pas non plus le contraste. Il sert à l’harmonie&nbsp;: des paliers régulièrement espacés et des teintes de même clarté apparente au même palier. Le contraste, lui, dépend des 2 couleurs qu’on met l’une sur l’autre&nbsp;: c’est le choix du palier pour chaque usage qui le règle. Flexoki a choisi les paliers 400 et 600 pour l’équilibre visuel des teintes, et ces paliers se trouvent sous le seuil AAA sur son papier. Flexoki est donc un modèle de <strong>structure</strong>, pas de <strong>valeurs</strong>&nbsp;: une palette de ce dépôt peut reprendre son organisation en 3 couches, en choisissant et en mesurant ses propres couleurs.</p>
+<h2 id="les-palettes-flexoki-20-de-folio">Les palettes Flexoki 2.0 de Folio<a class="ancre" href="#les-palettes-flexoki-20-de-folio"><span class="visuellement-cache">Lien vers la section « Les palettes Flexoki 2.0 de Folio »</span><span aria-hidden="true">#</span></a></h2>
+<p>Flexoki Light 2.0 et Flexoki Dark 2.0 mettent en pratique les sections précédentes. Elles reprennent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes <code>nk-flexoki-…</code>&nbsp;:</p>
+<ul>
+<li>les couleurs de base&nbsp;: les paliers de Flexoki réellement utilisés, par exemple <code>nk-flexoki-cyan-800</code>&nbsp;;</li>
+<li>les rôles&nbsp;: <code>nk-flexoki-tx</code> (texte), <code>nk-flexoki-tx-2</code> (texte atténué), <code>nk-flexoki-link</code>, <code>nk-flexoki-bg</code> (fond des tiddlers), <code>nk-flexoki-bg-2</code> (fond de la page)…&nbsp;;</li>
+<li>les 143 clés de Vanilla et les clés optionnelles de Folio, qui désignent un rôle.</li>
+</ul>
+<p>Elles sont produites par le script <code>scripts/flexoki-palettes.mjs</code> (commande <code>pnpm flexoki</code>). Pour chaque rôle de texte, il part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil&nbsp;: 7:1 pour le texte, Lc&nbsp;74 en plus pour le texte courant, les liens et le code, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Les vérifications de <code>pnpm palettes</code> passent toutes.</p>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-19">
+<table data-tableau="19">
+<caption id="tableau-titre-19" class="visuellement-cache">Les palettes Flexoki 2.0 de Folio</caption>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Flexoki</th>
+<th>Light 2.0</th>
+<th>Dark 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0">texte</td>
+<td data-cell="0-1">noir / 200</td>
+<td data-cell="0-2">base 900</td>
+<td data-cell="0-3">base 200</td>
+</tr>
+<tr>
+<td data-cell="1-0">texte atténué</td>
+<td data-cell="1-1">600 / 500</td>
+<td data-cell="1-2">base 800</td>
+<td data-cell="1-3">base 300</td>
+</tr>
+<tr>
+<td data-cell="2-0">lien interne</td>
+<td data-cell="2-1">cyan 600 / 400</td>
+<td data-cell="2-2">cyan 800</td>
+<td data-cell="2-3">cyan 150</td>
+</tr>
+<tr>
+<td data-cell="3-0">lien externe</td>
+<td data-cell="3-1">bleu 600 / 400</td>
+<td data-cell="3-2">bleu 700</td>
+<td data-cell="3-3">bleu 100</td>
+</tr>
+<tr>
+<td data-cell="4-0">code en ligne</td>
+<td data-cell="4-1">orange 600 / 400</td>
+<td data-cell="4-2">orange 800</td>
+<td data-cell="4-3">orange 150</td>
+</tr>
+<tr>
+<td data-cell="5-0">texte d’alerte</td>
+<td data-cell="5-1">rouge 600 / 400</td>
+<td data-cell="5-2">rouge 700</td>
+<td data-cell="5-3">rouge 200</td>
+</tr>
+<tr>
+<td data-cell="6-0">titre du wiki</td>
+<td data-cell="6-1">magenta 600 / 400</td>
+<td data-cell="6-2">magenta 600</td>
+<td data-cell="6-3">magenta 400</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Elles ont aussi 2 clés facultatives de Folio, <code>nk-page-shape-1</code> et <code>nk-page-shape-2</code>&nbsp;: la couleur des grands aplats arrondis du fond de page. Une palette qui les donne remplace l’image de fond par un fond uni, ces aplats à peine visibles et un grain d’acier brossé (feuille <code>styles/backdrop</code>)&nbsp;; ces clés n’ont pas de repli, puisque leur absence garde l’image.</p>
+<p>Les choix de mise en page suivent les notes visuelles de Folio&nbsp;: en clair, des tiddlers couleur papier sur une page un peu plus grise&nbsp;; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre reste au palier 200, gris clair chaud, plutôt que de monter au papier.</p>
+<h2 id="les-variables-qui-ne-sont-pas-des-couleurs">Les variables qui ne sont pas des couleurs<a class="ancre" href="#les-variables-qui-ne-sont-pas-des-couleurs"><span class="visuellement-cache">Lien vers la section « Les variables qui ne sont pas des couleurs »</span><span aria-hidden="true">#</span></a></h2>
+<div class="alerte alerte-note" role="note" aria-label="Note">
+<div class="alerte-titre"><svg class="alerte-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Note</div>
+<p>Aucun thème officiel n’utilise les variables <code>--tp-…</code>, ni d’ailleurs les variables de couleur <code>--tpc-…</code>, pas même Vanilla. Elles existent depuis TiddlyWiki{i}5.4.0 pour les personnes qui écrivent leurs propres feuilles de style en CSS pur.</p>
+</div>
+<p>La même feuille <code>custom-properties</code> crée aussi 16 variables <code>--tp-…</code>, lues directement dans les réglages du thème Vanilla (<code>$:/themes/tiddlywiki/vanilla/…</code>) et dans <code>$:/config/AnimationDuration</code>&nbsp;:</p>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-20">
+<table data-tableau="20">
+<caption id="tableau-titre-20" class="visuellement-cache">Les variables qui ne sont pas des couleurs</caption>
 <thead>
 <tr>
 <th>Variable</th>
@@ -2084,7 +2335,10 @@
 </tbody>
 </table>
 </div>
-<p>Ces variables sont un miroir en lecture seule&nbsp;: ni le cœur ni le thème Vanilla ne les lisent. <code>base.tid</code> continue d’insérer les réglages eux-mêmes, par exemple <code>{{$:/themes/tiddlywiki/vanilla/metrics/fontsize}}</code>. Redéfinir <code>--tp-font-size</code> ne change donc rien à l’affichage de Vanilla&nbsp;; seules les feuilles qui lisent la variable en tiennent compte.</p>
+<p>Ces variables sont un miroir en lecture seule&nbsp;: ni le cœur ni le thème Vanilla ne les lisent. <code>base.tid</code> continue d’insérer les réglages eux-mêmes, par exemple <code>{{$:/themes/tiddlywiki/vanilla/metrics/fontsize}}</code>. Redéfinir <code>--tp-font-size</code> ne change donc rien à l’affichage de Vanilla ; seules les feuilles qui lisent la variable en tiennent compte.</p>
+<p>Le dossier <code>themes</code> du clone n’en contient aucune occurrence&nbsp;: tous les thèmes officiels sont plus anciens que ces variables et lisent encore les couleurs par la macro <code>colour</code> et les réglages par transclusion. Seule la documentation de tiddlywiki.com les présente, dans la page <code>Writing stylesheets in vanilla CSS</code>.</p>
+<p>Elles servent à écrire une feuille de style de type <code>text/css</code>, en CSS pur, au lieu d’une feuille en wikitext. Une feuille en wikitext mélange 2 syntaxes&nbsp;: elle a besoin d’une ligne <code>\rules</code> pour que TiddlyWiki ne transforme pas <code>--</code> en tiret, elle ne passe pas dans les outils de vérification du CSS et une erreur y casse une règle sans message. Une feuille en CSS pur n’a aucun de ces pièges&nbsp;: <code>var(--tpc-tag-background)</code> et <code>var(--tp-font-size)</code> y remplacent <code>&lt;&lt;colour tag-background&gt;&gt;</code> et la transclusion du réglage.</p>
+<p>Les feuilles de Folio suivent déjà cette voie pour les couleurs, avec <code>var(--tpc-…)</code>. Elles n’utilisent pas encore les variables <code>--tp-…</code>. Ces variables lisent toujours les réglages de Vanilla, quel que soit le thème actif.</p>
 <p>Contrairement aux couleurs, ces réglages n’ont ni liste partagée entre thèmes, ni repli, ni documentation des unités&nbsp;: ce sont les réglages propres à Vanilla. Un thème qui ne repose pas sur Vanilla n’a pas ces réglages, et les variables restent vides.</p>
 <div class="alerte alerte-warning" role="note" aria-label="Attention">
 <div class="alerte-titre"><svg class="alerte-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Attention</div>
@@ -2097,10 +2351,18 @@
 <dd>le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant. <a class="gloss-retour" href="#glossaire-ref-aa" aria-label="Retour au texte : AA"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-aaa">AAA</dt>
 <dd>le niveau de conformité le plus exigeant des WCAG ; il exige un contraste de 7:1 pour le texte courant. <a class="gloss-retour" href="#glossaire-ref-aaa" aria-label="Retour au texte : AAA"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-alias">alias</dt>
+<dd>une couleur définie comme égale à une autre, par son nom plutôt que par sa valeur. <a class="gloss-retour" href="#glossaire-ref-alias" aria-label="Retour au texte : alias"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-apca">APCA</dt>
+<dd>une méthode récente de calcul du contraste, qui tient compte de la taille et de la graisse du texte. Elle donne un score Lc&nbsp;; elle est candidate pour la future version&nbsp;3 des WCAG. <a class="gloss-retour" href="#glossaire-ref-apca" aria-label="Retour au texte : APCA"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-c-ur">cœur</dt>
 <dd>la partie de TiddlyWiki toujours présente, quel que soit le thème ou les plugins (dossier <code>core</code> des sources). <a class="gloss-retour" href="#glossaire-ref-c-ur" aria-label="Retour au texte : cœur"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-cle">clé</dt>
 <dd>le nom d’une couleur dans une palette, comme <code>tag-background</code>. Les feuilles de style demandent une couleur par sa clé. <a class="gloss-retour" href="#glossaire-ref-cle" aria-label="Retour au texte : clé"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-jetons-de-design">jetons de design</dt>
+<dd>une valeur de base nommée (couleur, taille, espacement) qu’une interface réutilise partout. <a class="gloss-retour" href="#glossaire-ref-jetons-de-design" aria-label="Retour au texte : jetons de design"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-oklab">Oklab</dt>
+<dd>une façon de décrire les couleurs dont les écarts suivent ceux que perçoit l’œil, utile pour bâtir des gammes régulières. <a class="gloss-retour" href="#glossaire-ref-oklab" aria-label="Retour au texte : Oklab"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-palette">palette</dt>
 <dd>un ensemble de couleurs nommées, choisi à part du thème. On peut changer de palette sans changer de thème. <a class="gloss-retour" href="#glossaire-ref-palette" aria-label="Retour au texte : palette"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-repli">repli</dt>
@@ -2119,6 +2381,11 @@
 <li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/languages/fr-FR/Docs/PaletteColours.multids" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Rôle</span> des clés, PaletteColours.multids <span class="mot-fin">(fr-FR)</span></a></li>
 <li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/pull/9333" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Ajout</span> des variables CSS, demande de fusion <span class="mot-fin">#9333</span></a></li>
 <li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/pull/9958" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Correctif</span> de --tp-story-width, demande de fusion <span class="mot-fin">#9958</span></a></li>
+<li><a href="https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale" class="externe avec-fin" rel="noopener">Gamme de 12 paliers et contraste garanti, Radix <span class="mot-fin">Colors</span></a></li>
+<li><a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener">Palette Flexoki, site de Steph <span class="mot-fin">Ango</span></a></li>
+<li><a href="https://www.designtokens.org/tr/drafts/format/" class="externe avec-fin" rel="noopener">Alias entre jetons, format des Design Tokens <span class="mot-fin">(W3C)</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/palettes/FlexokiLight.tid" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Palette</span> FlexokiLight, <span class="mot-fin">core/palettes/FlexokiLight.tid</span></a></li>
+<li><a href="https://tiddlywiki.com/#Writing%20stylesheets%20in%20vanilla%20CSS" class="externe avec-fin" rel="noopener">Écrire ses feuilles en CSS pur, doc de <span class="mot-fin">tiddlywiki.com</span></a></li>
 <li><a href="https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio" class="externe avec-fin" rel="noopener">Formule du rapport de contraste, WCAG <span class="mot-fin">2.2</span></a></li>
 </ul>
 </article>

@@ -19,3 +19,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 * `$:/themes/nikorion/folio/styles/highlight` est le thème //Obsidian// de [[highlight.js|https://highlightjs.org/]] porté par Alexander Marenin (BSD 3-Clause), avec un ajout personnel (couleur de la ponctuation).
 * Les fichiers de `overrides/` sont des copies modifiées de tiddlers de plugins [[Kookma|https://github.com/kookma]] (Refnotes, Shiraz Formatter ; MIT) et du cœur de TiddlyWiki (BSD 3-Clause, Copyright (©) Jeremy Ruston).
+* Les palettes //Flexoki Light 2.0// et //Flexoki Dark 2.0// utilisent les couleurs de [[Flexoki|https://stephango.com/flexoki]] de Steph Ango (MIT, Copyright (©) 2023 Steph Ango), avec d’autres paliers de ses gammes, choisis pour le contraste.

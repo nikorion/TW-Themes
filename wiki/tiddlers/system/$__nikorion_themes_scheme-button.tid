@@ -2,7 +2,7 @@ caption: {{$:/nikorion/themes/images/moon}} <<dev-lingo "Scheme/Caption">>
 created: 20261203120000000
 creator: nikorion
 description: <<dev-lingo "Scheme/Description">>
-modified: 20261203120000000
+modified: 20261208120000000
 modifier: nikorion
 tags: $:/tags/PageControls
 title: $:/nikorion/themes/scheme-button
@@ -12,12 +12,14 @@ type: text/vnd.tiddlywiki
 Light/dark switch of the active theme, in the page controls. Shown only when the theme
 has both a light and a dark palette (see $:/nikorion/themes/procedures); a theme with a
 single variant keeps it. When the current palette follows the system ("light dark"),
-the current scheme is the system one.
+the current scheme is the system one. A theme may have several light/dark pairs (Folio
+Light/Dark, Flexoki Light/Dark 2.0): the twin of the current palette, same title with
+"light" and "dark" swapped, wins over the first palette of the other scheme.
 -->
 \whitespace trim
 <$let _theme=<<nk-themes.current>>
-      _light={{{ [function[nk-themes.palettes],<_theme>field:color-scheme[light]] }}}
-      _dark={{{ [function[nk-themes.palettes],<_theme>field:color-scheme[dark]] }}}
+      _light={{{ [{$:/palette}search-replace[dark],[light]] :filter[get[color-scheme]match[light]] ~[function[nk-themes.palettes],<_theme>field:color-scheme[light]] }}}
+      _dark={{{ [{$:/palette}search-replace[light],[dark]] :filter[get[color-scheme]match[dark]] ~[function[nk-themes.palettes],<_theme>field:color-scheme[dark]] }}}
       _system={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]] +[then[dark]else[light]] }}}
       _palette={{{ [{$:/palette}get[color-scheme]] }}}
       _current={{{ [<_palette>match[dark]] [<_palette>match[light]] +[limit[1]] :else[<_system>] }}}>

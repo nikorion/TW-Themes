@@ -16,6 +16,7 @@ pnpm install
 pnpm dev      # wiki de dev avec rechargement à chaud ; l’URL (port libre aléatoire) s’affiche au démarrage
 pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, et la démo dans docs/
 pnpm palettes # Folio : régénère palettes/auto.tid, vérifie les clés et les contrastes
+pnpm flexoki  # Folio : régénère les palettes Flexoki 2.0 depuis scripts/flexoki-palettes.mjs
 ```
 
 Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le serveur de dev.
@@ -29,7 +30,7 @@ Le wiki de dev (`wiki/`) s’ouvre sur 4 tiddlers :
 - *Edits here become the theme* explique comment les modifications faites dans le navigateur arrivent dans les sources (section suivante).
 - *Playground* est l’ancienne vitrine de Folio.
 
-Un bouton soleil et lune, dans la barre d’outils de la page, fait passer le thème actif de sa palette claire à sa palette sombre. Il n’apparait que si le thème a les deux ; un thème à palette unique la garde.
+Un bouton soleil et lune, dans la barre d’outils de la page, fait passer le thème actif de sa palette claire à sa palette sombre. Il n’apparait que si le thème a les deux ; un thème à palette unique la garde. Quand le thème a plusieurs paires, le bouton passe à la jumelle de la palette actuelle : même titre, avec `light` et `dark` échangés (par exemple Flexoki Light 2.0 et Flexoki Dark 2.0).
 
 Activer un thème supprime `$:/palette` au lieu de le régler. TiddlyWiki n’enregistre que les shadow tiddlers du thème actif : les palettes d’un autre thème n’existent pas tant qu’il n’est pas actif. Une fois `$:/palette` supprimé, le shadow `$:/palette` du nouveau thème s’applique (*Folio Auto* pour Folio), sinon celui du cœur (Vanilla).
 
@@ -59,7 +60,7 @@ La construction produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème
 
 ## Folio
 
-Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla et fonctionne avec n’importe quelle palette. Il livre aussi ses propres palettes claire et sombre, et une palette *Folio Auto* qui suit le réglage clair ou sombre du système.
+Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla et fonctionne avec n’importe quelle palette. Il livre aussi 2 paires de palettes claire et sombre, *Folio Light* et *Folio Dark*, puis *Flexoki Light 2.0* et *Flexoki Dark 2.0* (Flexoki retravaillé pour le contraste), et une palette *Folio Auto* qui suit le réglage clair ou sombre du système.
 
 > [!WARNING]
 > Folio est expérimental : sa refonte est en cours. La version 0.1.0 a réuni 2 plugins plus anciens, PKM Theme et PKM Palette (PKM pour <i lang="en">personal knowledge management</i>, gestion des connaissances personnelles) ; les palettes sont la première partie de la refonte.
@@ -70,11 +71,13 @@ Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla 
 - `src/folio/overrides/vanilla-settings.multids` contient les valeurs de l’auteur pour les réglages de Vanilla : polices, tailles, largeur de la barre latérale, image de fond.
 - `src/folio/styles/` contient 7 feuilles de style, titrées `$:/themes/nikorion/folio/styles/*` comme l’arborescence des sources. Elles ne contiennent aucune couleur en dur : elles lisent les clés de la palette comme variables CSS (`--tpc-<clé>`), et seulement les clés que toute palette possède (celles de la palette Vanilla du cœur), pour que n’importe quelle palette fonctionne.
 - Quelques clés optionnelles de Folio (`nk-hljs-*` pour la coloration du code, `nk-site-title-shadow`) ne sont pas standard : `palettes/fallbacks.tid` donne leur valeur quand la palette actuelle ne les a pas, et `styles/properties.tid` les émet comme variables CSS.
-- `src/folio/palettes/` contient 3 palettes. *Folio Light* et *Folio Dark* portent exactement les clés de Vanilla. *Folio Auto* (`auto.tid`, généré) prend chaque valeur dans `pick.tid`, qui lit la palette claire ou sombre désignée par `$:/config/nikorion/folio/palette-light` et `palette-dark` (Folio Light et Dark par défaut, n’importe quelle palette dans l’onglet de réglages) selon `$:/info/browser/darkmode` ; la bascule se fait en direct quand le réglage du système change (TiddlyWiki 5.4 ou plus récent). Un tiddler `$:/palette` sélectionne *Folio Auto* tant que Folio est le thème actif et que le wiki n’a pas son propre `$:/palette`.
+- `src/folio/palettes/` contient 5 palettes, et chacune donne une valeur à toutes les clés de Vanilla. *Folio Light* et *Folio Dark* ne portent que ces clés. *Flexoki Light 2.0* et *Flexoki Dark 2.0* (générées) sont bâties en 3 couches, comme les palettes Flexoki du cœur : couleurs de base de [Flexoki](https://stephango.com/flexoki), rôles (texte, texte atténué, lien…), puis clés de Vanilla, chaque couche désignant la précédente par `<<colour …>>`. Leurs clés internes (`nk-flexoki-*`) ne sont lues que par la palette, jamais par les feuilles de style. *Folio Auto* (`auto.tid`, généré) prend chaque valeur dans `pick.tid`, qui lit la palette claire ou sombre désignée par `$:/config/nikorion/folio/palette-light` et `palette-dark` (Folio Light et Dark par défaut, n’importe quelle palette dans l’onglet de réglages) selon `$:/info/browser/darkmode` ; la bascule se fait en direct quand le réglage du système change (TiddlyWiki 5.4 ou plus récent). Elle liste aussi les clés internes de toutes les palettes, pour que leurs liens `<<colour …>>` se résolvent encore quand *Folio Auto* est la palette actuelle. Un tiddler `$:/palette` sélectionne *Folio Auto* tant que Folio est le thème actif et que le wiki n’a pas son propre `$:/palette`.
 - `src/folio/overrides/` contient des tiddlers qui portent le titre d’un shadow tiddler du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.
 - `plugin-priority` 100 fait enregistrer le plugin après le cœur (0), les autres thèmes et tous les plugins ordinaires (1) : ses shadow tiddlers l’emportent toujours.
 
 Après toute modification de `light.tid`, `dark.tid` ou `fallbacks.tid`, lancez `pnpm palettes`. Le script réécrit `auto.tid` et vérifie chaque couleur de texte sur son fond : un rapport d’au moins 7:1 pour le texte, comme le demande le niveau AAA des règles pour l’accessibilité des contenus web (WCAG 1.4.6), plus un contraste APCA (Accessible Perceptual Contrast Algorithm) de Lc 74 pour le texte courant, les liens et le code, de Lc 60 pour les commentaires de code, et 3:1 pour les icônes. Il n’a besoin d’aucune dépendance.
+
+Les palettes Flexoki 2.0 ne se modifient pas à la main : changez les rôles ou les clés dans `scripts/flexoki-palettes.mjs`, puis lancez `pnpm flexoki` et `pnpm palettes`. Pour chaque rôle de texte, le script part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil.
 
 ## Installer Folio
 
@@ -94,6 +97,8 @@ Folio demande TiddlyWiki 5.3.5 ou plus récent, et les polices Inter, Palatino L
 | `design/` | Savoir sur le design visuel de TiddlyWiki, en français |
 | `package.json` | Scripts et règles de réécriture (`twDev.writeBack`) |
 | `scripts/palettes.mjs` | Génère *Folio Auto*, vérifie les clés et les contrastes |
+| `scripts/flexoki-palettes.mjs` | Génère *Flexoki Light 2.0* et *Flexoki Dark 2.0* |
+| `scripts/contrast.mjs` | Rapport WCAG 2 et contraste APCA, communs aux 2 scripts |
 | `src/folio/styles/*.tid` | Feuilles de style taguées `$:/tags/Stylesheet` |
 | `src/folio/palettes/*.tid` | Les palettes, les valeurs de repli des clés optionnelles et la sélection par défaut |
 | `src/folio/default-config.multids` | Palettes claire et sombre par défaut de *Folio Auto* |

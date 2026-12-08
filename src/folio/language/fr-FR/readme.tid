@@ -28,6 +28,7 @@ Les feuilles ne contiennent aucune couleur en dur : elles lisent la palette. La
 |Cadres |`$:/themes/nikorion/folio/styles/layout-vanilla` : bordures des tiddlers et de la barre latérale |
 |Blocs colorés |`$:/themes/nikorion/folio/styles/infobox` : classes `info0`, `interro0`, `alert0` |
 |Variables de la palette |`$:/themes/nikorion/folio/styles/properties` : variables CSS des clés optionnelles de Folio, que le cœur n’émet pas |
+|Fond de page |`$:/themes/nikorion/folio/styles/backdrop` : pour les palettes qui ont les clés `nk-page-shape-1` et `nk-page-shape-2` (Flexoki 2.0), un fond uni avec de grands aplats arrondis et un grain brossé, à la place de l’image de fond |
 |Réglages Vanilla |polices, tailles, largeur de la barre latérale, image de fond (livrée avec le plugin), titres collants |
 |Surcharges tierces |compteur de notes de Kookma Refnotes, titres de Kookma Tweaks (vidés), couleurs de surlignage de Shiraz Formatter |
 

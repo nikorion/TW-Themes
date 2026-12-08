@@ -49,7 +49,7 @@
   --police-titre: "Sitka Heading", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 32.9em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 32.7em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -931,7 +931,8 @@
 <pre tabindex="0"><code class="hljs language-bash"><span class="hljs-commande">pnpm</span> install
 <span class="hljs-commande">pnpm</span> dev      <span class="hljs-comment"># dev wiki with hot reload; the URL (random free port) is printed on start</span>
 <span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Theme&gt;-Plugin.json for each theme, and the demo in docs/</span>
-<span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># Folio: regenerate palettes/auto.tid, check the keys and the contrasts</span></code></pre>
+<span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># Folio: regenerate palettes/auto.tid, check the keys and the contrasts</span>
+<span class="hljs-commande">pnpm</span> flexoki  <span class="hljs-comment"># Folio: regenerate the Flexoki 2.0 palettes from scripts/flexoki-palettes.mjs</span></code></pre>
 </div>
 <p>The commands rely on the sibling repository <code>tw-dev</code>, which runs the dev server.</p>
 <h2 id="en-the-dev-wiki">The dev wiki<a class="ancre" href="#en-the-dev-wiki"><span class="visuellement-cache">Link to section « The dev wiki »</span><span aria-hidden="true">#</span></a></h2>
@@ -942,7 +943,7 @@
 <li><em>Edits here become the theme</em> explains how the browser edits reach the sources (next section).</li>
 <li><em>Playground</em> is the earlier showcase of Folio.</li>
 </ul>
-<p>A sun and moon button in the page toolbar switches the active theme between its light and dark palettes. It appears only when the theme has both; a theme with a single palette keeps it.</p>
+<p>A sun and moon button in the page toolbar switches the active theme between its light and dark palettes. It appears only when the theme has both; a theme with a single palette keeps it. When the theme has several pairs, the button goes to the twin of the current palette: same title, with <code>light</code> and <code>dark</code> swapped (Flexoki Light 2.0 and Flexoki Dark 2.0, for example).</p>
 <p>Activating a theme deletes <code>$:/palette</code> rather than setting it. TiddlyWiki registers the shadow tiddlers of the active theme only, so the palettes of another theme do not exist until it is active. Once <code>$:/palette</code> is gone, the new theme’s own <code>$:/palette</code> shadow applies (<em>Folio Auto</em> for Folio), otherwise the one of the core (Vanilla).</p>
 <h2 id="en-edits-written-back-into-the-sources">Edits written back into the sources<a class="ancre" href="#en-edits-written-back-into-the-sources"><span class="visuellement-cache">Link to section « Edits written back into the sources »</span><span aria-hidden="true">#</span></a></h2>
 <p>While <code>pnpm dev</code> runs, whatever you create or edit in the browser is written into the sources of a theme and removed from <code>wiki/tiddlers/</code>:</p>
@@ -964,7 +965,7 @@
 <h2 id="en-the-demo">The demo<a class="ancre" href="#en-the-demo"><span class="visuellement-cache">Link to section « The demo »</span><span aria-hidden="true">#</span></a></h2>
 <p><code>pnpm build</code> writes the demo into <code>docs/</code>. It is the dev wiki without the Dashboard, the Playground and the editing tools: it opens on the Specimen page with Folio, and its buttons switch theme and palette. The files of <code>demo/</code> set the theme and the opening page and hide the buttons that create or change tiddlers.</p>
 <h2 id="en-folio">Folio<a class="ancre" href="#en-folio"><span class="visuellement-cache">Link to section « Folio »</span><span aria-hidden="true">#</span></a></h2>
-<p>Folio is a theme made for reading. It builds on the Vanilla theme and works with any palette. It also ships its own light and dark palettes, and a <em>Folio Auto</em> palette that follows the light or dark setting of the system.</p>
+<p>Folio is a theme made for reading. It builds on the Vanilla theme and works with any palette. It also ships 2 pairs of light and dark palettes, <em>Folio Light</em> and <em>Folio Dark</em>, then <em>Flexoki Light 2.0</em> and <em>Flexoki Dark 2.0</em> (Flexoki reworked for contrast), and a <em>Folio Auto</em> palette that follows the light or dark setting of the system.</p>
 <div class="alerte alerte-warning" role="note" aria-label="Warning">
 <div class="alerte-titre"><svg class="alerte-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Warning</div>
 <p>Folio is experimental: it is being redesigned. Version 0.1.0 merged 2 earlier plugins, PKM Theme and PKM Palette (PKM: personal knowledge management); the palettes are the first part of the redesign.</p>
@@ -975,11 +976,12 @@
 <li><code>src/folio/overrides/vanilla-settings.multids</code> holds the author’s values of the Vanilla settings: fonts, sizes, sidebar width, background image.</li>
 <li><code>src/folio/styles/</code> holds 7 stylesheets, titled <code>$:/themes/nikorion/folio/styles/*</code> like the source tree. They hard-code no colour: they read the palette keys as CSS variables (<code>--tpc-&lt;key&gt;</code>), and only the keys every palette has (those of the Vanilla palette of the core), so that any palette works.</li>
 <li>A few optional keys of Folio (<code>nk-hljs-*</code> for code highlighting, <code>nk-site-title-shadow</code>) are not standard: <code>palettes/fallbacks.tid</code> gives their value when the current palette lacks them, and <code>styles/properties.tid</code> emits them as CSS variables.</li>
-<li><code>src/folio/palettes/</code> holds 3 palettes. <em>Folio Light</em> and <em>Folio Dark</em> carry exactly the Vanilla keys. <em>Folio Auto</em> (<code>auto.tid</code>, generated) takes each value from <code>pick.tid</code>, which reads the light or dark palette named in <code>$:/config/nikorion/folio/palette-light</code> and <code>palette-dark</code> (Folio Light and Dark by default, any palette in the settings tab) according to <code>$:/info/browser/darkmode</code>; the switch is live when the system setting changes (TiddlyWiki 5.4 or later). A <code>$:/palette</code> tiddler selects <em>Folio Auto</em> while Folio is the active theme and the wiki has no <code>$:/palette</code> of its own.</li>
+<li><code>src/folio/palettes/</code> holds 5 palettes, and each one gives a value to every Vanilla key. <em>Folio Light</em> and <em>Folio Dark</em> carry those keys only. <em>Flexoki Light 2.0</em> and <em>Flexoki Dark 2.0</em> (generated) are built in 3 layers, like the Flexoki palettes of the core: base colours of <a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flexoki</span></a>, roles (text, muted text, link…), then the Vanilla keys, each layer pointing to the previous one with <code>&lt;&lt;colour …&gt;&gt;</code>. Their internal keys (<code>nk-flexoki-*</code>) are read by the palette only, never by the stylesheets. <em>Folio Auto</em> (<code>auto.tid</code>, generated) takes each value from <code>pick.tid</code>, which reads the light or dark palette named in <code>$:/config/nikorion/folio/palette-light</code> and <code>palette-dark</code> (Folio Light and Dark by default, any palette in the settings tab) according to <code>$:/info/browser/darkmode</code>; the switch is live when the system setting changes (TiddlyWiki 5.4 or later). It also lists the internal keys of every palette, so that their <code>&lt;&lt;colour …&gt;&gt;</code> links still resolve when <em>Folio Auto</em> is the current palette. A <code>$:/palette</code> tiddler selects <em>Folio Auto</em> while Folio is the active theme and the wiki has no <code>$:/palette</code> of its own.</li>
 <li><code>src/folio/overrides/</code> holds tiddlers that share the title of a <span class="gloss-mot"><a class="gloss" href="#en-glossaire-shadow-tiddler" id="en-glossaire-ref-shadow-tiddler" aria-describedby="en-glossaire-bulle-shadow-tiddler">shadow tiddler<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-shadow-tiddler" aria-hidden="true">A tiddler that a plugin ships. A real tiddler with the same title replaces it while it exists.</span></span> of the core, the Vanilla theme or a third-party plugin, and so replace it.</li>
 <li><code>plugin-priority</code> 100 makes the plugin register after the core (0), the other themes and all ordinary plugins (1), so its shadow tiddlers always win.</li>
 </ul>
 <p>After changing <code>light.tid</code>, <code>dark.tid</code> or <code>fallbacks.tid</code>, run <code>pnpm palettes</code>. It writes <code>auto.tid</code> again and checks each text colour against its background: a ratio of 7:1 at least for text, as level AAA of the Web Content Accessibility Guidelines requires (WCAG 1.4.6), plus an APCA (Accessible Perceptual Contrast Algorithm) contrast of Lc 74 for body text, links and code, Lc 60 for code comments, and 3:1 for icons. The script needs no dependency.</p>
+<p>The Flexoki 2.0 palettes are not edited by hand: change the roles or the keys in <code>scripts/flexoki-palettes.mjs</code>, then run <code>pnpm flexoki</code> and <code>pnpm palettes</code>. For each text role, the script starts from the Flexoki step and moves one step at a time towards more contrast, until every pair the role belongs to reaches its threshold.</p>
 <h2 id="en-install-folio">Install Folio<a class="ancre" href="#en-install-folio"><span class="visuellement-cache">Link to section « Install Folio »</span><span aria-hidden="true">#</span></a></h2>
 <p>From the sources, link <code>src/folio</code> as <code>nikorion/folio</code> in the folder named by <code>TIDDLYWIKI_PLUGIN_PATH</code>, then list <code>"nikorion/folio"</code> in the <code>plugins</code> of the wiki’s <code>tiddlywiki.info</code>. Keep <code>tiddlywiki/vanilla</code> in its <code>themes</code>: Folio needs it.</p>
 <p>A theme cannot select itself: TiddlyWiki reads <code>$:/theme</code> before it loads the theme plugins. Select Folio in <em>Control Panel → Appearance → Theme</em>, or create a <code>$:/theme</code> tiddler whose text is <code>$:/themes/nikorion/folio</code>.</p>
@@ -1020,28 +1022,36 @@
 <td data-cell="5-1">Generates <em>Folio Auto</em>, checks keys and contrasts</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>src/folio/styles/*.tid</code></td>
-<td data-cell="6-1">Stylesheets tagged <code>$:/tags/Stylesheet</code></td>
+<td data-cell="6-0"><code>scripts/flexoki-palettes.mjs</code></td>
+<td data-cell="6-1">Generates <em>Flexoki Light 2.0</em> and <em>Flexoki Dark 2.0</em></td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>src/folio/palettes/*.tid</code></td>
-<td data-cell="7-1">The palettes, the fallbacks of the optional keys and the default selection</td>
+<td data-cell="7-0"><code>scripts/contrast.mjs</code></td>
+<td data-cell="7-1">WCAG 2 ratio and APCA contrast, shared by the 2 scripts</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>src/folio/default-config.multids</code></td>
-<td data-cell="8-1">Default light and dark palettes of <em>Folio Auto</em></td>
+<td data-cell="8-0"><code>src/folio/styles/*.tid</code></td>
+<td data-cell="8-1">Stylesheets tagged <code>$:/tags/Stylesheet</code></td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>src/folio/images/</code></td>
-<td data-cell="9-1">Logo of the horizontal rule and background image</td>
+<td data-cell="9-0"><code>src/folio/palettes/*.tid</code></td>
+<td data-cell="9-1">The palettes, the fallbacks of the optional keys and the default selection</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>src/folio/overrides/*</code></td>
-<td data-cell="10-1">Overrides of shadow tiddlers</td>
+<td data-cell="10-0"><code>src/folio/default-config.multids</code></td>
+<td data-cell="10-1">Default light and dark palettes of <em>Folio Auto</em></td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>src/folio/language/</code></td>
-<td data-cell="11-1">Readme, licence and history in English and French</td>
+<td data-cell="11-0"><code>src/folio/images/</code></td>
+<td data-cell="11-1">Logo of the horizontal rule and background image</td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>src/folio/overrides/*</code></td>
+<td data-cell="12-1">Overrides of shadow tiddlers</td>
+</tr>
+<tr>
+<td data-cell="13-0"><code>src/folio/language/</code></td>
+<td data-cell="13-1">Readme, licence and history in English and French</td>
 </tr>
 </tbody>
 </table>
@@ -1060,7 +1070,7 @@
 </div>
 <footer class="pied" aria-label="English">
 <div class="grille">
-<p>Page generated from <code>README.md</code> · <time datetime="2026-12-07">December 7, 2026</time> · <a href="#en-contenu">Back to top</a></p>
+<p>Page generated from <code>README.md</code> · <time datetime="2026-12-08">December 8, 2026</time> · <a href="#en-contenu">Back to top</a></p>
 <ul class="normes" aria-label="Standards and conventions followed"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA: no violation detected by axe-core (automated check, not exhaustive)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">Valid HTML: html-validate, recommended rules, 0 errors</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Offline, no trackers: system fonts, no external script or stylesheet</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Full keyboard support: skip link, contents (Alt+S, arrows), every control reachable</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Reduced motion honoured: animations off when the system asks for it</span></li></ul>
 </div>
 </footer></div>
@@ -1092,7 +1102,8 @@
 <pre tabindex="0"><code class="hljs language-bash"><span class="hljs-commande">pnpm</span> install
 <span class="hljs-commande">pnpm</span> dev      <span class="hljs-comment"># wiki de dev avec rechargement à chaud ; l’URL (port libre aléatoire) s’affiche au démarrage</span>
 <span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Thème&gt;-Plugin.json pour chaque thème, et la démo dans docs/</span>
-<span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># Folio : régénère palettes/auto.tid, vérifie les clés et les contrastes</span></code></pre>
+<span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># Folio : régénère palettes/auto.tid, vérifie les clés et les contrastes</span>
+<span class="hljs-commande">pnpm</span> flexoki  <span class="hljs-comment"># Folio : régénère les palettes Flexoki 2.0 depuis scripts/flexoki-palettes.mjs</span></code></pre>
 </div>
 <p>Les commandes s’appuient sur le dépôt voisin <code>tw-dev</code>, qui fait tourner le serveur de dev.</p>
 <h2 id="fr-le-wiki-de-dev">Le wiki de dev<a class="ancre" href="#fr-le-wiki-de-dev"><span class="visuellement-cache">Lien vers la section « Le wiki de dev »</span><span aria-hidden="true">#</span></a></h2>
@@ -1103,7 +1114,7 @@
 <li><em>Edits here become the theme</em> explique comment les modifications faites dans le navigateur arrivent dans les sources (section suivante).</li>
 <li><em>Playground</em> est l’ancienne vitrine de Folio.</li>
 </ul>
-<p>Un bouton soleil et lune, dans la barre d’outils de la page, fait passer le thème actif de sa palette claire à sa palette sombre. Il n’apparait que si le thème a les deux ; un thème à palette unique la garde.</p>
+<p>Un bouton soleil et lune, dans la barre d’outils de la page, fait passer le thème actif de sa palette claire à sa palette sombre. Il n’apparait que si le thème a les deux ; un thème à palette unique la garde. Quand le thème a plusieurs paires, le bouton passe à la jumelle de la palette actuelle : même titre, avec <code>light</code> et <code>dark</code> échangés (par exemple Flexoki Light 2.0 et Flexoki Dark 2.0).</p>
 <p>Activer un thème supprime <code>$:/palette</code> au lieu de le régler. TiddlyWiki n’enregistre que les shadow tiddlers du thème actif&nbsp;: les palettes d’un autre thème n’existent pas tant qu’il n’est pas actif. Une fois <code>$:/palette</code> supprimé, le shadow <code>$:/palette</code> du nouveau thème s’applique (<em lang="en">Folio Auto</em> pour Folio), sinon celui du cœur (Vanilla).</p>
 <h2 id="fr-modifications-réécrites-dans-les-sources">Modifications réécrites dans les sources<a class="ancre" href="#fr-modifications-réécrites-dans-les-sources"><span class="visuellement-cache">Lien vers la section « Modifications réécrites dans les sources »</span><span aria-hidden="true">#</span></a></h2>
 <p>Tant que <code>pnpm dev</code> tourne, tout ce que vous créez ou modifiez dans le navigateur est écrit dans les sources d’un thème et supprimé de <code>wiki/tiddlers/</code>&nbsp;:</p>
@@ -1125,7 +1136,7 @@
 <h2 id="fr-la-démo">La démo<a class="ancre" href="#fr-la-démo"><span class="visuellement-cache">Lien vers la section « La démo »</span><span aria-hidden="true">#</span></a></h2>
 <p><code>pnpm build</code> écrit la démo dans <code>docs/</code>. C’est le wiki de dev sans le Dashboard, le Playground ni les outils de modification&nbsp;: elle s’ouvre sur la page Specimen avec Folio, et ses boutons changent de thème et de palette. Les fichiers de <code>demo/</code> fixent le thème et la page d’ouverture, et masquent les boutons qui créent ou modifient des tiddlers.</p>
 <h2 id="fr-folio">Folio<a class="ancre" href="#fr-folio"><span class="visuellement-cache">Lien vers la section « Folio »</span><span aria-hidden="true">#</span></a></h2>
-<p>Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla et fonctionne avec n’importe quelle palette. Il livre aussi ses propres palettes claire et sombre, et une palette <em>Folio Auto</em> qui suit le réglage clair ou sombre du système.</p>
+<p>Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla et fonctionne avec n’importe quelle palette. Il livre aussi 2 paires de palettes claire et sombre, <em>Folio Light</em> et <em>Folio Dark</em>, puis <em>Flexoki Light 2.0</em> et <em>Flexoki Dark 2.0</em> (Flexoki retravaillé pour le contraste), et une palette <em>Folio Auto</em> qui suit le réglage clair ou sombre du système.</p>
 <div class="alerte alerte-warning" role="note" aria-label="Attention">
 <div class="alerte-titre"><svg class="alerte-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Attention</div>
 <p>Folio est expérimental&nbsp;: sa refonte est en cours. La version 0.1.0 a réuni 2 plugins plus anciens, PKM Theme et PKM Palette (PKM pour <i lang="en">personal knowledge management</i>, gestion des connaissances personnelles) ; les palettes sont la première partie de la refonte.</p>
@@ -1136,11 +1147,12 @@
 <li><code>src/folio/overrides/vanilla-settings.multids</code> contient les valeurs de l’auteur pour les réglages de Vanilla&nbsp;: polices, tailles, largeur de la barre latérale, image de fond.</li>
 <li><code>src/folio/styles/</code> contient 7 feuilles de style, titrées <code>$:/themes/nikorion/folio/styles/*</code> comme l’arborescence des sources. Elles ne contiennent aucune couleur en dur&nbsp;: elles lisent les clés de la palette comme variables CSS (<code>--tpc-&lt;clé&gt;</code>), et seulement les clés que toute palette possède (celles de la palette Vanilla du cœur), pour que n’importe quelle palette fonctionne.</li>
 <li>Quelques clés optionnelles de Folio (<code>nk-hljs-*</code> pour la coloration du code, <code>nk-site-title-shadow</code>) ne sont pas standard&nbsp;: <code>palettes/fallbacks.tid</code> donne leur valeur quand la palette actuelle ne les a pas, et <code>styles/properties.tid</code> les émet comme variables CSS.</li>
-<li><code>src/folio/palettes/</code> contient 3 palettes. <em>Folio Light</em> et <em>Folio Dark</em> portent exactement les clés de Vanilla. <em>Folio Auto</em> (<code>auto.tid</code>, généré) prend chaque valeur dans <code>pick.tid</code>, qui lit la palette claire ou sombre désignée par <code>$:/config/nikorion/folio/palette-light</code> et <code>palette-dark</code> (Folio Light et Dark par défaut, n’importe quelle palette dans l’onglet de réglages) selon <code>$:/info/browser/darkmode</code> ; la bascule se fait en direct quand le réglage du système change (TiddlyWiki 5.4 ou plus récent). Un tiddler <code>$:/palette</code> sélectionne <em>Folio Auto</em> tant que Folio est le thème actif et que le wiki n’a pas son propre <code>$:/palette</code>.</li>
+<li><code>src/folio/palettes/</code> contient 5 palettes, et chacune donne une valeur à toutes les clés de Vanilla. <em>Folio Light</em> et <em>Folio Dark</em> ne portent que ces clés. <em>Flexoki Light 2.0</em> et <em>Flexoki Dark 2.0</em> (générées) sont bâties en 3 couches, comme les palettes Flexoki du cœur : couleurs de base de <a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flexoki</span></a>, rôles (texte, texte atténué, lien…), puis clés de Vanilla, chaque couche désignant la précédente par <code>&lt;&lt;colour …&gt;&gt;</code>. Leurs clés internes (<code>nk-flexoki-*</code>) ne sont lues que par la palette, jamais par les feuilles de style. <em>Folio Auto</em> (<code>auto.tid</code>, généré) prend chaque valeur dans <code>pick.tid</code>, qui lit la palette claire ou sombre désignée par <code>$:/config/nikorion/folio/palette-light</code> et <code>palette-dark</code> (Folio Light et Dark par défaut, n’importe quelle palette dans l’onglet de réglages) selon <code>$:/info/browser/darkmode</code> ; la bascule se fait en direct quand le réglage du système change (TiddlyWiki 5.4 ou plus récent). Elle liste aussi les clés internes de toutes les palettes, pour que leurs liens <code>&lt;&lt;colour …&gt;&gt;</code> se résolvent encore quand <em>Folio Auto</em> est la palette actuelle. Un tiddler <code>$:/palette</code> sélectionne <em>Folio Auto</em> tant que Folio est le thème actif et que le wiki n’a pas son propre <code>$:/palette</code>.</li>
 <li><code>src/folio/overrides/</code> contient des tiddlers qui portent le titre d’un <span class="gloss-mot"><a class="gloss" href="#fr-glossaire-shadow-tiddler" id="fr-glossaire-ref-shadow-tiddler" aria-describedby="fr-glossaire-bulle-shadow-tiddler">shadow tiddler<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-shadow-tiddler" aria-hidden="true">Un tiddler livré par un plugin. Un vrai tiddler du même titre le remplace tant qu’il existe.</span></span> du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.</li>
 <li><code>plugin-priority</code> 100 fait enregistrer le plugin après le cœur (0), les autres thèmes et tous les plugins ordinaires (1)&nbsp;: ses shadow tiddlers l’emportent toujours.</li>
 </ul>
 <p>Après toute modification de <code>light.tid</code>, <code>dark.tid</code> ou <code>fallbacks.tid</code>, lancez <code>pnpm palettes</code>. Le script réécrit <code>auto.tid</code> et vérifie chaque couleur de texte sur son fond&nbsp;: un rapport d’au moins 7:1 pour le texte, comme le demande le niveau AAA des règles pour l’accessibilité des contenus web (WCAG 1.4.6), plus un contraste APCA (Accessible Perceptual Contrast Algorithm) de Lc 74 pour le texte courant, les liens et le code, de Lc 60 pour les commentaires de code, et 3:1 pour les icônes. Il n’a besoin d’aucune dépendance.</p>
+<p>Les palettes Flexoki 2.0 ne se modifient pas à la main : changez les rôles ou les clés dans <code>scripts/flexoki-palettes.mjs</code>, puis lancez <code>pnpm flexoki</code> et <code>pnpm palettes</code>. Pour chaque rôle de texte, le script part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil.</p>
 <h2 id="fr-installer-folio">Installer Folio<a class="ancre" href="#fr-installer-folio"><span class="visuellement-cache">Lien vers la section « Installer Folio »</span><span aria-hidden="true">#</span></a></h2>
 <p>Depuis les sources, reliez <code>src/folio</code> sous le nom <code>nikorion/folio</code> dans le dossier désigné par <code>TIDDLYWIKI_PLUGIN_PATH</code>, puis ajoutez <code>"nikorion/folio"</code> aux <code>plugins</code> du <code>tiddlywiki.info</code> du wiki. Gardez <code>tiddlywiki/vanilla</code> dans ses <code>themes</code>&nbsp;: Folio en a besoin.</p>
 <p>Un thème ne peut pas se sélectionner lui-même&nbsp;: TiddlyWiki lit <code>$:/theme</code> avant de charger les plugins de thème. Sélectionnez Folio dans <em>Panneau de contrôle &gt; Apparence &gt; Thème</em>, ou créez un tiddler <code>$:/theme</code> dont le texte est <code>$:/themes/nikorion/folio</code>.</p>
@@ -1181,28 +1193,36 @@
 <td data-cell="5-1">Génère <em>Folio Auto</em>, vérifie les clés et les contrastes</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>src/folio/styles/*.tid</code></td>
-<td data-cell="6-1">Feuilles de style taguées <code>$:/tags/Stylesheet</code></td>
+<td data-cell="6-0"><code>scripts/flexoki-palettes.mjs</code></td>
+<td data-cell="6-1">Génère <em>Flexoki Light 2.0</em> et <em>Flexoki Dark 2.0</em></td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>src/folio/palettes/*.tid</code></td>
-<td data-cell="7-1">Les palettes, les valeurs de repli des clés optionnelles et la sélection par défaut</td>
+<td data-cell="7-0"><code>scripts/contrast.mjs</code></td>
+<td data-cell="7-1">Rapport WCAG 2 et contraste APCA, communs aux 2 scripts</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>src/folio/default-config.multids</code></td>
-<td data-cell="8-1">Palettes claire et sombre par défaut de <em>Folio Auto</em></td>
+<td data-cell="8-0"><code>src/folio/styles/*.tid</code></td>
+<td data-cell="8-1">Feuilles de style taguées <code>$:/tags/Stylesheet</code></td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>src/folio/images/</code></td>
-<td data-cell="9-1">Logo du filet horizontal et image de fond</td>
+<td data-cell="9-0"><code>src/folio/palettes/*.tid</code></td>
+<td data-cell="9-1">Les palettes, les valeurs de repli des clés optionnelles et la sélection par défaut</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>src/folio/overrides/*</code></td>
-<td data-cell="10-1">Surcharges de shadow tiddlers</td>
+<td data-cell="10-0"><code>src/folio/default-config.multids</code></td>
+<td data-cell="10-1">Palettes claire et sombre par défaut de <em>Folio Auto</em></td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>src/folio/language/</code></td>
-<td data-cell="11-1">Readme, licence et historique en anglais et en français</td>
+<td data-cell="11-0"><code>src/folio/images/</code></td>
+<td data-cell="11-1">Logo du filet horizontal et image de fond</td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>src/folio/overrides/*</code></td>
+<td data-cell="12-1">Surcharges de shadow tiddlers</td>
+</tr>
+<tr>
+<td data-cell="13-0"><code>src/folio/language/</code></td>
+<td data-cell="13-1">Readme, licence et historique en anglais et en français</td>
 </tr>
 </tbody>
 </table>
@@ -1221,7 +1241,7 @@
 </div>
 <footer class="pied" aria-label="Français">
 <div class="grille">
-<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-07">7 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
+<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-08">8 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer></div>
