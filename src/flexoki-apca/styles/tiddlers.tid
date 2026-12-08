@@ -15,17 +15,22 @@ html body.tc-body .tc-tiddler-frame {
 	background-attachment: fixed;
 }
 
-/* Glazed paper: a white, partly transparent, cut by a sharp diagonal (one pixel of blend, so that
-   the edge is not jagged), barely visible. It is fixed to the window, like the reflection of a
-   light: the tiddlers slide under it when the story scrolls or a tiddler moves, so the sheen
-   travels across them (choice of the user, 2026-12-08). Its alpha is the key
-   nk-flexoki-gloss of the palette, by mode; scripts/flexoki-palettes.mjs checks the text over it. */
+/* Glazed paper: the reflection of a window on the tiddlers (choice of the user, 2026-12-08, among
+   4 variants): a broad pane and a narrow one, both with sharp edges (one pixel of blend, so that they
+   are not jagged), the broad one brighter towards its middle. It is fixed to the window, like the
+   reflection of a light: the tiddlers slide under it when the story scrolls or a tiddler moves, so the
+   sheen travels across them. Barely visible; never brighter than the key nk-flexoki-gloss of the
+   palette (alpha by mode), which scripts/flexoki-palettes.mjs checks the text against. */
 :root {
-	--nk-tiddler-gloss: linear-gradient(108deg,
-		var(--tpc-nk-flexoki-gloss, transparent) 0 34%,
-		transparent calc(34% + 1px));
+	--nk-tiddler-gloss: linear-gradient(118deg,
+		transparent 0 20%,
+		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 55%, transparent) 20%,
+		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 100%, transparent) 31%,
+		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 55%, transparent) 31.5%,
+		transparent calc(31.5% + 1px) 34%,
+		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 85%, transparent) 34% 36%,
+		transparent calc(36% + 1px));
 }
-
 
 /* Sparkles: tiny silver glints on the tiddlers that twinkle while the story scrolls (choice of the
    user, 2026-12-08). A pseudo-element behind the text paints soft white spots fixed to the window,
