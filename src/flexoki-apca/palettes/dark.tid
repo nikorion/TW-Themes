@@ -96,6 +96,8 @@ nk-flexoki-holo-5: <<colour nk-flexoki-cyan-300>>
 nk-flexoki-holo-6: <<colour nk-flexoki-blue-300>>
 nk-flexoki-holo-7: <<colour nk-flexoki-purple-300>>
 nk-flexoki-holo-8: <<colour nk-flexoki-magenta-300>>
+nk-flexoki-sparkle-size: 240px
+nk-flexoki-sparkle-extra: 0px
 
 alert-background: <<colour nk-flexoki-alert-bg>>
 alert-border: <<colour nk-flexoki-yellow-400>>

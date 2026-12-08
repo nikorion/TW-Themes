@@ -104,13 +104,18 @@ const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title",
 
 const TEXT_BGS = ["bg", "bg-2", "inset", "surface"];
 // Hues of the holographic sparkles (choice of the user, 2026-12-08), written as nk-flexoki-holo-1…8.
-// Decorative: one-pixel glints, no text on them. The stylesheet blends them in mode difference,
+// Decorative: tiny glints, no text on them. The stylesheet blends them in mode difference,
 // which shows |paper - value|: in dark mode the value is the accent itself, at a light step so that
 // the glints keep the brightness of the former white ones; in light mode it is the complement of the
 // accent to the paper (paper - accent, channel by channel), so that a glint shows the accent, not
 // its opposite.
 const HOLO = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "magenta"];
 const HOLO_STEP = { light: "600", dark: "300" };
+// Size of the sparkles, written as nk-flexoki-sparkle-size (tile of the dots) and -extra (tile of a
+// second, denser layer; 0px = none). One-pixel glints showed no colour on the light paper: there,
+// dots 1.7 times larger and more of them (choice of the user, 2026-12-09: 2.5 times larger was a bit
+// too visible).
+const SPARKLE = { light: { size: "400px", extra: "400px" }, dark: { size: "240px", extra: "0px" } };
 const ROLES = [
 	// Backgrounds and borders (fixed)
 	["bg", "base", "paper", "950"], // tiddlers
@@ -300,6 +305,8 @@ function build(mode) {
 		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
 		`nk-flexoki-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
 		...HOLO.map((h, i) => `nk-flexoki-holo-${i + 1}: ${holo(h)}`),
+		`nk-flexoki-sparkle-size: ${SPARKLE[mode].size}`,
+		`nk-flexoki-sparkle-extra: ${SPARKLE[mode].extra}`,
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
 	].join("\n");

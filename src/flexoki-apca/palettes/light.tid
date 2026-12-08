@@ -92,6 +92,8 @@ nk-flexoki-holo-5: #DB7975
 nk-flexoki-holo-6: #DF9E4A
 nk-flexoki-holo-7: #A1BC53
 nk-flexoki-holo-8: #5FCD81
+nk-flexoki-sparkle-size: 400px
+nk-flexoki-sparkle-extra: 400px
 
 alert-background: <<colour nk-flexoki-alert-bg>>
 alert-border: <<colour nk-flexoki-yellow-600>>

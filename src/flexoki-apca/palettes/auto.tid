@@ -238,6 +238,8 @@ nk-flexoki-holo-5: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palett
 nk-flexoki-holo-6: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-holo-6"/>
 nk-flexoki-holo-7: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-holo-7"/>
 nk-flexoki-holo-8: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-holo-8"/>
+nk-flexoki-sparkle-size: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-sparkle-size"/>
+nk-flexoki-sparkle-extra: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-sparkle-extra"/>
 nk-flexoki-base-50: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-50"/>
 nk-flexoki-base-200: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-200"/>
 nk-flexoki-base-300: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-base-300"/>

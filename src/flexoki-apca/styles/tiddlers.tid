@@ -45,9 +45,12 @@ html body.tc-body .tc-tiddler-frame {
    spot, which the blend mode difference leaves unchanged, so the tiddler keeps its colour (the
    black only shows through the one-pixel dots). Difference shows |paper - band|: the dark palette
    gives the accents themselves, the light one their complements to the paper, so a glint shows the
-   accent in both modes. With another palette, the bands fall back to white: silver glints. */
+   accent in both modes. On the light paper, one-pixel glints showed no colour: the light palette makes
+   the dots 1.7 times larger (key nk-flexoki-sparkle-size) and adds a second, denser layer of the same
+   dots (key nk-flexoki-sparkle-extra, 0px = none) (choice of the user, 2026-12-09). With another palette, the bands fall back to white: silver glints. */
 :root {
 	--nk-sparkle-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 24 0 0 0 -17.85'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
+	--nk-sparkle-dots-more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 24 0 0 0 -17.4'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
 	--nk-sparkle-spots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 14 0 0 0 -8.4'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23s)'/%3E%3C/svg%3E");
 }
 html body.tc-body .tc-tiddler-frame {
@@ -73,7 +76,11 @@ html body.tc-body .tc-tiddler-frame::before {
 		var(--nk-sparkle-spots) 0 0 / 400px 400px repeat fixed,
 		linear-gradient(black, black);
 	background-blend-mode: multiply, normal, normal;
-	-webkit-mask: var(--nk-sparkle-dots) 0 0 / 240px 240px repeat;
-	mask: var(--nk-sparkle-dots) 0 0 / 240px 240px repeat;
+	-webkit-mask:
+		var(--nk-sparkle-dots) 0 0 / var(--tpc-nk-flexoki-sparkle-size, 240px) var(--tpc-nk-flexoki-sparkle-size, 240px) repeat,
+		var(--nk-sparkle-dots-more) 0 0 / var(--tpc-nk-flexoki-sparkle-extra, 0px) var(--tpc-nk-flexoki-sparkle-extra, 0px) repeat;
+	mask:
+		var(--nk-sparkle-dots) 0 0 / var(--tpc-nk-flexoki-sparkle-size, 240px) var(--tpc-nk-flexoki-sparkle-size, 240px) repeat,
+		var(--nk-sparkle-dots-more) 0 0 / var(--tpc-nk-flexoki-sparkle-extra, 0px) var(--tpc-nk-flexoki-sparkle-extra, 0px) repeat;
 	mix-blend-mode: difference;
 }
