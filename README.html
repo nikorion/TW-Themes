@@ -949,6 +949,7 @@
 <p>While <code>pnpm dev</code> runs, whatever you create or edit in the browser is written into the sources of a theme and removed from <code>wiki/tiddlers/</code>:</p>
 <ul>
 <li>a tiddler that a theme already ships updates its source file;</li>
+<li>a tiddler that several themes ship (the same Vanilla setting, for example) updates the file of the active theme. A tiddler that only inactive themes ship counts as new for the active theme, since the browser only holds the active theme's tiddlers;</li>
 <li>a new tiddler goes to the theme its title belongs to (<code>$:/themes/nikorion/&lt;theme&gt;/…</code>), otherwise to the active theme;</li>
 <li>in that theme, a stylesheet goes to <code>styles/</code>, an image to <code>images/</code>, anything else to <code>overrides/</code>.</li>
 </ul>
@@ -1120,6 +1121,7 @@
 <p>Tant que <code>pnpm dev</code> tourne, tout ce que vous créez ou modifiez dans le navigateur est écrit dans les sources d’un thème et supprimé de <code>wiki/tiddlers/</code>&nbsp;:</p>
 <ul>
 <li>un tiddler qu’un thème livre déjà met à jour son fichier source ;</li>
+<li>un tiddler que plusieurs thèmes livrent (le même réglage Vanilla, par exemple) met à jour le fichier du thème actif. Un tiddler que seuls des thèmes inactifs livrent compte comme nouveau pour le thème actif, puisque le navigateur n’a que les tiddlers du thème actif ;</li>
 <li>un nouveau tiddler va dans le thème auquel son titre appartient (<code>$:/themes/nikorion/&lt;thème&gt;/…</code>), sinon dans le thème actif ;</li>
 <li>dans ce thème, une feuille de style va dans <code>styles/</code>, une image dans <code>images/</code>, tout le reste dans <code>overrides/</code>.</li>
 </ul>

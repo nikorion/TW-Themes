@@ -39,6 +39,7 @@ Activer un thème supprime `$:/palette` au lieu de le régler. TiddlyWiki n’en
 Tant que `pnpm dev` tourne, tout ce que vous créez ou modifiez dans le navigateur est écrit dans les sources d’un thème et supprimé de `wiki/tiddlers/` :
 
 - un tiddler qu’un thème livre déjà met à jour son fichier source ;
+- un tiddler que plusieurs thèmes livrent (le même réglage Vanilla, par exemple) met à jour le fichier du thème actif. Un tiddler que seuls des thèmes inactifs livrent compte comme nouveau pour le thème actif, puisque le navigateur n’a que les tiddlers du thème actif ;
 - un nouveau tiddler va dans le thème auquel son titre appartient (`$:/themes/nikorion/<thème>/…`), sinon dans le thème actif ;
 - dans ce thème, une feuille de style va dans `styles/`, une image dans `images/`, tout le reste dans `overrides/`.
 

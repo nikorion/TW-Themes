@@ -39,6 +39,7 @@ Activating a theme deletes `$:/palette` rather than setting it. TiddlyWiki regis
 While `pnpm dev` runs, whatever you create or edit in the browser is written into the sources of a theme and removed from `wiki/tiddlers/`:
 
 - a tiddler that a theme already ships updates its source file;
+- a tiddler that several themes ship (the same Vanilla setting, for example) updates the file of the active theme. A tiddler that only inactive themes ship counts as new for the active theme, since the browser only holds the active theme's tiddlers;
 - a new tiddler goes to the theme its title belongs to (`$:/themes/nikorion/<theme>/…`), otherwise to the active theme;
 - in that theme, a stylesheet goes to `styles/`, an image to `images/`, anything else to `overrides/`.
 
