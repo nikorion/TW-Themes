@@ -142,7 +142,7 @@ const ROLES = [
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 75]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
-	// Metallic paint of the tiddler titles and of the h1 and h2 headings (choices of the user,
+	// Metallic paint of the tiddler titles and of the h1, h2 and h3 headings (choices of the user,
 	// 2026-12-08: dark mode first, then both modes): tones of a gradient fixed to the window, the
 	// reflection sliding over the titles as the story scrolls; each tone is checked like a title.
 	// Light mode: gunmetal, the streak as light as a title allows; dark mode: silver.

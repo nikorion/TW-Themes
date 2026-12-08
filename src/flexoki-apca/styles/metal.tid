@@ -7,7 +7,7 @@ title: $:/themes/nikorion/flexoki-apca/styles/metal
 type: text/css
 
 /* Metallic paint, in both modes (choices of the user, 2026-12-08: dark mode first, then the light
-   one too, and the h2 headings): the tiddler titles and the h1 and h2 headings of the text in silver
+   one too, and the h2 and h3 headings): the tiddler titles and the h1, h2 and h3 headings of the text in silver
    (gunmetal in light mode), the site title in magenta. The text is filled with bands repeating
    every 360 px (seamless, unlike a tiled gradient), fixed to the window, so their bright streak and
    their tint slide over the titles as the story or the sidebar scrolls. Tones from the palette, each
@@ -19,7 +19,7 @@ type: text/css
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
 	@media not (forced-colors: active) {
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
 			--nk-metal-lo: var(--tpc-nk-flexoki-metal-lo, currentColor);
 			--nk-metal-mid: var(--tpc-nk-flexoki-metal-mid, currentColor);
 			--nk-metal-hi: var(--tpc-nk-flexoki-metal-hi, currentColor);
@@ -32,7 +32,7 @@ type: text/css
 			--nk-metal-tint: var(--tpc-nk-flexoki-site-metal-tint, currentColor);
 		}
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *),
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *),
 		html body.tc-body .tc-site-title {
 			background: repeating-linear-gradient(115deg,
 				var(--nk-metal-mid) 0,
