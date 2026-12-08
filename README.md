@@ -23,11 +23,12 @@ The commands rely on the sibling repository `tw-dev`, which runs the dev server.
 
 ## The dev wiki
 
-The dev wiki (`wiki/`) opens on 4 tiddlers:
+The dev wiki (`wiki/`) opens on the Dashboard. Its main tiddlers:
 
 - *Dashboard* lists the themes with their version, their source folder and the names of their palettes (for Vanilla, the Vanilla palette of the core). Its radio buttons select the active theme and its palette. With Vanilla and Flexoki-APCA, the list of palettes also offers the original Flexoki palettes of TiddlyWiki (*Flexoki Light* and *Flexoki Dark*), to compare them with the reworked ones.
 - *Specimen* shows every part of the interface the theme styles: headings, text, lists, quotes, tables, code, a picture, buttons, form fields, a collapsible block, tabs, a modal window and a notification.
 - *Edits here become the theme* explains how the browser edits reach the sources (next section).
+- *Inventory* lists every tiddler stored in the wiki itself, outside the plugins and the themes: content, overrides of shipped tiddlers, interface and procedures, other system tiddlers and translations, each group sorted by content type.
 
 A sun and moon button in the page toolbar switches the active theme between its light and dark palettes. It appears only when the theme has both; a theme with a single palette keeps it. When the theme has several pairs, the button goes to the twin of the current palette: same title, with `light` and `dark` swapped (Flexoki-APCA Light and Flexoki-APCA Dark, for example).
 

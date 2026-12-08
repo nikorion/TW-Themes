@@ -1,0 +1,17 @@
+title: $:/nikorion/language/en-GB/Inventory/
+
+Intro: Every tiddler stored in this wiki itself, outside the plugins and the themes, grouped by kind, then by content type. Session state, drafts and the tiddlers made at startup are left out.
+Content: Content
+ContentNote: Ordinary tiddlers: pages of this wiki, such as the Dashboard and the Specimen.
+Overrides: Overrides
+OverridesNote: System tiddlers that replace a tiddler shipped by the core, a theme or a plugin. Remove one and the shipped version comes back.
+Interface: Interface and procedures
+InterfaceNote: Other system tiddlers that carry a system tag (`$:/tags/…`): stylesheets, procedures, buttons, parts of the interface.
+Other: Other system tiddlers
+OtherNote: System tiddlers with no system tag: settings, images, templates.
+Lingo: Translations
+LingoNote: The text of this wiki in each language, read through the `dev-lingo` procedure.
+Title: Title
+Source: Replaces a tiddler from
+None: None.
+Show: Show the list
