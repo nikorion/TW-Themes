@@ -12,13 +12,13 @@ nk-flexoki-base-150: #DAD8CE
 nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-300: #B7B5AC
 nk-flexoki-base-500: #878580
+nk-flexoki-base-600: #6F6E69
 nk-flexoki-base-700: #575653
-nk-flexoki-base-800: #403E3C
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
 nk-flexoki-red-100: #FFCABB
 nk-flexoki-red-700: #942822
-nk-flexoki-orange-800: #71320D
+nk-flexoki-orange-l44: #8A3600
 nk-flexoki-yellow-50: #FAEEC6
 nk-flexoki-yellow-100: #F6E2A0
 nk-flexoki-yellow-150: #F1D67E
@@ -29,11 +29,11 @@ nk-flexoki-green-150: #CDD597
 nk-flexoki-green-200: #BEC97E
 nk-flexoki-green-600: #66800B
 nk-flexoki-green-700: #536907
-nk-flexoki-cyan-800: #164F4A
+nk-flexoki-cyan-l42: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
-nk-flexoki-blue-700: #1A4F8C
 nk-flexoki-blue-800: #163B66
+nk-flexoki-blue-l46: #18579E
 nk-flexoki-purple-600: #5E409D
 nk-flexoki-magenta-600: #A02F6F
 
@@ -56,14 +56,15 @@ nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-50>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-paper>>
 nk-flexoki-tx: <<colour nk-flexoki-base-900>>
 nk-flexoki-title: <<colour nk-flexoki-base-950>>
-nk-flexoki-tx-2: <<colour nk-flexoki-base-800>>
-nk-flexoki-tx-3: <<colour nk-flexoki-base-700>>
+nk-flexoki-tx-2: <<colour nk-flexoki-base-700>>
+nk-flexoki-tx-3: <<colour nk-flexoki-base-600>>
+nk-flexoki-tx-3-page: <<colour nk-flexoki-base-700>>
 nk-flexoki-icon: <<colour nk-flexoki-base-500>>
-nk-flexoki-link: <<colour nk-flexoki-cyan-800>>
-nk-flexoki-link-ext: <<colour nk-flexoki-blue-700>>
+nk-flexoki-link: <<colour nk-flexoki-cyan-l42>>
+nk-flexoki-link-ext: <<colour nk-flexoki-blue-l46>>
 nk-flexoki-link-visited: <<colour nk-flexoki-purple-600>>
 nk-flexoki-site-title: <<colour nk-flexoki-magenta-600>>
-nk-flexoki-code: <<colour nk-flexoki-orange-800>>
+nk-flexoki-code: <<colour nk-flexoki-orange-l44>>
 nk-flexoki-danger: <<colour nk-flexoki-red-700>>
 nk-flexoki-info: <<colour nk-flexoki-blue-800>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>
@@ -103,7 +104,7 @@ dropzone-background: <<colour nk-flexoki-green-150>>
 external-link-background-hover: inherit
 external-link-background-visited: inherit
 external-link-background: inherit
-external-link-foreground-hover: inherit
+external-link-foreground-hover: <<colour nk-flexoki-link-ext>>
 external-link-foreground-visited: <<colour nk-flexoki-link-visited>>
 external-link-foreground: <<colour nk-flexoki-link-ext>>
 footnote-target-background: <<colour nk-flexoki-footnote-bg>>
@@ -137,7 +138,7 @@ sidebar-controls-foreground: <<colour nk-flexoki-icon>>
 sidebar-foreground-shadow: transparent
 sidebar-foreground: <<colour nk-flexoki-tx-2>>
 sidebar-muted-foreground-hover: <<colour nk-flexoki-tx>>
-sidebar-muted-foreground: <<colour nk-flexoki-tx-3>>
+sidebar-muted-foreground: <<colour nk-flexoki-tx-3-page>>
 sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: <<colour nk-flexoki-surface>>
 sidebar-tab-border-selected: <<colour tab-border-selected>>

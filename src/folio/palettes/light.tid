@@ -38,7 +38,7 @@ dropzone-background: rgba(47,110,72,0.7)
 external-link-background-hover: inherit
 external-link-background-visited: inherit
 external-link-background: inherit
-external-link-foreground-hover: inherit
+external-link-foreground-hover: <<colour external-link-foreground>>
 external-link-foreground-visited: #5733b8
 external-link-foreground: #184e89
 footnote-target-background: #e3ebf9

@@ -41,20 +41,27 @@ const THEMES = {
 			"foreground|tiddler-info-background": 75, "foreground|dropdown-background": 75, "foreground|modal-footer-background": 75,
 			"foreground|table-header-background": 60, "foreground|table-footer-background": 60, "foreground|dropdown-tab-background": 60,
 			"foreground|notification-background": 60, "foreground|footnote-target-background": 60, "foreground|alert-background": 60,
-			"muted-foreground|background": 60, "muted-foreground|page-background": 60,
+			"muted-foreground|background": 60, "muted-foreground|page-background": 45,
 			"very-muted-foreground|background": 45, "static-alert-foreground|background": 45, "sidebar-muted-foreground|page-background": 45,
 			"tiddler-title-foreground|background": 75, "tiddler-subtitle-foreground|background": 60,
 			"tiddler-link-foreground|background": 75, "external-link-foreground|background": 75, "external-link-foreground-visited|background": 75,
 			"tiddler-controls-foreground|background": 45, "tiddler-controls-foreground-hover|background": 75,
-			"sidebar-foreground|page-background": 60, "sidebar-tiddler-link-foreground|page-background": 60,
+			"sidebar-foreground|page-background": 45, "sidebar-tiddler-link-foreground|page-background": 45,
 			"sidebar-tiddler-link-foreground-hover|page-background": 60, "sidebar-controls-foreground|page-background": 45,
 			"site-title-foreground|page-background": 60,
-			"tab-foreground|tab-background": 60, "tab-foreground-selected|tab-background-selected": 60, "sidebar-tab-foreground|sidebar-tab-background": 60,
+			"tab-foreground|tab-background": 45, "tab-foreground-selected|tab-background-selected": 60, "sidebar-tab-foreground|sidebar-tab-background": 45,
 			"code-foreground|code-background": 75,
-			"message-foreground|message-background": 60, "alert-highlight|alert-background": 60, "alert-muted-foreground|alert-background": 60,
+			"message-foreground|message-background": 60, "alert-highlight|alert-background": 60, "alert-muted-foreground|alert-background": 45,
 			"highlight-foreground|highlight-background": 75, "tag-foreground|tag-background": 60, "download-foreground|download-background": 60,
 			"diff-delete-foreground|diff-delete-background": 60, "diff-insert-foreground|diff-insert-background": 60,
 			"stability-stable|background": 45, "stability-experimental|background": 45, "stability-deprecated|background": 45, "stability-legacy|background": 45,
+		},
+		// Secondary backgrounds (page, tabs, notices): muted text 4.5:1 there instead of 7:1, to keep
+		// the hierarchy of the text (choice of the user, 2026-12-08); its Lc is 45 above.
+		ratios: {
+			"muted-foreground|page-background": 4.5, "sidebar-foreground|page-background": 4.5,
+			"sidebar-tiddler-link-foreground|page-background": 4.5, "tab-foreground|tab-background": 4.5,
+			"sidebar-tab-foreground|sidebar-tab-background": 4.5, "alert-muted-foreground|alert-background": 4.5,
 		},
 		pairs: [
 			["tiddler-border", "background", 0, 15],
@@ -194,7 +201,7 @@ for (const [theme, autoInfo] of Object.entries(THEMES)) {
 		const mode = pal.fields["color-scheme"] === "dark" ? 1 : 0;
 		const level = (lc) => (Array.isArray(lc) ? lc[mode] : lc);
 		const themePairs = autoInfo.apca
-			? pairs.map(([t, b, r, lc]) => [t, b, r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, r, level(lc)]))
+			? pairs.map(([t, b, r, lc]) => [t, b, (autoInfo.ratios || {})[`${t}|${b}`] ?? r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, r, level(lc)]))
 			: pairs;
 		for (const [t, b, minRatio, minLc] of themePairs) {
 			const tv = resolve(pal, fallbacks, t), bv = resolve(pal, fallbacks, b);

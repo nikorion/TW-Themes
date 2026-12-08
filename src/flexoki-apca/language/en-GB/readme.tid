@@ -1,11 +1,11 @@
 title: $:/themes/nikorion/flexoki-apca/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Flexoki-APCA is the Vanilla theme with the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, reworked for contrast. It only adds a page backdrop: a plain background matching the palette, large rounded shapes barely visible and a light grain of brushed steel. The layout, fonts and settings are those of Vanilla.
+Flexoki-APCA is the Vanilla theme with the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, reworked for contrast. It only adds a page backdrop (a plain background matching the palette, large rounded shapes barely visible and a light grain of brushed steel) and link icons: a small icon after each link in the text of a tiddler, a chain for a link to a tiddler, an arrow leaving a box for a link to another site, so that links can be told apart without colour. The layout, fonts and settings are those of Vanilla.
 
 ! Its palettes
 
-* //Flexoki-APCA Light// and //Flexoki-APCA Dark//: the Flexoki colours, with darker or lighter steps of its scales where needed, so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: Lc 90 for body text in the light palette, at least Lc 75 for body text in the dark palette and for links, titles and code, Lc 60 for secondary text. Links stay without underline.
+* //Flexoki-APCA Light// and //Flexoki-APCA Dark//: the Flexoki colours, darker or lighter where needed (muted text takes another step of the Flexoki scales; links and code keep the hue and saturation of their Flexoki accent and only change lightness, so they stay vivid), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: Lc 90 for body text in the light palette, at least Lc 75 for body text in the dark palette and for links, titles and code, Lc 60 for secondary text. Links stay without underline.
 * //Flexoki-APCA Auto//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later).
 
 While Flexoki-APCA is the active theme, //Flexoki-APCA Auto// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick one of these palettes in //Control Panel → Appearance → Palette//.

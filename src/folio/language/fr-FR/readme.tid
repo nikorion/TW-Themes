@@ -29,6 +29,7 @@ Les feuilles ne contiennent aucune couleur en dur : elles lisent la palette. La
 |Blocs colorés |`$:/themes/nikorion/folio/styles/infobox` : classes `info0`, `interro0`, `alert0` |
 |Variables de la palette |`$:/themes/nikorion/folio/styles/properties` : variables CSS des clés optionnelles de Folio, que le cœur n’émet pas |
 |Fond de page |`$:/themes/nikorion/folio/styles/backdrop` : un fond uni assorti à la palette, de grands aplats arrondis à peine visibles et un léger grain d’acier brossé |
+|Icônes de lien |`$:/themes/nikorion/folio/styles/links` : une petite icône après chaque lien du texte d’un tiddler, un maillon pour un lien vers un tiddler, un maillon brisé pour un lien vers un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte pour un lien vers un autre site, pour reconnaitre les liens sans se fier à la couleur ; les liens restent sans soulignement |
 |Réglages Vanilla |polices, tailles, largeur de la barre latérale, titres collants |
 |Surcharges tierces |compteur de notes de Kookma Refnotes, titres de Kookma Tweaks (vidés), couleurs de surlignage de Shiraz Formatter |
 

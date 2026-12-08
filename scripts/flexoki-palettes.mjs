@@ -10,7 +10,10 @@
 //   3. the keys of the Vanilla palette, read by the theme, pointing to a role (or to a base colour
 //      for purely decorative keys).
 // Each text role starts from the Flexoki step and moves towards more contrast, one step at a time,
-// until every pair it belongs to reaches its threshold (WCAG 2 ratio and APCA Lc). The checks of
+// until every pair it belongs to reaches its threshold (WCAG 2 ratio and APCA Lc). Accent roles of
+// text (links, code) do not jump to a darker or lighter step: they keep the hue and chroma of their
+// Flexoki accent and only their OKLCH lightness moves, which keeps them vivid (base colour
+// nk-flexoki-<hue>-l<lightness in %>). The checks of
 // node scripts/palettes.mjs then confirm the result. Do not edit the generated files by hand:
 // change this script and run it again.
 
@@ -41,11 +44,45 @@ const FLEXOKI = {
 	magenta: scale(STEPS, ["#FEE4E5", "#FCCFDA", "#F9B9CF", "#F4A4C2", "#E47DA8", "#CE5D97", "#B74583", "#A02F6F", "#87285E", "#641F46", "#4F1B39", "#39172B", "#24131D"]),
 };
 
+// ---------- OKLCH (Björn Ottosson, "A perceptual color space for image processing", 2020) ----------
+
+const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const delin = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function toOklch(hex) {
+	const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+	const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+	const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+	const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+	const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+	const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+	return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)];
+}
+// sRGB hex of an OKLCH colour, or null if it is outside the sRGB gamut
+function fromOklch(L, C, h) {
+	const A = C * Math.cos(h), B = C * Math.sin(h);
+	const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+	const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+	const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+	const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+	if (rgb.some((v) => v < -1e-4 || v > 1 + 1e-4)) return null;
+	return "#" + rgb.map((v) => Math.round(Math.min(1, Math.max(0, delin(v))) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+// Same hue, chroma at most C (less if the sRGB gamut cannot hold it at lightness L)
+function inGamut(L, C, h) {
+	if (fromOklch(L, C, h)) return fromOklch(L, C, h);
+	let lo = 0, hi = C;
+	for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (fromOklch(L, mid, h)) lo = mid; else hi = mid; }
+	return fromOklch(L, lo, h);
+}
+
 // ---------- Roles ----------
 // [role, hue, light step, dark step, checks]. A check [other role, min ratio, min Lc] makes the
 // role move towards more contrast (darker in light mode, lighter in dark mode) until it passes;
 // the role is the text and the other role the background, unless the check ends with "under".
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
+// Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
+// the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code"]);
 
 const TEXT_BGS = ["bg", "bg-2", "inset", "surface"];
 const ROLES = [
@@ -73,10 +110,16 @@ const ROLES = [
 	// links never underlined. Body text reaches Lc 90 in light mode, where it costs nothing; in
 	// dark mode Lc 90 would need near-white text, against the "soft dark mode" rule, so 75.
 	// A Lc given as [light, dark] differs by mode.
+	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
+	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
+	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 75]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
-	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 7, 60], ["surface", 7, 60], ["alert-bg", 7, 60]]],
-	["tx-3", "base", "600", "500", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
+	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
+	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
+	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
+	// relaxed; on the page background of the light palette, step 600 misses it (4.47:1), hence a role.
+	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
 	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
 	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60]]],
 	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
@@ -106,7 +149,7 @@ const KEYS = {
 	"dropdown-background": "bg", "dropdown-border": "ui-2", "dropdown-tab-background-selected": "bg", "dropdown-tab-background": "surface",
 	"dropzone-background": "green-L150-D850",
 	"external-link-background-hover": "inherit", "external-link-background-visited": "inherit", "external-link-background": "inherit",
-	"external-link-foreground-hover": "inherit", "external-link-foreground-visited": "link-visited", "external-link-foreground": "link-ext",
+	"external-link-foreground-hover": "link-ext", "external-link-foreground-visited": "link-visited", "external-link-foreground": "link-ext",
 	"footnote-target-background": "footnote-bg", "foreground": "tx",
 	"highlight-background": "highlight-bg", "highlight-foreground": "title",
 	"message-background": "message-bg", "message-border": "blue-L150-D800", "message-foreground": "info",
@@ -116,7 +159,7 @@ const KEYS = {
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
 	"selection-background": "selection-bg", "selection-foreground": "tx", "select-tag-background": "", "select-tag-foreground": "",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
-	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3",
+	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3-page",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
 	"sidebar-tab-divider": "ui", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",
 	"sidebar-tiddler-link-foreground-hover": "link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
@@ -149,17 +192,31 @@ const KEYS = {
 
 function build(mode) {
 	const dark = mode === "dark";
-	const roles = new Map(); // role → { hue, step }
-	const hex = (r) => FLEXOKI[roles.get(r).hue][roles.get(r).step];
+	const roles = new Map(); // role → { hue, step }; step "l<n>" = OKLCH tone, colour in tones
+	const tones = new Map(); // "hue-l<n>" → hex
+	const colour = (hue, step) => tones.get(`${hue}-${step}`) ?? FLEXOKI[hue][step];
+	const hex = (r) => colour(roles.get(r).hue, roles.get(r).step);
 	for (const [name, hue, lightStep, darkStep, checks = []] of ROLES) {
 		const steps = hue === "base" ? BASE_STEPS : STEPS;
 		let i = steps.indexOf(dark ? darkStep : lightStep);
-		const passes = () => checks.every(([other, min, lc, under]) => {
-			const me = parse(FLEXOKI[hue][steps[i]]), o = parse(hex(other));
+		const passes = (c) => checks.every(([other, min, lc, under]) => {
+			const me = parse(c), o = parse(hex(other));
 			const [t, b] = under ? [o, me] : [me, o];
 			return ratio(t, b) >= min && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
 		});
-		while (!passes()) {
+		if (OKLCH.has(name) && !passes(FLEXOKI[hue][steps[i]])) {
+			const [L0, C, h] = toOklch(FLEXOKI[hue][steps[i]]);
+			let L = L0, c;
+			while (!passes(c = inGamut(L, C, h))) {
+				L += dark ? 0.002 : -0.002;
+				if (L <= 0 || L >= 1) throw new Error(`${mode}: no OKLCH lightness of ${hue} passes for role ${name}`);
+			}
+			const step = `l${Math.round(toOklch(c)[0] * 100)}`;
+			tones.set(`${hue}-${step}`, c);
+			roles.set(name, { hue, step });
+			continue;
+		}
+		while (!passes(FLEXOKI[hue][steps[i]])) {
 			i += dark ? -1 : 1;
 			if (i < 0 || i >= steps.length) throw new Error(`${mode}: no step of ${hue} passes for role ${name}`);
 		}
@@ -178,7 +235,7 @@ function build(mode) {
 		if (direct(v)) return `<<colour nk-flexoki-${direct(v)}>>`;
 		return v;
 	};
-	const order = (k) => { const [h, s] = k.split("-"); return Object.keys(FLEXOKI).indexOf(h) * 100 + (h === "base" ? BASE_STEPS : STEPS).indexOf(s); };
+	const order = (k) => { const [h, s] = k.split("-"); const i = (h === "base" ? BASE_STEPS : STEPS).indexOf(s); return Object.keys(FLEXOKI).indexOf(h) * 100 + (i < 0 ? 50 : i); };
 	const name = dark ? "Flexoki-APCA Dark" : "Flexoki-APCA Light";
 	return [
 		`title: ${prefix}${mode}`,
@@ -188,7 +245,7 @@ function build(mode) {
 		"type: application/x-tiddler-dictionary",
 		`color-scheme: ${mode}`,
 		"",
-		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${FLEXOKI[h][s]}`; }),
+		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: <<colour nk-flexoki-${hue}-${step}>>`),
 		"",

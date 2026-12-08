@@ -361,7 +361,7 @@ Une bonne part de ces échecs vient de l’adaptation de TiddlyWiki, pas de Flex
 - les icônes de commande utilisent `ui-3`, une couleur de bordure (1,6:1) ;
 - les liens externes du mode clair utilisent le bleu 400, alors que Flexoki réserve le palier 600 au texte en mode clair. Le bleu 600 donne 6,4:1 sur le papier.
 
-Flexoki lui-même n’atteint pas non plus AAA partout : son texte atténué `tx-2` est à 5,0:1 et son cyan 600, choisi pour les liens, à 4,4:1. \g<1>
+Flexoki lui-même n’atteint pas non plus AAA partout : son texte atténué `tx-2` est à 5,0:1 et son cyan 600, choisi pour les liens, à 4,4:1. Les palettes du thème Flexoki-APCA, plus bas, relèvent ces valeurs.
 
 Le calcul dans Oklab ne garantit pas non plus le contraste. Il sert à l’harmonie : des paliers régulièrement espacés et des teintes de même clarté apparente au même palier. Le contraste, lui, dépend des 2 couleurs qu’on met l’une sur l’autre : c’est le choix du palier pour chaque usage qui le règle. Flexoki a choisi les paliers 400 et 600 pour l’équilibre visuel des teintes, et ces paliers se trouvent sous le seuil AAA sur son papier. Flexoki est donc un modèle de **structure**, pas de **valeurs** : une palette de ce dépôt peut reprendre son organisation en 3 couches, en choisissant et en mesurant ses propres couleurs.
 
@@ -371,23 +371,28 @@ Le thème Flexoki-APCA du dépôt est le thème Vanilla avec 3 palettes et le fo
 
 Flexoki-APCA Light et Flexoki-APCA Dark mettent en pratique les sections précédentes. Elles reprennent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
 
-- les couleurs de base : les paliers de Flexoki réellement utilisés, par exemple `nk-flexoki-cyan-800` ;
+- les couleurs de base : les paliers de Flexoki réellement utilisés, par exemple `nk-flexoki-base-900`, et les tons recalés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
 - les rôles : `nk-flexoki-tx` (texte), `nk-flexoki-tx-2` (texte atténué), `nk-flexoki-link`, `nk-flexoki-bg` (fond des tiddlers), `nk-flexoki-bg-2` (fond de la page)… ;
 - les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
 
 Elles sont produites par le script `scripts/flexoki-palettes.mjs` (commande `pnpm flexoki`). Pour chaque rôle de texte, il part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil : 7:1 pour le texte (4,5:1 pour le texte très atténué, 3:1 pour les icônes), et le niveau APCA du rôle. Ces niveaux suivent la grille d’APCA par usage : Lc 90 conseillé et 75 au moins pour le texte courant, 60 pour le reste du texte de contenu, 45 pour le texte très atténué et les icônes, 15 pour les bordures. Les liens, les titres et le code restent à Lc 75 au moins dans les deux modes, sans soulignement des liens. Le texte courant atteint Lc 90 en clair, où cela ne coûte rien ; en sombre, Lc 90 demanderait un texte presque blanc, contraire à la règle du sombre doux, donc il s’arrête à 75. Les vérifications de `pnpm palettes` contrôlent les mêmes niveaux, et passent toutes.
 
+Les accents de texte (lien interne, lien externe, lien visité, code) ne changent pas de palier. Les paliers plus foncés ou plus clairs de Flexoki sont aussi plus gris : avec eux, les liens et le code perdaient la vivacité des accents de Flexoki. Ces rôles gardent donc la teinte et la saturation (chroma) de leur accent Flexoki, et seule leur clarté bouge, du minimum nécessaire pour atteindre les mêmes seuils. Le calcul se fait en OKLCH, une forme d’Oklab. Le nom de la couleur de base porte cette clarté en pourcentage : `nk-flexoki-cyan-l42` est le cyan de Flexoki à 42 % de clarté. En clair, le chroma du lien interne passe ainsi de 0,058 (cyan 800) à 0,074, celui du code de 0,101 (orange 800) à 0,127 ; en sombre, celui du lien externe de 0,029 (bleu 100) à 0,079. Le code en sombre n’y gagne rien : à cette clarté, l’orange de Flexoki sort de l’espace des couleurs de l’écran (sRGB), et son chroma est limité à ce que l’écran peut afficher.
+
 | Rôle | Flexoki | Light | Dark |
 |---|---|---|---|
 | texte | noir / 200 | base 900 | base 150 |
-| texte atténué | 600 / 500 | base 800 | base 200 |
-| lien interne | cyan 600 / 400 | cyan 800 | cyan 150 |
-| lien externe | bleu 600 / 400 | bleu 700 | bleu 100 |
-| code en ligne | orange 600 / 400 | orange 800 | orange 150 |
+| texte atténué | 600 / 500 | base 700 | base 300 |
+| lien interne | cyan 600 / 400 | cyan, clarté 42 % | cyan, clarté 84 % |
+| lien externe | bleu 600 / 400 | bleu, clarté 46 % | bleu, clarté 85 % |
+| lien visité | violet 600 / 400 | violet 600 | violet, clarté 85 % |
+| code en ligne | orange 600 / 400 | orange, clarté 44 % | orange, clarté 85 % |
 | texte d’alerte | rouge 600 / 400 | rouge 700 | rouge 150 |
 | titre du wiki | magenta 600 / 400 | magenta 600 | magenta 200 |
 
-Les choix des fonds suivent les notes visuelles de Folio : en clair, des tiddlers couleur papier sur une page un peu plus grise ; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre monte au palier 150, gris clair chaud : le palier 200 n’atteint que Lc 74,5 sur le fond des tiddlers. Il reste loin du papier. Le texte atténué sombre monte au palier 200, faute de quoi il manquerait Lc 60 sur les onglets : en sombre, il se distingue donc peu du texte courant.
+Les choix des fonds suivent les notes visuelles de Folio : en clair, des tiddlers couleur papier sur une page un peu plus grise ; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre monte au palier 150, gris clair chaud : le palier 200 n’atteint que Lc 74,5 sur le fond des tiddlers. Il reste loin du papier.
+
+Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45, au lieu de 7:1 et Lc 60 sur le fond des tiddlers. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant (palier 800 contre 900 en clair, 200 contre 150 en sombre) et effaçait la hiérarchie du texte. Avec cet assouplissement, les 3 niveaux restent distincts : 900, 700 et 600 en clair, 150, 300 et 400 en sombre. Le texte très atténué de la barre latérale a son propre rôle : sur le fond de page clair, le palier 600 donne 4,47:1, sous le minimum de 4,5:1 que tout texte doit atteindre, donc il passe à 700.
 
 ## Les variables qui ne sont pas des couleurs
 
@@ -440,6 +445,7 @@ Une variable CSS ne peut pas servir dans une requête média (`@media`) : `--tp
 - **clé** : le nom d’une couleur dans une palette, comme `tag-background`. Les feuilles de style demandent une couleur par sa clé.
 - **jetons de design** : une valeur de base nommée (couleur, taille, espacement) qu’une interface réutilise partout.
 - **Oklab** : une façon de décrire les couleurs dont les écarts suivent ceux que perçoit l’œil, utile pour bâtir des gammes régulières.
+- **OKLCH** : la forme d’Oklab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, *hue* en anglais) ; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation.
 - **palette** : un ensemble de couleurs nommées, choisi à part du thème. On peut changer de palette sans changer de thème.
 - **repli** : la valeur utilisée quand la valeur voulue manque.
 - **variable CSS** : une valeur nommée, écrite `--nom`, qu’une feuille de style relit ailleurs par `var(--nom)`.
