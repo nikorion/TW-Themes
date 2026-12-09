@@ -14,33 +14,40 @@ nk-flexoki-base-300: #B7B5AC
 nk-flexoki-base-500: #878580
 nk-flexoki-base-600: #6F6E69
 nk-flexoki-base-700: #575653
+nk-flexoki-base-800: #403E3C
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l46: #585753
 nk-flexoki-red-100: #FFCABB
 nk-flexoki-red-700: #942822
+nk-flexoki-red-l45: #9D1C19
 nk-flexoki-orange-l44: #8A3600
 nk-flexoki-yellow-50: #FAEEC6
 nk-flexoki-yellow-100: #F6E2A0
 nk-flexoki-yellow-150: #F1D67E
 nk-flexoki-yellow-200: #ECCB60
 nk-flexoki-yellow-600: #AD8301
+nk-flexoki-yellow-l43: #664C00
 nk-flexoki-green-100: #DDE2B2
 nk-flexoki-green-150: #CDD597
 nk-flexoki-green-200: #BEC97E
 nk-flexoki-green-600: #66800B
 nk-flexoki-green-700: #536907
+nk-flexoki-green-l43: #445700
 nk-flexoki-cyan-l42: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-700: #1A4F8C
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-l46: #18579E
+nk-flexoki-blue-l43: #0F5097
 nk-flexoki-purple-500: #735EB5
 nk-flexoki-purple-600: #5E409D
+nk-flexoki-purple-l45: #5C3E9B
 nk-flexoki-magenta-600: #A02F6F
 nk-flexoki-magenta-850: #4F1B39
+nk-flexoki-magenta-l45: #922063
 
 nk-flexoki-bg: <<colour nk-flexoki-base-paper>>
 nk-flexoki-bg-2: <<colour nk-flexoki-base-50>>
@@ -78,6 +85,16 @@ nk-flexoki-site-metal-lo: <<colour nk-flexoki-magenta-850>>
 nk-flexoki-site-metal-hi: <<colour nk-flexoki-magenta-600>>
 nk-flexoki-site-metal-tint: <<colour nk-flexoki-purple-500>>
 nk-flexoki-code: <<colour nk-flexoki-orange-l44>>
+nk-flexoki-hl-comment: <<colour nk-flexoki-base-800>>
+nk-flexoki-hl-punct: <<colour nk-flexoki-base-800>>
+nk-flexoki-hl-keyword: <<colour nk-flexoki-green-l43>>
+nk-flexoki-hl-string: <<colour nk-flexoki-cyan-l42>>
+nk-flexoki-hl-number: <<colour nk-flexoki-purple-l45>>
+nk-flexoki-hl-function: <<colour nk-flexoki-orange-l44>>
+nk-flexoki-hl-constant: <<colour nk-flexoki-yellow-l43>>
+nk-flexoki-hl-variable: <<colour nk-flexoki-blue-l43>>
+nk-flexoki-hl-invalid: <<colour nk-flexoki-red-l45>>
+nk-flexoki-hl-feature: <<colour nk-flexoki-magenta-l45>>
 nk-flexoki-danger: <<colour nk-flexoki-red-700>>
 nk-flexoki-info: <<colour nk-flexoki-blue-800>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>

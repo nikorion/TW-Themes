@@ -1,0 +1,69 @@
+created: 20261209140000000
+creator: nikorion
+modified: 20261209140000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/editor
+type: text/css
+
+/* The tiddler editor. Every selector starts with "html": the stylesheet of Vanilla comes after the
+   theme's and wins at equal specificity. Colours are Vanilla keys only, whose contrasts are checked
+   by pnpm palettes: tiddler-controls-foreground (icons, 3:1), tiddler-controls-foreground-hover
+   (7:1), tab-background (surface), primary (3:1 on the tiddler). */
+
+/* Toolbar of the text editor. Vanilla draws each button as a grey pill with a light icon: 2.1:1 in
+   the dark palette, under the 3:1 of WCAG 1.4.11, and thirty pills make a heavy block. Here the
+   icons stand on the tiddler, in the colour of the tiddler controls; a soft surface appears on
+   hover; a button that is on (preview shown…) is filled with the primary colour. Targets of
+   32 x 32 px at least, 24 px wide for the narrow arrows next to a button (WCAG 2.5.8). */
+html .tc-editor-toolbar button {
+	min-width: 32px;
+	min-height: 32px;
+	padding: 4px;
+	margin: 1px 0 1px 2px;
+	border-radius: 4px;
+	background-color: transparent;
+	color: var(--tpc-tiddler-controls-foreground);
+	fill: var(--tpc-tiddler-controls-foreground);
+	transition: background-color 0.15s ease-out, color 0.15s ease-out, fill 0.15s ease-out;
+}
+html .tc-editor-toolbar button.tc-text-editor-toolbar-item-adjunct {
+	min-width: 24px;
+	width: auto;
+	margin-left: 0;
+}
+html .tc-editor-toolbar button.tc-text-editor-toolbar-item-start-group {
+	margin-left: 10px;
+}
+html .tc-editor-toolbar button:hover {
+	background-color: var(--tpc-tab-background);
+	color: var(--tpc-tiddler-controls-foreground-hover);
+	fill: var(--tpc-tiddler-controls-foreground-hover);
+	transition-duration: 0.2s;
+}
+html .tc-editor-toolbar button.tc-selected,
+html .tc-editor-toolbar button.tc-selected:hover {
+	background-color: var(--tpc-primary);
+	color: var(--tpc-background);
+	fill: var(--tpc-background);
+}
+
+/* Text editor of the core (without CodeMirror). The framed engine copies the computed styles of a
+   hidden textarea onto the textarea of its iframe, so these rules reach it; Vanilla gives 1.3 line
+   height and 3px of padding, tight next to the body text. */
+html .tc-tiddler-frame textarea.tc-edit-texteditor {
+	padding: 8px 10px;
+	line-height: 1.6;
+}
+/* No focus outline is possible on that editor from a stylesheet (checked 2026-12-09 in Chromium and
+   Firefox): the copied styles are those of an unfocused textarea, no stylesheet reaches the iframe,
+   and while its textarea has the focus the iframe matches neither :focus nor :focus-within in the
+   page. Only a change of the framed engine of the core (core/modules/editor/engines/framed.js)
+   could show it. */
+
+/* Tags in edit mode: no frame around the tag pills and the field to add one (choice of the user,
+   2026-12-09, a line that only clutters); the field keeps its own border. */
+html .tc-edit-tags {
+	border: none;
+	padding: 4px 0;
+}

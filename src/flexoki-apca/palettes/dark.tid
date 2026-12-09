@@ -8,6 +8,8 @@ color-scheme: dark
 nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-150: #DAD8CE
+nk-flexoki-base-200: #CECDC3
+nk-flexoki-base-300: #B7B5AC
 nk-flexoki-base-400: #9F9D96
 nk-flexoki-base-600: #6F6E69
 nk-flexoki-base-850: #343331
@@ -18,6 +20,7 @@ nk-flexoki-base-l77: #B7B5B0
 nk-flexoki-red-150: #FDB2A2
 nk-flexoki-red-300: #E8705F
 nk-flexoki-red-900: #3E1715
+nk-flexoki-red-l85: #FFBBB1
 nk-flexoki-orange-300: #EC8B49
 nk-flexoki-orange-l85: #FFBD99
 nk-flexoki-yellow-300: #DFB431
@@ -26,25 +29,31 @@ nk-flexoki-yellow-700: #8E6B01
 nk-flexoki-yellow-850: #503D02
 nk-flexoki-yellow-900: #3A2D04
 nk-flexoki-yellow-950: #241E08
+nk-flexoki-yellow-l85: #F5C64B
 nk-flexoki-green-200: #BEC97E
 nk-flexoki-green-300: #A0AF54
 nk-flexoki-green-700: #536907
 nk-flexoki-green-850: #313D07
 nk-flexoki-green-900: #252D09
+nk-flexoki-green-l84: #C0D575
 nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-l84: #76E0D5
+nk-flexoki-cyan-l83: #73DDD2
 nk-flexoki-blue-100: #C6DDE8
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l85: #A5D4FF
+nk-flexoki-blue-l84: #9FD1FF
 nk-flexoki-purple-200: #C4B9E0
 nk-flexoki-purple-300: #A699D0
 nk-flexoki-purple-l86: #D0C9FF
+nk-flexoki-purple-l85: #CDC5FF
 nk-flexoki-magenta-100: #FCCFDA
 nk-flexoki-magenta-300: #E47DA8
 nk-flexoki-magenta-l78: #FF8CC4
+nk-flexoki-magenta-l86: #FFB7D7
 
 nk-flexoki-bg: <<colour nk-flexoki-base-950>>
 nk-flexoki-bg-2: <<colour nk-flexoki-base-black>>
@@ -82,6 +91,16 @@ nk-flexoki-site-metal-lo: <<colour nk-flexoki-magenta-l78>>
 nk-flexoki-site-metal-hi: <<colour nk-flexoki-magenta-100>>
 nk-flexoki-site-metal-tint: <<colour nk-flexoki-purple-200>>
 nk-flexoki-code: <<colour nk-flexoki-orange-l85>>
+nk-flexoki-hl-comment: <<colour nk-flexoki-base-300>>
+nk-flexoki-hl-punct: <<colour nk-flexoki-base-200>>
+nk-flexoki-hl-keyword: <<colour nk-flexoki-green-l84>>
+nk-flexoki-hl-string: <<colour nk-flexoki-cyan-l83>>
+nk-flexoki-hl-number: <<colour nk-flexoki-purple-l85>>
+nk-flexoki-hl-function: <<colour nk-flexoki-orange-l85>>
+nk-flexoki-hl-constant: <<colour nk-flexoki-yellow-l85>>
+nk-flexoki-hl-variable: <<colour nk-flexoki-blue-l84>>
+nk-flexoki-hl-invalid: <<colour nk-flexoki-red-l85>>
+nk-flexoki-hl-feature: <<colour nk-flexoki-magenta-l86>>
 nk-flexoki-danger: <<colour nk-flexoki-red-150>>
 nk-flexoki-info: <<colour nk-flexoki-blue-200>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-400>>

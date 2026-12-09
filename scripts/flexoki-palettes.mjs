@@ -96,7 +96,8 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "site-metal-lo", "tx-2"]);
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "site-metal-lo", "tx-2",
+	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
@@ -173,6 +174,21 @@ const ROLES = [
 	["site-metal-hi", "magenta", "400", "100", [["bg-2", 4.5, 60]]],
 	["site-metal-tint", "purple", "400", "200", [["bg-2", 4.5, 60]]],
 	["code", "orange", "600", "400", [["inset", 7, 75]]],
+	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
+	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in
+	// light mode and 400 in dark mode; kinds it does not list follow the VS Code theme of the author
+	// (kepano/flexoki, vscode/). Code is held to the rule of the user, 7:1 and Lc 75 on the code
+	// background; comments, secondary text there, 7:1 and Lc 60 (Flexoki: very muted, tx-3).
+	["hl-comment", "base", "300", "700", [["inset", 7, 60]]],
+	["hl-punct", "base", "600", "500", [["inset", 7, 75]]], // punctuation, operators (tx-2)
+	["hl-keyword", "green", "600", "400", [["inset", 7, 75]]],
+	["hl-string", "cyan", "600", "400", [["inset", 7, 75]]],
+	["hl-number", "purple", "600", "400", [["inset", 7, 75]]],
+	["hl-function", "orange", "600", "400", [["inset", 7, 75]]], // functions, classes
+	["hl-constant", "yellow", "600", "400", [["inset", 7, 75]]], // constants, literals, types
+	["hl-variable", "blue", "600", "400", [["inset", 7, 75]]], // variables, attributes, tags
+	["hl-invalid", "red", "600", "400", [["inset", 7, 75]]], // invalid, imports, deletions
+	["hl-feature", "magenta", "600", "400", [["inset", 7, 75]]], // language features, meta, built-ins
 	["danger", "red", "600", "400", [["alert-bg", 7, 60], ["bg", 3, 45]]],
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
 	["warning", "yellow", "600", "400", [["bg", 3, 45]]],

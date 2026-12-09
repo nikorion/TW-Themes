@@ -67,6 +67,10 @@ const THEMES = {
 			["tiddler-border", "background", 0, 15],
 			["table-border", "background", 0, 15],
 			["blockquote-bar", "background", 0, 15],
+			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
+			["nk-flexoki-hl-comment", "pre-background", 7, 60],
+			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
+				.map((k) => [`nk-flexoki-hl-${k}`, "pre-background", 7, 75]),
 		],
 	},
 };
