@@ -49,5 +49,14 @@ type: text/css
 			background-clip: text;
 			-webkit-text-fill-color: transparent;
 		}
+		/* Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
+		   2026-12-09; not reproduced headless): there the bands stay with their title. */
+		@supports (-moz-appearance: none) {
+			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
+			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *),
+			html body.tc-body .tc-site-title {
+				background-attachment: scroll;
+			}
+		}
 	}
 }
