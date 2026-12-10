@@ -90,11 +90,20 @@ const body = `/* Page backdrop: plain page background under a grain of worn brus
 :root {
 	--nk-grain: url("data:image/svg+xml,${uri}");
 }
+/* The grain is painted on its own layer, fixed behind the page, not as a fixed background of the
+   body: that one was repainted at every scroll step (flicker on fast scroll, 2026-12-10), a layer is
+   painted once and then only composited. */
 html body.tc-body {
-	background:
-		var(--nk-grain) center / cover no-repeat,
-		var(--tpc-page-background);
-	background-attachment: fixed;
+	background: var(--tpc-page-background);
+}
+html body.tc-body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: var(--nk-grain) center / cover no-repeat;
+	will-change: transform;
 }
 `;
 

@@ -38,12 +38,12 @@ html body.tc-body .tc-tiddler-frame {
 /* Holographic sparkles: tiny glints on the tiddlers that twinkle and change colour while the story
    scrolls (silver on 2026-12-08, holographic the same day, choices of the user). A pseudo-element
    behind the text paints soft spots fixed to the window, tinted by bands of the Flexoki accents
-   (keys nk-flexoki-holo-1…8) also fixed to the window, and masked by sparse dots of one pixel that
-   move with the tiddler (a mask follows its element, it cannot be fixed): a dot only lights up while
+   (keys nk-flexoki-holo-1…8) also fixed to the window, shown through sparse dots of one pixel that
+   move with the tiddler: a dot only lights up while
    it crosses a spot, and takes the colour of the band under it, so the glints come, go and shift
-   hue as the tiddlers move. The bands multiply the spots laid on black: black where there is no
-   spot, which the blend mode difference leaves unchanged, so the tiddler keeps its colour (the
-   black only shows through the one-pixel dots). Difference shows |paper - band|: the dark palette
+   hue as the tiddlers move. Painted from the bottom up: black, white dots, then black everywhere but in the spots, and the
+   bands multiplied over the whole. Black wherever there is no dot or no spot, which the blend mode difference leaves unchanged, so the tiddler keeps its colour. The
+   dots were a CSS mask until 2026-12-10: Gecko painted it too slowly, tearing on fast scroll. Difference shows |paper - band|: the dark palette
    gives the accents themselves, the light one their complements to the paper, so a glint shows the
    accent in both modes. On the light paper, one-pixel glints showed no colour: the light palette makes
    the dots 1.7 times larger (key nk-flexoki-sparkle-size) and adds a second, denser layer of the same
@@ -51,7 +51,7 @@ html body.tc-body .tc-tiddler-frame {
 :root {
 	--nk-sparkle-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 24 0 0 0 -17.85'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
 	--nk-sparkle-dots-more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 24 0 0 0 -17.4'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
-	--nk-sparkle-spots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 14 0 0 0 -8.4'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23s)'/%3E%3C/svg%3E");
+	--nk-sparkle-spots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 0 0 0 9.4'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23s)'/%3E%3C/svg%3E");
 }
 html body.tc-body .tc-tiddler-frame {
 	isolation: isolate;
@@ -74,13 +74,9 @@ html body.tc-body .tc-tiddler-frame::before {
 			var(--tpc-nk-flexoki-holo-8, white) 490px,
 			var(--tpc-nk-flexoki-holo-1, white) 560px) fixed,
 		var(--nk-sparkle-spots) 0 0 / 400px 400px repeat fixed,
+		var(--nk-sparkle-dots) 0 0 / var(--tpc-nk-flexoki-sparkle-size, 240px) var(--tpc-nk-flexoki-sparkle-size, 240px) repeat,
+		var(--nk-sparkle-dots-more) 0 0 / var(--tpc-nk-flexoki-sparkle-extra, 0px) var(--tpc-nk-flexoki-sparkle-extra, 0px) repeat,
 		linear-gradient(black, black);
-	background-blend-mode: multiply, normal, normal;
-	-webkit-mask:
-		var(--nk-sparkle-dots) 0 0 / var(--tpc-nk-flexoki-sparkle-size, 240px) var(--tpc-nk-flexoki-sparkle-size, 240px) repeat,
-		var(--nk-sparkle-dots-more) 0 0 / var(--tpc-nk-flexoki-sparkle-extra, 0px) var(--tpc-nk-flexoki-sparkle-extra, 0px) repeat;
-	mask:
-		var(--nk-sparkle-dots) 0 0 / var(--tpc-nk-flexoki-sparkle-size, 240px) var(--tpc-nk-flexoki-sparkle-size, 240px) repeat,
-		var(--nk-sparkle-dots-more) 0 0 / var(--tpc-nk-flexoki-sparkle-extra, 0px) var(--tpc-nk-flexoki-sparkle-extra, 0px) repeat;
+	background-blend-mode: multiply, normal, normal, normal, normal;
 	mix-blend-mode: difference;
 }
