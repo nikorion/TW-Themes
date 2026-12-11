@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261211000000000
+modified: 20261211120000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -22,9 +22,15 @@ type: text/css
    Still band, laid across the middle of the heading, when the system asks for less motion and in a
    browser without view timelines (Firefox before 162).
 
-   The site title keeps its magenta paint (choices of the user, 2026-12-08): bands of
-   nk-flexoki-site-metal-lo, -hi, -tint around nk-flexoki-site-title (Lc 60, 4.5:1), fixed to the
-   window. */
+   Iridescent titanium on the site title (choice of the user, 2026-12-11, replacing the magenta of
+   2026-12-08): broad bands of the rainbow, nk-flexoki-site-iris-1…6, at 115 degrees, repeating every
+   360 px and fixed to the window, held like the site title (4.5:1, Lc 60); and the same swept band
+   as the headings, nk-flexoki-site-iris-flash. The title does not move up the window as a heading
+   does (on a wide window the sidebar is fixed; a view timeline would take the sidebar as its
+   scroller and stay still), so the band follows the scrolling of the page instead: a scroll
+   timeline, crossing the title as the story goes from top to bottom. On a narrow window the title
+   is at the top of the page and soon scrolled away: there, as without scroll timelines or with less
+   motion, the band stays still across its middle. */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
 	@media not (forced-colors: active) {
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
@@ -73,20 +79,32 @@ type: text/css
 			}
 		}
 		html body.tc-body .tc-site-title {
-			background: repeating-linear-gradient(115deg,
-				var(--tpc-nk-flexoki-site-title, currentColor) 0,
-				var(--tpc-nk-flexoki-site-metal-lo, currentColor) 60px,
-				var(--tpc-nk-flexoki-site-metal-hi, currentColor) 92px,
-				var(--tpc-nk-flexoki-site-metal-hi, currentColor) 98px,
-				var(--tpc-nk-flexoki-site-metal-lo, currentColor) 112px,
-				var(--tpc-nk-flexoki-site-title, currentColor) 170px,
-				var(--tpc-nk-flexoki-site-metal-tint, currentColor) 230px,
-				var(--tpc-nk-flexoki-site-title, currentColor) 280px,
-				var(--tpc-nk-flexoki-site-metal-lo, currentColor) 330px,
-				var(--tpc-nk-flexoki-site-title, currentColor) 360px) fixed;
+			background-image:
+				linear-gradient(105deg, transparent 42%, var(--tpc-nk-flexoki-site-iris-flash, transparent) 48%, var(--tpc-nk-flexoki-site-iris-flash, transparent) 52%, transparent 58%),
+				repeating-linear-gradient(115deg,
+					var(--tpc-nk-flexoki-site-iris-1, currentColor) 0,
+					var(--tpc-nk-flexoki-site-iris-2, currentColor) 60px,
+					var(--tpc-nk-flexoki-site-iris-3, currentColor) 120px,
+					var(--tpc-nk-flexoki-site-iris-4, currentColor) 180px,
+					var(--tpc-nk-flexoki-site-iris-5, currentColor) 240px,
+					var(--tpc-nk-flexoki-site-iris-6, currentColor) 300px,
+					var(--tpc-nk-flexoki-site-iris-1, currentColor) 360px);
+			background-size: 300% 100%, auto;
+			background-repeat: no-repeat, repeat;
+			background-attachment: scroll, fixed;
+			background-position: 50% 0, 0 0;
 			-webkit-background-clip: text;
 			background-clip: text;
 			-webkit-text-fill-color: transparent;
+		}
+		/* From the breakpoint of Vanilla (metrics/sidebarbreakpoint, 960px), where its sidebar is fixed */
+		@supports (animation-timeline: scroll(root)) {
+			@media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+				html body.tc-body .tc-site-title {
+					animation: nk-flexoki-chrome-sweep linear both;
+					animation-timeline: scroll(root);
+				}
+			}
 		}
 		/* Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
 		   2026-12-09; not reproduced headless): there the bands stay with their heading. */
@@ -96,7 +114,7 @@ type: text/css
 				background-attachment: scroll, scroll;
 			}
 			html body.tc-body .tc-site-title {
-				background-attachment: scroll;
+				background-attachment: scroll, scroll;
 			}
 		}
 	}

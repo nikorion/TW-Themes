@@ -50,7 +50,9 @@ const base =
 // of the streaks on a dark page (2026-12-08: raised from 0.15 to 0.45, too faint in dark mode, then
 // lowered to 0.34 with BASE_LIGHT, the whole grain a little too present in dark mode). DARK sets the
 // black ones, so the strength on a light page (raised from 0.5 to 1.1 on 2026-12-09: too faint there).
-const DARK = 1.1, LIGHT = 0.34;
+// Both lowered by a fifth on 2026-12-11 (1.1 → 0.88, 0.34 → 0.27; the user: streaks a little too
+// visible in both modes); the grain and the glints are left as they were.
+const DARK = 0.88, LIGHT = 0.27;
 // Glints: a few streaks with more shine (choice of 2026-12-08: about 0.1% of the page). They are the
 // lowest values of each family's noise, where its white streaks already are, drawn in white with a
 // steep alpha and outside the patches too. GLINT_BELOW sets how many there are: the share of the

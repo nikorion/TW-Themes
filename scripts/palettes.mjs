@@ -79,6 +79,12 @@ const THEMES = {
 				[`nk-flexoki-chrome-title-${k}`, "background", [7, 4.5], 45],
 				[`nk-flexoki-chrome-${k}`, "background", [7, 4.5], 60],
 			]),
+			// Iridescent titanium of the site title (styles/metal.tid): 4.5:1 and Lc 60, like the site
+			// title, on the page where it stands and on the tiddler
+			...["1", "2", "3", "4", "5", "6", "flash"].flatMap((k) => [
+				[`nk-flexoki-site-iris-${k}`, "page-background", 4.5, 60],
+				[`nk-flexoki-site-iris-${k}`, "background", 4.5, 60],
+			]),
 		],
 	},
 };

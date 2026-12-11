@@ -96,7 +96,7 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "site-metal-lo", "tx-2",
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
@@ -159,12 +159,7 @@ const ROLES = [
 	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60]]],
 	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75]]],
-	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]],
-	// Metallic paint of the site title (choices of the user, 2026-12-08, both modes): magenta tones
-	// around the site title, with a purple tint, each checked like the site title.
-	["site-metal-lo", "magenta", "850", "400", [["bg-2", 4.5, 60]]],
-	["site-metal-hi", "magenta", "400", "100", [["bg-2", 4.5, 60]]],
-	["site-metal-tint", "purple", "400", "200", [["bg-2", 4.5, 60]]],
+	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]], // plain site title: no clipped text, other palettes
 	["code", "orange", "600", "400", [["inset", 7, 75]]],
 	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
 	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in
@@ -222,6 +217,34 @@ function chrome(mode, bgs, minLc) {
 		lo: col(light ? L - 0.24 : L), // the horizon
 		ground: col(light ? L - 0.04 : Math.max(L + 0.06, 0.86), CHROME.tc, CHROME.th),
 		flash: light ? col(L, CHROME.c * 0.6) : "#FFFDF5", // the swept band
+	};
+}
+
+// ---------- Iridescent titanium of the site title ----------
+// Metallic paint of the site title (choice of the user, 2026-12-11, replacing the magenta of
+// 2026-12-08): anodised titanium, broad bands of the rainbow at the OKLCH hues below, after the
+// function paint of the board C:\transit\TW-Themes\titres-metal.html, plus the same swept band as
+// the headings. Held to the rule of the site title, 4.5:1 and Lc 60 in both modes, on the page
+// where it stands and, like the headings, on the tiddler, its mix with the page and the glazed
+// paper. Written as nk-flexoki-site-iris-1…6 and nk-flexoki-site-iris-flash.
+const IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.1, ratio: 4.5, lc: 60 };
+function iris(mode, bgs) {
+	const light = mode === "light";
+	const rad = (d) => (d * Math.PI) / 180;
+	// lightness where the first hue reaches the ratio on the page, then a little past it, as on the board
+	let L = light ? 0.9 : 0.35;
+	while (ratio(parse(inGamut(L, IRIS.c, rad(IRIS.hues[0]))), bgs[0]) < IRIS.ratio) L += light ? -0.004 : 0.004;
+	const start = light ? L - 0.03 : Math.max(L + 0.05, 0.82);
+	const ok = (x) => bgs.every((b) => ratio(parse(x), b) >= IRIS.ratio && Math.abs(apca(parse(x), b)) >= IRIS.lc);
+	const col = (l, c, h) => {
+		let x;
+		for (let i = 0; i < 300 && !ok((x = inGamut(l, c, rad(h)))); i++) l += light ? -0.003 : 0.003;
+		if (!ok(x)) throw new Error(`${mode}: no iris tone at hue ${h}`);
+		return x;
+	};
+	return {
+		bands: IRIS.hues.map((h) => col(start, IRIS.c, h)),
+		flash: light ? col(L, IRIS.c * 0.6, IRIS.hues[0]) : "#FFFDF5", // the swept band, as on the headings
 	};
 }
 
@@ -345,6 +368,14 @@ function build(mode) {
 		console.log(`${mode} chrome ${set || "headings "}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
 		return Object.entries(t).map(([k, v]) => `nk-flexoki-chrome-${set}${k}: ${v}`);
 	});
+	// The site title stands on the page; checked there and on the backgrounds of the headings
+	const irisBgs = [parse(hex("bg-2")), ...bgs];
+	const ir = iris(mode, irisBgs);
+	const irisAll = [...ir.bands, ir.flash];
+	const irisLcs = irisAll.flatMap((x) => irisBgs.map((b) => Math.abs(apca(parse(x), b))));
+	const irisLow = Math.min(...irisAll.flatMap((x) => irisBgs.map((b) => ratio(parse(x), b))));
+	console.log(`${mode} iris of the site title: Lc ${Math.round(Math.min(...irisLcs))} to ${Math.round(Math.max(...irisLcs))}, ${irisLow.toFixed(2)}:1 at least`);
+	const irisLines = [...ir.bands.map((x, i) => `nk-flexoki-site-iris-${i + 1}: ${x}`), `nk-flexoki-site-iris-flash: ${ir.flash}`];
 	const order = (k) => { const [h, s] = k.split("-"); const i = (h === "base" ? BASE_STEPS : STEPS).indexOf(s); return Object.keys(FLEXOKI).indexOf(h) * 100 + (i < 0 ? 50 : i); };
 	const name = dark ? "Flexoki-APCA Dark" : "Flexoki-APCA Light";
 	return [
@@ -363,6 +394,7 @@ function build(mode) {
 		`nk-flexoki-sparkle-size: ${SPARKLE[mode].size}`,
 		`nk-flexoki-sparkle-extra: ${SPARKLE[mode].extra}`,
 		...chromeLines,
+		...irisLines,
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
 	].join("\n");
