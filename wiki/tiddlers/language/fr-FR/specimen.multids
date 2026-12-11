@@ -28,6 +28,27 @@ Row2: Nombres alignés à droite
 Row3Name: Troisième
 Row3: Une dernière ligne avant le pied
 Total: Total
+WideCaption: Un tableau large : il peut sortir de la mesure du texte, puis passe à la ligne entre les mots, puis défile
+WideNote: Note
+WideKind: Genre
+WideStatus: État
+WideTags: Tags
+WideCreated: Créée
+WideModified: Modifiée
+WideWords: Mots
+WideSummary: Résumé
+Wide1Note: Mesure de lecture
+Wide1Kind: Concept
+Wide1Status: Tranché
+Wide1Summary: Environ 80 caractères par ligne au plus, pour le texte courant seulement.
+Wide2Note: Seuils de contraste
+Wide2Kind: Référence
+Wide2Status: En cours
+Wide2Summary: Rapports WCAG et niveaux APCA contrôlés pour chaque rôle de la palette.
+Wide3Note: Internationalisation
+Wide3Kind: Projet
+Wide3Status: À faire
+Wide3Summary: Traduire les chaînes d’interface de chaque plugin.
 Figure: Une image et sa légende.
 H2Blocks: Blocs colorés
 Blocks: Classes `info0`, `interro0` et `alert0` de Folio ; les autres thèmes les affichent en texte simple.

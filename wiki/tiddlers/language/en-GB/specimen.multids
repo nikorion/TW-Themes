@@ -28,6 +28,27 @@ Row2: Numbers aligned on the right
 Row3Name: Third
 Row3: A last row before the footer
 Total: Total
+WideCaption: A wide table: it may leave the measure of the text, then wraps between words, then scrolls
+WideNote: Note
+WideKind: Kind
+WideStatus: Status
+WideTags: Tags
+WideCreated: Created
+WideModified: Modified
+WideWords: Words
+WideSummary: Summary
+Wide1Note: Reading measure
+Wide1Kind: Concept
+Wide1Status: Settled
+Wide1Summary: About 80 characters per line at most, for the running text only.
+Wide2Note: Contrast thresholds
+Wide2Kind: Reference
+Wide2Status: In progress
+Wide2Summary: WCAG ratios and APCA levels checked for every role of the palette.
+Wide3Note: Internationalisation
+Wide3Kind: Project
+Wide3Status: To do
+Wide3Summary: Translate the interface strings of every plugin.
 Figure: A picture with its caption.
 H2Blocks: Coloured blocks
 Blocks: Classes `info0`, `interro0` and `alert0` of Folio; other themes show them as plain text.

@@ -101,10 +101,24 @@ html .tc-site-title {
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6):not(.tc-control-panel *, .tc-plugin-info *) {
 	max-inline-size: var(--nk-flexoki-measure);
 }
-/* A paragraph that only wraps a block of the interface (the control panel, a set of tabs) is not
-   text: the tabs, 44px high, wrapped onto a second row in 32.8em (2026-12-12). */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(.tc-control-panel, .tc-tab-set)) {
+/* Only the editorial text has the measure (request of the user, 2026-12-12). A paragraph that holds
+   something else may use the whole width of the tiddler, wrapping what would not fit, never scrolling:
+   a block of the interface (the control panel, a set of tabs: the tabs, 44px high, wrapped onto a
+   second row in 32.8em), form controls written on one line (fields, lists, buttons, checkboxes and
+   radio buttons, which are labels around an input), pictures and frames, display maths. Blocks other
+   than p, ul, ol, dl, blockquote and headings never had the measure: code blocks (styles/controls,
+   wrapped by the codewrapping setting of Vanilla), tables (styles/tables), figures, details,
+   the divs of widgets and plugins.
+   A paragraph of prose with a button or a picture inside also loses the measure: CSS cannot tell it
+   from a line of controls. Not for svg: the core icons are svg, transcluded into sentences. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(.tc-control-panel, .tc-tab-set, input, select, textarea, button, img, video, audio, iframe, canvas, object, embed), > label > :is(input, select, textarea), > span > .katex-display) {
 	max-inline-size: none;
+}
+/* Display maths cannot wrap: an equation wider than the tiddler scrolls, the only element besides
+   tables that does (KaTeX sets it on one line and lets it overflow). */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
 }
 
 /* No ligatures in code: some code fonts fuse sequences such as "<!--" or "!=" into one glyph. */
