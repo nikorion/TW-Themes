@@ -1,0 +1,21 @@
+created: 20261209171618785
+creator: nikorion
+modified: 20261209172308611
+modifier: nikorion
+tags: 
+type: text/vnd.tiddlywiki
+title: Nouveau tiddler
+
+```html
+<ul>
+	<li>
+		<$my-widget foo='a'/>
+		<$my-widget foo='a'>
+			az
+		</$my-widget>
+	</li>
+</ul>
+<$list>
+```
+
+<$list/>
