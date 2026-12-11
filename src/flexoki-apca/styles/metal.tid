@@ -1,62 +1,109 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261209000000000
+modified: 20261211000000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
 type: text/css
 
-/* Metallic paint, in both modes (choices of the user, 2026-12-08: dark mode first, then the light
-   one too, and the h2 and h3 headings): the tiddler titles and the h1, h2 and h3 headings of the text in silver
-   (gunmetal in light mode), the site title in magenta. The text is filled with bands repeating
-   every 360 px (seamless, unlike a tiled gradient), fixed to the window, so their bright streak and
-   their tint slide over the titles as the story or the sidebar scrolls. Tones from the palette, each
-   one checked by scripts/flexoki-palettes.mjs like the text it paints: nk-flexoki-metal-lo, -mid,
-   -hi, -tint (titles: Lc 75, 7:1, hence a narrow range of lightness and a cool tint so that the sheen
-   shows), nk-flexoki-site-metal-lo, -hi, -tint around nk-flexoki-site-title (Lc 60, 4.5:1). With
-   another palette they fall back to currentColor: the gradient is plain, the titles keep their colour. Only where the text can be clipped (a browser without it keeps plain titles),
-   never in forced colours. */
+/* Metallic paint, in both modes, never in forced colours, only where the text can be clipped (a
+   browser without it keeps plain titles).
+
+   Chrome on the tiddler titles and the h1 and h2 headings of the text, not h3 (choice of the user,
+   2026-12-11, from the board C:\transit\TW-Themes\titres-metal.html): a sharp horizon, cool sky
+   above and warm ground below, in bands repeating every 120 px and fixed to the window, so that
+   they slide over the headings as the story scrolls; and a bright band swept across a heading as
+   it moves up the window (a view timeline, no JS: progress 0 when the heading enters at the bottom
+   of the window, 1 when it leaves at the top; the band crosses between 14.3% and 85.7%, as on the
+   board). Tones from the palette, generated and checked by scripts/flexoki-palettes.mjs: sober in
+   light mode (7:1), vivid in dark mode (4.5:1), each at the APCA minimum of its size (title Lc 45,
+   h1 and h2 Lc 60): nk-flexoki-chrome-title-<tone> and nk-flexoki-chrome-<tone>. With another
+   palette they fall back to currentColor (plain headings) and the band to transparent.
+   Still band, laid across the middle of the heading, when the system asks for less motion and in a
+   browser without view timelines (Firefox before 162).
+
+   The site title keeps its magenta paint (choices of the user, 2026-12-08): bands of
+   nk-flexoki-site-metal-lo, -hi, -tint around nk-flexoki-site-title (Lc 60, 4.5:1), fixed to the
+   window. */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
 	@media not (forced-colors: active) {
-		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
-			--nk-metal-lo: var(--tpc-nk-flexoki-metal-lo, currentColor);
-			--nk-metal-mid: var(--tpc-nk-flexoki-metal-mid, currentColor);
-			--nk-metal-hi: var(--tpc-nk-flexoki-metal-hi, currentColor);
-			--nk-metal-tint: var(--tpc-nk-flexoki-metal-tint, currentColor);
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
+			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-title-mid, currentColor);
+			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-title-hi, currentColor);
+			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, currentColor);
+			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, currentColor);
+			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, currentColor);
+			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-title-flash, transparent);
 		}
-		html body.tc-body .tc-site-title {
-			--nk-metal-lo: var(--tpc-nk-flexoki-site-metal-lo, currentColor);
-			--nk-metal-mid: var(--tpc-nk-flexoki-site-title, currentColor);
-			--nk-metal-hi: var(--tpc-nk-flexoki-site-metal-hi, currentColor);
-			--nk-metal-tint: var(--tpc-nk-flexoki-site-metal-tint, currentColor);
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-mid, currentColor);
+			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-hi, currentColor);
+			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-sky, currentColor);
+			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-lo, currentColor);
+			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-ground, currentColor);
+			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-flash, transparent);
 		}
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *),
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+			background-image:
+				linear-gradient(105deg, transparent 42%, var(--nk-chrome-flash) 48%, var(--nk-chrome-flash) 52%, transparent 58%),
+				repeating-linear-gradient(180deg,
+					var(--nk-chrome-mid) 0,
+					var(--nk-chrome-hi) 46px,
+					var(--nk-chrome-sky) 60px,
+					var(--nk-chrome-lo) 65px,
+					var(--nk-chrome-ground) 91px,
+					var(--nk-chrome-hi) 108px,
+					var(--nk-chrome-mid) 120px);
+			background-size: 300% 100%, auto;
+			background-repeat: no-repeat, repeat;
+			background-attachment: scroll, fixed;
+			background-position: 50% 0, 0 0;
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+		@supports (animation-timeline: view()) {
+			@media (prefers-reduced-motion: no-preference) {
+				html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
+				html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+					animation: nk-flexoki-chrome-sweep linear both;
+					animation-timeline: view();
+				}
+			}
+		}
 		html body.tc-body .tc-site-title {
 			background: repeating-linear-gradient(115deg,
-				var(--nk-metal-mid) 0,
-				var(--nk-metal-lo) 60px,
-				var(--nk-metal-hi) 92px,
-				var(--nk-metal-hi) 98px,
-				var(--nk-metal-lo) 112px,
-				var(--nk-metal-mid) 170px,
-				var(--nk-metal-tint) 230px,
-				var(--nk-metal-mid) 280px,
-				var(--nk-metal-lo) 330px,
-				var(--nk-metal-mid) 360px) fixed;
+				var(--tpc-nk-flexoki-site-title, currentColor) 0,
+				var(--tpc-nk-flexoki-site-metal-lo, currentColor) 60px,
+				var(--tpc-nk-flexoki-site-metal-hi, currentColor) 92px,
+				var(--tpc-nk-flexoki-site-metal-hi, currentColor) 98px,
+				var(--tpc-nk-flexoki-site-metal-lo, currentColor) 112px,
+				var(--tpc-nk-flexoki-site-title, currentColor) 170px,
+				var(--tpc-nk-flexoki-site-metal-tint, currentColor) 230px,
+				var(--tpc-nk-flexoki-site-title, currentColor) 280px,
+				var(--tpc-nk-flexoki-site-metal-lo, currentColor) 330px,
+				var(--tpc-nk-flexoki-site-title, currentColor) 360px) fixed;
 			-webkit-background-clip: text;
 			background-clip: text;
 			-webkit-text-fill-color: transparent;
 		}
 		/* Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
-		   2026-12-09; not reproduced headless): there the bands stay with their title. */
+		   2026-12-09; not reproduced headless): there the bands stay with their heading. */
 		@supports (-moz-appearance: none) {
 			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *),
+			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+				background-attachment: scroll, scroll;
+			}
 			html body.tc-body .tc-site-title {
 				background-attachment: scroll;
 			}
 		}
 	}
+}
+
+/* The bright band, from off to the left of the heading (100%) to off to its right (0%) */
+@keyframes nk-flexoki-chrome-sweep {
+	0%, 14.3% { background-position: 100% 0, 0 0; }
+	85.7%, 100% { background-position: 0% 0, 0 0; }
 }

@@ -150,16 +150,6 @@ const ROLES = [
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
-	// Metallic paint of the tiddler titles and of the h1, h2 and h3 headings (choices of the user,
-	// 2026-12-08: dark mode first, then both modes): tones of a gradient fixed to the window, the
-	// reflection sliding over the titles as the story scrolls; each tone is checked like a title.
-	// Light mode: gunmetal, the streak as light as a title allows; dark mode: silver.
-	["metal-lo", "base", "black", "300", [["bg", 7, 75]]],
-	["metal-mid", "base", "950", "100", [["bg", 7, 75]]],
-	["metal-hi", "base", "500", "paper", [["bg", 7, 75]]],
-	// A cool tint between the warm greys: with every tone at Lc 75 or more, the lightness range is
-	// narrow, and a change of hue makes the sheen readable.
-	["metal-tint", "blue", "500", "100", [["bg", 7, 75]]],
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
 	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
@@ -197,6 +187,43 @@ const ROLES = [
 	["success", "green", "600", "400", [["bg", 3, 45]]],
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
 ];
+
+// ---------- Chrome of the headings ----------
+// Chrome on the tiddler titles and the h1 and h2 headings of the text (styles/metal.tid; chosen by
+// the user on 2026-12-11 from the board C:\transit\TW-Themes\titres-metal.html, whose function
+// paint this follows): a sharp horizon, cool sky above and warm ground below, in bands fixed to the
+// window, plus a bright band swept across a heading as it moves up the window. Sober tones in light
+// mode (7:1), vivid ones in dark mode (4.5:1). Each tone is pushed away from the tiddler background,
+// by 0.003 of OKLCH lightness, until it reaches that ratio and the APCA minimum of the heading size:
+// Lc 45 for the tiddler title (37.6px), Lc 60 for h1 and h2 (Lc 90 above 36px is only advice: the
+// reflections of the title exceed it, accepted). Written as nk-flexoki-chrome-<tone> (h1, h2) and
+// nk-flexoki-chrome-title-<tone> (tiddler title).
+const CHROME = { h: 250, c: 0.02, th: 60, tc: 0.05 }; // OKLCH hue and chroma of the metal and of its warm tint
+const CHROME_RATIO = { light: 7, dark: 4.5 };
+const CHROME_SETS = [["", 60], ["title-", 45]];
+function chrome(mode, bgs, minLc) {
+	const light = mode === "light";
+	const rad = (d) => (d * Math.PI) / 180;
+	const target = CHROME_RATIO[mode];
+	let L = light ? 0.9 : 0.35; // lightness where the metal itself reaches the ratio
+	while (ratio(parse(inGamut(L, CHROME.c, rad(CHROME.h))), bgs[0]) < target) L += light ? -0.004 : 0.004;
+	const ok = (x) => bgs.every((b) => ratio(parse(x), b) >= target && Math.abs(apca(parse(x), b)) >= minLc);
+	const col = (l, c = CHROME.c, h = CHROME.h) => {
+		let x;
+		for (let i = 0; i < 300 && !ok((x = inGamut(l, c, rad(h)))); i++) l += light ? -0.003 : 0.003;
+		if (!ok(x)) throw new Error(`${mode}: no chrome tone at Lc ${minLc}`);
+		return x;
+	};
+	const mid = light ? L - 0.11 : Math.min(0.93, L + 0.08);
+	return {
+		mid: col(mid),
+		hi: col(light ? L : 0.975, light ? CHROME.c : CHROME.c * 0.45),
+		sky: col(mid, 0.04, 250), // just above the horizon
+		lo: col(light ? L - 0.24 : L), // the horizon
+		ground: col(light ? L - 0.04 : Math.max(L + 0.06, 0.86), CHROME.tc, CHROME.th),
+		flash: light ? col(L, CHROME.c * 0.6) : "#FFFDF5", // the swept band
+	};
+}
 
 // ---------- Keys read by the theme ----------
 // "role" → <<colour nk-flexoki-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
@@ -308,6 +335,16 @@ function build(mode) {
 		if (direct(v)) return `<<colour nk-flexoki-${direct(v)}>>`;
 		return v;
 	};
+	// Backgrounds seen under a heading: the tiddler, its mix with the page, the glazed paper
+	const mixed = over({ ...parse(hex("bg")), a: TIDDLER_OPACITY }, parse(hex("bg-2")));
+	const bgs = [parse(hex("bg")), mixed, over({ r: 255, g: 255, b: 255, a: GLOSS[mode] }, mixed)];
+	const chromeLines = CHROME_SETS.flatMap(([set, lc]) => {
+		const t = chrome(mode, bgs, lc);
+		const lcs = Object.values(t).map((x) => Math.abs(apca(parse(x), bgs[0])));
+		const low = Math.min(...Object.values(t).map((x) => ratio(parse(x), bgs[0])));
+		console.log(`${mode} chrome ${set || "headings "}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
+		return Object.entries(t).map(([k, v]) => `nk-flexoki-chrome-${set}${k}: ${v}`);
+	});
 	const order = (k) => { const [h, s] = k.split("-"); const i = (h === "base" ? BASE_STEPS : STEPS).indexOf(s); return Object.keys(FLEXOKI).indexOf(h) * 100 + (i < 0 ? 50 : i); };
 	const name = dark ? "Flexoki-APCA Dark" : "Flexoki-APCA Light";
 	return [
@@ -325,6 +362,7 @@ function build(mode) {
 		...HOLO.map((h, i) => `nk-flexoki-holo-${i + 1}: ${holo(h)}`),
 		`nk-flexoki-sparkle-size: ${SPARKLE[mode].size}`,
 		`nk-flexoki-sparkle-extra: ${SPARKLE[mode].extra}`,
+		...chromeLines,
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
 	].join("\n");

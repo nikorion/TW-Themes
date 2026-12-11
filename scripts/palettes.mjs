@@ -73,6 +73,12 @@ const THEMES = {
 			["nk-flexoki-hl-comment", "pre-background", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 				.map((k) => [`nk-flexoki-hl-${k}`, "pre-background", 7, 75]),
+			// Chrome of the headings (styles/metal.tid): 7:1 in light mode, 4.5:1 in dark mode; tiddler
+			// title Lc 45, h1 and h2 Lc 60. A ratio or Lc given as [light, dark] differs by mode.
+			...["mid", "hi", "sky", "lo", "ground", "flash"].flatMap((k) => [
+				[`nk-flexoki-chrome-title-${k}`, "background", [7, 4.5], 45],
+				[`nk-flexoki-chrome-${k}`, "background", [7, 4.5], 60],
+			]),
 		],
 	},
 };
@@ -216,7 +222,7 @@ for (const [theme, autoInfo] of Object.entries(THEMES)) {
 		const mode = pal.fields["color-scheme"] === "dark" ? 1 : 0;
 		const level = (lc) => (Array.isArray(lc) ? lc[mode] : lc);
 		const themePairs = autoInfo.apca
-			? pairs.map(([t, b, r, lc]) => [t, b, (autoInfo.ratios || {})[`${t}|${b}`] ?? r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, r, level(lc)]))
+			? pairs.map(([t, b, r, lc]) => [t, b, (autoInfo.ratios || {})[`${t}|${b}`] ?? r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
 			: pairs;
 		for (const [t, b, minRatio, minLc] of themePairs) {
 			const tv = resolve(pal, fallbacks, t), bv = resolve(pal, fallbacks, b);

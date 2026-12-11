@@ -5,9 +5,7 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
-nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
-nk-flexoki-base-150: #DAD8CE
 nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-300: #B7B5AC
 nk-flexoki-base-400: #9F9D96
@@ -39,7 +37,6 @@ nk-flexoki-green-l84: #C0D575
 nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-l84: #76E0D5
 nk-flexoki-cyan-l83: #73DDD2
-nk-flexoki-blue-100: #C6DDE8
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-800: #163B66
@@ -75,10 +72,6 @@ nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-black>>
 nk-flexoki-tx: <<colour nk-flexoki-base-100>>
 nk-flexoki-title: <<colour nk-flexoki-base-100>>
-nk-flexoki-metal-lo: <<colour nk-flexoki-base-150>>
-nk-flexoki-metal-mid: <<colour nk-flexoki-base-100>>
-nk-flexoki-metal-hi: <<colour nk-flexoki-base-paper>>
-nk-flexoki-metal-tint: <<colour nk-flexoki-blue-100>>
 nk-flexoki-tx-2: <<colour nk-flexoki-base-l77>>
 nk-flexoki-tx-3: <<colour nk-flexoki-base-400>>
 nk-flexoki-tx-3-page: <<colour nk-flexoki-base-400>>
@@ -117,6 +110,18 @@ nk-flexoki-holo-7: <<colour nk-flexoki-purple-300>>
 nk-flexoki-holo-8: <<colour nk-flexoki-magenta-300>>
 nk-flexoki-sparkle-size: 240px
 nk-flexoki-sparkle-extra: 0px
+nk-flexoki-chrome-mid: #ACB7C2
+nk-flexoki-chrome-hi: #F2F7FD
+nk-flexoki-chrome-sky: #A3B8CF
+nk-flexoki-chrome-lo: #ADB7C2
+nk-flexoki-chrome-ground: #EACAB1
+nk-flexoki-chrome-flash: #FFFDF5
+nk-flexoki-chrome-title-mid: #929DA8
+nk-flexoki-chrome-title-hi: #F2F7FD
+nk-flexoki-chrome-title-sky: #899EB4
+nk-flexoki-chrome-title-lo: #919BA6
+nk-flexoki-chrome-title-ground: #EACAB1
+nk-flexoki-chrome-title-flash: #FFFDF5
 
 alert-background: <<colour nk-flexoki-alert-bg>>
 alert-border: <<colour nk-flexoki-yellow-400>>
