@@ -52,7 +52,7 @@ const THEMES = {
 			"sidebar-tiddler-link-foreground-hover|page-background": 60, "sidebar-controls-foreground|page-background": 45,
 			"site-title-foreground|page-background": 60,
 			"tab-foreground|tab-background": 45, "tab-foreground-selected|tab-background-selected": 60, "sidebar-tab-foreground|sidebar-tab-background": 45,
-			"code-foreground|code-background": 75,
+			"code-foreground|code-background": [75, 80], // inline code: Lc 80 in dark mode (2026-12-12)
 			"message-foreground|message-background": 60, "alert-highlight|alert-background": 60, "alert-muted-foreground|alert-background": 45,
 			"highlight-foreground|highlight-background": 75, "tag-foreground|tag-background": 60, "download-foreground|download-background": 60,
 			"diff-delete-foreground|diff-delete-background": 60, "diff-insert-foreground|diff-insert-background": 60,

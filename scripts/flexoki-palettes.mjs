@@ -13,7 +13,8 @@
 // until every pair it belongs to reaches its threshold (WCAG 2 ratio and APCA Lc). Accent roles of
 // text (links, code) do not jump to a darker or lighter step: they keep the hue and chroma of their
 // Flexoki accent and only their OKLCH lightness moves, which keeps them vivid (base colour
-// nk-flexoki-<hue>-l<lightness in %>). The checks of
+// nk-flexoki-<hue>-l<lightness in %>; links take the highest chroma the sRGB gamut holds,
+// nk-flexoki-<hue>-l<lightness in %>c). The checks of
 // node scripts/palettes.mjs then confirm the result. Do not edit the generated files by hand:
 // change this script and run it again.
 
@@ -99,6 +100,17 @@ function inGamut(L, C, h) {
 const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
+// Links at the highest chroma (choice of the user, 2026-12-12: "more punch"): at each OKLCH lightness
+// the chroma is the largest the sRGB gamut holds, and the lightness stops at the first one that
+// reaches the thresholds, so the link sits right at 7:1 and Lc 75, as vivid as its hue allows there.
+// No standard asks links to look like the body text: with the icons of styles/links.tid as the cue
+// that does not depend on colour (WCAG 1.4.1), only their contrast on the background counts.
+// Gamut-bound already, hence unchanged: the cyan link in light mode, external and visited links in
+// dark mode (blue and violet hold little chroma that light).
+const MAXC = new Set(["link", "link-ext", "link-visited"]);
+// Hue in degrees replacing that of the Flexoki step, by mode. Inline code in dark mode (choice of the
+// user, 2026-12-12): redder than the orange of Flexoki (hue 50), and more contrast, Lc 80.
+const HUE = { code: { dark: 40 } };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -117,11 +129,40 @@ const HOLO_STEP = { light: "600", dark: "300" };
 // dots 1.7 times larger and more of them (choice of the user, 2026-12-09: 2.5 times larger was a bit
 // too visible).
 const SPARKLE = { light: { size: "400px", extra: "400px" }, dark: { size: "240px", extra: "0px" } };
+// Backgrounds computed instead of taken from a Flexoki step, by mode:
+// role → (hex of a role already built) → [hue name, colour].
+const rad = (d) => (d * Math.PI) / 180;
+const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(16).padStart(2, "0")).join("").toUpperCase();
+const TONED = {
+	// Inline code in dark mode (choice of the user, 2026-12-12): the black of the inset surfaces made it
+	// a dark hole in the tiddler; now 70% of the way from the page to the tiddler, near the tiddler,
+	// still told apart by its border, its colour and its monospace font. Light mode: inset (base 50).
+	"code-bg": { dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))] },
+	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
+	// turned towards red, hue 93 to 82, same OKLCH lightness and chroma. Dark mode: the brown of the
+	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
+	// of the highlights (role title, base 100) keeps 7:1 and Lc 75; lighter and greyer than the blue 800
+	// of the selection.
+	"highlight-bg": {
+		light: () => { const [L, C] = toOklch(FLEXOKI.yellow["150"]); return ["yellow", inGamut(L, C, rad(82))]; },
+		dark: () => {
+			const t = parse(FLEXOKI.base["100"]);
+			let x;
+			for (let L = 0.3; L < 0.6; L += 0.002) {
+				const c = inGamut(L, 0.045, rad(250));
+				if (ratio(t, parse(c)) < 7 || Math.abs(apca(t, parse(c))) < 75) break;
+				x = c;
+			}
+			return ["blue", x];
+		},
+	},
+};
 const ROLES = [
 	// Backgrounds and borders (fixed)
 	["bg", "base", "paper", "950"], // tiddlers
 	["bg-2", "base", "50", "black"], // page, behind the tiddlers
-	["inset", "base", "50", "black"], // code, editor, info panel
+	["inset", "base", "50", "black"], // code blocks, editor, info panel
+	["code-bg", "base", "50", "black"], // inline code (computed in dark mode: TONED)
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
 	["surface-2", "base", "150", "850"], // table footer, selected list items
 	["ui", "base", "150", "850"], // subtle borders and dividers
@@ -160,7 +201,7 @@ const ROLES = [
 	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75]]],
 	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]], // plain site title: no clipped text, other palettes
-	["code", "orange", "600", "400", [["inset", 7, 75]]],
+	["code", "orange", "600", "400", [["code-bg", 7, [75, 80]]]], // inline code
 	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
 	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in
 	// light mode and 400 in dark mode; kinds it does not list follow the VS Code theme of the author
@@ -256,7 +297,7 @@ const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "yellow-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
 	"background": "bg", "blockquote-bar": "ui-3",
 	"button-background": "", "button-foreground": "", "button-border": "",
-	"code-background": "inset", "code-border": "ui", "code-foreground": "code",
+	"code-background": "code-bg", "code-border": "ui", "code-foreground": "code",
 	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
 	"dirty-indicator": "danger", "download-background": "download-bg", "download-foreground": "on-accent",
@@ -312,6 +353,14 @@ function build(mode) {
 	const colour = (hue, step) => tones.get(`${hue}-${step}`) ?? FLEXOKI[hue][step];
 	const hex = (r) => colour(roles.get(r).hue, roles.get(r).step);
 	for (const [name, hue, lightStep, darkStep, checks = []] of ROLES) {
+		if (TONED[name]?.[mode]) {
+			const [h, c] = TONED[name][mode](hex);
+			const step = `l${Math.round(toOklch(c)[0] * 100)}`;
+			if (tones.has(`${h}-${step}`) && tones.get(`${h}-${step}`) !== c) throw new Error(`${mode}: two tones named ${h}-${step}`);
+			tones.set(`${h}-${step}`, c);
+			roles.set(name, { hue: h, step });
+			continue;
+		}
 		const steps = hue === "base" ? BASE_STEPS : STEPS;
 		let i = steps.indexOf(dark ? darkStep : lightStep);
 		const mixed = () => over({ ...parse(hex("bg")), a: TIDDLER_OPACITY }, parse(hex("bg-2")));
@@ -321,14 +370,19 @@ function build(mode) {
 			const [t, b] = under ? [o, me] : [me, o];
 			return ratio(t, b) >= min && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
 		}));
-		if (OKLCH.has(name) && !passes(FLEXOKI[hue][steps[i]])) {
-			const [L0, C, h] = toOklch(FLEXOKI[hue][steps[i]]);
-			let L = L0, c;
+		if (OKLCH.has(name) && (MAXC.has(name) || HUE[name]?.[mode] || !passes(FLEXOKI[hue][steps[i]]))) {
+			const [L0, C0, h0] = toOklch(FLEXOKI[hue][steps[i]]);
+			const h = HUE[name]?.[mode] ? rad(HUE[name][mode]) : h0;
+			const C = MAXC.has(name) ? 0.4 : C0; // 0.4: beyond the sRGB gamut, inGamut keeps the most it holds
+			// At the highest chroma, start on the side of the background, so that the first colour that
+			// passes is at the thresholds (the Flexoki step may already pass at that chroma)
+			let L = MAXC.has(name) ? (dark ? 0.5 : 0.75) : L0, c;
 			while (!passes(c = inGamut(L, C, h))) {
 				L += dark ? 0.002 : -0.002;
 				if (L <= 0 || L >= 1) throw new Error(`${mode}: no OKLCH lightness of ${hue} passes for role ${name}`);
 			}
-			const step = `l${Math.round(toOklch(c)[0] * 100)}`;
+			const step = `l${Math.round(toOklch(c)[0] * 100)}${MAXC.has(name) ? "c" : ""}`; // c: highest chroma
+			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
 			tones.set(`${hue}-${step}`, c);
 			roles.set(name, { hue, step });
 			continue;
