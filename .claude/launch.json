@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tw-themes-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
+      "port": 57465,
+      "env": { "TW_PORT": "57465", "HMR_SSE_PORT": "57466" }
+    }
+  ]
+}
