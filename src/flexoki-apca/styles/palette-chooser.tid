@@ -43,7 +43,7 @@ type: text/css
 
 .nk-palette-card {
 	border: 1px solid var(--tpc-table-border);
-	border-radius: 0.4em;
+	border-radius: var(--nk-radius-l, 0.4em);
 }
 
 .nk-palette-card:hover {
@@ -114,14 +114,14 @@ html body.tc-body .tc-drop-down .nk-palette-preview {
 .nk-palette-preview-page {
 	display: inline-flex;
 	padding: 0.3em 0.5em;
-	border-radius: 0.35em;
+	border-radius: var(--nk-radius-m, 0.35em);
 }
 
 .nk-palette-preview-paper {
 	display: inline-flex;
 	gap: 0.4em;
 	padding: 0.1em 0.55em;
-	border-radius: 0.2em;
+	border-radius: var(--nk-radius-s, 0.2em);
 	font-weight: 600;
 	line-height: 1.5;
 }

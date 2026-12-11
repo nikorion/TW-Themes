@@ -69,6 +69,14 @@ const THEMES = {
 			["tiddler-border", "background", 0, 15],
 			["table-border", "background", 0, 15],
 			["blockquote-bar", "background", 0, 15],
+			// Controls (styles/controls.tid): label of a button 7:1 and Lc 60; border of the buttons,
+			// fields and menus 3:1 on every surface they stand on (WCAG 1.4.11); text of a list box
+			["button-foreground", "button-background", 7, 60],
+			["button-border", "background", 3, 0], ["button-border", "page-background", 3, 0],
+			["button-border", "modal-footer-background", 3, 0],
+			["tiddler-editor-border", "page-background", 3, 0], ["tiddler-editor-border", "modal-footer-background", 3, 0],
+			["dropdown-border", "dropdown-background", 3, 0],
+			["select-tag-foreground", "select-tag-background", 7, 75],
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
 			["nk-flexoki-hl-comment", "pre-background", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]

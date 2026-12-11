@@ -101,6 +101,11 @@ html .tc-site-title {
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6):not(.tc-control-panel *, .tc-plugin-info *) {
 	max-inline-size: var(--nk-flexoki-measure);
 }
+/* A paragraph that only wraps a block of the interface (the control panel, a set of tabs) is not
+   text: the tabs, 44px high, wrapped onto a second row in 32.8em (2026-12-12). */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(.tc-control-panel, .tc-tab-set)) {
+	max-inline-size: none;
+}
 
 /* No ligatures in code: some code fonts fuse sequences such as "<!--" or "!=" into one glyph. */
 :is(code, pre, kbd, samp, .tc-edit-texteditor, .cm-scroller) {

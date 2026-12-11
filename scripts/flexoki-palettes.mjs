@@ -168,7 +168,10 @@ const ROLES = [
 	["ui", "base", "150", "850"], // subtle borders and dividers
 	["ui-2", "base", "200", "800", [["bg", 0, 15]]], // borders of tiddlers, fields, menus (APCA: Lc 15)
 	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // blockquote bar, scrollbars
-	["ui-field", "base", "300", "700", [["bg", 3, 0]]], // border of the edit fields: 3:1 (WCAG 1.4.11), the field has nearly the colour of the tiddler
+	// Border of the edit fields, buttons and drop-down menus: 3:1 (WCAG 1.4.11) on every surface they
+	// stand on (tiddler, page for the sidebar search, inset for the modal footer); the field and the
+	// button have nearly the colour of the tiddler, so their border is what shows where they are.
+	["ui-field", "base", "300", "700", [["bg", 3, 0], ["bg-2", 3, 0], ["inset", 3, 0]]],
 	["alert-bg", "yellow", "50", "950"],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "yellow", "150", "850"],
@@ -189,7 +192,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
@@ -296,13 +299,15 @@ function iris(mode, bgs) {
 const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "yellow-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
 	"background": "bg", "blockquote-bar": "ui-3",
-	"button-background": "", "button-foreground": "", "button-border": "",
+	// Buttons (styles/controls.tid, 2026-12-12): a flat surface, the body text, the border of the fields
+	"button-background": "surface", "button-foreground": "tx", "button-border": "ui-field",
 	"code-background": "code-bg", "code-border": "ui", "code-foreground": "code",
 	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
 	"dirty-indicator": "danger", "download-background": "download-bg", "download-foreground": "on-accent",
 	"dragger-background": "=foreground", "dragger-foreground": "=background",
-	"dropdown-background": "bg", "dropdown-border": "ui-2", "dropdown-tab-background-selected": "bg", "dropdown-tab-background": "surface",
+	// dropdown-border 3:1: a menu has the colour of the tiddler it covers
+	"dropdown-background": "bg", "dropdown-border": "ui-field", "dropdown-tab-background-selected": "bg", "dropdown-tab-background": "surface",
 	"dropzone-background": "green-L150-D850",
 	"external-link-background-hover": "inherit", "external-link-background-visited": "inherit", "external-link-background": "inherit",
 	"external-link-foreground-hover": "link-ext", "external-link-foreground-visited": "link-visited", "external-link-foreground": "link-ext",
@@ -313,7 +318,7 @@ const KEYS = {
 	"muted-foreground": "tx-2", "network-activity-foreground": "success",
 	"notification-background": "alert-bg", "notification-border": "yellow-L600-D400",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
-	"selection-background": "selection-bg", "selection-foreground": "tx", "select-tag-background": "", "select-tag-foreground": "",
+	"selection-background": "selection-bg", "selection-foreground": "tx", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
 	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3-page",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",

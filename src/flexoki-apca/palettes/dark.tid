@@ -134,9 +134,9 @@ alert-highlight: <<colour nk-flexoki-danger>>
 alert-muted-foreground: <<colour nk-flexoki-tx-2>>
 background: <<colour nk-flexoki-bg>>
 blockquote-bar: <<colour nk-flexoki-ui-3>>
-button-background: 
-button-foreground: 
-button-border: 
+button-background: <<colour nk-flexoki-surface>>
+button-foreground: <<colour nk-flexoki-tx>>
+button-border: <<colour nk-flexoki-ui-field>>
 code-background: <<colour nk-flexoki-code-bg>>
 code-border: <<colour nk-flexoki-ui>>
 code-foreground: <<colour nk-flexoki-code>>
@@ -154,7 +154,7 @@ download-foreground: <<colour nk-flexoki-on-accent>>
 dragger-background: <<colour foreground>>
 dragger-foreground: <<colour background>>
 dropdown-background: <<colour nk-flexoki-bg>>
-dropdown-border: <<colour nk-flexoki-ui-2>>
+dropdown-border: <<colour nk-flexoki-ui-field>>
 dropdown-tab-background-selected: <<colour nk-flexoki-bg>>
 dropdown-tab-background: <<colour nk-flexoki-surface>>
 dropzone-background: <<colour nk-flexoki-green-850>>
@@ -187,8 +187,8 @@ pre-border: <<colour nk-flexoki-ui>>
 primary: <<colour nk-flexoki-link>>
 selection-background: <<colour nk-flexoki-selection-bg>>
 selection-foreground: <<colour nk-flexoki-tx>>
-select-tag-background: 
-select-tag-foreground: 
+select-tag-background: <<colour background>>
+select-tag-foreground: <<colour foreground>>
 sidebar-button-foreground: <<colour foreground>>
 sidebar-controls-foreground-hover: <<colour nk-flexoki-tx>>
 sidebar-controls-foreground: <<colour nk-flexoki-icon>>

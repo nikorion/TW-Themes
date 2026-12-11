@@ -26,7 +26,7 @@ html .cm-editor {
 	background-color: var(--tpc-tiddler-editor-background);
 	color: var(--tpc-foreground);
 	border: 1px solid var(--tpc-tiddler-editor-border);
-	border-radius: 4px;
+	border-radius: var(--nk-radius-l);
 	--indent-marker-bg-color: color-mix(in srgb, var(--tpc-foreground) 12%, var(--tpc-tiddler-editor-background));
 	--indent-marker-active-bg-color: color-mix(in srgb, var(--tpc-foreground) 30%, var(--tpc-tiddler-editor-background));
 }
@@ -113,11 +113,11 @@ html .cm-editor .cm-trailingSpace {
 html .cm-editor .cm-textfield {
 	background-color: var(--tpc-tiddler-editor-background);
 	border: 1px solid var(--tpc-tiddler-editor-border);
-	border-radius: 4px;
+	border-radius: var(--nk-radius-m);
 }
 html .cm-editor .cm-button {
 	background-color: var(--tpc-tab-background);
-	border-radius: 4px;
+	border-radius: var(--nk-radius-m);
 }
 
 /* ---------- Completion and other pop-ups ----------
@@ -132,7 +132,7 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip {
 	color: var(--tpc-foreground);
 	outline: 1px solid var(--tpc-dropdown-border);
 	outline-offset: -1px;
-	border-radius: 6px;
+	border-radius: var(--nk-radius-l);
 	box-shadow: 0 4px 14px color-mix(in srgb, var(--tpc-foreground) 14%, transparent);
 	overflow: hidden;
 }

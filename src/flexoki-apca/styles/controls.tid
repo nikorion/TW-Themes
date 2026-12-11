@@ -1,0 +1,278 @@
+created: 20261212100000000
+creator: nikorion
+modified: 20261212100000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/controls
+type: text/vnd.tiddlywiki
+
+\rules only conditional
+
+/* Controls of the interface: buttons, edit fields and list boxes, tabs, drop-down menus, modals
+   (2026-12-12). Every selector starts with "html": the stylesheet of Vanilla comes after the
+   theme's and wins at equal specificity.
+
+   Rules: plain colours, no gradient and no 3D shadow; every target 44 x 44 px at least (WCAG 2.5.5,
+   level AAA); the boundary of a button, field or menu contrasts 3:1 with what it stands on
+   (WCAG 1.4.11; button-border, tiddler-editor-border and dropdown-border, checked by pnpm palettes);
+   a visible focus; transitions longer in than out, 0.2s / 0.15s.
+
+   Corner radii: one scale for the whole theme, very slight, and growing with the size of the element
+   (choice of the user, 2026-12-12: the larger the element, the rounder; scale B chosen from three on
+   the board C:\transit\TW-Themes\plan3\arrondis.html):
+     --nk-radius-s   2px  small inline elements, about 24px high: inline code, items of a menu
+     --nk-radius-m   4px  controls, 44px high: buttons, fields, list boxes, tabs, icon buttons
+     --nk-radius-l   6px  panels of a few hundred pixels: menus, notifications, code blocks, editor
+     --nk-radius-xl  8px  large surfaces: modals, tiddler frames
+   An element nested in a rounded one, close to its edge, takes the radius of its parent minus the
+   gap between them, never more (an item 4px inside a menu: 6 - 4 = 2px, --nk-radius-s). */
+:root {
+	--nk-radius-s: 2px;
+	--nk-radius-m: 4px;
+	--nk-radius-l: 6px;
+	--nk-radius-xl: 8px;
+	/* Colours of the buttons and list boxes: their Vanilla keys are empty in Vanilla and in many
+	   palettes (the browser then draws its own grey button); a tab colour stands in for them. */
+	--nk-button-background: <%if [{$:/palette}getindex[button-background]!match[]] %>var(--tpc-button-background)<%else%>var(--tpc-tab-background)<%endif%>;
+	--nk-button-foreground: <%if [{$:/palette}getindex[button-foreground]!match[]] %>var(--tpc-button-foreground)<%else%>var(--tpc-foreground)<%endif%>;
+	--nk-button-border: <%if [{$:/palette}getindex[button-border]!match[]] %>var(--tpc-button-border)<%else%>var(--tpc-tiddler-editor-border)<%endif%>;
+	--nk-select-background: <%if [{$:/palette}getindex[select-tag-background]!match[]] %>var(--tpc-select-tag-background)<%else%>var(--tpc-background)<%endif%>;
+	--nk-select-foreground: <%if [{$:/palette}getindex[select-tag-foreground]!match[]] %>var(--tpc-select-tag-foreground)<%else%>var(--tpc-foreground)<%endif%>;
+}
+
+/* Check boxes and radio buttons of the browser in the primary colour. */
+html {
+	accent-color: var(--tpc-primary);
+}
+
+/* ---------- Buttons ----------
+   Plain buttons (Specimen, control panel, modals, "add" buttons of the editor): a flat surface with
+   the border of the fields, more room around the label. Buttons that the core draws otherwise keep
+   their own look: icons (tc-btn-invisible), tabs, tags, links, the big green button. */
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
+html input:is([type=button], [type=submit], [type=reset]) {
+	box-sizing: border-box;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0.35em 1em;
+	border: 1px solid var(--nk-button-border);
+	border-radius: var(--nk-radius-m);
+	background: var(--nk-button-background);
+	color: var(--nk-button-foreground);
+	fill: var(--nk-button-foreground);
+	line-height: 1.3;
+	vertical-align: middle;
+	transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled):hover,
+html input:is([type=button], [type=submit], [type=reset]):not(:disabled):hover {
+	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 8%);
+	border-color: var(--nk-button-foreground);
+	transition-duration: 0.2s;
+}
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active,
+html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
+	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%);
+}
+/* Disabled: no surface and a dashed border, a cue that does not rest on colour alone. */
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):disabled,
+html input:is([type=button], [type=submit], [type=reset]):disabled {
+	background: transparent;
+	border-style: dashed;
+	color: var(--tpc-muted-foreground);
+	fill: var(--tpc-muted-foreground);
+}
+/* Focus: the 2px outline of Vanilla in the primary colour, outside the border (2px away), where it
+   stands on the tiddler, page or modal footer (3:1, checked by pnpm palettes). */
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):focus-visible,
+html input:is([type=button], [type=submit], [type=reset]):focus-visible {
+	outline-offset: 2px;
+	border-radius: var(--nk-radius-m);
+}
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):-moz-focusring {
+	outline-offset: 2px;
+	border-radius: var(--nk-radius-m);
+}
+html .tc-btn-big-green {
+	min-height: 44px;
+	padding: 0.35em 1em;
+	border-radius: var(--nk-radius-m);
+}
+
+/* Icon buttons of the page and the tiddlers: 24 x 30px and 38 x 45px in Vanilla. 44 x 44px, the
+   icon unchanged; a soft surface on hover, as in the toolbar of the editor (styles/editor). */
+html :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible,
+html button.tc-btn-invisible.tc-hide-sidebar-btn,
+html .tc-search :is(button.tc-btn-invisible, a) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	vertical-align: middle;
+	min-width: 44px;
+	min-height: 44px;
+	border-radius: var(--nk-radius-m);
+	transition: background-color 0.15s ease-out;
+}
+html .tc-page-controls button.tc-btn-invisible {
+	margin-right: 0.1em;
+}
+html :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible:hover,
+html button.tc-btn-invisible.tc-hide-sidebar-btn:hover,
+html .tc-search :is(button.tc-btn-invisible, a):hover {
+	background-color: var(--tpc-tab-background);
+	transition-duration: 0.2s;
+}
+html :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible:focus-visible,
+html button.tc-btn-invisible.tc-hide-sidebar-btn:focus-visible,
+html .tc-search :is(button.tc-btn-invisible, a):focus-visible {
+	border-radius: var(--nk-radius-m);
+}
+
+/* Arrows of the lists of the editor (tags, type, field names) and the button that clears the type:
+   16 x 20px in Vanilla, 44 x 44px here, the arrow unchanged. */
+html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	vertical-align: middle;
+	border-radius: var(--nk-radius-m);
+	transition: background-color 0.15s ease-out;
+}
+html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon):hover {
+	background-color: var(--tpc-tab-background);
+	transition-duration: 0.2s;
+}
+html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon):hover svg {
+	fill: var(--tpc-foreground);
+}
+html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon):focus-visible {
+	border-radius: var(--nk-radius-m);
+}
+
+/* ---------- Edit fields and list boxes ----------
+   One family: 44px high like the buttons next to them, a full border at 3:1 (tiddler-editor-border)
+   instead of the inset border of the browser, the radius of the controls. The background stays that
+   of Vanilla (background, or tiddler-editor-background in the editor). The focus outline lies inside
+   the border (styles/focus). */
+html :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select) {
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0 12px;
+	border: 1px solid var(--tpc-tiddler-editor-border);
+	border-radius: var(--nk-radius-m);
+	vertical-align: middle;
+}
+html :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):focus-visible {
+	border-radius: var(--nk-radius-m);
+}
+/* The search fields of the browser draw their own inset frame. */
+html input[type=search] {
+	-webkit-appearance: none;
+	appearance: none;
+}
+/* List boxes keep the arrow of the browser, which follows the colour of their text. */
+html select {
+	padding: 0 6px 0 10px;
+	background-color: var(--nk-select-background);
+	color: var(--nk-select-foreground);
+}
+/* Text areas other than the text editor. */
+html textarea:not(.tc-edit-texteditor) {
+	border: 1px solid var(--tpc-tiddler-editor-border);
+	border-radius: var(--nk-radius-m);
+	padding: 8px 10px;
+}
+html .tc-tiddler-frame textarea.tc-edit-texteditor {
+	border-radius: var(--nk-radius-l);
+}
+
+/* ---------- Tabs ----------
+   44px high, labels at 15px (13.6px in Vanilla), the radius of the controls on the outer corners.
+   The selected tab is marked by a bar of 3px in the primary colour on its outer edge, a cue that
+   is not a change of colour alone (WCAG 1.4.1); the bar contrasts 3:1 with the tab. */
+html .tc-tab-buttons {
+	font-size: 0.94em;
+}
+html .tc-tab-buttons > button {
+	min-height: 44px;
+	padding: 0 0.85em;
+	transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+html .tc-tab-buttons:not(.tc-vertical) > button {
+	border-radius: var(--nk-radius-m) var(--nk-radius-m) 0 0;
+}
+html .tc-tab-buttons.tc-vertical > button {
+	border-start-start-radius: var(--nk-radius-m);
+	border-end-start-radius: var(--nk-radius-m);
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	box-shadow: inset 0 3px 0 var(--tpc-primary);
+}
+html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
+	box-shadow: inset 3px 0 0 var(--tpc-primary);
+}
+html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
+	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
+	color: var(--tpc-foreground);
+	transition-duration: 0.2s;
+}
+html .tc-tab-buttons > button:focus-visible {
+	border-radius: var(--nk-radius-m);
+}
+/* The tabs of the "More" sidebar tab have a border in a fixed grey (#ccc) in Vanilla. */
+html .tc-more-sidebar > .tc-tab-set > .tc-tab-buttons > button {
+	border-inline-end-color: var(--tpc-tab-border);
+}
+
+/* ---------- Drop-down menus ----------
+   A border at 3:1 (dropdown-border: the menu has the colour of the tiddler it covers), the radius
+   of the panels, the text of the interface (the menu of a tiddler inherited the 22.6px of its
+   icons), items 44px high with the radius of a nested element. */
+html :is(.tc-drop-down, .tc-block-dropdown),
+html :is(.tc-tiddler-controls, .tc-page-controls) .tc-drop-down {
+	border-radius: var(--nk-radius-l);
+	padding: 4px;
+	font-size: var(--tp-font-size);
+}
+html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button),
+html .tc-block-dropdown a {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.5em;
+	box-sizing: border-box;
+	min-height: 44px;
+	border-radius: var(--nk-radius-s);
+}
+html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button) svg {
+	flex: none;
+	width: 1.1em;
+	height: 1.1em;
+}
+
+/* ---------- Modals and notifications ---------- */
+html .tc-modal {
+	border-radius: var(--nk-radius-xl);
+}
+html .tc-modal-footer {
+	border-end-start-radius: calc(var(--nk-radius-xl) - 1px);
+	border-end-end-radius: calc(var(--nk-radius-xl) - 1px);
+}
+html .tc-notification {
+	border-radius: var(--nk-radius-l);
+}
+
+/* ---------- Code ---------- */
+html code {
+	border-radius: var(--nk-radius-s);
+}
+html pre {
+	border-radius: var(--nk-radius-l);
+}
+html pre code {
+	border-radius: 0;
+}
