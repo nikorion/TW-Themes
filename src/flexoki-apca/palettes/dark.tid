@@ -73,7 +73,7 @@ nk-flexoki-delete-bg: <<colour nk-flexoki-red-900>>
 nk-flexoki-selection-bg: <<colour nk-flexoki-blue-800>>
 nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-black>>
-nk-flexoki-tx: <<colour nk-flexoki-base-150>>
+nk-flexoki-tx: <<colour nk-flexoki-base-100>>
 nk-flexoki-title: <<colour nk-flexoki-base-100>>
 nk-flexoki-metal-lo: <<colour nk-flexoki-base-150>>
 nk-flexoki-metal-mid: <<colour nk-flexoki-base-100>>

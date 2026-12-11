@@ -17,10 +17,11 @@ type: text/css
 	--nk-flexoki-serif: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
 }
 
-/* Body text at weight 350: on a dark background, light text at 400 looks heavier than it is.
-   Fonts without that weight fall back to 400. */
+/* Body text at weight 400 in both modes (choice of the user, 2026-12-11; 350 before): at 17px, the
+   silver level of APCA asks Lc 83.5 at weight 400 and has no contrast high enough at 300 or 350.
+   The size is fixed, so the weight and the contrast of the dark palette were raised instead. */
 .tc-tiddler-body, .tc-tiddler-preview-preview {
-	font-weight: 350;
+	font-weight: 400;
 }
 
 /* Serif titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */

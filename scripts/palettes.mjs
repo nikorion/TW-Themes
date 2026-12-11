@@ -35,9 +35,10 @@ const THEMES = {
 		description: "Flexoki-APCA Light or Flexoki-APCA Dark, following the setting of the system",
 		// APCA bronze levels by role: body text 90 preferred and 75 minimum, other content text 60,
 		// very muted text and icons 45, borders 15. Body text, links, titles and code >= 75 in both
-		// modes (rule of the user, links never underlined); body text 90 in light mode.
+		// modes (rule of the user, links never underlined); body text 90 in light mode, 85 in dark mode
+		// (silver level for 17px text at weight 400, 2026-12-11).
 		apca: {
-			"foreground|background": [90, 75],
+			"foreground|background": [90, 85],
 			"foreground|page-background": 75, "foreground|pre-background": 75, "foreground|tiddler-editor-background": 75,
 			"foreground|tiddler-info-background": 75, "foreground|dropdown-background": 75, "foreground|modal-footer-background": 75,
 			"foreground|table-header-background": 60, "foreground|table-footer-background": 60, "foreground|dropdown-tab-background": 60,

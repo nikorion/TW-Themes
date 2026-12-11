@@ -1,6 +1,6 @@
 created: 20261209140000000
 creator: nikorion
-modified: 20261209140000000
+modified: 20261211120000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/editor
@@ -14,12 +14,13 @@ type: text/css
 /* Toolbar of the text editor. Vanilla draws each button as a grey pill with a light icon: 2.1:1 in
    the dark palette, under the 3:1 of WCAG 1.4.11, and thirty pills make a heavy block. Here the
    icons stand on the tiddler, in the colour of the tiddler controls; a soft surface appears on
-   hover; a button that is on (preview shown…) is filled with the primary colour. Targets of
-   32 x 32 px at least, 24 px wide for the narrow arrows next to a button (WCAG 2.5.8). */
+   hover; a button that is on (preview shown…) is filled with the primary colour. Every target,
+   the narrow arrows next to a button included, is 44 x 44 px at least (WCAG 2.5.5, level AAA;
+   choice of the user, 2026-12-11: 32 px before, 24 px for the arrows); the toolbar takes more rows. */
 html .tc-editor-toolbar button {
-	min-width: 32px;
-	min-height: 32px;
-	padding: 4px;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 10px;
 	margin: 1px 0 1px 2px;
 	border-radius: 4px;
 	background-color: transparent;
@@ -28,7 +29,7 @@ html .tc-editor-toolbar button {
 	transition: background-color 0.15s ease-out, color 0.15s ease-out, fill 0.15s ease-out;
 }
 html .tc-editor-toolbar button.tc-text-editor-toolbar-item-adjunct {
-	min-width: 24px;
+	min-width: 44px;
 	width: auto;
 	margin-left: 0;
 }

@@ -141,12 +141,14 @@ const ROLES = [
 	// preferred, 75 minimum; other content text 60; very muted text and icons 45; borders 15.
 	// The user's rule (2026-12-08): body text, links, titles and code >= Lc 75 in both modes,
 	// links never underlined. Body text reaches Lc 90 in light mode, where it costs nothing; in
-	// dark mode Lc 90 would need near-white text, against the "soft dark mode" rule, so 75.
+	// dark mode Lc 90 would need near-white text, against the "soft dark mode" rule, so 85: the
+	// silver level of APCA asks Lc 83.5 for 17px text at weight 400 (choice of the user, 2026-12-11:
+	// 17px kept, weight and contrast raised instead; muted text stays at Lc 60, 25 points below).
 	// A Lc given as [light, dark] differs by mode.
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 75]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
 	// Metallic paint of the tiddler titles and of the h1, h2 and h3 headings (choices of the user,
 	// 2026-12-08: dark mode first, then both modes): tones of a gradient fixed to the window, the
