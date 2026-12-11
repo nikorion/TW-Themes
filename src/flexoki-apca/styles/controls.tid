@@ -128,6 +128,34 @@ html .tc-search :is(button.tc-btn-invisible, a):focus-visible {
 	border-radius: var(--nk-radius-m);
 }
 
+/* Title bar of a tiddler: the buttons float at the end of the line, the title flows beside them.
+   On a narrow window, where a word of the title does not fit beside the buttons, Chromium broke
+   the word ("Specime" / "n" at 360px, seen 2026-12-12) while Firefox put the title under the
+   buttons; a bar without break-word let a long unspaced title (a system title) run out of the
+   tiddler. Here the bar is a flexible row that wraps upwards: the title first, as wide as its
+   longest word at least, then the buttons at the end of the line. When that word and the buttons
+   do not fit side by side, the buttons go up to a line of their own and the title takes the whole
+   width below; only a word longer than the whole bar is broken. The buttons stay aligned on the
+   top of the title, as with the float of Vanilla. The bar of the edit template has no buttons
+   inside: unchanged. */
+html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) {
+	display: flex;
+	flex-wrap: wrap-reverse;
+	align-items: flex-end;
+}
+html .tc-tiddler-frame .tc-titlebar > .tc-tiddler-controls {
+	float: none;
+	order: 2;
+	flex: none;
+	margin-inline-start: auto;
+}
+html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddler-controls) {
+	order: 1;
+	flex: 1 1 auto;
+	width: min-content;
+	min-width: 0;
+}
+
 /* Arrows of the lists of the editor (tags, type, field names) and the button that clears the type:
    16 x 20px in Vanilla, 44 x 44px here, the arrow unchanged. */
 html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon) {

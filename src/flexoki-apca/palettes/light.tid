@@ -17,6 +17,7 @@ nk-flexoki-base-700: #575653
 nk-flexoki-base-800: #403E3C
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
+nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l46: #585753
 nk-flexoki-red-100: #FFCABB
 nk-flexoki-red-700: #942822
@@ -114,6 +115,14 @@ nk-flexoki-chrome-title-sky: #293B4E
 nk-flexoki-chrome-title-lo: #131A23
 nk-flexoki-chrome-title-ground: #604630
 nk-flexoki-chrome-title-flash: #52585E
+nk-flexoki-frame-mid: #616B75
+nk-flexoki-frame-hi: #818B96
+nk-flexoki-frame-sky: #586C80
+nk-flexoki-frame-lo: #3E4750
+nk-flexoki-frame-ground: #957760
+nk-flexoki-frame-flash: #FFFDF5
+nk-flexoki-frame-glint: #FFFDF5
+nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>
 nk-flexoki-site-iris-1: #615D9D
 nk-flexoki-site-iris-2: #865081
 nk-flexoki-site-iris-3: #974E43

@@ -240,10 +240,9 @@ const ROLES = [
 const CHROME = { h: 250, c: 0.02, th: 60, tc: 0.05 }; // OKLCH hue and chroma of the metal and of its warm tint
 const CHROME_RATIO = { light: 7, dark: 4.5 };
 const CHROME_SETS = [["", 60], ["title-", 45]];
-function chrome(mode, bgs, minLc) {
+function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 	const light = mode === "light";
 	const rad = (d) => (d * Math.PI) / 180;
-	const target = CHROME_RATIO[mode];
 	let L = light ? 0.9 : 0.35; // lightness where the metal itself reaches the ratio
 	while (ratio(parse(inGamut(L, CHROME.c, rad(CHROME.h))), bgs[0]) < target) L += light ? -0.004 : 0.004;
 	const ok = (x) => bgs.every((b) => ratio(parse(x), b) >= target && Math.abs(apca(parse(x), b)) >= minLc);
@@ -263,6 +262,16 @@ function chrome(mode, bgs, minLc) {
 		flash: light ? col(L, CHROME.c * 0.6) : "#FFFDF5", // the swept band
 	};
 }
+
+// ---------- Chrome frame of the tiddlers ----------
+// The border of the tiddlers (styles/frame.tid, 2026-12-12): the same chrome as the headings, bands
+// and swept band, but the tones of a border, not of a text: 3:1 on the page around the tiddler
+// (WCAG 1.4.11, it is the edge of the tiddler) and on the paper inside, Lc 15 (borders). So the metal
+// is lighter in light mode and darker in dark mode than on the headings. The swept band and the
+// glints of the thin line in the border are reflections, free of any threshold (decoration);
+// the cut, a line of 1px between the border and the text, is the black of Flexoki in both modes.
+// Written as nk-flexoki-frame-<tone>, nk-flexoki-frame-glint and nk-flexoki-frame-cut.
+const FRAME = { ratio: 3, lc: 15, glint: "#FFFDF5" };
 
 // ---------- Iridescent titanium of the site title ----------
 // Metallic paint of the site title (choice of the user, 2026-12-11, replacing the magenta of
@@ -406,6 +415,7 @@ function build(mode) {
 	};
 	for (const v of Object.values(KEYS)) if (direct(v)) used.add(direct(v));
 	if (dark) for (const h of HOLO) used.add(`${h}-${HOLO_STEP.dark}`);
+	used.add("base-black"); // the cut of the chrome frame, in both modes
 	const holo = (h) => {
 		if (dark) return `<<colour nk-flexoki-${h}-${HOLO_STEP.dark}>>`;
 		const p = parse(hex("bg")), a = parse(FLEXOKI[h][HOLO_STEP.light]);
@@ -427,6 +437,15 @@ function build(mode) {
 		console.log(`${mode} chrome ${set || "headings "}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
 		return Object.entries(t).map(([k, v]) => `nk-flexoki-chrome-${set}${k}: ${v}`);
 	});
+	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
+	const frameBgs = [parse(hex("bg-2")), ...bgs];
+	const fr = chrome(mode, frameBgs, FRAME.lc, FRAME.ratio);
+	fr.flash = FRAME.glint;
+	const frameTones = Object.entries(fr).filter(([k]) => k !== "flash").map(([, x]) => x);
+	const frameLow = Math.min(...frameTones.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
+	console.log(`${mode} chrome of the frame: ${frameLow.toFixed(2)}:1 at least on the page and the tiddler`);
+	const frameLines = [...Object.entries(fr).map(([k, v]) => `nk-flexoki-frame-${k}: ${v}`),
+		`nk-flexoki-frame-glint: ${FRAME.glint}`, "nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>"];
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
 	const ir = iris(mode, irisBgs);
@@ -453,6 +472,7 @@ function build(mode) {
 		`nk-flexoki-sparkle-size: ${SPARKLE[mode].size}`,
 		`nk-flexoki-sparkle-extra: ${SPARKLE[mode].extra}`,
 		...chromeLines,
+		...frameLines,
 		...irisLines,
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),

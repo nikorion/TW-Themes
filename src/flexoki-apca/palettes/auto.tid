@@ -262,6 +262,14 @@ nk-flexoki-chrome-title-sky: <$transclude $tiddler="$:/themes/nikorion/flexoki-a
 nk-flexoki-chrome-title-lo: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-title-lo"/>
 nk-flexoki-chrome-title-ground: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-title-ground"/>
 nk-flexoki-chrome-title-flash: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-title-flash"/>
+nk-flexoki-frame-mid: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-mid"/>
+nk-flexoki-frame-hi: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-hi"/>
+nk-flexoki-frame-sky: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-sky"/>
+nk-flexoki-frame-lo: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-lo"/>
+nk-flexoki-frame-ground: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-ground"/>
+nk-flexoki-frame-flash: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-flash"/>
+nk-flexoki-frame-glint: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-glint"/>
+nk-flexoki-frame-cut: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-frame-cut"/>
 nk-flexoki-site-iris-1: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-site-iris-1"/>
 nk-flexoki-site-iris-2: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-site-iris-2"/>
 nk-flexoki-site-iris-3: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-site-iris-3"/>
