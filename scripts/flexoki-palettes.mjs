@@ -20,7 +20,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse, ratio, apca, over } from "./contrast.mjs";
+import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = join(root, "src", "flexoki-apca", "palettes");

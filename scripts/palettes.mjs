@@ -16,12 +16,13 @@
 // palettes named in $:/config/nikorion/folio/palette-light|dark; Flexoki-APCA's names them directly.
 // A theme may set "apca": APCA levels by role that replace the Lc of the pairs below, as
 // [light, dark] by the color-scheme of the palette, plus pairs of its own.
-// No dependency: contrast measures in contrast.mjs.
+// Contrast measures (WCAG 2 ratio, APCA): outils/contrast.mjs of the sibling project
+// documents/documentation-numerique (C:\projects\documents), shared by several projects.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse, over, ratio, apca } from "./contrast.mjs";
+import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");

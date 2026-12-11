@@ -36,7 +36,7 @@ Le thème habille aussi l’éditeur, l’aperçu, la barre d’outils et le pan
 
 ### Le design en général
 
-- **Guide de la documentation numérique** (`C:\projects\documents\documentation-numerique\`) : la référence, en 11 chapitres. Il couvre le contraste et la couleur, le daltonisme, les thèmes clair et sombre, la lisibilité du texte, la structure et les tableaux, l’émotion et la culture, le vocabulaire, la vérification et les choix faits.
+- **Guide de la documentation numérique** (`C:\projects\documents\documentation-numerique\`) : la référence, en 11 chapitres. Il couvre le contraste et la couleur, le daltonisme, les thèmes clair et sombre, la lisibilité du texte, la structure et les tableaux, l’émotion et la culture, le vocabulaire, la vérification et les choix faits. Il contient aussi le calculateur de contraste (`outils/contrast.mjs`) qu’emploient les scripts de palettes de ce dépôt.
 - **Règles du gabarit de la skill `markdown-html`** : vos gouts chiffrés. On y trouve la part de lisibilité et d’esthétique, le thème sombre doux, les seuils de contraste, les 80 caractères par ligne au plus et la durée des transitions. Ces règles sont les plus récentes : elles l’emportent sur les notes plus anciennes.
 - **Skill `calibre-style`** : un autre thème de lecture, clair et sombre, pour la visionneuse de livres numériques Calibre.
 - **Skills `redaction-fr` et `redaction-en`** : la lisibilité du texte lui-même, avec des phrases courtes, un niveau collège et une écriture pensée pour l’écran.

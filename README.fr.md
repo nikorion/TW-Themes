@@ -80,7 +80,7 @@ Folio est un thème pensé pour la lecture. Il s’appuie sur le thème Vanilla 
 - `src/folio/overrides/` contient des tiddlers qui portent le titre d’un shadow tiddler du cœur, du thème Vanilla ou d’un plugin tiers, et le remplacent donc.
 - `plugin-priority` 100 fait enregistrer le plugin après le cœur (0), les autres thèmes et tous les plugins ordinaires (1) : ses shadow tiddlers l’emportent toujours.
 
-Après toute modification de `light.tid`, `dark.tid` ou `fallbacks.tid`, lancez `pnpm palettes`. Le script réécrit `auto.tid` et vérifie chaque couleur de texte sur son fond : un rapport d’au moins 7:1 pour le texte, comme le demande le niveau AAA des règles pour l’accessibilité des contenus web (WCAG 1.4.6), plus un contraste APCA (Accessible Perceptual Contrast Algorithm) de Lc 74 pour le texte courant, les liens et le code, de Lc 60 pour les commentaires de code, et 3:1 pour les icônes. Il n’a besoin d’aucune dépendance.
+Après toute modification de `light.tid`, `dark.tid` ou `fallbacks.tid`, lancez `pnpm palettes`. Le script réécrit `auto.tid` et vérifie chaque couleur de texte sur son fond : un rapport d’au moins 7:1 pour le texte, comme le demande le niveau AAA des règles pour l’accessibilité des contenus web (WCAG 1.4.6), plus un contraste APCA (Accessible Perceptual Contrast Algorithm) de Lc 74 pour le texte courant, les liens et le code, de Lc 60 pour les commentaires de code, et 3:1 pour les icônes. Il n’a besoin d’aucun paquet npm, mais il prend ses mesures de contraste dans un projet voisin, `documents/documentation-numerique`, situé quatre dossiers plus haut (`C:\projects\documents\documentation-numerique` sur la machine de l’auteur). Sans lui, `pnpm palettes` et `pnpm flexoki` s’arrêtent sur une erreur ; les thèmes se construisent quand même, car les palettes qu’ils écrivent sont commitées.
 
 ## Installer Folio
 
@@ -114,7 +114,6 @@ Installez-le comme Folio : reliez `src/flexoki-apca` sous le nom `nikorion/flex
 | `scripts/palettes.mjs` | Génère la palette Auto de chaque thème, vérifie les clés et les contrastes |
 | `scripts/flexoki-palettes.mjs` | Génère *Flexoki-APCA Light* et *Flexoki-APCA Dark* |
 | `scripts/backdrop.mjs` | Génère le fond de page des deux thèmes |
-| `scripts/contrast.mjs` | Rapport WCAG 2 et contraste APCA, communs aux 2 scripts |
 | `src/flexoki-apca/palettes/*.tid` | Les palettes de Flexoki-APCA (générées) et sa sélection par défaut |
 | `src/folio/styles/*.tid` | Feuilles de style taguées `$:/tags/Stylesheet` |
 | `src/folio/palettes/*.tid` | Les palettes, les valeurs de repli des clés optionnelles et la sélection par défaut |

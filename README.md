@@ -80,7 +80,7 @@ Folio is a theme made for reading. It builds on the Vanilla theme and works with
 - `src/folio/overrides/` holds tiddlers that share the title of a shadow tiddler of the core, the Vanilla theme or a third-party plugin, and so replace it.
 - `plugin-priority` 100 makes the plugin register after the core (0), the other themes and all ordinary plugins (1), so its shadow tiddlers always win.
 
-After changing `light.tid`, `dark.tid` or `fallbacks.tid`, run `pnpm palettes`. It writes `auto.tid` again and checks each text colour against its background: a ratio of 7:1 at least for text, as level AAA of the Web Content Accessibility Guidelines requires (WCAG 1.4.6), plus an APCA (Accessible Perceptual Contrast Algorithm) contrast of Lc 74 for body text, links and code, Lc 60 for code comments, and 3:1 for icons. The script needs no dependency.
+After changing `light.tid`, `dark.tid` or `fallbacks.tid`, run `pnpm palettes`. It writes `auto.tid` again and checks each text colour against its background: a ratio of 7:1 at least for text, as level AAA of the Web Content Accessibility Guidelines requires (WCAG 1.4.6), plus an APCA (Accessible Perceptual Contrast Algorithm) contrast of Lc 74 for body text, links and code, Lc 60 for code comments, and 3:1 for icons. The script has no npm dependency, but it imports its contrast measures from a sibling project, `documents/documentation-numerique`, found four folders up (`C:\projects\documents\documentation-numerique` on the author's machine). Without it, `pnpm palettes` and `pnpm flexoki` stop with an error; the themes still build, since the palettes they write are committed.
 
 ## Install Folio
 
@@ -114,7 +114,6 @@ Install it like Folio: link `src/flexoki-apca` as `nikorion/flexoki-apca`, list 
 | `scripts/palettes.mjs` | Generates the Auto palette of each theme, checks keys and contrasts |
 | `scripts/flexoki-palettes.mjs` | Generates *Flexoki-APCA Light* and *Flexoki-APCA Dark* |
 | `scripts/backdrop.mjs` | Generates the page backdrop of both themes |
-| `scripts/contrast.mjs` | WCAG 2 ratio and APCA contrast, shared by the 2 scripts |
 | `src/flexoki-apca/palettes/*.tid` | The palettes of Flexoki-APCA (generated) and its default selection |
 | `src/folio/styles/*.tid` | Stylesheets tagged `$:/tags/Stylesheet` |
 | `src/folio/palettes/*.tid` | The palettes, the fallbacks of the optional keys and the default selection |
