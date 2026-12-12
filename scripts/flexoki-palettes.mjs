@@ -101,7 +101,7 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2", "tx-edit",
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2", "tx-edit", "tx-def",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Links at the highest chroma (choice of the user, 2026-12-12: "more punch"): at each OKLCH lightness
@@ -160,19 +160,26 @@ const TONED = {
 	// Inline code in dark mode (choice of the user, 2026-12-12): the black of the inset surfaces made it
 	// a dark hole in the tiddler; now 70% of the way from the page to the tiddler, near the tiddler,
 	// still told apart by its border, its colour and its monospace font. Light mode: base 50, as inset.
-	"code-bg": { dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))] },
+	// Light mode too (request of the user, 2026-12-12: inline code a little lighter): its orange is
+	// already at the edge of the gamut at 7:1 on base 50, so only a lighter background lets it rise
+	// (OKLCH lightness 0.44 to 0.46); same 70% as in dark mode.
+	"code-bg": {
+		light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))],
+		dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))],
+	},
 	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
 	// turned towards red, hue 93 to 82, same OKLCH lightness and chroma. Dark mode: the brown of the
 	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
-	// of the highlights (role title, base 100) keeps 7:1 and Lc 75; lighter and greyer than the blue 800
-	// of the selection.
+	// of the highlights (role title, base 100) keeps 7:1 and Lc 75; lighter than the blue 800 of the
+	// selection. Then more vivid (request of the user, 2026-12-12): the highest chroma the sRGB gamut
+	// holds there (0.116, chroma 0.4 asked), same hue and thresholds.
 	"highlight-bg": {
 		light: () => { const [L, C] = toOklch(FLEXOKI.yellow["150"]); return ["yellow", inGamut(L, C, rad(82))]; },
 		dark: () => {
 			const t = parse(FLEXOKI.base["100"]);
 			let x;
 			for (let L = 0.3; L < 0.6; L += 0.002) {
-				const c = inGamut(L, 0.045, rad(250));
+				const c = inGamut(L, 0.4, rad(250));
 				if (ratio(t, parse(c)) < 7 || Math.abs(apca(t, parse(c))) < 75) break;
 				x = c;
 			}
@@ -217,6 +224,10 @@ const ROLES = [
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
+	// Definitions (dd, styles/typography.tid), a little lighter than the body text in light mode
+	// (request of the user, 2026-12-12): at Lc 90, the level of the body text rule, where base 900 gives
+	// Lc 100; 7:1 alone would reach the muted text (tx-2) and lose the hierarchy. Dark mode: body text.
+	["tx-def", "base", "600", "100", [["bg", 7, [90, 85]]]],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers

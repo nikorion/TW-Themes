@@ -98,6 +98,12 @@ html .tc-site-title {
 .tc-tiddler-body, .tc-tiddler-preview-preview {
 	--nk-flexoki-measure: 32.8em;
 }
+/* Definitions a little lighter than the body text in light mode (request of the user, 2026-12-12):
+   role tx-def of the palette, at the level of the body text rule (Lc 90); the same as the body text
+   in dark mode. Another palette: not defined, body text. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) dd {
+	color: var(--tpc-nk-flexoki-tx-def, inherit);
+}
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6):not(.tc-control-panel *, .tc-plugin-info *) {
 	max-inline-size: var(--nk-flexoki-measure);
 }

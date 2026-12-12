@@ -43,7 +43,7 @@ nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-950: #101A24
-nk-flexoki-blue-l40: #364B61
+nk-flexoki-blue-l41: #004B85
 nk-flexoki-blue-l85c: #A6D4FF
 nk-flexoki-blue-l84: #9FD1FF
 nk-flexoki-purple-300: #A699D0
@@ -65,7 +65,7 @@ nk-flexoki-ui-3: <<colour nk-flexoki-base-600>>
 nk-flexoki-ui-field: <<colour nk-flexoki-base-600>>
 nk-flexoki-alert-bg: <<colour nk-flexoki-yellow-950>>
 nk-flexoki-message-bg: <<colour nk-flexoki-blue-950>>
-nk-flexoki-highlight-bg: <<colour nk-flexoki-blue-l40>>
+nk-flexoki-highlight-bg: <<colour nk-flexoki-blue-l41>>
 nk-flexoki-tag-bg: <<colour nk-flexoki-yellow-900>>
 nk-flexoki-insert-bg: <<colour nk-flexoki-green-900>>
 nk-flexoki-delete-bg: <<colour nk-flexoki-red-900>>
@@ -74,6 +74,7 @@ nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-black>>
 nk-flexoki-tx: <<colour nk-flexoki-base-100>>
 nk-flexoki-tx-edit: <<colour nk-flexoki-base-l90>>
+nk-flexoki-tx-def: <<colour nk-flexoki-base-100>>
 nk-flexoki-title: <<colour nk-flexoki-base-100>>
 nk-flexoki-tx-2: <<colour nk-flexoki-base-l77>>
 nk-flexoki-tx-3: <<colour nk-flexoki-base-400>>
