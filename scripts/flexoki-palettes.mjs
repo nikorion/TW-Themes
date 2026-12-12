@@ -36,10 +36,13 @@ const opacityMatch = /tiddler-background\) (\d+)%, transparent/
 const TIDDLER_OPACITY = opacityMatch ? Number(opacityMatch[1]) / 100 : 1;
 // Glazed paper (choice of the user, 2026-12-08): a white, partly transparent, over a part of each
 // tiddler cut by a sharp diagonal, barely visible. Written as the key nk-flexoki-gloss, and text
-// on the tiddlers is checked over it too (it lowers the contrast a little). Dark mode only (choice
-// of the user, 2026-12-08): on the near-white light paper it could not be seen, even at 0.5, so 0
-// there; dark 0.025 (0.035 before, a little less visible as asked).
-const GLOSS = { light: 0, dark: 0.025 };
+// on the tiddlers is checked over it too (it lowers the contrast of light text a little). Dark 0.025
+// (0.035 before, a little less visible as asked). Light: 0 from 2026-12-08, invisible on the
+// near-white paper even at 0.5; 0.45 since 2026-12-12 on the cream paper (#FFF4DC), the lowest
+// alpha seen without looking for it (0.3 only when looked for; board
+// C:\transit\TW-Themes\plan4\papier-glace-clair.html): an OKLab difference of 0.020 from the
+// paper, near the 0.024 of the dark mode.
+const GLOSS = { light: 0.45, dark: 0.025 };
 
 // ---------- Flexoki scales (README of kepano/flexoki, MIT licence, Copyright (c) 2023 Steph Ango) ----------
 
@@ -281,17 +284,17 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 }
 
 // ---------- Metal frame of the tiddlers ----------
-// The border of the tiddlers (styles/frame.tid, 2026-12-12): chrome in light mode, the bands of the
-// headings; iridescent titanium in dark mode, the bands of the site title (choice of the user, the
-// same day). Both with the swept band of the headings, and the tones of a border, not of a text:
-// 3:1 on the page around the tiddler (WCAG 1.4.11, it is the edge of the tiddler) and on the paper
-// inside, Lc 15 (borders). So the chrome is lighter than on the headings, and the titanium darker and
-// more vivid than on the site title. The swept band and the glints of the thin line in the border are
-// reflections, free of any threshold (decoration); the cut, a line of 1px between the border and the
-// text, is the black of Flexoki in both modes. Written as nk-flexoki-frame-<tone> (chrome),
-// nk-flexoki-frame-iris-1…6 (titanium, transparent in light mode, where the chrome under it shows),
-// nk-flexoki-frame-glint and nk-flexoki-frame-cut.
-const FRAME = { ratio: 3, lc: 15, glint: "#FFFDF5" };
+// The border of the tiddlers (styles/frame.tid, 2026-12-12): iridescent titanium in both modes, the
+// bands of the site title (choices of the user: chrome first, titanium in dark mode, then in light
+// mode too), with the swept band of the headings. The tones of a border, not of a text: 3:1 on the
+// page around the tiddler (WCAG 1.4.11, it is the edge of the tiddler) and on the paper inside, Lc 15
+// (borders), so darker and more vivid than on the site title (chroma 0.12 in both modes, chosen over
+// 0.07 in light mode, dull; board C:\transit\TW-Themes\plan4\cadre-etroit.html). The swept band
+// (nk-flexoki-frame-flash) and the glints of the thin line in the border (nk-flexoki-frame-glint) are
+// reflections, free of any threshold (decoration); the cut (nk-flexoki-frame-cut), a line of 1px
+// between the border and the text, is the black of Flexoki in both modes. Written as
+// nk-flexoki-frame-iris-1…6.
+const FRAME = { glint: "#FFFDF5" };
 const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 15, floor: 0 };
 
 // ---------- Iridescent titanium of the site title ----------
@@ -461,20 +464,12 @@ function build(mode) {
 	});
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
-	const fr = chrome(mode, frameBgs, FRAME.lc, FRAME.ratio);
-	fr.flash = FRAME.glint;
-	const frameTones = Object.entries(fr).filter(([k]) => k !== "flash").map(([, x]) => x);
-	const frameLow = Math.min(...frameTones.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
-	console.log(`${mode} chrome of the frame: ${frameLow.toFixed(2)}:1 at least on the page and the tiddler`);
-	// Titanium in dark mode, checked like the chrome; in light mode transparent: the chrome shows
-	const frameIris = dark ? iris(mode, frameBgs, FRAME_IRIS).bands : FRAME_IRIS.hues.map(() => "#00000000");
-	if (dark) {
-		const irisLow = Math.min(...frameIris.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
-		console.log(`${mode} titanium of the frame: ${irisLow.toFixed(2)}:1 at least on the page and the tiddler`);
-	}
-	const frameLines = [...Object.entries(fr).map(([k, v]) => `nk-flexoki-frame-${k}: ${v}`),
-		...frameIris.map((x, i) => `nk-flexoki-frame-iris-${i + 1}: ${x}`),
-		`nk-flexoki-frame-glint: ${FRAME.glint}`, "nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>"];
+	const frameIris = iris(mode, frameBgs, FRAME_IRIS).bands;
+	const frameIrisLow = Math.min(...frameIris.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
+	console.log(`${mode} titanium of the frame: ${frameIrisLow.toFixed(2)}:1 at least on the page and the tiddler`);
+	const frameLines = [...frameIris.map((x, i) => `nk-flexoki-frame-iris-${i + 1}: ${x}`),
+		`nk-flexoki-frame-flash: ${FRAME.glint}`, `nk-flexoki-frame-glint: ${FRAME.glint}`,
+		"nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>"];
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
 	const ir = iris(mode, irisBgs);

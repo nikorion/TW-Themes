@@ -87,16 +87,11 @@ const THEMES = {
 				[`nk-flexoki-chrome-title-${k}`, "background", [7, 4.5], 45],
 				[`nk-flexoki-chrome-${k}`, "background", [7, 4.5], 60],
 			]),
-			// Metal frame of the tiddlers (styles/frame.tid): 3:1 on the page and on the tiddler,
-			// Lc 15 (borders); its swept band and its glints are reflections, not checked. Titanium in
-			// dark mode only (transparent in light mode, where the chrome under it shows)
-			...["mid", "hi", "sky", "lo", "ground"].flatMap((k) => [
-				[`nk-flexoki-frame-${k}`, "page-background", 3, 15],
-				[`nk-flexoki-frame-${k}`, "background", 3, 15],
-			]),
+			// Titanium frame of the tiddlers (styles/frame.tid): 3:1 on the page and on the tiddler,
+			// Lc 15 (borders); its swept band and its glints are reflections, not checked
 			...["1", "2", "3", "4", "5", "6"].flatMap((k) => [
-				[`nk-flexoki-frame-iris-${k}`, "page-background", [0, 3], [0, 15]],
-				[`nk-flexoki-frame-iris-${k}`, "background", [0, 3], [0, 15]],
+				[`nk-flexoki-frame-iris-${k}`, "page-background", 3, 15],
+				[`nk-flexoki-frame-iris-${k}`, "background", 3, 15],
 			]),
 			// Iridescent titanium of the site title (styles/metal.tid): 4.5:1 and Lc 60, like the site
 			// title, on the page where it stands and on the tiddler

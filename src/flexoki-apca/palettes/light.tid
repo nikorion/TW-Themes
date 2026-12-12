@@ -94,7 +94,7 @@ nk-flexoki-info: <<colour nk-flexoki-blue-800>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>
 nk-flexoki-success: <<colour nk-flexoki-green-600>>
 nk-flexoki-download-bg: <<colour nk-flexoki-green-700>>
-nk-flexoki-gloss: rgba(255, 255, 255, 0)
+nk-flexoki-gloss: rgba(255, 255, 255, 0.45)
 nk-flexoki-holo-1: #50C4B3
 nk-flexoki-holo-2: #43A2C7
 nk-flexoki-holo-3: #5271DB
@@ -117,18 +117,13 @@ nk-flexoki-chrome-title-sky: #253749
 nk-flexoki-chrome-title-lo: #0F171F
 nk-flexoki-chrome-title-ground: #5C412C
 nk-flexoki-chrome-title-flash: #4E5359
-nk-flexoki-frame-mid: #5E6771
-nk-flexoki-frame-hi: #7D8792
-nk-flexoki-frame-sky: #55687D
-nk-flexoki-frame-lo: #3B434D
-nk-flexoki-frame-ground: #91745D
+nk-flexoki-frame-iris-1: #7974C4
+nk-flexoki-frame-iris-2: #A763A1
+nk-flexoki-frame-iris-3: #BC6153
+nk-flexoki-frame-iris-4: #9B7B09
+nk-flexoki-frame-iris-5: #00938D
+nk-flexoki-frame-iris-6: #4184C4
 nk-flexoki-frame-flash: #FFFDF5
-nk-flexoki-frame-iris-1: #00000000
-nk-flexoki-frame-iris-2: #00000000
-nk-flexoki-frame-iris-3: #00000000
-nk-flexoki-frame-iris-4: #00000000
-nk-flexoki-frame-iris-5: #00000000
-nk-flexoki-frame-iris-6: #00000000
 nk-flexoki-frame-glint: #FFFDF5
 nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>
 nk-flexoki-site-iris-1: #5D5999
