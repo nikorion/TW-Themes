@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261212220000000
+modified: 20261212230000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -18,14 +18,16 @@ type: text/css
    in dark mode, Lc 60: nk-flexoki-head-iris-<n>. With another palette they fall back to currentColor
    (plain headings).
 
-   The tiddler titles have no metal: the colour of the text (choice of the user, 2026-12-12; chrome on
-   2026-12-11, titanium for a few hours on 2026-12-12).
-
-   Chrome, set aside on 2026-12-12 and kept for later: --nk-metal-chrome below, not applied (to bring
-   it back, put it in place of --nk-metal-titanium in background-image, with the clipping of the text).
-   A sharp horizon, cool sky above and warm ground below, in bands repeating every 120 px and fixed to
-   the window; tones nk-flexoki-chrome-<tone> (h1, h2) and nk-flexoki-chrome-title-<tone> (tiddler
-   title), still generated and checked.
+   Chrome on the tiddler titles (choice of the user, 2026-12-12, after titanium and then the colour of
+   the text for a few hours the same day; chosen on 2026-12-11 from the board
+   C:\transit\TW-Themes\titres-metal.html): a sharp horizon, cool sky above and warm ground below, in
+   bands repeating every 120 px and fixed to the window, so that they slide over the title as the
+   story scrolls. No light of its own (choice of the user, 2026-12-12; the title will be sticky with
+   scroll-layout). Tones nk-flexoki-chrome-title-<tone>, generated and checked by
+   scripts/flexoki-palettes.mjs: 7:1 in light mode, 4.5:1 in dark mode, Lc 45; with another palette
+   they fall back to currentColor (a plain title, tiddler-title-foreground). The chrome of h1 and h2,
+   set aside on 2026-12-12, is kept in --nk-metal-chrome below, not applied (tones
+   nk-flexoki-chrome-<tone>, still generated and checked).
 
    The same titanium on the site title (choice of the user, 2026-12-11, replacing the magenta of
    2026-12-08), held like the site title (4.5:1, Lc 60): nk-flexoki-site-iris-<n>, pastel in dark
@@ -63,6 +65,7 @@ type: text/css
 			--nk-iris-6: var(--tpc-nk-flexoki-site-iris-6, currentColor);
 			--nk-iris-flash: var(--tpc-nk-flexoki-site-iris-flash, transparent);
 		}
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *),
 		html body.tc-body .tc-site-title {
 			--nk-metal-titanium: repeating-linear-gradient(115deg,
@@ -101,7 +104,6 @@ type: text/css
 				}
 			}
 		}
-		/* Set aside, not applied */
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
 			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-title-mid, currentColor);
 			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-title-hi, currentColor);
@@ -120,8 +122,14 @@ type: text/css
 				var(--nk-chrome-hi) 108px,
 				var(--nk-chrome-mid) 120px);
 		}
+		/* Tiddler title: chrome alone (h1 and h2 leave it aside) */
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
+			background-image: var(--nk-metal-chrome);
+			background-attachment: fixed;
+		}
 		/* Gecko: nothing fixed in clipped text */
 		@supports (-moz-appearance: none) {
+			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
 				background-attachment: scroll;
 			}
