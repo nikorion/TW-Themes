@@ -142,10 +142,12 @@ const HOLO_STEP = { light: "600", dark: "300" };
 // nk-flexoki-editor-bold, read by styles/codemirror.tid). Light mode unchanged: body text, 700.
 const EDITOR_BOLD = { light: 700, dark: 500 };
 // Size of the sparkles, written as nk-flexoki-sparkle-size (tile of the dots) and -extra (tile of a
-// second, denser layer; 0px = none). One-pixel glints showed no colour on the light paper: there,
-// dots 1.7 times larger and more of them (choice of the user, 2026-12-09: 2.5 times larger was a bit
-// too visible).
-const SPARKLE = { light: { size: "400px", extra: "400px" }, dark: { size: "240px", extra: "0px" } };
+// second, denser layer, about 2.5 times as many dots, the first ones included; 0px = none).
+// One-pixel glints showed no colour on the light paper: there, dots 1.7 times larger (choice of the
+// user, 2026-12-09: 2.5 times larger was a bit too visible). Fewer in light mode, more in dark mode
+// (request of the user, 2026-12-12; board C:\transit\TW-Themes\plan2\paillettes.html): the denser
+// layer moved from the light mode (about 2.4 times fewer glints) to the dark one (about 2.9 times more).
+const SPARKLE = { light: { size: "400px", extra: "0px" }, dark: { size: "240px", extra: "240px" } };
 // Backgrounds computed instead of taken from a Flexoki step, by mode:
 // role → (hex of a role already built) → [hue name, colour].
 const rad = (d) => (d * Math.PI) / 180;

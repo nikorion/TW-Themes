@@ -112,7 +112,7 @@ nk-flexoki-holo-7: <<colour nk-flexoki-purple-300>>
 nk-flexoki-holo-8: <<colour nk-flexoki-magenta-300>>
 nk-flexoki-editor-bold: 500
 nk-flexoki-sparkle-size: 240px
-nk-flexoki-sparkle-extra: 0px
+nk-flexoki-sparkle-extra: 240px
 nk-flexoki-chrome-mid: #ACB7C2
 nk-flexoki-chrome-hi: #F2F7FD
 nk-flexoki-chrome-sky: #A3B8CF

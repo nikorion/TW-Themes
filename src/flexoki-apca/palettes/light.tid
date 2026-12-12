@@ -105,7 +105,7 @@ nk-flexoki-holo-7: #A1BC53
 nk-flexoki-holo-8: #5FCD81
 nk-flexoki-editor-bold: 700
 nk-flexoki-sparkle-size: 400px
-nk-flexoki-sparkle-extra: 400px
+nk-flexoki-sparkle-extra: 0px
 nk-flexoki-chrome-mid: #323A44
 nk-flexoki-chrome-hi: #4F5862
 nk-flexoki-chrome-sky: #293B4E
