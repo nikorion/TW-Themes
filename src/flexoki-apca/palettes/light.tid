@@ -121,6 +121,12 @@ nk-flexoki-frame-sky: #586C80
 nk-flexoki-frame-lo: #3E4750
 nk-flexoki-frame-ground: #957760
 nk-flexoki-frame-flash: #FFFDF5
+nk-flexoki-frame-iris-1: #00000000
+nk-flexoki-frame-iris-2: #00000000
+nk-flexoki-frame-iris-3: #00000000
+nk-flexoki-frame-iris-4: #00000000
+nk-flexoki-frame-iris-5: #00000000
+nk-flexoki-frame-iris-6: #00000000
 nk-flexoki-frame-glint: #FFFDF5
 nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>
 nk-flexoki-site-iris-1: #615D9D

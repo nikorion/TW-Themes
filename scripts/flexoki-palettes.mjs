@@ -263,15 +263,19 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 	};
 }
 
-// ---------- Chrome frame of the tiddlers ----------
-// The border of the tiddlers (styles/frame.tid, 2026-12-12): the same chrome as the headings, bands
-// and swept band, but the tones of a border, not of a text: 3:1 on the page around the tiddler
-// (WCAG 1.4.11, it is the edge of the tiddler) and on the paper inside, Lc 15 (borders). So the metal
-// is lighter in light mode and darker in dark mode than on the headings. The swept band and the
-// glints of the thin line in the border are reflections, free of any threshold (decoration);
-// the cut, a line of 1px between the border and the text, is the black of Flexoki in both modes.
-// Written as nk-flexoki-frame-<tone>, nk-flexoki-frame-glint and nk-flexoki-frame-cut.
+// ---------- Metal frame of the tiddlers ----------
+// The border of the tiddlers (styles/frame.tid, 2026-12-12): chrome in light mode, the bands of the
+// headings; iridescent titanium in dark mode, the bands of the site title (choice of the user, the
+// same day). Both with the swept band of the headings, and the tones of a border, not of a text:
+// 3:1 on the page around the tiddler (WCAG 1.4.11, it is the edge of the tiddler) and on the paper
+// inside, Lc 15 (borders). So the chrome is lighter than on the headings, and the titanium darker and
+// more vivid than on the site title. The swept band and the glints of the thin line in the border are
+// reflections, free of any threshold (decoration); the cut, a line of 1px between the border and the
+// text, is the black of Flexoki in both modes. Written as nk-flexoki-frame-<tone> (chrome),
+// nk-flexoki-frame-iris-1…6 (titanium, transparent in light mode, where the chrome under it shows),
+// nk-flexoki-frame-glint and nk-flexoki-frame-cut.
 const FRAME = { ratio: 3, lc: 15, glint: "#FFFDF5" };
+const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 15, floor: 0 };
 
 // ---------- Iridescent titanium of the site title ----------
 // Metallic paint of the site title (choice of the user, 2026-12-11, replacing the magenta of
@@ -280,15 +284,16 @@ const FRAME = { ratio: 3, lc: 15, glint: "#FFFDF5" };
 // the headings. Held to the rule of the site title, 4.5:1 and Lc 60 in both modes, on the page
 // where it stands and, like the headings, on the tiddler, its mix with the page and the glazed
 // paper. Written as nk-flexoki-site-iris-1…6 and nk-flexoki-site-iris-flash.
-const IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.1, ratio: 4.5, lc: 60 };
-function iris(mode, bgs) {
+// floor: lowest lightness of the bands in dark mode (light pastel bands on the site title).
+const IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.1, ratio: 4.5, lc: 60, floor: 0.82 };
+function iris(mode, bgs, spec = IRIS) {
 	const light = mode === "light";
 	const rad = (d) => (d * Math.PI) / 180;
 	// lightness where the first hue reaches the ratio on the page, then a little past it, as on the board
 	let L = light ? 0.9 : 0.35;
-	while (ratio(parse(inGamut(L, IRIS.c, rad(IRIS.hues[0]))), bgs[0]) < IRIS.ratio) L += light ? -0.004 : 0.004;
-	const start = light ? L - 0.03 : Math.max(L + 0.05, 0.82);
-	const ok = (x) => bgs.every((b) => ratio(parse(x), b) >= IRIS.ratio && Math.abs(apca(parse(x), b)) >= IRIS.lc);
+	while (ratio(parse(inGamut(L, spec.c, rad(spec.hues[0]))), bgs[0]) < spec.ratio) L += light ? -0.004 : 0.004;
+	const start = light ? L - 0.03 : Math.max(L + 0.05, spec.floor);
+	const ok = (x) => bgs.every((b) => ratio(parse(x), b) >= spec.ratio && Math.abs(apca(parse(x), b)) >= spec.lc);
 	const col = (l, c, h) => {
 		let x;
 		for (let i = 0; i < 300 && !ok((x = inGamut(l, c, rad(h)))); i++) l += light ? -0.003 : 0.003;
@@ -296,8 +301,8 @@ function iris(mode, bgs) {
 		return x;
 	};
 	return {
-		bands: IRIS.hues.map((h) => col(start, IRIS.c, h)),
-		flash: light ? col(L, IRIS.c * 0.6, IRIS.hues[0]) : "#FFFDF5", // the swept band, as on the headings
+		bands: spec.hues.map((h) => col(start, spec.c, h)),
+		flash: light ? col(L, spec.c * 0.6, spec.hues[0]) : "#FFFDF5", // the swept band, as on the headings
 	};
 }
 
@@ -444,7 +449,14 @@ function build(mode) {
 	const frameTones = Object.entries(fr).filter(([k]) => k !== "flash").map(([, x]) => x);
 	const frameLow = Math.min(...frameTones.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
 	console.log(`${mode} chrome of the frame: ${frameLow.toFixed(2)}:1 at least on the page and the tiddler`);
+	// Titanium in dark mode, checked like the chrome; in light mode transparent: the chrome shows
+	const frameIris = dark ? iris(mode, frameBgs, FRAME_IRIS).bands : FRAME_IRIS.hues.map(() => "#00000000");
+	if (dark) {
+		const irisLow = Math.min(...frameIris.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
+		console.log(`${mode} titanium of the frame: ${irisLow.toFixed(2)}:1 at least on the page and the tiddler`);
+	}
 	const frameLines = [...Object.entries(fr).map(([k, v]) => `nk-flexoki-frame-${k}: ${v}`),
+		...frameIris.map((x, i) => `nk-flexoki-frame-iris-${i + 1}: ${x}`),
 		`nk-flexoki-frame-glint: ${FRAME.glint}`, "nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>"];
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
