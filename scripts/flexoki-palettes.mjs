@@ -101,7 +101,7 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2", "tx-edit", "tx-def",
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2", "tx-edit", "tx-term",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Links at the highest chroma (choice of the user, 2026-12-12: "more punch"): at each OKLCH lightness
@@ -118,7 +118,11 @@ const MAXC = new Set(["link", "link-ext", "link-visited"]);
 // tried first: pale and pink to the user; 0.094 at 56). Hence hue 56, a little past the orange of
 // Flexoki (49), at the threshold. A darker code background buys nothing (0.002 of chroma on the page
 // black) and the user keeps it near the paper.
-const HUE = { code: { dark: 56 } };
+// External and visited links in dark mode, more vivid (request of the user, 2026-12-12): at Lc 75 their
+// blue (hue 247) and violet (290) were at the edge of the gamut, 0.077 of chroma, the least of all
+// hues at that lightness; turned towards hues that hold more, blue 232 (0.096) and violet 312 (0.097),
+// still told apart from the cyan of internal links (hue 190) and the magenta of the site title.
+const HUE = { code: { dark: 56 }, "link-ext": { dark: 232 }, "link-visited": { dark: 312 } };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -224,10 +228,11 @@ const ROLES = [
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
-	// Definitions (dd, styles/typography.tid), a little lighter than the body text in light mode
-	// (request of the user, 2026-12-12): at Lc 90, the level of the body text rule, where base 900 gives
-	// Lc 100; 7:1 alone would reach the muted text (tx-2) and lose the hierarchy. Dark mode: body text.
-	["tx-def", "base", "600", "100", [["bg", 7, [90, 85]]]],
+	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
+	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
+	// where base 900 gives Lc 100; 7:1 alone would reach the muted text (tx-2) and lose the hierarchy.
+	// Dark mode: body text.
+	["tx-term", "base", "600", "100", [["bg", 7, [90, 85]]]],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers

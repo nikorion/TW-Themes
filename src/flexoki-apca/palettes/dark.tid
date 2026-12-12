@@ -44,10 +44,10 @@ nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l41: #004B85
-nk-flexoki-blue-l85c: #A6D4FF
+nk-flexoki-blue-l85c: #8ED8FF
 nk-flexoki-blue-l84: #9FD1FF
 nk-flexoki-purple-300: #A699D0
-nk-flexoki-purple-l86c: #D0C9FF
+nk-flexoki-purple-l86c: #E7C1FF
 nk-flexoki-purple-l85: #CDC5FF
 nk-flexoki-magenta-300: #E47DA8
 nk-flexoki-magenta-l78: #FF8CC4
@@ -74,7 +74,7 @@ nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-black>>
 nk-flexoki-tx: <<colour nk-flexoki-base-100>>
 nk-flexoki-tx-edit: <<colour nk-flexoki-base-l90>>
-nk-flexoki-tx-def: <<colour nk-flexoki-base-100>>
+nk-flexoki-tx-term: <<colour nk-flexoki-base-100>>
 nk-flexoki-title: <<colour nk-flexoki-base-100>>
 nk-flexoki-tx-2: <<colour nk-flexoki-base-l77>>
 nk-flexoki-tx-3: <<colour nk-flexoki-base-400>>

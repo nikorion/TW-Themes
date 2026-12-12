@@ -70,7 +70,7 @@ nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-50>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-paper>>
 nk-flexoki-tx: <<colour nk-flexoki-base-900>>
 nk-flexoki-tx-edit: <<colour nk-flexoki-base-900>>
-nk-flexoki-tx-def: <<colour nk-flexoki-base-l39>>
+nk-flexoki-tx-term: <<colour nk-flexoki-base-l39>>
 nk-flexoki-title: <<colour nk-flexoki-base-950>>
 nk-flexoki-tx-2: <<colour nk-flexoki-base-l46>>
 nk-flexoki-tx-3: <<colour nk-flexoki-base-600>>
