@@ -42,8 +42,12 @@ type: text/css
    bands repeating every 120 px and fixed to the window, so that they slide over the title as the
    story scrolls; and a bright band (nk-flexoki-chrome-title-flash) swept across the title as it moves
    up the window (choice of the user, 2026-12-12, after a few hours without it): a view timeline, no
-   JS, progress 0 when the title enters at the bottom of the window, 1 when it leaves at the top, the
-   band crossing between 14.3% and 85.7%, as on the board. Still, across the middle of the title, with
+   JS, the band crossing between 14.3% and 85.7% of the range, as on the board. The range is the top
+   of the window only (request of the user, 2026-12-12): from the top of the title 2em below the top of
+   the window (about 80 px) to the title gone above it. Over the whole crossing of the window, the title
+   of the first tiddler, near the top at rest, sat at 85% and the band had already left it: never seen.
+   No light at rest, like the site title: the band waits off to the left until the title nears the
+   top, then crosses it in about 90 px of scroll. Still, across the middle of the title, with
    less motion or without view timelines. The title bar of Vanilla has overflow: hidden, which makes
    it a scroll container: the view timeline took it as its scroller and never moved (seen 2026-12-12,
    band still at 44% whatever the height of the title). Here it clips instead (overflow: clip, the same
@@ -197,6 +201,7 @@ type: text/css
 				html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
 					animation: nk-flexoki-metal-sweep linear both;
 					animation-timeline: view();
+					animation-range: exit -2em exit 100%;
 				}
 			}
 		}
