@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261213060000000
+modified: 20261213070000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -60,7 +60,11 @@ type: text/css
    overflow (inactive timeline), with less motion, or without scroll timelines.
 
    Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
-   2026-12-09; not reproduced headless): there the rays and the bands stay with their heading. */
+   2026-12-09; not reproduced headless): there nothing is fixed. The rays of the headings are held
+   still in the window by a view timeline instead (request of the user, 2026-12-12): while the heading
+   crosses the window (100vh plus its height, taken as one line, 1lh), they move down in it by as
+   much, so they keep their place on the screen; a heading of several lines lets them drift a little.
+   Without view timelines they stay with the heading. */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
 	@media not (forced-colors: active) {
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
@@ -192,10 +196,23 @@ type: text/css
 				}
 			}
 		}
-		/* Gecko: nothing fixed in clipped text */
+		/* Gecko: nothing fixed in clipped text; the rays held in the window by a view timeline, with
+		   the drift of the titanium unless motion is reduced (the rays fixed to the window are no
+		   animation elsewhere, so they stay held then too) */
 		@supports (-moz-appearance: none) {
 			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
 				background-attachment: scroll, scroll;
+			}
+			@supports (animation-timeline: view()) {
+				html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+					animation: nk-flexoki-metal-rays linear both;
+					animation-timeline: view();
+				}
+				@media (prefers-reduced-motion: no-preference) {
+					html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+						animation-name: nk-flexoki-metal-rays-drift;
+					}
+				}
 			}
 			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 			html body.tc-body .tc-site-title {
@@ -235,4 +252,15 @@ type: text/css
 @keyframes nk-flexoki-metal-drift {
 	from { background-position: 0 0, -100px 0; }
 	to { background-position: 0 0, 100px 0; }
+}
+
+/* Gecko: the rays held in the window (down in the heading by as much as it moves up), alone or with
+   the drift of the titanium */
+@keyframes nk-flexoki-metal-rays {
+	from { background-position: 0 0, 0 0; }
+	to { background-position: 0 calc(100vh + 1lh), 0 0; }
+}
+@keyframes nk-flexoki-metal-rays-drift {
+	from { background-position: 0 0, -100px 0; }
+	to { background-position: 0 calc(100vh + 1lh), 100px 0; }
 }
