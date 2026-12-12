@@ -352,8 +352,18 @@ function iris(mode, bgs, spec) {
 // of the user, 2026-12-12). Written as nk-flexoki-head-iris-1…6 (the swept band, -flash, is no longer
 // painted: removed). The tiddler titles had their own set (Lc 45) for a few hours on 2026-12-12, then
 // went back to the colour of the text (choice of the user).
+// The h3 headings have the same titanium since 2026-12-12 (request of the user), in their own set:
+// at 20.7px in weight 400 they are not large text, so 7:1 in both modes, and Lc 70 (the APCA minimum
+// for 21px at 400). Written as nk-flexoki-h3-iris-1…6.
 const HEAD_IRIS = { hues: IRIS_HUES, c: { light: 0.16, dark: 0.12 }, ratio: { light: 7, dark: 4.5 } };
-const HEAD_SETS = [["head", 60]];
+const HEAD_SETS = [["head", 60, HEAD_IRIS.ratio], ["h3", 70, 7]];
+// Rays of light across the h1 to h3 headings (request of the user, 2026-12-12: like the frame, the
+// light fixed to the window and the metal moving under it). Opaque, so a ray holds the thresholds of
+// the strictest heading (h3: 7:1, Lc 70) and the text under it stays readable: near white in dark
+// mode; in light mode a white ray would wash the letters out, so gold at the highest chroma of the
+// gamut at those thresholds, seen by its hue, as the swept band of the tiddler title. Written as
+// nk-flexoki-head-ray.
+const HEAD_RAY = { light: { hues: [CHROME.fh], c: 0.4, ratio: 7, lc: 70, edge: true }, dark: "#FFFDF5" };
 
 // ---------- Keys read by the theme ----------
 // "role" → <<colour nk-flexoki-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
@@ -498,14 +508,19 @@ function build(mode) {
 	const frameLines = [...frameIris.map((x, i) => `nk-flexoki-frame-iris-${i + 1}: ${x}`),
 		`nk-flexoki-frame-flash: ${FRAME.glint}`, `nk-flexoki-frame-glint: ${FRAME.glint}`];
 	// Titanium of the headings, on the backgrounds of the headings
-	const headLines = HEAD_SETS.flatMap(([set, lc]) => {
-		const t = iris(mode, bgs, { ...HEAD_IRIS, lc });
+	const headLines = HEAD_SETS.flatMap(([set, lc, headRatio]) => {
+		const t = iris(mode, bgs, { ...HEAD_IRIS, ratio: headRatio, lc });
 		const all = t.bands;
 		const lcs = all.flatMap((x) => bgs.map((b) => Math.abs(apca(parse(x), b))));
 		const low = Math.min(...all.flatMap((x) => bgs.map((b) => ratio(parse(x), b))));
-		console.log(`${mode} titanium of the ${set === "head" ? "headings" : "tiddler titles"}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
+		console.log(`${mode} titanium of the ${set === "head" ? "h1 and h2" : set} headings: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
 		return t.bands.map((x, i) => `nk-flexoki-${set}-iris-${i + 1}: ${x}`);
 	});
+	const headRay = typeof HEAD_RAY[mode] === "string" ? HEAD_RAY[mode] : iris(mode, bgs, HEAD_RAY[mode]).bands[0];
+	const rayLc = Math.min(...bgs.map((b) => Math.abs(apca(parse(headRay), b))));
+	const rayLow = Math.min(...bgs.map((b) => ratio(parse(headRay), b)));
+	console.log(`${mode} rays of the headings: ${headRay}, Lc ${Math.round(rayLc)}, ${rayLow.toFixed(2)}:1 at least`);
+	headLines.push(`nk-flexoki-head-ray: ${headRay}`);
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
 	const ir = iris(mode, irisBgs, IRIS[mode]);

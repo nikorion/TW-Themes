@@ -88,7 +88,10 @@ const THEMES = {
 			// as [light, dark] differs by mode.
 			...["1", "2", "3", "4", "5", "6"].flatMap((k) => [
 				[`nk-flexoki-head-iris-${k}`, "background", [7, 4.5], 60],
+				[`nk-flexoki-h3-iris-${k}`, "background", 7, 70],
 			]),
+			// Rays of light across h1 to h3 (opaque): the thresholds of h3
+			["nk-flexoki-head-ray", "background", 7, 70],
 			...["mid", "hi", "sky", "lo", "ground", "flash"].flatMap((k) => [
 				[`nk-flexoki-chrome-title-${k}`, "background", [7, 4.5], 45],
 				[`nk-flexoki-chrome-${k}`, "background", [7, 4.5], 60],

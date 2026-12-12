@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261213010000000
+modified: 20261213030000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -9,14 +9,18 @@ type: text/css
 /* Metallic paint, in both modes, never in forced colours, only where the text can be clipped (a
    browser without it keeps plain titles).
 
-   Iridescent titanium on the h1 and h2 headings of the text, not h3 (request of the user, 2026-12-12,
-   in place of the chrome of 2026-12-11): broad bands of the rainbow at 115 degrees, repeating every
-   360 px and fixed to the window, so that they slide over the headings as the story scrolls. No light
-   of their own (choice of the user, 2026-12-12: until then a band swept across them as they moved up
-   the window, then for a few hours the panes of the glazed paper painted again in their text). Tones
-   from the palette, generated and checked by scripts/flexoki-palettes.mjs: 7:1 in light mode, 4.5:1
-   in dark mode, Lc 60: nk-flexoki-head-iris-<n>. With another palette they fall back to currentColor
-   (plain headings).
+   Iridescent titanium on the h1, h2 and h3 headings of the text (request of the user, 2026-12-12, in
+   place of the chrome of 2026-12-11; h3 later the same day): broad bands of the rainbow at 115
+   degrees, repeating every 360 px. Light and metal as on the tiddler frame (request of the user,
+   2026-12-12, styles/frame): the bands move with the heading, the light is fixed to the window, in
+   slanting rays at 135deg repeating every 160px (4px, 1px, 3px), so that the rays run across the
+   headings as the story scrolls. Before that, the bands were fixed to the window and the headings had
+   no light (a swept band, then for a few hours the panes of the glazed paper, both removed the same
+   day). The rays are opaque, in nk-flexoki-head-ray, held to the thresholds of h3 (near white in dark
+   mode, gold in light mode, where white would wash the letters out). Tones from the palette, generated
+   and checked by scripts/flexoki-palettes.mjs: h1 and h2 7:1 in light mode, 4.5:1 in dark mode, Lc 60
+   (nk-flexoki-head-iris-<n>); h3, not large text, 7:1 in both modes, Lc 70 (nk-flexoki-h3-iris-<n>).
+   With another palette they fall back to currentColor (plain headings, no rays).
 
    Chrome on the tiddler titles (choice of the user, 2026-12-12, after titanium and then the colour of
    the text for a few hours the same day; chosen on 2026-12-11 from the board
@@ -47,9 +51,12 @@ type: text/css
    overflow (inactive timeline), with less motion, or without scroll timelines.
 
    Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
-   2026-12-09; not reproduced headless): there the bands stay with their heading. */
+   2026-12-09; not reproduced headless): there the rays and the bands stay with their heading. */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
 	@media not (forced-colors: active) {
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-ray: var(--tpc-nk-flexoki-head-ray, transparent);
+		}
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
 			--nk-iris-1: var(--tpc-nk-flexoki-head-iris-1, currentColor);
 			--nk-iris-2: var(--tpc-nk-flexoki-head-iris-2, currentColor);
@@ -63,6 +70,14 @@ type: text/css
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-lo, currentColor);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-ground, currentColor);
 		}
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h3:not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-iris-1: var(--tpc-nk-flexoki-h3-iris-1, currentColor);
+			--nk-iris-2: var(--tpc-nk-flexoki-h3-iris-2, currentColor);
+			--nk-iris-3: var(--tpc-nk-flexoki-h3-iris-3, currentColor);
+			--nk-iris-4: var(--tpc-nk-flexoki-h3-iris-4, currentColor);
+			--nk-iris-5: var(--tpc-nk-flexoki-h3-iris-5, currentColor);
+			--nk-iris-6: var(--tpc-nk-flexoki-h3-iris-6, currentColor);
+		}
 		html body.tc-body .tc-site-title {
 			--nk-iris-1: var(--tpc-nk-flexoki-site-iris-1, currentColor);
 			--nk-iris-2: var(--tpc-nk-flexoki-site-iris-2, currentColor);
@@ -73,7 +88,7 @@ type: text/css
 			--nk-iris-flash: var(--tpc-nk-flexoki-site-iris-flash, transparent);
 		}
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *),
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *),
 		html body.tc-body .tc-site-title {
 			--nk-metal-titanium: repeating-linear-gradient(115deg,
 				var(--nk-iris-1) 0,
@@ -87,10 +102,19 @@ type: text/css
 			background-clip: text;
 			-webkit-text-fill-color: transparent;
 		}
-		/* h1, h2: titanium alone */
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
-			background-image: var(--nk-metal-titanium);
-			background-attachment: fixed;
+		/* h1 to h3: rays fixed to the window over titanium that moves with the heading */
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+			background-image:
+				repeating-linear-gradient(135deg,
+					transparent 0 20px,
+					var(--nk-ray) 21px 24px,
+					transparent 25px 70px,
+					var(--nk-ray) 71px 72px,
+					transparent 73px 115px,
+					var(--nk-ray) 116px 118px,
+					transparent 119px 160px),
+				var(--nk-metal-titanium);
+			background-attachment: fixed, scroll;
 		}
 		/* Site title: a band off to the left at rest, over the titanium */
 		html body.tc-body .tc-site-title {
@@ -153,8 +177,8 @@ type: text/css
 		}
 		/* Gecko: nothing fixed in clipped text */
 		@supports (-moz-appearance: none) {
-			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
-				background-attachment: scroll;
+			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+				background-attachment: scroll, scroll;
 			}
 			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 			html body.tc-body .tc-site-title {
