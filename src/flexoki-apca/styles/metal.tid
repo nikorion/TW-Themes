@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261213030000000
+modified: 20261213040000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -13,7 +13,8 @@ type: text/css
    place of the chrome of 2026-12-11; h3 later the same day): broad bands of the rainbow at 115
    degrees, repeating every 360 px. Light and metal as on the tiddler frame (request of the user,
    2026-12-12, styles/frame): the bands move with the heading, the light is fixed to the window, in
-   slanting rays at 135deg repeating every 160px (4px, 1px, 3px), so that the rays run across the
+   slanting rays at 135deg repeating every 120px (10px, 3px, 6px; 160px with 4px, 1px, 3px as on
+   the frame until the user found them too faint, 2026-12-12), so that the rays run across the
    headings as the story scrolls. Before that, the bands were fixed to the window and the headings had
    no light (a swept band, then for a few hours the panes of the glazed paper, both removed the same
    day). The rays are opaque, in nk-flexoki-head-ray, held to the thresholds of h3 (near white in dark
@@ -106,13 +107,13 @@ type: text/css
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
 			background-image:
 				repeating-linear-gradient(135deg,
-					transparent 0 20px,
-					var(--nk-ray) 21px 24px,
-					transparent 25px 70px,
-					var(--nk-ray) 71px 72px,
-					transparent 73px 115px,
-					var(--nk-ray) 116px 118px,
-					transparent 119px 160px),
+					transparent 0 14px,
+					var(--nk-ray) 14px 24px,
+					transparent 24px 52px,
+					var(--nk-ray) 52px 55px,
+					transparent 55px 86px,
+					var(--nk-ray) 86px 92px,
+					transparent 92px 120px),
 				var(--nk-metal-titanium);
 			background-attachment: fixed, scroll;
 		}
