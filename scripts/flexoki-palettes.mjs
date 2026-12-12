@@ -109,8 +109,10 @@ const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title",
 // dark mode (blue and violet hold little chroma that light).
 const MAXC = new Set(["link", "link-ext", "link-visited"]);
 // Hue in degrees replacing that of the Flexoki step, by mode. Inline code in dark mode (choice of the
-// user, 2026-12-12): redder than the orange of Flexoki (hue 50), and more contrast, Lc 80.
-const HUE = { code: { dark: 40 } };
+// user, 2026-12-12): the hue of the red of Flexoki (28) instead of its orange (50). Hue 40 at Lc 80
+// was still not red enough for the user: at this lightness the sRGB gamut holds little chroma, so
+// the code stays at Lc 75, the threshold, where its red is the most vivid.
+const HUE = { code: { dark: 28 } };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -133,11 +135,26 @@ const SPARKLE = { light: { size: "400px", extra: "400px" }, dark: { size: "240px
 // role → (hex of a role already built) → [hue name, colour].
 const rad = (d) => (d * Math.PI) / 180;
 const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(16).padStart(2, "0")).join("").toUpperCase();
+// Cream paper of the light mode (choice of the user, 2026-12-12: the paper of Flexoki, #FFFCF0, looked
+// too white, not enough like paper). Tiddler, page and surfaces share one warm OKLCH hue and chroma;
+// the tiddler is a tinted cream, the page between base 50 and 100 (the lightness gap tiddler / page
+// stays that of Flexoki, 1.10:1 against 1.11:1), the surfaces keep the lightness of base 100 and 150.
+// Code blocks and inline code stand on the page colour, as with Flexoki (inset = page).
+const CREAM = { h: 88, bg: [0.97, 0.034], page: [0.937, 0.022], surface: [0.917, 0.02], surface2: [0.882, 0.018] };
+const cream = ([L, C]) => ["base", inGamut(L, C, rad(CREAM.h))];
 const TONED = {
+	bg: { light: () => cream(CREAM.bg) },
+	"bg-2": { light: () => cream(CREAM.page) },
+	inset: { light: () => cream(CREAM.page) },
+	surface: { light: () => cream(CREAM.surface) },
+	"surface-2": { light: () => cream(CREAM.surface2) },
 	// Inline code in dark mode (choice of the user, 2026-12-12): the black of the inset surfaces made it
 	// a dark hole in the tiddler; now 70% of the way from the page to the tiddler, near the tiddler,
-	// still told apart by its border, its colour and its monospace font. Light mode: inset (base 50).
-	"code-bg": { dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))] },
+	// still told apart by its border, its colour and its monospace font. Light mode: inset.
+	"code-bg": {
+		light: (hex) => ["base", hex("inset")],
+		dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))],
+	},
 	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
 	// turned towards red, hue 93 to 82, same OKLCH lightness and chroma. Dark mode: the brown of the
 	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
@@ -204,7 +221,7 @@ const ROLES = [
 	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75]]],
 	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]], // plain site title: no clipped text, other palettes
-	["code", "orange", "600", "400", [["code-bg", 7, [75, 80]]]], // inline code
+	["code", "orange", "600", "400", [["code-bg", 7, 75]]], // inline code
 	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
 	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in
 	// light mode and 400 in dark mode; kinds it does not list follow the VS Code theme of the author

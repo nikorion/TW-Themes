@@ -21,7 +21,7 @@ nk-flexoki-red-300: #E8705F
 nk-flexoki-red-900: #3E1715
 nk-flexoki-red-l85: #FFBBB1
 nk-flexoki-orange-300: #EC8B49
-nk-flexoki-orange-l88: #FFC9B7
+nk-flexoki-orange-l86: #FFBDB3
 nk-flexoki-orange-l85: #FFBD99
 nk-flexoki-yellow-300: #DFB431
 nk-flexoki-yellow-400: #D0A215
@@ -81,7 +81,7 @@ nk-flexoki-link: <<colour nk-flexoki-cyan-l83c>>
 nk-flexoki-link-ext: <<colour nk-flexoki-blue-l85c>>
 nk-flexoki-link-visited: <<colour nk-flexoki-purple-l86c>>
 nk-flexoki-site-title: <<colour nk-flexoki-magenta-l78>>
-nk-flexoki-code: <<colour nk-flexoki-orange-l88>>
+nk-flexoki-code: <<colour nk-flexoki-orange-l86>>
 nk-flexoki-hl-comment: <<colour nk-flexoki-base-300>>
 nk-flexoki-hl-punct: <<colour nk-flexoki-base-200>>
 nk-flexoki-hl-keyword: <<colour nk-flexoki-green-l84>>
