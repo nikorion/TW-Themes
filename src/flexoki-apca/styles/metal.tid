@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261213040000000
+modified: 20261213050000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -15,10 +15,15 @@ type: text/css
    2026-12-12, styles/frame): the bands move with the heading, the light is fixed to the window, in
    slanting rays at 135deg repeating every 120px (10px, 3px, 6px; 160px with 4px, 1px, 3px as on
    the frame until the user found them too faint, 2026-12-12), so that the rays run across the
-   headings as the story scrolls. Before that, the bands were fixed to the window and the headings had
-   no light (a swept band, then for a few hours the panes of the glazed paper, both removed the same
-   day). The rays are opaque, in nk-flexoki-head-ray, held to the thresholds of h3 (near white in dark
-   mode, gold in light mode, where white would wash the letters out). Tones from the palette, generated
+   headings as the story scrolls. The bands drift a little as the heading crosses the window, a fifth
+   of the scroll (20vh from bottom to top, a view timeline, no JS): the hue of a thin film of oxide
+   shifts with the angle of view (request of the user, 2026-12-12, the most realistic of the options
+   discussed: colours that belong to the metal, light that belongs to the window). Still with less
+   motion or without view timelines. Before that, the bands were fixed to the window and the headings
+   had no light (a swept band, then for a few hours the panes of the glazed paper, both removed the
+   same day). The rays are opaque, in nk-flexoki-head-ray, held to the thresholds of h3: near white in
+   dark mode, none in light mode (transparent, choice of the user: at 7:1 a ray cannot be lighter than
+   the titanium, and a gold one was lost on the yellow bands). Tones from the palette, generated
    and checked by scripts/flexoki-palettes.mjs: h1 and h2 7:1 in light mode, 4.5:1 in dark mode, Lc 60
    (nk-flexoki-head-iris-<n>); h3, not large text, 7:1 in both modes, Lc 70 (nk-flexoki-h3-iris-<n>).
    With another palette they fall back to currentColor (plain headings, no rays).
@@ -117,6 +122,14 @@ type: text/css
 				var(--nk-metal-titanium);
 			background-attachment: fixed, scroll;
 		}
+		@supports (animation-timeline: view()) {
+			@media (prefers-reduced-motion: no-preference) {
+				html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+					animation: nk-flexoki-metal-drift linear both;
+					animation-timeline: view();
+				}
+			}
+		}
 		/* Site title: a band off to the left at rest, over the titanium */
 		html body.tc-body .tc-site-title {
 			background-image:
@@ -213,4 +226,11 @@ type: text/css
 @keyframes nk-flexoki-metal-sweep {
 	0%, 14.3% { background-position: 100% 0, 0 0; }
 	85.7%, 100% { background-position: 0% 0, 0 0; }
+}
+
+/* The titanium of the headings drifts by a fifth of the scroll as the heading crosses the window: down
+   relative to the heading as it moves up, as the bands fixed to the window did, five times slower */
+@keyframes nk-flexoki-metal-drift {
+	from { background-position: 0 0, 0 -10vh; }
+	to { background-position: 0 0, 0 10vh; }
 }
