@@ -111,13 +111,13 @@ nk-flexoki-chrome-hi: #4F5862
 nk-flexoki-chrome-sky: #293B4E
 nk-flexoki-chrome-lo: #131A23
 nk-flexoki-chrome-ground: #604630
-nk-flexoki-chrome-flash: #764E00
+nk-flexoki-chrome-flash: transparent
 nk-flexoki-chrome-title-mid: #323A44
 nk-flexoki-chrome-title-hi: #4F5862
 nk-flexoki-chrome-title-sky: #293B4E
 nk-flexoki-chrome-title-lo: #131A23
 nk-flexoki-chrome-title-ground: #604630
-nk-flexoki-chrome-title-flash: #764E00
+nk-flexoki-chrome-title-flash: transparent
 nk-flexoki-head-iris-1: #4D3DA4
 nk-flexoki-head-iris-2: #7F257B
 nk-flexoki-head-iris-3: #961B10
@@ -145,7 +145,7 @@ nk-flexoki-site-iris-3: #974E43
 nk-flexoki-site-iris-4: #7C630D
 nk-flexoki-site-iris-5: #007671
 nk-flexoki-site-iris-6: #35699D
-nk-flexoki-site-iris-flash: #6A6990
+nk-flexoki-site-iris-flash: transparent
 
 alert-background: <<colour nk-flexoki-alert-bg>>
 alert-border: <<colour nk-flexoki-yellow-600>>

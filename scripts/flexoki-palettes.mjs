@@ -262,10 +262,10 @@ const ROLES = [
 // by 0.003 of OKLCH lightness, until it reaches that ratio and the APCA minimum of the heading size:
 // Lc 45 for the tiddler title (37.6px), Lc 60 for h1 and h2 (Lc 90 above 36px is only advice: the
 // reflections of the title exceed it, accepted). Written as nk-flexoki-chrome-<tone> (h1, h2) and
-// nk-flexoki-chrome-title-<tone> (tiddler title). The swept band in light mode is gold (fh, at the
-// highest chroma of the gamut), at 7:1 like the rest: a grey band at 7:1 could not be lighter than the
-// metal (#52585E against #4F5862, invisible), so it shows by its hue (request of the user, 2026-12-12,
-// board C:\transit\TW-Themes\plan5\titres-clair.html, variant C).
+// nk-flexoki-chrome-title-<tone> (tiddler title). No swept band in light mode (transparent, request of
+// the user, 2026-12-12: not seen there): a grey band at 7:1 could not be lighter than the metal
+// (#52585E against #4F5862, invisible), and the gold one tried the same day (fh, at the highest chroma
+// of the gamut, board C:\transit\TW-Themes\plan5\titres-clair.html, variant C) did not show either.
 const CHROME = { h: 250, c: 0.02, th: 60, tc: 0.05, fh: 75 }; // OKLCH hue and chroma of the metal, of its warm tint, hue of the gold flash
 const CHROME_RATIO = { light: 7, dark: 4.5 };
 const CHROME_SETS = [["", 60], ["title-", 45]];
@@ -288,7 +288,7 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		sky: col(mid, 0.04, 250), // just above the horizon
 		lo: col(light ? L - 0.24 : L), // the horizon
 		ground: col(light ? L - 0.04 : Math.max(L + 0.06, 0.86), CHROME.tc, CHROME.th),
-		flash: light ? col(L, 0.4, CHROME.fh) : "#FFFDF5", // the swept band (0.4: beyond the gamut, inGamut keeps the most it holds)
+		flash: light ? "transparent" : "#FFFDF5", // the swept band, none in light mode
 	};
 }
 
@@ -309,7 +309,7 @@ const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 
 // Metallic paint of the site title (choice of the user, 2026-12-11, replacing the magenta of
 // 2026-12-08): anodised titanium, broad bands of the rainbow at the OKLCH hues below, after the
 // function paint of the board C:\transit\TW-Themes\titres-metal.html, plus the same swept band as
-// the headings. Held to the rule of the site title, 4.5:1 and Lc 60 in both modes, on the page
+// the tiddler title (none in light mode). Held to the rule of the site title, 4.5:1 and Lc 60 in both modes, on the page
 // where it stands and, like the headings, on the tiddler, its mix with the page and the glazed
 // paper. Written as nk-flexoki-site-iris-1…6 and nk-flexoki-site-iris-flash. In dark mode, pastel
 // bands (lightness 0.82 at least) until 2026-12-12, then more vivid (request of the user): each band
@@ -340,7 +340,7 @@ function iris(mode, bgs, spec) {
 	};
 	return {
 		bands: spec.hues.map((h) => col(start, spec.c, h)),
-		flash: light ? col(L, spec.c * 0.6, spec.hues[0]) : "#FFFDF5", // the swept band, as on the headings
+		flash: light ? "transparent" : "#FFFDF5", // the swept band, as on the tiddler title: none in light mode
 	};
 }
 
@@ -495,8 +495,9 @@ function build(mode) {
 	const bgs = [parse(hex("bg")), mixed, over({ r: 255, g: 255, b: 255, a: GLOSS[mode] }, mixed)];
 	const chromeLines = CHROME_SETS.flatMap(([set, lc]) => {
 		const t = chrome(mode, bgs, lc);
-		const lcs = Object.values(t).map((x) => Math.abs(apca(parse(x), bgs[0])));
-		const low = Math.min(...Object.values(t).map((x) => ratio(parse(x), bgs[0])));
+		const painted = Object.values(t).filter((x) => x !== "transparent");
+		const lcs = painted.map((x) => Math.abs(apca(parse(x), bgs[0])));
+		const low = Math.min(...painted.map((x) => ratio(parse(x), bgs[0])));
 		console.log(`${mode} chrome ${set || "headings "}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
 		return Object.entries(t).map(([k, v]) => `nk-flexoki-chrome-${set}${k}: ${v}`);
 	});
@@ -527,7 +528,7 @@ function build(mode) {
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
 	const ir = iris(mode, irisBgs, IRIS[mode]);
-	const irisAll = [...ir.bands, ir.flash];
+	const irisAll = [...ir.bands, ir.flash].filter((x) => x !== "transparent");
 	const irisLcs = irisAll.flatMap((x) => irisBgs.map((b) => Math.abs(apca(parse(x), b))));
 	const irisLow = Math.min(...irisAll.flatMap((x) => irisBgs.map((b) => ratio(parse(x), b))));
 	console.log(`${mode} iris of the site title: Lc ${Math.round(Math.min(...irisLcs))} to ${Math.round(Math.max(...irisLcs))}, ${irisLow.toFixed(2)}:1 at least`);
