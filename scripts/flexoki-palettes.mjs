@@ -337,14 +337,14 @@ function iris(mode, bgs, spec) {
 }
 
 // ---------- Iridescent titanium of the headings ----------
-// The tiddler titles and the h1 and h2 headings of the text (styles/metal.tid), in place of the chrome
-// (request of the user, 2026-12-12): the bands of the site title, held to the rules of the headings,
-// on the backgrounds seen under them (the tiddler, its mix with the page, the glazed paper): 7:1 in
-// light mode, 4.5:1 in dark mode, Lc 45 for the tiddler title, Lc 60 for h1 and h2. Chroma 0.12, as
-// the frame. Written as nk-flexoki-title-iris-1…6 and -flash (tiddler title), nk-flexoki-head-iris-1…6
-// and -flash (h1, h2).
+// The h1 and h2 headings of the text (styles/metal.tid), in place of the chrome (request of the user,
+// 2026-12-12): the bands of the site title, held to the rules of the headings, on the backgrounds seen
+// under them (the tiddler, its mix with the page, the glazed paper): 7:1 in light mode, 4.5:1 in dark
+// mode, Lc 60. Chroma 0.12, as the frame. Written as nk-flexoki-head-iris-1…6 and -flash (the flash is
+// no longer painted). The tiddler titles had their own set (Lc 45) for a few hours on 2026-12-12, then
+// went back to the colour of the text (choice of the user).
 const HEAD_IRIS = { hues: IRIS_HUES, c: 0.12, ratio: { light: 7, dark: 4.5 } };
-const HEAD_SETS = [["title", 45], ["head", 60]];
+const HEAD_SETS = [["head", 60]];
 
 // ---------- Keys read by the theme ----------
 // "role" → <<colour nk-flexoki-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
@@ -391,7 +391,7 @@ const KEYS = {
 	"tiddler-editor-fields-even": "inset", "tiddler-editor-fields-odd": "bg",
 	"tiddler-info-background": "inset", "tiddler-info-border": "ui", "tiddler-info-tab-background": "inset",
 	"tiddler-link-background": "=background", "tiddler-link-foreground": "=primary",
-	"tiddler-subtitle-foreground": "tx-2", "tiddler-title-foreground": "title",
+	"tiddler-subtitle-foreground": "tx-2", "tiddler-title-foreground": "tx", // the colour of the text (choice of the user, 2026-12-12)
 	"toolbar-new-button": "", "toolbar-options-button": "", "toolbar-save-button": "", "toolbar-info-button": "", "toolbar-edit-button": "",
 	"toolbar-close-button": "", "toolbar-delete-button": "", "toolbar-cancel-button": "", "toolbar-done-button": "",
 	"untagged-background": "icon", "very-muted-foreground": "tx-3",

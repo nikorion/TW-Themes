@@ -267,13 +267,6 @@ nk-flexoki-chrome-title-sky: <$transclude $tiddler="$:/themes/nikorion/flexoki-a
 nk-flexoki-chrome-title-lo: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-title-lo"/>
 nk-flexoki-chrome-title-ground: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-title-ground"/>
 nk-flexoki-chrome-title-flash: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-title-flash"/>
-nk-flexoki-title-iris-1: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-iris-1"/>
-nk-flexoki-title-iris-2: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-iris-2"/>
-nk-flexoki-title-iris-3: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-iris-3"/>
-nk-flexoki-title-iris-4: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-iris-4"/>
-nk-flexoki-title-iris-5: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-iris-5"/>
-nk-flexoki-title-iris-6: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-iris-6"/>
-nk-flexoki-title-iris-flash: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-iris-flash"/>
 nk-flexoki-head-iris-1: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-1"/>
 nk-flexoki-head-iris-2: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-2"/>
 nk-flexoki-head-iris-3: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-3"/>

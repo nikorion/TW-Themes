@@ -125,13 +125,6 @@ nk-flexoki-chrome-title-sky: #899EB4
 nk-flexoki-chrome-title-lo: #919BA6
 nk-flexoki-chrome-title-ground: #EACAB1
 nk-flexoki-chrome-title-flash: #FFFDF5
-nk-flexoki-title-iris-1: #9591E3
-nk-flexoki-title-iris-2: #C881C1
-nk-flexoki-title-iris-3: #DD7F70
-nk-flexoki-title-iris-4: #B79634
-nk-flexoki-title-iris-5: #00ABA4
-nk-flexoki-title-iris-6: #5B9EE0
-nk-flexoki-title-iris-flash: #FFFDF5
 nk-flexoki-head-iris-1: #B0ADFF
 nk-flexoki-head-iris-2: #E59DDF
 nk-flexoki-head-iris-3: #FC9B8B
@@ -269,7 +262,7 @@ tiddler-info-tab-background: <<colour nk-flexoki-inset>>
 tiddler-link-background: <<colour background>>
 tiddler-link-foreground: <<colour primary>>
 tiddler-subtitle-foreground: <<colour nk-flexoki-tx-2>>
-tiddler-title-foreground: <<colour nk-flexoki-title>>
+tiddler-title-foreground: <<colour nk-flexoki-tx>>
 toolbar-new-button: 
 toolbar-options-button: 
 toolbar-save-button: 
