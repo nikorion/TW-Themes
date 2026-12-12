@@ -20,8 +20,9 @@ type: text/css
    in Gecko a view timeline at the full scroll, as fixed text clipped on a fixed background
    disappears there): the user found the rays moved too much. The same in every browser, and they
    keep moving with less motion, as fixed rays would (it is the page that moves); without view
-   timelines they stay with the heading. The bands drift a little as the heading crosses the window, 200px
-   sideways from bottom to top (a view timeline, no JS), about half a cycle of colours: first 20vh
+   timelines they stay with the heading. The bands drift a little as the heading crosses the window, 120px
+   sideways from bottom to top (a view timeline, no JS), a third of a cycle of colours (200px, half a
+   cycle, until the user asked for a softer effect, 2026-12-12): first 20vh
    downwards, a fifth of the scroll, but the bands at 115deg change mostly from left to right, so
    that a vertical drift moved them by a tenth of a cycle and could not be seen (2026-12-12, in the
    Firefox of the user). The hue of a thin film of oxide
@@ -29,8 +30,10 @@ type: text/css
    discussed: colours that belong to the metal, light that belongs to the window). Still with less
    motion or without view timelines. Before that, the bands were fixed to the window and the headings
    had no light (a swept band, then for a few hours the panes of the glazed paper, both removed the
-   same day). The rays are opaque, in nk-flexoki-head-ray, held to the thresholds of h3: near white in
-   dark mode, none in light mode (transparent, choice of the user: at 7:1 a ray cannot be lighter than
+   same day). The rays are nk-flexoki-head-ray at half opacity, 7, 2 and 4px wide (opaque and 10, 3
+   and 6px until the user asked for a softer effect, 2026-12-12): the ray is held to the thresholds of
+   h3, and half of it over the titanium is lighter than the titanium alone, so it holds them too. Near
+   white in dark mode, none in light mode (transparent, choice of the user: at 7:1 a ray cannot be lighter than
    the titanium, and a gold one was lost on the yellow bands). Tones from the palette, generated
    and checked by scripts/flexoki-palettes.mjs: h1 and h2 7:1 in light mode, 4.5:1 in dark mode, Lc 60
    (nk-flexoki-head-iris-<n>); h3, not large text, 7:1 in both modes, Lc 70 (nk-flexoki-h3-iris-<n>).
@@ -42,7 +45,9 @@ type: text/css
    bands repeating every 120 px and fixed to the window, so that they slide over the title as the
    story scrolls; and a bright band (nk-flexoki-chrome-title-flash) swept across the title as it moves
    up the window (choice of the user, 2026-12-12, after a few hours without it): a view timeline, no
-   JS, the band crossing between 14.3% and 85.7% of the range, as on the board. The range is the top
+   JS, the band crossing between 14.3% and 85.7% of the range, as on the board; a tenth of the 300%
+   background wide at full strength, a third of the title (4% until the user asked for it less
+   discreet, 2026-12-12: its colour is already at the thresholds, only its width could grow). The range is the top
    of the window only (request of the user, 2026-12-12): from the top of the title 2em below the top of
    the window (about 80 px) to the title gone above it. Over the whole crossing of the window, the title
    of the first tiddler, near the top at rest, sat at 85% and the band had already left it: never seen.
@@ -74,6 +79,7 @@ type: text/css
 	@media not (forced-colors: active) {
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
 			--nk-ray: var(--tpc-nk-flexoki-head-ray, transparent);
+			--nk-ray-soft: rgb(from var(--nk-ray) r g b / 0.5);
 		}
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
 			--nk-iris-1: var(--tpc-nk-flexoki-head-iris-1, currentColor);
@@ -124,13 +130,13 @@ type: text/css
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
 			background-image:
 				repeating-linear-gradient(135deg,
-					transparent 0 14px,
-					var(--nk-ray) 14px 24px,
-					transparent 24px 52px,
-					var(--nk-ray) 52px 55px,
-					transparent 55px 86px,
-					var(--nk-ray) 86px 92px,
-					transparent 92px 120px),
+					transparent 0 16px,
+					var(--nk-ray-soft) 16px 23px,
+					transparent 23px 53px,
+					var(--nk-ray-soft) 53px 55px,
+					transparent 55px 87px,
+					var(--nk-ray-soft) 87px 91px,
+					transparent 91px 120px),
 				var(--nk-metal-titanium);
 			background-attachment: scroll, scroll;
 		}
@@ -186,7 +192,7 @@ type: text/css
 		/* Tiddler title: a swept band over the chrome (h1 and h2 leave the chrome aside) */
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
 			background-image:
-				linear-gradient(105deg, transparent 42%, var(--nk-chrome-flash) 48%, var(--nk-chrome-flash) 52%, transparent 58%),
+				linear-gradient(105deg, transparent 38%, var(--nk-chrome-flash) 45%, var(--nk-chrome-flash) 55%, transparent 62%),
 				var(--nk-metal-chrome);
 			background-size: 300% 100%, auto;
 			background-repeat: no-repeat, repeat;
@@ -248,6 +254,6 @@ type: text/css
 	to { background-position: 0 calc((100vh + 1lh) * 0.3), 0 0; }
 }
 @keyframes nk-flexoki-metal-rays-drift {
-	from { background-position: 0 0, -100px 0; }
-	to { background-position: 0 calc((100vh + 1lh) * 0.3), 100px 0; }
+	from { background-position: 0 0, -60px 0; }
+	to { background-position: 0 calc((100vh + 1lh) * 0.3), 60px 0; }
 }
