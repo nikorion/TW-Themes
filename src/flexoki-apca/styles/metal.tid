@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261213050000000
+modified: 20261213060000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -15,8 +15,11 @@ type: text/css
    2026-12-12, styles/frame): the bands move with the heading, the light is fixed to the window, in
    slanting rays at 135deg repeating every 120px (10px, 3px, 6px; 160px with 4px, 1px, 3px as on
    the frame until the user found them too faint, 2026-12-12), so that the rays run across the
-   headings as the story scrolls. The bands drift a little as the heading crosses the window, a fifth
-   of the scroll (20vh from bottom to top, a view timeline, no JS): the hue of a thin film of oxide
+   headings as the story scrolls. The bands drift a little as the heading crosses the window, 200px
+   sideways from bottom to top (a view timeline, no JS), about half a cycle of colours: first 20vh
+   downwards, a fifth of the scroll, but the bands at 115deg change mostly from left to right, so
+   that a vertical drift moved them by a tenth of a cycle and could not be seen (2026-12-12, in the
+   Firefox of the user). The hue of a thin film of oxide
    shifts with the angle of view (request of the user, 2026-12-12, the most realistic of the options
    discussed: colours that belong to the metal, light that belongs to the window). Still with less
    motion or without view timelines. Before that, the bands were fixed to the window and the headings
@@ -228,9 +231,8 @@ type: text/css
 	85.7%, 100% { background-position: 0% 0, 0 0; }
 }
 
-/* The titanium of the headings drifts by a fifth of the scroll as the heading crosses the window: down
-   relative to the heading as it moves up, as the bands fixed to the window did, five times slower */
+/* The titanium of the headings drifts sideways, across its bands, as the heading crosses the window */
 @keyframes nk-flexoki-metal-drift {
-	from { background-position: 0 0, 0 -10vh; }
-	to { background-position: 0 0, 0 10vh; }
+	from { background-position: 0 0, -100px 0; }
+	to { background-position: 0 0, 100px 0; }
 }
