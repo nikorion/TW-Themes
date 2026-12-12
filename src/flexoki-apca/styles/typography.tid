@@ -23,6 +23,14 @@ type: text/css
 .tc-tiddler-body, .tc-tiddler-preview-preview {
 	font-weight: 400;
 }
+/* The preview of the editor at the size of the text it previews (2026-12-12): Vanilla gives the body
+   text size and line height to .tc-tiddler-body only, so the preview was at 16px / 24px instead of
+   17px / 27px, and every size in em with it (headings, measure, cells of the tables). Same selector
+   weight as Vanilla's (frame, element of the frame). Variables of $:/core/stylesheets/custom-properties. */
+.tc-tiddler-frame .tc-tiddler-preview-preview {
+	font-size: var(--tp-body-font-size);
+	line-height: var(--tp-body-line-height);
+}
 
 /* Serif titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
 html .tc-site-title,

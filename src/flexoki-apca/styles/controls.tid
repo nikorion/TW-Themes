@@ -281,6 +281,19 @@ html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button) svg {
 	width: 1.1em;
 	height: 1.1em;
 }
+/* Hovered item: the surface of the icon buttons with the text of the interface (2026-12-12). Vanilla
+   inverts the item (text in the background colour on primary); the hover of the icon buttons above,
+   which also matched the items of a menu opened from the tiddler or page controls, replaced that
+   primary by the surface and left the text in the background colour: invisible item. One selector
+   heavier than that rule and than Vanilla's (text, links, icons). The text holds 7:1 and Lc 60 on
+   the surface (pnpm palettes). */
+html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button):hover {
+	color: var(--tpc-foreground);
+	background-color: var(--tpc-tab-background);
+}
+html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button):hover svg {
+	fill: var(--tpc-foreground);
+}
 
 /* ---------- Modals and notifications ---------- */
 html .tc-modal {
