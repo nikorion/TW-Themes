@@ -262,8 +262,11 @@ const ROLES = [
 // by 0.003 of OKLCH lightness, until it reaches that ratio and the APCA minimum of the heading size:
 // Lc 45 for the tiddler title (37.6px), Lc 60 for h1 and h2 (Lc 90 above 36px is only advice: the
 // reflections of the title exceed it, accepted). Written as nk-flexoki-chrome-<tone> (h1, h2) and
-// nk-flexoki-chrome-title-<tone> (tiddler title).
-const CHROME = { h: 250, c: 0.02, th: 60, tc: 0.05 }; // OKLCH hue and chroma of the metal and of its warm tint
+// nk-flexoki-chrome-title-<tone> (tiddler title). The swept band in light mode is gold (fh, at the
+// highest chroma of the gamut), at 7:1 like the rest: a grey band at 7:1 could not be lighter than the
+// metal (#52585E against #4F5862, invisible), so it shows by its hue (request of the user, 2026-12-12,
+// board C:\transit\TW-Themes\plan5\titres-clair.html, variant C).
+const CHROME = { h: 250, c: 0.02, th: 60, tc: 0.05, fh: 75 }; // OKLCH hue and chroma of the metal, of its warm tint, hue of the gold flash
 const CHROME_RATIO = { light: 7, dark: 4.5 };
 const CHROME_SETS = [["", 60], ["title-", 45]];
 function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
@@ -285,7 +288,7 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		sky: col(mid, 0.04, 250), // just above the horizon
 		lo: col(light ? L - 0.24 : L), // the horizon
 		ground: col(light ? L - 0.04 : Math.max(L + 0.06, 0.86), CHROME.tc, CHROME.th),
-		flash: light ? col(L, CHROME.c * 0.6) : "#FFFDF5", // the swept band
+		flash: light ? col(L, 0.4, CHROME.fh) : "#FFFDF5", // the swept band (0.4: beyond the gamut, inGamut keeps the most it holds)
 	};
 }
 
@@ -311,7 +314,7 @@ const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 
 // paper. Written as nk-flexoki-site-iris-1…6 and nk-flexoki-site-iris-flash. In dark mode, pastel
 // bands (lightness 0.82 at least) until 2026-12-12, then more vivid (request of the user): each band
 // at the highest chroma the sRGB gamut holds, at the first lightness that passes the thresholds.
-// A spec: hues, c (chroma, at most), ratio (a number, or { light, dark }), lc, and the start of the
+// A spec: hues, c (chroma, at most; a number, or { light, dark }), ratio (a number, or { light, dark }), lc, and the start of the
 // bands: a little past the lightness where the first hue reaches the ratio on the first background,
 // as on the board, but not under floor in dark mode; or, with edge, each band at its own threshold.
 const IRIS_HUES = [285, 330, 30, 90, 190, 250];
@@ -323,6 +326,7 @@ function iris(mode, bgs, spec) {
 	const light = mode === "light";
 	const rad = (d) => (d * Math.PI) / 180;
 	const target = typeof spec.ratio === "object" ? spec.ratio[mode] : spec.ratio;
+	spec = { ...spec, c: typeof spec.c === "object" ? spec.c[mode] : spec.c };
 	// lightness where the first hue reaches the ratio on the first background
 	let L = light ? 0.9 : 0.35;
 	while (ratio(parse(inGamut(L, spec.c, rad(spec.hues[0]))), bgs[0]) < target) L += light ? -0.004 : 0.004;
@@ -344,10 +348,11 @@ function iris(mode, bgs, spec) {
 // The h1 and h2 headings of the text (styles/metal.tid), in place of the chrome (request of the user,
 // 2026-12-12): the bands of the site title, held to the rules of the headings, on the backgrounds seen
 // under them (the tiddler, its mix with the page, the glazed paper): 7:1 in light mode, 4.5:1 in dark
-// mode, Lc 60. Chroma 0.12, as the frame. Written as nk-flexoki-head-iris-1…6 and -flash (the flash is
-// no longer painted). The tiddler titles had their own set (Lc 45) for a few hours on 2026-12-12, then
+// mode, Lc 60. Chroma 0.12, as the frame; 0.16 in light mode, for more presence without bold (request
+// of the user, 2026-12-12). Written as nk-flexoki-head-iris-1…6 (the swept band, -flash, is no longer
+// painted: removed). The tiddler titles had their own set (Lc 45) for a few hours on 2026-12-12, then
 // went back to the colour of the text (choice of the user).
-const HEAD_IRIS = { hues: IRIS_HUES, c: 0.12, ratio: { light: 7, dark: 4.5 } };
+const HEAD_IRIS = { hues: IRIS_HUES, c: { light: 0.16, dark: 0.12 }, ratio: { light: 7, dark: 4.5 } };
 const HEAD_SETS = [["head", 60]];
 
 // ---------- Keys read by the theme ----------
@@ -495,11 +500,11 @@ function build(mode) {
 	// Titanium of the headings, on the backgrounds of the headings
 	const headLines = HEAD_SETS.flatMap(([set, lc]) => {
 		const t = iris(mode, bgs, { ...HEAD_IRIS, lc });
-		const all = [...t.bands, t.flash];
+		const all = t.bands;
 		const lcs = all.flatMap((x) => bgs.map((b) => Math.abs(apca(parse(x), b))));
 		const low = Math.min(...all.flatMap((x) => bgs.map((b) => ratio(parse(x), b))));
 		console.log(`${mode} titanium of the ${set === "head" ? "headings" : "tiddler titles"}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
-		return [...t.bands.map((x, i) => `nk-flexoki-${set}-iris-${i + 1}: ${x}`), `nk-flexoki-${set}-iris-flash: ${t.flash}`];
+		return t.bands.map((x, i) => `nk-flexoki-${set}-iris-${i + 1}: ${x}`);
 	});
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
