@@ -247,8 +247,10 @@ const ROLES = [
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
 ];
 
-// ---------- Chrome of the headings ----------
-// Chrome on the tiddler titles and the h1 and h2 headings of the text (styles/metal.tid; chosen by
+// ---------- Chrome of the headings (set aside) ----------
+// Set aside on 2026-12-12 (request of the user: titanium on the headings, see below), kept for later:
+// the tones are still generated and checked, and styles/metal.tid keeps the paint in --nk-metal-chrome,
+// not applied. Chrome on the tiddler titles and the h1 and h2 headings of the text (chosen by
 // the user on 2026-12-11 from the board C:\transit\TW-Themes\titres-metal.html, whose function
 // paint this follows): a sharp horizon, cool sky above and warm ground below, in bands fixed to the
 // window, plus a bright band swept across a heading as it moves up the window. Sober tones in light
@@ -291,9 +293,8 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 // (borders), so darker and more vivid than on the site title (chroma 0.12 in both modes, chosen over
 // 0.07 in light mode, dull; board C:\transit\TW-Themes\plan4\cadre-etroit.html). The swept band
 // (nk-flexoki-frame-flash) and the glints of the thin line in the border (nk-flexoki-frame-glint) are
-// reflections, free of any threshold (decoration); the cut (nk-flexoki-frame-cut), a line of 1px
-// between the border and the text, is the black of Flexoki in both modes. Written as
-// nk-flexoki-frame-iris-1…6.
+// reflections, free of any threshold (decoration). Written as nk-flexoki-frame-iris-1…6. (A black cut
+// of 1px between the border and the paper, nk-flexoki-frame-cut, was removed on 2026-12-12.)
 const FRAME = { glint: "#FFFDF5" };
 const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 15, floor: 0 };
 
@@ -303,17 +304,26 @@ const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 
 // function paint of the board C:\transit\TW-Themes\titres-metal.html, plus the same swept band as
 // the headings. Held to the rule of the site title, 4.5:1 and Lc 60 in both modes, on the page
 // where it stands and, like the headings, on the tiddler, its mix with the page and the glazed
-// paper. Written as nk-flexoki-site-iris-1…6 and nk-flexoki-site-iris-flash.
-// floor: lowest lightness of the bands in dark mode (light pastel bands on the site title).
-const IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.1, ratio: 4.5, lc: 60, floor: 0.82 };
-function iris(mode, bgs, spec = IRIS) {
+// paper. Written as nk-flexoki-site-iris-1…6 and nk-flexoki-site-iris-flash. In dark mode, pastel
+// bands (lightness 0.82 at least) until 2026-12-12, then more vivid (request of the user): each band
+// at the highest chroma the sRGB gamut holds, at the first lightness that passes the thresholds.
+// A spec: hues, c (chroma, at most), ratio (a number, or { light, dark }), lc, and the start of the
+// bands: a little past the lightness where the first hue reaches the ratio on the first background,
+// as on the board, but not under floor in dark mode; or, with edge, each band at its own threshold.
+const IRIS_HUES = [285, 330, 30, 90, 190, 250];
+const IRIS = {
+	light: { hues: IRIS_HUES, c: 0.1, ratio: 4.5, lc: 60 },
+	dark: { hues: IRIS_HUES, c: 0.4, ratio: 4.5, lc: 60, edge: true }, // 0.4: beyond the gamut, inGamut keeps the most it holds
+};
+function iris(mode, bgs, spec) {
 	const light = mode === "light";
 	const rad = (d) => (d * Math.PI) / 180;
-	// lightness where the first hue reaches the ratio on the page, then a little past it, as on the board
+	const target = typeof spec.ratio === "object" ? spec.ratio[mode] : spec.ratio;
+	// lightness where the first hue reaches the ratio on the first background
 	let L = light ? 0.9 : 0.35;
-	while (ratio(parse(inGamut(L, spec.c, rad(spec.hues[0]))), bgs[0]) < spec.ratio) L += light ? -0.004 : 0.004;
-	const start = light ? L - 0.03 : Math.max(L + 0.05, spec.floor);
-	const ok = (x) => bgs.every((b) => ratio(parse(x), b) >= spec.ratio && Math.abs(apca(parse(x), b)) >= spec.lc);
+	while (ratio(parse(inGamut(L, spec.c, rad(spec.hues[0]))), bgs[0]) < target) L += light ? -0.004 : 0.004;
+	const start = spec.edge ? (light ? 0.97 : 0.3) : light ? L - 0.03 : Math.max(L + 0.05, spec.floor ?? 0);
+	const ok = (x) => bgs.every((b) => ratio(parse(x), b) >= target && Math.abs(apca(parse(x), b)) >= spec.lc);
 	const col = (l, c, h) => {
 		let x;
 		for (let i = 0; i < 300 && !ok((x = inGamut(l, c, rad(h)))); i++) l += light ? -0.003 : 0.003;
@@ -325,6 +335,16 @@ function iris(mode, bgs, spec = IRIS) {
 		flash: light ? col(L, spec.c * 0.6, spec.hues[0]) : "#FFFDF5", // the swept band, as on the headings
 	};
 }
+
+// ---------- Iridescent titanium of the headings ----------
+// The tiddler titles and the h1 and h2 headings of the text (styles/metal.tid), in place of the chrome
+// (request of the user, 2026-12-12): the bands of the site title, held to the rules of the headings,
+// on the backgrounds seen under them (the tiddler, its mix with the page, the glazed paper): 7:1 in
+// light mode, 4.5:1 in dark mode, Lc 45 for the tiddler title, Lc 60 for h1 and h2. Chroma 0.12, as
+// the frame. Written as nk-flexoki-title-iris-1…6 and -flash (tiddler title), nk-flexoki-head-iris-1…6
+// and -flash (h1, h2).
+const HEAD_IRIS = { hues: IRIS_HUES, c: 0.12, ratio: { light: 7, dark: 4.5 } };
+const HEAD_SETS = [["title", 45], ["head", 60]];
 
 // ---------- Keys read by the theme ----------
 // "role" → <<colour nk-flexoki-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
@@ -440,7 +460,6 @@ function build(mode) {
 	};
 	for (const v of Object.values(KEYS)) if (direct(v)) used.add(direct(v));
 	if (dark) for (const h of HOLO) used.add(`${h}-${HOLO_STEP.dark}`);
-	used.add("base-black"); // the cut of the chrome frame, in both modes
 	const holo = (h) => {
 		if (dark) return `<<colour nk-flexoki-${h}-${HOLO_STEP.dark}>>`;
 		const p = parse(hex("bg")), a = parse(FLEXOKI[h][HOLO_STEP.light]);
@@ -468,11 +487,19 @@ function build(mode) {
 	const frameIrisLow = Math.min(...frameIris.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
 	console.log(`${mode} titanium of the frame: ${frameIrisLow.toFixed(2)}:1 at least on the page and the tiddler`);
 	const frameLines = [...frameIris.map((x, i) => `nk-flexoki-frame-iris-${i + 1}: ${x}`),
-		`nk-flexoki-frame-flash: ${FRAME.glint}`, `nk-flexoki-frame-glint: ${FRAME.glint}`,
-		"nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>"];
+		`nk-flexoki-frame-flash: ${FRAME.glint}`, `nk-flexoki-frame-glint: ${FRAME.glint}`];
+	// Titanium of the headings, on the backgrounds of the headings
+	const headLines = HEAD_SETS.flatMap(([set, lc]) => {
+		const t = iris(mode, bgs, { ...HEAD_IRIS, lc });
+		const all = [...t.bands, t.flash];
+		const lcs = all.flatMap((x) => bgs.map((b) => Math.abs(apca(parse(x), b))));
+		const low = Math.min(...all.flatMap((x) => bgs.map((b) => ratio(parse(x), b))));
+		console.log(`${mode} titanium of the ${set === "head" ? "headings" : "tiddler titles"}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
+		return [...t.bands.map((x, i) => `nk-flexoki-${set}-iris-${i + 1}: ${x}`), `nk-flexoki-${set}-iris-flash: ${t.flash}`];
+	});
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
-	const ir = iris(mode, irisBgs);
+	const ir = iris(mode, irisBgs, IRIS[mode]);
 	const irisAll = [...ir.bands, ir.flash];
 	const irisLcs = irisAll.flatMap((x) => irisBgs.map((b) => Math.abs(apca(parse(x), b))));
 	const irisLow = Math.min(...irisAll.flatMap((x) => irisBgs.map((b) => ratio(parse(x), b))));
@@ -496,6 +523,7 @@ function build(mode) {
 		`nk-flexoki-sparkle-size: ${SPARKLE[mode].size}`,
 		`nk-flexoki-sparkle-extra: ${SPARKLE[mode].extra}`,
 		...chromeLines,
+		...headLines,
 		...frameLines,
 		...irisLines,
 		"",

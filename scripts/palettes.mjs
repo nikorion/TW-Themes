@@ -81,8 +81,13 @@ const THEMES = {
 			["nk-flexoki-hl-comment", "pre-background", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 				.map((k) => [`nk-flexoki-hl-${k}`, "pre-background", 7, 75]),
-			// Chrome of the headings (styles/metal.tid): 7:1 in light mode, 4.5:1 in dark mode; tiddler
-			// title Lc 45, h1 and h2 Lc 60. A ratio or Lc given as [light, dark] differs by mode.
+			// Titanium of the headings (styles/metal.tid), and their chrome, set aside but kept: 7:1 in
+			// light mode, 4.5:1 in dark mode; tiddler title Lc 45, h1 and h2 Lc 60. A ratio or Lc given
+			// as [light, dark] differs by mode.
+			...["1", "2", "3", "4", "5", "6", "flash"].flatMap((k) => [
+				[`nk-flexoki-title-iris-${k}`, "background", [7, 4.5], 45],
+				[`nk-flexoki-head-iris-${k}`, "background", [7, 4.5], 60],
+			]),
 			...["mid", "hi", "sky", "lo", "ground", "flash"].flatMap((k) => [
 				[`nk-flexoki-chrome-title-${k}`, "background", [7, 4.5], 45],
 				[`nk-flexoki-chrome-${k}`, "background", [7, 4.5], 60],

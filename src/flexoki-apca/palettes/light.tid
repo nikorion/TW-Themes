@@ -15,7 +15,6 @@ nk-flexoki-base-700: #575653
 nk-flexoki-base-800: #403E3C
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
-nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l97: #FFF4DC
 nk-flexoki-base-l94: #F0EADA
 nk-flexoki-base-l92: #E9E3D5
@@ -117,6 +116,20 @@ nk-flexoki-chrome-title-sky: #253749
 nk-flexoki-chrome-title-lo: #0F171F
 nk-flexoki-chrome-title-ground: #5C412C
 nk-flexoki-chrome-title-flash: #4E5359
+nk-flexoki-title-iris-1: #49418B
+nk-flexoki-title-iris-2: #70316C
+nk-flexoki-title-iris-3: #832D22
+nk-flexoki-title-iris-4: #604B00
+nk-flexoki-title-iris-5: #005A56
+nk-flexoki-title-iris-6: #004F8B
+nk-flexoki-title-iris-flash: #504E7B
+nk-flexoki-head-iris-1: #49418B
+nk-flexoki-head-iris-2: #70316C
+nk-flexoki-head-iris-3: #832D22
+nk-flexoki-head-iris-4: #604B00
+nk-flexoki-head-iris-5: #005A56
+nk-flexoki-head-iris-6: #004F8B
+nk-flexoki-head-iris-flash: #504E7B
 nk-flexoki-frame-iris-1: #7974C4
 nk-flexoki-frame-iris-2: #A763A1
 nk-flexoki-frame-iris-3: #BC6153
@@ -125,7 +138,6 @@ nk-flexoki-frame-iris-5: #00938D
 nk-flexoki-frame-iris-6: #4184C4
 nk-flexoki-frame-flash: #FFFDF5
 nk-flexoki-frame-glint: #FFFDF5
-nk-flexoki-frame-cut: <<colour nk-flexoki-base-black>>
 nk-flexoki-site-iris-1: #5D5999
 nk-flexoki-site-iris-2: #824C7E
 nk-flexoki-site-iris-3: #934B3F

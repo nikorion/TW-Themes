@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261211120000000
+modified: 20261212180000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -9,58 +9,82 @@ type: text/css
 /* Metallic paint, in both modes, never in forced colours, only where the text can be clipped (a
    browser without it keeps plain titles).
 
-   Chrome on the tiddler titles and the h1 and h2 headings of the text, not h3 (choice of the user,
-   2026-12-11, from the board C:\transit\TW-Themes\titres-metal.html): a sharp horizon, cool sky
-   above and warm ground below, in bands repeating every 120 px and fixed to the window, so that
-   they slide over the headings as the story scrolls; and a bright band swept across a heading as
-   it moves up the window (a view timeline, no JS: progress 0 when the heading enters at the bottom
-   of the window, 1 when it leaves at the top; the band crosses between 14.3% and 85.7%, as on the
-   board). Tones from the palette, generated and checked by scripts/flexoki-palettes.mjs: sober in
-   light mode (7:1), vivid in dark mode (4.5:1), each at the APCA minimum of its size (title Lc 45,
-   h1 and h2 Lc 60): nk-flexoki-chrome-title-<tone> and nk-flexoki-chrome-<tone>. With another
-   palette they fall back to currentColor (plain headings) and the band to transparent.
+   Iridescent titanium on the tiddler titles and the h1 and h2 headings of the text, not h3 (request
+   of the user, 2026-12-12, in place of the chrome of 2026-12-11): broad bands of the rainbow at 115
+   degrees, repeating every 360 px and fixed to the window, so that they slide over the headings as
+   the story scrolls; and a bright band swept across a heading as it moves up the window (a view
+   timeline, no JS: progress 0 when the heading enters at the bottom of the window, 1 when it leaves
+   at the top; the band crosses between 14.3% and 85.7%, as on the board
+   C:\transit\TW-Themes\titres-metal.html). Tones from the palette, generated and checked by
+   scripts/flexoki-palettes.mjs: 7:1 in light mode, 4.5:1 in dark mode, each at the APCA minimum of
+   its size (title Lc 45, h1 and h2 Lc 60): nk-flexoki-title-iris-<n> and nk-flexoki-head-iris-<n>.
+   With another palette they fall back to currentColor (plain headings) and the band to transparent.
    Still band, laid across the middle of the heading, when the system asks for less motion and in a
    browser without view timelines (Firefox before 162).
 
-   Iridescent titanium on the site title (choice of the user, 2026-12-11, replacing the magenta of
-   2026-12-08): broad bands of the rainbow, nk-flexoki-site-iris-1…6, at 115 degrees, repeating every
-   360 px and fixed to the window, held like the site title (4.5:1, Lc 60); and the same swept band
-   as the headings, nk-flexoki-site-iris-flash. The title does not move up the window as a heading
-   does (on a wide window the sidebar is fixed; a view timeline would take the sidebar as its
-   scroller and stay still), so the band follows the scrolling of the page instead: a scroll
-   timeline, crossing the title as the story goes from top to bottom. On a narrow window the title
-   is at the top of the page and soon scrolled away: there, as without scroll timelines or with less
-   motion, the band stays still across its middle. */
+   Chrome, set aside on 2026-12-12 and kept for later: --nk-metal-chrome below, not applied (to bring
+   it back, put it in place of --nk-metal-titanium in background-image). A sharp horizon, cool sky
+   above and warm ground below, in bands repeating every 120 px and fixed to the window; tones
+   nk-flexoki-chrome-title-<tone> and nk-flexoki-chrome-<tone>, still generated and checked.
+
+   The same titanium on the site title (choice of the user, 2026-12-11, replacing the magenta of
+   2026-12-08), held like the site title (4.5:1, Lc 60): nk-flexoki-site-iris-<n>, pastel in dark
+   mode until 2026-12-12, then at the thresholds with the highest chroma (request of the user). Its
+   bright band stays still across the middle of the title: the sidebar does not scroll with the
+   story (request of the user, 2026-12-12; it followed the scrolling of the page before). */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
 	@media not (forced-colors: active) {
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
+			--nk-iris-1: var(--tpc-nk-flexoki-title-iris-1, currentColor);
+			--nk-iris-2: var(--tpc-nk-flexoki-title-iris-2, currentColor);
+			--nk-iris-3: var(--tpc-nk-flexoki-title-iris-3, currentColor);
+			--nk-iris-4: var(--tpc-nk-flexoki-title-iris-4, currentColor);
+			--nk-iris-5: var(--tpc-nk-flexoki-title-iris-5, currentColor);
+			--nk-iris-6: var(--tpc-nk-flexoki-title-iris-6, currentColor);
+			--nk-iris-flash: var(--tpc-nk-flexoki-title-iris-flash, transparent);
 			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-title-mid, currentColor);
 			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-title-hi, currentColor);
 			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, currentColor);
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, currentColor);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, currentColor);
-			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-title-flash, transparent);
 		}
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-iris-1: var(--tpc-nk-flexoki-head-iris-1, currentColor);
+			--nk-iris-2: var(--tpc-nk-flexoki-head-iris-2, currentColor);
+			--nk-iris-3: var(--tpc-nk-flexoki-head-iris-3, currentColor);
+			--nk-iris-4: var(--tpc-nk-flexoki-head-iris-4, currentColor);
+			--nk-iris-5: var(--tpc-nk-flexoki-head-iris-5, currentColor);
+			--nk-iris-6: var(--tpc-nk-flexoki-head-iris-6, currentColor);
+			--nk-iris-flash: var(--tpc-nk-flexoki-head-iris-flash, transparent);
 			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-mid, currentColor);
 			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-hi, currentColor);
 			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-sky, currentColor);
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-lo, currentColor);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-ground, currentColor);
-			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-flash, transparent);
+		}
+		html body.tc-body .tc-site-title {
+			--nk-iris-1: var(--tpc-nk-flexoki-site-iris-1, currentColor);
+			--nk-iris-2: var(--tpc-nk-flexoki-site-iris-2, currentColor);
+			--nk-iris-3: var(--tpc-nk-flexoki-site-iris-3, currentColor);
+			--nk-iris-4: var(--tpc-nk-flexoki-site-iris-4, currentColor);
+			--nk-iris-5: var(--tpc-nk-flexoki-site-iris-5, currentColor);
+			--nk-iris-6: var(--tpc-nk-flexoki-site-iris-6, currentColor);
+			--nk-iris-flash: var(--tpc-nk-flexoki-site-iris-flash, transparent);
 		}
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *),
+		html body.tc-body .tc-site-title {
+			--nk-metal-titanium: repeating-linear-gradient(115deg,
+				var(--nk-iris-1) 0,
+				var(--nk-iris-2) 60px,
+				var(--nk-iris-3) 120px,
+				var(--nk-iris-4) 180px,
+				var(--nk-iris-5) 240px,
+				var(--nk-iris-6) 300px,
+				var(--nk-iris-1) 360px);
 			background-image:
-				linear-gradient(105deg, transparent 42%, var(--nk-chrome-flash) 48%, var(--nk-chrome-flash) 52%, transparent 58%),
-				repeating-linear-gradient(180deg,
-					var(--nk-chrome-mid) 0,
-					var(--nk-chrome-hi) 46px,
-					var(--nk-chrome-sky) 60px,
-					var(--nk-chrome-lo) 65px,
-					var(--nk-chrome-ground) 91px,
-					var(--nk-chrome-hi) 108px,
-					var(--nk-chrome-mid) 120px);
+				linear-gradient(105deg, transparent 42%, var(--nk-iris-flash) 48%, var(--nk-iris-flash) 52%, transparent 58%),
+				var(--nk-metal-titanium);
 			background-size: 300% 100%, auto;
 			background-repeat: no-repeat, repeat;
 			background-attachment: scroll, fixed;
@@ -68,6 +92,18 @@ type: text/css
 			-webkit-background-clip: text;
 			background-clip: text;
 			-webkit-text-fill-color: transparent;
+		}
+		/* Set aside, not applied */
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-metal-chrome: repeating-linear-gradient(180deg,
+				var(--nk-chrome-mid) 0,
+				var(--nk-chrome-hi) 46px,
+				var(--nk-chrome-sky) 60px,
+				var(--nk-chrome-lo) 65px,
+				var(--nk-chrome-ground) 91px,
+				var(--nk-chrome-hi) 108px,
+				var(--nk-chrome-mid) 120px);
 		}
 		@supports (animation-timeline: view()) {
 			@media (prefers-reduced-motion: no-preference) {
@@ -78,41 +114,11 @@ type: text/css
 				}
 			}
 		}
-		html body.tc-body .tc-site-title {
-			background-image:
-				linear-gradient(105deg, transparent 42%, var(--tpc-nk-flexoki-site-iris-flash, transparent) 48%, var(--tpc-nk-flexoki-site-iris-flash, transparent) 52%, transparent 58%),
-				repeating-linear-gradient(115deg,
-					var(--tpc-nk-flexoki-site-iris-1, currentColor) 0,
-					var(--tpc-nk-flexoki-site-iris-2, currentColor) 60px,
-					var(--tpc-nk-flexoki-site-iris-3, currentColor) 120px,
-					var(--tpc-nk-flexoki-site-iris-4, currentColor) 180px,
-					var(--tpc-nk-flexoki-site-iris-5, currentColor) 240px,
-					var(--tpc-nk-flexoki-site-iris-6, currentColor) 300px,
-					var(--tpc-nk-flexoki-site-iris-1, currentColor) 360px);
-			background-size: 300% 100%, auto;
-			background-repeat: no-repeat, repeat;
-			background-attachment: scroll, fixed;
-			background-position: 50% 0, 0 0;
-			-webkit-background-clip: text;
-			background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-		/* From the breakpoint of Vanilla (metrics/sidebarbreakpoint, 960px), where its sidebar is fixed */
-		@supports (animation-timeline: scroll(root)) {
-			@media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
-				html body.tc-body .tc-site-title {
-					animation: nk-flexoki-chrome-sweep linear both;
-					animation-timeline: scroll(root);
-				}
-			}
-		}
 		/* Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
 		   2026-12-09; not reproduced headless): there the bands stay with their heading. */
 		@supports (-moz-appearance: none) {
 			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
-			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
-				background-attachment: scroll, scroll;
-			}
+			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *),
 			html body.tc-body .tc-site-title {
 				background-attachment: scroll, scroll;
 			}

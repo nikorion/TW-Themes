@@ -56,6 +56,14 @@ html body.tc-body .tc-tiddler-frame {
 html body.tc-body .tc-tiddler-frame {
 	isolation: isolate;
 }
+/* The isolation makes each tiddler a stacking context: a menu opened in a tiddler (z-index 1000,
+   set by the reveal widget) stays inside it, under the tiddlers that follow (seen 2026-12-12 with
+   the lists of field names and of types in edit mode). The tiddler that holds an open menu takes
+   that z-index itself, as the menu would have had without the isolation; above the sticky titles
+   of Vanilla too (200 at most). Closed menus keep their node, hidden, or sit in a hidden one. */
+html body.tc-body .tc-tiddler-frame:has(:is(.tc-popup, .tc-block-dropdown, .tc-drop-down):not([hidden], [hidden] *)) {
+	z-index: 1000;
+}
 html body.tc-body .tc-tiddler-frame::before {
 	content: "";
 	position: absolute;

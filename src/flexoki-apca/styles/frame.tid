@@ -1,6 +1,6 @@
 created: 20261212120000000
 creator: nikorion
-modified: 20261212150000000
+modified: 20261212180000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/frame
@@ -11,9 +11,11 @@ type: text/vnd.tiddlywiki
 /* Metal frame of the tiddlers (2026-12-12, requests of the user): a border painted with iridescent
    titanium in both modes (the bands of the site title, styles/metal, fixed to the window; chrome
    first, then titanium in dark mode, then in light mode too), with the bright band of the headings
-   swept across the tiddler as it moves up the window; a line of 1px in the border, with white glints that
-   slide along it as the story scrolls; and inside, between the border and the paper, a black cut of
-   1px, as if the paper were set in the frame.
+   swept across the tiddler as it moves up the window; and a line of 1px in the middle of the border,
+   with white glints that slide along it as the story scrolls. 3px thick (6px first, then 4px, then
+   3px, boards C:\transit\TW-Themes\plan4\cadre-variantes.html, cadre-etroit.html, cadre-fin.html: at
+   2px the line of glints takes half the border, which reads as a coloured thread, not as metal). A
+   black cut of 1px between the border and the paper was removed on the same day (request of the user).
 
    Geometry: the border --nk-frame-width thick, the outer edge rounded by --nk-frame-radius, so that
    the inner edge has the radius of the outer one minus the width, smaller but present (the browser
@@ -29,15 +31,13 @@ type: text/vnd.tiddlywiki
    Layers of the background, from the top: glazed paper (styles/tiddlers, restated here), the paper
    itself (clipped to the padding box, so that everything below shows only in the border), the four
    lines of glints, the swept band (140px wide whatever the height of the tiddler: in percent of a
-   long tiddler, it covered a third of the border), the bands of titanium. The
-   cut is an inset shadow, under the sparkles of styles/tiddlers (a pseudo-element under the text,
-   black where it shows nothing).
+   long tiddler, it covered a third of the border), the bands of titanium.
    Selectors start with html:root: styles/tiddlers sorts after this sheet and would win at equal
    specificity. */
 <%if [{$:/palette}indexes[]match[nk-flexoki-frame-iris-1]] %>
 @media not (forced-colors: active) {
 	html:root body.tc-body .tc-tiddler-frame {
-		--nk-frame-width: 4px;
+		--nk-frame-width: 3px;
 		--nk-frame-radius: var(--nk-radius-xl);
 		--nk-frame-extra: calc(var(--nk-frame-width) - 1px);
 		--nk-frame-glint-at: 1px;
@@ -45,7 +45,6 @@ type: text/vnd.tiddlywiki
 		--nk-frame-glint-dim: color-mix(in srgb, var(--tpc-nk-flexoki-frame-glint) 55%, transparent);
 		border: var(--nk-frame-width) solid transparent;
 		border-radius: var(--nk-frame-radius);
-		box-shadow: inset 0 0 0 1px var(--tpc-nk-flexoki-frame-cut);
 		background-color: var(--tpc-nk-flexoki-frame-iris-1);
 		background-image:
 			var(--nk-tiddler-gloss),
