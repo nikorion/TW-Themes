@@ -20,8 +20,14 @@ type: text/css
    Light of h1 and h2 = the glazed paper (styles/tiddlers, request of the user, 2026-12-12): the panes
    of the reflection of a window, fixed to the window, painted again in the text of the headings in
    their bright tone (nk-flexoki-head-iris-flash), so that a heading lights up exactly where a pane
-   crosses it, and the light moves as the story scrolls, without animation. Same geometry as
-   --nk-tiddler-gloss of styles/tiddlers: keep the two in step. Rather than the pane laid over the
+   crosses it, and the light moves as the story scrolls, without animation. Only the brightest
+   strips of the panes, about 16 px wide across a heading whatever the size of the window: the sharp
+   edge of the broad pane (31.5%) and the core of the narrow one (35%). A short heading (one or two
+   words) is never all light, all white in dark mode (request of the user, 2026-12-12; the whole
+   broad pane, some 200 px across, covered a short word); every mix of a band and of the bright tone
+   keeps the thresholds of the headings, under the pane too (checked 2026-12-12: 7.07:1 at least in
+   light mode, Lc 60.2 in dark mode). Positions from --nk-tiddler-gloss of styles/tiddlers (31.5%,
+   34% to 36%): keep the two in step. Rather than the pane laid over the
    headings (the other way the user accepted): over the text it would also lighten the paper around
    the letters, a second sheen in the box of each heading, and in light mode lower the contrast of
    the text, which the palette checks only under the pane. Until 2026-12-12, a band of their own swept
@@ -109,13 +115,11 @@ type: text/css
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
 			background-image:
 				linear-gradient(118deg,
-					transparent 0 20%,
-					color-mix(in srgb, var(--nk-iris-flash) 55%, transparent) 20%,
-					color-mix(in srgb, var(--nk-iris-flash) 100%, transparent) 31%,
-					color-mix(in srgb, var(--nk-iris-flash) 55%, transparent) 31.5%,
-					transparent calc(31.5% + 1px) 34%,
-					color-mix(in srgb, var(--nk-iris-flash) 85%, transparent) 34% 36%,
-					transparent calc(36% + 1px)),
+					transparent calc(31.5% - 14px),
+					var(--nk-iris-flash) calc(31.5% - 4px) 31.5%,
+					transparent calc(31.5% + 1px) calc(35% - 7px),
+					var(--nk-iris-flash) 35%,
+					transparent calc(35% + 7px)),
 				var(--nk-metal-titanium);
 			background-attachment: fixed, fixed;
 		}
