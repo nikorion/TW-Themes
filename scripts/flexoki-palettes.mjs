@@ -113,10 +113,12 @@ const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title",
 // dark mode (blue and violet hold little chroma that light).
 const MAXC = new Set(["link", "link-ext", "link-visited"]);
 // Hue in degrees replacing that of the Flexoki step, by mode. Inline code in dark mode (choice of the
-// user, 2026-12-12): the hue of the red of Flexoki (28) instead of its orange (50). Hue 40 at Lc 80
-// was still not red enough for the user: at this lightness the sRGB gamut holds little chroma, so
-// the code stays at Lc 75, the threshold, where its red is the most vivid.
-const HUE = { code: { dark: 28 } };
+// user, 2026-12-12): at Lc 75 on a near-black background it needs an OKLCH lightness of 0.85, where
+// the sRGB gamut holds little chroma, and less the redder the hue (0.078 at hue 28, the red of Flexoki,
+// tried first: pale and pink to the user; 0.094 at 56). Hence hue 56, a little past the orange of
+// Flexoki (49), at the threshold. A darker code background buys nothing (0.002 of chroma on the page
+// black) and the user keeps it near the paper.
+const HUE = { code: { dark: 56 } };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
