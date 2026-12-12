@@ -18,7 +18,7 @@ Dashboard/Palettes: Palettes
 Dashboard/Active: active
 Dashboard/Core: TiddlyWiki core, for reference
 Dashboard/Edit: !! Where your edits go
-Dashboard/EditWhere: While `pnpm dev` runs, what you create or modify here goes into the sources of a theme (`src/<theme>/`), not into the wiki.
+Dashboard/EditWhere: While `pnpm dev` runs, what you create or modify here goes into the sources of a theme (`src/<theme>/`), not into the wiki; what you delete here is deleted from the sources.
 Dashboard/EditNever: Never taken: drafts, the active theme and palette, and the tiddlers of this wiki (Dashboard, Specimen…).
 Dashboard/EditCare: Do not create files by hand in `wiki/tiddlers/` meanwhile. Nothing is committed on its own.
 Dashboard/EditMore: Where each tiddler goes: [[Edits here become the theme]].

@@ -9,6 +9,7 @@ type: text/vnd.tiddlywiki
 
 * <<dev-lingo "ThemeNotice/Shipped">>
 * <<dev-lingo "ThemeNotice/New">>
+* <<dev-lingo "ThemeNotice/Deleted">>
 * <<dev-lingo "ThemeNotice/Never">>
 
 <<dev-lingo "ThemeNotice/Manual" mode="block">>
