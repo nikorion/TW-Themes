@@ -360,10 +360,10 @@ const HEAD_SETS = [["head", 60, HEAD_IRIS.ratio], ["h3", 70, 7]];
 // Rays of light across the h1 to h3 headings (request of the user, 2026-12-12: like the frame, the
 // light fixed to the window and the metal moving under it). Opaque, so a ray holds the thresholds of
 // the strictest heading (h3: 7:1, Lc 70) and the text under it stays readable: near white in dark
-// mode; in light mode a white ray would wash the letters out, so gold at the highest chroma of the
-// gamut at those thresholds, seen by its hue, as the swept band of the tiddler title. Written as
-// nk-flexoki-head-ray.
-const HEAD_RAY = { light: { hues: [CHROME.fh], c: 0.4, ratio: 7, lc: 70, edge: true }, dark: "#FFFDF5" };
+// mode. None in light mode (choice of the user, 2026-12-12): at 7:1 on the paper a ray cannot be
+// lighter than the titanium, already at the threshold; a gold one, seen only by its hue, was lost on
+// the yellow and brown bands. Written as nk-flexoki-head-ray (transparent in light mode).
+const HEAD_RAY = { light: "transparent", dark: "#FFFDF5" };
 
 // ---------- Keys read by the theme ----------
 // "role" → <<colour nk-flexoki-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
@@ -517,9 +517,12 @@ function build(mode) {
 		return t.bands.map((x, i) => `nk-flexoki-${set}-iris-${i + 1}: ${x}`);
 	});
 	const headRay = typeof HEAD_RAY[mode] === "string" ? HEAD_RAY[mode] : iris(mode, bgs, HEAD_RAY[mode]).bands[0];
-	const rayLc = Math.min(...bgs.map((b) => Math.abs(apca(parse(headRay), b))));
-	const rayLow = Math.min(...bgs.map((b) => ratio(parse(headRay), b)));
-	console.log(`${mode} rays of the headings: ${headRay}, Lc ${Math.round(rayLc)}, ${rayLow.toFixed(2)}:1 at least`);
+	if (headRay === "transparent") console.log(`${mode} rays of the headings: none`);
+	else {
+		const rayLc = Math.min(...bgs.map((b) => Math.abs(apca(parse(headRay), b))));
+		const rayLow = Math.min(...bgs.map((b) => ratio(parse(headRay), b)));
+		console.log(`${mode} rays of the headings: ${headRay}, Lc ${Math.round(rayLc)}, ${rayLow.toFixed(2)}:1 at least`);
+	}
 	headLines.push(`nk-flexoki-head-ray: ${headRay}`);
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];

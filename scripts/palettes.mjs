@@ -257,6 +257,8 @@ for (const [theme, autoInfo] of Object.entries(THEMES)) {
 			const tv = resolve(pal, fallbacks, t), bv = resolve(pal, fallbacks, b);
 			// An optional key of another theme (nk-hljs-* of Folio): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
+			// A key set to transparent paints nothing (nk-flexoki-head-ray in light mode): nothing to check
+			if (tv === "transparent") continue;
 			const bgRaw = parse(bv);
 			const fgRaw = parse(tv);
 			if (!bgRaw || !fgRaw) {
