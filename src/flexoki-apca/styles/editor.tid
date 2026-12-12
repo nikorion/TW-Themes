@@ -53,6 +53,7 @@ html .tc-editor-toolbar button.tc-selected:hover {
    hidden textarea onto the textarea of its iframe, so these rules reach it; Vanilla gives 1.3 line
    height and 3px of padding, tight next to the body text. */
 html .tc-tiddler-frame textarea.tc-edit-texteditor {
+	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground)); /* as CodeMirror 6: styles/codemirror */
 	padding: 8px 10px;
 	line-height: 1.6;
 }

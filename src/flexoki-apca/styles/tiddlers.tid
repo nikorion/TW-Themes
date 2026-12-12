@@ -22,17 +22,22 @@ html body.tc-body .tc-tiddler-frame {
    sheen travels across them. Barely visible; never brighter than the key nk-flexoki-gloss of the
    palette (alpha by mode), which scripts/flexoki-palettes.mjs checks the text against. Dark mode only
    at first (2026-12-08: invisible on the near-white light paper); in light mode too since 2026-12-12,
-   on the cream paper, at 0.45. Laid over the text, then put back under it the same day: over the text, the
+   at 1 (pure white at the middle of the broad pane: on the near-white paper of Flexoki, the least
+   that shows without looking for it). Laid over the text, then put back under it the same day: over the text, the
    light mode had to darken all its text to keep the contrast. */
+/* Stops as plain colours, the keys nk-flexoki-gloss, -gloss-55 and -gloss-85 (55% and 85% of its
+   alpha), never color-mix(): with color-mix() stops Gecko drew a dark hairline at the one-pixel edges
+   of the panes, seen once the light gloss reached full white (2026-12-12). The clear stops are a
+   transparent white: the keys are always a white. */
 :root {
 	--nk-tiddler-gloss: linear-gradient(118deg,
-		transparent 0 20%,
-		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 55%, transparent) 20%,
-		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 100%, transparent) 31%,
-		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 55%, transparent) 31.5%,
-		transparent calc(31.5% + 1px) 34%,
-		color-mix(in srgb, var(--tpc-nk-flexoki-gloss, transparent) 85%, transparent) 34% 36%,
-		transparent calc(36% + 1px));
+		#FFFFFF00 0 20%,
+		var(--tpc-nk-flexoki-gloss-55, #FFFFFF00) 20%,
+		var(--tpc-nk-flexoki-gloss, #FFFFFF00) 31%,
+		var(--tpc-nk-flexoki-gloss-55, #FFFFFF00) 31.5%,
+		#FFFFFF00 calc(31.5% + 1px) 34%,
+		var(--tpc-nk-flexoki-gloss-85, #FFFFFF00) 34% 36%,
+		#FFFFFF00 calc(36% + 1px));
 }
 
 /* Holographic sparkles: tiny glints on the tiddlers that twinkle and change colour while the story

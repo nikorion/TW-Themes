@@ -78,6 +78,8 @@ const THEMES = {
 			["dropdown-border", "dropdown-background", 3, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
+			// Text of the editors (styles/codemirror.tid, editor.tid): Lc 85 in dark mode, as the body text
+			["nk-flexoki-tx-edit", "tiddler-editor-background", 7, 75],
 			["nk-flexoki-hl-comment", "pre-background", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 				.map((k) => [`nk-flexoki-hl-${k}`, "pre-background", 7, 75]),

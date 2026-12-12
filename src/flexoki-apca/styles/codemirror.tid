@@ -24,7 +24,9 @@ type: text/vnd.tiddlywiki
 /* ---------- Surfaces ---------- */
 html .cm-editor {
 	background-color: var(--tpc-tiddler-editor-background);
-	color: var(--tpc-foreground);
+	/* Text of the editors: Lc 85 on the editor in dark mode, the level of the body text (the body text
+	   itself made the monospace glare on the black of the editor); the body text in light mode */
+	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
 	border: 1px solid var(--tpc-tiddler-editor-border);
 	border-radius: var(--nk-radius-l);
 	--indent-marker-bg-color: color-mix(in srgb, var(--tpc-foreground) 12%, var(--tpc-tiddler-editor-background));
@@ -63,7 +65,7 @@ html .cm-editor .cm-lineNumbers .cm-gutterElement {
 }
 html .cm-editor .cm-activeLineGutter {
 	background-color: transparent;
-	color: var(--tpc-foreground);
+	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor .cm-foldGutter .cm-gutterElement {
 	color: var(--tpc-muted-foreground);
@@ -75,6 +77,7 @@ html .cm-editor .cm-foldGutter .cm-gutterElement {
    little lighter than the editor, the tokens keep a wide margin there (9:1 and more). */
 html .cm-editor .cm-activeLine {
 	background-color: color-mix(in srgb, var(--tpc-background) 60%, transparent);
+	color: inherit; /* the fork gives it the body text, brighter than the editor text in dark mode */
 }
 
 /* Cursor and selection. The fork draws the cursor and the outlines of the search matches and of
@@ -180,12 +183,14 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-completionInfo {
 /* ---------- Syntax ----------
    Same kinds as styles/highlight (the Mappings table of Flexoki). WikiText first: headings in the
    colour of the sections of highlight.js, bold and italic only by their weight and slant. */
+/* Bold tokens: Medium (500) in dark mode, where the Bold of JetBrains Mono glared (key
+   nk-flexoki-editor-bold of the palette, 2026-12-12); Bold in light mode. */
 html .cm-editor .tok-heading {
 	color: var(--tpc-nk-flexoki-hl-constant);
-	font-weight: 600;
+	font-weight: var(--tpc-nk-flexoki-editor-bold, 600);
 }
 html .cm-editor .tok-strong {
-	font-weight: 700;
+	font-weight: var(--tpc-nk-flexoki-editor-bold, 700);
 }
 html .cm-editor .tok-emphasis {
 	font-style: italic;

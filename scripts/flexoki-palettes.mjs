@@ -38,11 +38,12 @@ const TIDDLER_OPACITY = opacityMatch ? Number(opacityMatch[1]) / 100 : 1;
 // tiddler cut by a sharp diagonal, barely visible. Written as the key nk-flexoki-gloss, and text
 // on the tiddlers is checked over it too (it lowers the contrast of light text a little). Dark 0.025
 // (0.035 before, a little less visible as asked). Light: 0 from 2026-12-08, invisible on the
-// near-white paper even at 0.5; 0.45 since 2026-12-12 on the cream paper (#FFF4DC), the lowest
+// near-white paper even at 0.5; 0.45 on 2026-12-12 on the cream paper (#FFF4DC), the lowest
 // alpha seen without looking for it (0.3 only when looked for; board
 // C:\transit\TW-Themes\plan4\papier-glace-clair.html): an OKLab difference of 0.020 from the
-// paper, near the 0.024 of the dark mode.
-const GLOSS = { light: 0.45, dark: 0.025 };
+// paper, near the 0.024 of the dark mode. Back on the paper of Flexoki (#FFFCF0) the same day, white
+// over near-white: 0.45 makes only 0.0085, and full white 0.019, about the cream value; hence 1.
+const GLOSS = { light: 1, dark: 0.025 };
 
 // ---------- Flexoki scales (README of kepano/flexoki, MIT licence, Copyright (c) 2023 Steph Ango) ----------
 
@@ -100,7 +101,7 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2",
+const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2", "tx-edit",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Links at the highest chroma (choice of the user, 2026-12-12: "more punch"): at each OKLCH lightness
@@ -129,6 +130,15 @@ const TEXT_BGS = ["bg", "bg-2", "inset", "surface"];
 // its opposite.
 const HOLO = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "magenta"];
 const HOLO_STEP = { light: "600", dark: "300" };
+// Text of the editors in dark mode (choice of the user, 2026-12-12: it "stings the eyes", brighter
+// than the body text). Measured: the plain text of CodeMirror 6 was the body text (base 100) on the
+// black of the editor, Lc 89.8 against Lc 88.7 for the body text on the tiddler, nearly the same; what
+// made it glare is the weight: JetBrains Mono has thicker stems than Segoe UI at 400, and its bold
+// tokens (strong, headings, links and transclusions of WikiText) came out in Bold 700 (600 too: only
+// the Regular, Medium and Bold faces exist). So the editor text (role tx-edit) is held at Lc 85 on the
+// editor background, the level of the dark body text, and the bold tokens take Medium, 500 (key
+// nk-flexoki-editor-bold, read by styles/codemirror.tid). Light mode unchanged: body text, 700.
+const EDITOR_BOLD = { light: 700, dark: 500 };
 // Size of the sparkles, written as nk-flexoki-sparkle-size (tile of the dots) and -extra (tile of a
 // second, denser layer; 0px = none). One-pixel glints showed no colour on the light paper: there,
 // dots 1.7 times larger and more of them (choice of the user, 2026-12-09: 2.5 times larger was a bit
@@ -138,26 +148,15 @@ const SPARKLE = { light: { size: "400px", extra: "400px" }, dark: { size: "240px
 // role → (hex of a role already built) → [hue name, colour].
 const rad = (d) => (d * Math.PI) / 180;
 const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(16).padStart(2, "0")).join("").toUpperCase();
-// Cream paper of the light mode (choice of the user, 2026-12-12: the paper of Flexoki, #FFFCF0, looked
-// too white, not enough like paper). Tiddler, page and surfaces share one warm OKLCH hue and chroma;
-// the tiddler is a tinted cream, the page between base 50 and 100 (the lightness gap tiddler / page
-// stays that of Flexoki, 1.10:1 against 1.11:1), the surfaces keep the lightness of base 100 and 150.
-// Code blocks and inline code stand on the page colour, as with Flexoki (inset = page).
-const CREAM = { h: 88, bg: [0.97, 0.034], page: [0.937, 0.022], surface: [0.917, 0.02], surface2: [0.882, 0.018] };
-const cream = ([L, C]) => ["base", inGamut(L, C, rad(CREAM.h))];
+// Light backgrounds: the paper and base steps of Flexoki. A cream paper (#FFF4DC on a page #F0EADA,
+// OKLCH hue 88) was tried on 2026-12-12 and removed the same day (choice of the user): back to the
+// paper of Flexoki, and to its page, base 50, so that the gap tiddler / page stays 1.11:1 (the cream
+// page under the white paper made 1.17:1).
 const TONED = {
-	bg: { light: () => cream(CREAM.bg) },
-	"bg-2": { light: () => cream(CREAM.page) },
-	inset: { light: () => cream(CREAM.page) },
-	surface: { light: () => cream(CREAM.surface) },
-	"surface-2": { light: () => cream(CREAM.surface2) },
 	// Inline code in dark mode (choice of the user, 2026-12-12): the black of the inset surfaces made it
 	// a dark hole in the tiddler; now 70% of the way from the page to the tiddler, near the tiddler,
-	// still told apart by its border, its colour and its monospace font. Light mode: inset.
-	"code-bg": {
-		light: (hex) => ["base", hex("inset")],
-		dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))],
-	},
+	// still told apart by its border, its colour and its monospace font. Light mode: base 50, as inset.
+	"code-bg": { dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))] },
 	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
 	// turned towards red, hue 93 to 82, same OKLCH lightness and chroma. Dark mode: the brown of the
 	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
@@ -213,6 +212,7 @@ const ROLES = [
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
 	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
@@ -519,7 +519,11 @@ function build(mode) {
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
 		`nk-flexoki-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
+		// The lesser stops of the panes (styles/tiddlers.tid), as plain rgba: Gecko drew a dark hairline
+		// at the one-pixel edges of a gradient whose stops were color-mix() of the key (2026-12-12)
+		...[55, 85].map((p) => `nk-flexoki-gloss-${p}: rgba(255, 255, 255, ${+(GLOSS[mode] * p / 100).toFixed(4)})`),
 		...HOLO.map((h, i) => `nk-flexoki-holo-${i + 1}: ${holo(h)}`),
+		`nk-flexoki-editor-bold: ${EDITOR_BOLD[mode]}`,
 		`nk-flexoki-sparkle-size: ${SPARKLE[mode].size}`,
 		`nk-flexoki-sparkle-extra: ${SPARKLE[mode].extra}`,
 		...chromeLines,
