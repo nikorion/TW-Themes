@@ -1,0 +1,17 @@
+created: 20261212180000000
+creator: nikorion
+modified: 20261212180000000
+modifier: nikorion
+tags: $:/tags/ViewTemplate/Subtitle
+title: $:/core/ui/ViewTemplate/subtitle/modified
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<%if [{!!modified}!is[blank]] %>
+<$let
+	full={{{ [{!!modified}format:date{$:/language/Tiddler/DateFormat}] }}}
+	iso={{{ [{!!modified}format:date[YYYY-0MM-0DDT0hh:0mm]] }}}
+>
+<time datetime=<<iso>> title=<<full>>><$view field="modified" format="date" template={{$:/language/RecentChanges/DateFormat}}/></time>
+</$let>
+<%endif%>
