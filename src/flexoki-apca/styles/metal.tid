@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261213070000000
+modified: 20261213080000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -12,10 +12,15 @@ type: text/css
    Iridescent titanium on the h1, h2 and h3 headings of the text (request of the user, 2026-12-12, in
    place of the chrome of 2026-12-11; h3 later the same day): broad bands of the rainbow at 115
    degrees, repeating every 360 px. Light and metal as on the tiddler frame (request of the user,
-   2026-12-12, styles/frame): the bands move with the heading, the light is fixed to the window, in
-   slanting rays at 135deg repeating every 120px (10px, 3px, 6px; 160px with 4px, 1px, 3px as on
-   the frame until the user found them too faint, 2026-12-12), so that the rays run across the
-   headings as the story scrolls. The bands drift a little as the heading crosses the window, 200px
+   2026-12-12, styles/frame): the bands move with the heading, the light in slanting rays at 135deg
+   repeating every 120px (10px, 3px, 6px; 160px with 4px, 1px, 3px as on the frame until the user
+   found them too faint, 2026-12-12) runs across the headings as the story scrolls, at 0.3 of the
+   scroll (a view timeline: down in the heading by 0.3 of the way it crosses the window, 100vh plus
+   its height taken as one line, 1lh). Fixed to the window first (background-attachment: fixed, and
+   in Gecko a view timeline at the full scroll, as fixed text clipped on a fixed background
+   disappears there): the user found the rays moved too much. The same in every browser, and they
+   keep moving with less motion, as fixed rays would (it is the page that moves); without view
+   timelines they stay with the heading. The bands drift a little as the heading crosses the window, 200px
    sideways from bottom to top (a view timeline, no JS), about half a cycle of colours: first 20vh
    downwards, a fifth of the scroll, but the bands at 115deg change mostly from left to right, so
    that a vertical drift moved them by a tenth of a cycle and could not be seen (2026-12-12, in the
@@ -60,11 +65,7 @@ type: text/css
    overflow (inactive timeline), with less motion, or without scroll timelines.
 
    Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
-   2026-12-09; not reproduced headless): there nothing is fixed. The rays of the headings are held
-   still in the window by a view timeline instead (request of the user, 2026-12-12): while the heading
-   crosses the window (100vh plus its height, taken as one line, 1lh), they move down in it by as
-   much, so they keep their place on the screen; a heading of several lines lets them drift a little.
-   Without view timelines they stay with the heading. */
+   2026-12-09; not reproduced headless): there nothing is fixed. */
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
 	@media not (forced-colors: active) {
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
@@ -127,13 +128,16 @@ type: text/css
 					var(--nk-ray) 86px 92px,
 					transparent 92px 120px),
 				var(--nk-metal-titanium);
-			background-attachment: fixed, scroll;
+			background-attachment: scroll, scroll;
 		}
 		@supports (animation-timeline: view()) {
+			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+				animation: nk-flexoki-metal-rays linear both;
+				animation-timeline: view();
+			}
 			@media (prefers-reduced-motion: no-preference) {
 				html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
-					animation: nk-flexoki-metal-drift linear both;
-					animation-timeline: view();
+					animation-name: nk-flexoki-metal-rays-drift;
 				}
 			}
 		}
@@ -196,24 +200,8 @@ type: text/css
 				}
 			}
 		}
-		/* Gecko: nothing fixed in clipped text; the rays held in the window by a view timeline, with
-		   the drift of the titanium unless motion is reduced (the rays fixed to the window are no
-		   animation elsewhere, so they stay held then too) */
+		/* Gecko: nothing fixed in clipped text */
 		@supports (-moz-appearance: none) {
-			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
-				background-attachment: scroll, scroll;
-			}
-			@supports (animation-timeline: view()) {
-				html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
-					animation: nk-flexoki-metal-rays linear both;
-					animation-timeline: view();
-				}
-				@media (prefers-reduced-motion: no-preference) {
-					html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
-						animation-name: nk-flexoki-metal-rays-drift;
-					}
-				}
-			}
 			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 			html body.tc-body .tc-site-title {
 				background-attachment: scroll, scroll;
@@ -248,19 +236,13 @@ type: text/css
 	85.7%, 100% { background-position: 0% 0, 0 0; }
 }
 
-/* The titanium of the headings drifts sideways, across its bands, as the heading crosses the window */
-@keyframes nk-flexoki-metal-drift {
-	from { background-position: 0 0, -100px 0; }
-	to { background-position: 0 0, 100px 0; }
-}
-
-/* Gecko: the rays held in the window (down in the heading by as much as it moves up), alone or with
-   the drift of the titanium */
+/* The rays of the headings run across them at 0.3 of the scroll (down in the heading as it moves up),
+   alone or with the titanium drifting sideways, across its bands */
 @keyframes nk-flexoki-metal-rays {
 	from { background-position: 0 0, 0 0; }
-	to { background-position: 0 calc(100vh + 1lh), 0 0; }
+	to { background-position: 0 calc((100vh + 1lh) * 0.3), 0 0; }
 }
 @keyframes nk-flexoki-metal-rays-drift {
 	from { background-position: 0 0, -100px 0; }
-	to { background-position: 0 calc(100vh + 1lh), 100px 0; }
+	to { background-position: 0 calc((100vh + 1lh) * 0.3), 100px 0; }
 }
