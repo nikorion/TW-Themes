@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261212230000000
+modified: 20261212233000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -22,10 +22,17 @@ type: text/css
    the text for a few hours the same day; chosen on 2026-12-11 from the board
    C:\transit\TW-Themes\titres-metal.html): a sharp horizon, cool sky above and warm ground below, in
    bands repeating every 120 px and fixed to the window, so that they slide over the title as the
-   story scrolls. No light of its own (choice of the user, 2026-12-12; the title will be sticky with
-   scroll-layout). Tones nk-flexoki-chrome-title-<tone>, generated and checked by
+   story scrolls; and a bright band (nk-flexoki-chrome-title-flash) swept across the title as it moves
+   up the window (choice of the user, 2026-12-12, after a few hours without it): a view timeline, no
+   JS, progress 0 when the title enters at the bottom of the window, 1 when it leaves at the top, the
+   band crossing between 14.3% and 85.7%, as on the board. Still, across the middle of the title, with
+   less motion or without view timelines. The title bar of Vanilla has overflow: hidden, which makes
+   it a scroll container: the view timeline took it as its scroller and never moved (seen 2026-12-12,
+   band still at 44% whatever the height of the title). Here it clips instead (overflow: clip, the same
+   clipping without a scroll container), so the timeline follows the window. Tones nk-flexoki-chrome-title-<tone>, generated and checked by
    scripts/flexoki-palettes.mjs: 7:1 in light mode, 4.5:1 in dark mode, Lc 45; with another palette
-   they fall back to currentColor (a plain title, tiddler-title-foreground). The chrome of h1 and h2,
+   they fall back to currentColor (a plain title, tiddler-title-foreground) and the band to
+   transparent. The chrome of h1 and h2,
    set aside on 2026-12-12, is kept in --nk-metal-chrome below, not applied (tones
    nk-flexoki-chrome-<tone>, still generated and checked).
 
@@ -98,7 +105,7 @@ type: text/css
 		@supports (animation-timeline: scroll(nearest)) and (animation-range: 0 1px) {
 			@media (prefers-reduced-motion: no-preference) {
 				html body.tc-body .tc-site-title {
-					animation: nk-flexoki-site-sweep linear both;
+					animation: nk-flexoki-metal-sweep linear both;
 					animation-timeline: scroll(nearest);
 					animation-range: 0 2em;
 				}
@@ -110,6 +117,7 @@ type: text/css
 			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, currentColor);
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, currentColor);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, currentColor);
+			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-title-flash, transparent);
 		}
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
@@ -122,17 +130,33 @@ type: text/css
 				var(--nk-chrome-hi) 108px,
 				var(--nk-chrome-mid) 120px);
 		}
-		/* Tiddler title: chrome alone (h1 and h2 leave it aside) */
+		/* Tiddler title: a swept band over the chrome (h1 and h2 leave the chrome aside) */
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
-			background-image: var(--nk-metal-chrome);
-			background-attachment: fixed;
+			background-image:
+				linear-gradient(105deg, transparent 42%, var(--nk-chrome-flash) 48%, var(--nk-chrome-flash) 52%, transparent 58%),
+				var(--nk-metal-chrome);
+			background-size: 300% 100%, auto;
+			background-repeat: no-repeat, repeat;
+			background-attachment: scroll, fixed;
+			background-position: 50% 0, 0 0;
+		}
+		@supports (animation-timeline: view()) {
+			@media (prefers-reduced-motion: no-preference) {
+				html body.tc-body .tc-tiddler-frame .tc-titlebar {
+					overflow: clip;
+				}
+				html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
+					animation: nk-flexoki-metal-sweep linear both;
+					animation-timeline: view();
+				}
+			}
 		}
 		/* Gecko: nothing fixed in clipped text */
 		@supports (-moz-appearance: none) {
-			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
 				background-attachment: scroll;
 			}
+			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 			html body.tc-body .tc-site-title {
 				background-attachment: scroll, scroll;
 			}
@@ -140,9 +164,9 @@ type: text/css
 	}
 }
 
-/* The bright band of the site title: off to its left (100%) at rest, then across it, then off to its
-   right (0%) */
-@keyframes nk-flexoki-site-sweep {
+/* The bright band of the tiddler title and of the site title: off to the left of the title (100%),
+   then across it, then off to its right (0%) */
+@keyframes nk-flexoki-metal-sweep {
 	0%, 14.3% { background-position: 100% 0, 0 0; }
 	85.7%, 100% { background-position: 0% 0, 0 0; }
 }
