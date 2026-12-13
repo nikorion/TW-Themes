@@ -28,7 +28,7 @@ Les feuilles ne contiennent aucune couleur en dur : elles lisent la palette. La
 |Cadres |`$:/themes/nikorion/folio/styles/layout-vanilla` : bordures des tiddlers et de la barre latérale |
 |Blocs colorés |`$:/themes/nikorion/folio/styles/infobox` : classes `info0`, `interro0`, `alert0` |
 |Variables de la palette |`$:/themes/nikorion/folio/styles/properties` : variables CSS des clés optionnelles de Folio, que le cœur n’émet pas |
-|Fond de page |`$:/themes/nikorion/folio/styles/backdrop` : un fond uni assorti à la palette, sous un léger grain d’acier brossé usé |
+|Fond de page |`$:/themes/nikorion/folio/styles/backdrop` : un fond uni assorti à la palette, sous un léger grain d’acier usé |
 |Icônes de lien |`$:/themes/nikorion/folio/styles/links` : une petite icône après chaque lien du texte d’un tiddler, un maillon pour un lien vers un tiddler, un maillon brisé pour un lien vers un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte pour un lien vers un autre site, pour reconnaitre les liens sans se fier à la couleur ; les liens restent sans soulignement |
 |Focus |`$:/themes/nikorion/folio/styles/focus` : contour du focus clavier des champs de saisie tracé à l’intérieur de leur bordure, pour que les deux restent visibles |
 |Réglages Vanilla |polices, tailles, largeur de la barre latérale, titres collants |
