@@ -49,7 +49,7 @@
   --police-titre: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 31.7em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 32.3em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -910,7 +910,7 @@
 
 <h1>Flexoki et ses palettes TiddlyWiki</h1>
 <div class="chapo">
-<p>Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle sert de point de départ au thème Flexoki-APCA de ce dépôt, qui reprend ces couleurs avec d’autres seuils de contraste.</p>
+<p>Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle finit par les palettes du thème Flexoki-APCA de ce dépôt, qui reprennent ces couleurs avec d’autres seuils de contraste.</p>
 <p>Les faits sur Flexoki viennent de la page de l’auteur et de son dépôt GitHub, lus le 13&nbsp;décembre 2026. Ceux sur TiddlyWiki viennent du clone de TiddlyWiki&nbsp;5.4.1 (<code>C:\projects\_clones\tiddlywiki5--tiddlywiki</code>, révision <code>d6613220f</code>). Les contrastes ont été mesurés avec <code>outils/mesurer.mjs</code> du guide de la documentation numérique.</p>
 </div>
 
@@ -920,7 +920,7 @@
 <div class="grille corps">
 <nav class="sommaire" aria-labelledby="sommaire-titre">
 <h2 id="sommaire-titre">Sommaire</h2>
-<ol><li><a href="#flexoki-le-schéma-de-couleurs-de-steph-ango">Flexoki, le schéma de couleurs de Steph Ango</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Flexoki, le schéma de couleurs de Steph Ango"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#origine-versions-et-licence">Origine, versions et licence</a></li><li><a href="#lidée-de-lencre-sur-du-papier">L’idée&nbsp;: de l’encre sur du papier</a></li><li><a href="#la-gamme-de-base-du-papier-au-noir">La gamme de base, du papier au noir</a></li><li><a href="#les-8-accents">Les 8 accents</a></li><li><a href="#les-rôles-16-variables">Les rôles&nbsp;: 16 variables</a></li><li><a href="#diffusion-et-portages">Diffusion et portages</a></li><li><a href="#ce-que-flexoki-ne-garantit-pas">Ce que Flexoki ne garantit pas</a></li></ol></details></li><li><a href="#ladaptation-de-léquipe-de-tiddlywiki">L’adaptation de l’équipe de TiddlyWiki</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de L’adaptation de l’équipe de TiddlyWiki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#historique">Historique</a></li><li><a href="#trois-couches-de-clés-dans-chaque-palette">Trois couches de clés dans chaque palette</a></li><li><a href="#les-choix-de-ladaptation">Les choix de l’adaptation</a></li><li><a href="#les-écarts-avec-flexoki">Les écarts avec Flexoki</a></li><li><a href="#contraste-des-palettes-du-cœur">Contraste des palettes du cœur</a></li><li><a href="#ce-quen-fait-flexoki-apca">Ce qu’en fait Flexoki-APCA</a></li></ol></details></li><li><a href="#sources-consultées">Sources consultées</a></li><li><a href="#glossaire">Glossaire</a></li></ol>
+<ol><li><a href="#flexoki-le-schéma-de-couleurs-de-steph-ango">Flexoki, le schéma de couleurs de Steph Ango</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Flexoki, le schéma de couleurs de Steph Ango"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#origine-versions-et-licence">Origine, versions et licence</a></li><li><a href="#lidée-de-lencre-sur-du-papier">L’idée&nbsp;: de l’encre sur du papier</a></li><li><a href="#la-gamme-de-base-du-papier-au-noir">La gamme de base, du papier au noir</a></li><li><a href="#les-8-accents">Les 8 accents</a></li><li><a href="#les-rôles-16-variables">Les rôles&nbsp;: 16 variables</a></li><li><a href="#diffusion-et-portages">Diffusion et portages</a></li><li><a href="#ce-que-flexoki-ne-garantit-pas">Ce que Flexoki ne garantit pas</a></li></ol></details></li><li><a href="#ladaptation-de-léquipe-de-tiddlywiki">L’adaptation de l’équipe de TiddlyWiki</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de L’adaptation de l’équipe de TiddlyWiki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#historique">Historique</a></li><li><a href="#trois-couches-de-clés-dans-chaque-palette">Trois couches de clés dans chaque palette</a></li><li><a href="#les-choix-de-ladaptation">Les choix de l’adaptation</a></li><li><a href="#les-écarts-avec-flexoki">Les écarts avec Flexoki</a></li><li><a href="#contraste-des-palettes-du-cœur">Contraste des palettes du cœur</a></li></ol></details></li><li><a href="#les-palettes-du-thème-flexoki-apca">Les palettes du thème Flexoki-APCA</a><details name="sommaire-groupe-fr"><summary aria-label="Sous-sections de Les palettes du thème Flexoki-APCA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><ol><li><a href="#comment-le-script-choisit-les-couleurs">Comment le script choisit les couleurs</a></li><li><a href="#des-accents-qui-gardent-leur-éclat">Des accents qui gardent leur éclat</a></li><li><a href="#les-valeurs-retenues">Les valeurs retenues</a></li></ol></details></li><li><a href="#sources-consultées">Sources consultées</a></li><li><a href="#glossaire">Glossaire</a></li></ol>
 </nav>
 <main id="contenu" tabindex="-1">
 <article class="prose">
@@ -1197,7 +1197,7 @@
 <p>Le dépôt de l’auteur fournit un fichier CSS, <code>css/flexoki.css</code>. Il ne déclare que les valeurs brutes, sous forme de variables CSS&nbsp;: <code>--flexoki-paper</code>, <code>--flexoki-black</code>, <code>--flexoki-50</code> à <code>--flexoki-950</code> pour la gamme de base (sans le préfixe <code>base-</code> de la page), et <code>--flexoki-&lt;accent&gt;-&lt;nuance&gt;</code> pour les accents. Les rôles (<code>bg</code>, <code>tx</code>, <code>re</code>…) n’y figurent pas&nbsp;: chaque portage les associe lui-même aux valeurs. Aucun paquet npm n’est proposé.</p>
 <p>Le README recense environ 54 portages&nbsp;: des éditeurs de code (Visual Studio Code, Neovim, Zed), des terminaux, Obsidian, des thèmes de bureau Linux, des palettes pour les logiciels de dessin Figma et <span class="gloss-mot"><a class="gloss" href="#glossaire-gimp" id="glossaire-ref-gimp" aria-describedby="glossaire-bulle-gimp">GIMP<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-gimp" aria-hidden="true">Un logiciel libre de retouche d’images.</span></span>. On y trouve aussi des cadres de développement, dont Tailwind, Starlight et VitePress.</p>
 <h3 id="ce-que-flexoki-ne-garantit-pas">Ce que Flexoki ne garantit pas<a class="ancre" href="#ce-que-flexoki-ne-garantit-pas"><span class="visuellement-cache">Lien vers la section « Ce que Flexoki ne garantit pas »</span><span aria-hidden="true">#</span></a></h3>
-<p>La page de l’auteur ne parle ni des <span class="gloss-mot"><a class="gloss" href="#glossaire-wcag" id="glossaire-ref-wcag" aria-describedby="glossaire-bulle-wcag">WCAG<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-wcag" aria-hidden="true">Les règles d’accessibilité du web (Web Content Accessibility Guidelines). Le niveau AA demande un rapport de contraste de 4,5:1 pour le texte courant, le niveau AAA 7:1.</span></span> ni d’un taux de contraste&nbsp;: « contrasté » y reste une intention. Les mesures montrent que le texte principal est très lisible, mais pas les rôles secondaires ni les accents du mode sombre.</p>
+<p>La page de l’auteur ne parle ni des <span class="gloss-mot"><a class="gloss" href="#glossaire-wcag" id="glossaire-ref-wcag" aria-describedby="glossaire-bulle-wcag">WCAG<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-wcag" aria-hidden="true">Les règles d’accessibilité du web (Web Content Accessibility Guidelines).</span></span> ni d’un taux de contraste&nbsp;: « contrasté » y reste une intention. Les mesures montrent que le texte principal est très lisible, mais pas les rôles secondaires ni les accents du mode sombre.</p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-4">
 <table data-tableau="4">
 <caption id="tableau-titre-4" class="visuellement-cache">Ce que Flexoki ne garantit pas</caption>
@@ -1252,7 +1252,8 @@
 </tbody>
 </table>
 </div>
-<p>Le texte très atténué (<code>tx-3</code>) reste sous 3:1 dans les 2 modes&nbsp;: il ne convient qu’à un texte décoratif. En mode clair, le cyan des liens (<code>#24837B</code>) n’atteint pas 4,5:1, le minimum du niveau AA pour le texte courant. En mode sombre, les accents passent 4,5:1, mais leur Lc reste sous 60&nbsp;: APCA les réserve à de grands textes.</p>
+<p>Le texte très atténué (<code>tx-3</code>) reste sous 3:1 dans les 2 modes&nbsp;: il ne convient qu’à un texte décoratif. En mode clair, le cyan des liens (<code>#24837B</code>) n’atteint pas 4,5:1, le minimum du niveau <span class="gloss-mot"><a class="gloss" href="#glossaire-aa" id="glossaire-ref-aa" aria-describedby="glossaire-bulle-aa">AA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-aa" aria-hidden="true">Le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant.</span></span> pour le texte courant. En mode sombre, les accents passent 4,5:1, mais leur Lc reste sous 60&nbsp;: APCA les réserve à de grands textes.</p>
+<p>Le calcul dans OKLab ne garantit pas non plus le contraste. Il sert à l’harmonie&nbsp;: des nuances régulièrement espacées, et des teintes de même clarté apparente à la même nuance. Le contraste dépend des 2 couleurs posées l’une sur l’autre ; c’est le choix de la nuance pour chaque usage qui le règle. Flexoki a choisi les nuances 400 et 600 pour l’équilibre des teintes, et elles restent sous le seuil <span class="gloss-mot"><a class="gloss" href="#glossaire-aaa" id="glossaire-ref-aaa" aria-describedby="glossaire-bulle-aaa">AAA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-aaa" aria-hidden="true">Le niveau de conformité le plus exigeant des WCAG ; il exige un contraste de 7:1 pour le texte courant.</span></span> sur son papier. Flexoki est donc un modèle de <strong>structure</strong>, pas de <strong>valeurs</strong>&nbsp;: une <span class="gloss-mot"><a class="gloss" href="#glossaire-palette" id="glossaire-ref-palette" aria-describedby="glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-palette" aria-hidden="true">Dans TiddlyWiki, un tiddler qui associe un nom de clé à une couleur. On peut en changer sans changer de thème.</span></span> peut reprendre son organisation en rôles en choisissant et en mesurant ses propres couleurs.</p>
 <h2 id="ladaptation-de-léquipe-de-tiddlywiki">L’adaptation de l’équipe de TiddlyWiki<a class="ancre" href="#ladaptation-de-léquipe-de-tiddlywiki"><span class="visuellement-cache">Lien vers la section « L’adaptation de l’équipe de TiddlyWiki »</span><span aria-hidden="true">#</span></a></h2>
 <h3 id="historique">Historique<a class="ancre" href="#historique"><span class="visuellement-cache">Lien vers la section « Historique »</span><span aria-hidden="true">#</span></a></h3>
 <p>Jeremy Ruston, le créateur de TiddlyWiki, a ajouté les palettes FlexokiLight et FlexokiDark au cœur dans la version&nbsp;5.3.6 (<span class="gloss-mot"><a class="gloss" href="#glossaire-demande-de-fusion" id="glossaire-ref-demande-de-fusion" aria-describedby="glossaire-bulle-demande-de-fusion">demande de fusion<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-demande-de-fusion" aria-hidden="true">Une proposition de modification envoyée à un projet sur GitHub, discutée puis intégrée (<em lang="en">pull request</em>).</span></span> n°&nbsp;8545, novembre 2024). Ce travail précède la version&nbsp;2.0 de Flexoki. Leilei332 les a ensuite retouchées à 4 reprises&nbsp;:</p>
@@ -1263,7 +1264,7 @@
 </ul>
 <p>Les 2 palettes sont dans <code>core/palettes/FlexokiLight.tid</code> et <code>core/palettes/FlexokiDark.tid</code>. Elles portent le champ <code>color-scheme</code> (<code>light</code> ou <code>dark</code>), qui permet au cœur de les classer en clair et en sombre.</p>
 <h3 id="trois-couches-de-clés-dans-chaque-palette">Trois couches de clés dans chaque palette<a class="ancre" href="#trois-couches-de-clés-dans-chaque-palette"><span class="visuellement-cache">Lien vers la section « Trois couches de clés dans chaque palette »</span><span aria-hidden="true">#</span></a></h3>
-<p>Chaque <span class="gloss-mot"><a class="gloss" href="#glossaire-palette" id="glossaire-ref-palette" aria-describedby="glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-palette" aria-hidden="true">Dans TiddlyWiki, un tiddler qui associe un nom de clé à une couleur. On peut en changer sans changer de thème.</span></span> empile 3 couches. Seule la dernière est lue par le cœur et par le thème Vanilla. Les 2 premières sont des <span class="gloss-mot"><a class="gloss" href="#glossaire-cles-internes" id="glossaire-ref-cles-internes" aria-describedby="glossaire-bulle-cles-internes">clés internes<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-cles-internes" aria-hidden="true">Des clés de palette que le cœur ne lit pas, et qui ne servent qu’à calculer d’autres clés.</span></span>, qui ne servent qu’à écrire la suivante avec la macro <code>colour</code>, l’outil de TiddlyWiki qui lit une couleur dans la palette active.</p>
+<p>Chaque palette empile 3 couches. Seule la dernière est lue par le cœur et par le thème Vanilla. Les 2 premières sont des <span class="gloss-mot"><a class="gloss" href="#glossaire-cles-internes" id="glossaire-ref-cles-internes" aria-describedby="glossaire-bulle-cles-internes">clés internes<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-cles-internes" aria-hidden="true">Des clés de palette que le cœur ne lit pas, et qui ne servent qu’à calculer d’autres clés.</span></span>, qui ne servent qu’à écrire la suivante avec la macro <code>colour</code>, l’outil de TiddlyWiki qui lit une couleur dans la palette active.</p>
 <ol>
 <li><strong>Les valeurs brutes</strong>&nbsp;: <code>flexoki-paper</code>, <code>flexoki-black</code>, <code>flexoki-050</code> à <code>flexoki-950</code> (le noir s’appelle <code>flexoki-999</code> dans la palette sombre), les nuances 600 et 400 des 8 accents (<code>flexoki-red-600</code>, <code>flexoki-red-400</code>…) et 4 autres nuances, décrites plus bas. La gamme de base n’a pas de valeur 400, qui ne sert à aucun rôle.</li>
 <li><strong>Les rôles de l’auteur</strong>&nbsp;: <code>flexoki-bg</code>, <code>flexoki-tx-2</code>, <code>flexoki-ui-3</code>…, puis les accents abrégés <code>flexoki-re</code> à <code>flexoki-ma</code> et leurs variantes <code>flexoki-re-2</code> à <code>flexoki-ma-2</code>.</li>
@@ -1273,7 +1274,7 @@
 <p>Les correspondances principales suivent l’esprit de Flexoki&nbsp;:</p>
 <ul>
 <li>le <span class="gloss-mot"><a class="gloss" href="#glossaire-tiddler" id="glossaire-ref-tiddler" aria-describedby="glossaire-bulle-tiddler">tiddler<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-tiddler" aria-hidden="true">L’unité de contenu de TiddlyWiki, une sorte de fiche avec un titre et un texte.</span></span> est sur le fond principal (<code>bg</code>, le papier en clair) et la page sur le fond secondaire (<code>bg-2</code>) ;</li>
-<li><code>primary</code>, donc les liens internes, prend le cyan, comme les liens de l’auteur ; les liens externes prennent le bleu ;</li>
+<li><code>primary</code>, donc les liens internes, prend le cyan, comme les liens de l’auteur ; les liens externes prennent le bleu 400, dans les 2 modes ;</li>
 <li>le titre des tiddlers et la barre des citations prennent le magenta ;</li>
 <li>les tags prennent le jaune&nbsp;: texte papier sur jaune 600 en clair, texte noir sur jaune 400 en sombre ;</li>
 <li>les bordures, les onglets et les tableaux prennent les valeurs <code>ui</code>, <code>ui-2</code> et <code>ui-3</code>.</li>
@@ -1284,102 +1285,195 @@
 <p><strong>2 valeurs de la palette sombre sont légèrement décalées.</strong> <code>flexoki-600</code> vaut <code>#6c6b66</code> au lieu de <code>#6F6E69</code>, et <code>flexoki-cyan-600</code> vaut <code>#227d77</code> au lieu de <code>#24837B</code>. Ces valeurs sont là depuis la première version ; aucune explication n’accompagne ce choix.</p>
 <p><strong>Une clé manque dans la palette sombre.</strong> La palette sombre nomme son noir <code>flexoki-999</code>, et non <code>flexoki-black</code>. Pourtant, sa clé <code>wikilist-item</code> lit <code>flexoki-black</code>, qu’elle ne définit pas. D’après la règle de repli de la macro <code>colour</code>, cette clé reste alors sans valeur, car la palette Vanilla ne connait pas <code>flexoki-black</code>. Elle ne sert qu’à la liste des wikis de TiddlyDesktop ; le rendu n’a pas été vérifié.</p>
 <h3 id="contraste-des-palettes-du-cœur">Contraste des palettes du cœur<a class="ancre" href="#contraste-des-palettes-du-cœur"><span class="visuellement-cache">Lien vers la section « Contraste des palettes du cœur »</span><span aria-hidden="true">#</span></a></h3>
-<p>Les palettes de TiddlyWiki héritent des limites de Flexoki, et en ajoutent quelques-unes par leurs choix de rôle. Voici les couples les plus visibles de l’interface.</p>
+<p>Les palettes de TiddlyWiki héritent des limites de Flexoki, et en ajoutent par leurs choix de rôle. Voici les mesures selon les WCAG&nbsp;2 pour les paires les plus visibles de l’interface.</p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-5">
 <table data-tableau="5">
 <caption id="tableau-titre-5" class="visuellement-cache">Contraste des palettes du cœur</caption>
 <thead>
 <tr>
-<th>Élément</th>
-<th>Couleurs</th>
-<th>Rapport WCAG</th>
-<th>APCA</th>
+<th>Texte ou icône</th>
+<th>Sur</th>
+<th>FlexokiLight</th>
+<th>FlexokiDark</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-cell="0-0">Texte, clair</td>
-<td data-cell="0-1"><code>#100F0F</code> sur <code>#FFFCF0</code></td>
-<td data-cell="0-2">18,62:1</td>
-<td data-cell="0-3">Lc 103,6</td>
+<td data-cell="0-0"><code>foreground</code></td>
+<td data-cell="0-1"><code>tiddler-background</code></td>
+<td data-cell="0-2">18,6:1</td>
+<td data-cell="0-3">12,0:1</td>
 </tr>
 <tr>
-<td data-cell="1-0">Liens, clair</td>
-<td data-cell="1-1"><code>#24837B</code> sur <code>#FFFCF0</code></td>
-<td data-cell="1-2">4,43:1</td>
-<td data-cell="1-3">Lc 69,4</td>
+<td data-cell="1-0"><code>tiddler-title-foreground</code></td>
+<td data-cell="1-1"><code>tiddler-background</code></td>
+<td data-cell="1-2">6,5:1</td>
+<td data-cell="1-3">5,1:1</td>
 </tr>
 <tr>
-<td data-cell="2-0">Titre, clair</td>
-<td data-cell="2-1"><code>#A02F6F</code> sur <code>#FFFCF0</code></td>
-<td data-cell="2-2">6,53:1</td>
-<td data-cell="2-3">Lc 80,2</td>
+<td data-cell="2-0"><code>tiddler-link-foreground</code></td>
+<td data-cell="2-1"><code>tiddler-background</code></td>
+<td data-cell="2-2">4,4:1 échec</td>
+<td data-cell="2-3">6,7:1</td>
 </tr>
 <tr>
-<td data-cell="3-0">Barre latérale, clair</td>
-<td data-cell="3-1"><code>#B7B5AC</code> sur <code>#F2F0E5</code></td>
-<td data-cell="3-2">1,80:1</td>
-<td data-cell="3-3">Lc 31,0</td>
+<td data-cell="3-0"><code>external-link-foreground</code></td>
+<td data-cell="3-1"><code>tiddler-background</code></td>
+<td data-cell="3-2">3,8:1 échec</td>
+<td data-cell="3-3">4,9:1</td>
 </tr>
 <tr>
-<td data-cell="4-0">Boutons des tiddlers, clair</td>
-<td data-cell="4-1"><code>#CECDC3</code> sur <code>#FFFCF0</code></td>
-<td data-cell="4-2">1,55:1</td>
-<td data-cell="4-3">Lc 25,1</td>
+<td data-cell="4-0"><code>muted-foreground</code></td>
+<td data-cell="4-1"><code>tiddler-background</code></td>
+<td data-cell="4-2">3,6:1 échec</td>
+<td data-cell="4-3">5,2:1</td>
 </tr>
 <tr>
-<td data-cell="5-0">Tags, clair</td>
-<td data-cell="5-1"><code>#FFFCF0</code> sur <code>#AD8301</code></td>
-<td data-cell="5-2">3,39:1</td>
-<td data-cell="5-3">Lc −65,5</td>
+<td data-cell="5-0"><code>tiddler-subtitle-foreground</code></td>
+<td data-cell="5-1"><code>tiddler-background</code></td>
+<td data-cell="5-2">2,0:1 échec</td>
+<td data-cell="5-3">2,6:1 échec</td>
 </tr>
 <tr>
-<td data-cell="6-0">Texte, sombre</td>
-<td data-cell="6-1"><code>#CECDC3</code> sur <code>#100F0F</code></td>
-<td data-cell="6-2">11,98:1</td>
-<td data-cell="6-3">Lc −75,6</td>
+<td data-cell="6-0"><code>sidebar-foreground</code></td>
+<td data-cell="6-1"><code>page-background</code></td>
+<td data-cell="6-2">1,8:1 échec</td>
+<td data-cell="6-3">8,4:1</td>
 </tr>
 <tr>
-<td data-cell="7-0">Liens, sombre</td>
-<td data-cell="7-1"><code>#3AA99F</code> sur <code>#100F0F</code></td>
-<td data-cell="7-2">6,70:1</td>
-<td data-cell="7-3">Lc −47,1</td>
+<td data-cell="7-0"><code>sidebar-tiddler-link-foreground</code></td>
+<td data-cell="7-1"><code>page-background</code></td>
+<td data-cell="7-2">6,4:1</td>
+<td data-cell="7-3">4,7:1</td>
 </tr>
 <tr>
-<td data-cell="8-0">Liens externes, sombre</td>
-<td data-cell="8-1"><code>#4385BE</code> sur <code>#100F0F</code></td>
-<td data-cell="8-2">4,86:1</td>
-<td data-cell="8-3">Lc −34,8</td>
+<td data-cell="8-0"><code>tab-foreground</code></td>
+<td data-cell="8-1"><code>tab-background</code></td>
+<td data-cell="8-2">16,7:1</td>
+<td data-cell="8-3">4,7:1</td>
 </tr>
 <tr>
-<td data-cell="9-0">Titre, sombre</td>
-<td data-cell="9-1"><code>#CE5D97</code> sur <code>#100F0F</code></td>
-<td data-cell="9-2">5,14:1</td>
-<td data-cell="9-3">Lc −37,0</td>
+<td data-cell="9-0"><code>tag-foreground</code></td>
+<td data-cell="9-1"><code>tag-background</code></td>
+<td data-cell="9-2">3,4:1 échec</td>
+<td data-cell="9-3">8,1:1</td>
 </tr>
 <tr>
-<td data-cell="10-0">Boutons des tiddlers, sombre</td>
-<td data-cell="10-1"><code>#575653</code> sur <code>#100F0F</code></td>
-<td data-cell="10-2">2,61:1</td>
-<td data-cell="10-3">Lc −16,1</td>
+<td data-cell="10-0"><code>alert-highlight</code></td>
+<td data-cell="10-1"><code>alert-background</code></td>
+<td data-cell="10-2">5,5:1</td>
+<td data-cell="10-3">2,5:1 échec</td>
 </tr>
 <tr>
-<td data-cell="11-0">Tags, sombre</td>
-<td data-cell="11-1"><code>#100F0F</code> sur <code>#D0A215</code></td>
-<td data-cell="11-2">8,08:1</td>
-<td data-cell="11-3">Lc 57,0</td>
+<td data-cell="11-0"><code>tiddler-controls-foreground</code> (icône)</td>
+<td data-cell="11-1"><code>tiddler-background</code></td>
+<td data-cell="11-2">1,6:1 échec</td>
+<td data-cell="11-3">2,6:1 échec</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Le texte principal est bon dans les 2 modes. En revanche, la barre latérale du mode clair (<code>sidebar-foreground</code>, valeur 300) et les boutons des tiddlers dans les 2 modes (<code>tiddler-controls-foreground</code>) restent sous 3:1, le minimum des WCAG pour une icône utile. Les liens du mode clair manquent de peu le niveau AA (4,5:1). Ces écarts ne remettent pas en cause les couleurs de Flexoki&nbsp;: ils viennent du choix d’une valeur atténuée pour un rôle qui demande plus de contraste.</p>
-<h3 id="ce-quen-fait-flexoki-apca">Ce qu’en fait Flexoki-APCA<a class="ancre" href="#ce-quen-fait-flexoki-apca"><span class="visuellement-cache">Lien vers la section « Ce qu’en fait Flexoki-APCA »</span><span aria-hidden="true">#</span></a></h3>
-<p>Le thème Flexoki-APCA de ce dépôt garde les couleurs de Flexoki, mais ne reprend pas les palettes du cœur. Son script <code>scripts/flexoki-palettes.mjs</code> part des mêmes 3 couches. Pour chaque rôle de texte, il monte d’une nuance à la suivante dans la gamme de Flexoki jusqu’à atteindre 7:1 et le niveau APCA fixé pour ce rôle. Il recale aussi la clarté des accents de texte, comme les liens et le code, en gardant leur teinte. Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de bord du wiki de dev, pour comparer.</p>
+<p>FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’atteint le niveau AA partout. Une bonne part de ces échecs vient de l’adaptation, pas de Flexoki&nbsp;:</p>
+<ul>
+<li>les sous-titres, et en mode clair le texte de la barre latérale, utilisent <code>tx-3</code>, le texte très atténué de Flexoki, qui n’est pas prévu pour un contenu à lire ;</li>
+<li>les icônes des tiddlers utilisent en mode clair <code>ui-3</code>, une couleur de bordure, et en mode sombre <code>tx-3</code> ;</li>
+<li>les liens externes du mode clair utilisent le bleu 400, alors que Flexoki réserve la nuance 600 au texte en mode clair. Le bleu 600 donne 6,4:1 sur le papier.</li>
+</ul>
+<p>Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de bord du wiki de dev de ce dépôt, pour comparer.</p>
+<h2 id="les-palettes-du-thème-flexoki-apca">Les palettes du thème Flexoki-APCA<a class="ancre" href="#les-palettes-du-thème-flexoki-apca"><span class="visuellement-cache">Lien vers la section « Les palettes du thème Flexoki-APCA »</span><span aria-hidden="true">#</span></a></h2>
+<p>Le thème Flexoki-APCA de ce dépôt ne reprend pas les palettes du cœur. Il a ses propres palettes&nbsp;: Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes <code>nk-flexoki-…</code>&nbsp;:</p>
+<ul>
+<li>les couleurs de base&nbsp;: les nuances de Flexoki réellement utilisées, par exemple <code>nk-flexoki-base-900</code>, et les tons recalculés des accents de texte, par exemple <code>nk-flexoki-cyan-l42c</code> ;</li>
+<li>les rôles&nbsp;: <code>nk-flexoki-tx</code> (texte), <code>nk-flexoki-tx-2</code> (texte atténué), <code>nk-flexoki-link</code>, <code>nk-flexoki-bg</code> (fond des tiddlers), <code>nk-flexoki-bg-2</code> (fond de la page)… ;</li>
+<li>les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.</li>
+</ul>
+<h3 id="comment-le-script-choisit-les-couleurs">Comment le script choisit les couleurs<a class="ancre" href="#comment-le-script-choisit-les-couleurs"><span class="visuellement-cache">Lien vers la section « Comment le script choisit les couleurs »</span><span aria-hidden="true">#</span></a></h3>
+<p>Les palettes sont produites par le script <code>scripts/flexoki-palettes.mjs</code> (commande <code>pnpm flexoki</code>). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG&nbsp;: 7:1 pour le texte, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle&nbsp;:</p>
+<ul>
+<li>Lc&nbsp;90 pour le texte courant en mode clair, Lc&nbsp;85 en mode sombre ;</li>
+<li>Lc&nbsp;75 au moins pour les liens, les titres et le code, dans les 2 modes ;</li>
+<li>Lc&nbsp;60 pour le reste du texte de contenu ;</li>
+<li>Lc&nbsp;45 pour le texte très atténué et les icônes ;</li>
+<li>Lc&nbsp;15 pour les bordures.</li>
+</ul>
+<p>Les liens ne sont jamais soulignés pour gagner du contraste. La commande <code>pnpm palettes</code> vérifie les mêmes niveaux.</p>
+<p>Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc&nbsp;45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, <code>nk-flexoki-tx-3-page</code>, qui tient au moins 4,5:1 sur le fond de la page.</p>
+<h3 id="des-accents-qui-gardent-leur-éclat">Des accents qui gardent leur éclat<a class="ancre" href="#des-accents-qui-gardent-leur-éclat"><span class="visuellement-cache">Lien vers la section « Des accents qui gardent leur éclat »</span><span aria-hidden="true">#</span></a></h3>
+<p>Les accents de texte (lien interne, lien externe, lien visité, code) ne changent pas de nuance. Les nuances plus foncées ou plus claires de Flexoki sont aussi plus grises&nbsp;: avec elles, les liens et le code perdaient la vivacité des accents. Le script garde donc la teinte de chaque accent et ne déplace que sa clarté, calculée en <span class="gloss-mot"><a class="gloss" href="#glossaire-oklch" id="glossaire-ref-oklch" aria-describedby="glossaire-bulle-oklch">OKLCH<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-oklch" aria-hidden="true">La forme d’OKLab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, <em>hue</em> en anglais)&nbsp;; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation.</span></span>, une forme d’OKLab.</p>
+<p>Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que l’écran peut afficher dans l’espace sRGB, et s’arrête à la première clarté qui passe 7:1 et Lc&nbsp;75. Le nom de la couleur de base porte la clarté en pourcentage, suivie d’un <code>c</code> quand le chroma est au maximum&nbsp;: <code>nk-flexoki-cyan-l42c</code> est le cyan de Flexoki à 42&nbsp;% de clarté et au chroma maximal. En mode sombre, le lien externe et le lien visité tournent vers des teintes voisines, qui tiennent plus de chroma&nbsp;: 232 pour le bleu, 312 pour le violet. Le code en mode sombre prend un orange un peu plus rouge, au chroma maximal.</p>
+<h3 id="les-valeurs-retenues">Les valeurs retenues<a class="ancre" href="#les-valeurs-retenues"><span class="visuellement-cache">Lien vers la section « Les valeurs retenues »</span><span aria-hidden="true">#</span></a></h3>
+<div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-6">
+<table data-tableau="6">
+<caption id="tableau-titre-6" class="visuellement-cache">Les valeurs retenues</caption>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Flexoki</th>
+<th>Light</th>
+<th>Dark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-cell="0-0">texte</td>
+<td data-cell="0-1">noir / 200</td>
+<td data-cell="0-2">base 900, <code>#282726</code></td>
+<td data-cell="0-3">base 100, <code>#E6E4D9</code></td>
+</tr>
+<tr>
+<td data-cell="1-0">texte atténué</td>
+<td data-cell="1-1">600 / 500</td>
+<td data-cell="1-2">gris, <code>#585753</code></td>
+<td data-cell="1-3">gris, <code>#B7B5B0</code></td>
+</tr>
+<tr>
+<td data-cell="2-0">lien interne</td>
+<td data-cell="2-1">cyan 600 / 400</td>
+<td data-cell="2-2"><code>#005A54</code></td>
+<td data-cell="2-3"><code>#00E6D7</code></td>
+</tr>
+<tr>
+<td data-cell="3-0">lien externe</td>
+<td data-cell="3-1">bleu 600 / 400</td>
+<td data-cell="3-2"><code>#0056A9</code></td>
+<td data-cell="3-3"><code>#8ED8FF</code></td>
+</tr>
+<tr>
+<td data-cell="4-0">lien visité</td>
+<td data-cell="4-1">violet 600 / 400</td>
+<td data-cell="4-2"><code>#7500E6</code></td>
+<td data-cell="4-3"><code>#E7C1FF</code></td>
+</tr>
+<tr>
+<td data-cell="5-0">code en ligne</td>
+<td data-cell="5-1">orange 600 / 400</td>
+<td data-cell="5-2"><code>#913900</code></td>
+<td data-cell="5-3"><code>#FFC095</code></td>
+</tr>
+<tr>
+<td data-cell="6-0">texte d’alerte</td>
+<td data-cell="6-1">rouge 600 / 400</td>
+<td data-cell="6-2">rouge 700</td>
+<td data-cell="6-3">rouge 150</td>
+</tr>
+<tr>
+<td data-cell="7-0">titre du wiki</td>
+<td data-cell="7-1">magenta 600 / 400</td>
+<td data-cell="7-2">magenta 600</td>
+<td data-cell="7-3"><code>#FF8CC4</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (<code>#FFFCF0</code>) sur une page un peu plus grise (base 50, <code>#F2F0E5</code>). En mode sombre, ils sont un peu plus clairs (base 950, <code>#1C1B1A</code>) que la page (noir, <code>#100F0F</code>), et rien n’est blanc pur. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
+<p>La couleur unie du titre du wiki sert aux autres thèmes. Avec Flexoki-APCA, ce titre est peint en titane irisé, comme le cadre des tiddlers.</p>
 <h2 id="sources-consultées">Sources consultées<a class="ancre" href="#sources-consultées"><span class="visuellement-cache">Lien vers la section « Sources consultées »</span><span aria-hidden="true">#</span></a></h2>
 <ul class="sources">
 <li><a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener">Flexoki, page de Steph <span class="mot-fin">Ango</span></a></li>
 <li><a href="https://github.com/kepano/flexoki" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Dépôt</span> kepano/flexoki&nbsp;: README, valeurs et <span class="mot-fin">portages</span></a></li>
 <li><a href="https://github.com/kepano/flexoki/blob/main/css/flexoki.css" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Fichier</span> css/flexoki.css du dépôt <span class="mot-fin">kepano/flexoki</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/palettes/FlexokiLight.tid" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Palette</span> FlexokiLight, <span class="mot-fin">core/palettes/FlexokiLight.tid</span></a></li>
+<li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/palettes/FlexokiDark.tid" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> Palette</span> FlexokiDark, <span class="mot-fin">core/palettes/FlexokiDark.tid</span></a></li>
 <li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/pull/8545" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> TiddlyWiki5,</span> demande de fusion n°&nbsp;8545&nbsp;: ajout des palettes <span class="mot-fin">Flexoki</span></a></li>
 <li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/pull/8807" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> TiddlyWiki5,</span> demande de fusion n°&nbsp;8807&nbsp;: couleurs <span class="mot-fin">supplémentaires</span></a></li>
 <li><a href="https://github.com/TiddlyWiki/TiddlyWiki5/pull/9175" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> TiddlyWiki5,</span> demande de fusion n°&nbsp;9175&nbsp;: correction de <span class="mot-fin">régressions</span></a></li>
@@ -1403,12 +1497,18 @@
 <dd>une des 13 clartés d’une couleur dans Flexoki, numérotée de 50 (la plus claire) à 950 (la plus foncée). <a class="gloss-retour" href="#glossaire-ref-nuance" aria-label="Retour au texte : nuance"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-oklab">OKLab</dt>
 <dd>une façon de décrire les couleurs où des écarts de valeur égaux semblent égaux à l’œil. <a class="gloss-retour" href="#glossaire-ref-oklab" aria-label="Retour au texte : OKLab"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-oklch">OKLCH</dt>
+<dd>la forme d’OKLab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, <em>hue</em> en anglais)&nbsp;; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation. <a class="gloss-retour" href="#glossaire-ref-oklch" aria-label="Retour au texte : OKLCH"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-portage">portage</dt>
 <dd>l’adaptation de Flexoki à un logiciel donné, par exemple un thème pour un éditeur de code. <a class="gloss-retour" href="#glossaire-ref-portage" aria-label="Retour au texte : portage"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-coloration-du-code">coloration du code</dt>
 <dd>l’affichage du code avec une couleur par sorte d’élément (mot-clé, chaîne, commentaire), pour le lire plus vite. <a class="gloss-retour" href="#glossaire-ref-coloration-du-code" aria-label="Retour au texte : coloration du code"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-wcag">WCAG</dt>
-<dd>les règles d’accessibilité du web (Web Content Accessibility Guidelines). Le niveau AA demande un rapport de contraste de 4,5:1 pour le texte courant, le niveau AAA 7:1. <a class="gloss-retour" href="#glossaire-ref-wcag" aria-label="Retour au texte : WCAG"><span aria-hidden="true">↩</span></a></dd>
+<dd>les règles d’accessibilité du web (Web Content Accessibility Guidelines). <a class="gloss-retour" href="#glossaire-ref-wcag" aria-label="Retour au texte : WCAG"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-aa">AA</dt>
+<dd>le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant. <a class="gloss-retour" href="#glossaire-ref-aa" aria-label="Retour au texte : AA"><span aria-hidden="true">↩</span></a></dd>
+<dt id="glossaire-aaa">AAA</dt>
+<dd>le niveau de conformité le plus exigeant des WCAG ; il exige un contraste de 7:1 pour le texte courant. <a class="gloss-retour" href="#glossaire-ref-aaa" aria-label="Retour au texte : AAA"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-apca">APCA</dt>
 <dd>un calcul du contraste plus fidèle à l’œil que celui des WCAG (Accessible Perceptual Contrast Algorithm), noté Lc. Un Lc négatif indique un texte clair sur fond sombre. <a class="gloss-retour" href="#glossaire-ref-apca" aria-label="Retour au texte : APCA"><span aria-hidden="true">↩</span></a></dd>
 <dt id="glossaire-cles-internes">clés internes</dt>
@@ -1427,7 +1527,7 @@
 </div>
 <footer class="pied">
 <div class="grille">
-<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-13">13 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
+<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-17">17 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer>

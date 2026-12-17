@@ -1,6 +1,6 @@
 # Flexoki et ses palettes TiddlyWiki
 
-Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle sert de point de départ au thème Flexoki-APCA de ce dépôt, qui reprend ces couleurs avec d’autres seuils de contraste.
+Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle finit par les palettes du thème Flexoki-APCA de ce dépôt, qui reprennent ces couleurs avec d’autres seuils de contraste.
 
 Les faits sur Flexoki viennent de la page de l’auteur et de son dépôt GitHub, lus le 13 décembre 2026. Ceux sur TiddlyWiki viennent du clone de TiddlyWiki 5.4.1 (`C:\projects\_clones\tiddlywiki5--tiddlywiki`, révision `d6613220f`). Les contrastes ont été mesurés avec `outils/mesurer.mjs` du guide de la documentation numérique.
 
@@ -107,6 +107,8 @@ La page de l’auteur ne parle ni des WCAG ni d’un taux de contraste : « c
 
 Le texte très atténué (`tx-3`) reste sous 3:1 dans les 2 modes : il ne convient qu’à un texte décoratif. En mode clair, le cyan des liens (`#24837B`) n’atteint pas 4,5:1, le minimum du niveau AA pour le texte courant. En mode sombre, les accents passent 4,5:1, mais leur Lc reste sous 60 : APCA les réserve à de grands textes.
 
+Le calcul dans OKLab ne garantit pas non plus le contraste. Il sert à l’harmonie : des nuances régulièrement espacées, et des teintes de même clarté apparente à la même nuance. Le contraste dépend des 2 couleurs posées l’une sur l’autre ; c’est le choix de la nuance pour chaque usage qui le règle. Flexoki a choisi les nuances 400 et 600 pour l’équilibre des teintes, et elles restent sous le seuil AAA sur son papier. Flexoki est donc un modèle de **structure**, pas de **valeurs** : une palette peut reprendre son organisation en rôles en choisissant et en mesurant ses propres couleurs.
+
 ## L’adaptation de l’équipe de TiddlyWiki
 
 ### Historique
@@ -132,7 +134,7 @@ Chaque palette empile 3 couches. Seule la dernière est lue par le cœur et par 
 Les correspondances principales suivent l’esprit de Flexoki :
 
 - le tiddler est sur le fond principal (`bg`, le papier en clair) et la page sur le fond secondaire (`bg-2`) ;
-- `primary`, donc les liens internes, prend le cyan, comme les liens de l’auteur ; les liens externes prennent le bleu ;
+- `primary`, donc les liens internes, prend le cyan, comme les liens de l’auteur ; les liens externes prennent le bleu 400, dans les 2 modes ;
 - le titre des tiddlers et la barre des citations prennent le magenta ;
 - les tags prennent le jaune : texte papier sur jaune 600 en clair, texte noir sur jaune 400 en sombre ;
 - les bordures, les onglets et les tableaux prennent les valeurs `ui`, `ui-2` et `ui-3`.
@@ -149,34 +151,83 @@ Les correspondances principales suivent l’esprit de Flexoki :
 
 ### Contraste des palettes du cœur
 
-Les palettes de TiddlyWiki héritent des limites de Flexoki, et en ajoutent quelques-unes par leurs choix de rôle. Voici les couples les plus visibles de l’interface.
+Les palettes de TiddlyWiki héritent des limites de Flexoki, et en ajoutent par leurs choix de rôle. Voici les mesures selon les WCAG 2 pour les paires les plus visibles de l’interface.
 
-| Élément | Couleurs | Rapport WCAG | APCA |
+| Texte ou icône | Sur | FlexokiLight | FlexokiDark |
 |---|---|---|---|
-| Texte, clair | `#100F0F` sur `#FFFCF0` | 18,62:1 | Lc 103,6 |
-| Liens, clair | `#24837B` sur `#FFFCF0` | 4,43:1 | Lc 69,4 |
-| Titre, clair | `#A02F6F` sur `#FFFCF0` | 6,53:1 | Lc 80,2 |
-| Barre latérale, clair | `#B7B5AC` sur `#F2F0E5` | 1,80:1 | Lc 31,0 |
-| Boutons des tiddlers, clair | `#CECDC3` sur `#FFFCF0` | 1,55:1 | Lc 25,1 |
-| Tags, clair | `#FFFCF0` sur `#AD8301` | 3,39:1 | Lc −65,5 |
-| Texte, sombre | `#CECDC3` sur `#100F0F` | 11,98:1 | Lc −75,6 |
-| Liens, sombre | `#3AA99F` sur `#100F0F` | 6,70:1 | Lc −47,1 |
-| Liens externes, sombre | `#4385BE` sur `#100F0F` | 4,86:1 | Lc −34,8 |
-| Titre, sombre | `#CE5D97` sur `#100F0F` | 5,14:1 | Lc −37,0 |
-| Boutons des tiddlers, sombre | `#575653` sur `#100F0F` | 2,61:1 | Lc −16,1 |
-| Tags, sombre | `#100F0F` sur `#D0A215` | 8,08:1 | Lc 57,0 |
+| `foreground` | `tiddler-background` | 18,6:1 | 12,0:1 |
+| `tiddler-title-foreground` | `tiddler-background` | 6,5:1 | 5,1:1 |
+| `tiddler-link-foreground` | `tiddler-background` | 4,4:1 échec | 6,7:1 |
+| `external-link-foreground` | `tiddler-background` | 3,8:1 échec | 4,9:1 |
+| `muted-foreground` | `tiddler-background` | 3,6:1 échec | 5,2:1 |
+| `tiddler-subtitle-foreground` | `tiddler-background` | 2,0:1 échec | 2,6:1 échec |
+| `sidebar-foreground` | `page-background` | 1,8:1 échec | 8,4:1 |
+| `sidebar-tiddler-link-foreground` | `page-background` | 6,4:1 | 4,7:1 |
+| `tab-foreground` | `tab-background` | 16,7:1 | 4,7:1 |
+| `tag-foreground` | `tag-background` | 3,4:1 échec | 8,1:1 |
+| `alert-highlight` | `alert-background` | 5,5:1 | 2,5:1 échec |
+| `tiddler-controls-foreground` (icône) | `tiddler-background` | 1,6:1 échec | 2,6:1 échec |
 
-Le texte principal est bon dans les 2 modes. En revanche, la barre latérale du mode clair (`sidebar-foreground`, valeur 300) et les boutons des tiddlers dans les 2 modes (`tiddler-controls-foreground`) restent sous 3:1, le minimum des WCAG pour une icône utile. Les liens du mode clair manquent de peu le niveau AA (4,5:1). Ces écarts ne remettent pas en cause les couleurs de Flexoki : ils viennent du choix d’une valeur atténuée pour un rôle qui demande plus de contraste.
+FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’atteint le niveau AA partout. Une bonne part de ces échecs vient de l’adaptation, pas de Flexoki :
 
-### Ce qu’en fait Flexoki-APCA
+- les sous-titres, et en mode clair le texte de la barre latérale, utilisent `tx-3`, le texte très atténué de Flexoki, qui n’est pas prévu pour un contenu à lire ;
+- les icônes des tiddlers utilisent en mode clair `ui-3`, une couleur de bordure, et en mode sombre `tx-3` ;
+- les liens externes du mode clair utilisent le bleu 400, alors que Flexoki réserve la nuance 600 au texte en mode clair. Le bleu 600 donne 6,4:1 sur le papier.
 
-Le thème Flexoki-APCA de ce dépôt garde les couleurs de Flexoki, mais ne reprend pas les palettes du cœur. Son script `scripts/flexoki-palettes.mjs` part des mêmes 3 couches. Pour chaque rôle de texte, il monte d’une nuance à la suivante dans la gamme de Flexoki jusqu’à atteindre 7:1 et le niveau APCA fixé pour ce rôle. Il recale aussi la clarté des accents de texte, comme les liens et le code, en gardant leur teinte. Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de bord du wiki de dev, pour comparer.
+Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de bord du wiki de dev de ce dépôt, pour comparer.
+
+## Les palettes du thème Flexoki-APCA
+
+Le thème Flexoki-APCA de ce dépôt ne reprend pas les palettes du cœur. Il a ses propres palettes : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
+
+- les couleurs de base : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42c` ;
+- les rôles : `nk-flexoki-tx` (texte), `nk-flexoki-tx-2` (texte atténué), `nk-flexoki-link`, `nk-flexoki-bg` (fond des tiddlers), `nk-flexoki-bg-2` (fond de la page)… ;
+- les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
+
+### Comment le script choisit les couleurs
+
+Les palettes sont produites par le script `scripts/flexoki-palettes.mjs` (commande `pnpm flexoki`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
+
+- Lc 90 pour le texte courant en mode clair, Lc 85 en mode sombre ;
+- Lc 75 au moins pour les liens, les titres et le code, dans les 2 modes ;
+- Lc 60 pour le reste du texte de contenu ;
+- Lc 45 pour le texte très atténué et les icônes ;
+- Lc 15 pour les bordures.
+
+Les liens ne sont jamais soulignés pour gagner du contraste. La commande `pnpm palettes` vérifie les mêmes niveaux.
+
+Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, `nk-flexoki-tx-3-page`, qui tient au moins 4,5:1 sur le fond de la page.
+
+### Des accents qui gardent leur éclat
+
+Les accents de texte (lien interne, lien externe, lien visité, code) ne changent pas de nuance. Les nuances plus foncées ou plus claires de Flexoki sont aussi plus grises : avec elles, les liens et le code perdaient la vivacité des accents. Le script garde donc la teinte de chaque accent et ne déplace que sa clarté, calculée en OKLCH, une forme d’OKLab.
+
+Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que l’écran peut afficher dans l’espace sRGB, et s’arrête à la première clarté qui passe 7:1 et Lc 75. Le nom de la couleur de base porte la clarté en pourcentage, suivie d’un `c` quand le chroma est au maximum : `nk-flexoki-cyan-l42c` est le cyan de Flexoki à 42 % de clarté et au chroma maximal. En mode sombre, le lien externe et le lien visité tournent vers des teintes voisines, qui tiennent plus de chroma : 232 pour le bleu, 312 pour le violet. Le code en mode sombre prend un orange un peu plus rouge, au chroma maximal.
+
+### Les valeurs retenues
+
+| Rôle | Flexoki | Light | Dark |
+|---|---|---|---|
+| texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
+| texte atténué | 600 / 500 | gris, `#585753` | gris, `#B7B5B0` |
+| lien interne | cyan 600 / 400 | `#005A54` | `#00E6D7` |
+| lien externe | bleu 600 / 400 | `#0056A9` | `#8ED8FF` |
+| lien visité | violet 600 / 400 | `#7500E6` | `#E7C1FF` |
+| code en ligne | orange 600 / 400 | `#913900` | `#FFC095` |
+| texte d’alerte | rouge 600 / 400 | rouge 700 | rouge 150 |
+| titre du wiki | magenta 600 / 400 | magenta 600 | `#FF8CC4` |
+
+Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
+
+La couleur unie du titre du wiki sert aux autres thèmes. Avec Flexoki-APCA, ce titre est peint en titane irisé, comme le cadre des tiddlers.
 
 ## Sources consultées
 
 - [Flexoki, page de Steph Ango](https://stephango.com/flexoki)
 - [Dépôt kepano/flexoki : README, valeurs et portages](https://github.com/kepano/flexoki)
 - [Fichier css/flexoki.css du dépôt kepano/flexoki](https://github.com/kepano/flexoki/blob/main/css/flexoki.css)
+- [Palette FlexokiLight, core/palettes/FlexokiLight.tid](https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/palettes/FlexokiLight.tid)
+- [Palette FlexokiDark, core/palettes/FlexokiDark.tid](https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/palettes/FlexokiDark.tid)
 - [TiddlyWiki5, demande de fusion n° 8545 : ajout des palettes Flexoki](https://github.com/TiddlyWiki/TiddlyWiki5/pull/8545)
 - [TiddlyWiki5, demande de fusion n° 8807 : couleurs supplémentaires](https://github.com/TiddlyWiki/TiddlyWiki5/pull/8807)
 - [TiddlyWiki5, demande de fusion n° 9175 : correction de régressions](https://github.com/TiddlyWiki/TiddlyWiki5/pull/9175)
@@ -192,9 +243,12 @@ Le thème Flexoki-APCA de ce dépôt garde les couleurs de Flexoki, mais ne repr
 - **accent** : une couleur vive qui fait ressortir un élément (lien, erreur, mot-clé du code) sur les couleurs neutres.
 - **nuance** : une des 13 clartés d’une couleur dans Flexoki, numérotée de 50 (la plus claire) à 950 (la plus foncée).
 - **OKLab** : une façon de décrire les couleurs où des écarts de valeur égaux semblent égaux à l’œil.
+- **OKLCH** : la forme d’OKLab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, *hue* en anglais) ; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation.
 - **portage** : l’adaptation de Flexoki à un logiciel donné, par exemple un thème pour un éditeur de code.
 - **coloration du code** : l’affichage du code avec une couleur par sorte d’élément (mot-clé, chaîne, commentaire), pour le lire plus vite.
-- **WCAG** : les règles d’accessibilité du web (Web Content Accessibility Guidelines). Le niveau AA demande un rapport de contraste de 4,5:1 pour le texte courant, le niveau AAA 7:1.
+- **WCAG** : les règles d’accessibilité du web (Web Content Accessibility Guidelines).
+- **AA** : le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant.
+- **AAA** : le niveau de conformité le plus exigeant des WCAG ; il exige un contraste de 7:1 pour le texte courant.
 - **APCA** : un calcul du contraste plus fidèle à l’œil que celui des WCAG (Accessible Perceptual Contrast Algorithm), noté Lc. Un Lc négatif indique un texte clair sur fond sombre.
 - **clés internes** : des clés de palette que le cœur ne lit pas, et qui ne servent qu’à calculer d’autres clés.
 - **TiddlyDesktop** : l’application de bureau qui ouvre et range des wikis TiddlyWiki.

@@ -7,7 +7,7 @@ Ce dossier rassemble un savoir qui évolue : l’ergonomie, l’esthétique, le
 Ce fichier sert de point d’entrée. Chaque sujet approfondi a son propre fichier, listé ici.
 
 - [Les clés de la palette Vanilla](palette-vanilla.md) : les 143 couleurs que lisent le cœur et le thème Vanilla, leur rôle, leur contraste, et la règle de repli des thèmes de ce dépôt.
-- [Flexoki et ses palettes TiddlyWiki](flexoki.md) : le schéma de couleurs de Steph Ango, son idée, ses valeurs et ses rôles, puis son adaptation en palettes FlexokiLight et FlexokiDark par l’équipe de TiddlyWiki, avec leurs écarts et leurs contrastes.
+- [Flexoki et ses palettes TiddlyWiki](flexoki.md) : le schéma de couleurs de Steph Ango, son idée, ses valeurs et ses rôles, puis son adaptation en palettes FlexokiLight et FlexokiDark par l’équipe de TiddlyWiki, avec leurs écarts et leurs contrastes, et enfin les palettes qu’en tire un thème de ce dépôt, à d’autres seuils de contraste.
 
 Le dossier `sources` contient des notes reprises de vos trois wikis : kms, praxisland et wiki-pi. Wiki-pi est l’ancien wiki du Raspberry Pi, appelé W: jusqu’au 4 décembre 2026. Les trois wikis sont maintenant sur votre ordinateur, dans `C:\Users\Nico\tw\`. Ce sont des copies : rien n’a été modifié dans les wikis. Leur liste, avec la date et l’état de chaque note, est dans `sources/index.md`. L’état comparé de l’apparence des trois wikis, point de départ pour refaire leurs thèmes puis les fondre dans Folio, est dans `sources/apparence-des-3-wikis.md`. Ce dossier disparaîtra quand les trois wikis seront fusionnés et que leurs notes auront été reprises ici.
 

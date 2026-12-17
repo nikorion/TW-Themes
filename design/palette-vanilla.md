@@ -29,7 +29,7 @@ Un thème de TW-Themes doit fonctionner avec n’importe quelle palette, et tout
 4. Ce repli vise de préférence une clé de Vanilla (`var(--tpc-primary)`, ou un mélange par `color-mix()`) plutôt qu’une couleur fixe : la couleur suit alors la palette active, claire ou sombre.
 5. Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des clés internes, ses couleurs de base et ses rôles, que seule la palette lit : le thème ne les lit jamais.
 
-Folio applique déjà les 5 points ; ses palettes n’ont pas de clés internes. Le thème Flexoki-APCA du dépôt, lui, en a : voir « Les palettes du thème Flexoki-APCA » plus bas. Les 13 replis actuels de Folio sont des couleurs fixes : 12 couleurs de coloration du code (`nk-hljs-…`) et l’ombre du titre du site.
+Folio applique déjà les 5 points ; ses palettes n’ont pas de clés internes. Le thème Flexoki-APCA du dépôt, lui, en a : voir [Flexoki et ses palettes TiddlyWiki](flexoki.md). Les 13 replis actuels de Folio sont des couleurs fixes : 12 couleurs de coloration du code (`nk-hljs-…`) et l’ombre du titre du site.
 
 ## Les clés, zone par zone
 
@@ -312,7 +312,7 @@ Un thème qui calculerait lui-même la couleur d’un texte ne pourrait plus gar
 Une telle palette est possible, et compatible avec la règle de repli des thèmes. Elle se construit ainsi :
 
 1. Elle donne une valeur à chacune des 143 clés de Vanilla, par alias vers ses rôles. Tout thème qui lit les clés de Vanilla fonctionne donc avec elle, Vanilla compris.
-2. Ses couleurs de base et ses rôles sont des clés internes que seule la palette lit, comme le font les palettes Flexoki. Le thème ne les lit jamais. Ces clés internes étaient d’abord interdites, puisque la règle ne permettait aux palettes que les clés de Vanilla. Ce point est réglé depuis le 8 décembre 2026 : la règle les autorise (point 5 de la règle ci-dessus).
+2. Ses couleurs de base et ses rôles sont des clés internes que seule la palette lit, comme le font les palettes Flexoki (voir plus bas). Le thème ne les lit jamais. Ces clés internes étaient d’abord interdites, puisque la règle ne permettait aux palettes que les clés de Vanilla. Ce point est réglé depuis le 8 décembre 2026 : la règle les autorise (point 5 de la règle ci-dessus).
 3. Les rôles absents de Vanilla dont le thème a besoin deviennent des clés `nk-…` de la palette, avec un repli sur une clé de Vanilla dans le thème (exemples ci-dessous).
 
 Avec cette palette, le thème est conforme. Avec la palette Vanilla ou une autre, il fonctionne encore, grâce aux replis, mais il hérite de leurs contrastes : la conformité appartient à la palette, pas au thème.
@@ -326,73 +326,11 @@ Avec cette palette, le thème est conforme. Avec la palette Vanilla ou une autre
 | danger | `nk-danger` | `alert-highlight` |
 | information | `nk-info` | `message-foreground` |
 
+La commande `pnpm palettes` contrôle aussi 2 couleurs d’interface dans toutes les palettes du dépôt, Folio compris. La bordure des champs de saisie doit atteindre 3:1 sur le fond des tiddlers : le fond d’un champ est presque celui du tiddler, et c’est sa bordure qui le montre (WCAG 1.4.11). Le contour du focus clavier (clé `primary`) doit atteindre 3:1 sur le champ, le tiddler et la page.
+
 ## Les palettes Flexoki
 
-Flexoki est une palette créée par Steph Ango pour son site, décrite comme « an inky color scheme for prose and code », c’est-à-dire une palette couleur d’encre pour la prose et le code. Ses couleurs sont calculées dans l’espace Oklab, qui suit la clarté perçue par l’œil. Elle comprend :
-
-- une gamme de gris chauds, du papier (`paper`) au noir (`black`), en paliers de 50 à 950 ;
-- 8 teintes d’accent (rouge, orange, jaune, vert, cyan, bleu, violet, magenta), chacune en 2 paliers principaux, 600 et 400 ;
-- 8 rôles par variante : 3 textes (`tx`, `tx-2`, `tx-3`, du normal au plus pâle), 3 couleurs d’interface (`ui`, `ui-2`, `ui-3`, normal, survol, actif) et 2 fonds (`bg`, `bg-2`).
-
-Les palettes FlexokiLight et FlexokiDark de TiddlyWiki (`core/palettes/FlexokiLight.tid` et `FlexokiDark.tid`) suivent exactement les 3 couches décrites plus haut : couleurs de base `flexoki-…`, rôles `flexoki-tx`, `flexoki-ui`, `flexoki-bg`…, puis les clés de Vanilla par alias. C’est la structure la plus propre des palettes officielles, et un bon modèle à imiter.
-
-Leur contraste, en revanche, n’est pas conforme partout. La page de Flexoki parle d’une palette « high-contrast », sans citer les WCAG ni APCA. Mesures selon les WCAG 2, avec les mêmes paires que pour Vanilla :
-
-| Texte ou icône | Sur | FlexokiLight | FlexokiDark |
-|---|---|---|---|
-| `foreground` | `tiddler-background` | 18,6:1 | 12,0:1 |
-| `tiddler-title-foreground` | `tiddler-background` | 6,5:1 | 5,1:1 |
-| `tiddler-link-foreground` | `tiddler-background` | 4,4:1 échec | 6,7:1 |
-| `external-link-foreground` | `tiddler-background` | 3,8:1 échec | 4,9:1 |
-| `muted-foreground` | `tiddler-background` | 3,6:1 échec | 5,2:1 |
-| `tiddler-subtitle-foreground` | `tiddler-background` | 2,0:1 échec | 2,6:1 échec |
-| `sidebar-foreground` | `page-background` | 1,8:1 échec | 8,4:1 |
-| `sidebar-tiddler-link-foreground` | `page-background` | 6,4:1 | 4,7:1 |
-| `tab-foreground` | `tab-background` | 16,7:1 | 4,7:1 |
-| `tag-foreground` | `tag-background` | 3,4:1 échec | 8,1:1 |
-| `alert-highlight` | `alert-background` | 5,5:1 | 2,5:1 échec |
-| `tiddler-controls-foreground` (icône) | `tiddler-background` | 1,6:1 échec | 2,6:1 échec |
-
-FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’est conforme au niveau AA partout.
-
-Une bonne part de ces échecs vient de l’adaptation de TiddlyWiki, pas de Flexoki :
-
-- le texte de la barre latérale et les sous-titres utilisent `tx-3`, le texte « pâle » de Flexoki (2,0:1 sur le papier), qui n’est pas prévu pour du contenu à lire ;
-- les icônes de commande utilisent `ui-3`, une couleur de bordure (1,6:1) ;
-- les liens externes du mode clair utilisent le bleu 400, alors que Flexoki réserve le palier 600 au texte en mode clair. Le bleu 600 donne 6,4:1 sur le papier.
-
-Flexoki lui-même n’atteint pas non plus AAA partout : son texte atténué `tx-2` est à 5,0:1 et son cyan 600, choisi pour les liens, à 4,4:1. Les palettes du thème Flexoki-APCA, plus bas, relèvent ces valeurs.
-
-Le calcul dans Oklab ne garantit pas non plus le contraste. Il sert à l’harmonie : des paliers régulièrement espacés et des teintes de même clarté apparente au même palier. Le contraste, lui, dépend des 2 couleurs qu’on met l’une sur l’autre : c’est le choix du palier pour chaque usage qui le règle. Flexoki a choisi les paliers 400 et 600 pour l’équilibre visuel des teintes, et ces paliers se trouvent sous le seuil AAA sur son papier. Flexoki est donc un modèle de **structure**, pas de **valeurs** : une palette de ce dépôt peut reprendre son organisation en 3 couches, en choisissant et en mesurant ses propres couleurs.
-
-## Les palettes du thème Flexoki-APCA
-
-Le thème Flexoki-APCA du dépôt est le thème Vanilla avec 3 palettes et les feuilles qu’il partage avec Folio (fond de page, icônes de lien, focus des champs) : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage du système.
-
-Flexoki-APCA Light et Flexoki-APCA Dark mettent en pratique les sections précédentes. Elles reprennent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
-
-- les couleurs de base : les paliers de Flexoki réellement utilisés, par exemple `nk-flexoki-base-900`, et les tons recalés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
-- les rôles : `nk-flexoki-tx` (texte), `nk-flexoki-tx-2` (texte atténué), `nk-flexoki-link`, `nk-flexoki-bg` (fond des tiddlers), `nk-flexoki-bg-2` (fond de la page)… ;
-- les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
-
-Elles sont produites par le script `scripts/flexoki-palettes.mjs` (commande `pnpm flexoki`). Pour chaque rôle de texte, il part du palier de Flexoki et avance d’un palier à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne son seuil : 7:1 pour le texte (4,5:1 pour le texte très atténué, 3:1 pour les icônes), et le niveau APCA du rôle. Ces niveaux suivent la grille d’APCA par usage : Lc 90 conseillé et 75 au moins pour le texte courant, 60 pour le reste du texte de contenu, 45 pour le texte très atténué et les icônes, 15 pour les bordures. Les liens, les titres et le code restent à Lc 75 au moins dans les deux modes, sans soulignement des liens. Le texte courant atteint Lc 90 en clair, où cela ne coûte rien ; en sombre, Lc 90 demanderait un texte presque blanc, contraire à la règle du sombre doux, donc il s’arrête à 75. Les vérifications de `pnpm palettes` contrôlent les mêmes niveaux, et passent toutes. Elles contrôlent aussi 2 couleurs d’interface, dans toutes les palettes du dépôt, Folio compris : la bordure des champs de saisie, à 3:1 sur le fond des tiddlers, car le fond d’un champ est presque celui du tiddler et c’est sa bordure qui le montre (WCAG 1.4.11) ; et le contour du focus clavier (clé `primary`), à 3:1 sur le champ, le tiddler et la page. Le texte n’y est pas en jeu, donc pas de niveau APCA.
-
-Les accents de texte (lien interne, lien externe, lien visité, code) ne changent pas de palier. Les paliers plus foncés ou plus clairs de Flexoki sont aussi plus gris : avec eux, les liens et le code perdaient la vivacité des accents de Flexoki. Ces rôles gardent donc la teinte et la saturation (chroma) de leur accent Flexoki, et seule leur clarté bouge, du minimum nécessaire pour atteindre les mêmes seuils. Le calcul se fait en OKLCH, une forme d’Oklab. Le nom de la couleur de base porte cette clarté en pourcentage : `nk-flexoki-cyan-l42` est le cyan de Flexoki à 42 % de clarté. En clair, le chroma du lien interne passe ainsi de 0,058 (cyan 800) à 0,074, celui du code de 0,101 (orange 800) à 0,127 ; en sombre, celui du lien externe de 0,029 (bleu 100) à 0,079. Le code en sombre n’y gagne rien : à cette clarté, l’orange de Flexoki sort de l’espace des couleurs de l’écran (sRGB), et son chroma est limité à ce que l’écran peut afficher.
-
-| Rôle | Flexoki | Light | Dark |
-|---|---|---|---|
-| texte | noir / 200 | base 900 | base 150 |
-| texte atténué | 600 / 500 | base 700 | base 300 |
-| lien interne | cyan 600 / 400 | cyan, clarté 42 % | cyan, clarté 84 % |
-| lien externe | bleu 600 / 400 | bleu, clarté 46 % | bleu, clarté 85 % |
-| lien visité | violet 600 / 400 | violet 600 | violet, clarté 85 % |
-| code en ligne | orange 600 / 400 | orange, clarté 44 % | orange, clarté 85 % |
-| texte d’alerte | rouge 600 / 400 | rouge 700 | rouge 150 |
-| titre du wiki | magenta 600 / 400 | magenta 600 | magenta 200 |
-
-Les choix des fonds suivent les notes visuelles de Folio : en clair, des tiddlers couleur papier sur une page un peu plus grise ; en sombre, des tiddlers un peu plus clairs que la page, et pas de blanc pur. Le texte courant sombre monte au palier 150, gris clair chaud : le palier 200 n’atteint que Lc 74,5 sur le fond des tiddlers. Il reste loin du papier.
-
-Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45, au lieu de 7:1 et Lc 60 sur le fond des tiddlers. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant (palier 800 contre 900 en clair, 200 contre 150 en sombre) et effaçait la hiérarchie du texte. Avec cet assouplissement, les 3 niveaux restent distincts : 900, 700 et 600 en clair, 150, 300 et 400 en sombre. Le texte très atténué de la barre latérale a son propre rôle : sur le fond de page clair, le palier 600 donne 4,47:1, sous le minimum de 4,5:1 que tout texte doit atteindre, donc il passe à 700.
+Flexoki, le schéma de couleurs de Steph Ango, est à l’origine des palettes FlexokiLight et FlexokiDark du cœur et des palettes du thème Flexoki-APCA de ce dépôt. Les palettes du cœur sont un bon modèle de **structure** : elles suivent exactement les 3 couches décrites plus haut, couleurs de base, rôles, puis clés de Vanilla. Elles ne sont pas un modèle de **valeurs** : plusieurs de leurs couleurs restent sous les seuils des WCAG. Flexoki, ses palettes TiddlyWiki, leurs contrastes et les palettes de Flexoki-APCA sont décrits dans [Flexoki et ses palettes TiddlyWiki](flexoki.md).
 
 ## Les variables qui ne sont pas des couleurs
 
@@ -444,8 +382,6 @@ Une variable CSS ne peut pas servir dans une requête média (`@media`) : `--tp
 - **cœur** : la partie de TiddlyWiki toujours présente, quel que soit le thème ou les plugins (dossier `core` des sources).
 - **clé** : le nom d’une couleur dans une palette, comme `tag-background`. Les feuilles de style demandent une couleur par sa clé.
 - **jetons de design** : une valeur de base nommée (couleur, taille, espacement) qu’une interface réutilise partout.
-- **Oklab** : une façon de décrire les couleurs dont les écarts suivent ceux que perçoit l’œil, utile pour bâtir des gammes régulières.
-- **OKLCH** : la forme d’Oklab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, *hue* en anglais) ; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation.
 - **palette** : un ensemble de couleurs nommées, choisi à part du thème. On peut changer de palette sans changer de thème.
 - **repli** : la valeur utilisée quand la valeur voulue manque.
 - **variable CSS** : une valeur nommée, écrite `--nom`, qu’une feuille de style relit ailleurs par `var(--nom)`.
@@ -461,8 +397,6 @@ Une variable CSS ne peut pas servir dans une requête média (`@media`) : `--tp
 - [Ajout des variables CSS, demande de fusion #9333](https://github.com/TiddlyWiki/TiddlyWiki5/pull/9333)
 - [Correctif de --tp-story-width, demande de fusion #9958](https://github.com/TiddlyWiki/TiddlyWiki5/pull/9958)
 - [Gamme de 12 paliers et contraste garanti, Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale)
-- [Palette Flexoki, site de Steph Ango](https://stephango.com/flexoki)
 - [Alias entre jetons, format des Design Tokens (W3C)](https://www.designtokens.org/tr/drafts/format/)
-- [Palette FlexokiLight, core/palettes/FlexokiLight.tid](https://github.com/TiddlyWiki/TiddlyWiki5/blob/master/core/palettes/FlexokiLight.tid)
 - [Écrire ses feuilles en CSS pur, doc de tiddlywiki.com](https://tiddlywiki.com/#Writing%20stylesheets%20in%20vanilla%20CSS)
 - [Formule du rapport de contraste, WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)
