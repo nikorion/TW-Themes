@@ -335,7 +335,7 @@ Flexoki, le schéma de couleurs de Steph Ango, est à l’origine des palettes F
 ## Les variables qui ne sont pas des couleurs
 
 > [!NOTE]
-> Aucun thème officiel n’utilise les variables `--tp-…`, ni d’ailleurs les variables de couleur `--tpc-…`, pas même Vanilla. Elles existent depuis TiddlyWiki{i}5.4.0 pour les personnes qui écrivent leurs propres feuilles de style en CSS pur.
+> Aucun thème officiel n’utilise les variables `--tp-…`, ni d’ailleurs les variables de couleur `--tpc-…`, pas même Vanilla. Elles existent depuis TiddlyWiki 5.4.0 pour les personnes qui écrivent leurs propres feuilles de style en CSS pur.
 
 La même feuille `custom-properties` crée aussi 16 variables `--tp-…`, lues directement dans les réglages du thème Vanilla (`$:/themes/tiddlywiki/vanilla/…`) et dans `$:/config/AnimationDuration` :
 
@@ -371,7 +371,17 @@ Contrairement aux couleurs, ces réglages n’ont ni liste partagée entre thèm
 > [!WARNING]
 > Dans TiddlyWiki 5.4.0 et 5.4.1, 2 de ces variables sont fausses : `--tp-story-width` lit un réglage mal orthographié (`storyrwidth`) et reste vide, et `--tp-animation-duration` contient le filtre écrit en toutes lettres, parce que la règle `filteredtranscludeinline` manque dans la feuille. Le correctif (#9958) sort avec la version 5.5.0. D’ici là, ne pas s’appuyer sur ces 2 variables.
 
-Une variable CSS ne peut pas servir dans une requête média (`@media`) : `--tp-sidebar-breakpoint` ne permet donc pas de régler le point de rupture de la barre latérale.
+### Suivre le point de rupture de la barre latérale
+
+Une variable CSS ne peut pas servir dans une requête média (`@media`) : `@media (min-width: var(--tp-sidebar-breakpoint))` ne s’applique jamais. Pour suivre le point de rupture de la barre latérale, réglé dans les ajustements du thème Vanilla, une feuille en wikitext insère le réglage lui-même dans sa requête média, comme le fait `base.tid`. TiddlyWiki remplace la transclusion avant que le navigateur lise la feuille, qui reçoit par exemple `@media (min-width: 960px)` :
+
+```css
+@media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
+	.tc-tiddler-frame { … }
+}
+```
+
+Cette méthode fonctionne dans tous les navigateurs, même anciens. En revanche, chaque feuille qui en a besoin passe en wikitext, avec sa ligne `\rules`. La feuille `styles/frame.tid` de Flexoki-APCA suit cette voie.
 
 ## Glossaire
 
@@ -386,6 +396,8 @@ Une variable CSS ne peut pas servir dans une requête média (`@media`) : `--tp
 - **repli** : la valeur utilisée quand la valeur voulue manque.
 - **variable CSS** : une valeur nommée, écrite `--nom`, qu’une feuille de style relit ailleurs par `var(--nom)`.
 - **requête média** : une partie d’une feuille de style qui ne s’applique que dans certaines conditions, par exemple une fenêtre étroite.
+- **point de rupture** : la largeur de fenêtre à partir de laquelle la mise en page change ; ici, celle où la barre latérale passe à côté des tiddlers.
+- **transclusion** : l’insertion du contenu d’un tiddler dans un autre, écrite `{{titre}}` en wikitext.
 
 ## Sources consultées
 
