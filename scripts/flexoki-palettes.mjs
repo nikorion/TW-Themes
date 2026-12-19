@@ -231,8 +231,10 @@ const ROLES = [
 	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
 	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
 	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60]]],
-	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
-	["link-visited", "purple", "600", "400", [["bg", 7, 75]]],
+	// Text on the page, outside the tiddlers: 4.5:1 at least (rule of the user, 2026-12-19), Lc 45 as
+	// the other text of the page
+	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
+	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
 	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]], // plain site title: no clipped text, other palettes
 	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
 	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in

@@ -164,6 +164,12 @@ const pairs = [
 	["external-link-foreground-visited", "background", 7, 74],
 	["tiddler-controls-foreground", "background", 3, 0],
 	["tiddler-controls-foreground-hover", "background", 7, 0],
+	// Any text on the page, outside the tiddlers (sidebar, links there, site title): 4.5:1 at least,
+	// the WCAG AA floor for text, in every palette (rule of the user, 2026-12-19); most keys above and
+	// below ask more. Links can stand on the page too, in the sidebar tabs and lists.
+	["tiddler-link-foreground", "page-background", 4.5, 0],
+	["external-link-foreground", "page-background", 4.5, 0],
+	["external-link-foreground-visited", "page-background", 4.5, 0],
 	["sidebar-foreground", "page-background", 7, 0],
 	["sidebar-tiddler-link-foreground", "page-background", 7, 0],
 	["sidebar-tiddler-link-foreground-hover", "page-background", 7, 0],
