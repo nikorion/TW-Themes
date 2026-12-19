@@ -83,18 +83,20 @@ const THEMES = {
 			["nk-flexoki-hl-comment", "pre-background", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 				.map((k) => [`nk-flexoki-hl-${k}`, "pre-background", 7, 75]),
-			// Titanium of the headings (styles/metal.tid), and their chrome, set aside but kept: 7:1 in
-			// light mode, 4.5:1 in dark mode; tiddler title Lc 45, h1 and h2 Lc 60. A ratio or Lc given
+			// Titanium of the headings (styles/metal.tid), and their chrome, set aside but kept: large text,
+			// 4.5:1 in both modes since 2026-12-19 (h3, 20.7px, 7:1); tiddler title Lc 45, h1 and h2 Lc 60. A ratio or Lc given
 			// as [light, dark] differs by mode.
 			...["1", "2", "3", "4", "5", "6"].flatMap((k) => [
-				[`nk-flexoki-head-iris-${k}`, "background", [7, 4.5], 60],
+				[`nk-flexoki-head-iris-${k}`, "background", 4.5, 60],
 				[`nk-flexoki-h3-iris-${k}`, "background", 7, 70],
 			]),
 			// Rays of light across h1 to h3 (opaque): the thresholds of h3
 			["nk-flexoki-head-ray", "background", 7, 70],
 			...["mid", "hi", "sky", "lo", "ground", "flash"].flatMap((k) => [
-				[`nk-flexoki-chrome-title-${k}`, "background", [7, 4.5], 45],
-				[`nk-flexoki-chrome-${k}`, "background", [7, 4.5], 60],
+				[`nk-flexoki-chrome-title-${k}`, "background", 4.5, 45],
+				// the same tones through the icons of the title bar, on their hover surface
+				[`nk-flexoki-chrome-title-${k}`, "tab-background", 3, 0],
+				[`nk-flexoki-chrome-${k}`, "background", 4.5, 60],
 			]),
 			// Titanium frame of the tiddlers (styles/frame.tid): 3:1 on the page and on the tiddler,
 			// Lc 15 (borders); its swept band and its glints are reflections, not checked

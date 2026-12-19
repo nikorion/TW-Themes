@@ -120,6 +120,8 @@ nk-flexoki-chrome-title-lo: #A19891
 nk-flexoki-chrome-title-ground: #EEBB93
 nk-flexoki-chrome-title-hi: #F3F7FC
 nk-flexoki-chrome-title-flash: #FFFDF5
+nk-flexoki-chrome-ink: #FFFFFF
+nk-flexoki-chrome-blend: darken
 nk-flexoki-head-iris-1: #B0ADFF
 nk-flexoki-head-iris-2: #E59DDF
 nk-flexoki-head-iris-3: #FC9B8B

@@ -262,11 +262,11 @@ const ROLES = [
 // the user on 2026-12-11 from the board C:\transit\TW-Themes\titres-metal.html, whose function
 // paint this follows): a sharp horizon, cool sky above and warm ground below, in bands fixed to the
 // window, plus a bright band swept across a heading as it moves up the window. Sober tones in light
-// mode (7:1), vivid ones in dark mode (4.5:1). Each tone is pushed away from the tiddler background,
+// mode (7:1 until 2026-12-19, 4.5:1 since: large text), vivid ones in dark mode (4.5:1). Each tone is pushed away from the tiddler background,
 // by 0.003 of OKLCH lightness, until it reaches that ratio and the APCA minimum of the heading size:
 // Lc 45 for the tiddler title (37.6px), Lc 60 for h1 and h2 (Lc 90 above 36px is only advice: the
 // reflections of the title exceed it, accepted). Written as nk-flexoki-chrome-<tone> (h1, h2) and
-// nk-flexoki-chrome-title-<tone> (tiddler title). No swept band in light mode (transparent, request of
+// nk-flexoki-chrome-title-<tone> (tiddler title). No swept band in light mode until 2026-12-19 (transparent, request of
 // the user, 2026-12-12: not seen there): a grey band at 7:1 could not be lighter than the metal
 // (#52585E against #4F5862, invisible), and the gold one tried the same day (fh, at the highest chroma
 // of the gamut, board C:\transit\TW-Themes\plan5\titres-clair.html, variant C) did not show either.
@@ -277,7 +277,11 @@ const ROLES = [
 // in light mode), the sky and the ground more tinted (chroma 0.06 and 0.08); before, the horizon of
 // dark mode joined two tones a few hundredths of lightness apart (#899EB4 over #919BA6): not seen.
 const CHROME = { h: 250, c: 0.015, sc: 0.06, th: 60, tc: 0.08, fh: 75 }; // OKLCH hue and chroma of the metal, of the sky, of its warm ground, hue of the gold flash
-const CHROME_RATIO = { light: 7, dark: 4.5 };
+// Large text (24px and more, 18.7px in bold) since 2026-12-19, in both modes: 4.5:1 is the AAA
+// threshold of WCAG 1.4.6 there (request of the user: 4.5:1 rather than 7:1 where it makes the effect
+// prettier and more visible). In light mode it opens the range of the chrome: from the same dark
+// horizon (0.2) up to a lighter highlight, and room for a swept band.
+const CHROME_RATIO = { light: 4.5, dark: 4.5 };
 const CHROME_SETS = [["", 60], ["title-", 45]];
 function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 	const light = mode === "light";
@@ -292,7 +296,7 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		return x;
 	};
 	// From the darkest to the brightest tone the thresholds allow
-	const lo = light ? Math.max(0.2, L - 0.3) : L;
+	const lo = light ? Math.max(0.2, L - 0.4) : L;
 	const hi = light ? L : 0.975;
 	const at = (f) => lo + (hi - lo) * f;
 	return {
@@ -301,7 +305,9 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		lo: col(lo, CHROME.c, CHROME.th), // the horizon, the darkest tone
 		ground: col(at(0.6), CHROME.tc, CHROME.th), // the warm ground below
 		hi: col(hi, CHROME.c * 0.5), // the highlight before the next sky
-		flash: light ? "transparent" : "#FFFDF5", // the swept band, none in light mode
+		// the swept band: near white in dark mode; in light mode the lightest warm grey at the ratio
+		// (none until 2026-12-19: at 7:1 it could not be lighter than the metal)
+		flash: light ? col(hi + 0.02, 0.02, CHROME.fh) : "#FFFDF5",
 	};
 }
 
@@ -360,7 +366,7 @@ function iris(mode, bgs, spec) {
 // ---------- Iridescent titanium of the headings ----------
 // The h1 and h2 headings of the text (styles/metal.tid), in place of the chrome (request of the user,
 // 2026-12-12): the bands of the site title, held to the rules of the headings, on the backgrounds seen
-// under them (the tiddler, its mix with the page, the glazed paper): 7:1 in light mode, 4.5:1 in dark
+// under them (the tiddler, its mix with the page, the glazed paper): 4.5:1 in both modes since 2026-12-19 (7:1 in light mode before), 4.5:1 in dark
 // mode, Lc 60. Chroma 0.12, as the frame; 0.16 in light mode, for more presence without bold (request
 // of the user, 2026-12-12). Written as nk-flexoki-head-iris-1…6 (the swept band, -flash, is no longer
 // painted: removed). The tiddler titles had their own set (Lc 45) for a few hours on 2026-12-12, then
@@ -368,7 +374,8 @@ function iris(mode, bgs, spec) {
 // The h3 headings have the same titanium since 2026-12-12 (request of the user), in their own set:
 // at 20.7px in weight 400 they are not large text, so 7:1 in both modes, and Lc 70 (the APCA minimum
 // for 21px at 400). Written as nk-flexoki-h3-iris-1…6.
-const HEAD_IRIS = { hues: IRIS_HUES, c: { light: 0.16, dark: 0.12 }, ratio: { light: 7, dark: 4.5 } };
+// Large text, h1 (32.3px) and h2 (25.5px): 4.5:1 in both modes since 2026-12-19 (see CHROME_RATIO).
+const HEAD_IRIS = { hues: IRIS_HUES, c: { light: 0.16, dark: 0.12 }, ratio: { light: 4.5, dark: 4.5 } };
 const HEAD_SETS = [["head", 60, HEAD_IRIS.ratio], ["h3", 70, 7]];
 // Rays of light across the h1 to h3 headings (request of the user, 2026-12-12: like the frame, the
 // light fixed to the window and the metal moving under it). Opaque, so a ray holds the thresholds of
@@ -520,6 +527,10 @@ function build(mode) {
 		console.log(`${mode} chrome ${set || "headings "}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
 		return Object.entries(t).map(([k, v]) => `nk-flexoki-chrome-${set}${k}: ${v}`);
 	});
+	// The buttons of the title bar take the chrome of the title through their icon (styles/metal.tid):
+	// an ink, black or white, blended with lighten or darken; their tones are checked by pnpm palettes
+	// on the hover surface too (3:1, WCAG 1.4.11).
+	chromeLines.push(`nk-flexoki-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`, `nk-flexoki-chrome-blend: ${dark ? "darken" : "lighten"}`);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
 	const frameIris = iris(mode, frameBgs, FRAME_IRIS).bands;
