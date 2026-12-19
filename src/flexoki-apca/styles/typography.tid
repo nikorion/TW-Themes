@@ -82,8 +82,8 @@ html .tc-site-title {
 
 /* Headings of the tiddler text follow the TiddlyWiki convention (! = h1, !! = h2…), so that
    existing wikis need no rewriting. Each level is smaller than the tiddler title (2.35em of the
-   tiddler frame, set by Vanilla) and distinct from the next: h2 has a thin rule, h3 no rule,
-   h4 to h6 use the text font in semibold. */
+   tiddler frame, set by Vanilla) and distinct from the next: no rule under any of them
+   (the only rule is under the tiddler title), h4 to h6 use the text font in semibold. */
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3, h4, h5, h6):not(.tc-control-panel *, .tc-plugin-info *) {
 	color: var(--tpc-foreground);
 	text-wrap: balance;
@@ -97,8 +97,6 @@ html .tc-site-title {
 	font-size: 1.5em;
 	line-height: 1.25;
 	margin: 1.2em 0 0.45em;
-	padding-bottom: 0.2em;
-	border-bottom: 1px solid var(--tpc-tiddler-border);
 }
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h3:not(.tc-control-panel *, .tc-plugin-info *) {
 	font-size: 1.22em;

@@ -321,27 +321,6 @@ type: text/vnd.tiddlywiki
 
 }
 
-/* The rule under the h2 headings in the titanium of the tiddler frame (choice of the user,
-   2026-12-12; grey until then, the tiddler-border of styles/typography): the bands of
-   nk-flexoki-frame-iris-1…6, 3:1 on the paper like the frame, 1px. A border image, not a background:
-   it needs no clipped text, so it does not depend on the block above. It cannot be fixed to the
-   window, so its bands follow the heading. With another palette the keys do not exist, the border
-   image is invalid and falls back to none: the grey rule stays. Never in forced colours. */
-<%if [{$:/config/nikorion/flexoki-apca/effects/headings}match[yes]] %>
-@media not (forced-colors: active) {
-	html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h2:not(.tc-control-panel *, .tc-plugin-info *) {
-		border-image: repeating-linear-gradient(115deg,
-			var(--tpc-nk-flexoki-frame-iris-1) 0,
-			var(--tpc-nk-flexoki-frame-iris-2) 60px,
-			var(--tpc-nk-flexoki-frame-iris-3) 120px,
-			var(--tpc-nk-flexoki-frame-iris-4) 180px,
-			var(--tpc-nk-flexoki-frame-iris-5) 240px,
-			var(--tpc-nk-flexoki-frame-iris-6) 300px,
-			var(--tpc-nk-flexoki-frame-iris-1) 360px) 1;
-	}
-}
-<%endif%>
-
 /* The bright band of the tiddler title and of the site title: off to the left of the title (100%),
    then across it, then off to its right (0%) */
 @keyframes nk-flexoki-metal-sweep {
