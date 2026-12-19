@@ -41,7 +41,16 @@ Dans les thèmes de ce dépôt, les liens du texte sont colorés et ne sont soul
 ### Le code en ligne dans les thèmes
 
 - Vanilla, le thème de base de TiddlyWiki : texte rouge vif (`#dd1144`), fond gris clair, bordure de 1 px, arrondi de 3 px. Source : `themes/tiddlywiki/vanilla/base.tid` du dépôt de TiddlyWiki.
-- Flexoki-APCA : dosage repérable. Le texte est orange brun, `#913900` en clair et `#FFC095` en sombre, sur un fond teinté, avec un contraste d’au moins 7:1. La bordure et l’arrondi restent ceux de Vanilla. Détail des couleurs : [Flexoki et ses palettes TiddlyWiki](flexoki.md).
+- Flexoki-APCA : dosage discret, choisi le 19 décembre 2026. Le code garde la couleur du texte, sur un fond neutre : `#E6E4D9` en clair, `#343331` en sombre. Il n’a pas de bordure, et son arrondi de 2 px est le plus petit de l’échelle du thème. Auparavant, il était orange brun, mais il se confondait avec les liens.
+
+### Des seuils de contraste moins stricts que pour le texte
+
+Un fragment de code compte quelques caractères. Il ne se lit pas comme un long passage, et le niveau de contraste réservé à la lecture continue ne lui est donc pas nécessaire. Dans Flexoki-APCA, le code en ligne doit atteindre :
+
+- 7:1 sur son fond, le seuil du niveau le plus exigeant (AAA) des WCAG (Web Content Accessibility Guidelines, les règles d’accessibilité du web) ;
+- Lc 75 sur son fond, le minimum de l’APCA (Accessible Perceptual Contrast Algorithm, la méthode de contraste prévue pour les futures WCAG) pour du texte courant.
+
+Le texte courant, lui, vise Lc 90 en clair et Lc 85 en sombre. Avec la couleur du texte sur un fond plus marqué que le papier, le code obtient 11,7:1 et Lc 86 en clair, 9,9:1 et Lc 84 en sombre : sous le niveau du texte courant, mais bien au-dessus de celui du code. La commande `pnpm palettes` contrôle ces seuils après chaque modification des palettes.
 
 ## Distinguer les titres du texte
 

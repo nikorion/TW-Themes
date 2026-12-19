@@ -49,7 +49,7 @@
   --police-titre: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 32.3em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 31.5em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -1399,8 +1399,8 @@
 <p>Les liens ne sont jamais soulignés pour gagner du contraste. La commande <code>pnpm palettes</code> vérifie les mêmes niveaux.</p>
 <p>Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc&nbsp;45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, <code>nk-flexoki-tx-3-page</code>, qui tient au moins 4,5:1 sur le fond de la page.</p>
 <h3 id="des-accents-qui-gardent-leur-éclat">Des accents qui gardent leur éclat<a class="ancre" href="#des-accents-qui-gardent-leur-éclat"><span class="visuellement-cache">Lien vers la section « Des accents qui gardent leur éclat »</span><span aria-hidden="true">#</span></a></h3>
-<p>Les accents de texte (lien interne, lien externe, lien visité, code) ne changent pas de nuance. Les nuances plus foncées ou plus claires de Flexoki sont aussi plus grises&nbsp;: avec elles, les liens et le code perdaient la vivacité des accents. Le script garde donc la teinte de chaque accent et ne déplace que sa clarté, calculée en <span class="gloss-mot"><a class="gloss" href="#glossaire-oklch" id="glossaire-ref-oklch" aria-describedby="glossaire-bulle-oklch">OKLCH<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-oklch" aria-hidden="true">La forme d’OKLab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, <em>hue</em> en anglais)&nbsp;; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation.</span></span>, une forme d’OKLab.</p>
-<p>Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que l’écran peut afficher dans l’espace sRGB, et s’arrête à la première clarté qui passe 7:1 et Lc&nbsp;75. Le nom de la couleur de base porte la clarté en pourcentage, suivie d’un <code>c</code> quand le chroma est au maximum&nbsp;: <code>nk-flexoki-cyan-l42c</code> est le cyan de Flexoki à 42&nbsp;% de clarté et au chroma maximal. En mode sombre, le lien externe et le lien visité tournent vers des teintes voisines, qui tiennent plus de chroma&nbsp;: 232 pour le bleu, 312 pour le violet. Le code en mode sombre prend un orange un peu plus rouge, au chroma maximal.</p>
+<p>Les accents de texte (lien interne, lien externe, lien visité) ne changent pas de nuance. Les nuances plus foncées ou plus claires de Flexoki sont aussi plus grises&nbsp;: avec elles, les liens perdaient la vivacité des accents. Le script garde donc la teinte de chaque accent et ne déplace que sa clarté, calculée en <span class="gloss-mot"><a class="gloss" href="#glossaire-oklch" id="glossaire-ref-oklch" aria-describedby="glossaire-bulle-oklch">OKLCH<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-oklch" aria-hidden="true">La forme d’OKLab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, <em>hue</em> en anglais)&nbsp;; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation.</span></span>, une forme d’OKLab.</p>
+<p>Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que l’écran peut afficher dans l’espace sRGB, et s’arrête à la première clarté qui passe 7:1 et Lc&nbsp;75. Le nom de la couleur de base porte la clarté en pourcentage, suivie d’un <code>c</code> quand le chroma est au maximum&nbsp;: <code>nk-flexoki-cyan-l42c</code> est le cyan de Flexoki à 42&nbsp;% de clarté et au chroma maximal. En mode sombre, le lien externe et le lien visité tournent vers des teintes voisines, qui tiennent plus de chroma&nbsp;: 232 pour le bleu, 312 pour le violet.</p>
 <h3 id="les-valeurs-retenues">Les valeurs retenues<a class="ancre" href="#les-valeurs-retenues"><span class="visuellement-cache">Lien vers la section « Les valeurs retenues »</span><span aria-hidden="true">#</span></a></h3>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-6">
 <table data-tableau="6">
@@ -1445,10 +1445,10 @@
 <td data-cell="4-3"><code>#E7C1FF</code></td>
 </tr>
 <tr>
-<td data-cell="5-0">code en ligne</td>
-<td data-cell="5-1">orange 600 / 400</td>
-<td data-cell="5-2"><code>#913900</code></td>
-<td data-cell="5-3"><code>#FFC095</code></td>
+<td data-cell="5-0">fond du code en ligne</td>
+<td data-cell="5-1">base 100 / 850</td>
+<td data-cell="5-2"><code>#E6E4D9</code></td>
+<td data-cell="5-3"><code>#343331</code></td>
 </tr>
 <tr>
 <td data-cell="6-0">texte d’alerte</td>
@@ -1465,7 +1465,7 @@
 </tbody>
 </table>
 </div>
-<p>Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (<code>#FFFCF0</code>) sur une page un peu plus grise (base 50, <code>#F2F0E5</code>). En mode sombre, ils sont un peu plus clairs (base 950, <code>#1C1B1A</code>) que la page (noir, <code>#100F0F</code>), et rien n’est blanc pur. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
+<p>Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (<code>#FFFCF0</code>) sur une page un peu plus grise (base 50, <code>#F2F0E5</code>). En mode sombre, ils sont un peu plus clairs (base 950, <code>#1C1B1A</code>) que la page (noir, <code>#100F0F</code>), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre&nbsp;: <a href="code-et-titres.html">Le code en ligne et les titres</a>. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
 <p>La couleur unie du titre du wiki sert aux autres thèmes. Avec Flexoki-APCA, ce titre est peint en titane irisé, comme le cadre des tiddlers.</p>
 <h2 id="sources-consultées">Sources consultées<a class="ancre" href="#sources-consultées"><span class="visuellement-cache">Lien vers la section « Sources consultées »</span><span aria-hidden="true">#</span></a></h2>
 <ul class="sources">
@@ -1527,7 +1527,7 @@
 </div>
 <footer class="pied">
 <div class="grille">
-<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-17">17 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
+<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-19">19 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer>

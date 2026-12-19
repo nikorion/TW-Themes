@@ -200,9 +200,9 @@ Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a b
 
 ### Des accents qui gardent leur éclat
 
-Les accents de texte (lien interne, lien externe, lien visité, code) ne changent pas de nuance. Les nuances plus foncées ou plus claires de Flexoki sont aussi plus grises : avec elles, les liens et le code perdaient la vivacité des accents. Le script garde donc la teinte de chaque accent et ne déplace que sa clarté, calculée en OKLCH, une forme d’OKLab.
+Les accents de texte (lien interne, lien externe, lien visité) ne changent pas de nuance. Les nuances plus foncées ou plus claires de Flexoki sont aussi plus grises : avec elles, les liens perdaient la vivacité des accents. Le script garde donc la teinte de chaque accent et ne déplace que sa clarté, calculée en OKLCH, une forme d’OKLab.
 
-Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que l’écran peut afficher dans l’espace sRGB, et s’arrête à la première clarté qui passe 7:1 et Lc 75. Le nom de la couleur de base porte la clarté en pourcentage, suivie d’un `c` quand le chroma est au maximum : `nk-flexoki-cyan-l42c` est le cyan de Flexoki à 42 % de clarté et au chroma maximal. En mode sombre, le lien externe et le lien visité tournent vers des teintes voisines, qui tiennent plus de chroma : 232 pour le bleu, 312 pour le violet. Le code en mode sombre prend un orange un peu plus rouge, au chroma maximal.
+Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que l’écran peut afficher dans l’espace sRGB, et s’arrête à la première clarté qui passe 7:1 et Lc 75. Le nom de la couleur de base porte la clarté en pourcentage, suivie d’un `c` quand le chroma est au maximum : `nk-flexoki-cyan-l42c` est le cyan de Flexoki à 42 % de clarté et au chroma maximal. En mode sombre, le lien externe et le lien visité tournent vers des teintes voisines, qui tiennent plus de chroma : 232 pour le bleu, 312 pour le violet.
 
 ### Les valeurs retenues
 
@@ -213,11 +213,11 @@ Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que 
 | lien interne | cyan 600 / 400 | `#005A54` | `#00E6D7` |
 | lien externe | bleu 600 / 400 | `#0056A9` | `#8ED8FF` |
 | lien visité | violet 600 / 400 | `#7500E6` | `#E7C1FF` |
-| code en ligne | orange 600 / 400 | `#913900` | `#FFC095` |
+| fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
 | texte d’alerte | rouge 600 / 400 | rouge 700 | rouge 150 |
 | titre du wiki | magenta 600 / 400 | magenta 600 | `#FF8CC4` |
 
-Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
+Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
 
 La couleur unie du titre du wiki sert aux autres thèmes. Avec Flexoki-APCA, ce titre est peint en titane irisé, comme le cadre des tiddlers.
 

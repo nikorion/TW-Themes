@@ -147,3 +147,12 @@ html .tc-site-title {
 :is(code, pre, kbd, samp) {
 	font-size-adjust: 0.5;
 }
+
+/* Inline code (choice of the user, 2026-12-19): the monospace font carries the cue, on a lightly
+   tinted background (code-background) with the small radius of the scale; no border of Vanilla.
+   Its colour is the text colour in the palettes of the theme: an accent made it look like a link. */
+:not(pre) > code {
+	border: 0;
+	border-radius: var(--nk-radius-s, 2px);
+	padding: 0.1em 0.3em;
+}

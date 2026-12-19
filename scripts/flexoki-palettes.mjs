@@ -101,7 +101,7 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title", "tx-2", "tx-edit", "tx-term",
+const OKLCH = new Set(["link", "link-ext", "link-visited", "site-title", "tx-2", "tx-edit", "tx-term",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Links at the highest chroma (choice of the user, 2026-12-12: "more punch"): at each OKLCH lightness
@@ -112,17 +112,12 @@ const OKLCH = new Set(["link", "link-ext", "link-visited", "code", "site-title",
 // Gamut-bound already, hence unchanged: the cyan link in light mode, external and visited links in
 // dark mode (blue and violet hold little chroma that light).
 const MAXC = new Set(["link", "link-ext", "link-visited"]);
-// Hue in degrees replacing that of the Flexoki step, by mode. Inline code in dark mode (choice of the
-// user, 2026-12-12): at Lc 75 on a near-black background it needs an OKLCH lightness of 0.85, where
-// the sRGB gamut holds little chroma, and less the redder the hue (0.078 at hue 28, the red of Flexoki,
-// tried first: pale and pink to the user; 0.094 at 56). Hence hue 56, a little past the orange of
-// Flexoki (49), at the threshold. A darker code background buys nothing (0.002 of chroma on the page
-// black) and the user keeps it near the paper.
+// Hue in degrees replacing that of the Flexoki step, by mode.
 // External and visited links in dark mode, more vivid (request of the user, 2026-12-12): at Lc 75 their
 // blue (hue 247) and violet (290) were at the edge of the gamut, 0.077 of chroma, the least of all
 // hues at that lightness; turned towards hues that hold more, blue 232 (0.096) and violet 312 (0.097),
 // still told apart from the cyan of internal links (hue 190) and the magenta of the site title.
-const HUE = { code: { dark: 56 }, "link-ext": { dark: 232 }, "link-visited": { dark: 312 } };
+const HUE = { "link-ext": { dark: 232 }, "link-visited": { dark: 312 } };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -161,16 +156,6 @@ const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(
 // paper of Flexoki, and to its page, base 50, so that the gap tiddler / page stays 1.11:1 (the cream
 // page under the white paper made 1.17:1).
 const TONED = {
-	// Inline code in dark mode (choice of the user, 2026-12-12): the black of the inset surfaces made it
-	// a dark hole in the tiddler; now 70% of the way from the page to the tiddler, near the tiddler,
-	// still told apart by its border, its colour and its monospace font. Light mode: base 50, as inset.
-	// Light mode too (request of the user, 2026-12-12: inline code a little lighter): its orange is
-	// already at the edge of the gamut at 7:1 on base 50, so only a lighter background lets it rise
-	// (OKLCH lightness 0.44 to 0.46); same 70% as in dark mode.
-	"code-bg": {
-		light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))],
-		dark: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.7 }, parse(hex("bg-2"))))],
-	},
 	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
 	// turned towards red, hue 93 to 82, same OKLCH lightness and chroma. Dark mode: the brown of the
 	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
@@ -196,7 +181,12 @@ const ROLES = [
 	["bg", "base", "paper", "950"], // tiddlers
 	["bg-2", "base", "50", "black"], // page, behind the tiddlers
 	["inset", "base", "50", "black"], // code blocks, editor, info panel
-	["code-bg", "base", "50", "black"], // inline code (computed in dark mode: TONED)
+	// Inline code (choice of the user, 2026-12-19, variant B of the board plan6/code-en-ligne.html): text
+	// colour and monospace font on a neutral background, no border, no accent colour. An accent made
+	// it look like a link (links are coloured and underlined only on hover and focus); the monospace
+	// font carries the cue. Base 100 / 850: tinted enough to be seen on the paper (1.24:1 and 1.36:1),
+	// the body text keeps 11.7:1, Lc 86 and 9.9:1, Lc 84 on it (checked below, role tx).
+	["code-bg", "base", "100", "850"],
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
 	["surface-2", "base", "150", "850"], // table footer, selected list items
 	["ui", "base", "150", "850"], // subtle borders and dividers
@@ -226,7 +216,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -244,7 +234,6 @@ const ROLES = [
 	["link-ext", "blue", "600", "400", [["bg", 7, 75]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75]]],
 	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]], // plain site title: no clipped text, other palettes
-	["code", "orange", "600", "400", [["code-bg", 7, 75]]], // inline code
 	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
 	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in
 	// light mode and 400 in dark mode; kinds it does not list follow the VS Code theme of the author
@@ -390,7 +379,7 @@ const KEYS = {
 	"background": "bg", "blockquote-bar": "ui-3",
 	// Buttons (styles/controls.tid, 2026-12-12): a flat surface, the body text, the border of the fields
 	"button-background": "surface", "button-foreground": "tx", "button-border": "ui-field",
-	"code-background": "code-bg", "code-border": "ui", "code-foreground": "code",
+	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "tx",
 	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
 	"dirty-indicator": "danger", "download-background": "download-bg", "download-foreground": "on-accent",

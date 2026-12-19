@@ -14,7 +14,6 @@ nk-flexoki-base-850: #343331
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
-nk-flexoki-base-l21: #181717
 nk-flexoki-base-l90: #DEDDD2
 nk-flexoki-base-l77: #B7B5B0
 nk-flexoki-red-150: #FDB2A2
@@ -22,7 +21,6 @@ nk-flexoki-red-300: #E8705F
 nk-flexoki-red-900: #3E1715
 nk-flexoki-red-l85: #FFBBB1
 nk-flexoki-orange-300: #EC8B49
-nk-flexoki-orange-l86: #FFC095
 nk-flexoki-orange-l85: #FFBD99
 nk-flexoki-yellow-300: #DFB431
 nk-flexoki-yellow-400: #D0A215
@@ -56,7 +54,7 @@ nk-flexoki-magenta-l86: #FFB7D7
 nk-flexoki-bg: <<colour nk-flexoki-base-950>>
 nk-flexoki-bg-2: <<colour nk-flexoki-base-black>>
 nk-flexoki-inset: <<colour nk-flexoki-base-black>>
-nk-flexoki-code-bg: <<colour nk-flexoki-base-l21>>
+nk-flexoki-code-bg: <<colour nk-flexoki-base-850>>
 nk-flexoki-surface: <<colour nk-flexoki-base-900>>
 nk-flexoki-surface-2: <<colour nk-flexoki-base-850>>
 nk-flexoki-ui: <<colour nk-flexoki-base-850>>
@@ -84,7 +82,6 @@ nk-flexoki-link: <<colour nk-flexoki-cyan-l83c>>
 nk-flexoki-link-ext: <<colour nk-flexoki-blue-l85c>>
 nk-flexoki-link-visited: <<colour nk-flexoki-purple-l86c>>
 nk-flexoki-site-title: <<colour nk-flexoki-magenta-l78>>
-nk-flexoki-code: <<colour nk-flexoki-orange-l86>>
 nk-flexoki-hl-comment: <<colour nk-flexoki-base-300>>
 nk-flexoki-hl-punct: <<colour nk-flexoki-base-200>>
 nk-flexoki-hl-keyword: <<colour nk-flexoki-green-l84>>
@@ -165,8 +162,8 @@ button-background: <<colour nk-flexoki-surface>>
 button-foreground: <<colour nk-flexoki-tx>>
 button-border: <<colour nk-flexoki-ui-field>>
 code-background: <<colour nk-flexoki-code-bg>>
-code-border: <<colour nk-flexoki-ui>>
-code-foreground: <<colour nk-flexoki-code>>
+code-border: <<colour nk-flexoki-code-bg>>
+code-foreground: <<colour nk-flexoki-tx>>
 diff-delete-background: <<colour nk-flexoki-delete-bg>>
 diff-delete-foreground: <<colour foreground>>
 diff-equal-background: 
