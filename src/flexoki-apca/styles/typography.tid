@@ -1,6 +1,6 @@
 created: 20261209120000000
 creator: nikorion
-modified: 20261209120000000
+modified: 20261219200000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/typography
@@ -68,7 +68,7 @@ html .tc-site-title {
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h1:not(.tc-control-panel *, .tc-plugin-info *) {
 	font-size: 1.9em;
 	line-height: 1.2;
-	margin: 1.1em 0 0.4em;
+	margin: 0.95em 0 0.4em;
 }
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h2:not(.tc-control-panel *, .tc-plugin-info *) {
 	font-size: 1.5em;
