@@ -203,6 +203,15 @@ html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon
 	border-radius: var(--nk-radius-m);
 	transition: background-color 0.15s ease-out;
 }
+/* Their icons, and those that remove a field, in the grey of the other control buttons (editor
+   toolbar, title bar, sidebar), darker in Vanilla (request of the user, 2026-12-19). */
+html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon) svg,
+html .tc-edit-fields button.tc-btn-invisible svg {
+	fill: var(--tpc-tiddler-controls-foreground);
+}
+html .tc-edit-fields button.tc-btn-invisible:is(:hover, :focus-visible) svg {
+	fill: var(--tpc-tiddler-controls-foreground-hover);
+}
 html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon):hover {
 	background-color: var(--tpc-tab-background);
 	transition-duration: 0.2s;
