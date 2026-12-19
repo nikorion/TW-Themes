@@ -32,10 +32,19 @@ type: text/css
 	line-height: var(--tp-body-line-height);
 }
 
+/* A thin line under the title of a tiddler, in view mode, to set it apart from the h1 headings of
+   its text, which share its colour and font (request of the user, 2026-12-19). Not on a folded
+   tiddler, where no subtitle follows the title. */
+html .tc-tiddler-view-frame:has(.tc-subtitle) .tc-titlebar {
+	border-bottom: 1px solid var(--tpc-tiddler-border);
+	padding-bottom: 0.3em;
+	margin-bottom: 0.3em;
+}
+
 /* Serif titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
 html .tc-site-title,
 html .tc-titlebar .tc-title,
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
+:is(.tc-tiddler-body,.tc-tiddler-preview-preview) :is(h1, h2, h3):not(.tc-control-panel *, .tc-plugin-info *) {
 	font-family: var(--nk-flexoki-serif);
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
