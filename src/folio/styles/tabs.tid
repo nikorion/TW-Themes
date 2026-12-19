@@ -1,0 +1,24 @@
+created: 20261219120000000
+creator: nikorion
+modified: 20261219120000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/folio/styles/tabs
+type: text/css
+
+/* Vertical tabs (the "More" tab of the sidebar, some tabs of the control panel). Vanilla gives
+   the column 30% of the set (the content never shrinks below 70%), so in a narrow sidebar its
+   labels broke inside words ("Manquant / s"). The column takes the width of its longest label
+   instead, up to half of the set, and the content the rest; a label wider than that wraps
+   between words, and inside a word only if one word is wider still. Same rule as in
+   Flexoki-APCA (styles/controls). Selectors start with "html": the stylesheet of Vanilla comes
+   after those of the theme and wins at equal specificity. */
+html .tc-tab-set.tc-vertical > .tc-tab-buttons.tc-vertical {
+	flex: 0 0 auto;
+	inline-size: max-content;
+	max-inline-size: 50%;
+}
+html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
+	flex: 1 1 0;
+	min-inline-size: 0;
+}
