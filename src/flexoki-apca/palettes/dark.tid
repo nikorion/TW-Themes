@@ -131,8 +131,8 @@ nk-flexoki-chrome-small-hi: #F3F7FC
 nk-flexoki-chrome-small-flash: #FFFDF5
 nk-flexoki-chrome-ink: #FFFFFF
 nk-flexoki-chrome-blend: darken
-nk-flexoki-glow: #80EADF59
-nk-flexoki-tab-glow: #80EADF59
+nk-flexoki-glow: transparent
+nk-flexoki-tab-glow: transparent
 nk-flexoki-lift: transparent
 nk-flexoki-tab-edge: #6F6E69
 nk-flexoki-head-iris-1: #B0ADFF

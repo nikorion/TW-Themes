@@ -539,16 +539,15 @@ function build(mode) {
 	// an ink, black or white, blended with lighten or darken; their tones are checked by pnpm palettes
 	// on the hover surface too (3:1, WCAG 1.4.11).
 	chromeLines.push(`nk-flexoki-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`, `nk-flexoki-chrome-blend: ${dark ? "darken" : "lighten"}`);
-	// An active element stands out (requests of the user, 2026-12-19): in dark mode a faint glow,
-	// primary at 35% (nk-flexoki-glow); in light mode a light cannot show on the paper, so it is
-	// lifted by soft shadows, black at 14% (nk-flexoki-lift, variant 1 of the board).
-	chromeLines.push(`nk-flexoki-glow: ${dark ? hex("link") + "59" : "transparent"}`);
-	// The selected tab (styles/controls): in dark mode the glow above its bar; in light mode it is
-	// lifted instead (variant 1 of the board, choice of the user, 2026-12-19): a fine edge and a wide
-	// soft shadow, black at 14%, and no grey border of its own, which made it look like an inactive
-	// tab under a shadow.
+	// An active element stands out (requests of the user, 2026-12-19). In light mode it is lifted by
+	// soft shadows, black at 14% (nk-flexoki-lift, variant 1 of the board); the selected tab also
+	// loses its grey border (nk-flexoki-tab-edge), which made it look like an inactive tab under a
+	// shadow. In dark mode nothing but its sharp ring or bar: the glow tried there (primary at 35%,
+	// nk-flexoki-glow and nk-flexoki-tab-glow) was removed the same day, as light colours on a dark
+	// background already seem to bleed (halation, worse with astigmatism); the keys stay, transparent.
+	chromeLines.push(`nk-flexoki-glow: transparent`);
 	chromeLines.push(
-		`nk-flexoki-tab-glow: ${dark ? hex("link") + "59" : "transparent"}`,
+		`nk-flexoki-tab-glow: transparent`,
 		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
 	);

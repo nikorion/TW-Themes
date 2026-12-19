@@ -377,25 +377,36 @@ html .tc-sidebar-tabs-main > .tc-tab-buttons > button {
 }
 /* The selected tab stands out (requests of the user, 2026-12-19): in dark mode a faint glow above
    its bar (nk-flexoki-tab-glow); in light mode, where a light cannot show on the paper, it is lifted
-   (nk-flexoki-lift: a fine edge, a short shadow and a wide soft one, variant 1 of the board) and loses
+   (nk-flexoki-lift: a short shadow and a wide soft one, variant 1 of the board) and loses
    the grey border of a tab (nk-flexoki-tab-edge), which made it look like an inactive tab under a
-   shadow. Its bar in the primary colour, 3px, goes on down both sides at 2px, open only where the
-   tab opens on its content (request of the user, 2026-12-19: the bar alone left the sides bare). Its shadow is cut at the side where it opens on its content (clip-path). Another palette:
+   shadow. No fine edge of 0.5px as on the other lifted elements: it showed as a faint line along
+   the sides, below the ends of the bar (request of the user, 2026-12-19). The bar is painted from
+   the outer edge, over the border (a background on the border box, and the border on its side in
+   the primary colour): drawn inside the border, as an inset shadow, it left a strip of the border
+   showing round it. Its shadow is cut at the side where it opens on its content (clip-path). Another palette:
    no key, the bar alone and the border of the palette. */
 html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	border-color: var(--tpc-nk-flexoki-tab-edge, var(--tpc-tab-border-selected));
-	box-shadow: inset 0 3px 0 var(--tpc-primary), inset 2px 0 0 var(--tpc-primary), inset -2px 0 0 var(--tpc-primary),
-		0 -3px 6px -2px var(--tpc-nk-flexoki-tab-glow, transparent),
-		0 0 0 0.5px var(--tpc-nk-flexoki-lift, transparent),
+	border-top-color: var(--tpc-primary);
+	background-image: linear-gradient(var(--tpc-primary), var(--tpc-primary));
+	background-repeat: no-repeat;
+	background-origin: border-box;
+	background-clip: border-box;
+	background-size: 100% 3px;
+	box-shadow: 0 -3px 6px -2px var(--tpc-nk-flexoki-tab-glow, transparent),
 		0 -1px 2px var(--tpc-nk-flexoki-lift, transparent),
 		0 -2px 10px var(--tpc-nk-flexoki-lift, transparent);
 	clip-path: inset(-16px -16px 0 -16px);
 }
 html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
 	border-color: var(--tpc-nk-flexoki-tab-edge, var(--tpc-tab-border-selected));
-	box-shadow: inset 3px 0 0 var(--tpc-primary), inset 0 2px 0 var(--tpc-primary), inset 0 -2px 0 var(--tpc-primary),
-		-3px 0 6px -2px var(--tpc-nk-flexoki-tab-glow, transparent),
-		0 0 0 0.5px var(--tpc-nk-flexoki-lift, transparent),
+	border-left-color: var(--tpc-primary);
+	background-image: linear-gradient(var(--tpc-primary), var(--tpc-primary));
+	background-repeat: no-repeat;
+	background-origin: border-box;
+	background-clip: border-box;
+	background-size: 3px 100%;
+	box-shadow: -3px 0 6px -2px var(--tpc-nk-flexoki-tab-glow, transparent),
 		-1px 0 2px var(--tpc-nk-flexoki-lift, transparent),
 		-2px 0 10px var(--tpc-nk-flexoki-lift, transparent);
 	clip-path: inset(-16px 0 -16px -16px);
