@@ -180,7 +180,7 @@ Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de b
 
 Le thème Flexoki-APCA de ce dépôt ne reprend pas les palettes du cœur. Il a ses propres palettes : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
 
-- les couleurs de base : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42c` ;
+- les couleurs de base : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
 - les rôles : `nk-flexoki-tx` (texte), `nk-flexoki-tx-2` (texte atténué), `nk-flexoki-link`, `nk-flexoki-bg` (fond des tiddlers), `nk-flexoki-bg-2` (fond de la page)… ;
 - les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
 
@@ -196,13 +196,22 @@ Les palettes sont produites par le script `scripts/flexoki-palettes.mjs` (comman
 
 Les liens ne sont jamais soulignés pour gagner du contraste. La commande `pnpm palettes` vérifie les mêmes niveaux.
 
-Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, `nk-flexoki-tx-3-page`, qui tient au moins 4,5:1 sur le fond de la page.
+Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, `nk-flexoki-tx-3-page`, qui tient au moins 4,5:1 sur le fond de la page. Plus généralement, tout texte posé sur la page, hors du fond des tiddlers, atteint au moins 4,5:1, le minimum du niveau AA : barre latérale, ses liens, titre du wiki. La commande `pnpm palettes` le vérifie dans toutes les palettes.
 
-### Des accents qui gardent leur éclat
+### Des clartés figées pour les accents de texte
 
-Les accents de texte (lien interne, lien externe, lien visité) ne changent pas de nuance. Les nuances plus foncées ou plus claires de Flexoki sont aussi plus grises : avec elles, les liens perdaient la vivacité des accents. Le script garde donc la teinte de chaque accent et ne déplace que sa clarté, calculée en OKLCH, une forme d’OKLab.
+Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Flexoki-APCA fige donc ses propres clartés, une par mode, pour tout accent employé comme texte : les liens et la coloration syntaxique.
 
-Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que l’écran peut afficher dans l’espace sRGB, et s’arrête à la première clarté qui passe 7:1 et Lc 75. Le nom de la couleur de base porte la clarté en pourcentage, suivie d’un `c` quand le chroma est au maximum : `nk-flexoki-cyan-l42c` est le cyan de Flexoki à 42 % de clarté et au chroma maximal. En mode sombre, le lien externe et le lien visité tournent vers des teintes voisines, qui tiennent plus de chroma : 232 pour le bleu, 312 pour le violet.
+| Mode | Clarté OKLCH | Accent qui fixe la limite |
+|---|---|---|
+| clair | 0,42 | le cyan, à 7,09:1 sur la page |
+| sombre | 0,87 | le magenta, à Lc 75,2 sur le papier à 0,865 |
+
+Chaque accent garde la teinte et le chroma de sa nuance Flexoki, 600 en clair et 400 en sombre. Seule la clarté change, calculée en OKLCH, une forme d’OKLab. 0,42 est la clarté la plus haute où les 8 accents tiennent 7:1 et Lc 75 sur le papier et sur la page. 0,87 est la plus basse, arrondie, où ils tiennent ces seuils sur le papier, sous le papier glacé et sur la page. Le chroma n’est réduit que là où l’écran ne peut pas l’afficher à cette clarté, dans l’espace sRGB. C’est le cas en clair pour l’orange, le jaune, le vert et le cyan ; en sombre pour le rouge, l’orange, le bleu, le violet et le magenta. Le bleu et le violet tombent à 0,068 et 0,069 au lieu de 0,110.
+
+Ces clartés ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage : `nk-flexoki-cyan-l42` est le cyan de Flexoki à la clarté 0,42. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
+
+Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plus fort que l’écran peut afficher, et le lien externe et le lien visité tournaient vers d’autres teintes en mode sombre. Ces liens étaient trop marqués, surtout en sombre. En contrepartie, le lien externe et le lien visité se distinguent moins en mode sombre : ce sont deux pastels voisins, bleu et violet.
 
 ### Les valeurs retenues
 
@@ -210,9 +219,9 @@ Pour les liens, il prend en plus, à chaque clarté, le chroma le plus fort que 
 |---|---|---|---|
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
 | texte atténué | 600 / 500 | gris, `#585753` | gris, `#B7B5B0` |
-| lien interne | cyan 600 / 400 | `#005A54` | `#00E6D7` |
-| lien externe | bleu 600 / 400 | `#0056A9` | `#8ED8FF` |
-| lien visité | violet 600 / 400 | `#7500E6` | `#E7C1FF` |
+| lien interne | cyan 600 / 400 | `#005A54` | `#80EADF` |
+| lien externe | bleu 600 / 400 | `#084C92` | `#B1D9FF` |
+| lien visité | violet 600 / 400 | `#553692` | `#D4CDFF` |
 | fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
 | texte d’alerte | rouge 600 / 400 | rouge 700 | rouge 150 |
 | titre du wiki | magenta 600 / 400 | magenta 600 | `#FF8CC4` |

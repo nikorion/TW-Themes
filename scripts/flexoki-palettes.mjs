@@ -101,23 +101,20 @@ function inGamut(L, C, h) {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["link", "link-ext", "link-visited", "site-title", "tx-2", "tx-edit", "tx-term",
-	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
+const OKLCH = new Set(["site-title", "tx-2", "tx-edit", "tx-term"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
-// Links at the highest chroma (choice of the user, 2026-12-12: "more punch"): at each OKLCH lightness
-// the chroma is the largest the sRGB gamut holds, and the lightness stops at the first one that
-// reaches the thresholds, so the link sits right at 7:1 and Lc 75, as vivid as its hue allows there.
-// No standard asks links to look like the body text: with the icons of styles/links.tid as the cue
-// that does not depend on colour (WCAG 1.4.1), only their contrast on the background counts.
-// Gamut-bound already, hence unchanged: the cyan link in light mode, external and visited links in
-// dark mode (blue and violet hold little chroma that light).
-const MAXC = new Set(["link", "link-ext", "link-visited"]);
-// Hue in degrees replacing that of the Flexoki step, by mode.
-// External and visited links in dark mode, more vivid (request of the user, 2026-12-12): at Lc 75 their
-// blue (hue 247) and violet (290) were at the edge of the gamut, 0.077 of chroma, the least of all
-// hues at that lightness; turned towards hues that hold more, blue 232 (0.096) and violet 312 (0.097),
-// still told apart from the cyan of internal links (hue 190) and the magenta of the site title.
-const HUE = { "link-ext": { dark: 232 }, "link-visited": { dark: 312 } };
+// Accents used as text (links, syntax highlighting): one fixed OKLCH lightness per mode, as Flexoki
+// fixes its steps 600 and 400 (choice of the user, 2026-12-19, board plan6/liens.html, variant F).
+// Each accent keeps the hue and the chroma of its Flexoki step (600 in light mode, 400 in dark mode);
+// the chroma is cut only where the sRGB gamut cannot show it at that lightness. 0.42 is the lightest
+// value at which all 8 accents pass 7:1 and Lc 75 on the paper and the page (cyan is the limit,
+// 7.09:1); 0.87 the darkest, rounded up, at which they pass on the paper, under the glazed paper and
+// on the page (magenta is the limit, Lc 75.2 at 0.865). Fixed: never recomputed per colour; the build
+// fails if a role no longer passes, rather than move the lightness. Replaces the links at the highest
+// chroma and the turned hues of external and visited links in dark mode (2026-12-12): too marked.
+const ACCENT_TEXT = new Set(["link", "link-ext", "link-visited",
+	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
+const ACCENT_TEXT_L = { light: 0.42, dark: 0.87 };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -455,18 +452,24 @@ function build(mode) {
 			const [t, b] = under ? [o, me] : [me, o];
 			return ratio(t, b) >= min && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
 		}));
-		if (OKLCH.has(name) && (MAXC.has(name) || HUE[name]?.[mode] || !passes(FLEXOKI[hue][steps[i]]))) {
-			const [L0, C0, h0] = toOklch(FLEXOKI[hue][steps[i]]);
-			const h = HUE[name]?.[mode] ? rad(HUE[name][mode]) : h0;
-			const C = MAXC.has(name) ? 0.4 : C0; // 0.4: beyond the sRGB gamut, inGamut keeps the most it holds
-			// At the highest chroma, start on the side of the background, so that the first colour that
-			// passes is at the thresholds (the Flexoki step may already pass at that chroma)
-			let L = MAXC.has(name) ? (dark ? 0.5 : 0.75) : L0, c;
-			while (!passes(c = inGamut(L, C, h))) {
+		if (ACCENT_TEXT.has(name)) {
+			const [, C0, h] = toOklch(FLEXOKI[hue][steps[i]]);
+			const L = ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
+			if (!passes(c)) throw new Error(`${mode}: role ${name} (${hue} at OKLCH lightness ${L}) no longer passes its thresholds`);
+			const step = `l${Math.round(L * 100)}`;
+			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
+			tones.set(`${hue}-${step}`, c);
+			roles.set(name, { hue, step });
+			continue;
+		}
+		if (OKLCH.has(name) && !passes(FLEXOKI[hue][steps[i]])) {
+			const [L0, C0, h] = toOklch(FLEXOKI[hue][steps[i]]);
+			let L = L0, c;
+			while (!passes(c = inGamut(L, C0, h))) {
 				L += dark ? 0.002 : -0.002;
 				if (L <= 0 || L >= 1) throw new Error(`${mode}: no OKLCH lightness of ${hue} passes for role ${name}`);
 			}
-			const step = `l${Math.round(toOklch(c)[0] * 100)}${MAXC.has(name) ? "c" : ""}`; // c: highest chroma
+			const step = `l${Math.round(toOklch(c)[0] * 100)}`;
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
 			tones.set(`${hue}-${step}`, c);
 			roles.set(name, { hue, step });

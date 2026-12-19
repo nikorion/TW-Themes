@@ -21,31 +21,28 @@ nk-flexoki-base-l39: #464541
 nk-flexoki-base-l46: #585753
 nk-flexoki-red-100: #FFCABB
 nk-flexoki-red-700: #942822
-nk-flexoki-red-l45: #9D1C19
-nk-flexoki-orange-l44: #8A3600
+nk-flexoki-red-l42: #920B0E
+nk-flexoki-orange-l42: #803100
 nk-flexoki-yellow-50: #FAEEC6
 nk-flexoki-yellow-100: #F6E2A0
 nk-flexoki-yellow-200: #ECCB60
 nk-flexoki-yellow-600: #AD8301
 nk-flexoki-yellow-l88: #FDD17E
-nk-flexoki-yellow-l43: #664C00
+nk-flexoki-yellow-l42: #624900
 nk-flexoki-green-100: #DDE2B2
 nk-flexoki-green-150: #CDD597
 nk-flexoki-green-200: #BEC97E
 nk-flexoki-green-600: #66800B
 nk-flexoki-green-700: #536907
-nk-flexoki-green-l43: #445700
-nk-flexoki-cyan-l42c: #005A54
+nk-flexoki-green-l42: #435500
 nk-flexoki-cyan-l42: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-800: #163B66
-nk-flexoki-blue-l46c: #0056A9
-nk-flexoki-blue-l43: #0F5097
-nk-flexoki-purple-l49c: #7500E6
-nk-flexoki-purple-l45: #5C3E9B
+nk-flexoki-blue-l42: #084C92
+nk-flexoki-purple-l42: #553692
 nk-flexoki-magenta-600: #A02F6F
-nk-flexoki-magenta-l45: #922063
+nk-flexoki-magenta-l42: #87135A
 
 nk-flexoki-bg: <<colour nk-flexoki-base-paper>>
 nk-flexoki-bg-2: <<colour nk-flexoki-base-50>>
@@ -74,20 +71,20 @@ nk-flexoki-tx-2: <<colour nk-flexoki-base-l46>>
 nk-flexoki-tx-3: <<colour nk-flexoki-base-600>>
 nk-flexoki-tx-3-page: <<colour nk-flexoki-base-700>>
 nk-flexoki-icon: <<colour nk-flexoki-base-500>>
-nk-flexoki-link: <<colour nk-flexoki-cyan-l42c>>
-nk-flexoki-link-ext: <<colour nk-flexoki-blue-l46c>>
-nk-flexoki-link-visited: <<colour nk-flexoki-purple-l49c>>
+nk-flexoki-link: <<colour nk-flexoki-cyan-l42>>
+nk-flexoki-link-ext: <<colour nk-flexoki-blue-l42>>
+nk-flexoki-link-visited: <<colour nk-flexoki-purple-l42>>
 nk-flexoki-site-title: <<colour nk-flexoki-magenta-600>>
 nk-flexoki-hl-comment: <<colour nk-flexoki-base-800>>
 nk-flexoki-hl-punct: <<colour nk-flexoki-base-800>>
-nk-flexoki-hl-keyword: <<colour nk-flexoki-green-l43>>
+nk-flexoki-hl-keyword: <<colour nk-flexoki-green-l42>>
 nk-flexoki-hl-string: <<colour nk-flexoki-cyan-l42>>
-nk-flexoki-hl-number: <<colour nk-flexoki-purple-l45>>
-nk-flexoki-hl-function: <<colour nk-flexoki-orange-l44>>
-nk-flexoki-hl-constant: <<colour nk-flexoki-yellow-l43>>
-nk-flexoki-hl-variable: <<colour nk-flexoki-blue-l43>>
-nk-flexoki-hl-invalid: <<colour nk-flexoki-red-l45>>
-nk-flexoki-hl-feature: <<colour nk-flexoki-magenta-l45>>
+nk-flexoki-hl-number: <<colour nk-flexoki-purple-l42>>
+nk-flexoki-hl-function: <<colour nk-flexoki-orange-l42>>
+nk-flexoki-hl-constant: <<colour nk-flexoki-yellow-l42>>
+nk-flexoki-hl-variable: <<colour nk-flexoki-blue-l42>>
+nk-flexoki-hl-invalid: <<colour nk-flexoki-red-l42>>
+nk-flexoki-hl-feature: <<colour nk-flexoki-magenta-l42>>
 nk-flexoki-danger: <<colour nk-flexoki-red-700>>
 nk-flexoki-info: <<colour nk-flexoki-blue-800>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>
