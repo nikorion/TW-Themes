@@ -1,6 +1,6 @@
 created: 20261212100000000
 creator: nikorion
-modified: 20261212100000000
+modified: 20261219180000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/controls
@@ -137,7 +137,7 @@ html .tc-search :is(button.tc-btn-invisible, a):focus-visible {
    do not fit side by side, the buttons go up to a line of their own and the title takes the whole
    width below; only a word longer than the whole bar is broken. The buttons stay aligned on the
    top of the title, as with the float of Vanilla. The bar of the edit template has no buttons
-   inside: unchanged. */
+   inside: unchanged (the title of the draft has its own rules below). */
 html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) {
 	display: flex;
 	flex-wrap: wrap-reverse;
@@ -154,6 +154,23 @@ html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddl
 	flex: 1 1 auto;
 	width: min-content;
 	min-width: 0;
+}
+/* Title of the draft in edit mode, in the text of Vanilla (request of the user, 2026-12-19): the
+   same flexible row, the buttons at the end of the line, going up to a line of their own when the
+   title does not fit beside them, the title wrapping between its words, centred on the
+   buttons. The title is a bare text node there (an anonymous flex item, no width to set): its basis is its whole length, so the buttons go up as soon as the title is longer than the room
+   beside them, earlier than in view mode; a word longer than the line is broken (overflow-wrap). */
+html .tc-tiddler-frame .tc-tiddler-edit-title {
+	display: flex;
+	flex-wrap: wrap-reverse;
+	align-items: center;
+	overflow-wrap: anywhere;
+}
+html .tc-tiddler-frame .tc-tiddler-edit-title > .tc-tiddler-controls {
+	float: none;
+	order: 2;
+	flex: none;
+	margin-inline-start: auto;
 }
 
 /* Arrows of the lists of the editor (tags, type, field names) and the button that clears the type:
@@ -414,6 +431,69 @@ html .tc-modal-footer {
 }
 html .tc-notification {
 	border-radius: var(--nk-radius-l);
+}
+
+/* Alerts of the core (errors, a lost connection to the server; $:/core/ui/AlertTemplate), request of
+   the user, 2026-12-19: a panel like the menus (radius l), room for the close button, a target of
+   44 x 44px like the other icon buttons, a soft surface on hover; the line of the date in the muted
+   colour at 0.875em and 600 (bold at 0.8em in Vanilla), headings of the message in the serif of the
+   titles, never bold. The colours stay those of the palette (alert-*, checked by pnpm palettes).
+   As wide as the window allows up to a reading measure (half the window in Vanilla: a column of a
+   few words on a phone), paragraphs apart (none in Vanilla). */
+html .tc-alerts {
+	max-width: min(100%, 32em);
+}
+html .tc-alert-body > p + p {
+	margin-top: 0.6em;
+}
+html .tc-alert {
+	border-radius: var(--nk-radius-l);
+	padding: 0.6em 1em 0.8em;
+	padding-inline-end: calc(44px + 0.75em);
+	line-height: 1.6;
+}
+html .tc-alert-toolbar {
+	top: 4px;
+	inset-inline-end: 4px;
+}
+html .tc-alert-toolbar button.tc-btn-invisible {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	border-radius: var(--nk-radius-m);
+	transition: background-color 0.15s ease-out;
+}
+html .tc-alert-toolbar button.tc-btn-invisible:hover {
+	background-color: color-mix(in oklab, var(--tpc-alert-background), var(--tpc-foreground) 8%);
+	transition-duration: 0.2s;
+}
+html .tc-alert-toolbar button.tc-btn-invisible:focus-visible {
+	outline: 2px solid var(--tpc-primary);
+	outline-offset: -2px;
+}
+html .tc-alert-subtitle {
+	font-size: 0.875em;
+	font-weight: 600;
+	line-height: 1.5;
+	margin-bottom: 0.25em;
+}
+html .tc-alert-body :is(h1, h2, h3, h4) {
+	font-family: var(--nk-flexoki-serif);
+	font-weight: 400;
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+	line-height: 1.25;
+	margin: 0.4em 0 0.3em;
+}
+html .tc-alert-body h1 {
+	font-size: 1.6em;
+}
+html .tc-alert-body h2 {
+	font-size: 1.35em;
+}
+html .tc-alert-body h3 {
+	font-size: 1.15em;
 }
 
 /* ---------- Code ---------- */

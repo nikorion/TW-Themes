@@ -282,7 +282,9 @@ const CHROME = { h: 250, c: 0.015, sc: 0.06, th: 60, tc: 0.08, fh: 75 }; // OKLC
 // prettier and more visible). In light mode it opens the range of the chrome: from the same dark
 // horizon (0.2) up to a lighter highlight, and room for a swept band.
 const CHROME_RATIO = { light: 4.5, dark: 4.5 };
-const CHROME_SETS = [["", 60], ["title-", 45]];
+// The title of the draft in edit mode (request of the user, 2026-12-19: the chrome on it, so that
+// its buttons do not stand apart from it): 16px, body text, so 7:1 and Lc 75 in both modes.
+const CHROME_SETS = [["", 60], ["title-", 45], ["small-", 75, 7]];
 function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 	const light = mode === "light";
 	const rad = (d) => (d * Math.PI) / 180;
@@ -371,19 +373,21 @@ function iris(mode, bgs, spec) {
 // of the user, 2026-12-12). Written as nk-flexoki-head-iris-1…6 (the swept band, -flash, is no longer
 // painted: removed). The tiddler titles had their own set (Lc 45) for a few hours on 2026-12-12, then
 // went back to the colour of the text (choice of the user).
-// The h3 headings have the same titanium since 2026-12-12 (request of the user), in their own set:
-// at 20.7px in weight 400 they are not large text, so 7:1 in both modes, and Lc 70 (the APCA minimum
-// for 21px at 400). Written as nk-flexoki-h3-iris-1…6.
-// Large text, h1 (32.3px) and h2 (25.5px): 4.5:1 in both modes since 2026-12-19 (see CHROME_RATIO).
-const HEAD_IRIS = { hues: IRIS_HUES, c: { light: 0.16, dark: 0.12 }, ratio: { light: 4.5, dark: 4.5 } };
-const HEAD_SETS = [["head", 60, HEAD_IRIS.ratio], ["h3", 70, 7]];
-// Rays of light across the h1 to h3 headings (request of the user, 2026-12-12: like the frame, the
-// light fixed to the window and the metal moving under it). Opaque, so a ray holds the thresholds of
-// the strictest heading (h3: 7:1, Lc 70) and the text under it stays readable: near white in dark
-// mode. None in light mode (choice of the user, 2026-12-12): at 7:1 on the paper a ray cannot be
-// lighter than the titanium, already at the threshold; a gold one, seen only by its hue, was lost on
-// the yellow and brown bands. Written as nk-flexoki-head-ray (transparent in light mode).
-const HEAD_RAY = { light: "transparent", dark: "#FFFDF5" };
+// The h3 headings had the same titanium from 2026-12-12 to 2026-12-19, in their own set at 7:1 and
+// Lc 70 (not large text); since then plain text colour in the serif (request of the user: their
+// thresholds kept the rays out of light mode).
+// Large text, h1 (32.3px) and h2 (25.5px): 4.5:1 and Lc 60 in both modes since 2026-12-19 (see
+// CHROME_RATIO). In light mode the bands stay at 7:1, the step down to 4.5:1 goes to the rays (below).
+const HEAD_IRIS = { hues: IRIS_HUES, c: { light: 0.16, dark: 0.12 }, ratio: { light: 7, dark: 4.5 } };
+// Rays of light across the h1 and h2 headings (request of the user, 2026-12-12: like the frame, the
+// light fixed to the window and the metal moving under it). A ray shows a lit titanium, the same
+// bands lighter (styles/metal.tid: lighten of the titanium and of the lit titanium behind a mask of
+// rays): in dark mode the bands half mixed with near white (#FFFDF5 at half opacity, as the rays
+// before); in light mode the bands at 4.5:1, brighter and more vivid than the titanium at 7:1 (since
+// 2026-12-19: no ray in light mode before, the thresholds of h3, 7:1, left no room above the
+// titanium; a grey ray at 4.5:1, tried the same day, only dulled the colours). What a ray shows, the
+// lighter of the two per channel, is checked at 4.5:1 and Lc 60. Written as nk-flexoki-head-lit-1…6.
+const HEAD_LIT = { light: { ratio: 4.5 }, dark: { white: "#FFFDF5", a: 0.5 } };
 
 // ---------- Keys read by the theme ----------
 // "role" → <<colour nk-flexoki-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
@@ -519,8 +523,8 @@ function build(mode) {
 	// Backgrounds seen under a heading: the tiddler, its mix with the page, the glazed paper
 	const mixed = over({ ...parse(hex("bg")), a: TIDDLER_OPACITY }, parse(hex("bg-2")));
 	const bgs = [parse(hex("bg")), mixed, over({ r: 255, g: 255, b: 255, a: GLOSS[mode] }, mixed)];
-	const chromeLines = CHROME_SETS.flatMap(([set, lc]) => {
-		const t = chrome(mode, bgs, lc);
+	const chromeLines = CHROME_SETS.flatMap(([set, lc, target]) => {
+		const t = chrome(mode, bgs, lc, target);
 		const painted = Object.values(t).filter((x) => x !== "transparent");
 		const lcs = painted.map((x) => Math.abs(apca(parse(x), bgs[0])));
 		const low = Math.min(...painted.map((x) => ratio(parse(x), bgs[0])));
@@ -539,22 +543,20 @@ function build(mode) {
 	const frameLines = [...frameIris.map((x, i) => `nk-flexoki-frame-iris-${i + 1}: ${x}`),
 		`nk-flexoki-frame-flash: ${FRAME.glint}`, `nk-flexoki-frame-glint: ${FRAME.glint}`];
 	// Titanium of the headings, on the backgrounds of the headings
-	const headLines = HEAD_SETS.flatMap(([set, lc, headRatio]) => {
-		const t = iris(mode, bgs, { ...HEAD_IRIS, ratio: headRatio, lc });
-		const all = t.bands;
-		const lcs = all.flatMap((x) => bgs.map((b) => Math.abs(apca(parse(x), b))));
-		const low = Math.min(...all.flatMap((x) => bgs.map((b) => ratio(parse(x), b))));
-		console.log(`${mode} titanium of the ${set === "head" ? "h1 and h2" : set} headings: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
-		return t.bands.map((x, i) => `nk-flexoki-${set}-iris-${i + 1}: ${x}`);
-	});
-	const headRay = typeof HEAD_RAY[mode] === "string" ? HEAD_RAY[mode] : iris(mode, bgs, HEAD_RAY[mode]).bands[0];
-	if (headRay === "transparent") console.log(`${mode} rays of the headings: none`);
-	else {
-		const rayLc = Math.min(...bgs.map((b) => Math.abs(apca(parse(headRay), b))));
-		const rayLow = Math.min(...bgs.map((b) => ratio(parse(headRay), b)));
-		console.log(`${mode} rays of the headings: ${headRay}, Lc ${Math.round(rayLc)}, ${rayLow.toFixed(2)}:1 at least`);
+	const head = iris(mode, bgs, { ...HEAD_IRIS, lc: 60 }).bands;
+	const litSpec = HEAD_LIT[mode];
+	const lit = litSpec.white
+		? head.map((x) => toHex(over({ ...parse(litSpec.white), a: litSpec.a }, parse(x))))
+		: iris(mode, bgs, { ...HEAD_IRIS, ratio: litSpec.ratio, lc: 60 }).bands;
+	// what a ray shows: the lighter of the titanium and of the lit titanium, per channel (lighten)
+	const seen = lit.map((x, i) => { const a = parse(x), b = parse(head[i]); return toHex({ r: Math.max(a.r, b.r), g: Math.max(a.g, b.g), b: Math.max(a.b, b.b) }); });
+	for (const [what, set] of [["titanium", head], ["rays", seen]]) {
+		const lcs = set.flatMap((x) => bgs.map((b) => Math.abs(apca(parse(x), b))));
+		const low = Math.min(...set.flatMap((x) => bgs.map((b) => ratio(parse(x), b))));
+		if (low < 4.5 || Math.min(...lcs) < 60) throw new Error(`${mode}: ${what} of the headings under the thresholds`);
+		console.log(`${mode} ${what} of the h1 and h2 headings: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
 	}
-	headLines.push(`nk-flexoki-head-ray: ${headRay}`);
+	const headLines = [...head.map((x, i) => `nk-flexoki-head-iris-${i + 1}: ${x}`), ...lit.map((x, i) => `nk-flexoki-head-lit-${i + 1}: ${x}`)];
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
 	const ir = iris(mode, irisBgs, IRIS[mode]);
