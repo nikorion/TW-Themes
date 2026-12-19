@@ -341,6 +341,25 @@ html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
 	box-shadow: inset 3px 0 0 var(--tpc-primary), -3px 0 6px -2px var(--tpc-nk-flexoki-glow, transparent);
 }
+/* The line under a row of tabs (request of the user, 2026-12-19): on the bottom edge of the tabs,
+   drawn over the inactive ones, which it cuts, and hidden by the selected one, which opens into its
+   content like a real tab. Vanilla lets the tabs overlap the line by 2px, so they stood 1px below it.
+   Here they overlap it by its width (1px), the line stands over them, the selected tab over it. */
+html .tc-tab-buttons:not(.tc-vertical) {
+	margin-bottom: -1px;
+}
+html .tc-tab-divider:not(.tc-vertical) {
+	position: relative;
+	z-index: 1;
+}
+html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	position: relative;
+	z-index: 2;
+}
+/* the link icon of link-to-tabs, which sits in its tab, stays over it */
+html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab {
+	z-index: 3;
+}
 html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
 	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
 	color: var(--tpc-foreground);
@@ -383,21 +402,25 @@ html .tc-tab-buttons > .wltc-link-to-tab > a {
 	color: var(--tpc-tab-foreground);
 	transition: background-color 0.15s ease-out;
 }
-html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab > a {
-	color: var(--tpc-tab-foreground-selected);
+/* The selected tab that leads to its source tiddler: its label and its icon in the colour of the
+   links of the text (variant A of the board, request of the user, 2026-12-19), which says that the
+   tab holds a link; the colour of a link on the paper, at least 7:1. */
+html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab > a,
+html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a) {
+	color: var(--tpc-tiddler-link-foreground);
 }
 /* Hover: the icon and the label make one link (request of the user, 2026-12-19; a light square
    under the icon alone stood out of the tab): the whole tab takes the hover surface of a tab and
    its label is underlined, like a link of the text. The square of the icon stays transparent. */
 html .tc-tab-buttons > button:has(+ .wltc-link-to-tab > a:hover) {
 	background-color: color-mix(in oklab, var(--tpc-tab-background-selected), var(--tpc-foreground) 8%);
-	color: var(--tpc-foreground);
+	color: var(--tpc-tiddler-link-foreground);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	transition-duration: 0.2s;
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:hover {
-	color: var(--tpc-foreground);
+	color: var(--tpc-tiddler-link-foreground);
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:focus-visible {
 	outline: 2px solid var(--tpc-primary);
