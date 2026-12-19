@@ -40,32 +40,13 @@ type: text/css
    (nk-flexoki-head-iris-<n>); h3, not large text, 7:1 in both modes, Lc 70 (nk-flexoki-h3-iris-<n>).
    With another palette they fall back to currentColor (plain headings, no rays).
 
-   Chrome on the tiddler titles (choice of the user, 2026-12-12, after titanium and then the colour of
-   the text for a few hours the same day; chosen on 2026-12-11 from the board
-   C:\transit\TW-Themes\titres-metal.html): a sharp horizon, cool sky above and warm ground below, in
-   bands repeating every 120 px and fixed to the window, so that they slide over the title as the
-   story scrolls. Stronger on 2026-12-19 (request of the user, within the thresholds): the sky
-   brightens down to the horizon, a hard edge (two stops at 56 px) drops to the darkest tone, the
-   ground warms up below, then a highlight; in Gecko, where nothing is fixed, the bands start at the
-   top of the title and --nk-chrome-shift brings the horizon up into the letters (at 60 px it fell
-   below a 51 px title: never seen there). And a bright band (nk-flexoki-chrome-title-flash) swept across the title as it moves
-   up the window (choice of the user, 2026-12-12, after a few hours without it): a view timeline, no
-   JS, the band crossing between 14.3% and 85.7% of the range, as on the board; a tenth of the 300%
-   background wide at full strength, a third of the title (4% until the user asked for it less
-   discreet, 2026-12-12: its colour is already at the thresholds, only its width could grow). The range is the top
-   of the window only (request of the user, 2026-12-12): from the top of the title 2em below the top of
-   the window (about 80 px) to the title gone above it. Over the whole crossing of the window, the title
-   of the first tiddler, near the top at rest, sat at 85% and the band had already left it: never seen.
-   No light at rest, like the site title: the band waits off to the left until the title nears the
-   top, then crosses it in about 90 px of scroll. Still, across the middle of the title, with
-   less motion or without view timelines. The title bar of Vanilla has overflow: hidden, which makes
-   it a scroll container: the view timeline took it as its scroller and never moved (seen 2026-12-12,
-   band still at 44% whatever the height of the title). Here it clips instead (overflow: clip, the same
-   clipping without a scroll container), so the timeline follows the window. Tones nk-flexoki-chrome-title-<tone>, generated and checked by
-   scripts/flexoki-palettes.mjs: 4.5:1 in both modes (large text; 7:1 in light mode until 2026-12-19), Lc 45; with another palette
-   they fall back to currentColor (a plain title, tiddler-title-foreground) and the band to
-   transparent. The chrome of h1 and h2,
-   set aside on 2026-12-12, is kept in --nk-metal-chrome below, not applied (tones
+   Chrome on the tiddler titles, their icon and the buttons of the title bar, still: a bright top
+   edge, a cool sky deepening then clearing down to a hard horizon at mid-letter, the warm ground
+   below with a glint of reflected light (request of the user, 2026-12-19; it was swept by a band
+   and slid with the scroll before). Stops around --nk-chrome-horizon, one period per line of a title
+   (1lh). Tones nk-flexoki-chrome-title-<tone>, generated and checked by scripts/flexoki-palettes.mjs:
+   4.5:1 in both modes (large text), Lc 45; with another palette they fall back to currentColor (a
+   plain title). h1 and h2 define --nk-metal-chrome too but do not apply it (tones
    nk-flexoki-chrome-<tone>, still generated and checked).
 
    The same titanium on the site title (choice of the user, 2026-12-11, replacing the magenta of
@@ -187,7 +168,6 @@ type: text/css
 			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, currentColor);
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, currentColor);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, currentColor);
-			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-title-flash, transparent);
 		}
 		/* The title of the draft in edit mode: the chrome in its own tones, at the thresholds of body
 		   text (16px), and its buttons in the same tones */
@@ -198,42 +178,28 @@ type: text/css
 			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-small-sky, currentColor);
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-small-lo, currentColor);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-small-ground, currentColor);
-			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-small-flash, transparent);
 		}
 		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title),
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
 			--nk-metal-chrome: repeating-linear-gradient(180deg,
-				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 0px),
-				var(--nk-chrome-sky) calc(var(--nk-chrome-shift, 0px) + 56px),
-				var(--nk-chrome-lo) calc(var(--nk-chrome-shift, 0px) + 56px),
-				var(--nk-chrome-ground) calc(var(--nk-chrome-shift, 0px) + 94px),
-				var(--nk-chrome-hi) calc(var(--nk-chrome-shift, 0px) + 108px),
-				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 120px));
+				var(--nk-chrome-mid) calc(var(--nk-chrome-horizon, 0.75em) - 0.75em),
+				var(--nk-chrome-sky) calc(var(--nk-chrome-horizon, 0.75em) - 0.42em),
+				var(--nk-chrome-hi) calc(var(--nk-chrome-horizon, 0.75em) - 0.31em),
+				var(--nk-chrome-mid) calc(var(--nk-chrome-horizon, 0.75em) - 0.23em),
+				var(--nk-chrome-sky) calc(var(--nk-chrome-horizon, 0.75em) - 0.05em),
+				var(--nk-chrome-hi) var(--nk-chrome-horizon, 0.75em),
+				var(--nk-chrome-lo) var(--nk-chrome-horizon, 0.75em),
+				var(--nk-chrome-ground) calc(var(--nk-chrome-horizon, 0.75em) + 0.2em),
+				var(--nk-chrome-hi) calc(var(--nk-chrome-horizon, 0.75em) + 0.28em),
+				var(--nk-chrome-ground) calc(var(--nk-chrome-horizon, 0.75em) + 0.34em),
+				var(--nk-chrome-mid) calc(var(--nk-chrome-horizon, 0.75em) - 0.75em + 1lh));
 		}
 		/* Tiddler title, and the title of the draft in edit mode (request of the user, 2026-12-19, at the
 		   size of the text: the chrome of its buttons matches it): a swept band over the chrome (h1 and h2
 		   leave the chrome aside). The box of the draft title has overflow: hidden in Vanilla, which made
 		   it the scroller of the view timelines: clipped below, as the title bar. */
 		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
-			background-image:
-				linear-gradient(105deg, transparent 30%, var(--nk-chrome-flash) 47%, var(--nk-chrome-flash) 53%, transparent 70%),
-				var(--nk-metal-chrome);
-			background-size: 300% 100%, auto;
-			background-repeat: no-repeat, repeat;
-			background-attachment: scroll, scroll;
-			background-position: 50% 0, 0 0;
-		}
-		@supports (animation-timeline: view()) {
-			@media (prefers-reduced-motion: no-preference) {
-				html body.tc-body .tc-tiddler-frame :is(.tc-titlebar, .tc-tiddler-edit-title) {
-					overflow: clip;
-				}
-				html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
-					animation: nk-flexoki-metal-sweep linear both;
-					animation-timeline: view();
-					animation-range: exit -2em exit 100%;
-				}
-			}
+			background-image: var(--nk-metal-chrome);
 		}
 		/* Buttons of the title bar, in view mode and in edit mode (request of the user, 2026-12-19; the
 		   buttons of an edit frame sit in a reveal each, the items of a menu deeper: left out): the
@@ -241,7 +207,7 @@ type: text/css
 		   An icon is not text, so no clipped background: the icon is inked in black (light mode) or
 		   white (dark mode), and a layer of chrome over the button is blended with lighten (darken):
 		   the paper and the hover surface, lighter (darker) than every tone, stay as they are, the
-		   ink takes the tone. The same bands, fixed to the window, the same swept band. With another
+		   ink takes the tone. The same bands, still. With another
 		   palette the keys do not exist: the layer is transparent, the icon keeps its colour. */
 		html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button) {
 			position: relative;
@@ -258,36 +224,25 @@ type: text/css
 			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, transparent);
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, transparent);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, transparent);
-			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-title-flash, transparent);
 			--nk-metal-chrome: repeating-linear-gradient(180deg,
-				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 0px),
-				var(--nk-chrome-sky) calc(var(--nk-chrome-shift, 0px) + 56px),
-				var(--nk-chrome-lo) calc(var(--nk-chrome-shift, 0px) + 56px),
-				var(--nk-chrome-ground) calc(var(--nk-chrome-shift, 0px) + 94px),
-				var(--nk-chrome-hi) calc(var(--nk-chrome-shift, 0px) + 108px),
-				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 120px));
+				var(--nk-chrome-mid) calc(50% - 0.75em),
+				var(--nk-chrome-sky) calc(50% - 0.42em),
+				var(--nk-chrome-hi) calc(50% - 0.31em),
+				var(--nk-chrome-mid) calc(50% - 0.23em),
+				var(--nk-chrome-sky) calc(50% - 0.05em),
+				var(--nk-chrome-hi) 50%,
+				var(--nk-chrome-lo) 50%,
+				var(--nk-chrome-ground) calc(50% + 0.2em),
+				var(--nk-chrome-hi) calc(50% + 0.28em),
+				var(--nk-chrome-ground) calc(50% + 0.34em),
+				var(--nk-chrome-mid) calc(50% - 0.75em + 3em));
 			content: "";
 			position: absolute;
 			inset: 0;
 			border-radius: inherit;
 			pointer-events: none;
-			background-image:
-				linear-gradient(105deg, transparent 30%, var(--nk-chrome-flash) 47%, var(--nk-chrome-flash) 53%, transparent 70%),
-				var(--nk-metal-chrome);
-			background-size: 300% 100%, auto;
-			background-repeat: no-repeat, repeat;
-			background-attachment: scroll, scroll;
-			background-position: 50% 0, 0 0;
+			background-image: var(--nk-metal-chrome);
 			mix-blend-mode: var(--tpc-nk-flexoki-chrome-blend, normal);
-		}
-		@supports (animation-timeline: view()) {
-			@media (prefers-reduced-motion: no-preference) {
-				html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button)::after {
-					animation: nk-flexoki-metal-sweep linear both;
-					animation-timeline: view();
-					animation-range: exit -2em exit 100%;
-				}
-			}
 		}
 		/* The icon before the title of a tiddler (the cog of $:/ControlPanel; request of the user,
 		   2026-12-19): the same chrome as the buttons, inked and seen through the same layer. Only an
@@ -307,56 +262,31 @@ type: text/css
 			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, transparent);
 			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, transparent);
 			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, transparent);
-			--nk-chrome-flash: var(--tpc-nk-flexoki-chrome-title-flash, transparent);
 			--nk-metal-chrome: repeating-linear-gradient(180deg,
-				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 0px),
-				var(--nk-chrome-sky) calc(var(--nk-chrome-shift, 0px) + 56px),
-				var(--nk-chrome-lo) calc(var(--nk-chrome-shift, 0px) + 56px),
-				var(--nk-chrome-ground) calc(var(--nk-chrome-shift, 0px) + 94px),
-				var(--nk-chrome-hi) calc(var(--nk-chrome-shift, 0px) + 108px),
-				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 120px));
+				var(--nk-chrome-mid) calc(50% - 0.75em),
+				var(--nk-chrome-sky) calc(50% - 0.42em),
+				var(--nk-chrome-hi) calc(50% - 0.31em),
+				var(--nk-chrome-mid) calc(50% - 0.23em),
+				var(--nk-chrome-sky) calc(50% - 0.05em),
+				var(--nk-chrome-hi) 50%,
+				var(--nk-chrome-lo) 50%,
+				var(--nk-chrome-ground) calc(50% + 0.2em),
+				var(--nk-chrome-hi) calc(50% + 0.28em),
+				var(--nk-chrome-ground) calc(50% + 0.34em),
+				var(--nk-chrome-mid) calc(50% - 0.75em + 3em));
 			content: "";
 			position: absolute;
 			inset: 0;
 			pointer-events: none;
-			background-image:
-				linear-gradient(105deg, transparent 30%, var(--nk-chrome-flash) 47%, var(--nk-chrome-flash) 53%, transparent 70%),
-				var(--nk-metal-chrome);
-			background-size: 300% 100%, auto;
-			background-repeat: no-repeat, repeat;
-			background-attachment: scroll, scroll;
-			background-position: 50% 0, 0 0;
+			background-image: var(--nk-metal-chrome);
 			mix-blend-mode: var(--tpc-nk-flexoki-chrome-blend, normal);
-		}
-		@supports (animation-timeline: view()) {
-			@media (prefers-reduced-motion: no-preference) {
-				html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon:has(> svg)::after {
-					animation: nk-flexoki-metal-sweep linear both;
-					animation-timeline: view();
-					animation-range: exit -2em exit 100%;
-				}
-			}
-		}
-		/* The chrome is held on its title and its buttons, not fixed to the window: fixed, its bands of
-		   120px crossed the letters at each notch of the wheel, dark then light (request of the user,
-		   2026-12-19: discreet). The bands start at the top of the box: --nk-chrome-shift moves the
-		   horizon up into the letters. Title, and the title of the draft. */
-		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
-			--nk-chrome-shift: calc(0.75em - 56px);
-		}
-		/* the buttons, aligned on the top of the title (37.6px): the same horizon, through the icons */
-		html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button)::after {
-			--nk-chrome-shift: -28px;
-		}
-		/* the icon, in the line of the title: the horizon of the title */
-		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon:has(> svg)::after {
-			--nk-chrome-shift: calc(0.5em - 56px);
 		}
 		/* Gecko: nothing fixed in clipped text */
 		@supports (-moz-appearance: none) {
 			html body.tc-body .tc-site-title {
 				background-attachment: scroll, scroll;
 			}
+		}
 		}
 	}
 }

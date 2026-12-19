@@ -286,7 +286,7 @@ const CHROME = { h: 250, c: 0.015, sc: 0.06, th: 60, tc: 0.08, fh: 75 }; // OKLC
 // prettier and more visible). In light mode it opens the range of the chrome: from the same dark
 // horizon (0.2) up to a lighter highlight, and room for a swept band.
 const CHROME_RATIO = { light: 4.5, dark: 4.5 };
-const CHROME_SPREAD = 0.5;
+const CHROME_SPREAD = 0.7;
 // The title of the draft in edit mode (request of the user, 2026-12-19: the chrome on it, so that
 // its buttons do not stand apart from it): 16px, body text, so 7:1 and Lc 75 in both modes.
 const CHROME_SETS = [["", 60], ["title-", 45], ["small-", 75, 7]];
@@ -313,9 +313,6 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		lo: col(lo, CHROME.c, CHROME.th), // the horizon, the darkest tone
 		ground: col(at(0.6), CHROME.tc, CHROME.th), // the warm ground below
 		hi: col(hi, CHROME.c * 0.5), // the highlight before the next sky
-		// the swept band: a warm tone just above the highlight (near white in dark mode until
-		// 2026-12-19, too strong a flash)
-		flash: col(light ? hi + 0.02 : hi + 0.03, 0.02, CHROME.fh),
 	};
 }
 
