@@ -1,0 +1,47 @@
+created: 20261219235000000
+creator: nikorion
+modified: 20261219235000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flexoki-apca/styles/without-effects
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+/* The plain look, for each effect left off (request of the user, 2026-12-19: off by default).
+   Selectors start with html:root: the sheets they override sort around this one. */
+/* Title and buttons of a tiddler in the colour of the text (the title already is) */
+<%if [{$:/config/nikorion/flexoki-apca/effects/chrome}!match[yes]] %>
+html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button svg,
+html:root body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon > svg {
+	fill: var(--tpc-foreground);
+}
+<%endif%>
+/* Title of the wiki in the accent colour of the palette */
+<%if [{$:/config/nikorion/flexoki-apca/effects/site-title}!match[yes]] %>
+html:root body.tc-body .tc-site-title {
+	color: var(--tpc-primary);
+}
+<%endif%>
+/* A thin border around the tiddlers, that of the tabs */
+<%if [{$:/config/nikorion/flexoki-apca/effects/frame}!match[yes]] %>
+html:root body.tc-body .tc-tiddler-frame {
+	border: 1px solid var(--tpc-tab-border);
+	border-radius: var(--nk-radius-xl);
+}
+html:root body.tc-body .tc-tiddler-frame::before {
+	border-radius: calc(var(--nk-radius-xl) - 1px);
+}
+<%endif%>
+/* No glazed paper: tiddlers, tabs and table headings all read this variable */
+<%if [{$:/config/nikorion/flexoki-apca/effects/gloss}!match[yes]] %>
+html:root {
+	--nk-tiddler-gloss: none;
+}
+<%endif%>
+/* No sparkles */
+<%if [{$:/config/nikorion/flexoki-apca/effects/sparkles}!match[yes]] %>
+html:root body.tc-body .tc-tiddler-frame::before {
+	content: none;
+}
+<%endif%>

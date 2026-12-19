@@ -2,4 +2,10 @@ title: $:/themes/nikorion/flexoki-apca/language/en-GB/
 type: text/vnd.tiddlywiki
 
 Configs/Caption: Flexoki-APCA
-Settings/ComingSoon: Coming soon.
+Effects/Intro: Visual effects, all off by default.
+Effects/Chrome: Chrome titles and buttons of the tiddlers
+Effects/Headings: Animated iridescent level 1 and 2 headings
+Effects/SiteTitle: Rainbow title of the wiki
+Effects/Frame: Metal frame around the tiddlers
+Effects/Gloss: Glazed paper reflection
+Effects/Sparkles: Holographic sparkles

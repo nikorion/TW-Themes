@@ -3,4 +3,13 @@ tags: $:/tags/ControlPanel/SettingsTab
 caption: <<flexoki-apca-lingo Configs/Caption>>
 type: text/vnd.tiddlywiki
 
-<<flexoki-apca-lingo Settings/ComingSoon>>
+<<flexoki-apca-lingo Effects/Intro>>
+
+<ul style="list-style: none; padding: 0;">
+<li><$checkbox tiddler="$:/config/nikorion/flexoki-apca/effects/chrome" field="text" checked="yes" unchecked="no" default="no"> <<flexoki-apca-lingo Effects/Chrome>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/flexoki-apca/effects/headings" field="text" checked="yes" unchecked="no" default="no"> <<flexoki-apca-lingo Effects/Headings>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/flexoki-apca/effects/site-title" field="text" checked="yes" unchecked="no" default="no"> <<flexoki-apca-lingo Effects/SiteTitle>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/flexoki-apca/effects/frame" field="text" checked="yes" unchecked="no" default="no"> <<flexoki-apca-lingo Effects/Frame>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/flexoki-apca/effects/gloss" field="text" checked="yes" unchecked="no" default="no"> <<flexoki-apca-lingo Effects/Gloss>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/flexoki-apca/effects/sparkles" field="text" checked="yes" unchecked="no" default="no"> <<flexoki-apca-lingo Effects/Sparkles>></$checkbox></li>
+</ul>

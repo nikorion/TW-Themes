@@ -47,6 +47,7 @@ type: text/vnd.tiddlywiki
    sides of the ridge, the rays of light (fixed to the window), the bands of titanium.
    Selectors start with html:root: styles/tiddlers sorts after this sheet and would win at equal
    specificity. */
+<%if [{$:/config/nikorion/flexoki-apca/effects/frame}match[yes]] %>
 <%if [{$:/palette}indexes[]match[nk-flexoki-frame-iris-1]] %>
 @media not (forced-colors: active) {
 	html:root body.tc-body .tc-tiddler-frame {
@@ -118,4 +119,5 @@ type: text/vnd.tiddlywiki
 		}
 	}
 }
+<%endif%>
 <%endif%>
