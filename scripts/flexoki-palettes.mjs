@@ -115,6 +115,9 @@ const OKLCH = new Set(["site-title", "tx-2", "tx-edit", "tx-term"]);
 const ACCENT_TEXT = new Set(["link", "link-ext", "link-visited",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 const ACCENT_TEXT_L = { light: 0.42, dark: 0.87 };
+// Internal links in dark mode (choice of the user, 2026-12-20): at 0.87 and the hue of Flexoki cyan
+// they drifted from the colour of light mode; greener, and the lowest lightness that still passes
+const LINK_DARK = { hue: 172 };
 const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
@@ -519,8 +522,11 @@ function build(mode) {
 			continue;
 		}
 		if (ACCENT_TEXT.has(name)) {
-			const [, C0, h] = toOklch(FLEXOKI[hue][steps[i]]);
-			const L = ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
+			const [, C0, h0] = toOklch(FLEXOKI[hue][steps[i]]);
+			const own = dark && name === "link";
+			const h = own ? rad(LINK_DARK.hue) : h0;
+			let L = ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
+			if (own) while (passes(inGamut(L - 0.002, C0, h))) c = inGamut(L -= 0.002, C0, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} (${hue} at OKLCH lightness ${L}) no longer passes its thresholds`);
 			const step = `l${Math.round(L * 100)}`;
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
