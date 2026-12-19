@@ -539,11 +539,19 @@ function build(mode) {
 	// an ink, black or white, blended with lighten or darken; their tones are checked by pnpm palettes
 	// on the hover surface too (3:1, WCAG 1.4.11).
 	chromeLines.push(`nk-flexoki-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`, `nk-flexoki-chrome-blend: ${dark ? "darken" : "lighten"}`);
-	// A faint glow outside the bar of an active element (selected tab, pressed button), requested
-	// by the user on 2026-12-19: in dark mode a light, primary at 35%; in light mode a light cannot
-	// show on the paper, so a soft neutral shadow (black 300 at 25%, variant E of the comparison,
-	// chosen by the user), which lifts the element instead.
-	chromeLines.push(`nk-flexoki-glow: ${dark ? hex("link") + "59" : "#100F0F40"}`);
+	// An active element stands out (requests of the user, 2026-12-19): in dark mode a faint glow,
+	// primary at 35% (nk-flexoki-glow); in light mode a light cannot show on the paper, so it is
+	// lifted by soft shadows, black at 14% (nk-flexoki-lift, variant 1 of the board).
+	chromeLines.push(`nk-flexoki-glow: ${dark ? hex("link") + "59" : "transparent"}`);
+	// The selected tab (styles/controls): in dark mode the glow above its bar; in light mode it is
+	// lifted instead (variant 1 of the board, choice of the user, 2026-12-19): a fine edge and a wide
+	// soft shadow, black at 14%, and no grey border of its own, which made it look like an inactive
+	// tab under a shadow.
+	chromeLines.push(
+		`nk-flexoki-tab-glow: ${dark ? hex("link") + "59" : "transparent"}`,
+		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
+		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
+	);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
 	const frameIris = iris(mode, frameBgs, FRAME_IRIS).bands;

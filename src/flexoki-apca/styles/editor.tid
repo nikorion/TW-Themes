@@ -47,8 +47,8 @@ html .tc-editor-toolbar button.tc-selected:hover {
 	background-color: var(--tpc-primary);
 	color: var(--tpc-background);
 	fill: var(--tpc-background);
-	/* faint glow in dark mode only (nk-flexoki-glow) */
-	box-shadow: 0 0 6px var(--tpc-nk-flexoki-glow, transparent);
+	/* glow in dark mode, lifted in light mode (nk-flexoki-glow, nk-flexoki-lift) */
+	box-shadow: 0 0 6px var(--tpc-nk-flexoki-glow, transparent), 0 1px 2px var(--tpc-nk-flexoki-lift, transparent), 0 3px 10px var(--tpc-nk-flexoki-lift, transparent);
 }
 
 /* Text editor of the core (without CodeMirror). The framed engine copies the computed styles of a

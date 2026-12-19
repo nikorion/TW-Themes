@@ -52,7 +52,7 @@ type: text/css
 
 .nk-palette-card-chosen {
 	border-color: var(--tpc-primary);
-	box-shadow: 0 0 0 1px var(--tpc-primary), 0 0 6px 1px var(--tpc-nk-flexoki-glow, transparent);
+	box-shadow: 0 0 0 1px var(--tpc-primary), 0 0 6px 1px var(--tpc-nk-flexoki-glow, transparent), 0 1px 2px var(--tpc-nk-flexoki-lift, transparent), 0 3px 10px var(--tpc-nk-flexoki-lift, transparent);
 }
 
 html body.tc-body .nk-palette-card a.tc-tiddlylink {
