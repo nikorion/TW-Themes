@@ -251,6 +251,64 @@ html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
 html .tc-tab-buttons > button:focus-visible {
 	border-radius: var(--nk-radius-m);
 }
+/* Link icon of the wikilabs/link-to-tabs plugin (a <span> after each tab, shown after the
+   selected one by default; inert without the plugin). The plugin lifts it by 1em over the
+   corner of the tab, in a 15px target at 70% opacity: here it sits in the row, after its tab,
+   as a 44px icon button (WCAG 2.5.5), at full opacity for 3:1 (WCAG 1.4.11). Its display is
+   left to the plugin, which shows or hides it from its settings. In a vertical list it sits in
+   the bottom end corner of its tab. */
+html .tc-tab-buttons > .wltc-link-to-tab {
+	position: static;
+	margin: 0;
+	font-size: 1rem;
+	opacity: 1;
+	vertical-align: top;
+}
+html .tc-tab-buttons > .wltc-link-to-tab > a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 44px;
+	block-size: 44px;
+	padding: 0;
+	border-radius: var(--nk-radius-m);
+	color: var(--tpc-tiddler-controls-foreground);
+	transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+html .tc-tab-buttons > .wltc-link-to-tab > a:hover {
+	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
+	color: var(--tpc-foreground);
+	transition-duration: 0.2s;
+}
+html .tc-tab-buttons > .wltc-link-to-tab > a:focus-visible {
+	outline: 2px solid var(--tpc-primary);
+	outline-offset: -2px;
+}
+html .tc-tab-buttons > .wltc-link-to-tab svg {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	fill: currentColor;
+	color: inherit;
+}
+html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab {
+	position: relative;
+	float: right;
+	block-size: 0;
+	/* the height of the tab less its bottom margin of -1px in Vanilla */
+	inset-block-start: -43px;
+	inset-inline-start: 0;
+}
+/* Room under the label of the tab that shows the icon (the selected one, or every tab when the
+   plugin is set to show them all), not beside it: the column of vertical tabs is narrow. */
+<%if [{$:/plugins/wikilabs/link-to-tabs/config!!show-all-links}match[none]] %>
+html .tc-tab-buttons.tc-vertical > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
+	padding-block-end: 44px;
+}
+<%else%>
+html .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab) {
+	padding-block-end: 44px;
+}
+<%endif%>
 /* The tabs of the "More" sidebar tab have a border in a fixed grey (#ccc) in Vanilla. */
 html .tc-more-sidebar > .tc-tab-set > .tc-tab-buttons > button {
 	border-inline-end-color: var(--tpc-tab-border);
