@@ -630,29 +630,74 @@ html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab {
 	/* the height of the tab less its bottom margin of -1px in Vanilla */
 	margin-block-start: -43px;
 }
-/* Room for the icon, at the end of the label. In a tiddler or a modal every tab shows it, selected
+/* Room for the pencil, at the end of the label (the chain of a link to read is not drawn, below). In a tiddler or a modal every tab shows it, selected
    or not (request of the user, 2026-12-19: a tab that widened when selected made the row move under
    the pointer). The tab loses the gap after it, which goes after the icon. */
 html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons > .wltc-link-to-tab {
 	display: inline-block;
 }
-html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab) {
+html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
 	/* less room before the label, so that the six tabs of the control panel hold in a row */
 	/* the icon target covers the last 4px of the padding box of the label */
 	padding-inline: 0.4em 40px;
 	margin-inline-end: 0;
 }
-html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab) {
+html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
 	padding-inline-end: 44px;
 }
 /* In the sidebar, four tabs with four icons do not hold in a row: no room made, and no icon there
-   (below). Other tabs outside a tiddler: room in the selected one, as the plugin shows it. */
-html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
+   (a chain is never drawn). Other tabs outside a tiddler: room in the selected one, as the plugin shows it. */
+html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
 	padding-inline-end: 44px;
 	margin-inline-end: 0;
 }
-html .tc-sidebar-scrollable .tc-tab-buttons.tc-vertical > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
+html .tc-sidebar-scrollable .tc-tab-buttons.tc-vertical > button.tc-tab-selected:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
 	padding-inline-end: 44px;
+}
+/* Only the pencil is drawn: a tab whose link opens the editor. A link to read shows no icon
+   (request of the user, 2026-12-20): on the selected tab the link itself covers the tab, so that its
+   label stays the link, in rows and in vertical lists; on the other tabs there is nothing to show.
+   The plugin draws its icons without a class of its own, the class of the image tells them apart.
+   Without anchor positioning the icon stays, else the link would be lost. */
+@supports (anchor-name: --a) {
+	html .tc-tab-buttons > button:not(.tc-tab-selected) + .wltc-link-to-tab:not(:has(svg.tc-image-edit-button)) {
+		display: none;
+	}
+	/* not the :not(:has()) of the rules below: :has() cannot be nested, the rule would be dropped */
+	html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a > svg:not(.tc-image-edit-button)) {
+		anchor-name: --nk-linked-tab;
+	}
+	html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab:not(:has(svg.tc-image-edit-button)) {
+		display: contents;
+	}
+	html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab:not(:has(svg.tc-image-edit-button)) > a {
+		position: absolute;
+		position-anchor: --nk-linked-tab;
+		top: anchor(top);
+		right: anchor(right);
+		bottom: anchor(bottom);
+		left: anchor(left);
+		z-index: 3;
+		inline-size: auto;
+		block-size: auto;
+	}
+	html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab:not(:has(svg.tc-image-edit-button)) > a::before {
+		content: none;
+	}
+	html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab:not(:has(svg.tc-image-edit-button)) svg {
+		display: none;
+	}
+}
+/* Without anchor positioning every icon is drawn: room for it in the tabs of a tiddler. */
+@supports not (anchor-name: --a) {
+	html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab) {
+		padding-inline: 0.4em 40px;
+		margin-inline-end: 0;
+	}
+	html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab),
+	html .tc-sidebar-scrollable .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
+		padding-inline-end: 44px;
+	}
 }
 /* The tabs of the "More" sidebar tab have a border in a fixed grey (#ccc) in Vanilla. */
 html .tc-more-sidebar > .tc-tab-set > .tc-tab-buttons > button {
@@ -885,30 +930,5 @@ html pre code {
 	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle:focus-visible,
 	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"])) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
 		clip-path: inset(-16px 4px -16px -16px);
-	}
-}
-
-/* In the sidebar, the selected tab that leads to a system tiddler shows no icon, so that its row
-   holds (request of the user, 2026-12-19): its label, in the colour of links, stays the link. Only
-   where the link is stretched over the tab (anchor positioning): elsewhere the icon is the only
-   target. The outline of the keyboard focus goes to the stretched box. */
-@supports (anchor-name: --a) {
-	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a[href^="#%24%3A%2F"]) {
-		padding-inline-end: 0.55em;
-	}
-	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a[href^="#%24%3A%2F"]) {
-		margin-inline: 0 0.2em;
-	}
-	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] {
-		inline-size: 0;
-		outline: none;
-	}
-	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] svg {
-		display: none;
-	}
-	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"]:focus-visible::before {
-		outline: 2px solid var(--tpc-primary);
-		outline-offset: -2px;
-		border-radius: var(--nk-radius-m);
 	}
 }
