@@ -280,8 +280,6 @@ nk-flexoki-tab-glow: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/pale
 nk-flexoki-lift: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-lift"/>
 nk-flexoki-tab-edge: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tab-edge"/>
 nk-flexoki-title-rule: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-rule"/>
-nk-flexoki-title-rule-light: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-rule-light"/>
-nk-flexoki-title-rule-halo: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-rule-halo"/>
 nk-flexoki-head-iris-1: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-1"/>
 nk-flexoki-head-iris-2: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-2"/>
 nk-flexoki-head-iris-3: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-3"/>

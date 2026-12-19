@@ -588,12 +588,9 @@ function build(mode) {
 		`nk-flexoki-tab-glow: transparent`,
 		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
-		// The engraved line under a tiddler title (styles/typography): a shade, and below it the lit
-		// edge of the groove. Light mode: base 300 (ui-3), then white. Dark mode: black, then base 850.
-		`nk-flexoki-title-rule: ${dark ? FLEXOKI.base["black"] : hex("ui-3")}`,
-		`nk-flexoki-title-rule-light: ${dark ? FLEXOKI.base["850"] : "#FFFFFF"}`,
-		// Light mode only: the paper a touch darker around the groove, or the white edge is not seen
-		`nk-flexoki-title-rule-halo: ${dark ? "transparent" : FLEXOKI.base["50"]}`,
+		// The line under a tiddler title (styles/typography): tiddler-border in light mode; in dark mode
+		// that grey (base 600) weighed more, so base 800, about the same 1.6:1 on the tiddler
+		`nk-flexoki-title-rule: ${dark ? FLEXOKI.base["800"] : hex("ui-2")}`,
 	);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
