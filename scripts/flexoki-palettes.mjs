@@ -539,6 +539,9 @@ function build(mode) {
 	// an ink, black or white, blended with lighten or darken; their tones are checked by pnpm palettes
 	// on the hover surface too (3:1, WCAG 1.4.11).
 	chromeLines.push(`nk-flexoki-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`, `nk-flexoki-chrome-blend: ${dark ? "darken" : "lighten"}`);
+	// A faint glow outside the bar of an active element (selected tab, pressed button), in dark mode
+	// only (request of the user, 2026-12-19): primary at 35%, a light, not a contrast.
+	chromeLines.push(`nk-flexoki-glow: ${dark ? hex("link") + "59" : "transparent"}`);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
 	const frameIris = iris(mode, frameBgs, FRAME_IRIS).bands;

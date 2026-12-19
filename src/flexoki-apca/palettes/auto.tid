@@ -273,6 +273,7 @@ nk-flexoki-chrome-small-hi: <$transclude $tiddler="$:/themes/nikorion/flexoki-ap
 nk-flexoki-chrome-small-flash: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-small-flash"/>
 nk-flexoki-chrome-ink: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-ink"/>
 nk-flexoki-chrome-blend: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-chrome-blend"/>
+nk-flexoki-glow: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-glow"/>
 nk-flexoki-head-iris-1: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-1"/>
 nk-flexoki-head-iris-2: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-2"/>
 nk-flexoki-head-iris-3: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-head-iris-3"/>

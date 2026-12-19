@@ -333,11 +333,13 @@ html .tc-sidebar-tabs-main > .tc-tab-buttons > button {
 	padding-inline: 0.55em;
 	margin-inline-end: 0.2em;
 }
+/* The bar of the selected tab, with a faint glow outside it in dark mode only (nk-flexoki-glow,
+   transparent in light mode and with another palette; request of the user, 2026-12-19). */
 html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
-	box-shadow: inset 0 3px 0 var(--tpc-primary);
+	box-shadow: inset 0 3px 0 var(--tpc-primary), 0 -3px 6px -2px var(--tpc-nk-flexoki-glow, transparent);
 }
 html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
-	box-shadow: inset 3px 0 0 var(--tpc-primary);
+	box-shadow: inset 3px 0 0 var(--tpc-primary), -3px 0 6px -2px var(--tpc-nk-flexoki-glow, transparent);
 }
 html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
 	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
@@ -384,14 +386,18 @@ html .tc-tab-buttons > .wltc-link-to-tab > a {
 html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab > a {
 	color: var(--tpc-tab-foreground-selected);
 }
-/* Hover: a light square under the icon, below the bar of the selected tab */
-html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab > a {
-	border-block-start: 3px solid transparent;
-	background-clip: padding-box;
+/* Hover: the icon and the label make one link (request of the user, 2026-12-19; a light square
+   under the icon alone stood out of the tab): the whole tab takes the hover surface of a tab and
+   its label is underlined, like a link of the text. The square of the icon stays transparent. */
+html .tc-tab-buttons > button:has(+ .wltc-link-to-tab > a:hover) {
+	background-color: color-mix(in oklab, var(--tpc-tab-background-selected), var(--tpc-foreground) 8%);
+	color: var(--tpc-foreground);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	transition-duration: 0.2s;
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:hover {
-	background-color: color-mix(in oklab, var(--tpc-tab-background-selected), var(--tpc-foreground) 8%);
-	transition-duration: 0.2s;
+	color: var(--tpc-foreground);
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:focus-visible {
 	outline: 2px solid var(--tpc-primary);
@@ -625,6 +631,17 @@ html pre code {
 	/* Vertical tabs: 8px apart (3px in Vanilla), so that their extended targets do not overlap. */
 	html .tc-tab-buttons.tc-vertical > button {
 		margin-top: 8px;
+	}
+	/* The link icon of link-to-tabs, in a row: as high as its tab (36px), its target extended above
+	   like the tab's; it overflowed the tab by 8px. In a column it sits in the room under the label. */
+	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab > a {
+		position: relative;
+		block-size: 36px;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab > a::before {
+		content: "";
+		position: absolute;
+		inset: -8px 0 0;
 	}
 	/* The tabs of a row stand 8px lower, the room of their extended target. */
 	html .tc-tab-buttons:not(.tc-vertical) {

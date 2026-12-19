@@ -1,6 +1,6 @@
 created: 20261209140000000
 creator: nikorion
-modified: 20261211120000000
+modified: 20261219233000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/editor
@@ -47,6 +47,8 @@ html .tc-editor-toolbar button.tc-selected:hover {
 	background-color: var(--tpc-primary);
 	color: var(--tpc-background);
 	fill: var(--tpc-background);
+	/* faint glow in dark mode only (nk-flexoki-glow) */
+	box-shadow: 0 0 6px var(--tpc-nk-flexoki-glow, transparent);
 }
 
 /* Text editor of the core (without CodeMirror). The framed engine copies the computed styles of a
