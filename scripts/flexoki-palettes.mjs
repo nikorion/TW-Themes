@@ -200,7 +200,7 @@ const ROLES = [
 	["notice-bg", "yellow", "50", "950"],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "yellow", "150", "850"],
-	["tag-bg", "yellow", "100", "900"],
+	["tag-bg", "cyan", "100", "850"],
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
 	["selection-bg", "blue", "150", "800"],

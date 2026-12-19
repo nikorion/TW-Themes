@@ -26,7 +26,6 @@ nk-flexoki-red-800: #6C201C
 nk-flexoki-red-l42: #920B0E
 nk-flexoki-orange-l42: #803100
 nk-flexoki-yellow-50: #FAEEC6
-nk-flexoki-yellow-100: #F6E2A0
 nk-flexoki-yellow-200: #ECCB60
 nk-flexoki-yellow-600: #AD8301
 nk-flexoki-yellow-l88: #FDD17E
@@ -37,6 +36,7 @@ nk-flexoki-green-200: #BEC97E
 nk-flexoki-green-600: #66800B
 nk-flexoki-green-700: #536907
 nk-flexoki-green-l42: #435500
+nk-flexoki-cyan-100: #BFE8D9
 nk-flexoki-cyan-l42: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
@@ -60,7 +60,7 @@ nk-flexoki-alert-bg: <<colour nk-flexoki-red-50>>
 nk-flexoki-notice-bg: <<colour nk-flexoki-yellow-50>>
 nk-flexoki-message-bg: <<colour nk-flexoki-blue-50>>
 nk-flexoki-highlight-bg: <<colour nk-flexoki-yellow-l88>>
-nk-flexoki-tag-bg: <<colour nk-flexoki-yellow-100>>
+nk-flexoki-tag-bg: <<colour nk-flexoki-cyan-100>>
 nk-flexoki-insert-bg: <<colour nk-flexoki-green-100>>
 nk-flexoki-delete-bg: <<colour nk-flexoki-red-100>>
 nk-flexoki-selection-bg: <<colour nk-flexoki-blue-150>>
