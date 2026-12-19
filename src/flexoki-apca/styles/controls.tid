@@ -411,6 +411,25 @@ html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
 		-2px 0 10px var(--tpc-nk-flexoki-lift, transparent);
 	clip-path: inset(-16px 0 -16px -16px);
 }
+/* The glazed paper of the tiddlers (styles/tiddlers) on their tabs too (request of the user,
+   2026-12-19): the same reflection, fixed to the window, so that it runs on from the tiddler across
+   its tabs. Not in the sidebar, which lies on the page. Labels of the inactive tabs checked under it:
+   dark 6.8:1, Lc 58 (4.5:1 and Lc 45 required); light, it lightens their surface. */
+html .tc-tiddler-frame .tc-tab-buttons > button {
+	background-image: var(--nk-tiddler-gloss);
+	background-attachment: fixed;
+}
+html .tc-tiddler-frame .tc-tab-buttons > button.tc-tab-selected {
+	background-image: linear-gradient(var(--tpc-primary), var(--tpc-primary)), var(--nk-tiddler-gloss);
+	background-attachment: scroll, fixed;
+	background-origin: border-box, padding-box;
+}
+html .tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	background-size: 100% 3px, auto;
+}
+html .tc-tiddler-frame .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
+	background-size: 3px 100%, auto;
+}
 /* Focused by the keyboard: the whole focus ring shows, the shadow under it too. */
 html .tc-tab-buttons > button.tc-tab-selected:focus-visible {
 	clip-path: none;
