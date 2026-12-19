@@ -755,6 +755,22 @@
     box-decoration-break: clone;
   }
   a > code { color: inherit; }
+  /* Couleur hexadécimale citée en code : pastille de la couleur devant le code (convertir.mjs,
+     pastillerCouleurs ; une classe .pastille-<hex> par couleur). Double liseré, clair dedans et
+     sombre dehors, pour qu'une couleur proche du fond reste visible. La pastille ne quitte jamais
+     son code en fin de ligne. */
+  .couleur { white-space: nowrap; }
+  .pastille {
+    display: inline-block;
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    margin-inline-end: 0.3em;
+    vertical-align: -0.08em;
+    border-radius: 0.2em;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.6);
+  }
+  /* Couleurs forcées : la pastille montre une donnée, sa couleur ne doit pas être remplacée. */
+  @media (forced-colors: active) { .pastille { forced-color-adjust: none; } }
 
   .code {
     border: 1px solid var(--bordure-douce);
@@ -898,6 +914,65 @@
     .code, .tableau, .alerte { break-inside: avoid; }
   }
 }
+
+.pastille-ffffff{background-color:#ffffff}
+.pastille-333333{background-color:#333333}
+.pastille-bbbbbb{background-color:#bbbbbb}
+.pastille-888888{background-color:#888888}
+.pastille-5778d8{background-color:#5778d8}
+.pastille-f4f4f4{background-color:#f4f4f4}
+.pastille-182955{background-color:#182955}
+.pastille-c0c0c0{background-color:#c0c0c0}
+.pastille-cccccc{background-color:#cccccc}
+.pastille-444444{background-color:#444444}
+.pastille-f8f8f8{background-color:#f8f8f8}
+.pastille-dddddd{background-color:#dddddd}
+.pastille-e0e8e0{background-color:#e0e8e0}
+.pastille-f0f4f0{background-color:#f0f4f0}
+.pastille-acacac{background-color:#acacac}
+.pastille-aaaaaa{background-color:#aaaaaa}
+.pastille-000000{background-color:#000000}
+.pastille-999999{background-color:#999999}
+.pastille-e0e0e0{background-color:#e0e0e0}
+.pastille-e4e4e4{background-color:#e4e4e4}
+.pastille-d8d8d8{background-color:#d8d8d8}
+.pastille-666666{background-color:#666666}
+.pastille-0000ee{background-color:#0000ee}
+.pastille-0000aa{background-color:#0000aa}
+.pastille-f7f7f9{background-color:#f7f7f9}
+.pastille-e1e1e8{background-color:#e1e1e8}
+.pastille-dd1144{background-color:#dd1144}
+.pastille-f5f5f5{background-color:#f5f5f5}
+.pastille-f0f0f0{background-color:#f0f0f0}
+.pastille-a8a8a8{background-color:#a8a8a8}
+.pastille-eecc66{background-color:#eecc66}
+.pastille-ececec{background-color:#ececec}
+.pastille-34c734{background-color:#34c734}
+.pastille-ffe476{background-color:#ffe476}
+.pastille-b99e2f{background-color:#b99e2f}
+.pastille-881122{background-color:#881122}
+.pastille-ecf2ff{background-color:#ecf2ff}
+.pastille-cfd6e6{background-color:#cfd6e6}
+.pastille-547599{background-color:#547599}
+.pastille-ffffdd{background-color:#ffffdd}
+.pastille-eeeeee{background-color:#eeeeee}
+.pastille-ff0000{background-color:#ff0000}
+.pastille-448844{background-color:#448844}
+.pastille-ffff00{background-color:#ffff00}
+.pastille-aaefad{background-color:#aaefad}
+.pastille-ffc9c9{background-color:#ffc9c9}
+.pastille-00b700{background-color:#00b700}
+.pastille-c07c00{background-color:#c07c00}
+.pastille-0000ff{background-color:#0000ff}
+.pastille-c1eaff{background-color:#c1eaff}
+.pastille-e3b740{background-color:#e3b740}
+.pastille-5fd564{background-color:#5fd564}
+.pastille-e5e5e5{background-color:#e5e5e5}
+.pastille-ffc0c0{background-color:#ffc0c0}
+.pastille-d3d3d3{background-color:#d3d3d3}
+.pastille-4fb82b{background-color:#4fb82b}
+.pastille-009300{background-color:#009300}
+.pastille-d85778{background-color:#d85778}
 </style>
 </head>
 <body>
@@ -961,32 +1036,32 @@
 <tr>
 <td data-cell="0-0"><code>background</code></td>
 <td data-cell="0-1">fond général</td>
-<td data-cell="0-2"><code>#ffffff</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-ffffff" aria-hidden="true"></span><code>#ffffff</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>foreground</code></td>
 <td data-cell="1-1">texte principal</td>
-<td data-cell="1-2"><code>#333333</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-333333" aria-hidden="true"></span><code>#333333</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>muted-foreground</code></td>
 <td data-cell="2-1">texte atténué</td>
-<td data-cell="2-2"><code>#bbbbbb</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-bbbbbb" aria-hidden="true"></span><code>#bbbbbb</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>very-muted-foreground</code></td>
 <td data-cell="3-1">texte très atténué</td>
-<td data-cell="3-2"><code>#888888</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-888888" aria-hidden="true"></span><code>#888888</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>primary</code></td>
 <td data-cell="4-1">couleur d’accent : liens, focus, éléments actifs</td>
-<td data-cell="4-2"><code>#5778d8</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-5778d8" aria-hidden="true"></span><code>#5778d8</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>page-background</code></td>
 <td data-cell="5-1">fond de la page, derrière les tiddlers</td>
-<td data-cell="5-2"><code>#f4f4f4</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-f4f4f4" aria-hidden="true"></span><code>#f4f4f4</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>selection-background</code></td>
@@ -1026,27 +1101,27 @@
 <tr>
 <td data-cell="2-0"><code>tiddler-title-foreground</code></td>
 <td data-cell="2-1">titre du tiddler</td>
-<td data-cell="2-2"><code>#182955</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-182955" aria-hidden="true"></span><code>#182955</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>tiddler-subtitle-foreground</code></td>
 <td data-cell="3-1">sous-titre : auteur et date</td>
-<td data-cell="3-2"><code>#c0c0c0</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-c0c0c0" aria-hidden="true"></span><code>#c0c0c0</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>tiddler-controls-foreground</code></td>
 <td data-cell="4-1">icônes de la barre du tiddler</td>
-<td data-cell="4-2"><code>#cccccc</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-cccccc" aria-hidden="true"></span><code>#cccccc</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>tiddler-controls-foreground-hover</code></td>
 <td data-cell="5-1">ces icônes au survol</td>
-<td data-cell="5-2"><code>#888888</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-888888" aria-hidden="true"></span><code>#888888</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>tiddler-controls-foreground-selected</code></td>
 <td data-cell="6-1">icône active de cette barre</td>
-<td data-cell="6-2"><code>#444444</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-444444" aria-hidden="true"></span><code>#444444</code></span></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>tiddler-link-foreground</code></td>
@@ -1061,17 +1136,17 @@
 <tr>
 <td data-cell="9-0"><code>tiddler-info-background</code></td>
 <td data-cell="9-1">fond du panneau Info</td>
-<td data-cell="9-2"><code>#f8f8f8</code></td>
+<td data-cell="9-2"><span class="couleur"><span class="pastille pastille-f8f8f8" aria-hidden="true"></span><code>#f8f8f8</code></span></td>
 </tr>
 <tr>
 <td data-cell="10-0"><code>tiddler-info-border</code></td>
 <td data-cell="10-1">bordure du panneau Info</td>
-<td data-cell="10-2"><code>#dddddd</code></td>
+<td data-cell="10-2"><span class="couleur"><span class="pastille pastille-dddddd" aria-hidden="true"></span><code>#dddddd</code></span></td>
 </tr>
 <tr>
 <td data-cell="11-0"><code>tiddler-info-tab-background</code></td>
 <td data-cell="11-1">fond des onglets du panneau Info</td>
-<td data-cell="11-2"><code>#f8f8f8</code></td>
+<td data-cell="11-2"><span class="couleur"><span class="pastille pastille-f8f8f8" aria-hidden="true"></span><code>#f8f8f8</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1091,27 +1166,27 @@
 <tr>
 <td data-cell="0-0"><code>tiddler-editor-background</code></td>
 <td data-cell="0-1">fond de l’éditeur</td>
-<td data-cell="0-2"><code>#f8f8f8</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-f8f8f8" aria-hidden="true"></span><code>#f8f8f8</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>tiddler-editor-border</code></td>
 <td data-cell="1-1">bordure de l’éditeur</td>
-<td data-cell="1-2"><code>#cccccc</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-cccccc" aria-hidden="true"></span><code>#cccccc</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>tiddler-editor-border-image</code></td>
 <td data-cell="2-1">bordure de l’aperçu d’image</td>
-<td data-cell="2-2"><code>#ffffff</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-ffffff" aria-hidden="true"></span><code>#ffffff</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>tiddler-editor-fields-even</code></td>
 <td data-cell="3-1">lignes paires de la liste des champs</td>
-<td data-cell="3-2"><code>#e0e8e0</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-e0e8e0" aria-hidden="true"></span><code>#e0e8e0</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>tiddler-editor-fields-odd</code></td>
 <td data-cell="4-1">lignes impaires de la liste des champs</td>
-<td data-cell="4-2"><code>#f0f4f0</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-f0f4f0" aria-hidden="true"></span><code>#f0f4f0</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1136,32 +1211,32 @@
 <tr>
 <td data-cell="1-0"><code>sidebar-foreground</code></td>
 <td data-cell="1-1">texte de la barre</td>
-<td data-cell="1-2"><code>#acacac</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-acacac" aria-hidden="true"></span><code>#acacac</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>sidebar-foreground-shadow</code></td>
 <td data-cell="2-1">ombre du texte (lue par Snow White seul)</td>
-<td data-cell="2-2"><code>#ffffff</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-ffffff" aria-hidden="true"></span><code>#ffffff</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>sidebar-muted-foreground</code></td>
 <td data-cell="3-1">texte atténué</td>
-<td data-cell="3-2"><code>#c0c0c0</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-c0c0c0" aria-hidden="true"></span><code>#c0c0c0</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>sidebar-muted-foreground-hover</code></td>
 <td data-cell="4-1">texte atténué au survol</td>
-<td data-cell="4-2"><code>#444444</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-444444" aria-hidden="true"></span><code>#444444</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>sidebar-controls-foreground</code></td>
 <td data-cell="5-1">icônes de commande du haut</td>
-<td data-cell="5-2"><code>#aaaaaa</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-aaaaaa" aria-hidden="true"></span><code>#aaaaaa</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>sidebar-controls-foreground-hover</code></td>
 <td data-cell="6-1">ces icônes au survol</td>
-<td data-cell="6-2"><code>#000000</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-000000" aria-hidden="true"></span><code>#000000</code></span></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>sidebar-button-foreground</code></td>
@@ -1171,22 +1246,22 @@
 <tr>
 <td data-cell="8-0"><code>sidebar-tiddler-link-foreground</code></td>
 <td data-cell="8-1">liens des listes, comme Récents</td>
-<td data-cell="8-2"><code>#999999</code></td>
+<td data-cell="8-2"><span class="couleur"><span class="pastille pastille-999999" aria-hidden="true"></span><code>#999999</code></span></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>sidebar-tiddler-link-foreground-hover</code></td>
 <td data-cell="9-1">ces liens au survol</td>
-<td data-cell="9-2"><code>#444444</code></td>
+<td data-cell="9-2"><span class="couleur"><span class="pastille pastille-444444" aria-hidden="true"></span><code>#444444</code></span></td>
 </tr>
 <tr>
 <td data-cell="10-0"><code>sidebar-tab-background</code></td>
 <td data-cell="10-1">fond d’un onglet</td>
-<td data-cell="10-2"><code>#e0e0e0</code></td>
+<td data-cell="10-2"><span class="couleur"><span class="pastille pastille-e0e0e0" aria-hidden="true"></span><code>#e0e0e0</code></span></td>
 </tr>
 <tr>
 <td data-cell="11-0"><code>sidebar-tab-background-selected</code></td>
 <td data-cell="11-1">fond de l’onglet choisi</td>
-<td data-cell="11-2"><code>#f4f4f4</code></td>
+<td data-cell="11-2"><span class="couleur"><span class="pastille pastille-f4f4f4" aria-hidden="true"></span><code>#f4f4f4</code></span></td>
 </tr>
 <tr>
 <td data-cell="12-0"><code>sidebar-tab-border</code></td>
@@ -1211,7 +1286,7 @@
 <tr>
 <td data-cell="16-0"><code>sidebar-tab-divider</code></td>
 <td data-cell="16-1">séparateur des onglets</td>
-<td data-cell="16-2"><code>#e4e4e4</code></td>
+<td data-cell="16-2"><span class="couleur"><span class="pastille pastille-e4e4e4" aria-hidden="true"></span><code>#e4e4e4</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1231,27 +1306,27 @@
 <tr>
 <td data-cell="0-0"><code>tab-background</code></td>
 <td data-cell="0-1">fond d’un onglet</td>
-<td data-cell="0-2"><code>#d8d8d8</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-d8d8d8" aria-hidden="true"></span><code>#d8d8d8</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>tab-background-selected</code></td>
 <td data-cell="1-1">fond de l’onglet choisi</td>
-<td data-cell="1-2"><code>#ffffff</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-ffffff" aria-hidden="true"></span><code>#ffffff</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>tab-border</code></td>
 <td data-cell="2-1">bordure d’un onglet</td>
-<td data-cell="2-2"><code>#cccccc</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-cccccc" aria-hidden="true"></span><code>#cccccc</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>tab-border-selected</code></td>
 <td data-cell="3-1">bordure de l’onglet choisi</td>
-<td data-cell="3-2"><code>#d8d8d8</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-d8d8d8" aria-hidden="true"></span><code>#d8d8d8</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>tab-foreground</code></td>
 <td data-cell="4-1">texte d’un onglet</td>
-<td data-cell="4-2"><code>#666666</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-666666" aria-hidden="true"></span><code>#666666</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>tab-foreground-selected</code></td>
@@ -1261,7 +1336,7 @@
 <tr>
 <td data-cell="6-0"><code>tab-divider</code></td>
 <td data-cell="6-1">séparateur des onglets</td>
-<td data-cell="6-2"><code>#d8d8d8</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-d8d8d8" aria-hidden="true"></span><code>#d8d8d8</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1341,12 +1416,12 @@
 <tr>
 <td data-cell="0-0"><code>external-link-foreground</code></td>
 <td data-cell="0-1">lien externe</td>
-<td data-cell="0-2"><code>#0000ee</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-0000ee" aria-hidden="true"></span><code>#0000ee</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>external-link-foreground-visited</code></td>
 <td data-cell="1-1">lien externe déjà visité</td>
-<td data-cell="1-2"><code>#0000aa</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-0000aa" aria-hidden="true"></span><code>#0000aa</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>external-link-foreground-hover</code></td>
@@ -1386,27 +1461,27 @@
 <tr>
 <td data-cell="0-0"><code>code-background</code></td>
 <td data-cell="0-1">fond du code en ligne</td>
-<td data-cell="0-2"><code>#f7f7f9</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-f7f7f9" aria-hidden="true"></span><code>#f7f7f9</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>code-border</code></td>
 <td data-cell="1-1">bordure du code en ligne</td>
-<td data-cell="1-2"><code>#e1e1e8</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-e1e1e8" aria-hidden="true"></span><code>#e1e1e8</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>code-foreground</code></td>
 <td data-cell="2-1">texte du code en ligne</td>
-<td data-cell="2-2"><code>#dd1144</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-dd1144" aria-hidden="true"></span><code>#dd1144</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>pre-background</code></td>
 <td data-cell="3-1">fond d’un bloc de code</td>
-<td data-cell="3-2"><code>#f5f5f5</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-f5f5f5" aria-hidden="true"></span><code>#f5f5f5</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>pre-border</code></td>
 <td data-cell="4-1">bordure d’un bloc de code</td>
-<td data-cell="4-2"><code>#cccccc</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-cccccc" aria-hidden="true"></span><code>#cccccc</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>blockquote-bar</code></td>
@@ -1431,32 +1506,32 @@
 <tr>
 <td data-cell="0-0"><code>table-border</code></td>
 <td data-cell="0-1">bordure des tableaux</td>
-<td data-cell="0-2"><code>#dddddd</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-dddddd" aria-hidden="true"></span><code>#dddddd</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>table-header-background</code></td>
 <td data-cell="1-1">fond de l’en-tête</td>
-<td data-cell="1-2"><code>#f0f0f0</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-f0f0f0" aria-hidden="true"></span><code>#f0f0f0</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>table-footer-background</code></td>
 <td data-cell="2-1">fond du pied</td>
-<td data-cell="2-2"><code>#a8a8a8</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-a8a8a8" aria-hidden="true"></span><code>#a8a8a8</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>tag-background</code></td>
 <td data-cell="3-1">fond d’une pastille de tag</td>
-<td data-cell="3-2"><code>#eecc66</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-eecc66" aria-hidden="true"></span><code>#eecc66</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>tag-foreground</code></td>
 <td data-cell="4-1">texte d’une pastille de tag</td>
-<td data-cell="4-2"><code>#ffffff</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-ffffff" aria-hidden="true"></span><code>#ffffff</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>untagged-background</code></td>
 <td data-cell="5-1">pastille d’un tag sans couleur propre</td>
-<td data-cell="5-2"><code>#999999</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-999999" aria-hidden="true"></span><code>#999999</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1501,12 +1576,12 @@
 <tr>
 <td data-cell="5-0"><code>dropdown-tab-background</code></td>
 <td data-cell="5-1">onglet dans un menu</td>
-<td data-cell="5-2"><code>#ececec</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-ececec" aria-hidden="true"></span><code>#ececec</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>dropdown-tab-background-selected</code></td>
 <td data-cell="6-1">onglet choisi dans un menu</td>
-<td data-cell="6-2"><code>#ffffff</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-ffffff" aria-hidden="true"></span><code>#ffffff</code></span></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>select-tag-background</code></td>
@@ -1521,7 +1596,7 @@
 <tr>
 <td data-cell="9-0"><code>download-background</code></td>
 <td data-cell="9-1">fond du bouton de téléchargement</td>
-<td data-cell="9-2"><code>#34c734</code></td>
+<td data-cell="9-2"><span class="couleur"><span class="pastille pastille-34c734" aria-hidden="true"></span><code>#34c734</code></span></td>
 </tr>
 <tr>
 <td data-cell="10-0"><code>download-foreground</code></td>
@@ -1546,52 +1621,52 @@
 <tr>
 <td data-cell="0-0"><code>alert-background</code></td>
 <td data-cell="0-1">fond d’une alerte (erreur)</td>
-<td data-cell="0-2"><code>#ffe476</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-ffe476" aria-hidden="true"></span><code>#ffe476</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>alert-border</code></td>
 <td data-cell="1-1">bordure d’une alerte</td>
-<td data-cell="1-2"><code>#b99e2f</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-b99e2f" aria-hidden="true"></span><code>#b99e2f</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>alert-highlight</code></td>
 <td data-cell="2-1">texte mis en valeur dans une alerte</td>
-<td data-cell="2-2"><code>#881122</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-881122" aria-hidden="true"></span><code>#881122</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>alert-muted-foreground</code></td>
 <td data-cell="3-1">texte atténué d’une alerte</td>
-<td data-cell="3-2"><code>#b99e2f</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-b99e2f" aria-hidden="true"></span><code>#b99e2f</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>static-alert-foreground</code></td>
 <td data-cell="4-1">alerte de la version statique</td>
-<td data-cell="4-2"><code>#aaaaaa</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-aaaaaa" aria-hidden="true"></span><code>#aaaaaa</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>message-background</code></td>
 <td data-cell="5-1">fond d’une boîte de message</td>
-<td data-cell="5-2"><code>#ecf2ff</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-ecf2ff" aria-hidden="true"></span><code>#ecf2ff</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>message-border</code></td>
 <td data-cell="6-1">bordure d’une boîte de message</td>
-<td data-cell="6-2"><code>#cfd6e6</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-cfd6e6" aria-hidden="true"></span><code>#cfd6e6</code></span></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>message-foreground</code></td>
 <td data-cell="7-1">texte d’une boîte de message</td>
-<td data-cell="7-2"><code>#547599</code></td>
+<td data-cell="7-2"><span class="couleur"><span class="pastille pastille-547599" aria-hidden="true"></span><code>#547599</code></span></td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>notification-background</code></td>
 <td data-cell="8-1">fond d’une notification</td>
-<td data-cell="8-2"><code>#ffffdd</code></td>
+<td data-cell="8-2"><span class="couleur"><span class="pastille pastille-ffffdd" aria-hidden="true"></span><code>#ffffdd</code></span></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>notification-border</code></td>
 <td data-cell="9-1">bordure d’une notification</td>
-<td data-cell="9-2"><code>#999999</code></td>
+<td data-cell="9-2"><span class="couleur"><span class="pastille pastille-999999" aria-hidden="true"></span><code>#999999</code></span></td>
 </tr>
 <tr>
 <td data-cell="10-0"><code>modal-backdrop</code></td>
@@ -1606,22 +1681,22 @@
 <tr>
 <td data-cell="12-0"><code>modal-border</code></td>
 <td data-cell="12-1">bordure d’une fenêtre</td>
-<td data-cell="12-2"><code>#999999</code></td>
+<td data-cell="12-2"><span class="couleur"><span class="pastille pastille-999999" aria-hidden="true"></span><code>#999999</code></span></td>
 </tr>
 <tr>
 <td data-cell="13-0"><code>modal-header-border</code></td>
 <td data-cell="13-1">trait sous l’en-tête</td>
-<td data-cell="13-2"><code>#eeeeee</code></td>
+<td data-cell="13-2"><span class="couleur"><span class="pastille pastille-eeeeee" aria-hidden="true"></span><code>#eeeeee</code></span></td>
 </tr>
 <tr>
 <td data-cell="14-0"><code>modal-footer-background</code></td>
 <td data-cell="14-1">fond du pied de fenêtre</td>
-<td data-cell="14-2"><code>#f5f5f5</code></td>
+<td data-cell="14-2"><span class="couleur"><span class="pastille pastille-f5f5f5" aria-hidden="true"></span><code>#f5f5f5</code></span></td>
 </tr>
 <tr>
 <td data-cell="15-0"><code>modal-footer-border</code></td>
 <td data-cell="15-1">trait au-dessus du pied</td>
-<td data-cell="15-2"><code>#dddddd</code></td>
+<td data-cell="15-2"><span class="couleur"><span class="pastille pastille-dddddd" aria-hidden="true"></span><code>#dddddd</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1656,22 +1731,22 @@
 <tr>
 <td data-cell="3-0"><code>dirty-indicator</code></td>
 <td data-cell="3-1">modifications non enregistrées</td>
-<td data-cell="3-2"><code>#ff0000</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-ff0000" aria-hidden="true"></span><code>#ff0000</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>network-activity-foreground</code></td>
 <td data-cell="4-1">activité réseau, synchronisation</td>
-<td data-cell="4-2"><code>#448844</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-448844" aria-hidden="true"></span><code>#448844</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>highlight-background</code></td>
 <td data-cell="5-1">fond du texte surligné</td>
-<td data-cell="5-2"><code>#ffff00</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-ffff00" aria-hidden="true"></span><code>#ffff00</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>highlight-foreground</code></td>
 <td data-cell="6-1">texte surligné</td>
-<td data-cell="6-2"><code>#000000</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-000000" aria-hidden="true"></span><code>#000000</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1691,7 +1766,7 @@
 <tr>
 <td data-cell="0-0"><code>diff-insert-background</code></td>
 <td data-cell="0-1">fond d’un ajout</td>
-<td data-cell="0-2"><code>#aaefad</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-aaefad" aria-hidden="true"></span><code>#aaefad</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>diff-insert-foreground</code></td>
@@ -1701,7 +1776,7 @@
 <tr>
 <td data-cell="2-0"><code>diff-delete-background</code></td>
 <td data-cell="2-1">fond d’une suppression</td>
-<td data-cell="2-2"><code>#ffc9c9</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-ffc9c9" aria-hidden="true"></span><code>#ffc9c9</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>diff-delete-foreground</code></td>
@@ -1746,37 +1821,37 @@
 <tr>
 <td data-cell="0-0"><code>stability-stable</code></td>
 <td data-cell="0-1">badge « stable »</td>
-<td data-cell="0-2"><code>#00b700</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-00b700" aria-hidden="true"></span><code>#00b700</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>stability-experimental</code></td>
 <td data-cell="1-1">badge « expérimental »</td>
-<td data-cell="1-2"><code>#c07c00</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-c07c00" aria-hidden="true"></span><code>#c07c00</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>stability-deprecated</code></td>
 <td data-cell="2-1">badge « obsolète »</td>
-<td data-cell="2-2"><code>#ff0000</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-ff0000" aria-hidden="true"></span><code>#ff0000</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>stability-legacy</code></td>
 <td data-cell="3-1">badge « ancien »</td>
-<td data-cell="3-2"><code>#0000ff</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-0000ff" aria-hidden="true"></span><code>#0000ff</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>testcase-accent-level-1</code></td>
 <td data-cell="4-1">cadre d’un scénario de test</td>
-<td data-cell="4-2"><code>#c1eaff</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-c1eaff" aria-hidden="true"></span><code>#c1eaff</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>testcase-accent-level-2</code></td>
 <td data-cell="5-1">scénario imbriqué une fois</td>
-<td data-cell="5-2"><code>#E3B740</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-e3b740" aria-hidden="true"></span><code>#E3B740</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>testcase-accent-level-3</code></td>
 <td data-cell="6-1">scénario imbriqué deux fois ou plus</td>
-<td data-cell="6-2"><code>#5FD564</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-5fd564" aria-hidden="true"></span><code>#5FD564</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1796,27 +1871,27 @@
 <tr>
 <td data-cell="0-0"><code>footnote-target-background</code></td>
 <td data-cell="0-1">note de bas de page ciblée (plugin Markdown)</td>
-<td data-cell="0-2"><code>#ecf2ff</code></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-ecf2ff" aria-hidden="true"></span><code>#ecf2ff</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>wikilist-background</code></td>
 <td data-cell="1-1">liste des wikis : fond</td>
-<td data-cell="1-2"><code>#e5e5e5</code></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-e5e5e5" aria-hidden="true"></span><code>#e5e5e5</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>wikilist-item</code></td>
 <td data-cell="2-1">liste des wikis : fond d’un wiki</td>
-<td data-cell="2-2"><code>#ffffff</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-ffffff" aria-hidden="true"></span><code>#ffffff</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>wikilist-info</code></td>
 <td data-cell="3-1">liste des wikis : informations</td>
-<td data-cell="3-2"><code>#000000</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-000000" aria-hidden="true"></span><code>#000000</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>wikilist-title</code></td>
 <td data-cell="4-1">liste des wikis : titre</td>
-<td data-cell="4-2"><code>#666666</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-666666" aria-hidden="true"></span><code>#666666</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>wikilist-title-svg</code></td>
@@ -1826,62 +1901,62 @@
 <tr>
 <td data-cell="6-0"><code>wikilist-url</code></td>
 <td data-cell="6-1">liste des wikis : adresse</td>
-<td data-cell="6-2"><code>#aaaaaa</code></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-aaaaaa" aria-hidden="true"></span><code>#aaaaaa</code></span></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>wikilist-droplink-dragover</code></td>
 <td data-cell="7-1">liste des wikis : dépôt d’un lien</td>
-<td data-cell="7-2"><code>#ffc0c0</code></td>
+<td data-cell="7-2"><span class="couleur"><span class="pastille pastille-ffc0c0" aria-hidden="true"></span><code>#ffc0c0</code></span></td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>wikilist-toolbar-background</code></td>
 <td data-cell="8-1">liste des wikis : fond de la barre d’outils</td>
-<td data-cell="8-2"><code>#d3d3d3</code></td>
+<td data-cell="8-2"><span class="couleur"><span class="pastille pastille-d3d3d3" aria-hidden="true"></span><code>#d3d3d3</code></span></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>wikilist-toolbar-foreground</code></td>
 <td data-cell="9-1">liste des wikis : texte de la barre d’outils</td>
-<td data-cell="9-2"><code>#888888</code></td>
+<td data-cell="9-2"><span class="couleur"><span class="pastille pastille-888888" aria-hidden="true"></span><code>#888888</code></span></td>
 </tr>
 <tr>
 <td data-cell="10-0"><code>wikilist-button-background</code></td>
 <td data-cell="10-1">liste des wikis : fond des boutons</td>
-<td data-cell="10-2"><code>#acacac</code></td>
+<td data-cell="10-2"><span class="couleur"><span class="pastille pastille-acacac" aria-hidden="true"></span><code>#acacac</code></span></td>
 </tr>
 <tr>
 <td data-cell="11-0"><code>wikilist-button-foreground</code></td>
 <td data-cell="11-1">liste des wikis : texte des boutons</td>
-<td data-cell="11-2"><code>#000000</code></td>
+<td data-cell="11-2"><span class="couleur"><span class="pastille pastille-000000" aria-hidden="true"></span><code>#000000</code></span></td>
 </tr>
 <tr>
 <td data-cell="12-0"><code>wikilist-button-open</code></td>
 <td data-cell="12-1">liste des wikis : bouton Ouvrir</td>
-<td data-cell="12-2"><code>#4fb82b</code></td>
+<td data-cell="12-2"><span class="couleur"><span class="pastille pastille-4fb82b" aria-hidden="true"></span><code>#4fb82b</code></span></td>
 </tr>
 <tr>
 <td data-cell="13-0"><code>wikilist-button-open-hover</code></td>
 <td data-cell="13-1">ce bouton au survol</td>
-<td data-cell="13-2"><code>#009300</code></td>
+<td data-cell="13-2"><span class="couleur"><span class="pastille pastille-009300" aria-hidden="true"></span><code>#009300</code></span></td>
 </tr>
 <tr>
 <td data-cell="14-0"><code>wikilist-button-reveal</code></td>
 <td data-cell="14-1">liste des wikis : bouton Montrer</td>
-<td data-cell="14-2"><code>#5778d8</code></td>
+<td data-cell="14-2"><span class="couleur"><span class="pastille pastille-5778d8" aria-hidden="true"></span><code>#5778d8</code></span></td>
 </tr>
 <tr>
 <td data-cell="15-0"><code>wikilist-button-reveal-hover</code></td>
 <td data-cell="15-1">ce bouton au survol</td>
-<td data-cell="15-2"><code>#0000ff</code></td>
+<td data-cell="15-2"><span class="couleur"><span class="pastille pastille-0000ff" aria-hidden="true"></span><code>#0000ff</code></span></td>
 </tr>
 <tr>
 <td data-cell="16-0"><code>wikilist-button-remove</code></td>
 <td data-cell="16-1">liste des wikis : bouton Retirer</td>
-<td data-cell="16-2"><code>#d85778</code></td>
+<td data-cell="16-2"><span class="couleur"><span class="pastille pastille-d85778" aria-hidden="true"></span><code>#d85778</code></span></td>
 </tr>
 <tr>
 <td data-cell="17-0"><code>wikilist-button-remove-hover</code></td>
 <td data-cell="17-1">ce bouton au survol</td>
-<td data-cell="17-2"><code>#ff0000</code></td>
+<td data-cell="17-2"><span class="couleur"><span class="pastille pastille-ff0000" aria-hidden="true"></span><code>#ff0000</code></span></td>
 </tr>
 </tbody>
 </table>

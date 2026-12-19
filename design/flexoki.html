@@ -755,6 +755,22 @@
     box-decoration-break: clone;
   }
   a > code { color: inherit; }
+  /* Couleur hexadécimale citée en code : pastille de la couleur devant le code (convertir.mjs,
+     pastillerCouleurs ; une classe .pastille-<hex> par couleur). Double liseré, clair dedans et
+     sombre dehors, pour qu'une couleur proche du fond reste visible. La pastille ne quitte jamais
+     son code en fin de ligne. */
+  .couleur { white-space: nowrap; }
+  .pastille {
+    display: inline-block;
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    margin-inline-end: 0.3em;
+    vertical-align: -0.08em;
+    border-radius: 0.2em;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.6);
+  }
+  /* Couleurs forcées : la pastille montre une donnée, sa couleur ne doit pas être remplacée. */
+  @media (forced-colors: active) { .pastille { forced-color-adjust: none; } }
 
   .code {
     border: 1px solid var(--bordure-douce);
@@ -898,6 +914,54 @@
     .code, .tableau, .alerte { break-inside: avoid; }
   }
 }
+
+.pastille-fffcf0{background-color:#fffcf0}
+.pastille-f2f0e5{background-color:#f2f0e5}
+.pastille-e6e4d9{background-color:#e6e4d9}
+.pastille-dad8ce{background-color:#dad8ce}
+.pastille-cecdc3{background-color:#cecdc3}
+.pastille-b7b5ac{background-color:#b7b5ac}
+.pastille-9f9d96{background-color:#9f9d96}
+.pastille-878580{background-color:#878580}
+.pastille-6f6e69{background-color:#6f6e69}
+.pastille-575653{background-color:#575653}
+.pastille-403e3c{background-color:#403e3c}
+.pastille-343331{background-color:#343331}
+.pastille-282726{background-color:#282726}
+.pastille-1c1b1a{background-color:#1c1b1a}
+.pastille-100f0f{background-color:#100f0f}
+.pastille-af3029{background-color:#af3029}
+.pastille-d14d41{background-color:#d14d41}
+.pastille-bc5215{background-color:#bc5215}
+.pastille-da702c{background-color:#da702c}
+.pastille-ad8301{background-color:#ad8301}
+.pastille-d0a215{background-color:#d0a215}
+.pastille-66800b{background-color:#66800b}
+.pastille-879a39{background-color:#879a39}
+.pastille-24837b{background-color:#24837b}
+.pastille-3aa99f{background-color:#3aa99f}
+.pastille-205ea6{background-color:#205ea6}
+.pastille-4385be{background-color:#4385be}
+.pastille-5e409d{background-color:#5e409d}
+.pastille-8b7ec8{background-color:#8b7ec8}
+.pastille-a02f6f{background-color:#a02f6f}
+.pastille-ce5d97{background-color:#ce5d97}
+.pastille-fceeb8{background-color:#fceeb8}
+.pastille-4d3a0b{background-color:#4d3a0b}
+.pastille-142625{background-color:#142625}
+.pastille-ebf2e7{background-color:#ebf2e7}
+.pastille-f6e2a0{background-color:#f6e2a0}
+.pastille-6c6b66{background-color:#6c6b66}
+.pastille-227d77{background-color:#227d77}
+.pastille-585753{background-color:#585753}
+.pastille-b7b5b0{background-color:#b7b5b0}
+.pastille-005a54{background-color:#005a54}
+.pastille-80eadf{background-color:#80eadf}
+.pastille-084c92{background-color:#084c92}
+.pastille-b1d9ff{background-color:#b1d9ff}
+.pastille-553692{background-color:#553692}
+.pastille-d4cdff{background-color:#d4cdff}
+.pastille-ff8cc4{background-color:#ff8cc4}
 </style>
 </head>
 <body>
@@ -947,91 +1011,91 @@
 <tbody>
 <tr>
 <td data-cell="0-0"><code>paper</code></td>
-<td data-cell="0-1"><code>#FFFCF0</code></td>
+<td data-cell="0-1"><span class="couleur"><span class="pastille pastille-fffcf0" aria-hidden="true"></span><code>#FFFCF0</code></span></td>
 <td data-cell="0-2"><code>bg</code></td>
 <td data-cell="0-3"></td>
 </tr>
 <tr>
 <td data-cell="1-0"><code>base-50</code></td>
-<td data-cell="1-1"><code>#F2F0E5</code></td>
+<td data-cell="1-1"><span class="couleur"><span class="pastille pastille-f2f0e5" aria-hidden="true"></span><code>#F2F0E5</code></span></td>
 <td data-cell="1-2"><code>bg-2</code></td>
 <td data-cell="1-3"></td>
 </tr>
 <tr>
 <td data-cell="2-0"><code>base-100</code></td>
-<td data-cell="2-1"><code>#E6E4D9</code></td>
+<td data-cell="2-1"><span class="couleur"><span class="pastille pastille-e6e4d9" aria-hidden="true"></span><code>#E6E4D9</code></span></td>
 <td data-cell="2-2"><code>ui</code></td>
 <td data-cell="2-3"></td>
 </tr>
 <tr>
 <td data-cell="3-0"><code>base-150</code></td>
-<td data-cell="3-1"><code>#DAD8CE</code></td>
+<td data-cell="3-1"><span class="couleur"><span class="pastille pastille-dad8ce" aria-hidden="true"></span><code>#DAD8CE</code></span></td>
 <td data-cell="3-2"><code>ui-2</code></td>
 <td data-cell="3-3"></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>base-200</code></td>
-<td data-cell="4-1"><code>#CECDC3</code></td>
+<td data-cell="4-1"><span class="couleur"><span class="pastille pastille-cecdc3" aria-hidden="true"></span><code>#CECDC3</code></span></td>
 <td data-cell="4-2"><code>ui-3</code></td>
 <td data-cell="4-3"><code>tx</code></td>
 </tr>
 <tr>
 <td data-cell="5-0"><code>base-300</code></td>
-<td data-cell="5-1"><code>#B7B5AC</code></td>
+<td data-cell="5-1"><span class="couleur"><span class="pastille pastille-b7b5ac" aria-hidden="true"></span><code>#B7B5AC</code></span></td>
 <td data-cell="5-2"><code>tx-3</code></td>
 <td data-cell="5-3"></td>
 </tr>
 <tr>
 <td data-cell="6-0"><code>base-400</code></td>
-<td data-cell="6-1"><code>#9F9D96</code></td>
+<td data-cell="6-1"><span class="couleur"><span class="pastille pastille-9f9d96" aria-hidden="true"></span><code>#9F9D96</code></span></td>
 <td data-cell="6-2"></td>
 <td data-cell="6-3"></td>
 </tr>
 <tr>
 <td data-cell="7-0"><code>base-500</code></td>
-<td data-cell="7-1"><code>#878580</code></td>
+<td data-cell="7-1"><span class="couleur"><span class="pastille pastille-878580" aria-hidden="true"></span><code>#878580</code></span></td>
 <td data-cell="7-2"></td>
 <td data-cell="7-3"><code>tx-2</code></td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>base-600</code></td>
-<td data-cell="8-1"><code>#6F6E69</code></td>
+<td data-cell="8-1"><span class="couleur"><span class="pastille pastille-6f6e69" aria-hidden="true"></span><code>#6F6E69</code></span></td>
 <td data-cell="8-2"><code>tx-2</code></td>
 <td data-cell="8-3"></td>
 </tr>
 <tr>
 <td data-cell="9-0"><code>base-700</code></td>
-<td data-cell="9-1"><code>#575653</code></td>
+<td data-cell="9-1"><span class="couleur"><span class="pastille pastille-575653" aria-hidden="true"></span><code>#575653</code></span></td>
 <td data-cell="9-2"></td>
 <td data-cell="9-3"><code>tx-3</code></td>
 </tr>
 <tr>
 <td data-cell="10-0"><code>base-800</code></td>
-<td data-cell="10-1"><code>#403E3C</code></td>
+<td data-cell="10-1"><span class="couleur"><span class="pastille pastille-403e3c" aria-hidden="true"></span><code>#403E3C</code></span></td>
 <td data-cell="10-2"></td>
 <td data-cell="10-3"><code>ui-3</code></td>
 </tr>
 <tr>
 <td data-cell="11-0"><code>base-850</code></td>
-<td data-cell="11-1"><code>#343331</code></td>
+<td data-cell="11-1"><span class="couleur"><span class="pastille pastille-343331" aria-hidden="true"></span><code>#343331</code></span></td>
 <td data-cell="11-2"></td>
 <td data-cell="11-3"><code>ui-2</code></td>
 </tr>
 <tr>
 <td data-cell="12-0"><code>base-900</code></td>
-<td data-cell="12-1"><code>#282726</code></td>
+<td data-cell="12-1"><span class="couleur"><span class="pastille pastille-282726" aria-hidden="true"></span><code>#282726</code></span></td>
 <td data-cell="12-2"></td>
 <td data-cell="12-3"><code>ui</code></td>
 </tr>
 <tr>
 <td data-cell="13-0"><code>base-950</code></td>
-<td data-cell="13-1"><code>#1C1B1A</code></td>
+<td data-cell="13-1"><span class="couleur"><span class="pastille pastille-1c1b1a" aria-hidden="true"></span><code>#1C1B1A</code></span></td>
 <td data-cell="13-2"></td>
 <td data-cell="13-3"><code>bg-2</code></td>
 </tr>
 <tr>
 <td data-cell="14-0"><code>black</code></td>
-<td data-cell="14-1"><code>#100F0F</code></td>
+<td data-cell="14-1"><span class="couleur"><span class="pastille pastille-100f0f" aria-hidden="true"></span><code>#100F0F</code></span></td>
 <td data-cell="14-2"><code>tx</code></td>
 <td data-cell="14-3"><code>bg</code></td>
 </tr>
@@ -1054,43 +1118,43 @@
 <tbody>
 <tr>
 <td data-cell="0-0">Rouge</td>
-<td data-cell="0-1"><code>#AF3029</code></td>
-<td data-cell="0-2"><code>#D14D41</code></td>
+<td data-cell="0-1"><span class="couleur"><span class="pastille pastille-af3029" aria-hidden="true"></span><code>#AF3029</code></span></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-d14d41" aria-hidden="true"></span><code>#D14D41</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0">Orange</td>
-<td data-cell="1-1"><code>#BC5215</code></td>
-<td data-cell="1-2"><code>#DA702C</code></td>
+<td data-cell="1-1"><span class="couleur"><span class="pastille pastille-bc5215" aria-hidden="true"></span><code>#BC5215</code></span></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-da702c" aria-hidden="true"></span><code>#DA702C</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0">Jaune</td>
-<td data-cell="2-1"><code>#AD8301</code></td>
-<td data-cell="2-2"><code>#D0A215</code></td>
+<td data-cell="2-1"><span class="couleur"><span class="pastille pastille-ad8301" aria-hidden="true"></span><code>#AD8301</code></span></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-d0a215" aria-hidden="true"></span><code>#D0A215</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0">Vert</td>
-<td data-cell="3-1"><code>#66800B</code></td>
-<td data-cell="3-2"><code>#879A39</code></td>
+<td data-cell="3-1"><span class="couleur"><span class="pastille pastille-66800b" aria-hidden="true"></span><code>#66800B</code></span></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-879a39" aria-hidden="true"></span><code>#879A39</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0">Cyan</td>
-<td data-cell="4-1"><code>#24837B</code></td>
-<td data-cell="4-2"><code>#3AA99F</code></td>
+<td data-cell="4-1"><span class="couleur"><span class="pastille pastille-24837b" aria-hidden="true"></span><code>#24837B</code></span></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-3aa99f" aria-hidden="true"></span><code>#3AA99F</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0">Bleu</td>
-<td data-cell="5-1"><code>#205EA6</code></td>
-<td data-cell="5-2"><code>#4385BE</code></td>
+<td data-cell="5-1"><span class="couleur"><span class="pastille pastille-205ea6" aria-hidden="true"></span><code>#205EA6</code></span></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-4385be" aria-hidden="true"></span><code>#4385BE</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0">Violet</td>
-<td data-cell="6-1"><code>#5E409D</code></td>
-<td data-cell="6-2"><code>#8B7EC8</code></td>
+<td data-cell="6-1"><span class="couleur"><span class="pastille pastille-5e409d" aria-hidden="true"></span><code>#5E409D</code></span></td>
+<td data-cell="6-2"><span class="couleur"><span class="pastille pastille-8b7ec8" aria-hidden="true"></span><code>#8B7EC8</code></span></td>
 </tr>
 <tr>
 <td data-cell="7-0">Magenta</td>
-<td data-cell="7-1"><code>#A02F6F</code></td>
-<td data-cell="7-2"><code>#CE5D97</code></td>
+<td data-cell="7-1"><span class="couleur"><span class="pastille pastille-a02f6f" aria-hidden="true"></span><code>#A02F6F</code></span></td>
+<td data-cell="7-2"><span class="couleur"><span class="pastille pastille-ce5d97" aria-hidden="true"></span><code>#CE5D97</code></span></td>
 </tr>
 </tbody>
 </table>
@@ -1252,7 +1316,7 @@
 </tbody>
 </table>
 </div>
-<p>Le texte très atténué (<code>tx-3</code>) reste sous 3:1 dans les 2 modes&nbsp;: il ne convient qu’à un texte décoratif. En mode clair, le cyan des liens (<code>#24837B</code>) n’atteint pas 4,5:1, le minimum du niveau <span class="gloss-mot"><a class="gloss" href="#glossaire-aa" id="glossaire-ref-aa" aria-describedby="glossaire-bulle-aa">AA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-aa" aria-hidden="true">Le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant.</span></span> pour le texte courant. En mode sombre, les accents passent 4,5:1, mais leur Lc reste sous 60&nbsp;: APCA les réserve à de grands textes.</p>
+<p>Le texte très atténué (<code>tx-3</code>) reste sous 3:1 dans les 2 modes&nbsp;: il ne convient qu’à un texte décoratif. En mode clair, le cyan des liens (<span class="couleur"><span class="pastille pastille-24837b" aria-hidden="true"></span><code>#24837B</code></span>) n’atteint pas 4,5:1, le minimum du niveau <span class="gloss-mot"><a class="gloss" href="#glossaire-aa" id="glossaire-ref-aa" aria-describedby="glossaire-bulle-aa">AA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-aa" aria-hidden="true">Le niveau de conformité des WCAG visé par la plupart des sites ; il exige un contraste de 4,5:1 pour le texte courant.</span></span> pour le texte courant. En mode sombre, les accents passent 4,5:1, mais leur Lc reste sous 60&nbsp;: APCA les réserve à de grands textes.</p>
 <p>Le calcul dans OKLab ne garantit pas non plus le contraste. Il sert à l’harmonie&nbsp;: des nuances régulièrement espacées, et des teintes de même clarté apparente à la même nuance. Le contraste dépend des 2 couleurs posées l’une sur l’autre ; c’est le choix de la nuance pour chaque usage qui le règle. Flexoki a choisi les nuances 400 et 600 pour l’équilibre des teintes, et elles restent sous le seuil <span class="gloss-mot"><a class="gloss" href="#glossaire-aaa" id="glossaire-ref-aaa" aria-describedby="glossaire-bulle-aaa">AAA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-aaa" aria-hidden="true">Le niveau de conformité le plus exigeant des WCAG ; il exige un contraste de 7:1 pour le texte courant.</span></span> sur son papier. Flexoki est donc un modèle de <strong>structure</strong>, pas de <strong>valeurs</strong>&nbsp;: une <span class="gloss-mot"><a class="gloss" href="#glossaire-palette" id="glossaire-ref-palette" aria-describedby="glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-palette" aria-hidden="true">Dans TiddlyWiki, un tiddler qui associe un nom de clé à une couleur. On peut en changer sans changer de thème.</span></span> peut reprendre son organisation en rôles en choisissant et en mesurant ses propres couleurs.</p>
 <h2 id="ladaptation-de-léquipe-de-tiddlywiki">L’adaptation de l’équipe de TiddlyWiki<a class="ancre" href="#ladaptation-de-léquipe-de-tiddlywiki"><span class="visuellement-cache">Lien vers la section « L’adaptation de l’équipe de TiddlyWiki »</span><span aria-hidden="true">#</span></a></h2>
 <h3 id="historique">Historique<a class="ancre" href="#historique"><span class="visuellement-cache">Lien vers la section « Historique »</span><span aria-hidden="true">#</span></a></h3>
@@ -1281,8 +1345,8 @@
 </ul>
 <h3 id="les-écarts-avec-flexoki">Les écarts avec Flexoki<a class="ancre" href="#les-écarts-avec-flexoki"><span class="visuellement-cache">Lien vers la section « Les écarts avec Flexoki »</span><span aria-hidden="true">#</span></a></h3>
 <p><strong>Les accents abrégés ne changent pas avec le mode.</strong> Chez l’auteur, <code>re</code> désigne la nuance du mode courant&nbsp;: 600 en clair, 400 en sombre. Dans les 2 palettes de TiddlyWiki, <code>flexoki-re</code> vaut toujours la nuance 400 et <code>flexoki-re-2</code> toujours la 600. La palette claire choisit donc la variante <code>-2</code> là où elle veut la nuance 600&nbsp;: par exemple, <code>primary</code> vaut <code>flexoki-cy-2</code> en clair et <code>flexoki-cy</code> en sombre.</p>
-<p><strong>4 couleurs ne viennent pas de Flexoki 2.0.</strong> Le jaune clair du surlignage et des alertes (<code>flexoki-yellow-100</code>, <code>#FCEEB8</code>), le jaune foncé de ces mêmes zones en mode sombre (<code>flexoki-yellow-900</code>, <code>#4D3A0B</code>), <code>flexoki-cyan-950</code> (<code>#142625</code>) et <code>flexoki-cyan-050</code> (<code>#EBF2E7</code>), ces 2 dernières définies mais lues par aucune clé, diffèrent des nuances de même numéro publiées depuis, par exemple <code>#F6E2A0</code> pour le jaune 100. Elles datent de la première version des palettes, avant la gamme étendue de l’auteur ; leur origine n’a pas été trouvée.</p>
-<p><strong>2 valeurs de la palette sombre sont légèrement décalées.</strong> <code>flexoki-600</code> vaut <code>#6c6b66</code> au lieu de <code>#6F6E69</code>, et <code>flexoki-cyan-600</code> vaut <code>#227d77</code> au lieu de <code>#24837B</code>. Ces valeurs sont là depuis la première version ; aucune explication n’accompagne ce choix.</p>
+<p><strong>4 couleurs ne viennent pas de Flexoki 2.0.</strong> Le jaune clair du surlignage et des alertes (<code>flexoki-yellow-100</code>, <span class="couleur"><span class="pastille pastille-fceeb8" aria-hidden="true"></span><code>#FCEEB8</code></span>), le jaune foncé de ces mêmes zones en mode sombre (<code>flexoki-yellow-900</code>, <span class="couleur"><span class="pastille pastille-4d3a0b" aria-hidden="true"></span><code>#4D3A0B</code></span>), <code>flexoki-cyan-950</code> (<span class="couleur"><span class="pastille pastille-142625" aria-hidden="true"></span><code>#142625</code></span>) et <code>flexoki-cyan-050</code> (<span class="couleur"><span class="pastille pastille-ebf2e7" aria-hidden="true"></span><code>#EBF2E7</code></span>), ces 2 dernières définies mais lues par aucune clé, diffèrent des nuances de même numéro publiées depuis, par exemple <span class="couleur"><span class="pastille pastille-f6e2a0" aria-hidden="true"></span><code>#F6E2A0</code></span> pour le jaune 100. Elles datent de la première version des palettes, avant la gamme étendue de l’auteur ; leur origine n’a pas été trouvée.</p>
+<p><strong>2 valeurs de la palette sombre sont légèrement décalées.</strong> <code>flexoki-600</code> vaut <span class="couleur"><span class="pastille pastille-6c6b66" aria-hidden="true"></span><code>#6c6b66</code></span> au lieu de <span class="couleur"><span class="pastille pastille-6f6e69" aria-hidden="true"></span><code>#6F6E69</code></span>, et <code>flexoki-cyan-600</code> vaut <span class="couleur"><span class="pastille pastille-227d77" aria-hidden="true"></span><code>#227d77</code></span> au lieu de <span class="couleur"><span class="pastille pastille-24837b" aria-hidden="true"></span><code>#24837B</code></span>. Ces valeurs sont là depuis la première version ; aucune explication n’accompagne ce choix.</p>
 <p><strong>Une clé manque dans la palette sombre.</strong> La palette sombre nomme son noir <code>flexoki-999</code>, et non <code>flexoki-black</code>. Pourtant, sa clé <code>wikilist-item</code> lit <code>flexoki-black</code>, qu’elle ne définit pas. D’après la règle de repli de la macro <code>colour</code>, cette clé reste alors sans valeur, car la palette Vanilla ne connait pas <code>flexoki-black</code>. Elle ne sert qu’à la liste des wikis de TiddlyDesktop ; le rendu n’a pas été vérifié.</p>
 <h3 id="contraste-des-palettes-du-cœur">Contraste des palettes du cœur<a class="ancre" href="#contraste-des-palettes-du-cœur"><span class="visuellement-cache">Lien vers la section « Contraste des palettes du cœur »</span><span aria-hidden="true">#</span></a></h3>
 <p>Les palettes de TiddlyWiki héritent des limites de Flexoki, et en ajoutent par leurs choix de rôle. Voici les mesures selon les WCAG&nbsp;2 pour les paires les plus visibles de l’interface.</p>
@@ -1443,38 +1507,38 @@
 <tr>
 <td data-cell="0-0">texte</td>
 <td data-cell="0-1">noir / 200</td>
-<td data-cell="0-2">base 900, <code>#282726</code></td>
-<td data-cell="0-3">base 100, <code>#E6E4D9</code></td>
+<td data-cell="0-2">base 900, <span class="couleur"><span class="pastille pastille-282726" aria-hidden="true"></span><code>#282726</code></span></td>
+<td data-cell="0-3">base 100, <span class="couleur"><span class="pastille pastille-e6e4d9" aria-hidden="true"></span><code>#E6E4D9</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0">texte atténué</td>
 <td data-cell="1-1">600 / 500</td>
-<td data-cell="1-2">gris, <code>#585753</code></td>
-<td data-cell="1-3">gris, <code>#B7B5B0</code></td>
+<td data-cell="1-2">gris, <span class="couleur"><span class="pastille pastille-585753" aria-hidden="true"></span><code>#585753</code></span></td>
+<td data-cell="1-3">gris, <span class="couleur"><span class="pastille pastille-b7b5b0" aria-hidden="true"></span><code>#B7B5B0</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0">lien interne</td>
 <td data-cell="2-1">cyan 600 / 400</td>
-<td data-cell="2-2"><code>#005A54</code></td>
-<td data-cell="2-3"><code>#80EADF</code></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-005a54" aria-hidden="true"></span><code>#005A54</code></span></td>
+<td data-cell="2-3"><span class="couleur"><span class="pastille pastille-80eadf" aria-hidden="true"></span><code>#80EADF</code></span></td>
 </tr>
 <tr>
 <td data-cell="3-0">lien externe</td>
 <td data-cell="3-1">bleu 600 / 400</td>
-<td data-cell="3-2"><code>#084C92</code></td>
-<td data-cell="3-3"><code>#B1D9FF</code></td>
+<td data-cell="3-2"><span class="couleur"><span class="pastille pastille-084c92" aria-hidden="true"></span><code>#084C92</code></span></td>
+<td data-cell="3-3"><span class="couleur"><span class="pastille pastille-b1d9ff" aria-hidden="true"></span><code>#B1D9FF</code></span></td>
 </tr>
 <tr>
 <td data-cell="4-0">lien visité</td>
 <td data-cell="4-1">violet 600 / 400</td>
-<td data-cell="4-2"><code>#553692</code></td>
-<td data-cell="4-3"><code>#D4CDFF</code></td>
+<td data-cell="4-2"><span class="couleur"><span class="pastille pastille-553692" aria-hidden="true"></span><code>#553692</code></span></td>
+<td data-cell="4-3"><span class="couleur"><span class="pastille pastille-d4cdff" aria-hidden="true"></span><code>#D4CDFF</code></span></td>
 </tr>
 <tr>
 <td data-cell="5-0">fond du code en ligne</td>
 <td data-cell="5-1">base 100 / 850</td>
-<td data-cell="5-2"><code>#E6E4D9</code></td>
-<td data-cell="5-3"><code>#343331</code></td>
+<td data-cell="5-2"><span class="couleur"><span class="pastille pastille-e6e4d9" aria-hidden="true"></span><code>#E6E4D9</code></span></td>
+<td data-cell="5-3"><span class="couleur"><span class="pastille pastille-343331" aria-hidden="true"></span><code>#343331</code></span></td>
 </tr>
 <tr>
 <td data-cell="6-0">texte d’alerte</td>
@@ -1486,12 +1550,12 @@
 <td data-cell="7-0">titre du wiki</td>
 <td data-cell="7-1">magenta 600 / 400</td>
 <td data-cell="7-2">magenta 600</td>
-<td data-cell="7-3"><code>#FF8CC4</code></td>
+<td data-cell="7-3"><span class="couleur"><span class="pastille pastille-ff8cc4" aria-hidden="true"></span><code>#FF8CC4</code></span></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (<code>#FFFCF0</code>) sur une page un peu plus grise (base 50, <code>#F2F0E5</code>). En mode sombre, ils sont un peu plus clairs (base 950, <code>#1C1B1A</code>) que la page (noir, <code>#100F0F</code>), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre&nbsp;: <a href="code-et-titres.html">Le code en ligne et les titres</a>. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
+<p>Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (<span class="couleur"><span class="pastille pastille-fffcf0" aria-hidden="true"></span><code>#FFFCF0</code></span>) sur une page un peu plus grise (base 50, <span class="couleur"><span class="pastille pastille-f2f0e5" aria-hidden="true"></span><code>#F2F0E5</code></span>). En mode sombre, ils sont un peu plus clairs (base 950, <span class="couleur"><span class="pastille pastille-1c1b1a" aria-hidden="true"></span><code>#1C1B1A</code></span>) que la page (noir, <span class="couleur"><span class="pastille pastille-100f0f" aria-hidden="true"></span><code>#100F0F</code></span>), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre&nbsp;: <a href="code-et-titres.html">Le code en ligne et les titres</a>. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
 <p>La couleur unie du titre du wiki sert aux autres thèmes. Avec Flexoki-APCA, ce titre est peint en titane irisé, comme le cadre des tiddlers.</p>
 <h2 id="sources-consultées">Sources consultées<a class="ancre" href="#sources-consultées"><span class="visuellement-cache">Lien vers la section « Sources consultées »</span><span aria-hidden="true">#</span></a></h2>
 <ul class="sources">
