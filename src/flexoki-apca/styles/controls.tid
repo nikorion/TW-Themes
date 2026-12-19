@@ -247,6 +247,13 @@ html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui
 	box-sizing: border-box;
 	width: calc(var(--nk-combo-width) - 44px);
 }
+html .tc-edit-field-add-name-wrapper {
+	position: relative;
+}
+html .tc-edit-field-add-name-wrapper > .tc-block-dropdown {
+	top: 100%;
+	left: 0;
+}
 html :is(.tc-edit-add-tag, .tc-edit-type-selector-wrapper, .tc-edit-field-add) .tc-block-dropdown {
 	box-sizing: border-box;
 	width: var(--nk-combo-width);
@@ -616,7 +623,7 @@ html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons > .wltc-link-to-tab {
 html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab) {
 	/* less room before the label, so that the six tabs of the control panel hold in a row */
 	/* the icon target covers the last 4px of the padding box of the label */
-	padding-inline: 0.6em 40px;
+	padding-inline: 0.4em 40px;
 	margin-inline-end: 0;
 }
 html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab) {
@@ -854,10 +861,10 @@ html pre code {
    target. The outline of the keyboard focus goes to the stretched box. */
 @supports (anchor-name: --a) {
 	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a[href^="#%24%3A%2F"]) {
-		padding-inline-end: 0.85em;
+		padding-inline-end: 0.55em;
 	}
 	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a[href^="#%24%3A%2F"]) {
-		margin-inline: 0 0.3em;
+		margin-inline: 0 0.2em;
 	}
 	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] {
 		inline-size: 0;
