@@ -19,8 +19,10 @@ nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-l39: #464541
 nk-flexoki-base-l46: #585753
+nk-flexoki-red-50: #FFE1D5
 nk-flexoki-red-100: #FFCABB
-nk-flexoki-red-700: #942822
+nk-flexoki-red-600: #AF3029
+nk-flexoki-red-800: #6C201C
 nk-flexoki-red-l42: #920B0E
 nk-flexoki-orange-l42: #803100
 nk-flexoki-yellow-50: #FAEEC6
@@ -54,7 +56,8 @@ nk-flexoki-ui: <<colour nk-flexoki-base-150>>
 nk-flexoki-ui-2: <<colour nk-flexoki-base-200>>
 nk-flexoki-ui-3: <<colour nk-flexoki-base-300>>
 nk-flexoki-ui-field: <<colour nk-flexoki-base-500>>
-nk-flexoki-alert-bg: <<colour nk-flexoki-yellow-50>>
+nk-flexoki-alert-bg: <<colour nk-flexoki-red-50>>
+nk-flexoki-notice-bg: <<colour nk-flexoki-yellow-50>>
 nk-flexoki-message-bg: <<colour nk-flexoki-blue-50>>
 nk-flexoki-highlight-bg: <<colour nk-flexoki-yellow-l88>>
 nk-flexoki-tag-bg: <<colour nk-flexoki-yellow-100>>
@@ -85,7 +88,7 @@ nk-flexoki-hl-constant: <<colour nk-flexoki-yellow-l42>>
 nk-flexoki-hl-variable: <<colour nk-flexoki-blue-l42>>
 nk-flexoki-hl-invalid: <<colour nk-flexoki-red-l42>>
 nk-flexoki-hl-feature: <<colour nk-flexoki-magenta-l42>>
-nk-flexoki-danger: <<colour nk-flexoki-red-700>>
+nk-flexoki-danger: <<colour nk-flexoki-red-800>>
 nk-flexoki-info: <<colour nk-flexoki-blue-800>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>
 nk-flexoki-success: <<colour nk-flexoki-green-600>>
@@ -153,7 +156,7 @@ nk-flexoki-site-iris-6: #35699D
 nk-flexoki-site-iris-flash: transparent
 
 alert-background: <<colour nk-flexoki-alert-bg>>
-alert-border: <<colour nk-flexoki-yellow-600>>
+alert-border: <<colour nk-flexoki-red-600>>
 alert-highlight: <<colour nk-flexoki-danger>>
 alert-muted-foreground: <<colour nk-flexoki-tx-2>>
 background: <<colour nk-flexoki-bg>>
@@ -203,7 +206,7 @@ modal-footer-border: <<colour nk-flexoki-ui>>
 modal-header-border: <<colour nk-flexoki-ui>>
 muted-foreground: <<colour nk-flexoki-tx-2>>
 network-activity-foreground: <<colour nk-flexoki-success>>
-notification-background: <<colour nk-flexoki-alert-bg>>
+notification-background: <<colour nk-flexoki-notice-bg>>
 notification-border: <<colour nk-flexoki-yellow-600>>
 page-background: <<colour nk-flexoki-bg-2>>
 pre-background: <<colour nk-flexoki-inset>>
