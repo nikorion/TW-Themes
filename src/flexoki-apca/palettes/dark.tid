@@ -137,7 +137,8 @@ nk-flexoki-glow: transparent
 nk-flexoki-tab-glow: transparent
 nk-flexoki-lift: transparent
 nk-flexoki-tab-edge: #6F6E69
-nk-flexoki-title-rule: #403E3C
+nk-flexoki-title-rule: #100F0F
+nk-flexoki-title-rule-light: #343331
 nk-flexoki-head-iris-1: #B0ADFF
 nk-flexoki-head-iris-2: #E59DDF
 nk-flexoki-head-iris-3: #FC9B8B
