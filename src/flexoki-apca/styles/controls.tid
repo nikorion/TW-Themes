@@ -250,6 +250,18 @@ html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
 	flex: 1 1 0;
 	min-inline-size: 0;
 }
+/* The main tabs of the sidebar (Open, Recent, Tools, More), less padded: with the 44px link icon
+   of link-to-tabs after the selected tab, the row needed 322px in a sidebar of 308px, and the
+   last tab went to the next line (Vanilla also puts 0.3em after each tab). Now about 295px; no
+   gap between a tab and its icon, which belongs to it. */
+html .tc-sidebar-tabs-main > .tc-tab-buttons > button {
+	min-inline-size: 44px;
+	padding-inline: 0.55em;
+	margin-inline-end: 0.2em;
+}
+html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
+	margin-inline-end: 0;
+}
 html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	box-shadow: inset 0 3px 0 var(--tpc-primary);
 }
