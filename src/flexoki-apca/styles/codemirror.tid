@@ -1,6 +1,6 @@
 created: 20261209160000000
 creator: nikorion
-modified: 20261209160000000
+modified: 20261219235900000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/codemirror
@@ -44,6 +44,19 @@ html .cm-editor.cm-focused {
 @media (forced-colors: active) {
 	html .cm-editor.cm-focused {
 		outline-color: Highlight;
+	}
+}
+/* The fork wraps the editor in a box with "overflow: auto" in its style attribute, which cut the
+   focus ring, drawn outside, but at its corners. The editor scrolls itself (cm-scroller). */
+html div.tc-edit-texteditor:has(> .cm-editor) {
+	overflow: visible !important;
+}
+/* In the control panel, among one-line fields: the same frame as theirs, drawn 4px in (compact
+   drawing, styles/controls), and their radius. */
+@media not all and (any-pointer: coarse) {
+	html .tc-control-panel div.tc-edit-texteditor > .cm-editor {
+		margin: 4px;
+		border-radius: var(--nk-radius-m);
 	}
 }
 /* Same rhythm as the editor of the core (styles/editor): line height 1.6, 8 x 10 px of padding. */

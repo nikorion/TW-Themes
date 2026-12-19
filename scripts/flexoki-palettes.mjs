@@ -115,6 +115,7 @@ const OKLCH = new Set(["site-title", "tx-2", "tx-edit", "tx-term"]);
 const ACCENT_TEXT = new Set(["link", "link-ext", "link-visited",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 const ACCENT_TEXT_L = { light: 0.42, dark: 0.87 };
+const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -475,6 +476,25 @@ function build(mode) {
 			const [t, b] = under ? [o, me] : [me, o];
 			return ratio(t, b) >= min && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
 		}));
+		// Syntax colours (request of the user, 2026-12-19: less washed out, not brighter). Dark mode: each
+		// accent at the lowest OKLCH lightness at which it still passes, chroma up to CODE_CHROMA times that of
+		// Flexoki where the gamut holds it (at the shared 0.87 of the links they were pastels, the blue
+		// glaring). Light mode: the lightness of the links, the green turned from Flexoki's hue (123, olive,
+		// dull once darkened) to a leaf green.
+		if (name.startsWith("hl-") && hue !== "base") {
+			const [, C0, h0] = toOklch(FLEXOKI[hue][steps[i]]);
+			const h = !dark && hue === "green" ? rad(LEAF_HUE) : h0, C = dark ? C0 * CODE_CHROMA : C0;
+			let L = ACCENT_TEXT_L[mode], c = inGamut(L, C, h);
+			// light mode: a hair darker where the leaf green just misses 7:1
+			if (!dark) while (L > 0.38 && !passes(c)) c = inGamut(L -= 0.002, C, h);
+			if (!passes(c)) throw new Error(`${mode}: role ${name} no longer passes its thresholds`);
+			if (dark) while (passes(inGamut(L - 0.002, C, h))) c = inGamut(L -= 0.002, C, h);
+			const step = `l${Math.round(L * 100)}c`;
+			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
+			tones.set(`${hue}-${step}`, c);
+			roles.set(name, { hue, step });
+			continue;
+		}
 		if (ACCENT_TEXT.has(name)) {
 			const [, C0, h] = toOklch(FLEXOKI[hue][steps[i]]);
 			const L = ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);

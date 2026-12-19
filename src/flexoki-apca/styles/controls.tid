@@ -1,6 +1,6 @@
 created: 20261212100000000
 creator: nikorion
-modified: 20261219230000000
+modified: 20261219235900000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/controls
@@ -36,8 +36,6 @@ type: text/vnd.tiddlywiki
 	--nk-button-background: <%if [{$:/palette}getindex[button-background]!match[]] %>var(--tpc-button-background)<%else%>var(--tpc-tab-background)<%endif%>;
 	--nk-button-foreground: <%if [{$:/palette}getindex[button-foreground]!match[]] %>var(--tpc-button-foreground)<%else%>var(--tpc-foreground)<%endif%>;
 	--nk-button-border: <%if [{$:/palette}getindex[button-border]!match[]] %>var(--tpc-button-border)<%else%>var(--tpc-tiddler-editor-border)<%endif%>;
-	--nk-select-background: <%if [{$:/palette}getindex[select-tag-background]!match[]] %>var(--tpc-select-tag-background)<%else%>var(--tpc-background)<%endif%>;
-	--nk-select-foreground: <%if [{$:/palette}getindex[select-tag-foreground]!match[]] %>var(--tpc-select-tag-foreground)<%else%>var(--tpc-foreground)<%endif%>;
 }
 
 /* Check boxes and radio buttons of the browser in the primary colour. */
@@ -232,17 +230,29 @@ html .tc-type-selector-dropdown-wrapper {
 	min-width: 0;
 	max-width: 100%;
 }
-html .tc-type-selector > .tc-keyboard {
-	width: 22em;
-	flex: 0 1 auto;
-	min-width: 0;
-}
 html .tc-type-selector-dropdown-wrapper input.tc-edit-typeeditor {
 	min-width: 0;
 	width: 100%;
 }
 html .tc-type-selector > button {
 	flex: none;
+}
+/* One width for a field and its arrow, and for the list that opens under them, so that their edges
+   line up (request of the user, 2026-12-19). The field takes the width less the 44px of the arrow;
+   the names in the list wrap inside it. */
+:root {
+	--nk-combo-width: min(20rem, 72vw);
+}
+html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
+	box-sizing: border-box;
+	width: calc(var(--nk-combo-width) - 44px);
+}
+html :is(.tc-edit-add-tag, .tc-edit-type-selector-wrapper, .tc-edit-field-add) .tc-block-dropdown {
+	box-sizing: border-box;
+	width: var(--nk-combo-width);
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
 	border-start-end-radius: 0;
@@ -262,7 +272,7 @@ html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:hover {
 	background-color: var(--tpc-tab-background);
 }
-html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:focus-visible {
+html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"]) {
 	border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
 }
 html .tc-type-selector > button.tc-btn-dropdown + button.tc-btn-icon {
@@ -272,20 +282,22 @@ html .tc-type-selector > button.tc-btn-dropdown + button.tc-btn-icon {
    the user, 2026-12-19). The field keeps its own ring; the arrow, painted over the end of the field,
    draws the rest of it (a shadow of 2px, so that it follows its rounded corners) and cuts it on the
    side it shares with the field (clip-path), where the two rings meet. Either one focused rings both,
-   with the glow or the lift of focus (styles/focus). In forced colours the shadow is gone and each
+   with the glow or the lift of focus (styles/focus). The same when the arrow is clicked with the
+   mouse, which does not count as a visible focus, and while its list is open (aria-expanded).
+   In forced colours the shadow is gone and each
    keeps its own system outline. */
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown {
 	position: relative;
 	z-index: 1;
 }
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle:focus-visible) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown,
-html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:focus-visible {
+html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"]) {
 	outline-color: transparent;
 	box-shadow: 0 0 0 2px var(--tpc-primary);
 	clip-path: inset(-16px -16px -16px 0);
 	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
 }
-html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:focus-visible) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
+html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"])) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
 	outline: 2px solid var(--tpc-primary);
 	outline-offset: 0;
 	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
@@ -318,11 +330,25 @@ html input[type=search] {
 	-webkit-appearance: none;
 	appearance: none;
 }
+/* A field always stands out from the surface that holds it (request of the user, 2026-12-19): the
+   grey of the editor on the paper of a tiddler, a menu or a modal; the paper on a grey surface (the
+   page under the sidebar, the info panel, the footer of a modal). */
+:root {
+	--nk-field-background: var(--tpc-tiddler-editor-background);
+}
+html :is(.tc-sidebar-scrollable, .tc-tiddler-info, .tc-modal-footer) {
+	--nk-field-background: var(--tpc-background);
+}
+html .tc-sidebar-scrollable :is(.tc-drop-down, .tc-block-dropdown) {
+	--nk-field-background: var(--tpc-tiddler-editor-background);
+}
+html :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select, textarea:not(.tc-edit-texteditor)) {
+	background-color: var(--nk-field-background);
+	color: var(--tpc-foreground);
+}
 /* List boxes keep the arrow of the browser, which follows the colour of their text. */
 html select {
 	padding: 0 6px 0 10px;
-	background-color: var(--nk-select-background);
-	color: var(--nk-select-foreground);
 }
 /* Text areas other than the text editor. */
 html textarea:not(.tc-edit-texteditor) {
@@ -367,6 +393,18 @@ html .tc-tab-set.tc-vertical > .tc-tab-buttons.tc-vertical {
 html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
 	flex: 1 1 0;
 	min-inline-size: 0;
+}
+/* The line beside a column of tabs, like the line under a row (request of the user, 2026-12-19):
+   drawn over the inactive tabs, which overlap it by its width, and hidden by the selected one, which
+   opens into its content. */
+html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
+	border-inline-start-color: var(--tpc-tab-divider);
+}
+html .tc-tab-set > .tc-tab-buttons.tc-vertical > button:not(.tc-tab-selected) {
+	border-inline-end: 1px solid var(--tpc-tab-divider);
+}
+html .tc-tab-set > .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
+	border-inline-end: 1px solid var(--tpc-tab-background-selected);
 }
 /* The main tabs of the sidebar (Open, Recent, Tools, More), less padded, so that the row holds in
    a sidebar of 308px with the link icon of link-to-tabs inside the selected tab. */
@@ -569,26 +607,30 @@ html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab {
 	/* the height of the tab less its bottom margin of -1px in Vanilla */
 	margin-block-start: -43px;
 }
-/* Room for the icon in the tab that shows it (the selected one, or every tab when the plugin is
-   set to show them all): at the end of the label in a row, under it in the narrow column of
-   vertical tabs. The tab loses the gap after it, which goes after the icon. */
-<%if [{$:/plugins/wikilabs/link-to-tabs/config!!show-all-links}match[none]] %>
-html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
+/* Room for the icon, at the end of the label. In a tiddler or a modal every tab shows it, selected
+   or not (request of the user, 2026-12-19: a tab that widened when selected made the row move under
+   the pointer). The tab loses the gap after it, which goes after the icon. */
+html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons > .wltc-link-to-tab {
+	display: inline-block;
+}
+html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab) {
+	/* less room before the label, so that the six tabs of the control panel hold in a row */
+	/* the icon target covers the last 4px of the padding box of the label */
+	padding-inline: 0.6em 40px;
+	margin-inline-end: 0;
+}
+html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab) {
+	padding-inline-end: 44px;
+}
+/* In the sidebar, four tabs with four icons do not hold in a row: no room made, and no icon there
+   (below). Other tabs outside a tiddler: room in the selected one, as the plugin shows it. */
+html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
 	padding-inline-end: 44px;
 	margin-inline-end: 0;
 }
-html .tc-tab-buttons.tc-vertical > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
-	padding-block-end: 44px;
-}
-<%else%>
-html .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab) {
+html .tc-sidebar-scrollable .tc-tab-buttons.tc-vertical > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
 	padding-inline-end: 44px;
-	margin-inline-end: 0;
 }
-html .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab) {
-	padding-block-end: 44px;
-}
-<%endif%>
 /* The tabs of the "More" sidebar tab have a border in a fixed grey (#ccc) in Vanilla. */
 html .tc-more-sidebar > .tc-tab-set > .tc-tab-buttons > button {
 	border-inline-end-color: var(--tpc-tab-border);
@@ -762,6 +804,14 @@ html pre code {
 		outline-offset: -4px;
 		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
 	}
+	/* Drawn 4px in from its box: the field of a list and the list itself line up on its frame. */
+	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
+		width: calc(var(--nk-combo-width) - 40px);
+	}
+	html :is(.tc-edit-add-tag, .tc-edit-type-selector-wrapper, .tc-edit-field-add) .tc-block-dropdown {
+		margin-inline-start: 4px;
+		width: calc(var(--nk-combo-width) - 4px);
+	}
 	/* Plain buttons, the arrow of a field with a list: drawn 36px, target 44px. */
 	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
 	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown {
@@ -788,35 +838,35 @@ html pre code {
 	/* The field ringed with its arrow: its ring and frame as when it is focused, the end of its ring
 	   cut off (in its transparent border, under the arrow), so that no line of the primary colour
 	   divides the field from its arrow. */
-	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:focus-visible) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
+	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"])) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
 		outline-offset: -4px;
 		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
 	}
 	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle:focus-visible,
-	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:focus-visible) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
+	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"])) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
 		clip-path: inset(-16px 4px -16px -16px);
 	}
 }
 
-/* The selected tab that leads to a system tiddler shows no icon, like the settings of the control
-   panel (request of the user, 2026-12-19): its label, in the colour of links, stays the link. Only
+/* In the sidebar, the selected tab that leads to a system tiddler shows no icon, so that its row
+   holds (request of the user, 2026-12-19): its label, in the colour of links, stays the link. Only
    where the link is stretched over the tab (anchor positioning): elsewhere the icon is the only
    target. The outline of the keyboard focus goes to the stretched box. */
 @supports (anchor-name: --a) {
-	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a[href^="#%24%3A%2F"]) {
+	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a[href^="#%24%3A%2F"]) {
 		padding-inline-end: 0.85em;
 	}
-	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a[href^="#%24%3A%2F"]) {
+	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a[href^="#%24%3A%2F"]) {
 		margin-inline: 0 0.3em;
 	}
-	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] {
+	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] {
 		inline-size: 0;
 		outline: none;
 	}
-	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] svg {
+	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] svg {
 		display: none;
 	}
-	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"]:focus-visible::before {
+	html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"]:focus-visible::before {
 		outline: 2px solid var(--tpc-primary);
 		outline-offset: -2px;
 		border-radius: var(--nk-radius-m);
