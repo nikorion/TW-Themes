@@ -64,6 +64,7 @@ nk-flexoki-notice-bg: <<colour nk-flexoki-yellow-50>>
 nk-flexoki-message-bg: <<colour nk-flexoki-blue-50>>
 nk-flexoki-highlight-bg: <<colour nk-flexoki-yellow-l88>>
 nk-flexoki-tag-bg: <<colour nk-flexoki-cyan-100>>
+nk-flexoki-tag-tx: <<colour nk-flexoki-base-900>>
 nk-flexoki-insert-bg: <<colour nk-flexoki-green-100>>
 nk-flexoki-delete-bg: <<colour nk-flexoki-red-100>>
 nk-flexoki-selection-bg: <<colour nk-flexoki-blue-150>>
@@ -253,7 +254,7 @@ table-border: <<colour nk-flexoki-ui-2>>
 table-footer-background: <<colour nk-flexoki-surface-2>>
 table-header-background: <<colour nk-flexoki-surface>>
 tag-background: <<colour nk-flexoki-tag-bg>>
-tag-foreground: <<colour nk-flexoki-tx>>
+tag-foreground: <<colour nk-flexoki-tag-tx>>
 testcase-accent-level-1: <<colour nk-flexoki-blue-150>>
 testcase-accent-level-2: <<colour nk-flexoki-yellow-200>>
 testcase-accent-level-3: <<colour nk-flexoki-green-200>>

@@ -179,7 +179,8 @@ nk-flexoki-green-850: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/pal
 nk-flexoki-green-900: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-green-900"/>
 nk-flexoki-green-l83c: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-green-l83c"/>
 nk-flexoki-cyan-300: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-cyan-300"/>
-nk-flexoki-cyan-850: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-cyan-850"/>
+nk-flexoki-cyan-l36: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-cyan-l36"/>
+nk-flexoki-cyan-l86: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-cyan-l86"/>
 nk-flexoki-cyan-l87: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-cyan-l87"/>
 nk-flexoki-cyan-l83c: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-cyan-l83c"/>
 nk-flexoki-blue-200: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-blue-200"/>
@@ -210,6 +211,7 @@ nk-flexoki-notice-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/pal
 nk-flexoki-message-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-message-bg"/>
 nk-flexoki-highlight-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-highlight-bg"/>
 nk-flexoki-tag-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tag-bg"/>
+nk-flexoki-tag-tx: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tag-tx"/>
 nk-flexoki-insert-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-insert-bg"/>
 nk-flexoki-delete-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-delete-bg"/>
 nk-flexoki-selection-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-selection-bg"/>

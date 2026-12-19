@@ -154,6 +154,23 @@ const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(
 // paper of Flexoki, and to its page, base 50, so that the gap tiddler / page stays 1.11:1 (the cream
 // page under the white paper made 1.17:1).
 const TONED = {
+	// Tag pills (request of the user, 2026-12-19: too dull, the text too white in dark mode). Dark mode:
+	// the text in the cyan 150 of Flexoki instead of the body text, and behind it the most vivid teal
+	// that keeps 7:1 and Lc 60 with it: the highest chroma of the sRGB gamut, at the lightest value that
+	// passes (hue 188; yellower or bluer is another colour). Light mode unchanged.
+	"tag-bg": {
+		dark: () => {
+			const t = parse(FLEXOKI.cyan["150"]);
+			let x;
+			for (let L = 0.25; L < 0.6; L += 0.002) {
+				const c = inGamut(L, 0.4, rad(188));
+				if (ratio(t, parse(c)) < 7 || Math.abs(apca(t, parse(c))) < 60) break;
+				x = c;
+			}
+			return ["cyan", x];
+		},
+	},
+	"tag-tx": { dark: () => ["cyan", FLEXOKI.cyan["150"]] },
 	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
 	// turned towards red, hue 93 to 82, same OKLCH lightness and chroma. Dark mode: the brown of the
 	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
@@ -202,6 +219,7 @@ const ROLES = [
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "yellow", "150", "850"],
 	["tag-bg", "cyan", "100", "850"],
+	["tag-tx", "base", "900", "200"], // text of the tag pills: the body text, tinted in dark mode (TONED)
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
 	["selection-bg", "blue", "150", "800"],
@@ -218,7 +236,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "notice-bg", "message-bg", "tag-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -430,7 +448,7 @@ const KEYS = {
 	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "ui-2", "tab-border": "ui-2", "tab-divider": "ui-2",
 	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",
 	"table-border": "ui-2", "table-footer-background": "surface-2", "table-header-background": "surface",
-	"tag-background": "tag-bg", "tag-foreground": "tx",
+	"tag-background": "tag-bg", "tag-foreground": "tag-tx",
 	"testcase-accent-level-1": "blue-L150-D800", "testcase-accent-level-2": "yellow-L200-D700", "testcase-accent-level-3": "green-L200-D700",
 	"tiddler-background": "=background", "tiddler-border": "ui-2",
 	"tiddler-controls-foreground-hover": "tx", "tiddler-controls-foreground": "icon", "tiddler-controls-foreground-selected": "title",
