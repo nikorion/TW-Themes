@@ -270,7 +270,13 @@ const ROLES = [
 // the user, 2026-12-12: not seen there): a grey band at 7:1 could not be lighter than the metal
 // (#52585E against #4F5862, invisible), and the gold one tried the same day (fh, at the highest chroma
 // of the gamut, board C:\transit\TW-Themes\plan5\titres-clair.html, variant C) did not show either.
-const CHROME = { h: 250, c: 0.02, th: 60, tc: 0.05, fh: 75 }; // OKLCH hue and chroma of the metal, of its warm tint, hue of the gold flash
+// Stronger on 2026-12-19 (request of the user: "renforce l'effet chromé, si ça ne nuit pas à
+// l'accessibilité"): the classic chrome, the sky brightening down to a sharp horizon, the ground
+// dropping there to the darkest tone and warming up below, a highlight before the next sky. Every
+// tone spans the whole range the thresholds leave (darkest at the ratio in dark mode, lightest at it
+// in light mode), the sky and the ground more tinted (chroma 0.06 and 0.08); before, the horizon of
+// dark mode joined two tones a few hundredths of lightness apart (#899EB4 over #919BA6): not seen.
+const CHROME = { h: 250, c: 0.015, sc: 0.06, th: 60, tc: 0.08, fh: 75 }; // OKLCH hue and chroma of the metal, of the sky, of its warm ground, hue of the gold flash
 const CHROME_RATIO = { light: 7, dark: 4.5 };
 const CHROME_SETS = [["", 60], ["title-", 45]];
 function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
@@ -285,13 +291,16 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		if (!ok(x)) throw new Error(`${mode}: no chrome tone at Lc ${minLc}`);
 		return x;
 	};
-	const mid = light ? L - 0.11 : Math.min(0.93, L + 0.08);
+	// From the darkest to the brightest tone the thresholds allow
+	const lo = light ? Math.max(0.2, L - 0.3) : L;
+	const hi = light ? L : 0.975;
+	const at = (f) => lo + (hi - lo) * f;
 	return {
-		mid: col(mid),
-		hi: col(light ? L : 0.975, light ? CHROME.c : CHROME.c * 0.45),
-		sky: col(mid, 0.04, 250), // just above the horizon
-		lo: col(light ? L - 0.24 : L), // the horizon
-		ground: col(light ? L - 0.04 : Math.max(L + 0.06, 0.86), CHROME.tc, CHROME.th),
+		mid: col(at(0.35), CHROME.sc * 0.6), // top of the sky
+		sky: col(at(0.88), CHROME.sc), // just above the horizon, the brightest of the sky
+		lo: col(lo, CHROME.c, CHROME.th), // the horizon, the darkest tone
+		ground: col(at(0.6), CHROME.tc, CHROME.th), // the warm ground below
+		hi: col(hi, CHROME.c * 0.5), // the highlight before the next sky
 		flash: light ? "transparent" : "#FFFDF5", // the swept band, none in light mode
 	};
 }

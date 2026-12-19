@@ -1,6 +1,6 @@
 created: 20261209000000000
 creator: nikorion
-modified: 20261213080000000
+modified: 20261219120000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/metal
@@ -43,7 +43,11 @@ type: text/css
    the text for a few hours the same day; chosen on 2026-12-11 from the board
    C:\transit\TW-Themes\titres-metal.html): a sharp horizon, cool sky above and warm ground below, in
    bands repeating every 120 px and fixed to the window, so that they slide over the title as the
-   story scrolls; and a bright band (nk-flexoki-chrome-title-flash) swept across the title as it moves
+   story scrolls. Stronger on 2026-12-19 (request of the user, within the thresholds): the sky
+   brightens down to the horizon, a hard edge (two stops at 56 px) drops to the darkest tone, the
+   ground warms up below, then a highlight; in Gecko, where nothing is fixed, the bands start at the
+   top of the title and --nk-chrome-shift brings the horizon up into the letters (at 60 px it fell
+   below a 51 px title: never seen there). And a bright band (nk-flexoki-chrome-title-flash) swept across the title as it moves
    up the window (choice of the user, 2026-12-12, after a few hours without it): a view timeline, no
    JS, the band crossing between 14.3% and 85.7% of the range, as on the board; a tenth of the 300%
    background wide at full strength, a third of the title (4% until the user asked for it less
@@ -181,13 +185,12 @@ type: text/css
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
 			--nk-metal-chrome: repeating-linear-gradient(180deg,
-				var(--nk-chrome-mid) 0,
-				var(--nk-chrome-hi) 46px,
-				var(--nk-chrome-sky) 60px,
-				var(--nk-chrome-lo) 65px,
-				var(--nk-chrome-ground) 91px,
-				var(--nk-chrome-hi) 108px,
-				var(--nk-chrome-mid) 120px);
+				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 0px),
+				var(--nk-chrome-sky) calc(var(--nk-chrome-shift, 0px) + 56px),
+				var(--nk-chrome-lo) calc(var(--nk-chrome-shift, 0px) + 56px),
+				var(--nk-chrome-ground) calc(var(--nk-chrome-shift, 0px) + 94px),
+				var(--nk-chrome-hi) calc(var(--nk-chrome-shift, 0px) + 108px),
+				var(--nk-chrome-mid) calc(var(--nk-chrome-shift, 0px) + 120px));
 		}
 		/* Tiddler title: a swept band over the chrome (h1 and h2 leave the chrome aside) */
 		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
@@ -216,6 +219,10 @@ type: text/css
 			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title,
 			html body.tc-body .tc-site-title {
 				background-attachment: scroll, scroll;
+			}
+			/* the bands start at the top of the title: the horizon moved up into the letters */
+			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
+				--nk-chrome-shift: calc(0.75em - 56px);
 			}
 		}
 	}
