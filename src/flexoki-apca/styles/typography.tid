@@ -35,17 +35,20 @@ type: text/css
 /* A groove under the title of a tiddler, in view mode, as if a blade had been pressed into the
    paper, to set it apart from the h1 headings of its text, which share its colour and font (requests
    of the user, 2026-12-19). No hard line: a soft shade over a soft lit edge in one gradient, the
-   same thickness all along. Not on a folded tiddler, where no subtitle follows the title. With
+   same thickness all along. In light mode, a faint veil around it lets the white edge show on the
+   near-white paper. Not on a folded tiddler, where no subtitle follows the title. With
    another palette, the shade alone, in tiddler-border. */
 html .tc-tiddler-view-frame:has(.tc-subtitle) .tc-titlebar {
 	background-image: linear-gradient(to bottom, transparent,
 		var(--tpc-nk-flexoki-title-rule, var(--tpc-tiddler-border)) 40%,
-		var(--tpc-nk-flexoki-title-rule-light, transparent) 75%, transparent);
-	background-size: 100% 5px;
-	background-position: 0 100%;
+		var(--tpc-nk-flexoki-title-rule-light, transparent) 75%, transparent),
+		linear-gradient(to bottom, transparent,
+		var(--tpc-nk-flexoki-title-rule-halo, transparent) 30% 75%, transparent);
+	background-size: 100% 5px, 100% 11px;
+	background-position: 0 calc(100% - 3px), 0 100%;
 	background-repeat: no-repeat;
-	padding-bottom: calc(0.3em + 5px);
-	margin-bottom: 0.3em;
+	padding-bottom: calc(0.3em + 8px);
+	margin-bottom: calc(0.3em - 3px);
 }
 
 /* Serif titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
