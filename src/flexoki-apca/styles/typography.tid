@@ -36,7 +36,7 @@ type: text/css
    its text, which share its colour and font (request of the user, 2026-12-19). Not on a folded
    tiddler, where no subtitle follows the title. */
 html .tc-tiddler-view-frame:has(.tc-subtitle) .tc-titlebar {
-	border-bottom: 1px solid var(--tpc-tiddler-border);
+	border-bottom: 1px solid var(--tpc-nk-flexoki-title-rule, var(--tpc-tiddler-border));
 	padding-bottom: 0.3em;
 	margin-bottom: 0.3em;
 }

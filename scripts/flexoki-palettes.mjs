@@ -588,6 +588,9 @@ function build(mode) {
 		`nk-flexoki-tab-glow: transparent`,
 		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
+		// The line under a tiddler title (styles/typography): tiddler-border in light mode; in dark mode
+		// that grey (base 600) weighed more, so base 800, about the same 1.6:1 on the tiddler
+		`nk-flexoki-title-rule: ${dark ? FLEXOKI.base["800"] : hex("ui-2")}`,
 	);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
