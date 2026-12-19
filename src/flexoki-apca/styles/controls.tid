@@ -237,6 +237,19 @@ html .tc-tab-buttons.tc-vertical > button {
 	border-start-end-radius: 0;
 	border-end-end-radius: 0;
 }
+/* Vertical tabs: Vanilla gives the column 30% of the set (the content never shrinks below 70%),
+   so in a narrow sidebar its labels broke inside words ("Manquant / s"). The column takes the
+   width of its longest label instead, up to half of the set, and the content the rest; a label
+   wider than that wraps between words, and inside a word only if one word is wider still. */
+html .tc-tab-set.tc-vertical > .tc-tab-buttons.tc-vertical {
+	flex: 0 0 auto;
+	inline-size: max-content;
+	max-inline-size: 50%;
+}
+html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
+	flex: 1 1 0;
+	min-inline-size: 0;
+}
 html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	box-shadow: inset 0 3px 0 var(--tpc-primary);
 }
@@ -290,13 +303,18 @@ html .tc-tab-buttons > .wltc-link-to-tab svg {
 	fill: currentColor;
 	color: inherit;
 }
-html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab {
+/* Out of the flow (absolute, at its static place under the tab, then lifted), not a float as in
+   the plugin: a float would widen the column, which takes the width of its longest label. */
+html .tc-tab-buttons.tc-vertical {
 	position: relative;
-	float: right;
-	block-size: 0;
+}
+html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab {
+	position: absolute;
+	float: none;
+	inset-block-start: auto;
+	inset-inline: auto 0;
 	/* the height of the tab less its bottom margin of -1px in Vanilla */
-	inset-block-start: -43px;
-	inset-inline-start: 0;
+	margin-block-start: -43px;
 }
 /* Room under the label of the tab that shows the icon (the selected one, or every tab when the
    plugin is set to show them all), not beside it: the column of vertical tabs is narrow. */
