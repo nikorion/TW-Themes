@@ -10,6 +10,7 @@ nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-300: #B7B5AC
 nk-flexoki-base-400: #9F9D96
 nk-flexoki-base-600: #6F6E69
+nk-flexoki-base-800: #403E3C
 nk-flexoki-base-850: #343331
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
@@ -61,7 +62,7 @@ nk-flexoki-code-bg: <<colour nk-flexoki-base-850>>
 nk-flexoki-surface: <<colour nk-flexoki-base-900>>
 nk-flexoki-surface-2: <<colour nk-flexoki-base-850>>
 nk-flexoki-ui: <<colour nk-flexoki-base-850>>
-nk-flexoki-ui-2: <<colour nk-flexoki-base-600>>
+nk-flexoki-ui-2: <<colour nk-flexoki-base-800>>
 nk-flexoki-ui-3: <<colour nk-flexoki-base-600>>
 nk-flexoki-ui-field: <<colour nk-flexoki-base-600>>
 nk-flexoki-alert-bg: <<colour nk-flexoki-red-950>>
@@ -136,7 +137,7 @@ nk-flexoki-chrome-blend: darken
 nk-flexoki-glow: transparent
 nk-flexoki-tab-glow: transparent
 nk-flexoki-lift: transparent
-nk-flexoki-tab-edge: #6F6E69
+nk-flexoki-tab-edge: #403E3C
 nk-flexoki-title-rule: #403E3C
 nk-flexoki-head-iris-1: #B0ADFF
 nk-flexoki-head-iris-2: #E59DDF

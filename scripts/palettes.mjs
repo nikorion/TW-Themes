@@ -66,8 +66,8 @@ const THEMES = {
 			"sidebar-tab-foreground|sidebar-tab-background": 4.5, "alert-muted-foreground|alert-background": 4.5,
 		},
 		pairs: [
-			["tiddler-border", "background", 0, 15],
-			["table-border", "background", 0, 15],
+			["tiddler-border", "background", 0, [15, 0]],
+			["table-border", "background", 0, [15, 0]],
 			["blockquote-bar", "background", 0, 15],
 			// Controls (styles/controls.tid): label of a button 7:1 and Lc 60; border of the buttons,
 			// fields and menus 3:1 on every surface they stand on (WCAG 1.4.11); text of a list box

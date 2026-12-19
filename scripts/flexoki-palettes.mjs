@@ -206,7 +206,11 @@ const ROLES = [
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
 	["surface-2", "base", "150", "850"], // table footer, selected list items
 	["ui", "base", "150", "850"], // subtle borders and dividers
-	["ui-2", "base", "200", "800", [["bg", 0, 15]]], // borders of tiddlers, fields, menus (APCA: Lc 15)
+	// Lines of the interface (tables, tabs, hr, tiddlers, modals): soft in both modes, the grey of the
+	// line under a tiddler title (choice of the user, 2026-12-20). Decorative, so no APCA minimum: at
+	// Lc 15 the dark mode went up to base 600, much heavier than in light mode. Borders of the fields,
+	// buttons and menus are not concerned (ui-field).
+	["ui-2", "base", "200", "800"],
 	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // blockquote bar, scrollbars
 	// Border of the edit fields, buttons and drop-down menus: 3:1 (WCAG 1.4.11) on every surface they
 	// stand on (tiddler, page for the sidebar search, inset for the modal footer); the field and the
@@ -588,9 +592,8 @@ function build(mode) {
 		`nk-flexoki-tab-glow: transparent`,
 		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
-		// The line under a tiddler title (styles/typography): tiddler-border in light mode; in dark mode
-		// that grey (base 600) weighed more, so base 800, about the same 1.6:1 on the tiddler
-		`nk-flexoki-title-rule: ${dark ? FLEXOKI.base["800"] : hex("ui-2")}`,
+		// The line under a tiddler title (styles/typography), the same grey as the other lines
+		`nk-flexoki-title-rule: ${hex("ui-2")}`,
 	);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
