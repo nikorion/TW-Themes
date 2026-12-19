@@ -286,6 +286,7 @@ const CHROME = { h: 250, c: 0.015, sc: 0.06, th: 60, tc: 0.08, fh: 75 }; // OKLC
 // prettier and more visible). In light mode it opens the range of the chrome: from the same dark
 // horizon (0.2) up to a lighter highlight, and room for a swept band.
 const CHROME_RATIO = { light: 4.5, dark: 4.5 };
+const CHROME_SPREAD = 0.5;
 // The title of the draft in edit mode (request of the user, 2026-12-19: the chrome on it, so that
 // its buttons do not stand apart from it): 16px, body text, so 7:1 and Lc 75 in both modes.
 const CHROME_SETS = [["", 60], ["title-", 45], ["small-", 75, 7]];
@@ -301,9 +302,10 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		if (!ok(x)) throw new Error(`${mode}: no chrome tone at Lc ${minLc}`);
 		return x;
 	};
-	// From the darkest to the brightest tone the thresholds allow
-	const lo = light ? Math.max(0.2, L - 0.4) : L;
-	const hi = light ? L : 0.975;
+	// CHROME_SPREAD of the range the thresholds leave: the whole of it made too strong a contrast
+	// between the horizon and the highlight (request of the user, 2026-12-19: discreet)
+	const lo = light ? L - (L - Math.max(0.2, L - 0.4)) * CHROME_SPREAD : L;
+	const hi = light ? L : L + (0.975 - L) * CHROME_SPREAD;
 	const at = (f) => lo + (hi - lo) * f;
 	return {
 		mid: col(at(0.35), CHROME.sc * 0.6), // top of the sky
@@ -311,9 +313,9 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 		lo: col(lo, CHROME.c, CHROME.th), // the horizon, the darkest tone
 		ground: col(at(0.6), CHROME.tc, CHROME.th), // the warm ground below
 		hi: col(hi, CHROME.c * 0.5), // the highlight before the next sky
-		// the swept band: near white in dark mode; in light mode the lightest warm grey at the ratio
-		// (none until 2026-12-19: at 7:1 it could not be lighter than the metal)
-		flash: light ? col(hi + 0.02, 0.02, CHROME.fh) : "#FFFDF5",
+		// the swept band: a warm tone just above the highlight (near white in dark mode until
+		// 2026-12-19, too strong a flash)
+		flash: col(light ? hi + 0.02 : hi + 0.03, 0.02, CHROME.fh),
 	};
 }
 

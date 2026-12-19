@@ -216,11 +216,11 @@ type: text/css
 		   it the scroller of the view timelines: clipped below, as the title bar. */
 		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
 			background-image:
-				linear-gradient(105deg, transparent 38%, var(--nk-chrome-flash) 45%, var(--nk-chrome-flash) 55%, transparent 62%),
+				linear-gradient(105deg, transparent 30%, var(--nk-chrome-flash) 47%, var(--nk-chrome-flash) 53%, transparent 70%),
 				var(--nk-metal-chrome);
 			background-size: 300% 100%, auto;
 			background-repeat: no-repeat, repeat;
-			background-attachment: scroll, fixed;
+			background-attachment: scroll, scroll;
 			background-position: 50% 0, 0 0;
 		}
 		@supports (animation-timeline: view()) {
@@ -272,11 +272,11 @@ type: text/css
 			border-radius: inherit;
 			pointer-events: none;
 			background-image:
-				linear-gradient(105deg, transparent 38%, var(--nk-chrome-flash) 45%, var(--nk-chrome-flash) 55%, transparent 62%),
+				linear-gradient(105deg, transparent 30%, var(--nk-chrome-flash) 47%, var(--nk-chrome-flash) 53%, transparent 70%),
 				var(--nk-metal-chrome);
 			background-size: 300% 100%, auto;
 			background-repeat: no-repeat, repeat;
-			background-attachment: scroll, fixed;
+			background-attachment: scroll, scroll;
 			background-position: 50% 0, 0 0;
 			mix-blend-mode: var(--tpc-nk-flexoki-chrome-blend, normal);
 		}
@@ -320,11 +320,11 @@ type: text/css
 			inset: 0;
 			pointer-events: none;
 			background-image:
-				linear-gradient(105deg, transparent 38%, var(--nk-chrome-flash) 45%, var(--nk-chrome-flash) 55%, transparent 62%),
+				linear-gradient(105deg, transparent 30%, var(--nk-chrome-flash) 47%, var(--nk-chrome-flash) 53%, transparent 70%),
 				var(--nk-metal-chrome);
 			background-size: 300% 100%, auto;
 			background-repeat: no-repeat, repeat;
-			background-attachment: scroll, fixed;
+			background-attachment: scroll, scroll;
 			background-position: 50% 0, 0 0;
 			mix-blend-mode: var(--tpc-nk-flexoki-chrome-blend, normal);
 		}
@@ -337,25 +337,25 @@ type: text/css
 				}
 			}
 		}
+		/* The chrome is held on its title and its buttons, not fixed to the window: fixed, its bands of
+		   120px crossed the letters at each notch of the wheel, dark then light (request of the user,
+		   2026-12-19: discreet). The bands start at the top of the box: --nk-chrome-shift moves the
+		   horizon up into the letters. Title, and the title of the draft. */
+		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
+			--nk-chrome-shift: calc(0.75em - 56px);
+		}
+		/* the buttons, aligned on the top of the title (37.6px): the same horizon, through the icons */
+		html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button)::after {
+			--nk-chrome-shift: -28px;
+		}
+		/* the icon, in the line of the title: the horizon of the title */
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon:has(> svg)::after {
+			--nk-chrome-shift: calc(0.5em - 56px);
+		}
 		/* Gecko: nothing fixed in clipped text */
 		@supports (-moz-appearance: none) {
-			html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title),
 			html body.tc-body .tc-site-title {
 				background-attachment: scroll, scroll;
-			}
-			/* the bands start at the top of the title: the horizon moved up into the letters */
-			html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
-				--nk-chrome-shift: calc(0.75em - 56px);
-			}
-			/* the buttons, aligned on the top of the title (37.6px): the same horizon, through the icons */
-			html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button)::after {
-				background-attachment: scroll, scroll;
-				--nk-chrome-shift: -28px;
-			}
-			/* the icon, in the line of the title: the horizon of the title */
-			html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon:has(> svg)::after {
-				background-attachment: scroll, scroll;
-				--nk-chrome-shift: calc(0.5em - 56px);
 			}
 		}
 	}
