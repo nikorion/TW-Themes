@@ -332,6 +332,14 @@ html :is(input:is([type=text], [type=search], [type=number], [type=password], [t
 html :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):focus-visible {
 	border-radius: var(--nk-radius-m);
 }
+/* A list box is ringed as soon as it has the focus, a click with the mouse included, which is not a
+   visible focus for a list box (request of the user, 2026-12-19): like a text field, and like a field
+   with a list and its arrow below. */
+html select:focus {
+	outline: 2px solid var(--tpc-primary);
+	outline-offset: 0;
+	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
+}
 /* The search fields of the browser draw their own inset frame. */
 html input[type=search] {
 	-webkit-appearance: none;
@@ -549,15 +557,14 @@ html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a) {
 }
 /* Hover: the icon and the label make one link (request of the user, 2026-12-19; a light square
    under the icon alone stood out of the tab): the label of the tab is underlined, like a link of the
-   text. No change of surface, which altered the glazed paper (request of the user, 2026-12-19). */
-html .tc-tab-buttons > button:has(+ .wltc-link-to-tab > a:hover) {
+   text. No change of surface, which altered the glazed paper (request of the user, 2026-12-19).
+   Selected tab only: on an inactive tab, hovering its icon changes neither the label nor the colour
+   (request of the user, 2026-12-19). */
+html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a:hover) {
 	color: var(--tpc-tiddler-link-foreground);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	transition-duration: 0.2s;
-}
-html .tc-tab-buttons > .wltc-link-to-tab > a:hover {
-	color: var(--tpc-tiddler-link-foreground);
 }
 /* The label of the selected tab is the link too (request of the user, 2026-12-19): the link of the
    plugin, a sibling of the tab, is stretched over the whole tab by a pseudo-element sized with CSS
@@ -800,7 +807,8 @@ html pre code {
 		/* room between the frame and the text: 3px in Vanilla for the fields of the editor */
 		padding-inline: 10px;
 	}
-	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):focus-visible {
+	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):focus-visible,
+	html:root select:focus {
 		outline: 2px solid var(--tpc-primary);
 		outline-offset: -4px;
 		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
