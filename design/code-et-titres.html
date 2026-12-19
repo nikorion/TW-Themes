@@ -13,35 +13,38 @@
 @layer reset, base, mise-en-page, composants, code, utilitaires;
 
 /* ---------- Jetons de design ----------
-   Deux mesures sur --fond (#14151f) : WCAG 2 (ratio) et APCA (Lc, candidat pour WCAG 3).
-   Texte 11,6:1 / Lc 76 (doux, sans blanc pur, comme le chapô) ; titres Lc 97 ; chapô Lc 76 ;
-   liens, survol, code en ligne Lc 74 (suffisant pour 19 px en graisse 400) ;
-   atténué Lc 70 (sommaire, étiquettes) ; commentaires de code Lc 60. */
+   Seuils des thèmes de l'utilisateur (2026-12-19, guide documentation-numerique, mode sombre) :
+   7:1 pour tout texte, et en APCA (Lc, valeur absolue) sur chaque fond où la couleur se pose :
+   texte courant Lc 88 (niveau Silver d'APCA à 19 px en graisse 350, interpolé entre 300 et 400 ;
+   Lc 85 dans les thèmes, en graisse 400) ; titres, liens, survol, code, accents Lc 75 ;
+   atténué Lc 60 (mesuré : 68) ; commentaires de code Lc 60 ; bordures Lc 15, bordure des
+   boutons 3:1 (WCAG 1.4.11). Teintes et chroma d'origine gardés, seule la clarté OKLCH monte. */
 :root {
   color-scheme: dark;
   --fond: #14151f;
   --fond-haut: #191a28;
   --surface: #1c1e2c;
   --surface-2: #242739;
-  --bordure: #30344a;
-  --bordure-douce: #262a3c;
+  --bordure: #555a72; /* Lc 15 sur fond, surface et surface-2 */
+  --bordure-douce: #52576b; /* Lc 15 sur fond et surface */
+  --bordure-controle: #6b7089; /* 3:1 sur fond, surface et surface-2 : contour des boutons (WCAG 1.4.11) */
 
-  --texte: #cacedc; /* même teinte que le chapô : moins d'éblouissement sur fond sombre */
+  --texte: #e1e5f3; /* Lc 88,5 au pire (surface), 12,5:1 ; sans blanc pur */
   --texte-fort: #eef0f8;
   --texte-attenue: #c0c4d3;
 
-  --violet: #bdaaff; /* >= 7:1 sur toutes les surfaces (surface-2 : 7,27), critère AAA 1.4.6 */
-  --cyan: #6fd3f2;
-  --rose: #ff9fcf;
+  --violet: #d5caff; /* titres, accents : Lc 75 et 7:1 sur toutes les surfaces et sur les encadrés */
+  --cyan: #7adefd;
+  --rose: #ffb8da;
   --ambre: #ffc778;
   --vert: #86e3b0;
-  --lien: #96d2ff;
-  --lien-survol: #ffb7cc; /* rose tiré vers le rouge */
+  --lien: #a2d7ff;
+  --lien-survol: #ffc0d2; /* rose tiré vers le rouge */
   --degrade: linear-gradient(100deg, var(--violet) 0%, var(--cyan) 52%, var(--rose) 100%);
 
   --code-fond: #10111a;
   --code-inline-fond: #252840;
-  --code-inline: #ffc48d;
+  --code-inline: #ffc794;
 
   --police: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Inter", "Noto Sans", Roboto, Ubuntu, sans-serif;
   /* Palatino for every heading (2026-12-09, same stack as the TiddlyWiki theme Flexoki-APCA): Palatino Linotype (Windows),
@@ -99,7 +102,7 @@
     outline-offset: 3px;
     border-radius: var(--rayon-petit);
   }
-  a { color: var(--lien); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.26em; text-decoration-color: rgb(150 210 255 / 0.3); }
+  a { color: var(--lien); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.26em; text-decoration-color: rgb(162 215 255 / 0.3); }
   a:hover { color: var(--lien-survol); text-decoration-color: currentColor; }
   @media (prefers-reduced-motion: no-preference) {
     /* Entrée rapide, sortie lente : le rose s'efface en douceur */
@@ -150,7 +153,7 @@
       color: transparent;
     }
   }
-  .chapo { font-size: 1.18em; line-height: 1.62; color: #cacedc; max-inline-size: 40rem; text-wrap: pretty; }
+  .chapo { font-size: 1.18em; line-height: 1.62; color: var(--texte); max-inline-size: 40rem; text-wrap: pretty; }
   .chapo > * + * { margin-block-start: 0.8em; }
   .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1.5rem; }
   .badges img { block-size: 1.25rem; inline-size: auto; border-radius: 0.25rem; }
@@ -161,7 +164,7 @@
     align-items: center;
     min-block-size: 2.75rem;
     padding: 0.2rem 0.8rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     font: inherit;
     font-size: 0.85rem;
@@ -338,7 +341,7 @@
     gap: 0.5rem;
     padding: 0.5rem 0.9rem;
     min-block-size: 2.75rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     background: var(--surface);
     color: var(--texte-fort);
@@ -536,7 +539,7 @@
     border-inline-start: 3px solid var(--violet);
     background: var(--surface);
     border-radius: 0 var(--rayon) var(--rayon) 0;
-    color: #c9ccdb;
+    color: var(--texte);
   }
   .prose blockquote > * + * { margin-block-start: 0.7em; }
   .prose blockquote > p + p { margin-block-start: 1.5lh; }
@@ -556,7 +559,7 @@
   .alerte-tip { --teinte: var(--vert); }
   .alerte-important { --teinte: var(--violet); }
   .alerte-warning { --teinte: var(--ambre); }
-  .alerte-caution { --teinte: #ff9a9a; }
+  .alerte-caution { --teinte: #ffc3c2; }
 
   .prose hr { border: 0; block-size: 1px; background: linear-gradient(90deg, transparent, var(--bordure), transparent); margin-block: 2.5rem; }
 
@@ -713,7 +716,7 @@
     z-index: 32;
     padding: 0.5rem 0.9rem;
     min-block-size: 2.75rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     background: var(--surface);
     color: var(--texte-fort);
@@ -812,7 +815,7 @@
   .ligne-vive { display: inline-block; min-inline-size: calc(100% + 2.3rem); margin-inline: -1.15rem; padding-inline: 1.15rem; background: rgb(111 211 242 / 0.12); box-shadow: inset 3px 0 0 var(--cyan); }
   .copier {
     padding: 0.2rem 0.75rem;
-    border: 1px solid var(--bordure);
+    border: 1px solid var(--bordure-controle);
     border-radius: 999px;
     background: transparent;
     color: var(--texte-attenue);
@@ -864,16 +867,16 @@
   .code pre code { font-family: inherit; font-size: inherit; }
   .code pre:focus-visible { outline-offset: -2px; border-radius: 0; }
 
-  /* Coloration highlight.js : chaque teinte >= 7:1 sur --code-fond, commentaires >= 5,5:1 */
+  /* Coloration highlight.js sur --code-fond : chaque teinte >= 7:1 et Lc 75, commentaires >= 7:1 et Lc 60 */
   .hljs-comment, .hljs-quote { color: #aeb2c4; font-style: italic; }
-  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #c3b1ff; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #d1c4ff; }
   .hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-tag { color: #9fe3b4; }
   .hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link { color: #ffc98a; }
-  .hljs-title, .hljs-title.function_, .hljs-section { color: #8fc2ff; }
-  .hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-meta { color: #79d8f2; }
-  .hljs-attr, .hljs-attribute, .hljs-name, .hljs-selector-class, .hljs-selector-id { color: #ffabd6; }
+  .hljs-title, .hljs-title.function_, .hljs-section { color: #a9d0ff; }
+  .hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-meta { color: #7ad9f3; }
+  .hljs-attr, .hljs-attribute, .hljs-name, .hljs-selector-class, .hljs-selector-id { color: #ffb7db; }
   .hljs-variable, .hljs-template-variable, .hljs-params, .hljs-property { color: #f5c595; }
-  .hljs-deletion { color: #ffa3a3; }
+  .hljs-deletion { color: #ffbbba; }
   /* Shell (posés par colorerCommandes, pas par highlight.js) : programme appelé, et options -x / --xxx. */
   .hljs-commande { color: #a8d0ff; font-weight: 600; } /* Lc 75 sur --code-fond */
   .hljs-option { color: #e6cb94; } /* Lc 76 */
