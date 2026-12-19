@@ -1,6 +1,6 @@
 created: 20261212100000000
 creator: nikorion
-modified: 20261219210000000
+modified: 20261219220000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/controls
@@ -567,4 +567,76 @@ html pre {
 }
 html pre code {
 	border-radius: 0;
+}
+
+/* ---------- Compact drawing with a mouse ----------
+   With a mouse or a touchpad, and no touch screen at all, the fields, list boxes, plain buttons and
+   tabs are drawn 36px high, the size of desktop controls, which looked massive at 44px on a large
+   screen (request of the user, 2026-12-19, for a knowledge base used at a desk). Their target stays
+   44 x 44px (WCAG 2.5.5, level AAA, which has no exception for a mouse). On a touch screen
+   (any-pointer: coarse), nothing changes: 44px drawn.
+   - Fields and list boxes have no pseudo-element: a transparent border of 4px, part of the field
+     and so clickable, surrounds the drawn box, the background is clipped to it, and its frame is a
+     1px outline 4px in. Not an inset shadow: Firefox blurs it on fractional pixels, faint on some
+     sides (seen 2026-12-19); an outline stays sharp. The focus outline (2px, primary) replaces it,
+     1px further in (styles/focus: -3px, here -7px).
+   - Buttons and tabs keep their real border, drawn 36px high; a transparent ::before, part of the
+     button, extends the target to 44px above and below (above only for a horizontal tab, joined to
+     its content below). "html:root" outweighs the border Vanilla gives to the fields of the editor
+     (.tc-tiddler-frame input.tc-edit-texteditor). */
+@media not all and (any-pointer: coarse) {
+	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select) {
+		border: 4px solid transparent;
+		background-clip: padding-box;
+		outline: 1px solid var(--tpc-tiddler-editor-border);
+		outline-offset: -5px;
+		border-radius: calc(var(--nk-radius-m) + 4px);
+	}
+	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):focus-visible {
+		outline: 2px solid var(--tpc-primary);
+		outline-offset: -7px;
+		border-radius: calc(var(--nk-radius-m) + 4px);
+	}
+	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):-moz-focusring {
+		outline: 2px solid var(--tpc-primary);
+		outline-offset: -7px;
+	}
+	/* Plain buttons, the arrow of a field with a list, tabs: drawn 36px, target 44px. */
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
+	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown,
+	html .tc-tab-buttons > button {
+		position: relative;
+		min-height: 36px;
+	}
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button)::before,
+	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown::before,
+	html .tc-tab-buttons.tc-vertical > button::before {
+		content: "";
+		position: absolute;
+		inset: -5px 0;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button::before {
+		content: "";
+		position: absolute;
+		inset: -9px 0 0;
+	}
+	/* Vertical tabs: 8px apart (3px in Vanilla), so that their extended targets do not overlap. */
+	html .tc-tab-buttons.tc-vertical > button {
+		margin-top: 8px;
+	}
+	/* The tabs of a row stand 8px lower, the room of their extended target. */
+	html .tc-tab-buttons:not(.tc-vertical) {
+		padding-top: 8px;
+	}
+	/* A field and the arrow of its list, drawn as one list box: the arrow covers the transparent
+	   border at the end of the field, so that its frame meets the outline of the field. */
+	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown {
+		margin-inline-start: -4px;
+		border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
+	}
+	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
+		border-inline-end-width: 4px;
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
 }
