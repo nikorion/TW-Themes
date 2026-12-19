@@ -94,3 +94,10 @@ html body.tc-body .tc-tiddler-frame::before {
 	background-blend-mode: multiply, normal, normal, normal, normal;
 	mix-blend-mode: difference;
 }
+
+/* The glazed paper over the headings of the tables too (request of the user, 2026-12-19): their own
+   surface hides that of the tiddler. Same reflection, fixed to the window, so it runs on across. */
+html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td) {
+	background-image: var(--nk-tiddler-gloss);
+	background-attachment: fixed;
+}
