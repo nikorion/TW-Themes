@@ -32,13 +32,19 @@ type: text/css
 	line-height: var(--tp-body-line-height);
 }
 
-/* An engraved line (a shade over a lit edge) under the title of a tiddler, in view mode, to set it
-   apart from the h1 headings of its text, which share its colour and font (requests of the user,
-   2026-12-19). Not on a folded tiddler, where no subtitle follows the title. */
+/* A groove under the title of a tiddler, in view mode, as if a blade had been pressed into the
+   paper, to set it apart from the h1 headings of its text, which share its colour and font (requests
+   of the user, 2026-12-19). No hard line: a soft shade over a soft lit edge, two flat ellipses that
+   thin out towards both ends. Not on a folded tiddler, where no subtitle follows the title. With
+   another palette, the shade alone, in tiddler-border. */
 html .tc-tiddler-view-frame:has(.tc-subtitle) .tc-titlebar {
-	border-bottom: 1px solid var(--tpc-nk-flexoki-title-rule, var(--tpc-tiddler-border));
-	box-shadow: 0 1px 0 var(--tpc-nk-flexoki-title-rule-light, transparent);
-	padding-bottom: 0.3em;
+	background-image:
+		radial-gradient(50% 50%, var(--tpc-nk-flexoki-title-rule, var(--tpc-tiddler-border)) 0 40%, transparent 100%),
+		radial-gradient(50% 50%, var(--tpc-nk-flexoki-title-rule-light, transparent) 0 40%, transparent 100%);
+	background-size: 100% 4px;
+	background-position: 0 calc(100% - 2px), 0 100%;
+	background-repeat: no-repeat;
+	padding-bottom: calc(0.3em + 4px);
 	margin-bottom: 0.3em;
 }
 
