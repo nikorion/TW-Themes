@@ -15,8 +15,8 @@
 /* ---------- Jetons de design ----------
    Seuils des thèmes de l'utilisateur (2026-12-19, guide documentation-numerique, mode sombre) :
    7:1 pour tout texte, et en APCA (Lc, valeur absolue) sur chaque fond où la couleur se pose :
-   texte courant Lc 88 (niveau Silver d'APCA à 19 px en graisse 350, interpolé entre 300 et 400 ;
-   Lc 85 dans les thèmes, en graisse 400) ; titres, liens, survol, code, accents Lc 75 ;
+   texte courant Lc 88 (niveau Silver d'APCA à 17 px en graisse 400 : Lc 83,5 ;
+   texte aligné sur le thème TiddlyWiki Flexoki-APCA le 2026-12-19) ; titres, liens, survol, code, accents Lc 75 ;
    atténué Lc 60 (mesuré : 68) ; commentaires de code Lc 60 ; bordures Lc 15, bordure des
    boutons 3:1 (WCAG 1.4.11). Teintes et chroma d'origine gardés, seule la clarté OKLCH monte. */
 :root {
@@ -52,7 +52,7 @@
   --police-titre: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 31.3em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 32.3em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -87,8 +87,8 @@
     background: var(--fond);
     color: var(--texte);
     font-family: var(--police);
-    font-size: 1.1875rem; /* 19 px à toute largeur, mobile compris (décision 2026-10-21, comme GOV.UK) */
-    line-height: 1.72;
+    font-size: 1.0625rem; /* 17 px à toute largeur, mobile compris, comme le thème TiddlyWiki Flexoki-APCA (2026-12-19 ; 19 px du 2026-10-21) */
+    line-height: 1.588; /* 27 px, comme le thème */
     font-kerning: normal;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
@@ -137,9 +137,9 @@
   .aurore span:nth-child(3) { inset: 2rem auto auto 45%; inline-size: 24rem; block-size: 12rem; background-color: rgb(255 159 207 / 0.07); }
   .entete h1 {
     font-family: var(--police-titre);
-    font-size: clamp(2.3rem, 1.5rem + 3.6vw, 3.9rem);
-    font-weight: 700;
-    line-height: 1.08;
+    font-size: 2.35rem; /* 37,6 px, comme le titre d'un tiddler du thème TiddlyWiki */
+    font-weight: 400;
+    line-height: 1.2;
     letter-spacing: -0.012em;
     color: var(--texte-fort);
     text-wrap: balance;
@@ -430,12 +430,12 @@
 }
 
 @layer composants {
-  /* Semi-light (350) : choix de l'utilisateur, plus fin sur fond sombre ; chapô et interface restent en 400 */
-  .prose { font-weight: 350; text-wrap: pretty; hanging-punctuation: first; }
+  /* Graisse 400 comme le thème TiddlyWiki (2026-12-19 ; 350 avant) */
+  .prose { font-weight: 400; text-wrap: pretty; hanging-punctuation: first; }
   .prose > * + * { margin-block-start: 1.15em; }
-  /* Espacement entre deux paragraphes >= 1,5 x l'interligne (1,72 -> 2,6em), WCAG AAA 1.4.8 : ne
+  /* Espacement entre deux paragraphes >= 1,5 x l'interligne (1,588 -> 2,4em), WCAG AAA 1.4.8 : ne
      concerne que des paragraphes consécutifs (pas ceux voisins d'une liste, d'un tableau, etc.). */
-  .prose p + p { margin-block-start: 2.6em; }
+  .prose p + p { margin-block-start: 2.4em; }
   /* Paragraphe réduit à un texte en gras (« **Discord** » suivi d'une liste) : c'est un intertitre.
      Même espace qu'un titre de niveau 5 au-dessus, collé à son contenu en dessous — quel que soit
      l'élément qui le précède. */
@@ -452,9 +452,12 @@
     text-wrap: balance;
     scroll-margin-block-start: var(--haut-fixe);
   }
+  /* Titres alignés niveau par niveau sur le thème TiddlyWiki Flexoki-APCA (2026-12-19) : h2 = h1
+     du thème, h3 = h2, h4 = h3 (serif, graisse 400), h5 et h6 = h4 et h5 (police du texte, 600). */
   .prose h2 {
-    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
-    font-weight: 700;
+    font-size: 1.9em;
+    font-weight: 400;
+    line-height: 1.2;
     margin-block-start: 4.2rem;
   }
   .prose > h2:first-child { margin-block-start: 0; }
@@ -469,10 +472,10 @@
   }
   /* Couleurs des titres tirées de la palette du thème (celles du dégradé du h1) : h2 violet, h3 cyan */
   .prose h2 { color: var(--violet); }
-  .prose h3 { font-size: 1.28em; font-weight: 650; margin-block-start: 2.2rem; color: var(--cyan); }
-  /* h4 en police du texte (sans serif) : se distingue du h3 (serif, plus grand) au premier coup d'œil */
-  .prose h4 { font-family: var(--police); font-size: 1.02em; font-weight: 600; margin-block-start: 1.8rem; }
-  .prose :is(h5, h6) { font-size: 1em; font-weight: 650; margin-block-start: 1.6rem; color: var(--texte); }
+  .prose h3 { font-size: 1.5em; font-weight: 400; margin-block-start: 2.2rem; color: var(--cyan); }
+  .prose h4 { font-size: 1.22em; font-weight: 400; margin-block-start: 1.8rem; }
+  .prose :is(h5, h6) { font-family: var(--police); font-size: 1.02em; font-weight: 600; margin-block-start: 1.6rem; color: var(--texte); }
+  .prose h6 { font-size: 0.95em; }
   .prose :is(h2, h3, h4, h5, h6) + * { margin-block-start: 0.75em; }
 
   kbd {
@@ -508,7 +511,7 @@
   .ancre:hover { color: var(--cyan); }
   @media (hover: none) { .ancre { opacity: 0.95; } }
 
-  .prose strong { color: var(--texte-fort); font-weight: 400; }
+  .prose strong { color: var(--texte-fort); font-weight: 600; }
   .prose em { color: inherit; }
 
   .prose :is(ul, ol) { padding-inline-start: 1.4em; }
