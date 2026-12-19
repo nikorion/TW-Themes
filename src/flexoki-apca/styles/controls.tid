@@ -250,17 +250,12 @@ html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
 	flex: 1 1 0;
 	min-inline-size: 0;
 }
-/* The main tabs of the sidebar (Open, Recent, Tools, More), less padded: with the 44px link icon
-   of link-to-tabs after the selected tab, the row needed 322px in a sidebar of 308px, and the
-   last tab went to the next line (Vanilla also puts 0.3em after each tab). Now about 295px; no
-   gap between a tab and its icon, which belongs to it. */
+/* The main tabs of the sidebar (Open, Recent, Tools, More), less padded, so that the row holds in
+   a sidebar of 308px with the link icon of link-to-tabs inside the selected tab. */
 html .tc-sidebar-tabs-main > .tc-tab-buttons > button {
 	min-inline-size: 44px;
 	padding-inline: 0.55em;
 	margin-inline-end: 0.2em;
-}
-html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
-	margin-inline-end: 0;
 }
 html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	box-shadow: inset 0 3px 0 var(--tpc-primary);
@@ -277,17 +272,27 @@ html .tc-tab-buttons > button:focus-visible {
 	border-radius: var(--nk-radius-m);
 }
 /* Link icon of the wikilabs/link-to-tabs plugin (a <span> after each tab, shown after the
-   selected one by default; inert without the plugin). The plugin lifts it by 1em over the
-   corner of the tab, in a 15px target at 70% opacity: here it sits in the row, after its tab,
-   as a 44px icon button (WCAG 2.5.5), at full opacity for 3:1 (WCAG 1.4.11). Its display is
-   left to the plugin, which shows or hides it from its settings. In a vertical list it sits in
-   the bottom end corner of its tab. */
+   selected one by default; inert without the plugin). It belongs to its tab and sits inside it, at
+   the end, beside the label that serves as the text of the link (request of the user, 2026-12-19:
+   a separate button in the row was not the expected style). The plugin lifts it by 1em over the
+   corner of the tab, in a 15px target at 70% opacity: here a 44px target (WCAG 2.5.5) over the end
+   of the tab, which makes room for it, in the colour of the label of its tab (7:1, more than the
+   3:1 of WCAG 1.4.11). Its display is left to the plugin, which shows or hides it from its
+   settings. In a vertical list it sits in the bottom end corner of its tab. */
 html .tc-tab-buttons > .wltc-link-to-tab {
-	position: static;
+	position: relative;
+	inset: auto;
 	margin: 0;
 	font-size: 1rem;
 	opacity: 1;
 	vertical-align: top;
+}
+html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab {
+	/* over the room left at the end of its tab, then the gap Vanilla puts after a tab */
+	margin-inline: -44px 0.3em;
+}
+html .tc-sidebar-tabs-main > .tc-tab-buttons > .wltc-link-to-tab {
+	margin-inline-end: 0.2em;
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a {
 	display: flex;
@@ -297,12 +302,19 @@ html .tc-tab-buttons > .wltc-link-to-tab > a {
 	block-size: 44px;
 	padding: 0;
 	border-radius: var(--nk-radius-m);
-	color: var(--tpc-tiddler-controls-foreground);
-	transition: background-color 0.15s ease-out, color 0.15s ease-out;
+	color: var(--tpc-tab-foreground);
+	transition: background-color 0.15s ease-out;
+}
+html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab > a {
+	color: var(--tpc-tab-foreground-selected);
+}
+/* Hover: a light square under the icon, below the bar of the selected tab */
+html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab > a {
+	border-block-start: 3px solid transparent;
+	background-clip: padding-box;
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:hover {
-	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
-	color: var(--tpc-foreground);
+	background-color: color-mix(in oklab, var(--tpc-tab-background-selected), var(--tpc-foreground) 8%);
 	transition-duration: 0.2s;
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:focus-visible {
@@ -328,13 +340,22 @@ html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab {
 	/* the height of the tab less its bottom margin of -1px in Vanilla */
 	margin-block-start: -43px;
 }
-/* Room under the label of the tab that shows the icon (the selected one, or every tab when the
-   plugin is set to show them all), not beside it: the column of vertical tabs is narrow. */
+/* Room for the icon in the tab that shows it (the selected one, or every tab when the plugin is
+   set to show them all): at the end of the label in a row, under it in the narrow column of
+   vertical tabs. The tab loses the gap after it, which goes after the icon. */
 <%if [{$:/plugins/wikilabs/link-to-tabs/config!!show-all-links}match[none]] %>
+html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
+	padding-inline-end: 44px;
+	margin-inline-end: 0;
+}
 html .tc-tab-buttons.tc-vertical > button.tc-tab-selected:has(+ .wltc-link-to-tab) {
 	padding-block-end: 44px;
 }
 <%else%>
+html .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab) {
+	padding-inline-end: 44px;
+	margin-inline-end: 0;
+}
 html .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab) {
 	padding-block-end: 44px;
 }
