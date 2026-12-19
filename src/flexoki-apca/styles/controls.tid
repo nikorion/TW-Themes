@@ -503,10 +503,9 @@ html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a) {
 	color: var(--tpc-tiddler-link-foreground);
 }
 /* Hover: the icon and the label make one link (request of the user, 2026-12-19; a light square
-   under the icon alone stood out of the tab): the whole tab takes the hover surface of a tab and
-   its label is underlined, like a link of the text. The square of the icon stays transparent. */
+   under the icon alone stood out of the tab): the label of the tab is underlined, like a link of the
+   text. No change of surface, which altered the glazed paper (request of the user, 2026-12-19). */
 html .tc-tab-buttons > button:has(+ .wltc-link-to-tab > a:hover) {
-	background-color: color-mix(in oklab, var(--tpc-tab-background-selected), var(--tpc-foreground) 8%);
 	color: var(--tpc-tiddler-link-foreground);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
@@ -514,6 +513,38 @@ html .tc-tab-buttons > button:has(+ .wltc-link-to-tab > a:hover) {
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:hover {
 	color: var(--tpc-tiddler-link-foreground);
+}
+/* The label of the selected tab is the link too (request of the user, 2026-12-19): the link of the
+   plugin, a sibling of the tab, is stretched over the whole tab by a pseudo-element sized with CSS
+   anchor positioning, so that hovering or clicking the label hovers or clicks the link. The wrapper
+   and its link are not positioned, so that the tab is within the containing block; the stacking
+   moves to the pseudo-element and the icon. Without anchor positioning (Firefox < 147, Safari < 26),
+   only the icon is the link, as before. Rows of tabs only. */
+@supports (anchor-name: --a) {
+	html .tc-tab-buttons:not(.tc-vertical) {
+		position: relative;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a) {
+		anchor-name: --nk-linked-tab;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab,
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a {
+		position: static;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a::before {
+		content: "";
+		position: absolute;
+		position-anchor: --nk-linked-tab;
+		top: anchor(top);
+		right: anchor(right);
+		bottom: anchor(bottom);
+		left: anchor(left);
+		z-index: 3;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab svg {
+		position: relative;
+		z-index: 3;
+	}
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a:focus-visible {
 	outline: 2px solid var(--tpc-primary);
