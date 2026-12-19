@@ -576,8 +576,8 @@ html pre code {
 }
 
 /* ---------- Compact drawing with a mouse ----------
-   With a mouse or a touchpad, and no touch screen at all, the fields, list boxes, plain buttons and
-   tabs are drawn 36px high, the size of desktop controls, which looked massive at 44px on a large
+   With a mouse or a touchpad, and no touch screen at all, the fields, list boxes and plain buttons
+   are drawn 36px high, the size of desktop controls, which looked massive at 44px on a large
    screen (request of the user, 2026-12-19, for a knowledge base used at a desk). Their target stays
    44 x 44px (WCAG 2.5.5, level AAA, which has no exception for a mouse). On a touch screen
    (any-pointer: coarse), nothing changes: 44px drawn.
@@ -586,9 +586,11 @@ html pre code {
      1px outline 4px in. Not an inset shadow: Firefox blurs it on fractional pixels, faint on some
      sides (seen 2026-12-19); an outline stays sharp. The focus outline (2px, primary) replaces it,
      1px further in (styles/focus: -3px, here -7px).
-   - Buttons and tabs keep their real border, drawn 36px high; a transparent ::before, part of the
-     button, extends the target to 44px above and below (above only for a horizontal tab, joined to
-     its content below). "html:root" outweighs the border Vanilla gives to the fields of the editor
+   - Buttons keep their real border, drawn 36px high; a transparent ::before, part of the button,
+     extends the target to 44px above and below.
+   - Not the tabs: drawn 44px, their rows touch like real tabs (choice of the user, 2026-12-19).
+     Touching rows leave no room for a target larger than the drawn tab, so a tab drawn 36px would
+     be a 36px target, below level AAA. "html:root" outweighs the border Vanilla gives to the fields of the editor
      (.tc-tiddler-frame input.tc-edit-texteditor). */
 @media not all and (any-pointer: coarse) {
 	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select) {
@@ -609,43 +611,17 @@ html pre code {
 		outline: 2px solid var(--tpc-primary);
 		outline-offset: -7px;
 	}
-	/* Plain buttons, the arrow of a field with a list, tabs: drawn 36px, target 44px. */
+	/* Plain buttons, the arrow of a field with a list: drawn 36px, target 44px. */
 	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
-	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown,
-	html .tc-tab-buttons > button {
+	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown {
 		position: relative;
 		min-height: 36px;
 	}
 	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button)::before,
-	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown::before,
-	html .tc-tab-buttons.tc-vertical > button::before {
+	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown::before {
 		content: "";
 		position: absolute;
 		inset: -5px 0;
-	}
-	html .tc-tab-buttons:not(.tc-vertical) > button::before {
-		content: "";
-		position: absolute;
-		inset: -9px 0 0;
-	}
-	/* Vertical tabs: 8px apart (3px in Vanilla), so that their extended targets do not overlap. */
-	html .tc-tab-buttons.tc-vertical > button {
-		margin-top: 8px;
-	}
-	/* The link icon of link-to-tabs, in a row: as high as its tab (36px), its target extended above
-	   like the tab's; it overflowed the tab by 8px. In a column it sits in the room under the label. */
-	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab > a {
-		position: relative;
-		block-size: 36px;
-	}
-	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab > a::before {
-		content: "";
-		position: absolute;
-		inset: -8px 0 0;
-	}
-	/* The tabs of a row stand 8px lower, the room of their extended target. */
-	html .tc-tab-buttons:not(.tc-vertical) {
-		padding-top: 8px;
 	}
 	/* A field and the arrow of its list, drawn as one list box: the arrow covers the transparent
 	   border at the end of the field, so that its frame meets the outline of the field. */
