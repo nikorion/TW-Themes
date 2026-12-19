@@ -797,3 +797,28 @@ html pre code {
 		clip-path: inset(-16px 4px -16px -16px);
 	}
 }
+
+/* The selected tab that leads to a system tiddler shows no icon, like the settings of the control
+   panel (request of the user, 2026-12-19): its label, in the colour of links, stays the link. Only
+   where the link is stretched over the tab (anchor positioning): elsewhere the icon is the only
+   target. The outline of the keyboard focus goes to the stretched box. */
+@supports (anchor-name: --a) {
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a[href^="#%24%3A%2F"]) {
+		padding-inline-end: 0.85em;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a[href^="#%24%3A%2F"]) {
+		margin-inline: 0 0.3em;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] {
+		inline-size: 0;
+		outline: none;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"] svg {
+		display: none;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a[href^="#%24%3A%2F"]:focus-visible::before {
+		outline: 2px solid var(--tpc-primary);
+		outline-offset: -2px;
+		border-radius: var(--nk-radius-m);
+	}
+}

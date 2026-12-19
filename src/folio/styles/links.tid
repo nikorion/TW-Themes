@@ -61,3 +61,12 @@ type: text/css
 :is(.tc-table-of-contents, .tc-tab-buttons, .tc-menu-list, .tc-tag-list-item) a::after {
 	content: none !important;
 }
+/* The labels of the settings in the control panel lead to system tiddlers: no icon (request of the
+   user, 2026-12-19). A weight well above the text of the cells tells them apart without colour
+   (WCAG 1.4.1), in their own column. */
+html .tc-control-panel a.tc-tiddlylink[href^="#%24%3A%2F"]:not(.tc-btn-invisible) {
+	font-weight: 600;
+}
+html .tc-control-panel a.tc-tiddlylink[href^="#%24%3A%2F"]::after {
+	content: none !important;
+}
