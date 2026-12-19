@@ -172,13 +172,14 @@ const TONED = {
 	},
 	"tag-tx": { dark: () => ["cyan", FLEXOKI.cyan["150"]] },
 	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
-	// turned towards red, hue 93 to 82, same OKLCH lightness and chroma. Dark mode: the brown of the
+	// turned towards red, hue 93 to 82. Softened on 2026-12-19 (request of the user: too strong, above
+	// all in light mode): paler and less saturated, OKLCH 0.93 0.075 85. Dark mode: the brown of the
 	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
 	// of the highlights (role title, base 100) keeps 7:1 and Lc 75; lighter than the blue 800 of the
 	// selection. Then more vivid (request of the user, 2026-12-12): the highest chroma the sRGB gamut
 	// holds there (0.116, chroma 0.4 asked), same hue and thresholds.
 	"highlight-bg": {
-		light: () => { const [L, C] = toOklch(FLEXOKI.yellow["150"]); return ["yellow", inGamut(L, C, rad(82))]; },
+		light: () => ["yellow", inGamut(0.93, 0.075, rad(85))],
 		dark: () => {
 			const t = parse(FLEXOKI.base["100"]);
 			let x;
