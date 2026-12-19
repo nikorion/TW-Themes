@@ -1,21 +1,31 @@
 created: 20261208220000000
 creator: nikorion
-modified: 20261208220000000
+modified: 20261219235000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/flexoki-apca/styles/focus
 type: text/css
 
-/* Focus of the edit fields. Vanilla draws a 2px outline in the primary colour, 2px inside the
-   element: on a field it covers the 1px border, which must itself contrast 3:1 with the tiddler
-   (WCAG 1.4.11), so only half of the outline changed enough between unfocused and focused states.
-   One pixel further in, the 2px of the outline lie on the background of the field, 7:1 or more,
-   and the border stays visible (WCAG 2.4.13, level AAA: 2px that change by 3:1). Buttons have no
-   border and keep the outline of Vanilla. "html" outweighs the rule of Vanilla, whose stylesheet
-   comes after the theme's. */
+/* Focus of the edit fields: the 2px outline in the primary colour lies just outside the border,
+   against it (request of the user, 2026-12-19: inside, it bit into the text; the buttons keep a gap
+   of 2px). Vanilla draws it 2px inside, over the 1px border, which must itself contrast 3:1 with the
+   tiddler (WCAG 1.4.11): only half of the outline changed enough. Outside, the 2px lie on the tiddler
+   or the page (3:1 for primary, checked by pnpm palettes) and the border stays visible (WCAG 2.4.13,
+   level AAA). "html" outweighs the rule of Vanilla, whose stylesheet comes after the theme's. */
 html :is(input, textarea, select):focus-visible {
-	outline-offset: -3px;
+	outline-offset: 0;
 }
 html :is(input, textarea, select):-moz-focusring {
-	outline-offset: -3px;
+	outline-offset: 0;
+}
+
+/* The glow of an active element around the focus outline of the fields and of the buttons (request
+   of the user, 2026-12-19): a light in dark mode, a soft shadow in light mode (nk-flexoki-glow of the
+   Flexoki-APCA palettes; transparent with another palette, so nothing in Folio). A drop shadow, not a
+   box shadow: it follows what is painted, the outline included, so it starts at the drawn edge of a
+   compact field (whose border is transparent) and outside the ring of a button. Not on the buttons
+   of the title bar of a tiddler: a filter would undo the chrome fixed to the window in their icon. */
+html :is(input, textarea, select):focus-visible,
+html button:not(.tc-tiddler-controls button):focus-visible {
+	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent));
 }

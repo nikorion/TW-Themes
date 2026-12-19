@@ -36,7 +36,10 @@ html .cm-editor {
    on the background of the field, so that the border stays visible (WCAG 2.4.13). */
 html .cm-editor.cm-focused {
 	outline: 2px solid var(--tpc-primary);
-	outline-offset: -3px;
+	outline-offset: 0;
+	/* the glow of an active element (styles/focus); a box shadow: a filter would move the tooltips,
+	   fixed to the window */
+	box-shadow: 0 0 6px var(--tpc-nk-flexoki-glow, transparent);
 }
 @media (forced-colors: active) {
 	html .cm-editor.cm-focused {

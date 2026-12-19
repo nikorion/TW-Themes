@@ -93,6 +93,26 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 	outline-offset: 2px;
 	border-radius: var(--nk-radius-m);
 }
+/* The ring drawn by a pseudo-element, not by the outline (request of the user, 2026-12-19: a little
+   more rounding on the outer ring): the radius of an outline follows that of the button (radius plus
+   offset), it cannot be set. Same place, 2px away, 2px wide; its inner radius one pixel more than the
+   parallel curve. The outline stays, transparent: in forced colours it is the one drawn (system
+   colour), and the ring is hidden. */
+@media not (forced-colors: active) {
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus-visible, :-moz-focusring) {
+		position: relative;
+		outline-color: transparent;
+	}
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus-visible, :-moz-focusring)::after {
+		content: "";
+		position: absolute;
+		/* the border of the button (1px), the gap (2px), the ring (2px) */
+		inset: -5px;
+		border: 2px solid var(--tpc-primary);
+		border-radius: calc(var(--nk-radius-m) + 5px);
+		pointer-events: none;
+	}
+}
 html .tc-btn-big-green {
 	min-height: 44px;
 	padding: 0.35em 1em;
@@ -607,8 +627,10 @@ html pre code {
    - Fields and list boxes have no pseudo-element: a transparent border of 4px, part of the field
      and so clickable, surrounds the drawn box, the background is clipped to it, and its frame is a
      1px outline 4px in. Not an inset shadow: Firefox blurs it on fractional pixels, faint on some
-     sides (seen 2026-12-19); an outline stays sharp. The focus outline (2px, primary) replaces it,
-     1px further in (styles/focus: -3px, here -7px).
+     sides (seen 2026-12-19); an outline stays sharp. Focused, the 2px focus outline lies just outside
+     the frame, in the transparent border (request of the user, 2026-12-19: outside, so as not to
+     bite into the text, and against the frame), and the frame becomes an inset shadow at the edge
+     of the padding box, the only place left to draw it.
    - Buttons keep their real border, drawn 36px high; a transparent ::before, part of the button,
      extends the target to 44px above and below.
    - Not the tabs: drawn 44px, their rows touch like real tabs (choice of the user, 2026-12-19).
@@ -627,12 +649,14 @@ html pre code {
 	}
 	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):focus-visible {
 		outline: 2px solid var(--tpc-primary);
-		outline-offset: -7px;
+		outline-offset: -4px;
+		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
 		border-radius: calc(var(--nk-radius-m) + 4px);
 	}
 	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):-moz-focusring {
 		outline: 2px solid var(--tpc-primary);
-		outline-offset: -7px;
+		outline-offset: -4px;
+		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
 	}
 	/* Plain buttons, the arrow of a field with a list: drawn 36px, target 44px. */
 	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
