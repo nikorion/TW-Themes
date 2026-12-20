@@ -46,13 +46,13 @@ html {
 }
 /* Centred on the capitals of their caption (request of the user, 2026-12-20: they sat too low). The
    size and the offset follow the text of the label: Segoe capitals are 0.7em high, so a box 0.9em
-   high is centred on them 0.1em below the baseline. */
+   high, its border included, is centred on them 0.04em below the baseline (measured on a capture). */
 html input:is([type=checkbox], [type=radio]) {
 	font-size: inherit;
 	inline-size: 0.9em;
 	block-size: 0.9em;
 	margin: 0 0.25em 0 0;
-	vertical-align: -0.1em;
+	vertical-align: -0.04em;
 }
 
 /* ---------- Buttons ----------
@@ -84,6 +84,13 @@ html input:is([type=button], [type=submit], [type=reset]):not(:disabled):hover {
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
 	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%);
+}
+/* A light shadow under form buttons, check boxes and radio buttons (request of the user,
+   2026-12-20). Another palette: no key, no shadow. */
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled),
+html input:is([type=button], [type=submit], [type=reset]):not(:disabled),
+html input:is([type=checkbox], [type=radio]):not(:disabled) {
+	box-shadow: 0 2px 5px var(--tpc-nk-flexoki-control-shade, transparent);
 }
 /* Disabled: no surface and a dashed border, a cue that does not rest on colour alone. */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):disabled,
@@ -961,6 +968,11 @@ html pre.hljs > code.hljs {
 		outline: 2px solid var(--tpc-primary);
 		outline-offset: -4px;
 		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
+	}
+	/* In a text, the frame of a field lines up with what stands above and below it, not its
+	   transparent border (request of the user, 2026-12-20). */
+	html:root :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select) {
+		margin-inline-start: -4px;
 	}
 	/* Drawn 4px in from its box: the field of a list and the list itself line up on its frame. */
 	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {

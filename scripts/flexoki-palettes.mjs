@@ -599,6 +599,8 @@ function build(mode) {
 	chromeLines.push(
 		`nk-flexoki-tab-glow: transparent`,
 		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
+		// The shadow under form buttons, check boxes and radio buttons (styles/controls)
+		`nk-flexoki-control-shade: ${dark ? "#00000080" : "#100F0F29"}`,
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
 		`nk-flexoki-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
 		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
