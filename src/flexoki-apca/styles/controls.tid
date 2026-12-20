@@ -116,7 +116,7 @@ html input:is([type=checkbox], [type=radio]):not(:disabled) {
 	box-shadow: 0 2px 5px var(--tpc-nk-flexoki-control-shade, transparent);
 }
 /* Pressed: the whole button, border and label together, sinks away (it shrinks to 95%, its shadow
-   closes up), for as long as the mouse (or the space key) is held; on release it comes back in
+   closes up; 97%, 95% shrank too much), for as long as the mouse (or the space key) is held; on release it comes back in
    0.15s, so that a quick click shows too (requests of the user, 2026-12-20: an inner shadow and a
    move of 1px were refused, only the inside seemed pressed). */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button),
@@ -125,7 +125,7 @@ html input:is([type=button], [type=submit], [type=reset]) {
 }
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
-	transform: scale(0.95);
+	transform: scale(0.97);
 	box-shadow: 0 0 1px var(--tpc-nk-flexoki-button-shade, transparent);
 	transition-duration: 0s;
 }
