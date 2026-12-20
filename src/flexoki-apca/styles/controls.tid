@@ -1201,3 +1201,20 @@ html body .tc-import button:not(.tc-btn-invisible):has(+ button):not(:disabled) 
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li) > button:not(.tc-btn-invisible) {
 	margin-block: 0.2em;
 }
+
+/* A row of the settings with tags is as tall as a row with one field: the field of the tag name kept
+   its margins, and the line of the inline block kept room for descenders under it (2026-12-20) */
+html .tc-tiddler-body td .tc-edit-tags .tc-edit-add-tag {
+	vertical-align: top;
+}
+html .tc-tiddler-body td .tc-edit-tags .tc-edit-add-tag-ui input {
+	margin-block: 0;
+}
+html .tc-tiddler-body td .tc-edit-tags {
+	padding-block: 0;
+}
+/* the CodeMirror editor of a setting brought the same margins */
+html .tc-tiddler-body td > div.tc-edit-texteditor {
+	margin-block: 0;
+	vertical-align: top;
+}
