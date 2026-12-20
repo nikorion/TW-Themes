@@ -10,3 +10,5 @@ Effects/Frame: Cadre métallique des tiddlers
 Effects/Gloss: Reflet de papier glacé
 Effects/Sparkles: Paillettes brillantes
 Subtitle/Modified: modifié le
+Reload/Server: Rechargez {{$:/core/ui/Buttons/refresh}} la page pour appliquer les changements aux plugins ~JavaScript.
+Reload/SingleFile: Enregistrez {{$:/core/ui/Buttons/save-wiki}} puis rechargez {{$:/core/ui/Buttons/refresh}} la page pour appliquer les changements aux plugins ~JavaScript.

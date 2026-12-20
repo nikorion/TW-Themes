@@ -1,0 +1,25 @@
+created: 20261220200000000
+creator: nikorion
+modified: 20261220200000000
+modifier: nikorion
+tags: $:/tags/PageTemplate
+title: $:/core/ui/PageTemplate/pluginreloadwarning
+
+\whitespace trim
+<!-- Copy of the banner of the core: compare with it at each new version of TiddlyWiki. The message
+     differs: with the server plugins (Node.js) changes are saved by themselves, only the page is to
+     be reloaded. -->
+<%if [{$:/status/RequireReloadDueToPluginChange}match[yes]] :filter[{$:/temp/HidePluginWarning}!match[yes]] %>
+<div class="tc-plugin-reload-warning">
+<$set name="tv-config-toolbar-class" value="">
+<p>
+<%if [[$:/plugins/tiddlywiki/tiddlyweb]has[plugin-type]] %>
+<<flexoki-apca-lingo Reload/Server>>
+<%else%>
+<<flexoki-apca-lingo Reload/SingleFile>>
+<%endif%>
+</p>
+<$button set="$:/temp/HidePluginWarning" setTo="yes" class="tc-btn-invisible">{{$:/core/images/close-button}}</$button>
+</$set>
+</div>
+<%endif%>
