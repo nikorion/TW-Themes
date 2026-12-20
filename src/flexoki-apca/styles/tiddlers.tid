@@ -105,3 +105,14 @@ html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td) {
 	background-image: var(--nk-tiddler-gloss);
 	background-attachment: fixed;
 }
+
+/* The message inside a tiddler (modified shadow tiddler, classic text): rounded like the other panels,
+   and closer to what surrounds it than the 21px of Vanilla (request of the user, 2026-12-20). */
+html body.tc-body .tc-message-box {
+	border-radius: var(--nk-radius-l);
+	margin-block: 8px;
+}
+/* In the editor, the message is wrapped in a paragraph, whose margins would add to its own. */
+html body.tc-body p:has(> .tc-message-box) {
+	margin-block: 8px;
+}
