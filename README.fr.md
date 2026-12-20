@@ -67,7 +67,7 @@ Le build produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème à la 
 - **Le contraste est mesuré, pas estimé.** `pnpm palettes` contrôle toutes les palettes du dépôt : 7:1 pour le texte (WCAG 1.4.6, niveau AAA), niveaux APCA par rôle pour Flexoki-APCA, 3:1 pour la bordure des champs et le contour du focus (WCAG 1.4.11).
 - **Les liens portent une icône.** Les liens du texte ne sont pas soulignés : une petite icône suit donc chacun d’eux, un maillon pour un tiddler, un maillon brisé pour un tiddler manquant, une flèche qui sort d’une boîte pour un autre site. Avec le texte et les liens tous deux à 7:1, la couleur seule ne peut pas les distinguer (WCAG 1.4.1).
 - **Feuilles partagées**, identiques dans les deux thèmes : le fond de page (fond uni sous un grain d’acier usé, écrit par `pnpm backdrop`), les icônes de liens, le focus clavier des champs, et un sélecteur de palettes qui remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette.
-- **Les copies de tiddlers du cœur** (sélecteur de palettes, date sous le titre, liste des tags, bandeau de rechargement) sont dans `overrides/`. Comparez-les au cœur à chaque montée de version de TiddlyWiki.
+- **Les copies de tiddlers du cœur** (sélecteur de palettes, date sous le titre, liste des tags) et le message du bandeau de rechargement sont dans `overrides/`. Comparez-les au cœur à chaque montée de version de TiddlyWiki.
 
 ## Flexoki-APCA
 

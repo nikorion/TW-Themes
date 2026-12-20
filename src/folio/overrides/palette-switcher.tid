@@ -1,6 +1,6 @@
 created: 20261208230000000
 creator: nikorion
-modified: 20261208230000000
+modified: 20261220210000000
 modifier: nikorion
 title: $:/snippets/paletteswitcher
 type: text/vnd.tiddlywiki
@@ -10,7 +10,13 @@ type: text/vnd.tiddlywiki
 replacing the single list of the core: two tabs, the palettes of TiddlyWiki (by light and dark)
 and the others (by theme or plugin, then those of this wiki), each palette as a card with its
 preview. Opens on the tab of the current palette. Auto palettes (color-scheme "light dark") are left out:
-a theme selects its own (choice of the user, 2026-12-08). Identical copy in Folio and Flexoki-APCA. -->
+a theme selects its own (choice of the user, 2026-12-08).
+The preview of each card (nk-palette-preview) replaces the seven swatches of the core: a sample of
+text on the paper and the page, then the accents. Each value is rendered as wikitext with a local
+colour procedure that reads the previewed palette (the core one reads $:/palette), so that
+<<colour …>> links and values computed at render time (an Auto palette) resolve too. It lives here,
+not in $:/snippets/currpalettepreview, so that the theme overrides one tiddler of the core instead
+of two (choice of the user, 2026-12-20). Identical copy in Folio and Flexoki-APCA. -->
 \procedure nk-palette-lingo(key)
 <$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
 <$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/]addsuffix<_lang>addsuffix[/]addsuffix<key>] }}}>
@@ -18,6 +24,36 @@ a theme selects its own (choice of the user, 2026-12-08). Identical copy in Foli
 </$transclude>
 </$let>
 \end nk-palette-lingo
+\procedure nk-palette-preview()
+\whitespace trim
+\procedure colour(name)
+<$transclude tiddler=<<nk-preview-palette>> index=<<name>>><$transclude tiddler="$:/palettes/Vanilla" index=<<name>>/></$transclude>
+\end colour
+\define nk-preview-get(key) <$transclude $variable="colour" name="$key$"/>
+<$let nk-preview-palette=<<currentTiddler>>>
+<$wikify name="page" text=<<nk-preview-get page-background>> mode="inline">
+<$wikify name="paper" text=<<nk-preview-get background>> mode="inline">
+<$wikify name="ink" text=<<nk-preview-get foreground>> mode="inline">
+<$wikify name="muted" text=<<nk-preview-get muted-foreground>> mode="inline">
+<$wikify name="accents" text="""<$list filter="primary site-title-foreground tiddler-link-foreground external-link-foreground code-foreground" variable="key"><$transclude $variable="colour" name=<<key>>/>|</$list>""" mode="inline">
+<div class="tc-swatches-horiz nk-palette-preview" aria-hidden="true">
+<span class="nk-palette-preview-page" style.background-color=<<page>> title="page-background">
+<span class="nk-palette-preview-paper" style.background-color=<<paper>> title="background">
+<span style.color=<<ink>> title="foreground">Aa</span>
+<span style.color=<<muted>> title="muted-foreground">Aa</span>
+</span>
+</span>
+<$list filter="[<accents>split[|]!match[]each:value[]]" variable="swatch">
+<span class="nk-palette-preview-dot" style.background-color=<<swatch>> title=<<swatch>>/>
+</$list>
+</div>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$let>
+\end nk-palette-preview
 \function nk-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]!field:color-scheme[light dark]]
 \function nk-palettes-core() [function[nk-palettes]] :filter[shadowsource[]match[$:/core]]
 \function nk-palettes-others() [function[nk-palettes]] -[function[nk-palettes-core]]
@@ -30,7 +66,7 @@ a theme selects its own (choice of the user, 2026-12-08). Identical copy in Foli
 <$view field="name" format="text"><$view field="title"/></$view>
 </span>
 <span class="nk-palette-card-description"><$view field="description" format="text"/></span>
-{{||$:/snippets/currpalettepreview}}
+<<nk-palette-preview>>
 </$link>
 </div>
 </$let>
