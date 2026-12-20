@@ -87,6 +87,13 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
 	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%);
 }
+/* The room before a button is given by the element that precedes it (request of the user,
+   2026-12-20): if the button wraps, it stays at the end of the line above, and the button on the
+   edge of the text. Plain text before a button cannot be selected: it keeps its space alone. */
+html :is(label, input, select, span, a, strong, em, code):has(+ button:not(.tc-btn-invisible, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed)),
+html :is(label, input, select, span, a, strong, em, code):has(+ input:is([type=button], [type=submit], [type=reset])) {
+	margin-inline-end: 0.8em;
+}
 /* none after the last one: a footer aligned to the right keeps its edge */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):last-child,
 html input:is([type=button], [type=submit], [type=reset]):last-child {
