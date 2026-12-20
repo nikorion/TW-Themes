@@ -44,6 +44,16 @@ type: text/vnd.tiddlywiki
 html {
 	accent-color: var(--tpc-primary);
 }
+/* Centred on the capitals of their caption (request of the user, 2026-12-20: they sat too low). The
+   size and the offset follow the text of the label: Segoe capitals are 0.7em high, so a box 0.9em
+   high is centred on them 0.1em below the baseline. */
+html input:is([type=checkbox], [type=radio]) {
+	font-size: inherit;
+	inline-size: 0.9em;
+	block-size: 0.9em;
+	margin: 0 0.25em 0 0;
+	vertical-align: -0.1em;
+}
 
 /* ---------- Buttons ----------
    Plain buttons (Specimen, control panel, modals, "add" buttons of the editor): a flat surface with
