@@ -27,8 +27,9 @@ html .tc-alert {
 html .tc-notification {
 	--nk-kind: var(--tpc-nk-flexoki-info, var(--tpc-primary));
 }
+/* a draft is no error: the colour of information (2026-12-20; orange first, read as an alert) */
 html .tc-drafts-list {
-	--nk-kind: var(--tpc-nk-flexoki-hl-function, var(--tpc-dirty-indicator));
+	--nk-kind: var(--tpc-nk-flexoki-info, var(--tpc-primary));
 }
 html .tc-plugin-reload-warning {
 	--nk-kind: var(--tpc-nk-flexoki-warning, var(--tpc-notification-border));
@@ -67,8 +68,9 @@ html .tc-notification {
 	min-height: 48px;
 	padding: 0 16px 0 52px;
 }
+/* the margin of an alert is 14px: its top is level with that of a notification */
 html .tc-alerts {
-	top: calc(28px + var(--nk-banner, 0px));
+	top: var(--nk-banner, 0px);
 }
 
 /* Drafts: one panel, gone when there is no draft, under the veil of a modal (above it in Vanilla) */
@@ -146,20 +148,6 @@ html .tc-plugin-reload-warning {
 	margin-inline: auto;
 	padding: 6px 12px;
 	text-align: start;
-}
-/* The room of the warning casts a shadow (request of the user, 2026-12-20): the colour alone did
-   not part it from the story, which scrolls under this strip */
-html body:has(.tc-plugin-reload-warning)::after {
-	content: "";
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: var(--nk-banner);
-	box-sizing: border-box;
-	z-index: 850;
-	background: var(--tpc-page-background);
-	box-shadow: 0 3px 10px var(--tpc-nk-flexoki-button-shade, transparent);
 }
 /* the paragraph of the message brought its margins, and the panel stood out of its room */
 html .tc-plugin-reload-warning p {
