@@ -181,20 +181,11 @@ const TONED = {
 	// of the highlights (role title, base 100) keeps 7:1 and Lc 75; lighter than the blue 800 of the
 	// selection. Then more vivid (request of the user, 2026-12-12): the highest chroma the sRGB gamut
 	// holds there (0.116, chroma 0.4 asked), same hue and thresholds. Both modes turned to magenta, the
-	// colour of the site title (request of the user, 2026-12-20): pale pink in light mode, the highest
-	// chroma in dark mode, same thresholds.
+	// colour of the site title (request of the user, 2026-12-20): pale pink in light mode, a muted plum in
+	// dark mode (the highest chroma was too strong), same thresholds.
 	"highlight-bg": {
 		light: () => ["magenta", inGamut(0.91, 0.06, rad(355))],
-		dark: () => {
-			const t = parse(FLEXOKI.base["100"]);
-			let x;
-			for (let L = 0.3; L < 0.6; L += 0.002) {
-				const c = inGamut(L, 0.4, rad(355));
-				if (ratio(t, parse(c)) < 7 || Math.abs(apca(t, parse(c))) < 75) break;
-				x = c;
-			}
-			return ["magenta", x];
-		},
+		dark: () => ["magenta", inGamut(0.36, 0.085, rad(355))],
 	},
 };
 const ROLES = [

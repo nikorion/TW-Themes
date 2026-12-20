@@ -408,6 +408,14 @@ html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisib
 		clip-path: inset(-16px 4px -16px -16px);
 	}
 }
+/* A light relief on what unfolds a list (request of the user, 2026-12-20): list boxes, and the
+   fields with their arrow. A filter, not a box shadow: it follows the frame drawn inside the box. */
+html select:not(:disabled, :focus, :focus-visible),
+html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui, .tc-advanced-search) > :is(.tc-keyboard, .tc-add-tag-name) input:not(:focus-visible),
+html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:not(:focus, [aria-expanded="true"]),
+html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:not(:focus, [aria-expanded="true"]) {
+	filter: drop-shadow(0 2px 3px var(--tpc-nk-flexoki-control-shade, transparent));
+}
 /* Fields of the editor in the code font (JetBrains Mono): the height of the lower case of the
    text font, as for code (styles/typography), so that "type du contenu" does not look larger than
    the label of the button beside it, at the same size. */

@@ -57,6 +57,11 @@ html div.tc-edit-texteditor:has(> .cm-editor) {
 	html .tc-control-panel div.tc-edit-texteditor > .cm-editor {
 		margin: 4px 8px 4px 0;
 		border-radius: var(--nk-radius-m);
+		/* 36px for one line, as the drawn one-line fields */
+		min-height: 36px;
+	}
+	html .tc-control-panel div.tc-edit-texteditor > .cm-editor .cm-content {
+		padding-block: 4px;
 	}
 }
 /* Same rhythm as the editor of the core (styles/editor): line height 1.6, 8 x 10 px of padding. */

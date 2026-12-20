@@ -179,3 +179,9 @@ html .tc-site-title {
 	border-radius: var(--nk-radius-s, 2px);
 	padding: 0.1em 0.3em;
 }
+
+/* Images of the text: rounded corners and a light relief (request of the user, 2026-12-20) */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) img:not(.tc-control-panel *, .tc-plugin-info *) {
+	border-radius: var(--nk-radius-xl);
+	box-shadow: 0 3px 10px var(--tpc-nk-flexoki-control-shade, transparent);
+}
