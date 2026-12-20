@@ -207,16 +207,14 @@ html .tc-modal-header h3::before {
 }
 html .tc-modal-body {
 	padding: 8px 24px;
+}
+/* Only a short message is centred: CSS cannot count the words, so one paragraph at most, and no list
+   or block of code (request of the user, 2026-12-20) */
+html .tc-modal-body:not(:has(p ~ p, ul, ol, pre, table)) {
 	text-align: center;
 }
 html .tc-modal-body p {
 	margin-block: 0.5em;
-}
-/* A list keeps its bullets against its text, and the whole list is centred */
-html .tc-modal-body :is(ul, ol) {
-	width: fit-content;
-	margin-inline: auto;
-	text-align: start;
 }
 html .tc-modal-body table {
 	margin-inline: auto;
