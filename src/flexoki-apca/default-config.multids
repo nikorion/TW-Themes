@@ -4,5 +4,5 @@ chrome: no
 headings: no
 site-title: no
 frame: no
-gloss: no
-sparkles: no
+gloss: yes
+sparkles: yes
