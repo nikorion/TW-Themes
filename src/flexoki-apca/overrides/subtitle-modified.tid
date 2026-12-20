@@ -12,6 +12,8 @@ type: text/vnd.tiddlywiki
 	full={{{ [{!!modified}format:date{$:/language/Tiddler/DateFormat}] }}}
 	iso={{{ [{!!modified}format:date[YYYY-0MM-0DDT0hh:0mm]] }}}
 >
+<%if [{!!modifier}!is[blank]] %>·&#32;<%endif%>
+<<flexoki-apca-lingo Subtitle/Modified>>&#32;
 <time datetime=<<iso>> title=<<full>>><$view field="modified" format="date" template={{$:/language/RecentChanges/DateFormat}}/></time>
 </$let>
 <%endif%>
