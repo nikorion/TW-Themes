@@ -45,7 +45,8 @@ html {
 
 /* ---------- Buttons ----------
    Plain buttons (Specimen, control panel, modals, "add" buttons of the editor): a flat surface with
-   the border of the fields, more room around the label. Buttons that the core draws otherwise keep
+   the border of the fields, more room around the label.
+   Rounder than the other controls (request of the user, 2026-12-20). Buttons that the core draws otherwise keep
    their own look: icons (tc-btn-invisible), tabs, tags, links, the big green button. */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
 html input:is([type=button], [type=submit], [type=reset]) {
@@ -54,7 +55,7 @@ html input:is([type=button], [type=submit], [type=reset]) {
 	min-height: 44px;
 	padding: 0.35em 1em;
 	border: 1px solid var(--nk-button-border);
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-xl);
 	background: var(--nk-button-background);
 	color: var(--nk-button-foreground);
 	fill: var(--nk-button-foreground);
@@ -65,7 +66,6 @@ html input:is([type=button], [type=submit], [type=reset]) {
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled):hover,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):hover {
 	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 8%);
-	border-color: var(--nk-button-foreground);
 	transition-duration: 0.2s;
 }
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active,
@@ -77,6 +77,7 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 html input:is([type=button], [type=submit], [type=reset]):disabled {
 	background: transparent;
 	border-style: dashed;
+	border-color: var(--tpc-tiddler-editor-border);
 	color: var(--tpc-muted-foreground);
 	fill: var(--tpc-muted-foreground);
 }
@@ -85,11 +86,11 @@ html input:is([type=button], [type=submit], [type=reset]):disabled {
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):focus-visible,
 html input:is([type=button], [type=submit], [type=reset]):focus-visible {
 	outline-offset: 2px;
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-xl);
 }
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):-moz-focusring {
 	outline-offset: 2px;
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-xl);
 }
 /* The ring drawn by a pseudo-element, not by the outline (request of the user, 2026-12-19: a little
    more rounding on the outer ring): the radius of an outline follows that of the button (radius plus
@@ -107,7 +108,7 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 		/* the border of the button (1px), the gap (2px), the ring (2px) */
 		inset: -5px;
 		border: 2px solid var(--tpc-primary);
-		border-radius: calc(var(--nk-radius-m) + 5px);
+		border-radius: calc(var(--nk-radius-xl) + 5px);
 		pointer-events: none;
 	}
 }

@@ -5,6 +5,7 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: light
 
+nk-flexoki-button-l90: #D6E2D7
 nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-50: #F2F0E5
 nk-flexoki-base-100: #E6E4D9
@@ -97,6 +98,7 @@ nk-flexoki-info: <<colour nk-flexoki-blue-800>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-600>>
 nk-flexoki-success: <<colour nk-flexoki-green-600>>
 nk-flexoki-download-bg: <<colour nk-flexoki-green-700>>
+nk-flexoki-button-bg: <<colour nk-flexoki-button-l90>>
 nk-flexoki-gloss: rgba(255, 255, 255, 1)
 nk-flexoki-gloss-55: rgba(255, 255, 255, 0.55)
 nk-flexoki-gloss-85: rgba(255, 255, 255, 0.85)
@@ -167,9 +169,9 @@ alert-highlight: <<colour nk-flexoki-danger>>
 alert-muted-foreground: <<colour nk-flexoki-tx-2>>
 background: <<colour nk-flexoki-bg>>
 blockquote-bar: <<colour nk-flexoki-ui-3>>
-button-background: <<colour nk-flexoki-surface>>
+button-background: <<colour nk-flexoki-button-bg>>
 button-foreground: <<colour nk-flexoki-tx>>
-button-border: <<colour nk-flexoki-ui-field>>
+button-border: <<colour nk-flexoki-link>>
 code-background: <<colour nk-flexoki-code-bg>>
 code-border: <<colour nk-flexoki-code-bg>>
 code-foreground: <<colour nk-flexoki-tx>>

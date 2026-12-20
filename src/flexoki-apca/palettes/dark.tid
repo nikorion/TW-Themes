@@ -5,6 +5,7 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
+nk-flexoki-button-l34: #2C3C3A
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-300: #B7B5AC
@@ -40,7 +41,7 @@ nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-l36: #004642
 nk-flexoki-cyan-l86: #A2DECE
 nk-flexoki-cyan-l87: #80EADF
-nk-flexoki-cyan-l83c: #42E1D3
+nk-flexoki-cyan-l83c: #73DDD2
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-800: #163B66
@@ -103,6 +104,7 @@ nk-flexoki-info: <<colour nk-flexoki-blue-200>>
 nk-flexoki-warning: <<colour nk-flexoki-yellow-400>>
 nk-flexoki-success: <<colour nk-flexoki-green-300>>
 nk-flexoki-download-bg: <<colour nk-flexoki-green-200>>
+nk-flexoki-button-bg: <<colour nk-flexoki-button-l34>>
 nk-flexoki-gloss: rgba(255, 255, 255, 0.025)
 nk-flexoki-gloss-55: rgba(255, 255, 255, 0.0138)
 nk-flexoki-gloss-85: rgba(255, 255, 255, 0.0213)
@@ -173,9 +175,9 @@ alert-highlight: <<colour nk-flexoki-danger>>
 alert-muted-foreground: <<colour nk-flexoki-tx-2>>
 background: <<colour nk-flexoki-bg>>
 blockquote-bar: <<colour nk-flexoki-ui-3>>
-button-background: <<colour nk-flexoki-surface>>
+button-background: <<colour nk-flexoki-button-bg>>
 button-foreground: <<colour nk-flexoki-tx>>
-button-border: <<colour nk-flexoki-ui-field>>
+button-border: <<colour nk-flexoki-link>>
 code-background: <<colour nk-flexoki-code-bg>>
 code-border: <<colour nk-flexoki-code-bg>>
 code-foreground: <<colour nk-flexoki-tx>>

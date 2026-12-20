@@ -154,6 +154,9 @@ const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(
 // paper of Flexoki, and to its page, base 50, so that the gap tiddler / page stays 1.11:1 (the cream
 // page under the white paper made 1.17:1).
 const TONED = {
+	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
+	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
+		["button", toHex(over({ ...parse(hex("link")), a: 0.16 }, parse(hex("bg"))))]])),
 	// Tag pills (request of the user, 2026-12-19: too dull, the text too white in dark mode). Dark mode:
 	// the text in the cyan 150 of Flexoki instead of the body text, and behind it the most vivid teal
 	// that keeps 7:1 and Lc 60 with it: the highest chroma of the sRGB gamut, at the lightest value that
@@ -281,6 +284,7 @@ const ROLES = [
 	["warning", "yellow", "600", "400", [["bg", 3, 45]]],
 	["success", "green", "600", "400", [["bg", 3, 45]]],
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
+	["button-bg", "cyan", "100", "850"], // tint of the plain buttons (TONED)
 ];
 
 // ---------- Chrome of the headings (set aside) ----------
@@ -423,8 +427,9 @@ const HEAD_LIT = { light: { ratio: 4.5 }, dark: { white: "#FFFDF5", a: 0.5 } };
 const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
 	"background": "bg", "blockquote-bar": "ui-3",
-	// Buttons (styles/controls.tid, 2026-12-12): a flat surface, the body text, the border of the fields
-	"button-background": "surface", "button-foreground": "tx", "button-border": "ui-field",
+	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
+	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
+	"button-background": "button-bg", "button-foreground": "tx", "button-border": "link",
 	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "tx",
 	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
@@ -506,7 +511,7 @@ function build(mode) {
 		// dull once darkened) to a leaf green.
 		if (name.startsWith("hl-") && hue !== "base") {
 			const [, C0, h0] = toOklch(FLEXOKI[hue][steps[i]]);
-			const h = !dark && hue === "green" ? rad(LEAF_HUE) : h0, C = dark ? C0 * CODE_CHROMA : C0;
+			const h = !dark && hue === "green" ? rad(LEAF_HUE) : h0, C = dark ? C0 * (hue === "cyan" ? 1 : CODE_CHROMA) : C0; // cyan, the hue of the accent: less flashy (2026-12-20)
 			let L = ACCENT_TEXT_L[mode], c = inGamut(L, C, h);
 			// light mode: a hair darker where the leaf green just misses 7:1
 			if (!dark) while (L > 0.38 && !passes(c)) c = inGamut(L -= 0.002, C, h);
