@@ -175,9 +175,18 @@ html .tc-plugin-reload-warning button:hover {
 	background: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
 }
 
-/* Modals: the panel carries the colour, its three parts are transparent */
+/* Modals: the panel carries the colour, its three parts are transparent, with no line between them,
+   and the buttons are centred (request of the user, 2026-12-20) */
 html .tc-modal :is(.tc-modal-header, .tc-modal-body, .tc-modal-footer) {
 	background: none;
+	border: 0;
+}
+html .tc-modal-footer {
+	text-align: center;
+}
+/* Vanilla floats the two parts of the footer to its sides */
+html .tc-modal-footer > span {
+	float: none;
 }
 html .tc-modal-header h3 {
 	display: flex;
