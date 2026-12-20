@@ -600,7 +600,7 @@ function build(mode) {
 		`nk-flexoki-tab-glow: transparent`,
 		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
-		`nk-flexoki-tab-shade: ${dark ? "#00000080" : "#100F0F1F"}`,
+		`nk-flexoki-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
 		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
 		`nk-flexoki-title-rule: ${hex("ui-2")}`,
