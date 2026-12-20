@@ -28,10 +28,10 @@ html:root body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon > s
 <%if [{$:/config/nikorion/flexoki-apca/effects/frame}!match[yes]] %>
 html:root body.tc-body .tc-tiddler-frame {
 	border: 1px solid var(--tpc-tab-border);
-	border-radius: var(--nk-radius-xl);
+	border-radius: var(--nk-radius-tiddler);
 }
 html:root body.tc-body .tc-tiddler-frame::before {
-	border-radius: calc(var(--nk-radius-xl) - 1px);
+	border-radius: calc(var(--nk-radius-tiddler) - 1px);
 }
 <%endif%>
 /* No glazed paper: tiddlers, tabs and table headings all read this variable */

@@ -52,7 +52,7 @@ type: text/vnd.tiddlywiki
 @media not (forced-colors: active) {
 	html:root body.tc-body .tc-tiddler-frame {
 		--nk-frame-width: 3px;
-		--nk-frame-radius: var(--nk-radius-xl);
+		--nk-frame-radius: var(--nk-radius-tiddler);
 		--nk-frame-extra: calc(var(--nk-frame-width) - 1px);
 		--nk-frame-glint-at: 1px;
 		--nk-frame-ridge: rgb(from var(--tpc-nk-flexoki-frame-glint) r g b / 0.3);

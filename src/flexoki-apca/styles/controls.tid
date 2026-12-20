@@ -23,7 +23,9 @@ type: text/vnd.tiddlywiki
      --nk-radius-s   2px  small inline elements, about 24px high: inline code, items of a menu
      --nk-radius-m   4px  controls, 44px high: buttons, fields, list boxes, tabs, icon buttons
      --nk-radius-l   6px  panels of a few hundred pixels: menus, notifications, code blocks, editor
-     --nk-radius-xl  8px  large surfaces: modals, tiddler frames
+     --nk-radius-xl  8px  large surfaces: modals
+   The tiddler frames are the exception, barely rounded (--nk-radius-tiddler, request of the user,
+   2026-12-21).
    An element nested in a rounded one, close to its edge, takes the radius of its parent minus the
    gap between them, never more (an item 4px inside a menu: 6 - 4 = 2px, --nk-radius-s). */
 :root {
@@ -31,6 +33,7 @@ type: text/vnd.tiddlywiki
 	--nk-radius-m: 4px;
 	--nk-radius-l: 6px;
 	--nk-radius-xl: 8px;
+	--nk-radius-tiddler: 3px;
 	--nk-radius-button: 7px; /* plain buttons and form fields, the same (request of the user, 2026-12-20) */
 	--nk-radius-tab: 6px; /* outer corners of the tabs: top of a row, left of a column (same day) */
 	/* Colours of the buttons and list boxes: their Vanilla keys are empty in Vanilla and in many
