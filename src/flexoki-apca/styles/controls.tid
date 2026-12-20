@@ -81,12 +81,9 @@ html input:is([type=button], [type=submit], [type=reset]):disabled {
 	fill: var(--tpc-muted-foreground);
 }
 /* Focus: the 2px outline of Vanilla in the primary colour, outside the border (2px away), where it
-   stands on the tiddler, page or modal footer (3:1, checked by pnpm palettes). A click with the
-   mouse rings the button too, like a field (request of the user, 2026-12-20): :focus, and :active
-   for Safari, which does not focus a clicked button. */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus, :focus-visible, :active),
-html input:is([type=button], [type=submit], [type=reset]):is(:focus, :focus-visible, :active) {
-	outline: 2px solid var(--tpc-primary);
+   stands on the tiddler, page or modal footer (3:1, checked by pnpm palettes). */
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):focus-visible,
+html input:is([type=button], [type=submit], [type=reset]):focus-visible {
 	outline-offset: 2px;
 	border-radius: var(--nk-radius-m);
 }
@@ -100,11 +97,11 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
    parallel curve. The outline stays, transparent: in forced colours it is the one drawn (system
    colour), and the ring is hidden. */
 @media not (forced-colors: active) {
-	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus, :focus-visible, :active, :-moz-focusring) {
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus-visible, :-moz-focusring) {
 		position: relative;
 		outline-color: transparent;
 	}
-	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus, :focus-visible, :active, :-moz-focusring)::after {
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus-visible, :-moz-focusring)::after {
 		content: "";
 		position: absolute;
 		/* the border of the button (1px), the gap (2px), the ring (2px) */
@@ -113,16 +110,6 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 		border-radius: calc(var(--nk-radius-m) + 5px);
 		pointer-events: none;
 	}
-}
-/* The lift of focus in light mode (styles/focus), for a clicked button too */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus, :active) {
-	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
-}
-/* The icon buttons of a form (remove a field, clear the type); the arrows of the lists have their
-   own ring, joined to their field */
-html :is(.tc-edit-fields, .tc-type-selector) button.tc-btn-invisible:not(.tc-btn-dropdown):is(:focus, :active) {
-	outline: 2px solid var(--tpc-primary);
-	outline-offset: -2px;
 }
 html .tc-btn-big-green {
 	min-height: 44px;
