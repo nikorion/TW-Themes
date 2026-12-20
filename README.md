@@ -66,8 +66,8 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 - **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins.
 - **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for Flexoki-APCA, 3:1 for field borders and the focus outline (WCAG 1.4.11).
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).
-- **Shared stylesheets**, identical in both themes: the page backdrop (plain background under a grain of worn steel, written by `pnpm backdrop`), link icons, keyboard focus of fields, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents.
-- **Copies of core tiddlers** (palette chooser, date under the title, tag list) and the message of the reload banner sit in `overrides/`. Compare them with the core at each TiddlyWiki upgrade.
+- **Shared stylesheets**, identical in both themes: the page backdrop (plain background under a grain of worn steel, written by `pnpm backdrop`), link icons, keyboard focus of fields, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row.
+- **Copies of core tiddlers** (palette chooser, date under the title, tag list) sit in `overrides/`. Compare them with the core at each TiddlyWiki upgrade.
 
 ## Flexoki-APCA
 

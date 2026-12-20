@@ -10,5 +10,3 @@ Effects/Frame: Metal frame around the tiddlers
 Effects/Gloss: Glazed paper reflection
 Effects/Sparkles: Holographic sparkles
 Subtitle/Modified: modified on
-Reload/Server: Reload {{$:/core/ui/Buttons/refresh}} the page to apply the changes to ~JavaScript plugins.
-Reload/SingleFile: Save {{$:/core/ui/Buttons/save-wiki}} then reload {{$:/core/ui/Buttons/refresh}} the page to apply the changes to ~JavaScript plugins.

@@ -1,15 +1,17 @@
 created: 20261208230000000
 creator: nikorion
-modified: 20261220210000000
+modified: 20261220220000000
 modifier: nikorion
 title: $:/snippets/paletteswitcher
 type: text/vnd.tiddlywiki
 
 \whitespace trim
 <!-- Palette chooser (ControlPanel > Appearance > Palette, palette button of the page controls),
-replacing the single list of the core: two tabs, the palettes of TiddlyWiki (by light and dark)
-and the others (by theme or plugin, then those of this wiki), each palette as a card with its
-preview. Opens on the tab of the current palette. Auto palettes (color-scheme "light dark") are left out:
+replacing the single list of the core: two tabs, the palettes of TiddlyWiki and the others (by
+theme or plugin, then those of this wiki), each palette as a card with its preview. In each group
+a light column and a dark column: the light and dark palettes of a family (same name without
+light, dark, day or night) sit on the same row, the palettes without a twin below them, each in
+its column (choice of the user, 2026-12-20). Opens on the tab of the current palette. Auto palettes (color-scheme "light dark") are left out:
 a theme selects its own (choice of the user, 2026-12-08).
 The preview of each card (nk-palette-preview) replaces the seven swatches of the core: a sample of
 text on the paper and the page, then the accents. Each value is rendered as wikitext with a local
@@ -71,13 +73,39 @@ of two (choice of the user, 2026-12-20). Identical copy in Folio and Flexoki-APC
 </div>
 </$let>
 \end nk-palette-card
+\function nk-palette-family() [<currentTiddler>get[name]else<currentTiddler>search-replace:i:regexp[\s*\(?(light|dark|day|night)\)?$],[]trim[]]
+\function nk-palette-of(filter, family, scheme) [subfilter<filter>] :filter[function[nk-palette-family]match<family>] :filter[get[color-scheme]else[light]match<scheme>] +[sort[name]]
+\procedure nk-palette-family-cards(filter, family, mode)
+<$let
+	_l={{{ [function[nk-palette-of],<filter>,<family>,[light]count[]] }}}
+	_d={{{ [function[nk-palette-of],<filter>,<family>,[dark]count[]] }}}
+	_paired={{{ [<_l>!match[0]then<_d>!match[0]then[yes]else[no]] }}}
+>
+<%if [<mode>match[pairs]then<_paired>match[yes]] %>
+<div class="nk-palette-cell"><$list filter="[function[nk-palette-of],<filter>,<family>,[light]]"><<nk-palette-card>></$list></div>
+<div class="nk-palette-cell"><$list filter="[function[nk-palette-of],<filter>,<family>,[dark]]"><<nk-palette-card>></$list></div>
+<%elseif [<mode>!match[pairs]then<_paired>match[no]] %>
+<$list filter="[function[nk-palette-of],<filter>,<family>,<mode>]"><<nk-palette-card>></$list>
+<%endif%>
+</$let>
+\end nk-palette-family-cards
 \procedure nk-palette-group(filter, key, caption)
 <%if [subfilter<filter>first[]] %>
 <div class="nk-palette-group">
-<div class="nk-palette-group-caption"><%if [<key>!match[]] %><$transclude $variable="nk-palette-lingo" key=<<key>>/><%else%><<caption>><%endif%></div>
-<div class="nk-palette-grid">
-<$list filter="[subfilter<filter>sort[name]]"><<nk-palette-card>></$list>
+<%if [<key>!match[]] %>
+<div class="nk-palette-group-caption"><$transclude $variable="nk-palette-lingo" key=<<key>>/></div>
+<%elseif [<caption>!match[]] %>
+<div class="nk-palette-group-caption"><<caption>></div>
+<%endif%>
+<$let _families="[subfilter<filter>] :map[function[nk-palette-family]] +[each:value[]sort[]]">
+<div class="nk-palette-pairs">
+<div class="nk-palette-pairs-head"><<nk-palette-lingo Group/Light>></div>
+<div class="nk-palette-pairs-head"><<nk-palette-lingo Group/Dark>></div>
+<$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="pairs"/></$list>
+<div class="nk-palette-cell nk-palette-singles"><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="light"/></$list></div>
+<div class="nk-palette-cell nk-palette-singles"><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="dark"/></$list></div>
 </div>
+</$let>
 </div>
 <%endif%>
 \end nk-palette-group
@@ -99,8 +127,7 @@ TiddlyWiki&#32;<span class="nk-palette-count"><$text text={{{ [function[nk-palet
 <div class="tc-tab-divider"/>
 <div class="tc-tab-content">
 <%if [<_tab>match[tiddlywiki]] %>
-<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]] :filter[get[color-scheme]!match[dark]]" key="Group/Light"/>
-<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]] :filter[get[color-scheme]match[dark]]" key="Group/Dark"/>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]]"/>
 <%else%>
 <$list filter="[function[nk-palettes-others]is[shadow]shadowsource[]each:value[]sort[]]" variable="_source">
 <$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]] :filter[shadowsource[]match<_source>]" caption={{{ [<_source>get[name]else<_source>] }}}/>
