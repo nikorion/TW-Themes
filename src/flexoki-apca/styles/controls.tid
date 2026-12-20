@@ -642,12 +642,16 @@ html .tc-tab-buttons > .wltc-link-to-tab svg.tc-image-edit-button {
 	inline-size: 0.75rem;
 	block-size: 0.75rem;
 }
-/* In a row, the pencil is a decoration over the top end corner of its tab, like the icon of the
-   plugin (request of the user, 2026-12-20: room kept for it left an empty end): it takes no room
-   and is not a target. The whole selected tab is the link; on the other tabs a click selects. */
+/* In a row as in a column, the pencil sits inside its tab, raised after the label (request of the
+   user, 2026-12-20, for consistency; it was over the top end corner). It stays a decoration: the
+   whole selected tab is the link; on the other tabs a click selects. */
 @supports (anchor-name: --a) {
 	html .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab > a > svg.tc-image-edit-button) {
 		margin-inline-end: 0;
+	}
+	html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab > a > svg.tc-image-edit-button),
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a > svg.tc-image-edit-button) {
+		padding-inline-end: 1.8em;
 	}
 	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) {
 		display: inline-block;
@@ -664,7 +668,7 @@ html .tc-tab-buttons > .wltc-link-to-tab svg.tc-image-edit-button {
 		max-inline-size: none;
 		position: relative;
 		z-index: 3;
-		margin: -5px 0 0 -8px;
+		margin: 11px 0 0 -26px;
 	}
 	html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected) + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a {
 		visibility: hidden;
