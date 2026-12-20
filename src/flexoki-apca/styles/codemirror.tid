@@ -10,10 +10,12 @@ type: text/vnd.tiddlywiki
 
 /* The CodeMirror 6 editor (plugin of oeyoews, nikorion fork) in the colours of Flexoki, like the
    highlight.js code of styles/highlight. The fork puts stable classes on the tokens (tok-keyword,
-   tok-heading…, the classHighlighter of @lezer/highlight); with its option "Follow the TiddlyWiki
-   theme" ($:/config/codemirror-6/followTWTheme) it loads neither One Dark nor GitHub Light, and
-   these rules alone colour the editor. Without that option they still win (more specific), but
-   the generated classes of those themes stay underneath.
+   tok-heading…, the classHighlighter of @lezer/highlight). The custom property
+   --codemirror-6-tok-colours below tells it that this sheet colours them: with its option "Follow
+   the TiddlyWiki theme" ($:/config/codemirror-6/followTWTheme) on "auto", the default, it then
+   loads neither One Dark nor GitHub Light, and these rules alone colour the editor; with another
+   palette the property is gone and the editor goes back to the colours of the plugin. Forced to
+   "no", these rules still win (more specific), the generated classes of those themes underneath.
    Token colours: the nk-flexoki-hl-* keys, checked by scripts/flexoki-palettes.mjs on the
    background of the code and the editor (inset: 7:1, APCA Lc 75; comments Lc 60). Surfaces: Vanilla
    keys, as in styles/editor. With another palette the hl keys do not exist: nothing is emitted, and
@@ -21,6 +23,10 @@ type: text/vnd.tiddlywiki
    Selectors start with "html .cm-editor": the base theme of CodeMirror scopes its rules with a
    generated class (.ͼ1 .cm-gutters…), one class and an element outweigh it. */
 <%if [{$:/palette}indexes[]match[nk-flexoki-hl-keyword]] %>
+html:root {
+	--codemirror-6-tok-colours: flexoki-apca;
+}
+
 /* ---------- Surfaces ---------- */
 html .cm-editor {
 	background-color: var(--tpc-tiddler-editor-background);
@@ -266,65 +272,92 @@ html .cm-editor .tok-namespace {
 
 /* ---------- Alignment with the reading view (styles/highlight) ----------
    highlight.js leaves plain what it does not name (variables, most punctuation), Lezer names every
-   token: the editor is brought back to the colours of the view, language by language (the
-   data-language attribute of CodeMirror). Typed tiddlers only: the wikitext mode does not parse
-   the code of its fenced blocks. The classes tok-function, tok-self… come from the nikorion fork. */
+   token: the editor is brought back to the colours of the view, language by language, typed tiddlers
+   and ``` blocks alike. The classes tok-lang-*, tok-function, tok-self… come from the nikorion
+   fork. */
 html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator,
 html .cm-editor [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > span {
 	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
 }
-html .cm-editor [data-language="json"] .tok-punctuation,
+html .cm-editor .tok-lang-json.tok-punctuation,
+html .cm-editor .tok-lang-json[class*="rainbow-bracket-"],
+html .cm-editor .tok-lang-json > [class*="rainbow-bracket-"],
+html .cm-editor [class*="rainbow-bracket-"] > .tok-lang-json.tok-punctuation,
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"],
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"] > span {
 	color: var(--tpc-nk-flexoki-hl-punct);
 }
-html .cm-editor [data-language="json"] .tok-bool,
-html .cm-editor [data-language="json"] .tok-null {
+html .cm-editor .tok-lang-json.tok-bool,
+html .cm-editor .tok-lang-json.tok-null {
 	color: var(--tpc-nk-flexoki-hl-keyword);
 }
 
 /* JavaScript: variables plain (properties keep the variable colour, like .hljs-property), "this" as a
    variable, functions as functions, null as a constant */
-html .cm-editor [data-language="javascript"] .tok-variableName {
+html .cm-editor .tok-lang-javascript.tok-variableName {
 	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
 }
-html .cm-editor [data-language="javascript"] .tok-self {
+html .cm-editor .tok-lang-javascript.tok-self {
 	color: var(--tpc-nk-flexoki-hl-variable);
 }
-html .cm-editor [data-language="javascript"] .tok-function {
+html .cm-editor .tok-lang-javascript.tok-function {
 	color: var(--tpc-nk-flexoki-hl-function);
 }
-html .cm-editor [data-language="javascript"] .tok-null {
+html .cm-editor .tok-lang-javascript.tok-null {
 	color: var(--tpc-nk-flexoki-hl-constant);
 }
 
 /* CSS */
-html .cm-editor [data-language="css"] .tok-variableName,
-html .cm-editor [data-language="css"] .tok-atom {
+html .cm-editor .tok-lang-css.tok-variableName,
+html .cm-editor .tok-lang-css.tok-atom {
 	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
 }
-html .cm-editor [data-language="css"] .tok-tagname {
+html .cm-editor .tok-lang-css.tok-tagname {
 	color: var(--tpc-nk-flexoki-hl-keyword);
 }
-html .cm-editor [data-language="css"] .tok-labelName {
+html .cm-editor .tok-lang-css.tok-labelName {
 	color: var(--tpc-nk-flexoki-hl-function);
 }
-html .cm-editor [data-language="css"] .tok-unit,
-html .cm-editor [data-language="css"] .tok-color {
+html .cm-editor .tok-lang-css.tok-unit,
+html .cm-editor .tok-lang-css.tok-color {
 	color: var(--tpc-nk-flexoki-hl-number);
 }
-html .cm-editor [data-language="css"] .tok-pseudo,
-html .cm-editor [data-language="css"] .tok-attribute,
-html .cm-editor [data-language="css"] .tok-modifier,
-html .cm-editor [data-language="css"] .tok-opkeyword {
+html .cm-editor .tok-lang-css.tok-pseudo,
+html .cm-editor .tok-lang-css.tok-attribute,
+html .cm-editor .tok-lang-css.tok-modifier,
+html .cm-editor .tok-lang-css.tok-opkeyword {
 	color: var(--tpc-nk-flexoki-hl-feature);
 }
 
 /* HTML: element names like the attributes (.hljs-name), brackets of the tags too (.hljs-tag) */
-html .cm-editor [data-language="html"] .tok-tagname,
-html .cm-editor [data-language="html"] .tok-punctuation {
+html .cm-editor .tok-lang-html.tok-tagname,
+html .cm-editor .tok-lang-html.tok-punctuation {
 	color: var(--tpc-nk-flexoki-hl-variable);
 }
+
+/* WikiText (the fork analyses it with the parser of TiddlyWiki): elements and widgets like HTML,
+   operators of filters like functions, their run prefixes like keywords; markup (the '' of bold,
+   the [[ of a link, the <% of a condition…) in the grey of punctuation, inside a heading too. */
+html .cm-editor .tok-lang-tiddlywiki.tok-tagname,
+html .cm-editor .tok-lang-tiddlywiki.tok-widget,
+html .cm-editor .tok-lang-tiddlywiki.tok-attribute {
+	color: var(--tpc-nk-flexoki-hl-variable);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-function {
+	color: var(--tpc-nk-flexoki-hl-function);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-opkeyword {
+	color: var(--tpc-nk-flexoki-hl-keyword);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark {
+	color: var(--tpc-nk-flexoki-hl-punct);
+}
 <%endif%>
+html .cm-editor .tok-underline {
+	text-decoration: underline;
+}
+html .cm-editor .tok-strikethrough {
+	text-decoration: line-through;
+}
