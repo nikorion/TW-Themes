@@ -1,0 +1,8 @@
+created: 20261220120000000
+creator: nikorion
+list: [[$:/core/ui/ViewTemplate/title]] [[$:/core/ui/ViewTemplate/unfold]] [[$:/core/ui/ViewTemplate/tags]] [[$:/core/ui/ViewTemplate/subtitle]] [[$:/core/ui/ViewTemplate/classic]] [[$:/core/ui/ViewTemplate/body]] [[$:/core/ui/ViewTemplate/lazy-loading]]
+modified: 20261220120000000
+modifier: nikorion
+title: $:/tags/ViewTemplate
+type: text/vnd.tiddlywiki
+

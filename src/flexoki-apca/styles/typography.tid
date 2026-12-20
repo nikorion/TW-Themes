@@ -43,6 +43,14 @@ html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body {
 html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body > :first-child {
 	margin-top: 0;
 }
+/* Tags above the author and date (request of the user, 2026-12-20; the order itself is set by
+   overrides/tags-view-template): the tags close to the title, the date above the line. */
+html .tc-tiddler-view-frame .tc-tags-wrapper {
+	margin-block: 4px 8px;
+}
+html .tc-tiddler-view-frame .tc-subtitle {
+	margin-bottom: 14px;
+}
 
 /* Serif titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
 html .tc-site-title,
