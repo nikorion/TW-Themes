@@ -188,22 +188,21 @@ html .tc-modal-footer {
 html .tc-modal-footer > span {
 	float: none;
 }
-/* Everything centred but the badge, which stays in the corner; less room around the content (request
-   of the user, 2026-12-20) */
+/* The title is centred with its badge just before it; less room around the content (request of the
+   user, 2026-12-20). "safe" keeps the start of a long title in view */
 html .tc-modal-header {
-	position: relative;
-	padding: 14px 52px 0;
+	padding: 14px 16px 0;
 }
 html .tc-modal-header h3 {
-	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: safe center;
+	gap: 10px;
 	font-family: var(--nk-flexoki-serif);
 	font-weight: 400;
 }
 html .tc-modal-header h3::before {
 	content: "?";
-	position: absolute;
-	top: 14px;
-	inset-inline-start: 12px;
 }
 html .tc-modal-body {
 	padding: 8px 24px;
