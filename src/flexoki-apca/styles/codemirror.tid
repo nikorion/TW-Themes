@@ -56,7 +56,7 @@ html div.tc-edit-texteditor:has(> .cm-editor) {
 @media not all and (any-pointer: coarse) {
 	html .tc-control-panel div.tc-edit-texteditor > .cm-editor {
 		margin: 4px 8px 4px 0;
-		border-radius: var(--nk-radius-m);
+		border-radius: var(--nk-radius-button);
 		/* 36px for one line, as the drawn one-line fields */
 		min-height: 36px;
 	}

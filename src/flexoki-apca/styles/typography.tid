@@ -185,3 +185,8 @@ html .tc-site-title {
 	border-radius: var(--nk-radius-xl);
 	box-shadow: 0 3px 10px var(--tpc-nk-flexoki-control-shade, transparent);
 }
+
+/* Code blocks raised from the tiddler, like images and tables (request of the user, 2026-12-20). */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) pre {
+	box-shadow: 0 3px 10px var(--tpc-nk-flexoki-control-shade, transparent);
+}

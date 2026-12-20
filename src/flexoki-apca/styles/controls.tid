@@ -31,7 +31,7 @@ type: text/vnd.tiddlywiki
 	--nk-radius-m: 4px;
 	--nk-radius-l: 6px;
 	--nk-radius-xl: 8px;
-	--nk-radius-button: 14px; /* plain buttons only (request of the user, 2026-12-20) */
+	--nk-radius-button: 7px; /* plain buttons and form fields, the same (request of the user, 2026-12-20) */
 	--nk-radius-tab: 14px; /* outer corners of the tabs: top of a row, left of a column (same day) */
 	/* Colours of the buttons and list boxes: their Vanilla keys are empty in Vanilla and in many
 	   palettes (the browser then draws its own grey button); a tab colour stands in for them. */
@@ -58,7 +58,7 @@ html input:is([type=checkbox], [type=radio]) {
 /* ---------- Buttons ----------
    Plain buttons (Specimen, control panel, modals, "add" buttons of the editor): a flat surface with
    the border of the fields, more room around the label.
-   Rounder than the other controls (request of the user, 2026-12-20). Buttons that the core draws otherwise keep
+   The radius of the fields (request of the user, 2026-12-20). Buttons that the core draws otherwise keep
    their own look: icons (tc-btn-invisible), tabs, tags, links, the big green button. */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
 html input:is([type=button], [type=submit], [type=reset]) {
@@ -241,7 +241,7 @@ html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon
 	min-width: 44px;
 	min-height: 44px;
 	vertical-align: middle;
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-button);
 	transition: background-color 0.15s ease-out;
 }
 /* Their icons, and those that remove a field, in the grey of the other control buttons (editor
@@ -261,7 +261,7 @@ html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon
 	fill: var(--tpc-foreground);
 }
 html button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon):focus-visible {
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-button);
 }
 /* The arrow of a field with a list (type, field name, tag; request of the user, 2026-12-19) sits
    against its field, as one list box: same border and surface, the field squared on its end side,
@@ -323,14 +323,14 @@ html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui
 	margin-inline: 0;
 	border: 1px solid var(--tpc-tiddler-editor-border);
 	border-inline-start: 0;
-	border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
+	border-radius: 0 var(--nk-radius-button) var(--nk-radius-button) 0;
 	background-color: var(--tpc-tiddler-editor-background);
 }
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:hover {
 	background-color: var(--tpc-tab-background);
 }
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"]) {
-	border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
+	border-radius: 0 var(--nk-radius-button) var(--nk-radius-button) 0;
 }
 html .tc-type-selector > button.tc-btn-dropdown + button.tc-btn-icon {
 	margin-inline-start: 0.5em;
@@ -376,7 +376,7 @@ html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisib
 	margin: 0;
 	border: 1px solid var(--tpc-tiddler-editor-border);
 	border-inline-start: 0;
-	border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
+	border-radius: 0 var(--nk-radius-button) var(--nk-radius-button) 0;
 	background-color: var(--tpc-tiddler-editor-background);
 }
 html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:hover {
@@ -433,11 +433,11 @@ html :is(input:is([type=text], [type=search], [type=number], [type=password], [t
 	min-height: 44px;
 	padding: 0 12px;
 	border: 1px solid var(--tpc-tiddler-editor-border);
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-button);
 	vertical-align: middle;
 }
 html :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):focus-visible {
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-button);
 }
 /* A list box is ringed as soon as it has the focus, a click with the mouse included, which is not a
    visible focus for a list box (request of the user, 2026-12-19): like a text field, and like a field
@@ -1058,7 +1058,7 @@ html pre.hljs > code.hljs {
 		background-clip: padding-box;
 		outline: 1px solid var(--tpc-tiddler-editor-border);
 		outline-offset: -5px;
-		border-radius: calc(var(--nk-radius-m) + 4px);
+		border-radius: calc(var(--nk-radius-button) + 4px);
 		/* room between the frame and the text: 3px in Vanilla for the fields of the editor */
 		padding-inline: 10px;
 	}
@@ -1067,7 +1067,7 @@ html pre.hljs > code.hljs {
 		outline: 2px solid var(--tpc-primary);
 		outline-offset: -4px;
 		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
-		border-radius: calc(var(--nk-radius-m) + 4px);
+		border-radius: calc(var(--nk-radius-button) + 4px);
 	}
 	html:root :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):-moz-focusring {
 		outline: 2px solid var(--tpc-primary);
@@ -1103,7 +1103,7 @@ html pre.hljs > code.hljs {
 	   border at the end of the field, so that its frame meets the outline of the field. */
 	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown {
 		margin-inline-start: -4px;
-		border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
+		border-radius: 0 var(--nk-radius-button) var(--nk-radius-button) 0;
 	}
 	html:root :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
 		border-inline-end-width: 4px;
