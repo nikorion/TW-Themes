@@ -141,6 +141,10 @@ nk-flexoki-glow: transparent
 nk-flexoki-tab-glow: transparent
 nk-flexoki-lift: transparent
 nk-flexoki-control-shade: #00000080
+nk-flexoki-button-shade: #000000E6
+nk-flexoki-tiddler-shade: #000000
+nk-flexoki-field-shade: #000000
+nk-flexoki-field-lip: #FFFCF01F
 nk-flexoki-tab-shade: #00000052
 nk-flexoki-tab-edge: #403E3C
 nk-flexoki-title-rule: #403E3C

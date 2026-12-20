@@ -283,6 +283,10 @@ nk-flexoki-glow: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes
 nk-flexoki-tab-glow: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tab-glow"/>
 nk-flexoki-lift: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-lift"/>
 nk-flexoki-control-shade: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-control-shade"/>
+nk-flexoki-button-shade: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-button-shade"/>
+nk-flexoki-tiddler-shade: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tiddler-shade"/>
+nk-flexoki-field-shade: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-field-shade"/>
+nk-flexoki-field-lip: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-field-lip"/>
 nk-flexoki-tab-shade: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tab-shade"/>
 nk-flexoki-tab-edge: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tab-edge"/>
 nk-flexoki-title-rule: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-title-rule"/>

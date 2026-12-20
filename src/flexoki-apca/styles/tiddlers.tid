@@ -12,7 +12,7 @@ type: text/css
    reads that percentage and checks the text on the background actually seen. */
 /* Tiddlers raised from the page (request of the user, 2026-12-20). */
 html body.tc-body .tc-tiddler-frame {
-	box-shadow: 0 4px 16px var(--tpc-nk-flexoki-control-shade, transparent);
+	box-shadow: 0 2px 6px var(--tpc-nk-flexoki-tiddler-shade, transparent), 0 8px 28px 2px var(--tpc-nk-flexoki-tiddler-shade, transparent);
 }
 html body.tc-body .tc-tiddler-frame {
 	background-image: var(--nk-tiddler-gloss);

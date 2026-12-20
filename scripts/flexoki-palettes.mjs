@@ -602,6 +602,12 @@ function build(mode) {
 		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		// The shadow under form buttons, check boxes and radio buttons (styles/controls)
 		`nk-flexoki-control-shade: ${dark ? "#00000080" : "#100F0F29"}`,
+		// stronger, for the buttons and, in dark mode, for the tiddlers (request of the user, 2026-12-20)
+		`nk-flexoki-button-shade: ${dark ? "#000000E6" : "#100F0F4D"}`,
+		`nk-flexoki-tiddler-shade: ${dark ? "#000000" : "#100F0F29"}`,
+		// inner relief of the text fields: a black shade cannot be seen on the black of a dark field
+		`nk-flexoki-field-shade: ${dark ? "#000000" : "#100F0F29"}`,
+		`nk-flexoki-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
 		`nk-flexoki-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
 		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
