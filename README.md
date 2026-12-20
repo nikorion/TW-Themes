@@ -79,7 +79,7 @@ Flexoki-APCA is a complete theme on top of Vanilla, with the colours of [Flexoki
 
 **Components.** Every control has a target of at least 44 × 44 px (WCAG 2.5.5). Buttons, fields and drop-down lists are drawn at 36px when no touch screen is present, inside that larger target; tabs are always drawn at 44px. Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows look like small tiddlers with a coloured edge. A button can take one of 4 classes: `nk-btn-primary` (main action), `nk-btn-quiet` (cancel), `nk-btn-danger` (permanent deletion) and `nk-btn-neutral`.
 
-**Editor.** With the CodeMirror 6 plugin by oeyoews, the editor takes the colours of the theme and the code highlighting of the reading view. Syntax colours need a fork of that plugin with stable class names (`tok-*`).
+**Editor.** With a fork of the CodeMirror 6 plugin by oeyoews, which gives the syntax stable class names (`tok-*`), the editor takes the colours of the theme and the code highlighting of the reading view. The theme ships no setting of that plugin: the fork detects a Flexoki-APCA palette by itself and keeps its own colours otherwise.
 
 **Effects.** 6 visual effects are off by default and can be turned on one by one in the settings tab: chrome on the tiddler titles, iridescent titanium on headings and on the site title, a metal border around tiddlers, glossy paper and sparkles. They are pure CSS and never apply in forced-colour mode.
 

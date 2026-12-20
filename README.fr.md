@@ -79,7 +79,7 @@ Flexoki-APCA est un thème complet construit sur Vanilla, avec les couleurs de [
 
 **Composants.** Chaque commande a une cible d’au moins 44 × 44 px (WCAG 2.5.5). Les boutons, champs et listes déroulantes sont dessinés à 36 px quand aucun écran tactile n’est présent, dans cette cible plus grande ; les onglets sont toujours dessinés à 44 px. Les tableaux défilent de côté au lieu de déborder. Alertes, notifications, brouillons, bandeau de rechargement et fenêtres modales ressemblent à de petits tiddlers bordés de couleur. Un bouton peut prendre l’une de 4 classes : `nk-btn-primary` (action principale), `nk-btn-quiet` (annuler), `nk-btn-danger` (suppression définitive) et `nk-btn-neutral`.
 
-**Éditeur.** Avec le plugin CodeMirror 6 d’oeyoews, l’éditeur prend les couleurs du thème et la coloration du code de la lecture. Les couleurs de syntaxe demandent une version dérivée de ce plugin, aux noms de classes stables (`tok-*`).
+**Éditeur.** Avec une version dérivée du plugin CodeMirror 6 d’oeyoews, qui donne à la syntaxe des noms de classes stables (`tok-*`), l’éditeur prend les couleurs du thème et la coloration du code de la lecture. Le thème ne livre aucun réglage de ce plugin : la version dérivée reconnait seule une palette Flexoki-APCA et garde ses propres couleurs sinon.
 
 **Effets.** 6 effets visuels sont coupés par défaut et s’activent un par un dans l’onglet de réglages : chrome sur le titre des tiddlers, titane irisé sur les titres et sur le titre du wiki, cadre métallique autour des tiddlers, papier glacé et paillettes. Ils sont en pur CSS et ne s’appliquent jamais en mode de couleurs forcées.
 
