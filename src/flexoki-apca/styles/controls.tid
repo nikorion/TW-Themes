@@ -528,6 +528,14 @@ html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab {
 	z-index: 3;
 }
+/* An inactive tab goes under its content: a light shade on the edge where it does, the bottom in a
+   row, the end in a column (request of the user, 2026-12-20). Another palette: no key, no shade. */
+html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected) {
+	box-shadow: inset 0 -7px 7px -5px var(--tpc-nk-flexoki-tab-shade, transparent);
+}
+html .tc-tab-buttons.tc-vertical > button:not(.tc-tab-selected) {
+	box-shadow: inset -7px 0 7px -5px var(--tpc-nk-flexoki-tab-shade, transparent);
+}
 html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
 	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
 	color: var(--tpc-foreground);

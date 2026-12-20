@@ -135,6 +135,7 @@ nk-flexoki-chrome-blend: lighten
 nk-flexoki-glow: transparent
 nk-flexoki-tab-glow: transparent
 nk-flexoki-lift: #100F0F24
+nk-flexoki-tab-shade: #100F0F1F
 nk-flexoki-tab-edge: transparent
 nk-flexoki-title-rule: #CECDC3
 nk-flexoki-head-iris-1: #4D3DA4
