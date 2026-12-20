@@ -115,27 +115,28 @@ html input:is([type=button], [type=submit], [type=reset]):not(:disabled) {
 html input:is([type=checkbox], [type=radio]):not(:disabled) {
 	box-shadow: 0 2px 5px var(--tpc-nk-flexoki-control-shade, transparent);
 }
-/* Pressed: the button sinks by 1px, its shadow turns inward, for as long as the mouse (or the space
-   key) is held; on release it comes back in 0.15s, so that a quick click shows too (request of the
-   user, 2026-12-20). */
+/* Pressed: the whole button, border and label together, sinks away (it shrinks to 95%, its shadow
+   closes up), for as long as the mouse (or the space key) is held; on release it comes back in
+   0.15s, so that a quick click shows too (requests of the user, 2026-12-20: an inner shadow and a
+   move of 1px were refused, only the inside seemed pressed). */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button),
 html input:is([type=button], [type=submit], [type=reset]) {
 	transition: background-color 0.15s ease-out, border-color 0.15s ease-out, box-shadow 0.15s ease-out, transform 0.15s ease-out;
 }
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
-	transform: translateY(1px);
-	box-shadow: inset 0 2px 5px var(--tpc-nk-flexoki-button-shade, transparent);
+	transform: scale(0.95);
+	box-shadow: 0 0 1px var(--tpc-nk-flexoki-button-shade, transparent);
 	transition-duration: 0s;
 }
-/* The button moves: a click on its very edge must not fall outside it and be lost. */
+/* The button shrinks: a click on its very edge must not fall outside it and be lost. */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active {
 	position: relative;
 }
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active::before {
 	content: "";
 	position: absolute;
-	inset: -5px 0;
+	inset: -6px;
 }
 /* Disabled: no surface and a dashed border, a cue that does not rest on colour alone. */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):disabled,
