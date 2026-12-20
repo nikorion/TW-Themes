@@ -1159,3 +1159,39 @@ html .tc-modal-wrapper::before {
 html .tc-modal-backdrop {
 	background-color: color-mix(in srgb, var(--tpc-modal-backdrop) 50%, transparent);
 }
+
+/* ---------- Kinds of buttons ----------
+   Asked for by the user on 2026-12-20 (set C of the board plan10/boutons.html): the main action filled
+   with the accent, "cancel" as text alone, a permanent deletion filled with the red of the errors, and
+   a neutral one. CSS cannot read a label: the class is set on the button (class="nk-btn-primary").
+   Without one, the tinted look above. Only the colour keys of the button change, so hover and press
+   follow. */
+html body button.nk-btn-primary {
+	--nk-button-background: var(--tpc-primary);
+	--nk-button-foreground: var(--tpc-background);
+	--nk-button-border: var(--tpc-primary);
+}
+html body button.nk-btn-danger {
+	--nk-button-background: var(--tpc-nk-flexoki-danger, var(--tpc-alert-highlight));
+	--nk-button-foreground: var(--tpc-background);
+	--nk-button-border: var(--tpc-nk-flexoki-danger, var(--tpc-alert-highlight));
+}
+html body button.nk-btn-neutral {
+	--nk-button-background: var(--tpc-tab-background);
+	--nk-button-foreground: var(--tpc-foreground);
+	--nk-button-border: var(--tpc-tiddler-editor-border);
+}
+html body button.nk-btn-quiet {
+	--nk-button-background: transparent;
+	--nk-button-foreground: var(--tpc-foreground);
+	--nk-button-border: transparent;
+	text-decoration: underline;
+}
+html body button.nk-btn-quiet.nk-btn-quiet:not(:disabled) {
+	box-shadow: none;
+}
+
+/* Buttons of a paragraph that wraps must not touch from one line to the next */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li) > button:not(.tc-btn-invisible) {
+	margin-block: 0.2em;
+}

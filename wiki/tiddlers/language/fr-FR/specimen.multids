@@ -5,6 +5,7 @@ H1: Titre de premier niveau
 Body: Texte courant avec du ''gras'', de l'//italique//, du `code en ligne`, un [[lien vers le panneau de contrôle|$:/ControlPanel]] et un [[lien manquant|Nulle part]]. Un paragraphe assez long pour tenir sur plusieurs lignes montre la mesure, l’interligne et la couleur du texte sur son fond, qui font l’essentiel du confort de lecture.
 Styles: Autres styles en ligne : __souligné__, ~~barré~~, @@surligné@@, E = mc^^2^^, H,,2,,O, le raccourci <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> et un lien externe vers le [[site de TiddlyWiki|https://tiddlywiki.com]].
 ExternalLinks: Lien externe, couleurs figées pour l'exemple : <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground);">non visité</a>, <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground-visited);">déjà visité</a>.
+ButtonKinds: <$button class="nk-btn-primary">Valider</$button><$button class="nk-btn-quiet">Annuler</$button><$button class="nk-btn-danger">Supprimer</$button><$button class="nk-btn-neutral">Neutre</$button><$button>Sans classe</$button>
 H2: Titre de deuxième niveau
 Item1: Un premier élément
 Item2: Un deuxième élément
