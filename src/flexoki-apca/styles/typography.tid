@@ -32,13 +32,16 @@ type: text/css
 	line-height: var(--tp-body-line-height);
 }
 
-/* A thin line under the title of a tiddler, in view mode, to set it apart from the h1 headings of
-   its text, which share its colour and font (request of the user, 2026-12-19). Not on a folded
-   tiddler, where no subtitle follows the title. */
-html .tc-tiddler-view-frame:has(.tc-subtitle) .tc-titlebar {
-	border-bottom: 1px solid var(--tpc-nk-flexoki-title-rule, var(--tpc-tiddler-border));
-	padding-bottom: 0.3em;
-	margin-bottom: 0.3em;
+/* A thin line between the header of a tiddler (title, author and date, tags) and its text, in view
+   mode: it also sets the title apart from the h1 headings of the text, which share its colour and
+   font. Under the title first (request of the user, 2026-12-19), moved below the metadata, which
+   belongs to the header (2026-12-20). Not on a folded tiddler, which has no body. */
+html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body {
+	border-top: 1px solid var(--tpc-nk-flexoki-title-rule, var(--tpc-tiddler-border));
+	padding-top: 14px;
+}
+html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body > :first-child {
+	margin-top: 0;
 }
 
 /* Serif titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
@@ -148,7 +151,7 @@ html .tc-site-title {
    the divs of widgets and plugins.
    A paragraph of prose with a button or a picture inside also loses the measure: CSS cannot tell it
    from a line of controls. Not for svg: the core icons are svg, transcluded into sentences. */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(.tc-control-panel, .tc-tab-set, input, select, textarea, button, img, video, audio, iframe, canvas, object, embed), > label > :is(input, select, textarea), > span > .katex-display) {
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(pre, .tc-control-panel, .tc-tab-set, input, select, textarea, button, img, video, audio, iframe, canvas, object, embed), > label > :is(input, select, textarea), > span > .katex-display) {
 	max-inline-size: none;
 }
 /* Display maths cannot wrap: an equation wider than the tiddler scrolls, the only element besides
