@@ -14,9 +14,6 @@ Term: Thème
 Definition: Un plugin qui fixe l’apparence de tout le wiki : mise en page, polices, couleurs et espacements.
 H3: Titre de troisième niveau
 Quote: Une citation en bloc, détachée du texte courant.
-H4: Titre de quatrième niveau
-H5: Titre de cinquième niveau
-H6: Titre de sixième niveau
 Caption: Un tableau et sa légende
 Col1: Ligne
 Col2: Remarque

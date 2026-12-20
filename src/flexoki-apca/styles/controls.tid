@@ -32,6 +32,7 @@ type: text/vnd.tiddlywiki
 	--nk-radius-l: 6px;
 	--nk-radius-xl: 8px;
 	--nk-radius-button: 14px; /* plain buttons only (request of the user, 2026-12-20) */
+	--nk-radius-tab: 14px; /* outer corners of the tabs: top of a row, left of a column (same day) */
 	/* Colours of the buttons and list boxes: their Vanilla keys are empty in Vanilla and in many
 	   palettes (the browser then draws its own grey button); a tab colour stands in for them. */
 	--nk-button-background: <%if [{$:/palette}getindex[button-background]!match[]] %>var(--tpc-button-background)<%else%>var(--tpc-tab-background)<%endif%>;
@@ -54,6 +55,7 @@ html input:is([type=button], [type=submit], [type=reset]) {
 	box-sizing: border-box;
 	min-width: 44px;
 	min-height: 44px;
+	margin-inline: 0.4em;
 	padding: 0.35em 1em;
 	border: 1px solid var(--nk-button-border);
 	border-radius: var(--nk-radius-button);
@@ -399,11 +401,11 @@ html .tc-tab-buttons > button {
 	transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 html .tc-tab-buttons:not(.tc-vertical) > button {
-	border-radius: var(--nk-radius-xl) var(--nk-radius-xl) 0 0;
+	border-radius: var(--nk-radius-tab) var(--nk-radius-tab) 0 0;
 }
 html .tc-tab-buttons.tc-vertical > button {
-	border-start-start-radius: var(--nk-radius-m);
-	border-end-start-radius: var(--nk-radius-m);
+	border-start-start-radius: var(--nk-radius-tab);
+	border-end-start-radius: var(--nk-radius-tab);
 	border-start-end-radius: 0;
 	border-end-end-radius: 0;
 }
@@ -523,7 +525,7 @@ html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
 	transition-duration: 0.2s;
 }
 html .tc-tab-buttons > button:focus-visible {
-	border-radius: var(--nk-radius-xl);
+	border-radius: var(--nk-radius-tab);
 }
 /* Link icon of the wikilabs/link-to-tabs plugin (a <span> after each tab, shown after the
    selected one by default; inert without the plugin). It belongs to its tab and sits inside it, at
@@ -671,7 +673,7 @@ html .tc-tab-buttons > .wltc-link-to-tab svg.tc-image-edit-button {
 	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a:focus-visible::before {
 		outline: 2px solid var(--tpc-primary);
 		outline-offset: -2px;
-		border-radius: var(--nk-radius-xl);
+		border-radius: var(--nk-radius-tab);
 	}
 }
 /* Out of the flow (absolute, at its static place under the tab, then lifted), not a float as in
@@ -805,11 +807,11 @@ html :is(.tc-list-item-selected a.tc-tiddlylink, a.tc-list-item-selected, .tc-li
 
 /* ---------- Modals and notifications ---------- */
 html .tc-modal {
-	border-radius: var(--nk-radius-xl);
+	border-radius: var(--nk-radius-tab);
 }
 html .tc-modal-footer {
-	border-end-start-radius: calc(var(--nk-radius-xl) - 1px);
-	border-end-end-radius: calc(var(--nk-radius-xl) - 1px);
+	border-end-start-radius: calc(var(--nk-radius-tab) - 1px);
+	border-end-end-radius: calc(var(--nk-radius-tab) - 1px);
 }
 html .tc-notification {
 	border-radius: var(--nk-radius-l);

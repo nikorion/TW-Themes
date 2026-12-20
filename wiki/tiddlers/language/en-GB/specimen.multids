@@ -14,9 +14,6 @@ Term: Theme
 Definition: A plugin that sets the look of the whole wiki: layout, fonts, colours and spacing.
 H3: Third-level heading
 Quote: A block quote, set apart from the running text.
-H4: Fourth-level heading
-H5: Fifth-level heading
-H6: Sixth-level heading
 Caption: A table with its caption
 Col1: Row
 Col2: Note

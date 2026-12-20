@@ -1,6 +1,6 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261212140000000
+modified: 20261220003453000
 modifier: nikorion
 title: Specimen
 type: text/vnd.tiddlywiki
@@ -30,12 +30,6 @@ type: text/vnd.tiddlywiki
 <<<
 <<dev-lingo "Specimen/Quote">>
 <<<
-
-!!!! <<dev-lingo "Specimen/H4">>
-
-!!!!! <<dev-lingo "Specimen/H5">>
-
-!!!!!! <<dev-lingo "Specimen/H6">>
 
 |<<dev-lingo "Specimen/Caption">>|c
 |!<<dev-lingo "Specimen/Col1">> |!<<dev-lingo "Specimen/Col2">> |!<<dev-lingo "Specimen/Col3">>|h
@@ -104,3 +98,5 @@ $$e^{i\pi} + 1 = 0$$
 </details>
 
 <<tabs "[[Specimen/Tab 1]] [[Specimen/Tab 2]]" "Specimen/Tab 1" "$:/state/specimen/tabs">>
+
+<<tabs "[[Specimen/Tab 1]] [[Specimen/Tab 2]]" "Specimen/Tab 1" "$:/state/specimen/vertical-tabs" "tc-vertical">>

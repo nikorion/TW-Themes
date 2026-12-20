@@ -60,6 +60,7 @@ html .tc-tab-buttons > button,
 
 /* A quiet rule between two parts of a text (request of the user, 2026-12-19). */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
+	margin-block: 2.2em; /* more room round a rule (request of the user, 2026-12-20) */
 	border: 0;
 	border-top: 1px solid var(--tpc-table-border);
 }
