@@ -68,6 +68,7 @@ nk-flexoki-ui-3: <<colour nk-flexoki-base-600>>
 nk-flexoki-ui-field: <<colour nk-flexoki-base-600>>
 nk-flexoki-alert-bg: <<colour nk-flexoki-red-950>>
 nk-flexoki-notice-bg: <<colour nk-flexoki-yellow-950>>
+nk-flexoki-panel-bg: <<colour nk-flexoki-base-850>>
 nk-flexoki-message-bg: <<colour nk-flexoki-blue-950>>
 nk-flexoki-highlight-bg: <<colour nk-flexoki-blue-l41>>
 nk-flexoki-tag-bg: <<colour nk-flexoki-cyan-l36>>

@@ -60,7 +60,7 @@ html input:is([type=checkbox], [type=radio]) {
    the border of the fields, more room around the label.
    The radius of the fields (request of the user, 2026-12-20). Buttons that the core draws otherwise keep
    their own look: icons (tc-btn-invisible), tabs, tags, links, the big green button. */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button),
 html input:is([type=button], [type=submit], [type=reset]) {
 	box-sizing: border-box;
 	min-width: 44px;
@@ -79,12 +79,12 @@ html input:is([type=button], [type=submit], [type=reset]) {
 	vertical-align: middle;
 	transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
 }
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled):hover,
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled):hover,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):hover {
 	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 8%);
 	transition-duration: 0.2s;
 }
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active,
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled):active,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
 	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%);
 }
@@ -102,13 +102,13 @@ html label:has(> input:is([type=checkbox], [type=radio])) {
 	display: inline-block;
 }
 /* none after the last one: a footer aligned to the right keeps its edge */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):last-child,
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):last-child,
 html input:is([type=button], [type=submit], [type=reset]):last-child {
 	margin-inline-end: 0;
 }
 /* A light shadow under form buttons, check boxes and radio buttons (request of the user,
    2026-12-20). Another palette: no key, no shadow. */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):not(:disabled),
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled),
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled) {
 	box-shadow: 0 1px 2px var(--tpc-nk-flexoki-button-shade, transparent), 0 4px 9px var(--tpc-nk-flexoki-button-shade, transparent);
 }
@@ -119,27 +119,27 @@ html input:is([type=checkbox], [type=radio]):not(:disabled) {
    closes up; 97%, 95% shrank too much), for as long as the mouse (or the space key) is held; on release it comes back in
    0.15s, so that a quick click shows too (requests of the user, 2026-12-20: an inner shadow and a
    move of 1px were refused, only the inside seemed pressed). */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button),
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button),
 html input:is([type=button], [type=submit], [type=reset]) {
 	transition: background-color 0.15s ease-out, border-color 0.15s ease-out, box-shadow 0.15s ease-out, transform 0.15s ease-out;
 }
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active,
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled):active,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
 	transform: scale(0.97);
 	box-shadow: 0 0 1px var(--tpc-nk-flexoki-button-shade, transparent);
 	transition-duration: 0s;
 }
 /* The button shrinks: a click on its very edge must not fall outside it and be lost. */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active {
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled):active {
 	position: relative;
 }
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button):not(:disabled):active::before {
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled):active::before {
 	content: "";
 	position: absolute;
 	inset: -6px;
 }
 /* Disabled: no surface and a dashed border, a cue that does not rest on colour alone. */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):disabled,
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):disabled,
 html input:is([type=button], [type=submit], [type=reset]):disabled {
 	background: transparent;
 	border-style: dashed;
@@ -149,12 +149,12 @@ html input:is([type=button], [type=submit], [type=reset]):disabled {
 }
 /* Focus: the 2px outline of Vanilla in the primary colour, outside the border (2px away), where it
    stands on the tiddler, page or modal footer (3:1, checked by pnpm palettes). */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):focus-visible,
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):focus-visible,
 html input:is([type=button], [type=submit], [type=reset]):focus-visible {
 	outline-offset: 2px;
 	border-radius: var(--nk-radius-button);
 }
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):-moz-focusring {
+html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):-moz-focusring {
 	outline-offset: 2px;
 	border-radius: var(--nk-radius-button);
 }
@@ -164,11 +164,11 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
    parallel curve. The outline stays, transparent: in forced colours it is the one drawn (system
    colour), and the ring is hidden. */
 @media not (forced-colors: active) {
-	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus-visible, :-moz-focusring) {
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):is(:focus-visible, :-moz-focusring) {
 		position: relative;
 		outline-color: transparent;
 	}
-	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):is(:focus-visible, :-moz-focusring)::after {
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):is(:focus-visible, :-moz-focusring)::after {
 		content: "";
 		position: absolute;
 		/* the border of the button (1px), the gap (2px), the ring (2px) */
@@ -1120,12 +1120,12 @@ html pre.hljs > code.hljs {
 		width: calc(var(--nk-combo-width) - 4px);
 	}
 	/* Plain buttons, the arrow of a field with a list: drawn 36px, target 44px. */
-	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button),
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button),
 	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown {
 		position: relative;
 		min-height: 36px;
 	}
-	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button)::before,
+	html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button)::before,
 	html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown::before {
 		content: "";
 		position: absolute;

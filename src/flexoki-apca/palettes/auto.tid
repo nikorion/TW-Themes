@@ -210,6 +210,7 @@ nk-flexoki-ui-3: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes
 nk-flexoki-ui-field: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-ui-field"/>
 nk-flexoki-alert-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-alert-bg"/>
 nk-flexoki-notice-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-notice-bg"/>
+nk-flexoki-panel-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-panel-bg"/>
 nk-flexoki-message-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-message-bg"/>
 nk-flexoki-highlight-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-highlight-bg"/>
 nk-flexoki-tag-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tag-bg"/>

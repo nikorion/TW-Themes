@@ -225,6 +225,9 @@ const ROLES = [
 	// the soft yellow (notice-bg): they are not errors.
 	["alert-bg", "red", "50", "950"],
 	["notice-bg", "yellow", "50", "950"],
+	// The panels out of the flow (styles/notices): the paper in light mode, two steps lighter than the
+	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
+	["panel-bg", "base", "paper", "850"],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "yellow", "150", "850"],
 	["tag-bg", "cyan", "100", "850"],
@@ -248,7 +251,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -256,13 +259,13 @@ const ROLES = [
 	// Dark mode: body text.
 	["tx-term", "base", "600", "100", [["bg", 7, [90, 85]]]],
 	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
-	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45]]],
+	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
 	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
 	// relaxed; on the page background of the light palette, step 600 misses it (4.47:1), hence a role.
 	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
 	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
-	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60]]],
+	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60], ["panel-bg", 4.5, 60]]],
 	// Text on the page, outside the tiddlers: 4.5:1 at least (rule of the user, 2026-12-19), Lc 45 as
 	// the other text of the page
 	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
@@ -283,7 +286,7 @@ const ROLES = [
 	["hl-variable", "blue", "600", "400", [["inset", 7, 75]]], // variables, attributes, tags
 	["hl-invalid", "red", "600", "400", [["inset", 7, 75]]], // invalid, imports, deletions
 	["hl-feature", "magenta", "600", "400", [["inset", 7, 75]]], // language features, meta, built-ins
-	["danger", "red", "600", "400", [["alert-bg", 7, 60], ["bg", 3, 45]]],
+	["danger", "red", "600", "400", [["alert-bg", 7, 60], ["bg", 3, 45], ["panel-bg", 4.5, 45]]],
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
 	["warning", "yellow", "600", "400", [["bg", 3, 45]]],
 	["success", "green", "600", "400", [["bg", 3, 45]]],
