@@ -180,18 +180,20 @@ const TONED = {
 	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
 	// of the highlights (role title, base 100) keeps 7:1 and Lc 75; lighter than the blue 800 of the
 	// selection. Then more vivid (request of the user, 2026-12-12): the highest chroma the sRGB gamut
-	// holds there (0.116, chroma 0.4 asked), same hue and thresholds.
+	// holds there (0.116, chroma 0.4 asked), same hue and thresholds. Both modes turned to magenta, the
+	// colour of the site title (request of the user, 2026-12-20): pale pink in light mode, the highest
+	// chroma in dark mode, same thresholds.
 	"highlight-bg": {
-		light: () => ["yellow", inGamut(0.93, 0.075, rad(85))],
+		light: () => ["magenta", inGamut(0.91, 0.06, rad(355))],
 		dark: () => {
 			const t = parse(FLEXOKI.base["100"]);
 			let x;
 			for (let L = 0.3; L < 0.6; L += 0.002) {
-				const c = inGamut(L, 0.4, rad(250));
+				const c = inGamut(L, 0.4, rad(355));
 				if (ratio(t, parse(c)) < 7 || Math.abs(apca(t, parse(c))) < 75) break;
 				x = c;
 			}
-			return ["blue", x];
+			return ["magenta", x];
 		},
 	},
 };
@@ -225,7 +227,7 @@ const ROLES = [
 	["alert-bg", "red", "50", "950"],
 	["notice-bg", "yellow", "50", "950"],
 	["message-bg", "blue", "50", "950"],
-	["highlight-bg", "yellow", "150", "850"],
+	["highlight-bg", "magenta", "100", "850"],
 	["tag-bg", "cyan", "100", "850"],
 	["tag-tx", "base", "900", "200"], // text of the tag pills: the body text, tinted in dark mode (TONED)
 	["insert-bg", "green", "100", "900"],
