@@ -94,6 +94,12 @@ html :is(label, input, select, span, a, strong, em, code):has(+ button:not(.tc-b
 html :is(label, input, select, span, a, strong, em, code):has(+ input:is([type=button], [type=submit], [type=reset])) {
 	margin-inline-end: 0.8em;
 }
+/* A check box or radio button never parts from its caption (request of the user, 2026-12-20): as an
+   inline block, the label moves to the next line as a whole, and only one wider than the line wraps
+   inside, its first words still beside the box. Not white-space: nowrap, which would overflow. */
+html label:has(> input:is([type=checkbox], [type=radio])) {
+	display: inline-block;
+}
 /* none after the last one: a footer aligned to the right keeps its edge */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):last-child,
 html input:is([type=button], [type=submit], [type=reset]):last-child {
