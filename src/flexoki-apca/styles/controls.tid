@@ -1218,3 +1218,10 @@ html .tc-tiddler-body td > div.tc-edit-texteditor {
 	margin-block: 0;
 	vertical-align: top;
 }
+/* the tags already set are centred on the field and its button, and the label follows them */
+html .tc-tiddler-body td .tc-edit-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 4px;
+}
