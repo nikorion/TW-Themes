@@ -147,6 +147,24 @@ html .tc-plugin-reload-warning {
 	padding: 6px 12px;
 	text-align: start;
 }
+/* The room of the warning casts a shadow (request of the user, 2026-12-20): the colour alone did
+   not part it from the story, which scrolls under this strip */
+html body:has(.tc-plugin-reload-warning)::after {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--nk-banner);
+	box-sizing: border-box;
+	z-index: 850;
+	background: var(--tpc-page-background);
+	box-shadow: 0 3px 10px var(--tpc-nk-flexoki-button-shade, transparent);
+}
+/* the paragraph of the message brought its margins, and the panel stood out of its room */
+html .tc-plugin-reload-warning p {
+	margin: 0;
+}
 html .tc-plugin-reload-warning::before {
 	content: "↻";
 }
