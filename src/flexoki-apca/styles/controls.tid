@@ -889,6 +889,12 @@ html pre {
 html pre code {
 	border-radius: 0;
 }
+/* A highlighted block has no padding on its pre: the background of the code element, square, would
+   cover its corners. The pre has the same background (class hljs), so it alone paints the corner,
+   like a block without a language */
+html pre.hljs > code.hljs {
+	background: transparent;
+}
 
 /* ---------- Compact drawing with a mouse ----------
    With a mouse or a touchpad, and no touch screen at all, the fields, list boxes and plain buttons
