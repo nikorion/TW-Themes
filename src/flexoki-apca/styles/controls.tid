@@ -591,6 +591,26 @@ html .tc-tab-buttons.tc-vertical > button.tc-tab-selected::before {
 		background: Highlight;
 	}
 }
+/* The bar grows from its middle to its full length in 250ms when a tab is selected (request of the
+   user, 2026-12-21). A clip-path rather than a scale, which would squash its rounded ends. The bar is
+   created with the class, so the animation plays on each selection; it also plays when TiddlyWiki
+   renders the tabs anew (opening the tiddler, reloading). */
+@media (prefers-reduced-motion: no-preference) {
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::before {
+		animation: nk-flexoki-tab-bar-row 250ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	html .tc-tab-buttons.tc-vertical > button.tc-tab-selected::before {
+		animation: nk-flexoki-tab-bar-column 250ms cubic-bezier(0.2, 0, 0, 1);
+	}
+}
+@keyframes nk-flexoki-tab-bar-row {
+	from { clip-path: inset(0 50% round 3px); }
+	to { clip-path: inset(0 0 round 3px); }
+}
+@keyframes nk-flexoki-tab-bar-column {
+	from { clip-path: inset(50% 0 round 3px); }
+	to { clip-path: inset(0 0 round 3px); }
+}
 html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	border-color: var(--tpc-nk-flexoki-tab-edge, var(--tpc-tab-border-selected));
 	box-shadow: 0 -3px 6px -2px var(--tpc-nk-flexoki-tab-glow, transparent),
