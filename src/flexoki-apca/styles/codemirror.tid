@@ -354,7 +354,76 @@ html .cm-editor .tok-lang-tiddlywiki.tok-opkeyword {
 html .cm-editor .tok-lang-tiddlywiki.tok-mark {
 	color: var(--tpc-nk-flexoki-hl-punct);
 }
+/* Three kinds whose colour alone hardly stood out from the text (request of the user, 2026-12-20):
+   7:1 on the editor leaves the light comments next to the text (#403E3C on #282726). Comments
+   slanted; inline code on the tinted background of the inline code of the view (code-background),
+   without its radius, split between the spans of the marks and of the code; superscript and
+   subscript smaller and moved up or down, by a relative shift that leaves the line height alone. */
+html .cm-editor .tok-comment {
+	font-style: italic;
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-monospace {
+	background-color: var(--tpc-code-background);
+}
+html .cm-editor .tok-lang-tiddlywiki:is(.tok-superscript, .tok-subscript) {
+	position: relative;
+	font-size: 0.85em;
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-superscript {
+	top: -0.35em;
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-subscript {
+	top: 0.25em;
+}
+/* Prose mode (class cm-tw-prose of the fork, request of the user, 2026-12-20): the colours of the
+   reading view, the code in the text (cm-tw-code) keeping those of the editor. Text and headings in
+   the colour of the text of the view (the dimmer tx-edit only tamed the monospace in dark mode),
+   bold in the weight of the view, links in the colour and weight of the links of the text. */
+html .cm-editor.cm-tw-prose .cm-line {
+	color: var(--tpc-foreground);
+}
+html .cm-editor.cm-tw-prose .cm-tw-code {
+	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
+}
+html .cm-editor.cm-tw-prose .tok-heading:not(.tok-mark, .cm-tw-code *) {
+	color: var(--tpc-foreground);
+}
+html .cm-editor.cm-tw-prose .tok-link:not(.tok-mark, .cm-tw-code *) {
+	color: var(--tpc-tiddler-link-foreground);
+	font-weight: 500;
+}
 <%endif%>
+/* Prose mode, the forms of the reading view (styles/typography), whatever the palette: text at the
+   size of the body text, headings in the sizes of h1 to h6, the serif of the view for h1 to h3,
+   bold in bold (the Medium of the editor was for the monospace). The code in the text keeps its
+   font, its x-height brought to that of the text as in the view. Lines get taller with their
+   heading: the markup stays visible, nothing is hidden. */
+html .cm-editor.cm-tw-prose .cm-line {
+	font-size: var(--tp-body-font-size, 1rem);
+}
+html .cm-editor.cm-tw-prose .cm-tw-code {
+	font-size-adjust: 0.5;
+}
+html .cm-editor.cm-tw-prose .tok-strong:not(.tok-heading) {
+	font-weight: 700;
+}
+html .cm-editor.cm-tw-prose .tok-heading {
+	font-weight: inherit;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading:is(.cm-tw-heading1, .cm-tw-heading2, .cm-tw-heading3) {
+	font-family: var(--nk-flexoki-serif);
+	font-weight: 400;
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading:is(.cm-tw-heading4, .cm-tw-heading5, .cm-tw-heading6) {
+	font-weight: 600;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading1 { font-size: calc(var(--tp-body-font-size, 1rem) * 1.9); line-height: 1.2; }
+html .cm-editor.cm-tw-prose .cm-tw-heading2 { font-size: calc(var(--tp-body-font-size, 1rem) * 1.5); line-height: 1.25; }
+html .cm-editor.cm-tw-prose .cm-tw-heading3 { font-size: calc(var(--tp-body-font-size, 1rem) * 1.22); line-height: 1.3; }
+html .cm-editor.cm-tw-prose .cm-tw-heading4 { font-size: calc(var(--tp-body-font-size, 1rem) * 1.02); }
+html .cm-editor.cm-tw-prose .cm-tw-heading5 { font-size: calc(var(--tp-body-font-size, 1rem) * 0.95); }
+html .cm-editor.cm-tw-prose .cm-tw-heading6 { font-size: calc(var(--tp-body-font-size, 1rem) * 0.9); }
 html .cm-editor .tok-underline {
 	text-decoration: underline;
 }
