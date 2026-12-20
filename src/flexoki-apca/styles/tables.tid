@@ -104,23 +104,85 @@ type: text/css
 	padding: 0.45em 0.75em;
 }
 
-/* Tables of settings (request of the user, 2026-12-19): a table of a system tiddler that holds form
-   controls (the control panel and the tiddlers it gathers) has no border at all, and every cell
+/* Tables of settings: a table of a system tiddler that holds form controls (the control panel and
+   the tiddlers it gathers). A rounded frame round each group and horizontal lines between its rows,
+   no vertical ones (request of the user, 2026-12-20; no border at all the day before). Every cell
    starts on the same line of text: a label sits level with the first line of its control instead of
-   the middle of a tall cell. A system tiddler only, so that a table of checkboxes written by the
-   reader keeps its frame. Plain tables too, not the scrolling block above: opened on its own, the
-   tiddler showed a vertical scrollbar beside them. */
+   the middle of a tall cell (2026-12-19). A system tiddler only, so that a table of checkboxes
+   written by the reader keeps its frame. Plain tables too, not the scrolling block above: opened on
+   its own, the tiddler showed a vertical scrollbar beside them.
+   A field with a list (the background image of Vanilla) has its arrow in the next cell: the field
+   fills its cell and the arrow is drawn against it, as in the editor. */
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) {
 	display: table;
 	inline-size: auto;
 	max-inline-size: none;
 	overflow: visible;
-}
-html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *),
-html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
 	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
 }
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	border: solid var(--tpc-table-border);
+	border-width: 0 0 1px;
 	padding: 0.35em 0.6em;
 	vertical-align: baseline;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):first-child {
+	border-left-width: 1px;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):last-child {
+	border-right-width: 1px;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):first-of-type > tr:first-child > :is(td, th) {
+	border-top-width: 1px;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):first-of-type > tr:first-child > :is(td, th):first-child {
+	border-top-left-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):first-of-type > tr:first-child > :is(td, th):last-child {
+	border-top-right-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):last-of-type > tr:last-child > :is(td, th):first-child {
+	border-bottom-left-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):last-of-type > tr:last-child > :is(td, th):last-child {
+	border-bottom-right-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(+ td .tc-drop-down-wrapper) {
+	padding-inline-end: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) {
+	padding-inline-start: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(+ td .tc-drop-down-wrapper) > input {
+	box-sizing: border-box;
+	width: 100%;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) button.tc-btn-invisible.tc-btn-dropdown {
+	box-sizing: border-box;
+	margin: 0;
+	border: 1px solid var(--tpc-tiddler-editor-border);
+	border-inline-start: 0;
+	border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
+	background-color: var(--tpc-tiddler-editor-background);
+}
+/* drawn compact with a mouse, like the fields (styles/controls) */
+@media not all and (any-pointer: coarse) {
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(+ td .tc-drop-down-wrapper) > input {
+		width: calc(100% + 4px);
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) button.tc-btn-invisible.tc-btn-dropdown {
+		position: relative;
+		margin-inline-start: -4px;
+		min-height: 36px;
+		height: 36px;
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) button.tc-btn-invisible.tc-btn-dropdown::before {
+		content: "";
+		position: absolute;
+		inset: -5px 0;
+	}
 }
