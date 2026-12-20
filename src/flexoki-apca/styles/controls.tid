@@ -994,3 +994,19 @@ html pre.hljs > code.hljs {
 		clip-path: inset(-16px 4px -16px -16px);
 	}
 }
+
+/* ---------- Modals ----------
+   The page behind is slightly blurred, under a lighter veil (request of the user, 2026-12-20). The
+   blur is on a layer of the wrapper: on the veil itself it would be faded by its opacity. That
+   opacity, set and animated by the core (0.7), is kept; the veil is half transparent, 0.35 in all. */
+html .tc-modal-wrapper::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 999;
+	-webkit-backdrop-filter: blur(2px);
+	backdrop-filter: blur(2px);
+}
+html .tc-modal-backdrop {
+	background-color: color-mix(in srgb, var(--tpc-modal-backdrop) 50%, transparent);
+}

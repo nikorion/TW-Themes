@@ -77,6 +77,7 @@ nk-flexoki-delete-bg: <<colour nk-flexoki-red-900>>
 nk-flexoki-selection-bg: <<colour nk-flexoki-blue-800>>
 nk-flexoki-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-flexoki-on-accent: <<colour nk-flexoki-base-black>>
+nk-flexoki-backdrop: <<colour nk-flexoki-base-black>>
 nk-flexoki-tx: <<colour nk-flexoki-base-100>>
 nk-flexoki-tx-edit: <<colour nk-flexoki-base-l90>>
 nk-flexoki-tx-term: <<colour nk-flexoki-base-100>>
@@ -212,7 +213,7 @@ highlight-foreground: <<colour nk-flexoki-title>>
 message-background: <<colour nk-flexoki-message-bg>>
 message-border: <<colour nk-flexoki-blue-800>>
 message-foreground: <<colour nk-flexoki-info>>
-modal-backdrop: <<colour foreground>>
+modal-backdrop: <<colour nk-flexoki-backdrop>>
 modal-background: <<colour nk-flexoki-bg>>
 modal-border: <<colour nk-flexoki-ui-2>>
 modal-footer-background: <<colour nk-flexoki-inset>>

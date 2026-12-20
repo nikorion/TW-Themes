@@ -219,6 +219,7 @@ nk-flexoki-delete-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/pal
 nk-flexoki-selection-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-selection-bg"/>
 nk-flexoki-footnote-bg: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-footnote-bg"/>
 nk-flexoki-on-accent: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-on-accent"/>
+nk-flexoki-backdrop: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-backdrop"/>
 nk-flexoki-tx: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tx"/>
 nk-flexoki-tx-edit: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tx-edit"/>
 nk-flexoki-tx-term: <$transclude $tiddler="$:/themes/nikorion/flexoki-apca/palettes/pick" key="nk-flexoki-tx-term"/>

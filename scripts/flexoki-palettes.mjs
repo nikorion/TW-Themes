@@ -233,6 +233,9 @@ const ROLES = [
 	["selection-bg", "blue", "150", "800"],
 	["footnote-bg", "blue", "50", "950"],
 	["on-accent", "base", "paper", "black"], // text on a solid accent background
+	// Veil behind a modal: black in both modes. It was the text colour, which in dark mode lit the
+	// whole screen (request of the user, 2026-12-20)
+	["backdrop", "base", "black", "black"],
 	// Text. APCA levels by role (APCA readability criterion, bronze level): body text Lc 90
 	// preferred, 75 minimum; other content text 60; very muted text and icons 45; borders 15.
 	// The user's rule (2026-12-08): body text, links, titles and code >= Lc 75 in both modes,
@@ -443,7 +446,7 @@ const KEYS = {
 	"footnote-target-background": "footnote-bg", "foreground": "tx",
 	"highlight-background": "highlight-bg", "highlight-foreground": "title",
 	"message-background": "message-bg", "message-border": "blue-L150-D800", "message-foreground": "info",
-	"modal-backdrop": "=foreground", "modal-background": "bg", "modal-border": "ui-2", "modal-footer-background": "inset", "modal-footer-border": "ui", "modal-header-border": "ui",
+	"modal-backdrop": "backdrop", "modal-background": "bg", "modal-border": "ui-2", "modal-footer-background": "inset", "modal-footer-border": "ui", "modal-header-border": "ui",
 	"muted-foreground": "tx-2", "network-activity-foreground": "success",
 	"notification-background": "notice-bg", "notification-border": "yellow-L600-D400",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
