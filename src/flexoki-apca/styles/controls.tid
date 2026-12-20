@@ -32,7 +32,7 @@ type: text/vnd.tiddlywiki
 	--nk-radius-l: 6px;
 	--nk-radius-xl: 8px;
 	--nk-radius-button: 7px; /* plain buttons and form fields, the same (request of the user, 2026-12-20) */
-	--nk-radius-tab: 10px; /* outer corners of the tabs: top of a row, left of a column (same day) */
+	--nk-radius-tab: 6px; /* outer corners of the tabs: top of a row, left of a column (same day) */
 	/* Colours of the buttons and list boxes: their Vanilla keys are empty in Vanilla and in many
 	   palettes (the browser then draws its own grey button); a tab colour stands in for them. */
 	--nk-button-background: <%if [{$:/palette}getindex[button-background]!match[]] %>var(--tpc-button-background)<%else%>var(--tpc-tab-background)<%endif%>;
