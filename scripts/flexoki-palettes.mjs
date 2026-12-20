@@ -606,7 +606,7 @@ function build(mode) {
 		// The shadow under form buttons, check boxes and radio buttons (styles/controls)
 		`nk-flexoki-control-shade: ${dark ? "#00000080" : "#100F0F29"}`,
 		// stronger, for the buttons and, in dark mode, for the tiddlers (request of the user, 2026-12-20)
-		`nk-flexoki-button-shade: ${dark ? "#000000E6" : "#100F0F4D"}`,
+		`nk-flexoki-button-shade: ${dark ? "#000000B3" : "#100F0F38"}`,
 		`nk-flexoki-tiddler-shade: ${dark ? "#000000" : "#100F0F29"}`,
 		// inner relief of the text fields: a black shade cannot be seen on the black of a dark field
 		`nk-flexoki-field-shade: ${dark ? "#000000" : "#100F0F29"}`,

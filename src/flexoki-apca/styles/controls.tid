@@ -99,7 +99,7 @@ html label:has(> input:is([type=checkbox], [type=radio])) {
    2026-12-20). Another palette: no key, no shadow. */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled),
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled) {
-	box-shadow: 0 1px 2px var(--tpc-nk-flexoki-button-shade, transparent), 0 4px 9px var(--tpc-nk-flexoki-button-shade, transparent);
+	box-shadow: 0 1px 2px var(--tpc-nk-flexoki-button-shade, transparent), 0 2px 5px var(--tpc-nk-flexoki-button-shade, transparent);
 }
 html input:is([type=checkbox], [type=radio]):not(:disabled) {
 	box-shadow: 0 2px 5px var(--tpc-nk-flexoki-control-shade, transparent);
