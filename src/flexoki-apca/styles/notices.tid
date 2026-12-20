@@ -188,13 +188,51 @@ html .tc-modal-footer {
 html .tc-modal-footer > span {
 	float: none;
 }
+/* Everything centred but the badge, which stays in the corner; less room around the content (request
+   of the user, 2026-12-20) */
+html .tc-modal-header {
+	position: relative;
+	padding: 14px 52px 0;
+}
 html .tc-modal-header h3 {
-	display: flex;
-	align-items: center;
-	gap: 10px;
+	text-align: center;
 	font-family: var(--nk-flexoki-serif);
 	font-weight: 400;
 }
 html .tc-modal-header h3::before {
 	content: "?";
+	position: absolute;
+	top: 14px;
+	inset-inline-start: 12px;
+}
+html .tc-modal-body {
+	padding: 8px 24px;
+	text-align: center;
+}
+html .tc-modal-body p {
+	margin-block: 0.5em;
+}
+/* A list keeps its bullets against its text, and the whole list is centred */
+html .tc-modal-body :is(ul, ol) {
+	width: fit-content;
+	margin-inline: auto;
+	text-align: start;
+}
+html .tc-modal-body table {
+	margin-inline: auto;
+}
+html .tc-modal-footer {
+	padding: 6px 15px 14px;
+}
+/* The help link, floated by the core in its style attribute, takes its own line */
+html .tc-modal-footer > span:first-child {
+	float: none !important;
+	display: block;
+}
+/* A short message needs no half of the screen. The plugin library and other wide content keep it. */
+@media (min-width: 55em) {
+	html .tc-modal-wrapper:not(.tc-modal-centered) .tc-modal:not(:has(table, .tc-plugin-info, .tc-tab-set)) {
+		width: min(50%, 32em);
+		left: calc(50% - min(25%, 16em));
+	}
 }
