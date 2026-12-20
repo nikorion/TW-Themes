@@ -31,6 +31,7 @@ type: text/vnd.tiddlywiki
 	--nk-radius-m: 4px;
 	--nk-radius-l: 6px;
 	--nk-radius-xl: 8px;
+	--nk-radius-button: 14px; /* plain buttons only (request of the user, 2026-12-20) */
 	/* Colours of the buttons and list boxes: their Vanilla keys are empty in Vanilla and in many
 	   palettes (the browser then draws its own grey button); a tab colour stands in for them. */
 	--nk-button-background: <%if [{$:/palette}getindex[button-background]!match[]] %>var(--tpc-button-background)<%else%>var(--tpc-tab-background)<%endif%>;
@@ -55,7 +56,7 @@ html input:is([type=button], [type=submit], [type=reset]) {
 	min-height: 44px;
 	padding: 0.35em 1em;
 	border: 1px solid var(--nk-button-border);
-	border-radius: var(--nk-radius-xl);
+	border-radius: var(--nk-radius-button);
 	background: var(--nk-button-background);
 	color: var(--nk-button-foreground);
 	fill: var(--nk-button-foreground);
@@ -86,11 +87,11 @@ html input:is([type=button], [type=submit], [type=reset]):disabled {
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):focus-visible,
 html input:is([type=button], [type=submit], [type=reset]):focus-visible {
 	outline-offset: 2px;
-	border-radius: var(--nk-radius-xl);
+	border-radius: var(--nk-radius-button);
 }
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button):-moz-focusring {
 	outline-offset: 2px;
-	border-radius: var(--nk-radius-xl);
+	border-radius: var(--nk-radius-button);
 }
 /* The ring drawn by a pseudo-element, not by the outline (request of the user, 2026-12-19: a little
    more rounding on the outer ring): the radius of an outline follows that of the button (radius plus
@@ -108,7 +109,7 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 		/* the border of the button (1px), the gap (2px), the ring (2px) */
 		inset: -5px;
 		border: 2px solid var(--tpc-primary);
-		border-radius: calc(var(--nk-radius-xl) + 5px);
+		border-radius: calc(var(--nk-radius-button) + 5px);
 		pointer-events: none;
 	}
 }
@@ -398,7 +399,7 @@ html .tc-tab-buttons > button {
 	transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 html .tc-tab-buttons:not(.tc-vertical) > button {
-	border-radius: var(--nk-radius-m) var(--nk-radius-m) 0 0;
+	border-radius: var(--nk-radius-xl) var(--nk-radius-xl) 0 0;
 }
 html .tc-tab-buttons.tc-vertical > button {
 	border-start-start-radius: var(--nk-radius-m);
@@ -522,7 +523,7 @@ html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
 	transition-duration: 0.2s;
 }
 html .tc-tab-buttons > button:focus-visible {
-	border-radius: var(--nk-radius-m);
+	border-radius: var(--nk-radius-xl);
 }
 /* Link icon of the wikilabs/link-to-tabs plugin (a <span> after each tab, shown after the
    selected one by default; inert without the plugin). It belongs to its tab and sits inside it, at
@@ -670,7 +671,7 @@ html .tc-tab-buttons > .wltc-link-to-tab svg.tc-image-edit-button {
 	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a:focus-visible::before {
 		outline: 2px solid var(--tpc-primary);
 		outline-offset: -2px;
-		border-radius: var(--nk-radius-m);
+		border-radius: var(--nk-radius-xl);
 	}
 }
 /* Out of the flow (absolute, at its static place under the tab, then lifted), not a float as in
