@@ -617,6 +617,61 @@ html .tc-tab-buttons > .wltc-link-to-tab svg {
 	fill: currentColor;
 	color: inherit;
 }
+/* The pencil is small and raised, like an exponent of the label (trial asked by the user,
+   2026-12-20): only the drawing shrinks, the target of the link keeps its 44px. */
+html .tc-tab-buttons > .wltc-link-to-tab > a:has(> svg.tc-image-edit-button) {
+	box-sizing: border-box;
+	align-items: flex-start;
+	justify-content: flex-start;
+	padding: 10px 0 0 4px;
+}
+html .tc-tab-buttons > .wltc-link-to-tab svg.tc-image-edit-button {
+	inline-size: 0.75rem;
+	block-size: 0.75rem;
+}
+/* In a row, the pencil is a decoration over the top end corner of its tab, like the icon of the
+   plugin (request of the user, 2026-12-20: room kept for it left an empty end): it takes no room
+   and is not a target. The whole selected tab is the link; on the other tabs a click selects. */
+@supports (anchor-name: --a) {
+	html .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab > a > svg.tc-image-edit-button) {
+		margin-inline-end: 0;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) {
+		display: inline-block;
+		inline-size: 0;
+		margin-inline: 0 0.3em;
+		pointer-events: none;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a {
+		inline-size: 0;
+		padding: 0;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) svg {
+		flex: none;
+		max-inline-size: none;
+		position: relative;
+		z-index: 3;
+		margin: -5px 0 0 -8px;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected) + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a {
+		visibility: hidden;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected) + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) svg {
+		visibility: visible;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a::before {
+		pointer-events: auto;
+	}
+	/* the ring of the keyboard goes around the tab, which is the link */
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a:focus-visible {
+		outline: none;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a:focus-visible::before {
+		outline: 2px solid var(--tpc-primary);
+		outline-offset: -2px;
+		border-radius: var(--nk-radius-m);
+	}
+}
 /* Out of the flow (absolute, at its static place under the tab, then lifted), not a float as in
    the plugin: a float would widen the column, which takes the width of its longest label. */
 html .tc-tab-buttons.tc-vertical {
@@ -630,26 +685,13 @@ html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab {
 	/* the height of the tab less its bottom margin of -1px in Vanilla */
 	margin-block-start: -43px;
 }
-/* Room for the pencil, at the end of the label (the chain of a link to read is not drawn, below). In a tiddler or a modal every tab shows it, selected
-   or not (request of the user, 2026-12-19: a tab that widened when selected made the row move under
-   the pointer). The tab loses the gap after it, which goes after the icon. */
+/* Room for the pencil in a vertical list, at the end of the label (rows: above). In a tiddler or a
+   modal every tab shows it, selected or not (request of the user, 2026-12-19). */
 html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons > .wltc-link-to-tab {
 	display: inline-block;
 }
-html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
-	/* less room before the label, so that the six tabs of the control panel hold in a row */
-	/* the icon target covers the last 4px of the padding box of the label */
-	padding-inline: 0.4em 40px;
-	margin-inline-end: 0;
-}
 html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
 	padding-inline-end: 44px;
-}
-/* In the sidebar, four tabs with four icons do not hold in a row: no room made, and no icon there
-   (a chain is never drawn). Other tabs outside a tiddler: room in the selected one, as the plugin shows it. */
-html .tc-sidebar-scrollable .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
-	padding-inline-end: 44px;
-	margin-inline-end: 0;
 }
 html .tc-sidebar-scrollable .tc-tab-buttons.tc-vertical > button.tc-tab-selected:has(+ .wltc-link-to-tab svg.tc-image-edit-button) {
 	padding-inline-end: 44px;
