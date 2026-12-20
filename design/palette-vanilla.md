@@ -307,12 +307,12 @@ Le partage du travail est donc le suivant :
 
 Un thème qui calculerait lui-même la couleur d’un texte ne pourrait plus garantir son contraste avec une palette qu’il ne connaît pas.
 
-### Une palette conforme pour nos thèmes, avec repli sur Vanilla
+### Une palette conforme pour les thèmes du dépôt, avec repli sur Vanilla
 
 Une telle palette est possible, et compatible avec la règle de repli des thèmes. Elle se construit ainsi :
 
 1. Elle donne une valeur à chacune des 143 clés de Vanilla, par alias vers ses rôles. Tout thème qui lit les clés de Vanilla fonctionne donc avec elle, Vanilla compris.
-2. Ses couleurs de base et ses rôles sont des clés internes que seule la palette lit, comme le font les palettes Flexoki (voir plus bas). Le thème ne les lit jamais. Ces clés internes étaient d’abord interdites, puisque la règle ne permettait aux palettes que les clés de Vanilla. Ce point est réglé depuis le 8 décembre 2026 : la règle les autorise (point 5 de la règle ci-dessus).
+2. Ses couleurs de base et ses rôles sont des clés internes que seule la palette lit, comme le font les palettes Flexoki (voir plus bas). Le thème ne les lit jamais. La règle les autorise (point 5 ci-dessus).
 3. Les rôles absents de Vanilla dont le thème a besoin deviennent des clés `nk-…` de la palette, avec un repli sur une clé de Vanilla dans le thème (exemples ci-dessous).
 
 Avec cette palette, le thème est conforme. Avec la palette Vanilla ou une autre, il fonctionne encore, grâce aux replis, mais il hérite de leurs contrastes : la conformité appartient à la palette, pas au thème.
@@ -364,7 +364,7 @@ Le dossier `themes` du clone n’en contient aucune occurrence : tous les thèm
 
 Elles servent à écrire une feuille de style de type `text/css`, en CSS pur, au lieu d’une feuille en wikitext. Une feuille en wikitext mélange 2 syntaxes : elle a besoin d’une ligne `\rules` pour que TiddlyWiki ne transforme pas `--` en tiret, elle ne passe pas dans les outils de vérification du CSS et une erreur y casse une règle sans message. Une feuille en CSS pur n’a aucun de ces pièges : `var(--tpc-tag-background)` et `var(--tp-font-size)` y remplacent `<<colour tag-background>>` et la transclusion du réglage.
 
-Les feuilles de Folio suivent déjà cette voie pour les couleurs, avec `var(--tpc-…)`. Elles n’utilisent pas encore les variables `--tp-…`. Ces variables lisent toujours les réglages de Vanilla, quel que soit le thème actif.
+Les feuilles de Folio et de Flexoki-APCA suivent déjà cette voie pour les couleurs, avec `var(--tpc-…)`. Elles n’utilisent pas encore les variables `--tp-…`. Ces variables lisent toujours les réglages de Vanilla, quel que soit le thème actif.
 
 Contrairement aux couleurs, ces réglages n’ont ni liste partagée entre thèmes, ni repli, ni documentation des unités : ce sont les réglages propres à Vanilla. Un thème qui ne repose pas sur Vanilla n’a pas ces réglages, et les variables restent vides.
 

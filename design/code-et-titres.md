@@ -69,7 +69,7 @@ Une couleur peut égayer les titres, à condition de rester au service de la hi�
 
 Quel que soit le choix, le titre doit tenir les seuils de contraste du thème.
 
-Flexoki-APCA va plus loin. Le titre du wiki et les titres de niveau 1 à 3 sont peints en titane irisé, avec des reflets liés au défilement. Ce décor est propre à ce thème ; son script de palettes en contrôle le contraste.
+Flexoki-APCA propose en plus des effets de peinture métallique, coupés par défaut et activables un par un dans ses réglages. Le titre du wiki et les titres de niveau 1 et 2 sont alors peints en titane irisé, avec des rayons de lumière qui glissent au défilement, et le titre des tiddlers en chrome. Le niveau 3 garde la couleur du texte. Son script de palettes contrôle le contraste de chaque ton.
 
 ## Sources consultées
 

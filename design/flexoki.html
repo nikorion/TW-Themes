@@ -52,7 +52,7 @@
   --police-titre: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  --mesure: 32.3em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
+  --mesure: 32.7em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
   --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
@@ -1464,12 +1464,12 @@
 <li>Lc&nbsp;75 au moins pour les liens, les titres et le code, dans les 2 modes ;</li>
 <li>Lc&nbsp;60 pour le reste du texte de contenu ;</li>
 <li>Lc&nbsp;45 pour le texte très atténué et les icônes ;</li>
-<li>Lc&nbsp;15 pour les bordures.</li>
+<li>Lc 15 pour les bordures, en mode clair seulement&nbsp;: en sombre, les lignes d’interface restent discrètes (environ 1,6:1), comme en clair.</li>
 </ul>
 <p>Les liens ne sont jamais soulignés pour gagner du contraste. La commande <code>pnpm palettes</code> vérifie les mêmes niveaux.</p>
 <p>Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc&nbsp;45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, <code>nk-flexoki-tx-3-page</code>, qui tient au moins 4,5:1 sur le fond de la page. Plus généralement, tout texte posé sur la page, hors du fond des tiddlers, atteint au moins 4,5:1, le minimum du niveau AA&nbsp;: barre latérale, ses liens, titre du wiki. La commande <code>pnpm palettes</code> le vérifie dans toutes les palettes.</p>
 <h3 id="des-clartés-figées-pour-les-accents-de-texte">Des clartés figées pour les accents de texte<a class="ancre" href="#des-clartés-figées-pour-les-accents-de-texte"><span class="visuellement-cache">Lien vers la section « Des clartés figées pour les accents de texte »</span><span aria-hidden="true">#</span></a></h3>
-<p>Flexoki fige ses nuances&nbsp;: 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Flexoki-APCA fige donc ses propres clartés, une par mode, pour tout accent employé comme texte&nbsp;: les liens et la coloration syntaxique.</p>
+<p>Flexoki fige ses nuances&nbsp;: 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Flexoki-APCA fige donc ses propres clartés, une par mode, pour les liens.</p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-6">
 <table data-tableau="6">
 <caption id="tableau-titre-6" class="visuellement-cache">Des clartés figées pour les accents de texte</caption>
@@ -1495,7 +1495,8 @@
 </table>
 </div>
 <p>Chaque accent garde la teinte et le chroma de sa nuance Flexoki, 600 en clair et 400 en sombre. Seule la clarté change, calculée en OKLCH, une forme d’OKLab. 0,42 est la clarté la plus haute où les 8&nbsp;accents tiennent 7:1 et Lc&nbsp;75 sur le papier et sur la page. 0,87 est la plus basse, arrondie, où ils tiennent ces seuils sur le papier, sous le papier glacé et sur la page. Le chroma n’est réduit que là où l’écran ne peut pas l’afficher à cette clarté, dans l’espace sRGB. C’est le cas en clair pour l’orange, le jaune, le vert et le cyan&nbsp;; en sombre pour le rouge, l’orange, le bleu, le violet et le magenta. Le bleu et le violet tombent à 0,068 et 0,069 au lieu de 0,110.</p>
-<p>Ces clartés ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage&nbsp;: <code>nk-flexoki-cyan-l42</code> est le cyan de Flexoki à la clarté 0,42. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau&nbsp;: les autres dépassent un peu les seuils.</p>
+<p>La coloration syntaxique suit une autre règle depuis le 19 décembre 2026 au soir. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils&nbsp;: vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, et le vert tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.</p>
+<p>Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage&nbsp;: <code>nk-flexoki-cyan-l42</code> est le cyan de Flexoki à la clarté 0,42. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau&nbsp;: les autres dépassent un peu les seuils.</p>
 <p>Ce choix date du 19&nbsp;décembre 2026. Avant, chaque lien prenait le chroma le plus fort que l’écran peut afficher, et le lien externe et le lien visité tournaient vers d’autres teintes en mode sombre. Ces liens étaient trop marqués, surtout en sombre. En contrepartie, le lien externe et le lien visité se distinguent moins en mode sombre&nbsp;: ce sont deux pastels voisins, bleu et violet.</p>
 <h3 id="les-valeurs-retenues">Les valeurs retenues<a class="ancre" href="#les-valeurs-retenues"><span class="visuellement-cache">Lien vers la section « Les valeurs retenues »</span><span aria-hidden="true">#</span></a></h3>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-7">
@@ -1549,8 +1550,8 @@
 <tr>
 <td data-cell="6-0">texte d’alerte</td>
 <td data-cell="6-1">rouge 600 / 400</td>
-<td data-cell="6-2">rouge 700</td>
-<td data-cell="6-3">rouge 150</td>
+<td data-cell="6-2">rouge 800</td>
+<td data-cell="6-3">rouge 200</td>
 </tr>
 <tr>
 <td data-cell="7-0">titre du wiki</td>
@@ -1562,7 +1563,7 @@
 </table>
 </div>
 <p>Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (<span class="couleur"><span class="pastille pastille-fffcf0" aria-hidden="true"></span><code>#FFFCF0</code></span>) sur une page un peu plus grise (base 50, <span class="couleur"><span class="pastille pastille-f2f0e5" aria-hidden="true"></span><code>#F2F0E5</code></span>). En mode sombre, ils sont un peu plus clairs (base 950, <span class="couleur"><span class="pastille pastille-1c1b1a" aria-hidden="true"></span><code>#1C1B1A</code></span>) que la page (noir, <span class="couleur"><span class="pastille pastille-100f0f" aria-hidden="true"></span><code>#100F0F</code></span>), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre&nbsp;: <a href="code-et-titres.html">Le code en ligne et les titres</a>. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
-<p>La couleur unie du titre du wiki sert aux autres thèmes. Avec Flexoki-APCA, ce titre est peint en titane irisé, comme le cadre des tiddlers.</p>
+<p>Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.</p>
 <h2 id="sources-consultées">Sources consultées<a class="ancre" href="#sources-consultées"><span class="visuellement-cache">Lien vers la section « Sources consultées »</span><span aria-hidden="true">#</span></a></h2>
 <ul class="sources">
 <li><a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener">Flexoki, page de Steph <span class="mot-fin">Ango</span></a></li>
@@ -1623,7 +1624,7 @@
 </div>
 <footer class="pied">
 <div class="grille">
-<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-19">19 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
+<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-20">20 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer>

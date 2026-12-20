@@ -34,7 +34,7 @@ Le thème habille aussi l’éditeur, l’aperçu, la barre d’outils et le pan
 
 ### Projets TiddlyWiki
 
-- **Thèmes et leurs outils**, dans le reste de ce dépôt (dossiers `src` et `wiki`) : tous les thèmes, dont Folio, le premier conçu avec ce savoir, et leurs outils : le tableau de bord qui choisit le thème actif et sa palette, la page Specimen et la bascule entre mode clair et mode sombre.
+- **Thèmes et leurs outils**, dans le reste de ce dépôt (dossiers `src` et `wiki`) : tous les thèmes, Folio et Flexoki-APCA, le thème par défaut, et leurs outils : le tableau de bord qui choisit le thème actif et sa palette, la page Specimen et la bascule entre mode clair et mode sombre.
 
 ### Le design en général
 
