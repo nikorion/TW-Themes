@@ -65,9 +65,10 @@ html input:is([type=button], [type=submit], [type=reset]) {
 	box-sizing: border-box;
 	min-width: 44px;
 	min-height: 44px;
-	/* room after the button only, so that one that starts a line stands on the edge of the text
-	   (request of the user, 2026-12-20); what precedes it brings its own space */
-	margin-inline: 0 0.8em;
+	/* the same room on both sides (request of the user, 2026-12-20): CSS does not see plain text as an
+	   element, so a margin set only between elements was missing after a word; a button that starts a
+	   line stands that much inside the edge, accepted */
+	margin-inline: 0.4em;
 	padding: 0.35em 1em;
 	border: 1px solid var(--nk-button-border);
 	border-radius: var(--nk-radius-button);
@@ -88,23 +89,11 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
 	background: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%);
 }
-/* The room before a button is given by the element that precedes it (request of the user,
-   2026-12-20): if the button wraps, it stays at the end of the line above, and the button on the
-   edge of the text. Plain text before a button cannot be selected: it keeps its space alone. */
-html :is(label, input, select, span, a, strong, em, code):has(+ button:not(.tc-btn-invisible, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed)),
-html :is(label, input, select, span, a, strong, em, code):has(+ input:is([type=button], [type=submit], [type=reset])) {
-	margin-inline-end: 0.8em;
-}
 /* A check box or radio button never parts from its caption (request of the user, 2026-12-20): as an
    inline block, the label moves to the next line as a whole, and only one wider than the line wraps
    inside, its first words still beside the box. Not white-space: nowrap, which would overflow. */
 html label:has(> input:is([type=checkbox], [type=radio])) {
 	display: inline-block;
-}
-/* none after the last one: a footer aligned to the right keeps its edge */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):last-child,
-html input:is([type=button], [type=submit], [type=reset]):last-child {
-	margin-inline-end: 0;
 }
 /* A light shadow under form buttons, check boxes and radio buttons (request of the user,
    2026-12-20). Another palette: no key, no shadow. */
