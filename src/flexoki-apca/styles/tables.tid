@@ -186,3 +186,17 @@ html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, texta
 		inset: -5px 0;
 	}
 }
+/* On the baseline, the field (44px) pushes its label down: a label of two lines, the tallest cell of
+   its row, nearly touched the line below. The room it lost is given back under it; a label of one
+   line stays shorter than the field, so its row does not grow. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):first-child {
+	padding-block-end: 0.85em;
+}
+/* A row with a text editor (CodeMirror): the baseline of the editor does not count the label in the
+   height of the row. Aligned at the top instead, the label level with the first line of the text. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor) > :is(td, th) {
+	vertical-align: top;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor) > :is(td, th):first-child {
+	padding-block-start: 0.85em;
+}

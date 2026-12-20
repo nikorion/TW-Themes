@@ -51,11 +51,11 @@ html .cm-editor.cm-focused {
 html div.tc-edit-texteditor:has(> .cm-editor) {
 	overflow: visible !important;
 }
-/* In the control panel, among one-line fields: the same frame as theirs, drawn 4px in (compact
+/* In the control panel, among one-line fields: the same frame as theirs: flush with the start of the cell, 8px short at the end (compact
    drawing, styles/controls), and their radius. */
 @media not all and (any-pointer: coarse) {
 	html .tc-control-panel div.tc-edit-texteditor > .cm-editor {
-		margin: 4px;
+		margin: 4px 8px 4px 0;
 		border-radius: var(--nk-radius-m);
 	}
 }

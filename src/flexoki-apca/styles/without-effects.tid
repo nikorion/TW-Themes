@@ -24,12 +24,6 @@ html:root body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon > s
 	fill: var(--tpc-foreground);
 }
 <%endif%>
-/* Title of the wiki in the accent colour of the palette */
-<%if [{$:/config/nikorion/flexoki-apca/effects/site-title}!match[yes]] %>
-html:root body.tc-body .tc-site-title {
-	color: var(--tpc-primary);
-}
-<%endif%>
 /* A thin border around the tiddlers, that of the tabs */
 <%if [{$:/config/nikorion/flexoki-apca/effects/frame}!match[yes]] %>
 html:root body.tc-body .tc-tiddler-frame {
