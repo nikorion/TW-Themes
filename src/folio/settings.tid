@@ -7,16 +7,3 @@ type: text/vnd.tiddlywiki
 <$list filter="[all[shadows+tiddlers]prefix[$:/themes/nikorion/folio/settings/]sort[]]">
 <$transclude $tiddler=<<currentTiddler>> $mode="block"/>
 </$list>
-
-! <<folio-lingo Effects/Heading>>
-
-<<folio-lingo Effects/Intro>>
-
-<ul style="list-style: none; padding: 0;">
-<li><$checkbox tiddler="$:/config/nikorion/folio/effects/chrome" field="text" checked="yes" unchecked="no" default="no"> <<folio-lingo Effects/Chrome>></$checkbox></li>
-<li><$checkbox tiddler="$:/config/nikorion/folio/effects/headings" field="text" checked="yes" unchecked="no" default="no"> <<folio-lingo Effects/Headings>></$checkbox></li>
-<li><$checkbox tiddler="$:/config/nikorion/folio/effects/site-title" field="text" checked="yes" unchecked="no" default="no"> <<folio-lingo Effects/SiteTitle>></$checkbox></li>
-<li><$checkbox tiddler="$:/config/nikorion/folio/effects/frame" field="text" checked="yes" unchecked="no" default="no"> <<folio-lingo Effects/Frame>></$checkbox></li>
-<li><$checkbox tiddler="$:/config/nikorion/folio/effects/gloss" field="text" checked="yes" unchecked="no" default="no"> <<folio-lingo Effects/Gloss>></$checkbox></li>
-<li><$checkbox tiddler="$:/config/nikorion/folio/effects/sparkles" field="text" checked="yes" unchecked="no" default="no"> <<folio-lingo Effects/Sparkles>></$checkbox></li>
-</ul>

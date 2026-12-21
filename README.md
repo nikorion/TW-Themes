@@ -17,7 +17,7 @@ pnpm dev      # dev wiki with hot reload; the URL (random free port) is printed 
 pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, and the demo in docs/
 pnpm flexoki  # regenerate the Flexoki-APCA palettes of Folio
 pnpm palettes # regenerate the Auto palette of each theme, check the keys and the contrasts
-pnpm backdrop # regenerate the page backdrop of every theme
+pnpm backdrop # regenerate the page backdrop of Folio
 pnpm socle    # check that every theme carries the same common base
 ```
 
@@ -67,7 +67,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 - **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla, never another nikorion theme.
 - **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for the Flexoki-APCA palettes, 3:1 for field borders and the focus outline (WCAG 1.4.11).
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).
-- **A common base, copied in every theme**: the page backdrop (plain background under a grain of worn steel, written by `pnpm backdrop` in every theme), typography, link icons, keyboard focus of fields, controls, tables, notices, editor, effects, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them, and `pnpm socle` reports a copy that differs or is missing. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty `list-after` field so that they come after the common base and win over it.
+- **A common base, copied in every theme**, for accessibility and readability: typography, link icons, keyboard focus of fields, controls, tables, notices, editor, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them, and `pnpm socle` reports a copy that differs or is missing. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty `list-after` field so that they come after the common base and win over it. The look of Folio (page backdrop, effects, paper of the tiddlers, site title in Rochester) is its own, outside the common base.
 - **Copies of core tiddlers** (palette chooser, date under the title, tag list) sit in `overrides/`. Compare them with the core at each TiddlyWiki upgrade.
 
 ## Folio

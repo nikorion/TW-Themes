@@ -15,7 +15,7 @@ type: text/css
    the tiddler title (rule of the themes, choice of the user 2026-12-21; 2.8rem, 1.8rem and 1.2rem before). */
 
 /* Site title in Palatino with discretionary ligatures and an outline (nk-site-title-shadow, transparent
-   unless the palette sets it), in place of the Rochester of the common base. */
+   unless the palette sets it), in place of the plain title of Vanilla. */
 html body.tc-body .tc-site-title {
 	font-family: var(--nk-flexoki-serif);
 	font-variant-ligatures: common-ligatures discretionary-ligatures;

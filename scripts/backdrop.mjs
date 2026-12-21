@@ -1,4 +1,4 @@
-// Page backdrop of the common base of the themes: a plain page background under a grain of worn steel.
+// Page backdrop of Folio (its own look, not in the common base): a plain page background under a grain of worn steel.
 //
 //   node scripts/backdrop.mjs     write src/<theme>/styles/backdrop.tid in every theme
 //

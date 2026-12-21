@@ -1,6 +1,6 @@
 created: 20261209130000000
 creator: nikorion
-modified: 20261209130000000
+modified: 20261221160000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/fonts
@@ -22,16 +22,5 @@ type: text/vnd.tiddlywiki
 	src: local("Domitian Italic"), local("Domitian-Italic"), url("<<datauri "$:/themes/nikorion/kern/fonts/Domitian-Italic.otf">>") format("opentype");
 	font-weight: 400;
 	font-style: italic;
-	font-display: swap;
-}
-
-/* Rochester, a script font by Gillian Fisher for Font Diner (Apache License 2.0, see
-   fonts/Rochester-LICENSE.txt), for the site title only (choice of the user, 2026-12-09, the font of
-   the former wiki-pi). An installed Rochester is used first (local). */
-@font-face {
-	font-family: "Rochester";
-	src: local("Rochester"), local("Rochester-Regular"), url("<<datauri "$:/themes/nikorion/kern/fonts/Rochester-Regular.ttf">>") format("truetype");
-	font-weight: 400;
-	font-style: normal;
 	font-display: swap;
 }

@@ -1,13 +1,15 @@
 // Checks the common base of the themes: the files that every theme carries, the same apart from the
-// theme's name. Reference theme: Folio (its look is the common base alone). Detects a change made in
-// one theme and not carried into the others; copies nothing.
+// theme's name (accessibility, readability, contrast rules, palette chooser). Reference theme: Folio,
+// whose files are the common base except its own look (REFERENCE_OWN). Detects a change made in one
+// theme and not carried into the others; copies nothing.
 //   node scripts/socle.mjs     exit code 1 if a copy differs or is missing
 //
 // Three kinds of files in src/<theme>/ (rules: .claude/references/socle-des-themes.md):
 // - common base: same path and content in every theme, apart from the theme's name;
 // - common base with values of its own: same role everywhere (OWN_VALUES below), not compared, except
 //   overrides/vanilla-settings.multids, whose keys must all be there (a theme may change a value);
-// - the theme's own files: absent from the reference theme, never compared.
+// - the theme's own files: absent from the reference theme, or listed in REFERENCE_OWN for Folio;
+//   never compared.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -17,6 +19,14 @@ const OWN_VALUES = [
 	/^plugin\.info$/,
 	/^(readme|history|licence)\.tid$/,
 	/^language\/[^/]+\/(readme|history|license)\.tid$/,
+];
+// The own look of Folio: page backdrop, effects and their settings, paper of the tiddlers, site title.
+const REFERENCE_OWN = [
+	/^styles\/(backdrop|metal|frame|without-effects|tiddlers-paper|site-title)\.tid$/,
+	/^settings\/effects\.tid$/,
+	/^language\/[^/]+\/effects\.multids$/,
+	/^default-config\.multids$/,
+	/^fonts\/Rochester-/,
 ];
 const KEYS_ONLY = "overrides/vanilla-settings.multids";
 const TEXT = /\.(tid|multids|meta|info|txt|css|js|json|svg)$/;
@@ -47,7 +57,7 @@ function keys(text) {
 }
 
 const themes = readdirSync("src").filter((d) => existsSync(join("src", d, "plugin.info")));
-const reference = files(join("src", REFERENCE)).filter((f) => !OWN_VALUES.some((re) => re.test(f)));
+const reference = files(join("src", REFERENCE)).filter((f) => ![...OWN_VALUES, ...REFERENCE_OWN].some((re) => re.test(f)));
 let problems = 0;
 
 for (const theme of themes.filter((t) => t !== REFERENCE)) {
@@ -63,7 +73,7 @@ for (const theme of themes.filter((t) => t !== REFERENCE)) {
 			errors.push(`differs: ${file}`);
 		}
 	}
-	const own = files(join("src", theme)).filter((f) => !existsSync(join("src", REFERENCE, f)));
+	const own = files(join("src", theme)).filter((f) => !reference.includes(f));
 	console.log(`${errors.length ? "❌" : "✅"} ${theme}: ${reference.length - errors.length}/${reference.length} files of the common base the same as in ${REFERENCE}, ${own.length} files of its own`);
 	for (const e of errors) console.log(`   ${e}`);
 	problems += errors.length;

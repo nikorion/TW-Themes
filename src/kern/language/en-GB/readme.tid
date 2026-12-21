@@ -1,11 +1,11 @@
 title: $:/themes/nikorion/kern/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Kern is the first nikorion theme, rebuilt on the common base of the nikorion themes: contrast checked to WCAG AAA and APCA, controls, tables, notices, link icons, the CodeMirror 6 editor, optional effects. On top of it, it keeps the look of the first theme.
+Kern is the first nikorion theme, rebuilt on the common base of the nikorion themes: accessibility (WCAG AAA where possible), readability, controls, tables, notices, link icons, the CodeMirror 6 editor, palette chooser. On top of it, it keeps the look of the first theme.
 
 ! What it is
 
-A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It only needs Vanilla, which it builds on, and no other nikorion theme. Its visual effects, all off by default, are set in //Control Panel → Settings → Kern//.
+A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It only needs Vanilla, which it builds on, and no other nikorion theme.
 
 ! Its palettes
 
