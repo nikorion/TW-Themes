@@ -338,7 +338,7 @@ nk-flexoki-green-l83c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/
 nk-flexoki-cyan-300: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-cyan-300"/>
 nk-flexoki-cyan-l36: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-cyan-l36"/>
 nk-flexoki-cyan-l86: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-cyan-l86"/>
-nk-flexoki-cyan-l83x: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-cyan-l83x"/>
+nk-flexoki-cyan-l84x: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-cyan-l84x"/>
 nk-flexoki-cyan-l83c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-cyan-l83c"/>
 nk-flexoki-blue-200: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-200"/>
 nk-flexoki-blue-300: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-300"/>
