@@ -47,15 +47,15 @@ html .tc-editor-toolbar button.tc-selected:hover {
 	background-color: var(--tpc-primary);
 	color: var(--tpc-background);
 	fill: var(--tpc-background);
-	/* glow in dark mode, lifted in light mode (nk-flexoki-glow, nk-flexoki-lift) */
-	box-shadow: 0 0 6px var(--tpc-nk-flexoki-glow, transparent), 0 1px 2px var(--tpc-nk-flexoki-lift, transparent), 0 3px 10px var(--tpc-nk-flexoki-lift, transparent);
+	/* glow in dark mode, lifted in light mode (nk-glow, nk-lift) */
+	box-shadow: 0 0 6px var(--tpc-nk-glow, transparent), 0 1px 2px var(--tpc-nk-lift, transparent), 0 3px 10px var(--tpc-nk-lift, transparent);
 }
 
 /* Text editor of the core (without CodeMirror). The framed engine copies the computed styles of a
    hidden textarea onto the textarea of its iframe, so these rules reach it; Vanilla gives 1.3 line
    height and 3px of padding, tight next to the body text. */
 html .tc-tiddler-frame textarea.tc-edit-texteditor {
-	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground)); /* as CodeMirror 6: styles/codemirror */
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground)); /* as CodeMirror 6: styles/codemirror */
 	padding: 8px 10px;
 	line-height: 1.6;
 }

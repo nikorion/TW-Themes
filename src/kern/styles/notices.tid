@@ -13,26 +13,26 @@ type: text/css
 html :is(.tc-alert, .tc-notification, .tc-drafts-list, .tc-plugin-reload-warning, .tc-modal) {
 	--nk-kind: var(--tpc-primary);
 	box-sizing: border-box;
-	background: var(--tpc-nk-flexoki-panel-bg, var(--tpc-tiddler-background));
+	background: var(--tpc-nk-panel-bg, var(--tpc-tiddler-background));
 	color: var(--tpc-foreground);
-	border: 1px solid var(--tpc-nk-flexoki-title-rule, var(--tpc-table-border));
+	border: 1px solid var(--tpc-nk-title-rule, var(--tpc-table-border));
 	border-inline-start: 6px solid var(--nk-kind);
 	border-radius: var(--nk-radius-xl);
-	box-shadow: 0 1px 3px var(--tpc-nk-flexoki-tiddler-shade, transparent),
-		0 6px 18px var(--tpc-nk-flexoki-tiddler-shade, transparent);
+	box-shadow: 0 1px 3px var(--tpc-nk-tiddler-shade, transparent),
+		0 6px 18px var(--tpc-nk-tiddler-shade, transparent);
 }
 html .tc-alert {
 	--nk-kind: var(--tpc-alert-highlight);
 }
 html .tc-notification {
-	--nk-kind: var(--tpc-nk-flexoki-info, var(--tpc-primary));
+	--nk-kind: var(--tpc-nk-info, var(--tpc-primary));
 }
 /* a draft is no error: the colour of information (2026-12-20; orange first, read as an alert) */
 html .tc-drafts-list {
-	--nk-kind: var(--tpc-nk-flexoki-info, var(--tpc-primary));
+	--nk-kind: var(--tpc-nk-info, var(--tpc-primary));
 }
 html .tc-plugin-reload-warning {
-	--nk-kind: var(--tpc-nk-flexoki-warning, var(--tpc-notification-border));
+	--nk-kind: var(--tpc-nk-warning, var(--tpc-notification-border));
 }
 
 /* The badges */
@@ -198,7 +198,7 @@ html .tc-modal-header h3 {
 	align-items: center;
 	justify-content: safe center;
 	gap: 10px;
-	font-family: var(--nk-flexoki-serif);
+	font-family: var(--nk-serif);
 	font-weight: 400;
 }
 html .tc-modal-header h3::before {

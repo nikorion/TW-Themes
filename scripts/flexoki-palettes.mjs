@@ -6,7 +6,7 @@
 //
 // Three layers, each one referring to the previous one with <<colour …>>:
 //   1. base colours: the Flexoki scales (nk-flexoki-<hue>-<step>), only the steps in use;
-//   2. roles (nk-flexoki-<role>): text, muted text, link, page and tiddler backgrounds…;
+//   2. roles (nk-<role>): text, muted text, link, page and tiddler backgrounds…;
 //   3. the keys of the Vanilla palette, read by the theme, pointing to a role (or to a base colour
 //      for purely decorative keys).
 // Each text role starts from the Flexoki step and moves towards more contrast, one step at a time,
@@ -35,7 +35,7 @@ const opacityMatch = /tiddler-background\) (\d+)%, transparent/
 	.exec(readFileSync(join(root, "src", "folio", "styles", "tiddlers.tid"), "utf8"));
 const TIDDLER_OPACITY = opacityMatch ? Number(opacityMatch[1]) / 100 : 1;
 // Glazed paper (choice of the user, 2026-12-08): a white, partly transparent, over a part of each
-// tiddler cut by a sharp diagonal, barely visible. Written as the key nk-flexoki-gloss, and text
+// tiddler cut by a sharp diagonal, barely visible. Written as the key nk-gloss, and text
 // on the tiddlers is checked over it too (it lowers the contrast of light text a little). Dark 0.025
 // (0.035 before, a little less visible as asked). Light: 0 from 2026-12-08, invisible on the
 // near-white paper even at 0.5; 0.45 on 2026-12-12 on the cream paper (#FFF4DC), the lowest
@@ -121,7 +121,7 @@ const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
 
 const TEXT_BGS = ["bg", "bg-2", "inset", "surface"];
-// Hues of the holographic sparkles (choice of the user, 2026-12-08), written as nk-flexoki-holo-1…8.
+// Hues of the holographic sparkles (choice of the user, 2026-12-08), written as nk-holo-1…8.
 // Decorative: tiny glints, no text on them. The stylesheet blends them in mode difference,
 // which shows |paper - value|: in dark mode the value is the accent itself, at a light step so that
 // the glints keep the brightness of the former white ones; in light mode it is the complement of the
@@ -136,9 +136,9 @@ const HOLO_STEP = { light: "600", dark: "300" };
 // tokens (strong, headings, links and transclusions of WikiText) came out in Bold 700 (600 too: only
 // the Regular, Medium and Bold faces exist). So the editor text (role tx-edit) is held at Lc 85 on the
 // editor background, the level of the dark body text, and the bold tokens take Medium, 500 (key
-// nk-flexoki-editor-bold, read by styles/codemirror.tid). Light mode unchanged: body text, 700.
+// nk-editor-bold, read by styles/codemirror.tid). Light mode unchanged: body text, 700.
 const EDITOR_BOLD = { light: 700, dark: 500 };
-// Size of the sparkles, written as nk-flexoki-sparkle-size (tile of the dots) and -extra (tile of a
+// Size of the sparkles, written as nk-sparkle-size (tile of the dots) and -extra (tile of a
 // second, denser layer, about 2.5 times as many dots, the first ones included; 0px = none).
 // One-pixel glints showed no colour on the light paper: there, dots 1.7 times larger (choice of the
 // user, 2026-12-09: 2.5 times larger was a bit too visible). Fewer in light mode, more in dark mode
@@ -304,8 +304,8 @@ const ROLES = [
 // mode (7:1 until 2026-12-19, 4.5:1 since: large text), vivid ones in dark mode (4.5:1). Each tone is pushed away from the tiddler background,
 // by 0.003 of OKLCH lightness, until it reaches that ratio and the APCA minimum of the heading size:
 // Lc 45 for the tiddler title (37.6px), Lc 60 for h1 and h2 (Lc 90 above 36px is only advice: the
-// reflections of the title exceed it, accepted). Written as nk-flexoki-chrome-<tone> (h1, h2) and
-// nk-flexoki-chrome-title-<tone> (tiddler title). No swept band in light mode until 2026-12-19 (transparent, request of
+// reflections of the title exceed it, accepted). Written as nk-chrome-<tone> (h1, h2) and
+// nk-chrome-title-<tone> (tiddler title). No swept band in light mode until 2026-12-19 (transparent, request of
 // the user, 2026-12-12: not seen there): a grey band at 7:1 could not be lighter than the metal
 // (#52585E against #4F5862, invisible), and the gold one tried the same day (fh, at the highest chroma
 // of the gamut, board C:\transit\TW-Themes\plan5\titres-clair.html, variant C) did not show either.
@@ -358,9 +358,9 @@ function chrome(mode, bgs, minLc, target = CHROME_RATIO[mode]) {
 // page around the tiddler (WCAG 1.4.11, it is the edge of the tiddler) and on the paper inside, Lc 15
 // (borders), so darker and more vivid than on the site title (chroma 0.12 in both modes, chosen over
 // 0.07 in light mode, dull; board C:\transit\TW-Themes\plan4\cadre-etroit.html). The swept band
-// (nk-flexoki-frame-flash) and the glints of the thin line in the border (nk-flexoki-frame-glint) are
-// reflections, free of any threshold (decoration). Written as nk-flexoki-frame-iris-1…6. (A black cut
-// of 1px between the border and the paper, nk-flexoki-frame-cut, was removed on 2026-12-12.)
+// (nk-frame-flash) and the glints of the thin line in the border (nk-frame-glint) are
+// reflections, free of any threshold (decoration). Written as nk-frame-iris-1…6. (A black cut
+// of 1px between the border and the paper, nk-frame-cut, was removed on 2026-12-12.)
 const FRAME = { glint: "#FFFDF5" };
 const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 15, floor: 0 };
 
@@ -370,7 +370,7 @@ const FRAME_IRIS = { hues: [285, 330, 30, 90, 190, 250], c: 0.12, ratio: 3, lc: 
 // function paint of the board C:\transit\TW-Themes\titres-metal.html, plus the same swept band as
 // the tiddler title (none in light mode). Held to the rule of the site title, 4.5:1 and Lc 60 in both modes, on the page
 // where it stands and, like the headings, on the tiddler, its mix with the page and the glazed
-// paper. Written as nk-flexoki-site-iris-1…6 and nk-flexoki-site-iris-flash. In dark mode, pastel
+// paper. Written as nk-site-iris-1…6 and nk-site-iris-flash. In dark mode, pastel
 // bands (lightness 0.82 at least) until 2026-12-12, then more vivid (request of the user): each band
 // at the highest chroma the sRGB gamut holds, at the first lightness that passes the thresholds.
 // A spec: hues, c (chroma, at most; a number, or { light, dark }), ratio (a number, or { light, dark }), lc, and the start of the
@@ -408,7 +408,7 @@ function iris(mode, bgs, spec) {
 // 2026-12-12): the bands of the site title, held to the rules of the headings, on the backgrounds seen
 // under them (the tiddler, its mix with the page, the glazed paper): 4.5:1 in both modes since 2026-12-19 (7:1 in light mode before), 4.5:1 in dark
 // mode, Lc 60. Chroma 0.12, as the frame; 0.16 in light mode, for more presence without bold (request
-// of the user, 2026-12-12). Written as nk-flexoki-head-iris-1…6 (the swept band, -flash, is no longer
+// of the user, 2026-12-12). Written as nk-head-iris-1…6 (the swept band, -flash, is no longer
 // painted: removed). The tiddler titles had their own set (Lc 45) for a few hours on 2026-12-12, then
 // went back to the colour of the text (choice of the user).
 // The h3 headings had the same titanium from 2026-12-12 to 2026-12-19, in their own set at 7:1 and
@@ -424,11 +424,11 @@ const HEAD_IRIS = { hues: IRIS_HUES, c: { light: 0.16, dark: 0.12 }, ratio: { li
 // before); in light mode the bands at 4.5:1, brighter and more vivid than the titanium at 7:1 (since
 // 2026-12-19: no ray in light mode before, the thresholds of h3, 7:1, left no room above the
 // titanium; a grey ray at 4.5:1, tried the same day, only dulled the colours). What a ray shows, the
-// lighter of the two per channel, is checked at 4.5:1 and Lc 60. Written as nk-flexoki-head-lit-1…6.
+// lighter of the two per channel, is checked at 4.5:1 and Lc 60. Written as nk-head-lit-1…6.
 const HEAD_LIT = { light: { ratio: 4.5 }, dark: { white: "#FFFDF5", a: 0.5 } };
 
 // ---------- Keys read by the theme ----------
-// "role" → <<colour nk-flexoki-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
+// "role" → <<colour nk-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
 // anything else is written as it is ("", inherit, transparent).
 
 const KEYS = {
@@ -574,7 +574,7 @@ function build(mode) {
 	};
 	const value = (v) => {
 		if (v.startsWith("=")) return `<<colour ${v.slice(1)}>>`;
-		if (roles.has(v)) return `<<colour nk-flexoki-${v}>>`;
+		if (roles.has(v)) return `<<colour nk-${v}>>`;
 		if (direct(v)) return `<<colour nk-flexoki-${direct(v)}>>`;
 		return v;
 	};
@@ -587,44 +587,44 @@ function build(mode) {
 		const lcs = painted.map((x) => Math.abs(apca(parse(x), bgs[0])));
 		const low = Math.min(...painted.map((x) => ratio(parse(x), bgs[0])));
 		console.log(`${mode} chrome ${set || "headings "}: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
-		return Object.entries(t).map(([k, v]) => `nk-flexoki-chrome-${set}${k}: ${v}`);
+		return Object.entries(t).map(([k, v]) => `nk-chrome-${set}${k}: ${v}`);
 	});
 	// The buttons of the title bar take the chrome of the title through their icon (styles/metal.tid):
 	// an ink, black or white, blended with lighten or darken; their tones are checked by pnpm palettes
 	// on the hover surface too (3:1, WCAG 1.4.11).
-	chromeLines.push(`nk-flexoki-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`, `nk-flexoki-chrome-blend: ${dark ? "darken" : "lighten"}`);
+	chromeLines.push(`nk-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`, `nk-chrome-blend: ${dark ? "darken" : "lighten"}`);
 	// An active element stands out (requests of the user, 2026-12-19). In light mode it is lifted by
-	// soft shadows, black at 14% (nk-flexoki-lift, variant 1 of the board); the selected tab also
-	// loses its grey border (nk-flexoki-tab-edge), which made it look like an inactive tab under a
+	// soft shadows, black at 14% (nk-lift, variant 1 of the board); the selected tab also
+	// loses its grey border (nk-tab-edge), which made it look like an inactive tab under a
 	// shadow. In dark mode nothing but its sharp ring or bar: the glow tried there (primary at 35%,
-	// nk-flexoki-glow and nk-flexoki-tab-glow) was removed the same day, as light colours on a dark
+	// nk-glow and nk-tab-glow) was removed the same day, as light colours on a dark
 	// background already seem to bleed (halation, worse with astigmatism); the keys stay, transparent.
-	chromeLines.push(`nk-flexoki-glow: transparent`);
+	chromeLines.push(`nk-glow: transparent`);
 	chromeLines.push(
-		`nk-flexoki-tab-glow: transparent`,
-		`nk-flexoki-lift: ${dark ? "transparent" : "#100F0F24"}`,
+		`nk-tab-glow: transparent`,
+		`nk-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		// The shadow under form buttons, check boxes and radio buttons (styles/controls)
-		`nk-flexoki-control-shade: ${dark ? "#00000080" : "#100F0F29"}`,
+		`nk-control-shade: ${dark ? "#00000080" : "#100F0F29"}`,
 		// stronger, for the buttons and, in dark mode, for the tiddlers (request of the user, 2026-12-20)
-		`nk-flexoki-button-shade: ${dark ? "#000000B3" : "#100F0F38"}`,
+		`nk-button-shade: ${dark ? "#000000B3" : "#100F0F38"}`,
 		// softer in dark mode since 2026-12-21 (request of the user: full black was too strong)
-		`nk-flexoki-tiddler-shade: ${dark ? "#00000099" : "#100F0F29"}`,
+		`nk-tiddler-shade: ${dark ? "#00000099" : "#100F0F29"}`,
 		// inner relief of the text fields: a black shade cannot be seen on the black of a dark field
-		`nk-flexoki-field-shade: ${dark ? "#000000" : "#100F0F29"}`,
-		`nk-flexoki-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,
+		`nk-field-shade: ${dark ? "#000000" : "#100F0F29"}`,
+		`nk-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
-		`nk-flexoki-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
-		`nk-flexoki-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
+		`nk-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
+		`nk-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
-		`nk-flexoki-title-rule: ${hex("ui-2")}`,
+		`nk-title-rule: ${hex("ui-2")}`,
 	);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(hex("bg-2")), ...bgs];
 	const frameIris = iris(mode, frameBgs, FRAME_IRIS).bands;
 	const frameIrisLow = Math.min(...frameIris.flatMap((x) => frameBgs.map((b) => ratio(parse(x), b))));
 	console.log(`${mode} titanium of the frame: ${frameIrisLow.toFixed(2)}:1 at least on the page and the tiddler`);
-	const frameLines = [...frameIris.map((x, i) => `nk-flexoki-frame-iris-${i + 1}: ${x}`),
-		`nk-flexoki-frame-flash: ${FRAME.glint}`, `nk-flexoki-frame-glint: ${FRAME.glint}`];
+	const frameLines = [...frameIris.map((x, i) => `nk-frame-iris-${i + 1}: ${x}`),
+		`nk-frame-flash: ${FRAME.glint}`, `nk-frame-glint: ${FRAME.glint}`];
 	// Titanium of the headings, on the backgrounds of the headings
 	const head = iris(mode, bgs, { ...HEAD_IRIS, lc: 60 }).bands;
 	const litSpec = HEAD_LIT[mode];
@@ -639,7 +639,7 @@ function build(mode) {
 		if (low < 4.5 || Math.min(...lcs) < 60) throw new Error(`${mode}: ${what} of the headings under the thresholds`);
 		console.log(`${mode} ${what} of the h1 and h2 headings: Lc ${Math.round(Math.min(...lcs))} to ${Math.round(Math.max(...lcs))}, ${low.toFixed(2)}:1 at least`);
 	}
-	const headLines = [...head.map((x, i) => `nk-flexoki-head-iris-${i + 1}: ${x}`), ...lit.map((x, i) => `nk-flexoki-head-lit-${i + 1}: ${x}`)];
+	const headLines = [...head.map((x, i) => `nk-head-iris-${i + 1}: ${x}`), ...lit.map((x, i) => `nk-head-lit-${i + 1}: ${x}`)];
 	// The site title stands on the page; checked there and on the backgrounds of the headings
 	const irisBgs = [parse(hex("bg-2")), ...bgs];
 	const ir = iris(mode, irisBgs, IRIS[mode]);
@@ -647,7 +647,7 @@ function build(mode) {
 	const irisLcs = irisAll.flatMap((x) => irisBgs.map((b) => Math.abs(apca(parse(x), b))));
 	const irisLow = Math.min(...irisAll.flatMap((x) => irisBgs.map((b) => ratio(parse(x), b))));
 	console.log(`${mode} iris of the site title: Lc ${Math.round(Math.min(...irisLcs))} to ${Math.round(Math.max(...irisLcs))}, ${irisLow.toFixed(2)}:1 at least`);
-	const irisLines = [...ir.bands.map((x, i) => `nk-flexoki-site-iris-${i + 1}: ${x}`), `nk-flexoki-site-iris-flash: ${ir.flash}`];
+	const irisLines = [...ir.bands.map((x, i) => `nk-site-iris-${i + 1}: ${x}`), `nk-site-iris-flash: ${ir.flash}`];
 	const order = (k) => { const [h, s] = k.split("-"); const i = (h === "base" ? BASE_STEPS : STEPS).indexOf(s); return Object.keys(FLEXOKI).indexOf(h) * 100 + (i < 0 ? 50 : i); };
 	const name = dark ? "Flexoki-APCA Dark" : "Flexoki-APCA Light";
 	return [
@@ -660,15 +660,15 @@ function build(mode) {
 		"",
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
-		...[...roles].map(([r, { hue, step }]) => `nk-flexoki-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
-		`nk-flexoki-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
+		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
+		`nk-gloss: rgba(255, 255, 255, ${GLOSS[mode]})`,
 		// The lesser stops of the panes (styles/tiddlers.tid), as plain rgba: Gecko drew a dark hairline
 		// at the one-pixel edges of a gradient whose stops were color-mix() of the key (2026-12-12)
-		...[55, 85].map((p) => `nk-flexoki-gloss-${p}: rgba(255, 255, 255, ${+(GLOSS[mode] * p / 100).toFixed(4)})`),
-		...HOLO.map((h, i) => `nk-flexoki-holo-${i + 1}: ${holo(h)}`),
-		`nk-flexoki-editor-bold: ${EDITOR_BOLD[mode]}`,
-		`nk-flexoki-sparkle-size: ${SPARKLE[mode].size}`,
-		`nk-flexoki-sparkle-extra: ${SPARKLE[mode].extra}`,
+		...[55, 85].map((p) => `nk-gloss-${p}: rgba(255, 255, 255, ${+(GLOSS[mode] * p / 100).toFixed(4)})`),
+		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
+		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,
+		`nk-sparkle-size: ${SPARKLE[mode].size}`,
+		`nk-sparkle-extra: ${SPARKLE[mode].extra}`,
 		...chromeLines,
 		...headLines,
 		...frameLines,

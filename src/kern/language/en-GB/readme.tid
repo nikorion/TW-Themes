@@ -16,7 +16,7 @@ Kern works with any palette: pick one in //Control Panel → Appearance → Pale
 
 While Kern is the active theme, //Kern Auto// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Kern Auto// in the list of palettes.
 
-The stylesheets hard-code no colour: they read the palette. Code highlighting uses optional keys (`nk-hljs-*`); a palette without them gets the dark Obsidian colours.
+The stylesheets hard-code no colour: they read the palette. Code highlighting uses the optional keys `nk-hl-*`: Kern Light and Kern Dark give the Obsidian colours on a dark block, the Flexoki-APCA palettes their own; with a palette that lacks them, the highlight plugin keeps its colours.
 
 ! Its own look
 
@@ -26,8 +26,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Body text |Inter font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
-|Code highlighting |`$:/themes/nikorion/kern/styles/highlight-obsidian`: Obsidian colours for highlight.js |
-|Palette variables |`$:/themes/nikorion/kern/styles/own-keys`: CSS variables for the optional keys of Kern, which the core does not emit |
+|Code highlighting |`$:/themes/nikorion/kern/styles/highlight-obsidian`: bold tokens of the Obsidian style for highlight.js |
 |Vanilla settings |text font, sticky titles |
 |Third-party overrides |Kookma Refnotes footnote counter, Kookma Tweaks headings (emptied), Shiraz Formatter highlight colours |
 

@@ -178,10 +178,10 @@ Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de b
 
 ## Les palettes Flexoki-APCA du thème Folio
 
-Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
+Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :
 
-- les couleurs de base : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
-- les rôles : `nk-flexoki-tx` (texte), `nk-flexoki-tx-2` (texte atténué), `nk-flexoki-link`, `nk-flexoki-bg` (fond des tiddlers), `nk-flexoki-bg-2` (fond de la page)… ;
+- les couleurs de base, internes à la palette{I}: les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
+- les rôles : `nk-tx` (texte), `nk-tx-2` (texte atténué), `nk-link`, `nk-bg` (fond des tiddlers), `nk-bg-2` (fond de la page)… ; les thèmes en lisent certains (`nk-hl-keyword`, `nk-tiddler-shade`…), sous des noms communs à toutes les palettes du dépôt ;
 - les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
 
 ### Comment le script choisit les couleurs
@@ -196,7 +196,7 @@ Les palettes sont produites par le script `scripts/flexoki-palettes.mjs` (comman
 
 Les liens ne sont jamais soulignés pour gagner du contraste. La commande `pnpm palettes` vérifie les mêmes niveaux.
 
-Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, `nk-flexoki-tx-3-page`, qui tient au moins 4,5:1 sur le fond de la page. Plus généralement, tout texte posé sur la page, hors du fond des tiddlers, atteint au moins 4,5:1, le minimum du niveau AA : barre latérale, ses liens, titre du wiki. La commande `pnpm palettes` le vérifie dans toutes les palettes.
+Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, `nk-tx-3-page`, qui tient au moins 4,5:1 sur le fond de la page. Plus généralement, tout texte posé sur la page, hors du fond des tiddlers, atteint au moins 4,5:1, le minimum du niveau AA : barre latérale, ses liens, titre du wiki. La commande `pnpm palettes` le vérifie dans toutes les palettes.
 
 ### Des clartés figées pour les accents de texte
 

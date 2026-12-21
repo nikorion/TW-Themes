@@ -14,7 +14,7 @@ type: text/css
    Headings: Palatino Linotype, then Palatino (macOS), then free clones of it: Domitian (OFL),
    TeX Gyre Pagella, P052 and URW Palladio L (URW, shipped with Ghostscript on most Linux systems). */
 :root {
-	--nk-flexoki-serif: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
+	--nk-serif: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
 }
 
 /* Body text at weight 400 in both modes (choice of the user, 2026-12-11; 350 before): at 17px, the
@@ -37,7 +37,7 @@ type: text/css
    font. Under the title first (request of the user, 2026-12-19), moved below the metadata, which
    belongs to the header (2026-12-20). Not on a folded tiddler, which has no body. */
 html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body {
-	border-top: 1px solid var(--tpc-nk-flexoki-title-rule, var(--tpc-tiddler-border));
+	border-top: 1px solid var(--tpc-nk-title-rule, var(--tpc-tiddler-border));
 	padding-top: 14px;
 }
 html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body > :first-child {
@@ -56,7 +56,7 @@ html .tc-tiddler-view-frame .tc-subtitle {
 html .tc-site-title,
 html .tc-titlebar .tc-title,
 :is(.tc-tiddler-body,.tc-tiddler-preview-preview) :is(h1, h2, h3) {
-	font-family: var(--nk-flexoki-serif);
+	font-family: var(--nk-serif);
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 }
@@ -65,7 +65,7 @@ html .tc-titlebar .tc-title,
    the x-height adjusted to that of the text, Palatino's being smaller. */
 html .tc-tab-buttons > button,
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead > tr > td) {
-	font-family: var(--nk-flexoki-serif);
+	font-family: var(--nk-serif);
 	font-size-adjust: 0.5;
 }
 
@@ -117,22 +117,22 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
    (fluid-fixed layout), so the measure is set on the text blocks, not on the tiddler; tables, code
    blocks and pictures keep the whole width. Registered as a length so that the em is resolved
    once, at the body text size, and headings use the same width as the text under them. */
-@property --nk-flexoki-measure {
+@property --nk-measure {
 	syntax: "<length>";
 	inherits: true;
 	initial-value: 0px;
 }
 .tc-tiddler-body, .tc-tiddler-preview-preview {
-	--nk-flexoki-measure: 32.8em;
+	--nk-measure: 32.8em;
 }
 /* Terms of the definition lists (dt, bold) a little lighter than the body text in light mode
    (request of the user, 2026-12-12): role tx-term of the palette, at the level of the body text rule
    (Lc 90); the same as the body text in dark mode. Another palette: not defined, body text. */
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) dt {
-	color: var(--tpc-nk-flexoki-tx-term, inherit);
+	color: var(--tpc-nk-tx-term, inherit);
 }
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6):not(.tc-control-panel *, .tc-plugin-info *) {
-	max-inline-size: var(--nk-flexoki-measure);
+	max-inline-size: var(--nk-measure);
 }
 /* Only the editorial text has the measure (request of the user, 2026-12-12). A paragraph that holds
    something else may use the whole width of the tiddler, wrapping what would not fit, never scrolling:
@@ -179,10 +179,10 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 /* Images of the text: rounded corners and a light relief (request of the user, 2026-12-20) */
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) img:not(.tc-control-panel *, .tc-plugin-info *) {
 	border-radius: var(--nk-radius-xl);
-	box-shadow: 0 3px 10px var(--tpc-nk-flexoki-control-shade, transparent);
+	box-shadow: 0 3px 10px var(--tpc-nk-control-shade, transparent);
 }
 
 /* Code blocks raised from the tiddler, like images and tables (request of the user, 2026-12-20). */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) pre {
-	box-shadow: 0 1px 4px var(--tpc-nk-flexoki-control-shade, transparent);
+	box-shadow: 0 1px 4px var(--tpc-nk-control-shade, transparent);
 }

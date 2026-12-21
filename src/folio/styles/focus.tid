@@ -20,13 +20,13 @@ html :is(input, textarea, select):-moz-focusring {
 }
 
 /* The glow of an active element around the focus outline of the fields and of the buttons (request
-   of the user, 2026-12-19): a light in dark mode (nk-flexoki-glow), in light mode soft shadows that
-   lift the element (nk-flexoki-lift), keys of the Flexoki-APCA palettes; transparent with another
+   of the user, 2026-12-19): a light in dark mode (nk-glow), in light mode soft shadows that
+   lift the element (nk-lift), keys of the Flexoki-APCA palettes; transparent with another
    palette, so nothing. A drop shadow, not a
    box shadow: it follows what is painted, the outline included, so it starts at the drawn edge of a
    compact field (whose border is transparent) and outside the ring of a button. Not on the buttons
    of the title bar of a tiddler: a filter would undo the chrome fixed to the window in their icon. */
 html :is(input, textarea, select):focus-visible,
 html button:not(.tc-tiddler-controls button):focus-visible {
-	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
+	filter: drop-shadow(0 0 3px var(--tpc-nk-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-lift, transparent));
 }

@@ -24,7 +24,7 @@ type: text/vnd.tiddlywiki
    font where it fails to load. Larger than the serif title (2.35em in Vanilla): a script font
    needs size to stay legible, and Rochester has lowercase letters 13% lower than Palatino's. */
 html .tc-site-title {
-	font-family: Rochester, var(--nk-flexoki-serif);
+	font-family: Rochester, var(--nk-serif);
 	font-size: 3.2em;
 	line-height: 1.1;
 	font-variant-ligatures: common-ligatures;

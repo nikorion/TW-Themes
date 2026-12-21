@@ -148,3 +148,15 @@ wikilist-toolbar-foreground: #484e60
 wikilist-droplink-dragover: #fbd5d9
 wikilist-button-background: #cfd4e0
 wikilist-button-foreground: #161926
+nk-hl-background: #282b2e
+nk-hl-foreground: #e0e2e4
+nk-hl-comment: #b2babf
+nk-hl-punct: #b2babf
+nk-hl-keyword: #93c763
+nk-hl-string: #f3a659
+nk-hl-number: #ffcd22
+nk-hl-function: #ffffff
+nk-hl-constant: #93c763
+nk-hl-variable: #93bfb2
+nk-hl-invalid: #b2babf
+nk-hl-feature: #9fbfd6

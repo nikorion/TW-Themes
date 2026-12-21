@@ -16,15 +16,17 @@ type: text/vnd.tiddlywiki
    loads neither One Dark nor GitHub Light, and these rules alone colour the editor; with another
    palette the property is gone and the editor goes back to the colours of the plugin. Forced to
    "no", these rules still win (more specific), the generated classes of those themes underneath.
-   Token colours: the nk-flexoki-hl-* keys, checked by scripts/flexoki-palettes.mjs on the
+   Token colours: the nk-hl-* keys, checked by scripts/flexoki-palettes.mjs on the
    background of the code and the editor (inset: 7:1, APCA Lc 75; comments Lc 60). Surfaces: Vanilla
-   keys, as in styles/editor. With another palette the hl keys do not exist: nothing is emitted, and
+   keys, as in styles/editor. With a palette without the hl keys nothing is emitted, and
    the editor keeps the colours of the plugin.
    Selectors start with "html .cm-editor": the base theme of CodeMirror scopes its rules with a
-   generated class (.ͼ1 .cm-gutters…), one class and an element outweigh it. */
-<%if [{$:/palette}indexes[]match[nk-flexoki-hl-keyword]] %>
+   generated class (.ͼ1 .cm-gutters…), one class and an element outweigh it.
+   A palette whose code has a background of its own (nk-hl-background: Kern Light and Dark) has
+   token colours for that background, not for the editor: nothing is emitted either. */
+<%if [{$:/palette}indexes[]match[nk-hl-keyword]] -[{$:/palette}indexes[]match[nk-hl-background]then[nk-hl-keyword]] %>
 html:root {
-	--codemirror-6-tok-colours: flexoki-apca;
+	--codemirror-6-tok-colours: nikorion;
 }
 
 /* ---------- Surfaces ---------- */
@@ -32,7 +34,7 @@ html .cm-editor {
 	background-color: var(--tpc-tiddler-editor-background);
 	/* Text of the editors: Lc 85 on the editor in dark mode, the level of the body text (the body text
 	   itself made the monospace glare on the black of the editor); the body text in light mode */
-	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 	border: 1px solid var(--tpc-tiddler-editor-border);
 	border-radius: var(--nk-radius-l);
 	--indent-marker-bg-color: color-mix(in srgb, var(--tpc-foreground) 12%, var(--tpc-tiddler-editor-background));
@@ -45,7 +47,7 @@ html .cm-editor.cm-focused {
 	outline-offset: 0;
 	/* the glow of an active element (styles/focus); a box shadow: a filter would move the tooltips,
 	   fixed to the window */
-	box-shadow: 0 0 6px var(--tpc-nk-flexoki-glow, transparent), 0 1px 2px var(--tpc-nk-flexoki-lift, transparent), 0 3px 10px var(--tpc-nk-flexoki-lift, transparent);
+	box-shadow: 0 0 6px var(--tpc-nk-glow, transparent), 0 1px 2px var(--tpc-nk-lift, transparent), 0 3px 10px var(--tpc-nk-lift, transparent);
 }
 @media (forced-colors: active) {
 	html .cm-editor.cm-focused {
@@ -92,7 +94,7 @@ html .cm-editor .cm-lineNumbers .cm-gutterElement {
 }
 html .cm-editor .cm-activeLineGutter {
 	background-color: transparent;
-	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor .cm-foldGutter .cm-gutterElement {
 	color: var(--tpc-muted-foreground);
@@ -129,13 +131,13 @@ html .cm-editor .cm-matchingBracket {
 }
 html .cm-editor .cm-nonmatchingBracket,
 html .cm-editor .cm-specialChar {
-	color: var(--tpc-nk-flexoki-hl-invalid);
+	color: var(--tpc-nk-hl-invalid);
 }
 html .cm-editor .cm-placeholder {
 	color: var(--tpc-muted-foreground);
 }
 html .cm-editor .cm-trailingSpace {
-	background-color: color-mix(in srgb, var(--tpc-nk-flexoki-hl-invalid) 25%, transparent);
+	background-color: color-mix(in srgb, var(--tpc-nk-hl-invalid) 25%, transparent);
 }
 
 /* Search panel: the fork gives it the background and text of the tiddler (!important) and takes
@@ -211,63 +213,63 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-completionInfo {
    Same kinds as styles/highlight (the Mappings table of Flexoki). WikiText first: headings in the
    colour of the sections of highlight.js, bold and italic only by their weight and slant. */
 /* Bold tokens: Medium (500) in dark mode, where the Bold of JetBrains Mono glared (key
-   nk-flexoki-editor-bold of the palette, 2026-12-12); Bold in light mode. */
+   nk-editor-bold of the palette, 2026-12-12); Bold in light mode. */
 html .cm-editor .tok-heading {
-	color: var(--tpc-nk-flexoki-hl-constant);
-	font-weight: var(--tpc-nk-flexoki-editor-bold, 600);
+	color: var(--tpc-nk-hl-constant);
+	font-weight: var(--tpc-nk-editor-bold, 600);
 }
 html .cm-editor .tok-strong {
-	font-weight: var(--tpc-nk-flexoki-editor-bold, 700);
+	font-weight: var(--tpc-nk-editor-bold, 700);
 }
 html .cm-editor .tok-emphasis {
 	font-style: italic;
 }
 html .cm-editor .tok-link,
 html .cm-editor .tok-url {
-	color: var(--tpc-nk-flexoki-hl-variable);
+	color: var(--tpc-nk-hl-variable);
 }
 html .cm-editor .tok-comment {
-	color: var(--tpc-nk-flexoki-hl-comment);
+	color: var(--tpc-nk-hl-comment);
 }
 html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator {
-	color: var(--tpc-nk-flexoki-hl-punct);
+	color: var(--tpc-nk-hl-punct);
 }
 html .cm-editor .tok-keyword,
 html .cm-editor .tok-inserted {
-	color: var(--tpc-nk-flexoki-hl-keyword);
+	color: var(--tpc-nk-hl-keyword);
 }
 html .cm-editor .tok-string,
 html .cm-editor .tok-string2 {
-	color: var(--tpc-nk-flexoki-hl-string);
+	color: var(--tpc-nk-hl-string);
 }
 html .cm-editor .tok-number {
-	color: var(--tpc-nk-flexoki-hl-number);
+	color: var(--tpc-nk-hl-number);
 }
 html .cm-editor .tok-className,
 html .cm-editor .tok-macroName,
 html .cm-editor .tok-variableName.tok-definition {
-	color: var(--tpc-nk-flexoki-hl-function);
+	color: var(--tpc-nk-hl-function);
 }
 html .cm-editor .tok-atom,
 html .cm-editor .tok-bool,
 html .cm-editor .tok-literal,
 html .cm-editor .tok-typeName {
-	color: var(--tpc-nk-flexoki-hl-constant);
+	color: var(--tpc-nk-hl-constant);
 }
 html .cm-editor .tok-variableName,
 html .cm-editor .tok-variableName2,
 html .cm-editor .tok-propertyName,
 html .cm-editor .tok-labelName {
-	color: var(--tpc-nk-flexoki-hl-variable);
+	color: var(--tpc-nk-hl-variable);
 }
 html .cm-editor .tok-invalid,
 html .cm-editor .tok-deleted {
-	color: var(--tpc-nk-flexoki-hl-invalid);
+	color: var(--tpc-nk-hl-invalid);
 }
 html .cm-editor .tok-meta,
 html .cm-editor .tok-namespace {
-	color: var(--tpc-nk-flexoki-hl-feature);
+	color: var(--tpc-nk-hl-feature);
 }
 
 /* ---------- Alignment with the reading view (styles/highlight) ----------
@@ -279,7 +281,7 @@ html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator,
 html .cm-editor [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > span {
-	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor .tok-lang-json.tok-punctuation,
 html .cm-editor .tok-lang-json[class*="rainbow-bracket-"],
@@ -287,54 +289,54 @@ html .cm-editor .tok-lang-json > [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > .tok-lang-json.tok-punctuation,
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"],
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"] > span {
-	color: var(--tpc-nk-flexoki-hl-punct);
+	color: var(--tpc-nk-hl-punct);
 }
 html .cm-editor .tok-lang-json.tok-bool,
 html .cm-editor .tok-lang-json.tok-null {
-	color: var(--tpc-nk-flexoki-hl-keyword);
+	color: var(--tpc-nk-hl-keyword);
 }
 
 /* JavaScript: variables plain (properties keep the variable colour, like .hljs-property), "this" as a
    variable, functions as functions, null as a constant */
 html .cm-editor .tok-lang-javascript.tok-variableName {
-	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor .tok-lang-javascript.tok-self {
-	color: var(--tpc-nk-flexoki-hl-variable);
+	color: var(--tpc-nk-hl-variable);
 }
 html .cm-editor .tok-lang-javascript.tok-function {
-	color: var(--tpc-nk-flexoki-hl-function);
+	color: var(--tpc-nk-hl-function);
 }
 html .cm-editor .tok-lang-javascript.tok-null {
-	color: var(--tpc-nk-flexoki-hl-constant);
+	color: var(--tpc-nk-hl-constant);
 }
 
 /* CSS */
 html .cm-editor .tok-lang-css.tok-variableName,
 html .cm-editor .tok-lang-css.tok-atom {
-	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor .tok-lang-css.tok-tagname {
-	color: var(--tpc-nk-flexoki-hl-keyword);
+	color: var(--tpc-nk-hl-keyword);
 }
 html .cm-editor .tok-lang-css.tok-labelName {
-	color: var(--tpc-nk-flexoki-hl-function);
+	color: var(--tpc-nk-hl-function);
 }
 html .cm-editor .tok-lang-css.tok-unit,
 html .cm-editor .tok-lang-css.tok-color {
-	color: var(--tpc-nk-flexoki-hl-number);
+	color: var(--tpc-nk-hl-number);
 }
 html .cm-editor .tok-lang-css.tok-pseudo,
 html .cm-editor .tok-lang-css.tok-attribute,
 html .cm-editor .tok-lang-css.tok-modifier,
 html .cm-editor .tok-lang-css.tok-opkeyword {
-	color: var(--tpc-nk-flexoki-hl-feature);
+	color: var(--tpc-nk-hl-feature);
 }
 
 /* HTML: element names like the attributes (.hljs-name), brackets of the tags too (.hljs-tag) */
 html .cm-editor .tok-lang-html.tok-tagname,
 html .cm-editor .tok-lang-html.tok-punctuation {
-	color: var(--tpc-nk-flexoki-hl-variable);
+	color: var(--tpc-nk-hl-variable);
 }
 
 /* WikiText (the fork analyses it with the parser of TiddlyWiki): elements and widgets like HTML,
@@ -343,16 +345,16 @@ html .cm-editor .tok-lang-html.tok-punctuation {
 html .cm-editor .tok-lang-tiddlywiki.tok-tagname,
 html .cm-editor .tok-lang-tiddlywiki.tok-widget,
 html .cm-editor .tok-lang-tiddlywiki.tok-attribute {
-	color: var(--tpc-nk-flexoki-hl-variable);
+	color: var(--tpc-nk-hl-variable);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-function {
-	color: var(--tpc-nk-flexoki-hl-function);
+	color: var(--tpc-nk-hl-function);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-opkeyword {
-	color: var(--tpc-nk-flexoki-hl-keyword);
+	color: var(--tpc-nk-hl-keyword);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-mark {
-	color: var(--tpc-nk-flexoki-hl-punct);
+	color: var(--tpc-nk-hl-punct);
 }
 /* Three kinds whose colour alone hardly stood out from the text (request of the user, 2026-12-20):
    7:1 on the editor leaves the light comments next to the text (#403E3C on #282726). Comments
@@ -383,7 +385,7 @@ html .cm-editor.cm-tw-prose .cm-line {
 	color: var(--tpc-foreground);
 }
 html .cm-editor.cm-tw-prose .cm-tw-code {
-	color: var(--tpc-nk-flexoki-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor.cm-tw-prose .tok-heading:not(.tok-mark, .cm-tw-code *) {
 	color: var(--tpc-foreground);
@@ -411,7 +413,7 @@ html .cm-editor.cm-tw-prose .tok-heading {
 	font-weight: inherit;
 }
 html .cm-editor.cm-tw-prose .cm-tw-heading:is(.cm-tw-heading1, .cm-tw-heading2, .cm-tw-heading3) {
-	font-family: var(--nk-flexoki-serif);
+	font-family: var(--nk-serif);
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 }

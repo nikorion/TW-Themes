@@ -65,7 +65,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## Rules shared by the themes
 
-- **Any palette works.** The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (`var(--tpc-<key>)`), and hard-code no colour. A key of their own (`nk-…`) always falls back to a Vanilla key, so a theme still renders with a palette it does not know.
+- **Any palette works.** The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (`var(--tpc-<key>)`), and hard-code no colour. An extra key (`nk-…`) names a role, with the same name in every theme and palette of the repository (`nk-hl-keyword`, `nk-tiddler-shade`), and always falls back to a Vanilla key, so a theme still renders with a palette it does not know.
 - **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla, never another nikorion theme.
 - **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for the Flexoki-APCA palettes, 3:1 for field borders and the focus outline (WCAG 1.4.11).
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).
@@ -90,7 +90,7 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on the common base. On top of it, its own stylesheets set the site title and the headings in Palatino with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (`<hr>`) with the goat logo, inlined in the colour of the text without a CSS mask; a double border around tiddlers; the text in Inter; the coloured blocks `info0`, `interro0` and `alert0` in Verdana; the Obsidian code highlighting; and overrides of Kookma plugins (Refnotes, Tweaks, Shiraz).
 
-It ships 3 palettes: *Kern Light*, *Kern Dark*, and *Kern Auto*. *Kern Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads the light or dark palette named in `$:/config/nikorion/kern/palette-light` and `palette-dark` according to `$:/info/browser/darkmode`. Any palette can be chosen in the settings tab. Its optional keys (`nk-hljs-*` for code highlighting, `nk-site-title-shadow`) get their value from `palettes/fallbacks.tid` when the current palette lacks them. After changing `light.tid`, `dark.tid` or `fallbacks.tid`, run `pnpm palettes`.
+It ships 3 palettes: *Kern Light*, *Kern Dark*, and *Kern Auto*. *Kern Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads the light or dark palette named in `$:/config/nikorion/kern/palette-light` and `palette-dark` according to `$:/info/browser/darkmode`. Any palette can be chosen in the settings tab. Kern Light and Kern Dark also give the Obsidian colours of code highlighting (`nk-hl-*` keys, on a dark block of their own, `nk-hl-background`), which the common base applies in every theme. After changing `light.tid` or `dark.tid`, run `pnpm palettes`.
 
 Kern uses the fonts Inter and Palatino Linotype when they are installed.
 
@@ -128,4 +128,4 @@ Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs
 
 ## Licence
 
-MIT licence, see `LICENSE`. The code highlighting stylesheet of Kern is the Obsidian theme of highlight.js, ported by Alexander Marenin (BSD 3-Clause licence). The Domitian font is by (URW)++ Design & Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (`src/folio/fonts/Domitian-OFL.txt`). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (`src/folio/fonts/Rochester-LICENSE.txt`). The colours of the Flexoki-APCA palettes come from Flexoki by Steph Ango, under the MIT licence.
+MIT licence, see `LICENSE`. The code highlighting of Kern (bold tokens in `highlight-obsidian`, colours in the Kern palettes) comes from the Obsidian theme of highlight.js, ported by Alexander Marenin (BSD 3-Clause licence). The Domitian font is by (URW)++ Design & Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (`src/folio/fonts/Domitian-OFL.txt`). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (`src/folio/fonts/Rochester-LICENSE.txt`). The colours of the Flexoki-APCA palettes come from Flexoki by Steph Ango, under the MIT licence.

@@ -3,4 +3,4 @@ type: text/vnd.tiddlywiki
 
 \parameters (key)
 \whitespace trim
-<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then{$:/config/nikorion/kern/palette-dark}else{$:/config/nikorion/kern/palette-light}] :filter[get[type]match[application/x-tiddler-dictionary]] -[[$:/themes/nikorion/kern/palettes/auto]] ~[[$:/themes/nikorion/kern/palettes/light]] }}} index=<<key>>><$transclude tiddler="$:/themes/nikorion/kern/palettes/fallbacks" index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>/></$transclude></$transclude>
+<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then{$:/config/nikorion/kern/palette-dark}else{$:/config/nikorion/kern/palette-light}] :filter[get[type]match[application/x-tiddler-dictionary]] -[[$:/themes/nikorion/kern/palettes/auto]] ~[[$:/themes/nikorion/kern/palettes/light]] }}} index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>/></$transclude>

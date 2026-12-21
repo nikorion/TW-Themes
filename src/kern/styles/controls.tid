@@ -102,10 +102,10 @@ html label:has(> input:is([type=checkbox], [type=radio])) {
    2026-12-20). Another palette: no key, no shadow. */
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled),
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled) {
-	box-shadow: 0 1px 2px var(--tpc-nk-flexoki-button-shade, transparent), 0 2px 5px var(--tpc-nk-flexoki-button-shade, transparent);
+	box-shadow: 0 1px 2px var(--tpc-nk-button-shade, transparent), 0 2px 5px var(--tpc-nk-button-shade, transparent);
 }
 html input:is([type=checkbox], [type=radio]):not(:disabled) {
-	box-shadow: 0 2px 5px var(--tpc-nk-flexoki-control-shade, transparent);
+	box-shadow: 0 2px 5px var(--tpc-nk-control-shade, transparent);
 }
 /* Pressed: the whole button, border and label together, sinks away (it shrinks to 95%, its shadow
    closes up; 97%, 95% shrank too much), for as long as the mouse (or the space key) is held; on release it comes back in
@@ -118,7 +118,7 @@ html input:is([type=button], [type=submit], [type=reset]) {
 html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled):active,
 html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active {
 	transform: scale(0.97);
-	box-shadow: 0 0 1px var(--tpc-nk-flexoki-button-shade, transparent);
+	box-shadow: 0 0 1px var(--tpc-nk-button-shade, transparent);
 	transition-duration: 0s;
 }
 /* The button shrinks: a click on its very edge must not fall outside it and be lost. */
@@ -370,12 +370,12 @@ html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui
 	outline-color: transparent;
 	box-shadow: 0 0 0 2px var(--tpc-primary);
 	clip-path: inset(-16px -16px -16px 0);
-	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
+	filter: drop-shadow(0 0 3px var(--tpc-nk-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-lift, transparent));
 }
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui):has(> :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:is(:focus, :focus-visible, [aria-expanded="true"])) > :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
 	outline: 2px solid var(--tpc-primary);
 	outline-offset: 0;
-	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
+	filter: drop-shadow(0 0 3px var(--tpc-nk-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-lift, transparent));
 }
 /* The filter search of $:/AdvancedSearch: its arrow opens a list of filters for the field, so it is
    drawn against it, one control like the fields with a list above (request of the user,
@@ -432,7 +432,7 @@ html select:not(:disabled, :focus, :focus-visible),
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui, .tc-advanced-search) > :is(.tc-keyboard, .tc-add-tag-name) input:not(:focus-visible),
 html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:not(:focus, [aria-expanded="true"]),
 html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:not(:focus, [aria-expanded="true"]) {
-	filter: drop-shadow(0 2px 3px var(--tpc-nk-flexoki-control-shade, transparent));
+	filter: drop-shadow(0 2px 3px var(--tpc-nk-control-shade, transparent));
 }
 /* Fields of the editor in the code font (JetBrains Mono): the height of the lower case of the
    text font, as for code (styles/typography), so that "type du contenu" does not look larger than
@@ -444,7 +444,7 @@ html input.tc-edit-texteditor {
 /* A light inner shade at the top of text fields, which look hollowed (request of the user,
    2026-12-20). Low specificity: the inset frames of the compact drawing win on focus. */
 html :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), textarea):not(:disabled) {
-	box-shadow: inset 0 2px 4px var(--tpc-nk-flexoki-field-shade, transparent), inset 0 -2px 0 var(--tpc-nk-flexoki-field-lip, transparent);
+	box-shadow: inset 0 2px 4px var(--tpc-nk-field-shade, transparent), inset 0 -2px 0 var(--tpc-nk-field-lip, transparent);
 }
 
 /* ---------- Edit fields and list boxes ----------
@@ -469,7 +469,7 @@ html :is(input:is([type=text], [type=search], [type=number], [type=password], [t
 html select:focus {
 	outline: 2px solid var(--tpc-primary);
 	outline-offset: 0;
-	filter: drop-shadow(0 0 3px var(--tpc-nk-flexoki-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-flexoki-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-flexoki-lift, transparent));
+	filter: drop-shadow(0 0 3px var(--tpc-nk-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-lift, transparent));
 }
 /* The search fields of the browser draw their own inset frame. */
 html input[type=search] {
@@ -560,9 +560,9 @@ html .tc-sidebar-tabs-main > .tc-tab-buttons > button {
 	margin-inline-end: 0.2em;
 }
 /* The selected tab stands out (requests of the user, 2026-12-19): in dark mode a faint glow above
-   its bar (nk-flexoki-tab-glow); in light mode, where a light cannot show on the paper, it is lifted
-   (nk-flexoki-lift: a short shadow and a wide soft one, variant 1 of the board) and loses
-   the grey border of a tab (nk-flexoki-tab-edge), which made it look like an inactive tab under a
+   its bar (nk-tab-glow); in light mode, where a light cannot show on the paper, it is lifted
+   (nk-lift: a short shadow and a wide soft one, variant 1 of the board) and loses
+   the grey border of a tab (nk-tab-edge), which made it look like an inactive tab under a
    shadow. No fine edge of 0.5px as on the other lifted elements: it showed as a faint line along
    the sides, below the ends of the bar (request of the user, 2026-12-19). The bar stops where the
    corners begin, with rounded ends (request of the user, 2026-12-20): painted across the whole tab,
@@ -597,32 +597,32 @@ html .tc-tab-buttons.tc-vertical > button.tc-tab-selected::before {
    renders the tabs anew (opening the tiddler, reloading). */
 @media (prefers-reduced-motion: no-preference) {
 	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::before {
-		animation: nk-flexoki-tab-bar-row 250ms cubic-bezier(0.2, 0, 0, 1);
+		animation: nk-tab-bar-row 250ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	html .tc-tab-buttons.tc-vertical > button.tc-tab-selected::before {
-		animation: nk-flexoki-tab-bar-column 250ms cubic-bezier(0.2, 0, 0, 1);
+		animation: nk-tab-bar-column 250ms cubic-bezier(0.2, 0, 0, 1);
 	}
 }
-@keyframes nk-flexoki-tab-bar-row {
+@keyframes nk-tab-bar-row {
 	from { clip-path: inset(0 50% round 3px); }
 	to { clip-path: inset(0 0 round 3px); }
 }
-@keyframes nk-flexoki-tab-bar-column {
+@keyframes nk-tab-bar-column {
 	from { clip-path: inset(50% 0 round 3px); }
 	to { clip-path: inset(0 0 round 3px); }
 }
 html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
-	border-color: var(--tpc-nk-flexoki-tab-edge, var(--tpc-tab-border-selected));
-	box-shadow: 0 -3px 6px -2px var(--tpc-nk-flexoki-tab-glow, transparent),
-		0 -1px 2px var(--tpc-nk-flexoki-lift, transparent),
-		0 -2px 10px var(--tpc-nk-flexoki-lift, transparent);
+	border-color: var(--tpc-nk-tab-edge, var(--tpc-tab-border-selected));
+	box-shadow: 0 -3px 6px -2px var(--tpc-nk-tab-glow, transparent),
+		0 -1px 2px var(--tpc-nk-lift, transparent),
+		0 -2px 10px var(--tpc-nk-lift, transparent);
 	clip-path: inset(-16px -16px 0 -16px);
 }
 html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
-	border-color: var(--tpc-nk-flexoki-tab-edge, var(--tpc-tab-border-selected));
-	box-shadow: -3px 0 6px -2px var(--tpc-nk-flexoki-tab-glow, transparent),
-		-1px 0 2px var(--tpc-nk-flexoki-lift, transparent),
-		-2px 0 10px var(--tpc-nk-flexoki-lift, transparent);
+	border-color: var(--tpc-nk-tab-edge, var(--tpc-tab-border-selected));
+	box-shadow: -3px 0 6px -2px var(--tpc-nk-tab-glow, transparent),
+		-1px 0 2px var(--tpc-nk-lift, transparent),
+		-2px 0 10px var(--tpc-nk-lift, transparent);
 	clip-path: inset(-16px 0 -16px -16px);
 }
 /* Focused by the keyboard: the whole focus ring shows, the shadow under it too. */
@@ -651,10 +651,10 @@ html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab {
 /* An inactive tab goes under its content: a light shade on the edge where it does, the bottom in a
    row, the end in a column (request of the user, 2026-12-20). Another palette: no key, no shade. */
 html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected) {
-	box-shadow: inset 0 -18px 18px -12px var(--tpc-nk-flexoki-tab-shade, transparent);
+	box-shadow: inset 0 -18px 18px -12px var(--tpc-nk-tab-shade, transparent);
 }
 html .tc-tab-buttons.tc-vertical > button:not(.tc-tab-selected) {
-	box-shadow: inset -18px 0 18px -12px var(--tpc-nk-flexoki-tab-shade, transparent);
+	box-shadow: inset -18px 0 18px -12px var(--tpc-nk-tab-shade, transparent);
 }
 html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
 	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
@@ -1035,7 +1035,7 @@ html .tc-alert-subtitle {
 	margin-bottom: 0.25em;
 }
 html .tc-alert-body :is(h1, h2, h3, h4) {
-	font-family: var(--nk-flexoki-serif);
+	font-family: var(--nk-serif);
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 	line-height: 1.25;
@@ -1192,7 +1192,7 @@ html body .tc-import button:not(.tc-btn-invisible) + button:not(.tc-btn-invisibl
 html body button.nk-btn-danger {
 	--nk-button-background: transparent;
 	--nk-button-foreground: var(--tpc-foreground);
-	--nk-button-border: var(--tpc-nk-flexoki-danger, var(--tpc-alert-highlight));
+	--nk-button-border: var(--tpc-nk-danger, var(--tpc-alert-highlight));
 }
 html body button.nk-btn-neutral,
 html body .tc-modal-footer > span:last-child button:only-child {

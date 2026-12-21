@@ -1,6 +1,6 @@
 created: 20261208230000000
 creator: nikorion
-modified: 20261208230000000
+modified: 20261221170000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/properties
@@ -8,12 +8,13 @@ type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
 
-/* CSS variables for the internal keys of the Flexoki-APCA palettes (nk-flexoki-…), which the core
-   does not emit (it only emits the keys of the Vanilla palette): --tpc-nk-flexoki-tx-2,
-   --tpc-nk-flexoki-ui-field… With another palette they are not defined: a stylesheet of the theme
-   that reads one gives a Vanilla key as fallback, var(--tpc-nk-flexoki-tx-2, var(--tpc-muted-foreground)). */
+/* CSS variables for the nk-* keys of the palette, the roles that the themes read (nk-hl-keyword,
+   nk-tiddler-shade…), which the core does not emit (it only emits the keys of the Vanilla palette).
+   The base colours of a palette (nk-flexoki-…) stay internal to it: not emitted. With a palette that
+   lacks a key, its variable is not defined: a stylesheet that reads one gives a Vanilla key as
+   fallback, var(--tpc-nk-tx-2, var(--tpc-muted-foreground)). */
 :root {
-<$list filter="[{$:/palette}indexes[]prefix[nk-flexoki-]]" variable="key">
+<$list filter="[{$:/palette}indexes[]prefix[nk-]!prefix[nk-flexoki-]]" variable="key">
 	--tpc-<<key>>: <$transclude $variable="colour" $mode="inline" name=<<key>>/>;
 </$list>
 }

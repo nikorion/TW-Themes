@@ -1020,11 +1020,11 @@
 <ol>
 <li>Les feuilles ne lisent que les clés de la palette Vanilla, par <code>var(--tpc-&lt;clé&gt;)</code>. Aucune couleur n’est écrite en dur.</li>
 <li>Une nuance de plus se calcule à partir de ces clés, avec <code>color-mix()</code>, plutôt que d’ajouter une clé.</li>
-<li>Une clé propre au thème (<code>nk-…</code>) n’est créée que si aucune clé de Vanilla ne convient. Elle a toujours un repli, dans le fichier <code>palettes/fallbacks.tid</code> du thème, et le thème crée lui-même sa variable <code>--tpc-nk-…</code>, puisque le cœur ne le fait pas.</li>
+<li>Une clé en plus (<code>nk-…</code>) n’est créée que si aucune clé de Vanilla ne convient. Elle désigne un rôle, sous un nom commun à tous les thèmes et à toutes les palettes du dépôt (<code>nk-hl-keyword</code>, <code>nk-tiddler-shade</code>), sans nom de thème ni de palette. Le cœur ne crée pas sa variable <code>--tpc-nk-…</code>&nbsp;: le socle commun des thèmes la crée quand la palette active a la clé. Chaque feuille qui la lit prévoit un repli, pour une palette qui ne l’a pas.</li>
 <li>Ce repli vise de préférence une clé de Vanilla (<code>var(--tpc-primary)</code>, ou un mélange par <code>color-mix()</code>) plutôt qu’une couleur fixe&nbsp;: la couleur suit alors la palette active, claire ou sombre.</li>
-<li>Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des clés internes, ses couleurs de base et ses rôles, que seule la palette lit&nbsp;: le thème ne les lit jamais.</li>
+<li>Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des rôles <code>nk-…</code>, que les thèmes lisent, et des couleurs de base internes (<code>nk-flexoki-…</code>), que seule la palette lit&nbsp;: aucun thème ne les lit.</li>
 </ol>
-<p>Kern applique déjà les 5 points ; ses palettes n’ont pas de clés internes. Le thème Folio du dépôt, lui, en a&nbsp;: voir <a href="flexoki.html">Flexoki et ses palettes TiddlyWiki</a>. Les 13 replis actuels de Kern sont des couleurs fixes&nbsp;: 12 couleurs de coloration du code (<code>nk-hljs-…</code>) et l’ombre du titre du site.</p>
+<p>Les 2 thèmes du dépôt, Folio et Kern, appliquent les 5 points. Les palettes de Kern n’ont pas de couleurs de base internes ; elles donnent les couleurs de coloration du code d’Obsidian (<code>nk-hl-…</code>). Les palettes Flexoki-APCA de Folio ont des couleurs de base internes&nbsp;: voir <a href="flexoki.html">Flexoki et ses palettes TiddlyWiki</a>.</p>
 <h2 id="les-clés-zone-par-zone">Les clés, zone par zone<a class="ancre" href="#les-clés-zone-par-zone"><span class="visuellement-cache">Lien vers la section « Les clés, zone par zone »</span><span aria-hidden="true">#</span></a></h2>
 <p>Dans les tableaux, « → clé » signifie que la valeur reprend celle d’une autre clé ; « (vide) » signifie qu’il n’y a pas de valeur, et la règle CSS est alors ignorée&nbsp;: le navigateur garde son rendu par défaut. Les rôles viennent de la documentation officielle (<code>languages/fr-FR/Docs/PaletteColours.multids</code>), corrigée d’après <code>base.tid</code>&nbsp;: les clés <code>tiddler-title-foreground</code> et <code>tiddler-subtitle-foreground</code> visent le tiddler et non le wiki, et les clés <code>toolbar-…-button</code> colorent les icônes des barres d’outils, pas celles de la barre latérale.</p>
 <h3 id="les-couleurs-de-base">Les couleurs de base<a class="ancre" href="#les-couleurs-de-base"><span class="visuellement-cache">Lien vers la section « Les couleurs de base »</span><span aria-hidden="true">#</span></a></h3>
@@ -2114,7 +2114,7 @@
 <p>Une telle palette est possible, et compatible avec la règle de repli des thèmes. Elle se construit ainsi&nbsp;:</p>
 <ol>
 <li>Elle donne une valeur à chacune des 143 clés de Vanilla, par alias vers ses rôles. Tout thème qui lit les clés de Vanilla fonctionne donc avec elle, Vanilla compris.</li>
-<li>Ses couleurs de base et ses rôles sont des clés internes que seule la palette lit, comme le font les palettes Flexoki (voir plus bas). Le thème ne les lit jamais. La règle les autorise (point 5 ci-dessus).</li>
+<li>Ses couleurs de base sont des clés internes que seule la palette lit, comme le font les palettes Flexoki (voir plus bas). Aucun thème ne les lit. La règle les autorise (point 5 ci-dessus).</li>
 <li>Les rôles absents de Vanilla dont le thème a besoin deviennent des clés <code>nk-…</code> de la palette, avec un repli sur une clé de Vanilla dans le thème (exemples ci-dessous).</li>
 </ol>
 <p>Avec cette palette, le thème est conforme. Avec la palette Vanilla ou une autre, il fonctionne encore, grâce aux replis, mais il hérite de leurs contrastes&nbsp;: la conformité appartient à la palette, pas au thème.</p>
