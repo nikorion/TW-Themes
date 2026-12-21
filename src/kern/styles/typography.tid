@@ -13,6 +13,13 @@ type: text/css
    JetBrains Mono where installed, then free fonts found on Linux and elsewhere. The font of the headings is not
    part of this sheet: a theme may set --nk-heading-font in a file of its own, else the text font. */
 
+/* The x-height of Noto Sans for whatever font shows the text (a script that the shipped subset
+   does not cover, a font that does not load): 16px of Segoe UI would look smaller, under the size
+   APCA asks. The titles in the font of the headings keep their own proportions. */
+html body.tc-body {
+	font-size-adjust: 0.536;
+}
+
 /* Body text at weight 400 in both modes (choice of the user, 2026-12-11; 350 before), 16px in Noto
    Sans (2026-12-21; 17px in Segoe UI Variable before). Its lower case is 0.536em high, so 16px looks
    as large as 16.5px of the reference font of APCA, the smallest size APCA gives for Lc 85 at weight
@@ -54,6 +61,7 @@ html .tc-site-title,
 html .tc-titlebar .tc-title,
 :is(.tc-tiddler-body,.tc-tiddler-preview-preview) :is(h1, h2, h3) {
 	font-family: var(--nk-heading-font, inherit);
+	font-size-adjust: none;
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 }
