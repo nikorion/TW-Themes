@@ -60,7 +60,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## Add a palette
 
-1. Create its file in `src/palettes/palettes/`, with the title `$:/palettes/nikorion/<name>`, the tag `$:/tags/Palette`, a value for every key of the Vanilla palette, and a `color-scheme` field: `light`, `dark`, or `light dark` for a palette that follows the system. Do it with the dev server stopped: a palette created in the browser is written back into the active theme, not into the plugin.
+1. Create its file in `src/palettes/palettes/`, with the title `$:/palettes/nikorion/<name>`, the tag `$:/tags/Palette`, a value for every key of the Vanilla palette, and a `color-scheme` field: `light`, `dark`, or `light dark` for a palette that follows the system. The dev server can stay running: it loads the new file at once. Create the file this way the first time only: a new palette made in the browser would be written back into the active theme, not into the plugin. Once the file exists, edits made in the browser go back into it.
 2. Add it to a family of `FAMILIES` in `scripts/palettes.mjs`, then run `pnpm palettes`, which writes the Auto palette of the family and checks the contrast.
 
 ## The demo

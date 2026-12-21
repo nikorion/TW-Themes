@@ -60,7 +60,7 @@ Le build produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème à la 
 
 ## Ajouter une palette
 
-1. Créez son fichier dans `src/palettes/palettes/`, avec le titre `$:/palettes/nikorion/<nom>`, le tag `$:/tags/Palette`, une valeur pour chaque clé de la palette Vanilla et un champ `color-scheme` : `light`, `dark`, ou `light dark` pour une palette qui suit le système. Faites-le serveur de dev arrêté : une palette créée dans le navigateur est reportée dans le thème actif, pas dans le plugin.
+1. Créez son fichier dans `src/palettes/palettes/`, avec le titre `$:/palettes/nikorion/<nom>`, le tag `$:/tags/Palette`, une valeur pour chaque clé de la palette Vanilla et un champ `color-scheme` : `light`, `dark`, ou `light dark` pour une palette qui suit le système. Le serveur de dev peut rester lancé : il charge aussitôt le nouveau fichier. Créez le fichier ainsi la première fois seulement : une palette neuve faite dans le navigateur serait reportée dans le thème actif, pas dans le plugin. Une fois le fichier en place, les modifications faites dans le navigateur y sont reportées.
 2. Ajoutez-la à une famille de `FAMILIES` dans `scripts/palettes.mjs`, puis lancez `pnpm palettes`, qui écrit la palette Auto de la famille et contrôle le contraste.
 
 ## La démo
