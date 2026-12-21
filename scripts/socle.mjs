@@ -20,13 +20,14 @@ const OWN_VALUES = [
 	/^(readme|history|licence)\.tid$/,
 	/^language\/[^/]+\/(readme|history|license)\.tid$/,
 ];
-// The own look of Folio: page backdrop, effects and their settings, paper of the tiddlers, site title.
+// The own look of Folio: page backdrop, effects and their settings, paper of the tiddlers, site title,
+// font of the headings.
 const REFERENCE_OWN = [
-	/^styles\/(backdrop|metal|frame|without-effects|tiddlers-paper|site-title)\.tid$/,
+	/^styles\/(backdrop|metal|frame|without-effects|tiddlers-paper|site-title|fonts)\.tid$/,
 	/^settings\/effects\.tid$/,
 	/^language\/[^/]+\/effects\.multids$/,
 	/^default-config\.multids$/,
-	/^fonts\/Rochester-/,
+	/^fonts\//,
 ];
 const KEYS_ONLY = "overrides/vanilla-settings.multids";
 const TEXT = /\.(tid|multids|meta|info|txt|css|js|json|svg)$/;

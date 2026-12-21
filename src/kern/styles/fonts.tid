@@ -7,6 +7,13 @@ title: $:/themes/nikorion/kern/styles/fonts
 type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+/* Font of the headings, a look of this theme (not in the common base): Palatino Linotype, then
+   Palatino (macOS), then free clones of it: Domitian (OFL), TeX Gyre Pagella, P052 and URW
+   Palladio L (URW, shipped with Ghostscript on most Linux systems). */
+:root {
+	--nk-heading-font: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
+}
+
 /* Domitian, a free clone of Palatino (SIL Open Font License 1.1, see fonts/Domitian-OFL.txt),
    shipped with the theme so that headings keep a Palatino design where Palatino is not installed.
    Roman and italic only: headings are not bold. An installed Domitian is used first (local). */

@@ -198,7 +198,7 @@ html .tc-modal-header h3 {
 	align-items: center;
 	justify-content: safe center;
 	gap: 10px;
-	font-family: var(--nk-serif);
+	font-family: var(--nk-heading-font, inherit);
 	font-weight: 400;
 }
 html .tc-modal-header h3::before {

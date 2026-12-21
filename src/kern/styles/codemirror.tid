@@ -413,7 +413,7 @@ html .cm-editor.cm-tw-prose .tok-heading {
 	font-weight: inherit;
 }
 html .cm-editor.cm-tw-prose .cm-tw-heading:is(.cm-tw-heading1, .cm-tw-heading2, .cm-tw-heading3) {
-	font-family: var(--nk-serif);
+	font-family: var(--nk-heading-font, inherit);
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 }

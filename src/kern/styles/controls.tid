@@ -1035,7 +1035,7 @@ html .tc-alert-subtitle {
 	margin-bottom: 0.25em;
 }
 html .tc-alert-body :is(h1, h2, h3, h4) {
-	font-family: var(--nk-serif);
+	font-family: var(--nk-heading-font, inherit);
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 	line-height: 1.25;

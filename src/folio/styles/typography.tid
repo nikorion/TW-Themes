@@ -10,12 +10,8 @@ type: text/css
    (overrides/vanilla-settings.multids); this sheet adds what Vanilla has no setting for.
 
    Font stacks: the proprietary font comes first where it is installed (Segoe UI Variable,
-   Palatino Linotype, JetBrains Mono), then free fonts found on Linux and elsewhere.
-   Headings: Palatino Linotype, then Palatino (macOS), then free clones of it: Domitian (OFL),
-   TeX Gyre Pagella, P052 and URW Palladio L (URW, shipped with Ghostscript on most Linux systems). */
-:root {
-	--nk-serif: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
-}
+   JetBrains Mono), then free fonts found on Linux and elsewhere. The font of the headings is not
+   part of this sheet: a theme may set --nk-heading-font in a file of its own, else the text font. */
 
 /* Body text at weight 400 in both modes (choice of the user, 2026-12-11; 350 before): at 17px, the
    silver level of APCA asks Lc 83.5 at weight 400 and has no contrast high enough at 300 or 350.
@@ -52,20 +48,20 @@ html .tc-tiddler-view-frame .tc-subtitle {
 	margin-bottom: 14px;
 }
 
-/* Serif titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
+/* Titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
 html .tc-site-title,
 html .tc-titlebar .tc-title,
 :is(.tc-tiddler-body,.tc-tiddler-preview-preview) :is(h1, h2, h3) {
-	font-family: var(--nk-serif);
+	font-family: var(--nk-heading-font, inherit);
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 }
 
-/* Headings of the tables and labels of the tabs in the serif too (request of the user, 2026-12-19);
-   the x-height adjusted to that of the text, Palatino's being smaller. */
+/* Headings of the tables and labels of the tabs in the font of the headings too (request of the user, 2026-12-19);
+   the x-height adjusted to that of the text, smaller in some fonts (Palatino). */
 html .tc-tab-buttons > button,
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead > tr > td) {
-	font-family: var(--nk-serif);
+	font-family: var(--nk-heading-font, inherit);
 	font-size-adjust: 0.5;
 }
 

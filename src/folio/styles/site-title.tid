@@ -20,11 +20,11 @@ type: text/vnd.tiddlywiki
 	font-display: swap;
 }
 
-/* Site title in Rochester, a script font (choice of the user, 2026-12-09); the serif headings
+/* Site title in Rochester, a script font (choice of the user, 2026-12-09); the headings
    font where it fails to load. Larger than the serif title (2.35em in Vanilla): a script font
    needs size to stay legible, and Rochester has lowercase letters 13% lower than Palatino's. */
 html .tc-site-title {
-	font-family: Rochester, var(--nk-serif);
+	font-family: Rochester, var(--nk-heading-font, serif);
 	font-size: 3.2em;
 	line-height: 1.1;
 	font-variant-ligatures: common-ligatures;
