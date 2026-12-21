@@ -24,6 +24,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Headings |`$:/themes/nikorion/kern/styles/headings`: site title and headings in Palatino with discretionary ligatures, h1 centred between two rules, h2 followed by a rule, h3 in the text font, bold |
 |Rules |`$:/themes/nikorion/kern/styles/hr`: `<hr>` with the goat logo between two lines, in the colour of the text |
 |Body text |Inter font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
+|Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
 |Code highlighting |`$:/themes/nikorion/kern/styles/highlight`: Obsidian colours for highlight.js |
 |Palette variables |`$:/themes/nikorion/kern/styles/properties`: CSS variables for the optional keys of Kern, which the core does not emit |

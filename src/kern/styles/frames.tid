@@ -1,0 +1,18 @@
+created: 20260602102228011
+creator: nikorion
+modified: 20261221130000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/frames
+type: text/vnd.tiddlywiki
+
+\rules only html conditional macrocallinline transcludeinline filteredtranscludeinline macrodef
+
+/* Double border around the tiddlers, a trait of the first theme, in place of the thin border of
+   Folio (styles/without-effects). Same selector as Folio, later in the order: it wins. Not while the
+   metal frame effect of Folio is on, which draws its own border. */
+<%if [{$:/config/nikorion/folio/effects/frame}!match[yes]] %>
+html:root body.tc-body .tc-tiddler-frame {
+	border: double 4px var(--tpc-tiddler-border);
+}
+<%endif%>

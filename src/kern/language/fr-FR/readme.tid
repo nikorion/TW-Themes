@@ -24,6 +24,7 @@ Les feuilles de style n’imposent aucune couleur : elles lisent la palette. La
 |Titres |`$:/themes/nikorion/kern/styles/headings` : titre du wiki et titres en Palatino avec ligatures, h1 centré entre deux filets, h2 suivi d’un filet, h3 dans la police du texte, en gras |
 |Séparateurs |`$:/themes/nikorion/kern/styles/hr` : `<hr>` orné du logo de la chèvre entre deux traits, dans la couleur du texte |
 |Texte |police Inter (réglage de Vanilla), pas de ligatures dans le code (`$:/themes/nikorion/kern/styles/body-text`) |
+|Cadres |`$:/themes/nikorion/kern/styles/frames` : une double bordure autour des tiddlers |
 |Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana |
 |Coloration du code |`$:/themes/nikorion/kern/styles/highlight` : couleurs Obsidian pour highlight.js |
 |Variables de palette |`$:/themes/nikorion/kern/styles/properties` : variables CSS des clés facultatives de Kern, que le cœur n’émet pas |
