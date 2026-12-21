@@ -313,7 +313,7 @@ nk-site-iris-4: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki
 nk-site-iris-5: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-site-iris-5"/>
 nk-site-iris-6: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-site-iris-6"/>
 nk-site-iris-flash: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-site-iris-flash"/>
-nk-flexoki-button-l33: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-button-l33"/>
+nk-flexoki-button-l34: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-button-l34"/>
 nk-flexoki-base-400: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-base-400"/>
 nk-flexoki-base-850: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-base-850"/>
 nk-flexoki-base-l90: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-base-l90"/>
