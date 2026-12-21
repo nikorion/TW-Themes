@@ -5,7 +5,7 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
-nk-flexoki-button-l34: #2C3C3A
+nk-flexoki-button-l33: #183B38
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-300: #B7B5AC
@@ -40,7 +40,7 @@ nk-flexoki-green-l83c: #BDD750
 nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-l36: #004642
 nk-flexoki-cyan-l86: #A2DECE
-nk-flexoki-cyan-l87: #80EADF
+nk-flexoki-cyan-l83x: #00E6D7
 nk-flexoki-cyan-l83c: #73DDD2
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
@@ -87,7 +87,7 @@ nk-tx-2: <<colour nk-flexoki-base-l77>>
 nk-tx-3: <<colour nk-flexoki-base-400>>
 nk-tx-3-page: <<colour nk-flexoki-base-400>>
 nk-icon: <<colour nk-flexoki-base-400>>
-nk-link: <<colour nk-flexoki-cyan-l87>>
+nk-link: <<colour nk-flexoki-cyan-l83x>>
 nk-link-ext: <<colour nk-flexoki-blue-l87>>
 nk-link-visited: <<colour nk-flexoki-purple-l87>>
 nk-site-title: <<colour nk-flexoki-magenta-l70>>
@@ -106,7 +106,7 @@ nk-info: <<colour nk-flexoki-blue-200>>
 nk-warning: <<colour nk-flexoki-yellow-400>>
 nk-success: <<colour nk-flexoki-green-300>>
 nk-download-bg: <<colour nk-flexoki-green-200>>
-nk-button-bg: <<colour nk-flexoki-button-l34>>
+nk-button-bg: <<colour nk-flexoki-button-l33>>
 nk-gloss: rgba(255, 255, 255, 0.025)
 nk-gloss-55: rgba(255, 255, 255, 0.0138)
 nk-gloss-85: rgba(255, 255, 255, 0.0213)

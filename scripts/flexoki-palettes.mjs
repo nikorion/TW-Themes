@@ -116,6 +116,10 @@ const ACCENT_TEXT = new Set(["link", "link-ext", "link-visited",
 	"hl-keyword", "hl-string", "hl-number", "hl-function", "hl-constant", "hl-variable", "hl-invalid", "hl-feature"]);
 const ACCENT_TEXT_L = { light: 0.42, dark: 0.87 };
 const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
+// Internal links in dark mode (choice of the user, 2026-12-21): deeper than the shared lightness, to
+// come closer to the cyan of Flexoki. Highest chroma of the sRGB gamut, at the lowest lightness that
+// keeps 7:1 and Lc 75 under the glazed paper (#00E6D7).
+const LINK_DARK = { L: 0.833, C: 0.4 };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -534,9 +538,10 @@ function build(mode) {
 		}
 		if (ACCENT_TEXT.has(name)) {
 			const [, C0, h] = toOklch(FLEXOKI[hue][steps[i]]);
-			const L = ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
+			const own = dark && name === "link";
+			const L = own ? LINK_DARK.L : ACCENT_TEXT_L[mode], c = inGamut(L, own ? LINK_DARK.C : C0, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} (${hue} at OKLCH lightness ${L}) no longer passes its thresholds`);
-			const step = `l${Math.round(L * 100)}`;
+			const step = `l${Math.round(L * 100)}${own ? "x" : ""}`; // x: its own chroma
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
 			tones.set(`${hue}-${step}`, c);
 			roles.set(name, { hue, step });

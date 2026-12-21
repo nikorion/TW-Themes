@@ -210,6 +210,8 @@ Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode somb
 
 Chaque accent garde la teinte et le chroma de sa nuance Flexoki, 600 en clair et 400 en sombre. Seule la clarté change, calculée en OKLCH, une forme d’OKLab. 0,42 est la clarté la plus haute où les 8 accents tiennent 7:1 et Lc 75 sur le papier et sur la page. 0,87 est la plus basse, arrondie, où ils tiennent ces seuils sur le papier, sous le papier glacé et sur la page. Le chroma n’est réduit que là où l’écran ne peut pas l’afficher à cette clarté, dans l’espace sRGB. C’est le cas en clair pour l’orange, le jaune, le vert et le cyan ; en sombre pour le rouge, l’orange, le bleu, le violet et le magenta. Le bleu et le violet tombent à 0,068 et 0,069 au lieu de 0,110.
 
+Une exception date du 21 décembre 2026 : en mode sombre, le lien interne descend à la clarté 0,833 et prend le chroma le plus fort que l’écran peut afficher (`#00E6D7`), pour se rapprocher du cyan de Flexoki. C’est le plus profond qui garde 7:1 et Lc 75.
+
 La coloration syntaxique suit une autre règle depuis le 19 décembre 2026 au soir. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, et le vert tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
 
 Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage : `nk-flexoki-cyan-l42` est le cyan de Flexoki à la clarté 0,42. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
@@ -222,7 +224,7 @@ Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plu
 |---|---|---|---|
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
 | texte atténué | 600 / 500 | gris, `#585753` | gris, `#B7B5B0` |
-| lien interne | cyan 600 / 400 | `#005A54` | `#80EADF` |
+| lien interne | cyan 600 / 400 | `#005A54` | `#00E6D7` |
 | lien externe | bleu 600 / 400 | `#084C92` | `#B1D9FF` |
 | lien visité | violet 600 / 400 | `#553692` | `#D4CDFF` |
 | fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
