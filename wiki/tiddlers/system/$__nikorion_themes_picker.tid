@@ -18,7 +18,7 @@ Choosing a theme deletes $:/palette, so the theme opens on its default palette. 
 <fieldset class="nk-themes-picker">
 <legend><<dev-lingo "Themes/Palette">></legend>
 <%if [function[nk-themes.palettes],<_current>count[]compare:number:gt[0]] %>
-<$list filter="[function[nk-themes.palettes],<_current>] [function[nk-themes.compare-palettes],<_current>]" variable="palette">
+<$list filter="[function[nk-themes.palettes],<_current>] [function[nk-themes.compare-palettes]]" variable="palette">
 <$radio tiddler="$:/palette" value=<<palette>>><<nk-themes-scheme-icon palette=<<palette>> >><$text text={{{ [function[nk-themes.palette-name],<palette>] }}}/></$radio>
 </$list>
 <%else%>

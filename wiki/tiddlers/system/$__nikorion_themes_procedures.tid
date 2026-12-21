@@ -29,9 +29,9 @@ for Folio, Kern Auto for Kern) then applies, else the core one (Vanilla).
 
 \function nk-themes.own-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/nikorion/]!is[draft]] :sort[get[name]else{!!title}]
 
-<!-- Core palettes offered with a theme for comparison: the original Flexoki palettes of TiddlyWiki,
-with Vanilla and with Folio (whose default Flexoki-APCA palettes are Flexoki reworked for contrast). -->
-\function nk-themes.compare-palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/Flexoki]sort[]] :filter[[$:/themes/tiddlywiki/vanilla $:/themes/nikorion/folio]enlist-input[]match<theme>]
+<!-- Core palettes offered with every theme for comparison: the original Flexoki palettes of
+TiddlyWiki (the Flexoki-APCA palettes are Flexoki reworked for contrast). -->
+\function nk-themes.compare-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/Flexoki]sort[]]
 
 <!-- Splits a palette name at each capital: FlexokiLight → Flexoki Light -->
 \define nk-themes.camel-split() (?=[A-Z])
