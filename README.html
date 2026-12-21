@@ -16,7 +16,7 @@
 /* ---------- Jetons de design ----------
    Seuils des thèmes de l'utilisateur (2026-12-19, guide documentation-numerique, mode sombre) :
    7:1 pour tout texte, et en APCA (Lc, valeur absolue) sur chaque fond où la couleur se pose :
-   texte courant Lc 88 (niveau Silver d'APCA à 17 px en graisse 400 : Lc 83,5 ;
+   texte courant Lc 88 (au-dessus de la table d'APCA à 16 px en Noto Sans, graisse 400 ;
    texte aligné sur le thème TiddlyWiki Flexoki-APCA le 2026-12-19) ; titres, liens, survol, code, accents Lc 75 ;
    atténué Lc 60 (mesuré : 68) ; commentaires de code Lc 60 ; bordures Lc 15, bordure des
    boutons 3:1 (WCAG 1.4.11). Teintes et chroma d'origine gardés, seule la clarté OKLCH monte. */
@@ -47,7 +47,7 @@
   --code-inline-fond: #252840;
   --code-inline: #ffc794;
 
-  --police: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Inter", "Noto Sans", Roboto, Ubuntu, sans-serif;
+  --police: "Noto Sans", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Source Sans 3", "DejaVu Sans", system-ui, -apple-system, Roboto, Ubuntu, sans-serif;
   /* Palatino for every heading (2026-12-09, same stack as the TiddlyWiki theme Flexoki-APCA): Palatino Linotype (Windows),
      Palatino (macOS), then free clones of it found on Linux: Domitian, TeX Gyre Pagella, P052, URW Palladio L. */
   --police-titre: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
@@ -88,8 +88,9 @@
     background: var(--fond);
     color: var(--texte);
     font-family: var(--police);
-    font-size: 1.0625rem; /* 17 px à toute largeur, mobile compris, comme le thème TiddlyWiki Flexoki-APCA (2026-12-19 ; 19 px du 2026-10-21) */
-    line-height: 1.588; /* 27 px, comme le thème */
+    font-size: 1rem; /* 16 px à toute largeur, mobile compris, en Noto Sans comme les thèmes TiddlyWiki (2026-12-21 ; 17 px avant) */
+    font-size-adjust: 0.536; /* hauteur des minuscules de Noto Sans : une police de repli parait aussi grande */
+    line-height: 1.6875; /* 27 px, comme les thèmes */
     font-kerning: normal;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
@@ -138,6 +139,7 @@
   .aurore span:nth-child(3) { inset: 2rem auto auto 45%; inline-size: 24rem; block-size: 12rem; background-color: rgb(255 159 207 / 0.07); }
   .entete h1 {
     font-family: var(--police-titre);
+    font-size-adjust: none;
     font-size: 2.35rem; /* 37,6 px, comme le titre d'un tiddler du thème TiddlyWiki */
     font-weight: 400;
     line-height: 1.2;
@@ -434,9 +436,9 @@
   /* Graisse 400 comme le thème TiddlyWiki (2026-12-19 ; 350 avant) */
   .prose { font-weight: 400; text-wrap: pretty; hanging-punctuation: first; }
   .prose > * + * { margin-block-start: 1.15em; }
-  /* Espacement entre deux paragraphes >= 1,5 x l'interligne (1,588 -> 2,4em), WCAG AAA 1.4.8 : ne
+  /* Espacement entre deux paragraphes >= 1,5 x l'interligne (1,6875 -> 2,55em), WCAG AAA 1.4.8 : ne
      concerne que des paragraphes consécutifs (pas ceux voisins d'une liste, d'un tableau, etc.). */
-  .prose p + p { margin-block-start: 2.4em; }
+  .prose p + p { margin-block-start: 2.55em; }
   /* Paragraphe réduit à un texte en gras (« **Discord** » suivi d'une liste) : c'est un intertitre.
      Même espace qu'un titre de niveau 5 au-dessus, collé à son contenu en dessous — quel que soit
      l'élément qui le précède. */
@@ -447,6 +449,7 @@
   .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
     position: relative;
     font-family: var(--police-titre);
+    font-size-adjust: none;
     color: var(--texte-fort);
     line-height: 1.25;
     letter-spacing: -0.005em;
@@ -475,7 +478,7 @@
   .prose h2 { color: var(--violet); }
   .prose h3 { font-size: 1.5em; font-weight: 400; margin-block-start: 2.2rem; color: var(--cyan); }
   .prose h4 { font-size: 1.22em; font-weight: 400; margin-block-start: 1.8rem; }
-  .prose :is(h5, h6) { font-family: var(--police); font-size: 1.02em; font-weight: 600; margin-block-start: 1.6rem; color: var(--texte); }
+  .prose :is(h5, h6) { font-family: var(--police); font-size-adjust: inherit; font-size: 1.02em; font-weight: 600; margin-block-start: 1.6rem; color: var(--texte); }
   .prose h6 { font-size: 0.95em; }
   .prose :is(h2, h3, h4, h5, h6) + * { margin-block-start: 0.75em; }
 
@@ -692,6 +695,9 @@
   .gloss-bulle[data-cote="bas"] { transform-origin: top left; }
   .gloss-bulle[data-cote="haut"] { transform-origin: bottom left; }
   @media (prefers-reduced-motion: reduce) { .gloss-bulle { transition: none; } }
+  /* Cible d'au moins 24 px de haut (WCAG 2.5.8) : en tableau, les lignes en Noto Sans 16 px sont
+     espacées de 23 px ; le lien en bloc en ligne écarte la sienne, deux cibles ne se chevauchent pas. */
+  a[id^="glossaire-ref-"] { display: inline-block; min-block-size: 1.5rem; }
   :is(.glossaire, .prose dl) dt { margin-block-start: 1.1em; font-weight: 650; color: var(--texte-fort); }
   :is(.glossaire, .prose dl) dt:first-child { margin-block-start: 0; }
   :is(.glossaire, .prose dl) dd { margin-inline-start: 0; margin-block-start: 0.2em; }
