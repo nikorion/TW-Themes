@@ -6,3 +6,9 @@ Group/Light: Claires
 Group/Dark: Sombres
 Group/ThisWiki: Ce wiki
 Empty: Aucune palette ne vient d’un thème, d’un plugin ou de ce wiki.
+Role/Title: Titres des tiddlers
+Role/Link: Liens
+Role/Code: Code dans le texte
+Role/Site: Titre du wiki
+Role/Accent: Accent
+Role/External: Liens externes
