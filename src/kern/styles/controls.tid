@@ -934,13 +934,13 @@ html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button):hover svg {
    primary behind it in Vanilla, too garish (request of the user, 2026-12-19). The neutral surface of
    the tabs and of hovered items, close to the normal background, and a bar of 3px in the primary at
    its start, like the selected tab: the surface alone is too faint to say which item is chosen. */
-html :is(.tc-list-item-selected a.tc-tiddlylink, a.tc-list-item-selected, .tc-list-item-selected > a, .tc-list-item-selected > button, a.tc-tag-button-selected) {
+html :is(.tc-list-item-selected a.tc-tiddlylink, a.tc-list-item-selected, .tc-list-item-selected > a, .tc-list-item-selected > button, .tc-tag-button-selected) {
 	background-color: var(--tpc-tab-background);
 	color: var(--tpc-foreground);
 	box-shadow: inset 3px 0 0 var(--tpc-primary);
 }
 @media (forced-colors: active) {
-	html :is(.tc-list-item-selected a.tc-tiddlylink, a.tc-list-item-selected, .tc-list-item-selected > a, .tc-list-item-selected > button, a.tc-tag-button-selected) {
+	html :is(.tc-list-item-selected a.tc-tiddlylink, a.tc-list-item-selected, .tc-list-item-selected > a, .tc-list-item-selected > button, .tc-tag-button-selected) {
 		outline: 2px solid Highlight;
 		outline-offset: -2px;
 	}
