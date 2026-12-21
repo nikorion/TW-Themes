@@ -286,7 +286,7 @@ tiddler-info-tab-background: <<colour nk-inset>>
 tiddler-link-background: <<colour background>>
 tiddler-link-foreground: <<colour primary>>
 tiddler-subtitle-foreground: <<colour nk-tx-2>>
-tiddler-title-foreground: <<colour nk-tx>>
+tiddler-title-foreground: <<colour nk-site-title>>
 toolbar-new-button: 
 toolbar-options-button: 
 toolbar-save-button: 

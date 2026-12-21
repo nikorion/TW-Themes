@@ -967,7 +967,7 @@
 .pastille-b1d9ff{background-color:#b1d9ff}
 .pastille-553692{background-color:#553692}
 .pastille-d4cdff{background-color:#d4cdff}
-.pastille-ff8cc4{background-color:#ff8cc4}
+.pastille-e572ac{background-color:#e572ac}
 </style>
 </head>
 <body>
@@ -1461,7 +1461,8 @@
 <p>Les palettes sont produites par le script <code>scripts/flexoki-palettes.mjs</code> (commande <code>pnpm flexoki</code>). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG&nbsp;: 7:1 pour le texte, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle&nbsp;:</p>
 <ul>
 <li>Lc&nbsp;90 pour le texte courant en mode clair, Lc&nbsp;85 en mode sombre ;</li>
-<li>Lc&nbsp;75 au moins pour les liens, les titres et le code, dans les 2 modes ;</li>
+<li>Lc&nbsp;75 au moins pour les liens et le code, dans les 2 modes ;</li>
+<li>Lc&nbsp;45 et 4,5:1 pour le titre du wiki et les titres de tiddlers, du grand texte&nbsp;;</li>
 <li>Lc&nbsp;60 pour le reste du texte de contenu ;</li>
 <li>Lc&nbsp;45 pour le texte très atténué et les icônes ;</li>
 <li>Lc 15 pour les bordures, en mode clair seulement&nbsp;: en sombre, les lignes d’interface restent discrètes (environ 1,6:1), comme en clair.</li>
@@ -1554,16 +1555,16 @@
 <td data-cell="6-3">rouge 200</td>
 </tr>
 <tr>
-<td data-cell="7-0">titre du wiki</td>
+<td data-cell="7-0">titre du wiki et titres de tiddlers</td>
 <td data-cell="7-1">magenta 600 / 400</td>
-<td data-cell="7-2">magenta 600</td>
-<td data-cell="7-3"><span class="couleur"><span class="pastille pastille-ff8cc4" aria-hidden="true"></span><code>#FF8CC4</code></span></td>
+<td data-cell="7-2">magenta 600, <span class="couleur"><span class="pastille pastille-a02f6f" aria-hidden="true"></span><code>#A02F6F</code></span></td>
+<td data-cell="7-3"><span class="couleur"><span class="pastille pastille-e572ac" aria-hidden="true"></span><code>#E572AC</code></span></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (<span class="couleur"><span class="pastille pastille-fffcf0" aria-hidden="true"></span><code>#FFFCF0</code></span>) sur une page un peu plus grise (base 50, <span class="couleur"><span class="pastille pastille-f2f0e5" aria-hidden="true"></span><code>#F2F0E5</code></span>). En mode sombre, ils sont un peu plus clairs (base 950, <span class="couleur"><span class="pastille pastille-1c1b1a" aria-hidden="true"></span><code>#1C1B1A</code></span>) que la page (noir, <span class="couleur"><span class="pastille pastille-100f0f" aria-hidden="true"></span><code>#100F0F</code></span>), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre&nbsp;: <a href="code-et-titres.html">Le code en ligne et les titres</a>. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
-<p>Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.</p>
+<p>Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (<span class="couleur"><span class="pastille pastille-ce5d97" aria-hidden="true"></span><code>#CE5D97</code></span>) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45. Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.</p>
 <h2 id="sources-consultées">Sources consultées<a class="ancre" href="#sources-consultées"><span class="visuellement-cache">Lien vers la section « Sources consultées »</span><span aria-hidden="true">#</span></a></h2>
 <ul class="sources">
 <li><a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener">Flexoki, page de Steph <span class="mot-fin">Ango</span></a></li>

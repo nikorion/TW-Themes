@@ -46,7 +46,7 @@ const FAMILIES = {
 		description: "Flexoki-APCA Light or Flexoki-APCA Dark, following the setting of the system",
 		// APCA bronze levels by role: body text 90 preferred and 75 minimum, other content text 60,
 		// very muted text and icons 45, borders 15. Body text, links, titles and code >= 75 in both
-		// modes (rule of the user, links never underlined); body text 90 in light mode, 85 in dark mode
+		// modes (rule of the user, links never underlined; site and tiddler titles 45, large text, 2026-12-21); body text 90 in light mode, 85 in dark mode
 		// (silver level for 17px text at weight 400, 2026-12-11).
 		apca: {
 			"foreground|background": [90, 85],
@@ -56,12 +56,12 @@ const FAMILIES = {
 			"foreground|notification-background": 60, "foreground|footnote-target-background": 60, "foreground|alert-background": 60,
 			"muted-foreground|background": 60, "muted-foreground|page-background": 45,
 			"very-muted-foreground|background": 45, "static-alert-foreground|background": 45, "sidebar-muted-foreground|page-background": 45,
-			"tiddler-title-foreground|background": 75, "tiddler-subtitle-foreground|background": 60,
+			"tiddler-title-foreground|background": 45, "tiddler-subtitle-foreground|background": 60,
 			"tiddler-link-foreground|background": 75, "external-link-foreground|background": 75, "external-link-foreground-visited|background": 75,
 			"tiddler-controls-foreground|background": 45, "tiddler-controls-foreground-hover|background": 75,
 			"sidebar-foreground|page-background": 45, "sidebar-tiddler-link-foreground|page-background": 45,
 			"sidebar-tiddler-link-foreground-hover|page-background": 60, "sidebar-controls-foreground|page-background": 45,
-			"site-title-foreground|page-background": 60,
+			"site-title-foreground|page-background": 45,
 			"tab-foreground|tab-background": 45, "tab-foreground-selected|tab-background-selected": 60, "sidebar-tab-foreground|sidebar-tab-background": 45,
 			"code-foreground|code-background": 75,
 			"message-foreground|message-background": 60, "alert-highlight|alert-background": 60, "alert-muted-foreground|alert-background": 45,
@@ -170,7 +170,7 @@ const pairs = [
 	["muted-foreground", "background", 7, 0],
 	["muted-foreground", "page-background", 7, 0],
 	["very-muted-foreground", "background", 4.5, 0],
-	["tiddler-title-foreground", "background", 7, 0],
+	["tiddler-title-foreground", "background", 4.5, 0], // large text (WCAG 1.4.6)
 	["tiddler-subtitle-foreground", "background", 7, 0],
 	["tiddler-link-foreground", "background", 7, 74],
 	["external-link-foreground", "background", 7, 74],

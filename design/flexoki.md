@@ -189,7 +189,8 @@ Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026
 Les palettes sont produites par le script `scripts/flexoki-palettes.mjs` (commande `pnpm flexoki`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
 
 - Lc 90 pour le texte courant en mode clair, Lc 85 en mode sombre ;
-- Lc 75 au moins pour les liens, les titres et le code, dans les 2 modes ;
+- Lc 75 au moins pour les liens et le code, dans les 2 modes ;
+- Lc 45 et 4,5:1 pour le titre du wiki et les titres de tiddlers, du grand texte ;
 - Lc 60 pour le reste du texte de contenu ;
 - Lc 45 pour le texte très atténué et les icônes ;
 - Lc 15 pour les bordures, en mode clair seulement : en sombre, les lignes d’interface restent discrètes (environ 1,6:1), comme en clair.
@@ -226,11 +227,11 @@ Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plu
 | lien visité | violet 600 / 400 | `#553692` | `#D4CDFF` |
 | fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
-| titre du wiki | magenta 600 / 400 | magenta 600 | `#FF8CC4` |
+| titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E572AC` |
 
 Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
 
-Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.
+Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (`#CE5D97`) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45. Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.
 
 ## Sources consultées
 

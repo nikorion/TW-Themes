@@ -53,7 +53,7 @@ nk-flexoki-purple-300: #A699D0
 nk-flexoki-purple-l87: #D4CDFF
 nk-flexoki-purple-l85c: #CDC5FF
 nk-flexoki-magenta-300: #E47DA8
-nk-flexoki-magenta-l78: #FF8CC4
+nk-flexoki-magenta-l70: #E572AC
 nk-flexoki-magenta-l86c: #FFB7D8
 
 nk-bg: <<colour nk-flexoki-base-950>>
@@ -90,7 +90,7 @@ nk-icon: <<colour nk-flexoki-base-400>>
 nk-link: <<colour nk-flexoki-cyan-l87>>
 nk-link-ext: <<colour nk-flexoki-blue-l87>>
 nk-link-visited: <<colour nk-flexoki-purple-l87>>
-nk-site-title: <<colour nk-flexoki-magenta-l78>>
+nk-site-title: <<colour nk-flexoki-magenta-l70>>
 nk-hl-comment: <<colour nk-flexoki-base-300>>
 nk-hl-punct: <<colour nk-flexoki-base-200>>
 nk-hl-keyword: <<colour nk-flexoki-green-l83c>>
@@ -291,7 +291,7 @@ tiddler-info-tab-background: <<colour nk-inset>>
 tiddler-link-background: <<colour background>>
 tiddler-link-foreground: <<colour primary>>
 tiddler-subtitle-foreground: <<colour nk-tx-2>>
-tiddler-title-foreground: <<colour nk-tx>>
+tiddler-title-foreground: <<colour nk-site-title>>
 toolbar-new-button: 
 toolbar-options-button: 
 toolbar-save-button: 

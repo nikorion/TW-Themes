@@ -270,7 +270,9 @@ const ROLES = [
 	// the other text of the page
 	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
-	["site-title", "magenta", "600", "400", [["bg-2", 4.5, 60]]], // plain site title: no clipped text, other palettes
+	// Plain site title and tiddler titles (choice of the user, 2026-12-21): the magenta of Flexoki, 600 as it
+	// is in light mode; in dark mode its 400 (#CE5D97, Lc 35) lightened just to Lc 45. Large text only.
+	["site-title", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
 	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
 	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in
 	// light mode and 400 in dark mode; kinds it does not list follow the VS Code theme of the author
@@ -473,7 +475,7 @@ const KEYS = {
 	"tiddler-editor-fields-even": "inset", "tiddler-editor-fields-odd": "bg",
 	"tiddler-info-background": "inset", "tiddler-info-border": "ui", "tiddler-info-tab-background": "inset",
 	"tiddler-link-background": "=background", "tiddler-link-foreground": "=primary",
-	"tiddler-subtitle-foreground": "tx-2", "tiddler-title-foreground": "tx", // the colour of the text (choice of the user, 2026-12-12)
+	"tiddler-subtitle-foreground": "tx-2", "tiddler-title-foreground": "site-title",
 	"toolbar-new-button": "", "toolbar-options-button": "", "toolbar-save-button": "", "toolbar-info-button": "", "toolbar-edit-button": "",
 	"toolbar-close-button": "", "toolbar-delete-button": "", "toolbar-cancel-button": "", "toolbar-done-button": "",
 	"untagged-background": "icon", "very-muted-foreground": "tx-3",
