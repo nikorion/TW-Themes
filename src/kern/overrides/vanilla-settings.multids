@@ -1,7 +1,7 @@
 title: $:/themes/tiddlywiki/vanilla/
 type: text/vnd.tiddlywiki
 
-metrics/bodyfontsize: 17px
+metrics/bodyfontsize: 16px
 metrics/bodylineheight: 27px
 metrics/fontsize: 16px
 metrics/lineheight: 24px

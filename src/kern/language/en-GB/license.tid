@@ -17,3 +17,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 * `$:/themes/nikorion/kern/styles/highlight` is the //Obsidian// theme of [[highlight.js|https://highlightjs.org/]] ported by Alexander Marenin (BSD 3-Clause), with one personal addition (punctuation colour).
 * The files of `overrides/` are modified copies of tiddlers of [[Kookma|https://github.com/kookma]] plugins (Refnotes, Shiraz Formatter; MIT).
+* The text uses the font Noto Sans (Latin subset), shipped with the theme: Copyright (©) 2022 The Noto Project Authors, under the SIL Open Font License 1.1 ([[full text|$:/themes/nikorion/kern/fonts/NotoSans-OFL.txt]]).
+* The headings use the font Domitian, a free clone of Palatino, shipped with the theme: Copyright (©) 2014, 2015 (URW)++ Design & Development, Copyright (©) 2019–2020 Daniel Benjamin Miller, under the SIL Open Font License 1.1 ([[full text|$:/themes/nikorion/kern/fonts/Domitian-OFL.txt]]).

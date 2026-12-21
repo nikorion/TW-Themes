@@ -1,6 +1,6 @@
 created: 20261209160000000
 creator: nikorion
-modified: 20261220180000000
+modified: 20261221230000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/codemirror
@@ -404,7 +404,7 @@ html .cm-editor.cm-tw-prose .cm-line {
 	font-size: var(--tp-body-font-size, 1rem);
 }
 html .cm-editor.cm-tw-prose .cm-tw-code {
-	font-size-adjust: 0.5;
+	font-size-adjust: 0.536;
 }
 html .cm-editor.cm-tw-prose .tok-strong:not(.tok-heading) {
 	font-weight: 700;

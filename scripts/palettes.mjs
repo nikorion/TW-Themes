@@ -33,8 +33,8 @@ const PREFIX = "$:/palettes/nikorion/";
 // APCA bronze levels by role, common to every family (rule of the user, 2026-12-21): body text 90
 // preferred and 75 minimum, other content text 60, very muted text and icons 45, borders 15. Body
 // text, links, titles and code >= 75 in both modes (links never underlined; site and tiddler titles
-// 45, large text); body text 85 at least in both modes (user, 2026-12-21; 90 in light mode before; silver level for 17px text at
-// weight 400, 2026-12-11).
+// 45, large text); body text 85 at least in both modes (user, 2026-12-21; 90 in light mode before; text in Noto Sans 16px at
+// weight 400, 2026-12-21).
 const APCA = {
 	"foreground|background": 85,
 	"foreground|page-background": 75, "foreground|pre-background": 75, "foreground|tiddler-editor-background": 75,
