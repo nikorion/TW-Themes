@@ -1,0 +1,4 @@
+title: $:/plugins/nikorion/palettes/language/fr-FR/history
+type: text/vnd.tiddlywiki
+
+* ''0.1.0'' (2026-12-21) -- Bonjour ! Les palettes de Folio (Flexoki-APCA Light, Dark et Auto) et de Kern (Kern Light, Dark et Auto) quittent leurs thèmes pour ce plugin, et sont ainsi présentes quel que soit le thème actif. Nouveaux titres : `$:/palettes/nikorion/…`. Les réglages de Kern Auto passent de l’onglet Kern à l’onglet nikorion Palettes.

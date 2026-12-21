@@ -56,7 +56,8 @@ function keys(text) {
 	return new Set(lines.slice(lines.indexOf("") + 1).map((l) => l.split(":")[0].trim()).filter(Boolean));
 }
 
-const themes = readdirSync("src").filter((d) => existsSync(join("src", d, "plugin.info")));
+// The themes (plugin-type "theme"): the nikorion Palettes plugin of src/palettes/ is not one
+const themes = readdirSync("src").filter((d) => existsSync(join("src", d, "plugin.info")) && JSON.parse(readFileSync(join("src", d, "plugin.info"), "utf8"))["plugin-type"] === "theme");
 const reference = files(join("src", REFERENCE)).filter((f) => ![...OWN_VALUES, ...REFERENCE_OWN].some((re) => re.test(f)));
 let problems = 0;
 

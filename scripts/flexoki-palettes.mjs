@@ -1,7 +1,7 @@
-// Flexoki-APCA Light and Flexoki-APCA Dark, the palettes of the Folio theme: after Flexoki
+// Flexoki-APCA Light and Flexoki-APCA Dark, palettes of the nikorion Palettes plugin (default of the Folio theme): after Flexoki
 // (Steph Ango, MIT licence), contrast raised to WCAG AAA and APCA.
 //
-//   node scripts/flexoki-palettes.mjs     write src/folio/palettes/flexoki-apca-light.tid and -dark.tid
+//   node scripts/flexoki-palettes.mjs     write src/palettes/palettes/flexoki-apca-light.tid and -dark.tid
 //                                         (then node scripts/palettes.mjs writes flexoki-apca-auto.tid)
 //
 // Three layers, each one referring to the previous one with <<colour …>>:
@@ -24,8 +24,8 @@ import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dir = join(root, "src", "folio", "palettes");
-const prefix = "$:/themes/nikorion/folio/palettes/";
+const dir = join(root, "src", "palettes", "palettes");
+const prefix = "$:/palettes/nikorion/";
 
 // Opacity of the tiddlers, read in src/folio/styles/tiddlers.tid so that it stays the only
 // place of it: if their background is a color-mix of tiddler-background with transparent, text on
@@ -680,5 +680,5 @@ function build(mode) {
 
 for (const mode of ["light", "dark"]) {
 	writeFileSync(join(dir, `flexoki-apca-${mode}.tid`), build(mode), "utf8");
-	console.log(`Wrote src/folio/palettes/flexoki-apca-${mode}.tid`);
+	console.log(`Wrote src/palettes/palettes/flexoki-apca-${mode}.tid`);
 }

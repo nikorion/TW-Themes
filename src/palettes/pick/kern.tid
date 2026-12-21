@@ -1,0 +1,6 @@
+title: $:/plugins/nikorion/palettes/pick/kern
+type: text/vnd.tiddlywiki
+
+\parameters (key)
+\whitespace trim
+<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then{$:/config/nikorion/palettes/kern-dark}else{$:/config/nikorion/palettes/kern-light}] :filter[get[type]match[application/x-tiddler-dictionary]] -[[$:/palettes/nikorion/kern-auto]] ~[[$:/palettes/nikorion/kern-light]] }}} index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>/></$transclude>

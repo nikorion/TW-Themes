@@ -1,5 +1,6 @@
 title: $:/themes/nikorion/kern/language/fr-FR/
 type: text/vnd.tiddlywiki
 
-Configs/Caption: Folio
+Configs/Caption: Kern
 Subtitle/Modified: modifié le
+Configs/None: Ce thème n’a pas de réglage propre. Les réglages de ses palettes sont dans l’onglet //nikorion Palettes//.

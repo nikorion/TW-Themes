@@ -934,7 +934,7 @@
 <h1>TW-Themes</h1>
 <div class="chapo">
 <p>TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in <code>src/&lt;theme&gt;/</code>. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Specimen page, and edit the theme from the browser.</p>
-<p>The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme.</p>
+<p>The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (<code>src/palettes/</code>), so that every palette is there whatever the active theme.</p>
 <p>The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/status-experimental-orange" alt="Status" loading="lazy" decoding="async">
@@ -945,7 +945,7 @@
 <div class="grille corps">
 <nav class="sommaire" aria-labelledby="en-sommaire-titre">
 <h2 id="en-sommaire-titre">Contents</h2>
-<ol><li><a href="#en-work-on-the-themes">Work on the themes</a></li><li><a href="#en-the-dev-wiki">The dev wiki</a></li><li><a href="#en-edits-written-back-into-the-sources">Edits written back into the sources</a></li><li><a href="#en-add-a-theme">Add a theme</a></li><li><a href="#en-the-demo">The demo</a></li><li><a href="#en-rules-shared-by-the-themes">Rules shared by the themes</a></li><li><a href="#en-folio">Folio</a></li><li><a href="#en-kern">Kern</a></li><li><a href="#en-install-a-theme">Install a theme</a></li><li><a href="#en-files">Files</a></li><li><a href="#en-glossary">Glossary</a></li><li><a href="#en-licence">Licence</a></li></ol>
+<ol><li><a href="#en-work-on-the-themes">Work on the themes</a></li><li><a href="#en-the-dev-wiki">The dev wiki</a></li><li><a href="#en-edits-written-back-into-the-sources">Edits written back into the sources</a></li><li><a href="#en-add-a-theme">Add a theme</a></li><li><a href="#en-add-a-palette">Add a palette</a></li><li><a href="#en-the-demo">The demo</a></li><li><a href="#en-rules-shared-by-the-themes">Rules shared by the themes</a></li><li><a href="#en-folio">Folio</a></li><li><a href="#en-kern">Kern</a></li><li><a href="#en-install-a-theme">Install a theme</a></li><li><a href="#en-files">Files</a></li><li><a href="#en-glossary">Glossary</a></li><li><a href="#en-licence">Licence</a></li></ol>
 </nav>
 <main id="en-contenu" tabindex="-1" aria-label="English">
 <article class="prose">
@@ -954,7 +954,7 @@
 <div class="code-tete"><span class="code-gauche" id="en-code-1-l"><span class="code-langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"></path></svg>Bash</span></span><button type="button" class="copier" id="en-code-1-b" data-copier="" hidden aria-labelledby="en-code-1-b code-1-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copier-texte">Copy</span></button></div>
 <pre tabindex="0"><code class="hljs language-bash"><span class="hljs-commande">pnpm</span> install
 <span class="hljs-commande">pnpm</span> dev      <span class="hljs-comment"># dev wiki with hot reload; the URL (random free port) is printed on start</span>
-<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Theme&gt;-Plugin.json for each theme, and the demo in docs/</span>
+<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Theme&gt;-Plugin.json for each theme, TW-Palettes-Plugin.json, and the demo in docs/</span>
 <span class="hljs-commande">pnpm</span> flexoki  <span class="hljs-comment"># regenerate the Flexoki-APCA palettes of Folio</span>
 <span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># regenerate the Auto palette of each theme, check the keys and the contrasts</span>
 <span class="hljs-commande">pnpm</span> backdrop <span class="hljs-comment"># regenerate the page backdrop of Folio</span>
@@ -985,35 +985,39 @@
 <li>Create <code>src/&lt;theme&gt;/plugin.info</code> with the title <code>$:/themes/nikorion/&lt;theme&gt;</code> and <code>"plugin-type": "theme"</code>.</li>
 <li>Link <code>src/&lt;theme&gt;</code> as <code>nikorion/&lt;theme&gt;</code> in the folder named by <code>TIDDLYWIKI_PLUGIN_PATH</code>, so TiddlyWiki finds the plugin.</li>
 <li>Add <code>"nikorion/&lt;theme&gt;"</code> to the <code>plugins</code> of <code>wiki/tiddlywiki.info</code>.</li>
-<li>Title its palettes <code>$:/themes/nikorion/&lt;theme&gt;/palettes/&lt;variant&gt;</code> and tag them <code>$:/tags/Palette</code>, so the Dashboard lists them.</li>
-<li>Give each palette a <code>color-scheme</code> field: <code>light</code>, <code>dark</code>, or <code>light dark</code> for a palette that follows the system.</li>
+<li>Name its default palette in <code>palettes/select.tid</code>, a <code>$:/palette</code> tiddler whose text is the title of that palette, and list <code>$:/plugins/nikorion/palettes</code> next to Vanilla in the <code>dependents</code> of its <code>plugin.info</code> when that palette comes from nikorion Palettes.</li>
 </ol>
 <p>The build then makes <code>dist/TW-&lt;Theme&gt;-Plugin.json</code> and adds the theme to the demo.</p>
+<h2 id="en-add-a-palette">Add a palette<a class="ancre" href="#en-add-a-palette"><span class="visuellement-cache">Link to section « Add a palette »</span><span aria-hidden="true">#</span></a></h2>
+<ol>
+<li>Create its file in <code>src/palettes/palettes/</code>, with the title <code>$:/palettes/nikorion/&lt;name&gt;</code>, the tag <code>$:/tags/Palette</code>, a value for every key of the Vanilla palette, and a <code>color-scheme</code> field: <code>light</code>, <code>dark</code>, or <code>light dark</code> for a palette that follows the system. Do it with the dev server stopped: a palette created in the browser is written back into the active theme, not into the plugin.</li>
+<li>Add it to a family of <code>FAMILIES</code> in <code>scripts/palettes.mjs</code>, then run <code>pnpm palettes</code>, which writes the Auto palette of the family and checks the contrast.</li>
+</ol>
 <h2 id="en-the-demo">The demo<a class="ancre" href="#en-the-demo"><span class="visuellement-cache">Link to section « The demo »</span><span aria-hidden="true">#</span></a></h2>
 <p><code>pnpm build</code> writes a read-only demo into <code>docs/</code>: the dev wiki without the editing tools, opening on the Dashboard and the Specimen page with Folio. The files of <code>demo/</code> set the theme and the opening page and hide the buttons that create or change tiddlers.</p>
 <h2 id="en-rules-shared-by-the-themes">Rules shared by the themes<a class="ancre" href="#en-rules-shared-by-the-themes"><span class="visuellement-cache">Link to section « Rules shared by the themes »</span><span aria-hidden="true">#</span></a></h2>
 <ul>
-<li><strong>Any palette works.</strong> The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (<code>var(--tpc-&lt;key&gt;)</code>), and hard-code no colour. An extra key (<code>nk-…</code>) names a role, with the same name in every theme and palette of the repository (<code>nk-hl-keyword</code>, <code>nk-tiddler-shade</code>), and always falls back to a Vanilla key, so a theme still renders with a palette it does not know.</li>
-<li><strong>Vanilla stays loaded</strong> as a dependency, and nothing of it is copied. <code>plugin-priority</code> 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla, never another nikorion theme.</li>
+<li><strong>Any palette works.</strong> The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (<code>var(--tpc-&lt;key&gt;)</code>), and hard-code no colour. An extra key (<code>nk-…</code>) names a role, with the same name in every theme and palette of the repository (<code>nk-hl-keyword</code>, <code>nk-tiddler-shade</code>), and always falls back to a Vanilla key, so a theme still renders with a palette it does not know. The palettes are in the nikorion Palettes plugin, not in a theme: each one is there whatever the active theme, and the dev wiki offers all of them with every theme.</li>
+<li><strong>Vanilla stays loaded</strong> as a dependency, and nothing of it is copied. <code>plugin-priority</code> 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla and nikorion Palettes, which holds its default palette, never another nikorion theme.</li>
 <li><strong>Contrast is measured, not guessed.</strong> <code>pnpm palettes</code> checks every palette of the repository: 7:1 for text (<span class="gloss-mot"><a class="gloss" href="#en-glossaire-wcag" id="en-glossaire-ref-wcag" aria-describedby="en-glossaire-bulle-wcag">WCAG<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-wcag" aria-hidden="true">Web Content Accessibility Guidelines, the accessibility rules of the web.</span></span> 1.4.6, level <span class="gloss-mot"><a class="gloss" href="#en-glossaire-aaa" id="en-glossaire-ref-aaa" aria-describedby="en-glossaire-bulle-aaa">AAA<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-aaa" aria-hidden="true">The highest of the 3 levels of WCAG (A, AA, AAA).</span></span>), <span class="gloss-mot"><a class="gloss" href="#en-glossaire-apca" id="en-glossaire-ref-apca" aria-describedby="en-glossaire-bulle-apca">APCA<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-apca" aria-hidden="true">Accessible Perceptual Contrast Algorithm, a contrast measure planned for future WCAG versions. It gives a level in Lc; a higher level means easier reading.</span></span> levels per role for the Flexoki-APCA palettes, 3:1 for field borders and the focus outline (WCAG 1.4.11).</li>
 <li><strong>Links carry an icon.</strong> Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).</li>
 <li><strong>A common base, copied in every theme</strong>, for an interface that is accessible, readable, easy to use and elegant: typography, link icons, keyboard focus of fields, controls, tables, notices, editor, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them, and <code>pnpm socle</code> reports a copy that differs or is missing. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty <code>list-after</code> field so that they come after the common base and win over it. The look of Folio (page backdrop, effects, paper of the tiddlers, site title in Rochester) is its own, outside the common base.</li>
 <li><strong>Copies of core tiddlers</strong> (palette chooser, date under the title, tag list) sit in <code>overrides/</code>. Compare them with the core at each TiddlyWiki upgrade.</li>
 </ul>
 <h2 id="en-folio">Folio<a class="ancre" href="#en-folio"><span class="visuellement-cache">Link to section « Folio »</span><span aria-hidden="true">#</span></a></h2>
-<p>Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21. Its own palettes take the colours of <a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flexoki</span></a> reworked for contrast: <em>Flexoki-APCA Light</em>, <em>Flexoki-APCA Dark</em>, and <em>Flexoki-APCA Auto</em>, which follows the light or dark setting of the system. Any other palette works too.</p>
-<p><strong>Palettes.</strong> The light and dark palettes are generated by <code>scripts/flexoki-palettes.mjs</code>: never edit them by hand, change the script, then run <code>pnpm flexoki</code> and <code>pnpm palettes</code>. They have 3 layers, like the Flexoki palettes of the core: base colours, roles (text, muted text, link…), then the Vanilla keys. For each text role, the script moves from the Flexoki step towards more contrast until the role reaches 7:1 and its APCA level: Lc 90 for body text in light mode and Lc 85 in dark mode, Lc 75 for links, headings and code, Lc 60 for secondary text, Lc 45 for very muted text and icons. Links keep one fixed lightness per mode, so all accents look alike in weight.</p>
+<p>Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21. Its default palette is <em>Flexoki-APCA Auto</em>, of the nikorion Palettes plugin, which follows the light or dark setting of the system with <em>Flexoki-APCA Light</em> and <em>Flexoki-APCA Dark</em>: the colours of <a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flexoki</span></a> reworked for contrast. Any other palette works too.</p>
+<p><strong>Flexoki-APCA palettes.</strong> The light and dark palettes are generated by <code>scripts/flexoki-palettes.mjs</code> into <code>src/palettes/palettes/</code>: never edit them by hand, change the script, then run <code>pnpm flexoki</code> and <code>pnpm palettes</code>. They have 3 layers, like the Flexoki palettes of the core: base colours, roles (text, muted text, link…), then the Vanilla keys. For each text role, the script moves from the Flexoki step towards more contrast until the role reaches 7:1 and its APCA level: Lc 90 for body text in light mode and Lc 85 in dark mode, Lc 75 for links, headings and code, Lc 60 for secondary text, Lc 45 for very muted text and icons. Links keep one fixed lightness per mode, so all accents look alike in weight.</p>
 <p><strong>Typography.</strong> Body text at 17px, weight 400, in Segoe UI Variable; headings in Palatino Linotype, never bold; code in JetBrains Mono, brought to the x-height of the text. Each stack ends with free fonts found on Linux. Domitian, a free Palatino clone, and Rochester, the script font of the site title, are shipped in <code>src/folio/fonts/</code>. Text blocks are at most 32.8em wide, so lines keep under 80 characters (WCAG 1.4.8); tables, code and forms keep the whole width.</p>
 <p><strong>Components.</strong> Every control has a target of at least 44 × 44 px (WCAG 2.5.5). Buttons, fields and drop-down lists are drawn at 36px when no touch screen is present, inside that larger target; tabs are always drawn at 44px. Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows look like small tiddlers with a coloured edge. A button can take one of 4 classes: <code>nk-btn-primary</code> (main action), <code>nk-btn-quiet</code> (cancel), <code>nk-btn-danger</code> (permanent deletion) and <code>nk-btn-neutral</code>.</p>
 <p><strong>Editor.</strong> With a fork of the CodeMirror 6 plugin by oeyoews, which gives the syntax stable class names (<code>tok-*</code>), the editor takes the colours of the theme and the code highlighting of the reading view. The theme ships no setting of that plugin: the fork detects a Flexoki-APCA palette by itself and keeps its own colours otherwise.</p>
 <p><strong>Effects.</strong> 6 visual effects are off by default and can be turned on one by one in the settings tab: chrome on the tiddler titles, iridescent titanium on headings and on the site title, a metal border around tiddlers, glossy paper and sparkles. They are pure CSS and never apply in forced-colour mode.</p>
 <h2 id="en-kern">Kern<a class="ancre" href="#en-kern"><span class="visuellement-cache">Link to section « Kern »</span><span aria-hidden="true">#</span></a></h2>
 <p>Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on the common base. On top of it, its own stylesheets set the site title and the headings in Palatino with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (<code>&lt;hr&gt;</code>) with the goat logo, inlined in the colour of the text without a CSS mask; a double border around tiddlers; the text in Inter; the coloured blocks <code>info0</code>, <code>interro0</code> and <code>alert0</code> in Verdana; the Obsidian code highlighting; and overrides of Kookma plugins (Refnotes, Tweaks, Shiraz).</p>
-<p>It ships 3 palettes: <em>Kern Light</em>, <em>Kern Dark</em>, and <em>Kern Auto</em>. <em>Kern Auto</em> (<code>auto.tid</code>, generated) takes each value from <code>pick.tid</code>, which reads the light or dark palette named in <code>$:/config/nikorion/kern/palette-light</code> and <code>palette-dark</code> according to <code>$:/info/browser/darkmode</code>. Any palette can be chosen in the settings tab. Kern Light and Kern Dark also give the Obsidian colours of code highlighting (<code>nk-hl-*</code> keys, on a dark block of their own, <code>nk-hl-background</code>), which the common base applies in every theme. After changing <code>light.tid</code> or <code>dark.tid</code>, run <code>pnpm palettes</code>.</p>
+<p>Its default palette is <em>Kern Auto</em>, of the nikorion Palettes plugin, with <em>Kern Light</em> and <em>Kern Dark</em>. <em>Kern Auto</em> (<code>kern-auto.tid</code>, generated) takes each value from <code>pick/kern.tid</code>, which reads the light or dark palette named in <code>$:/config/nikorion/palettes/kern-light</code> and <code>kern-dark</code> according to <code>$:/info/browser/darkmode</code>. Any palette can be chosen in the <em>nikorion Palettes</em> settings tab. Kern Light and Kern Dark also give the Obsidian colours of code highlighting (<code>nk-hl-*</code> keys, on a dark block of their own, <code>nk-hl-background</code>), which the common base applies in every theme. After changing <code>kern-light.tid</code> or <code>kern-dark.tid</code>, run <code>pnpm palettes</code>.</p>
 <p>Kern uses the fonts Inter and Palatino Linotype when they are installed.</p>
 <h2 id="en-install-a-theme">Install a theme<a class="ancre" href="#en-install-a-theme"><span class="visuellement-cache">Link to section « Install a theme »</span><span aria-hidden="true">#</span></a></h2>
 <ol>
-<li>Link <code>src/&lt;theme&gt;</code> as <code>nikorion/&lt;theme&gt;</code> in the folder named by <code>TIDDLYWIKI_PLUGIN_PATH</code>, then list <code>"nikorion/&lt;theme&gt;"</code> in the <code>plugins</code> of the wiki’s <code>tiddlywiki.info</code>.</li>
+<li>Link <code>src/&lt;theme&gt;</code> as <code>nikorion/&lt;theme&gt;</code>, and <code>src/palettes</code> as <code>nikorion/palettes</code>, in the folder named by <code>TIDDLYWIKI_PLUGIN_PATH</code>, then list <code>"nikorion/&lt;theme&gt;"</code> and <code>"nikorion/palettes"</code> in the <code>plugins</code> of the wiki’s <code>tiddlywiki.info</code>. Without nikorion Palettes the theme still works, with the Vanilla palette.</li>
 <li>Keep <code>tiddlywiki/vanilla</code> in its <code>themes</code>: both themes need it.</li>
 <li>Select the theme in <em>Control Panel → Appearance → Theme</em>, or create a <code>$:/theme</code> tiddler whose text is <code>$:/themes/nikorion/&lt;theme&gt;</code>. A theme cannot select itself, because TiddlyWiki reads <code>$:/theme</code> before it loads the theme plugins.</li>
 </ol>
@@ -1039,39 +1043,43 @@
 </tr>
 <tr>
 <td data-cell="2-0"><code>src/&lt;theme&gt;/palettes/</code></td>
-<td data-cell="2-1">Palettes and the default selection</td>
+<td data-cell="2-1">Default palette of the theme</td>
 </tr>
 <tr>
-<td data-cell="3-0"><code>src/&lt;theme&gt;/overrides/</code></td>
-<td data-cell="3-1">Vanilla settings and copies of core tiddlers</td>
+<td data-cell="3-0"><code>src/palettes/</code></td>
+<td data-cell="3-1">nikorion Palettes plugin: the palettes, their Auto switch and its settings</td>
 </tr>
 <tr>
-<td data-cell="4-0"><code>src/&lt;theme&gt;/language/</code></td>
-<td data-cell="4-1">Readme, licence, history and settings in English and French</td>
+<td data-cell="4-0"><code>src/&lt;theme&gt;/overrides/</code></td>
+<td data-cell="4-1">Vanilla settings and copies of core tiddlers</td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>src/folio/fonts/</code></td>
-<td data-cell="5-1">Domitian and Rochester, with their licences</td>
+<td data-cell="5-0"><code>src/&lt;theme&gt;/language/</code></td>
+<td data-cell="5-1">Readme, licence, history and settings in English and French</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>wiki/</code></td>
-<td data-cell="6-1">Dev wiki: Dashboard, Specimen, Inventory</td>
+<td data-cell="6-0"><code>src/folio/fonts/</code></td>
+<td data-cell="6-1">Domitian and Rochester, with their licences</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>demo/</code></td>
-<td data-cell="7-1">Settings of the demo</td>
+<td data-cell="7-0"><code>wiki/</code></td>
+<td data-cell="7-1">Dev wiki: Dashboard, Specimen, Inventory</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>design/</code></td>
-<td data-cell="8-1">Notes on the visual design of TiddlyWiki, in French</td>
+<td data-cell="8-0"><code>demo/</code></td>
+<td data-cell="8-1">Settings of the demo</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>scripts/</code></td>
-<td data-cell="9-1">Palette, contrast and backdrop generators</td>
+<td data-cell="9-0"><code>design/</code></td>
+<td data-cell="9-1">Notes on the visual design of TiddlyWiki, in French</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>package.json</code></td>
-<td data-cell="10-1">Commands and write-back rules (<code>twDev.writeBack</code>)</td>
+<td data-cell="10-0"><code>scripts/</code></td>
+<td data-cell="10-1">Palette, contrast and backdrop generators</td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>package.json</code></td>
+<td data-cell="11-1">Commands and write-back rules (<code>twDev.writeBack</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1108,7 +1116,7 @@
 <h1>TW-Themes</h1>
 <div class="chapo">
 <p>TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans <code>src/&lt;thème&gt;/</code>. Un seul wiki de dev les montre tous&nbsp;: vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Specimen et modifiez le thème depuis le navigateur.</p>
-<p>Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre&nbsp;: Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion.</p>
+<p>Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre&nbsp;: Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (<code>src/palettes/</code>), pour que chaque palette soit présente quel que soit le thème actif.</p>
 <p>Le travail se range en trois couches. Un socle commun, le même dans chaque thème, rend l’interface accessible, lisible, ergonomique et élégante. Chaque thème y ajoute son propre caractère (apparence, esthétique, agencement) et fonctionne avec n’importe quelle palette. Les palettes de nikorion suivent les mêmes buts et vont bien dans chaque thème ; elles donnent toutes les clés de la palette Vanilla, pour servir aussi à d’autres thèmes.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/statut-exp%C3%A9rimental-orange" alt="Statut" loading="lazy" decoding="async">
@@ -1119,7 +1127,7 @@
 <div class="grille corps">
 <nav class="sommaire" aria-labelledby="fr-sommaire-titre">
 <h2 id="fr-sommaire-titre">Sommaire</h2>
-<ol><li><a href="#fr-travailler-sur-les-thèmes">Travailler sur les thèmes</a></li><li><a href="#fr-le-wiki-de-dev">Le wiki de dev</a></li><li><a href="#fr-les-modifications-reportées-dans-les-sources">Les modifications reportées dans les sources</a></li><li><a href="#fr-ajouter-un-thème">Ajouter un thème</a></li><li><a href="#fr-la-démo">La démo</a></li><li><a href="#fr-les-règles-communes-aux-thèmes">Les règles communes aux thèmes</a></li><li><a href="#fr-folio">Folio</a></li><li><a href="#fr-kern">Kern</a></li><li><a href="#fr-installer-un-thème">Installer un thème</a></li><li><a href="#fr-fichiers">Fichiers</a></li><li><a href="#fr-glossaire">Glossaire</a></li><li><a href="#fr-licence">Licence</a></li></ol>
+<ol><li><a href="#fr-travailler-sur-les-thèmes">Travailler sur les thèmes</a></li><li><a href="#fr-le-wiki-de-dev">Le wiki de dev</a></li><li><a href="#fr-les-modifications-reportées-dans-les-sources">Les modifications reportées dans les sources</a></li><li><a href="#fr-ajouter-un-thème">Ajouter un thème</a></li><li><a href="#fr-ajouter-une-palette">Ajouter une palette</a></li><li><a href="#fr-la-démo">La démo</a></li><li><a href="#fr-les-règles-communes-aux-thèmes">Les règles communes aux thèmes</a></li><li><a href="#fr-folio">Folio</a></li><li><a href="#fr-kern">Kern</a></li><li><a href="#fr-installer-un-thème">Installer un thème</a></li><li><a href="#fr-fichiers">Fichiers</a></li><li><a href="#fr-glossaire">Glossaire</a></li><li><a href="#fr-licence">Licence</a></li></ol>
 </nav>
 <main id="fr-contenu" tabindex="-1" aria-label="Français" hidden>
 <article class="prose">
@@ -1128,7 +1136,7 @@
 <div class="code-tete"><span class="code-gauche" id="fr-code-1-l"><span class="code-langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"></path></svg>Bash</span></span><button type="button" class="copier" id="fr-code-1-b" data-copier="" hidden aria-labelledby="fr-code-1-b code-1-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copier-texte">Copier</span></button></div>
 <pre tabindex="0"><code class="hljs language-bash"><span class="hljs-commande">pnpm</span> install
 <span class="hljs-commande">pnpm</span> dev      <span class="hljs-comment"># wiki de dev avec rechargement à chaud ; l’adresse (port libre au hasard) s’affiche au démarrage</span>
-<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Thème&gt;-Plugin.json pour chaque thème, et la démo dans docs/</span>
+<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Thème&gt;-Plugin.json pour chaque thème, TW-Palettes-Plugin.json, et la démo dans docs/</span>
 <span class="hljs-commande">pnpm</span> flexoki  <span class="hljs-comment"># régénère les palettes Flexoki-APCA de Folio</span>
 <span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># régénère la palette Auto de chaque thème, contrôle les clés et les contrastes</span>
 <span class="hljs-commande">pnpm</span> backdrop <span class="hljs-comment"># régénère le fond de page de Folio</span>
@@ -1159,35 +1167,39 @@
 <li>Créez <code>src/&lt;thème&gt;/plugin.info</code> avec le titre <code>$:/themes/nikorion/&lt;thème&gt;</code> et <code>"plugin-type": "theme"</code>.</li>
 <li>Liez <code>src/&lt;thème&gt;</code> sous le nom <code>nikorion/&lt;thème&gt;</code> dans le dossier désigné par <code>TIDDLYWIKI_PLUGIN_PATH</code>, pour que TiddlyWiki trouve le plugin.</li>
 <li>Ajoutez <code>"nikorion/&lt;thème&gt;"</code> aux <code>plugins</code> de <code>wiki/tiddlywiki.info</code>.</li>
-<li>Titrez ses palettes <code>$:/themes/nikorion/&lt;thème&gt;/palettes/&lt;variante&gt;</code> et donnez-leur le tag <code>$:/tags/Palette</code>, pour que le Dashboard les liste.</li>
-<li>Donnez à chaque palette un champ <code>color-scheme</code> : <code>light</code>, <code>dark</code>, ou <code>light dark</code> pour une palette qui suit le système.</li>
+<li>Nommez sa palette par défaut dans <code>palettes/select.tid</code>, un tiddler <code>$:/palette</code> dont le texte est le titre de cette palette, et ajoutez <code>$:/plugins/nikorion/palettes</code> à côté de Vanilla dans les <code>dependents</code> de son <code>plugin.info</code> quand cette palette vient de nikorion Palettes.</li>
 </ol>
 <p>Le build produit alors <code>dist/TW-&lt;Thème&gt;-Plugin.json</code> et ajoute le thème à la démo.</p>
+<h2 id="fr-ajouter-une-palette">Ajouter une palette<a class="ancre" href="#fr-ajouter-une-palette"><span class="visuellement-cache">Lien vers la section « Ajouter une palette »</span><span aria-hidden="true">#</span></a></h2>
+<ol>
+<li>Créez son fichier dans <code>src/palettes/palettes/</code>, avec le titre <code>$:/palettes/nikorion/&lt;nom&gt;</code>, le tag <code>$:/tags/Palette</code>, une valeur pour chaque clé de la palette Vanilla et un champ <code>color-scheme</code>&nbsp;: <code>light</code>, <code>dark</code>, ou <code>light dark</code> pour une palette qui suit le système. Faites-le serveur de dev arrêté&nbsp;: une palette créée dans le navigateur est reportée dans le thème actif, pas dans le plugin.</li>
+<li>Ajoutez-la à une famille de <code>FAMILIES</code> dans <code>scripts/palettes.mjs</code>, puis lancez <code>pnpm palettes</code>, qui écrit la palette Auto de la famille et contrôle le contraste.</li>
+</ol>
 <h2 id="fr-la-démo">La démo<a class="ancre" href="#fr-la-démo"><span class="visuellement-cache">Lien vers la section « La démo »</span><span aria-hidden="true">#</span></a></h2>
 <p><code>pnpm build</code> écrit dans <code>docs/</code> une démo en lecture seule&nbsp;: le wiki de dev sans les outils d’édition, ouvert sur le Dashboard et la page Specimen avec Folio. Les fichiers de <code>demo/</code> règlent le thème et la page d’accueil, et masquent les boutons qui créent ou modifient des tiddlers.</p>
 <h2 id="fr-les-règles-communes-aux-thèmes">Les règles communes aux thèmes<a class="ancre" href="#fr-les-règles-communes-aux-thèmes"><span class="visuellement-cache">Lien vers la section « Les règles communes aux thèmes »</span><span aria-hidden="true">#</span></a></h2>
 <ul>
-<li><strong>Toute palette fonctionne.</strong> Les feuilles de style ne lisent que les clés de la palette Vanilla du cœur, sous forme de variables CSS (<code>var(--tpc-&lt;clé&gt;)</code>), et n’écrivent aucune couleur en dur. Une clé en plus (<code>nk-…</code>) désigne un rôle, sous le même nom dans tous les thèmes et toutes les palettes du dépôt (<code>nk-hl-keyword</code>, <code>nk-tiddler-shade</code>), et a toujours un repli vers une clé de Vanilla&nbsp;: le thème s’affiche encore avec une palette qu’il ne connaît pas.</li>
-<li><strong>Vanilla reste chargé</strong> comme dépendance, et rien n’en est copié. <code>plugin-priority</code> 100 fait passer les tiddlers shadow du thème devant ceux de Vanilla et des plugins ordinaires. Chaque thème n’a besoin que de Vanilla, jamais d’un autre thème de nikorion.</li>
+<li><strong>Toute palette fonctionne.</strong> Les feuilles de style ne lisent que les clés de la palette Vanilla du cœur, sous forme de variables CSS (<code>var(--tpc-&lt;clé&gt;)</code>), et n’écrivent aucune couleur en dur. Une clé en plus (<code>nk-…</code>) désigne un rôle, sous le même nom dans tous les thèmes et toutes les palettes du dépôt (<code>nk-hl-keyword</code>, <code>nk-tiddler-shade</code>), et a toujours un repli vers une clé de Vanilla&nbsp;: le thème s’affiche encore avec une palette qu’il ne connaît pas. Les palettes sont dans le plugin nikorion Palettes, pas dans un thème&nbsp;: chacune est présente quel que soit le thème actif, et le wiki de dev les propose toutes avec chaque thème.</li>
+<li><strong>Vanilla reste chargé</strong> comme dépendance, et rien n’en est copié. <code>plugin-priority</code> 100 fait passer les tiddlers shadow du thème devant ceux de Vanilla et des plugins ordinaires. Chaque thème n’a besoin que de Vanilla et de nikorion Palettes, qui contient sa palette par défaut, jamais d’un autre thème de nikorion.</li>
 <li><strong>Le contraste est mesuré, pas estimé.</strong> <code>pnpm palettes</code> contrôle toutes les palettes du dépôt&nbsp;: 7:1 pour le texte (<span class="gloss-mot"><a class="gloss" href="#fr-glossaire-wcag" id="fr-glossaire-ref-wcag" aria-describedby="fr-glossaire-bulle-wcag">WCAG<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-wcag" aria-hidden="true"><em lang="en">Web Content Accessibility Guidelines</em>, les règles d’accessibilité du web.</span></span>&nbsp;1.4.6, niveau <span class="gloss-mot"><a class="gloss" href="#fr-glossaire-aaa" id="fr-glossaire-ref-aaa" aria-describedby="fr-glossaire-bulle-aaa">AAA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-aaa" aria-hidden="true">Le plus exigeant des 3 niveaux des WCAG (A, AA, AAA).</span></span>), niveaux <span class="gloss-mot"><a class="gloss" href="#fr-glossaire-apca" id="fr-glossaire-ref-apca" aria-describedby="fr-glossaire-bulle-apca">APCA<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-apca" aria-hidden="true"><em lang="en">Accessible Perceptual Contrast Algorithm</em>, une mesure de contraste prévue pour les futures WCAG. Elle donne un niveau en Lc ; plus il est haut, plus la lecture est facile.</span></span> par rôle pour les palettes Flexoki-APCA, 3:1 pour la bordure des champs et le contour du focus (WCAG&nbsp;1.4.11).</li>
 <li><strong>Les liens portent une icône.</strong> Les liens du texte ne sont pas soulignés&nbsp;: une petite icône suit donc chacun d’eux, un maillon pour un tiddler, un maillon brisé pour un tiddler manquant, une flèche qui sort d’une boîte pour un autre site. Avec le texte et les liens tous deux à 7:1, la couleur seule ne peut pas les distinguer (WCAG&nbsp;1.4.1).</li>
 <li><strong>Un socle commun, copié dans chaque thème</strong>, pour une interface accessible, lisible, ergonomique et élégante&nbsp;: la typographie, les icônes de liens, le focus clavier des champs, les commandes, les tableaux, les notifications, l’éditeur, et un sélecteur de palettes qui remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette. Palettes claires et sombres sont rangées en 2 colonnes, et les versions claire et sombre d’une même palette sont toujours sur la même ligne. Ces fichiers sont les mêmes dans chaque thème, au nom du thème près&nbsp;: une modification de l’un se reporte dans tous, et <code>pnpm socle</code> signale une copie qui diffère ou qui manque. Ce qui fait l’apparence propre d’un thème vit dans ses propres fichiers, dont les feuilles de style portent un champ <code>list-after</code> vide pour passer après le socle et l’emporter sur lui. L’apparence de Folio (fond de page, effets, papier des tiddlers, titre du wiki en Rochester) lui est propre, hors du socle.</li>
 <li><strong>Les copies de tiddlers du cœur</strong> (sélecteur de palettes, date sous le titre, liste des tags) sont dans <code>overrides/</code>. Comparez-les au cœur à chaque montée de version de TiddlyWiki.</li>
 </ul>
 <h2 id="fr-folio">Folio<a class="ancre" href="#fr-folio"><span class="visuellement-cache">Lien vers la section « Folio »</span><span aria-hidden="true">#</span></a></h2>
-<p>Folio est un thème complet construit sur Vanilla, nommé Flexoki-APCA jusqu’au 21 décembre 2026. Ses propres palettes reprennent les couleurs de <a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flexoki</span></a> retravaillées pour le contraste&nbsp;: <em>Flexoki-APCA Light</em>, <em>Flexoki-APCA Dark</em> et <em>Flexoki-APCA Auto</em>, qui suit le réglage clair ou sombre du système. Toute autre palette fonctionne aussi.</p>
-<p><strong>Palettes.</strong> Les palettes claire et sombre sont générées par <code>scripts/flexoki-palettes.mjs</code> : ne les modifiez jamais à la main, changez le script, puis lancez <code>pnpm flexoki</code> et <code>pnpm palettes</code>. Elles ont 3 couches, comme les palettes Flexoki du cœur&nbsp;: couleurs de base, rôles (texte, texte atténué, lien…), puis clés de Vanilla. Pour chaque rôle de texte, le script part de la nuance de Flexoki et avance vers plus de contraste jusqu’à atteindre 7:1 et le niveau APCA du rôle&nbsp;: Lc&nbsp;90 pour le texte courant en mode clair et Lc&nbsp;85 en mode sombre, Lc&nbsp;75 pour les liens, les titres et le code, Lc&nbsp;60 pour le texte secondaire, Lc&nbsp;45 pour le texte très atténué et les icônes. Les liens gardent une clarté fixe par mode, pour que tous les accents aient le même poids.</p>
+<p>Folio est un thème complet construit sur Vanilla, nommé Flexoki-APCA jusqu’au 21 décembre 2026. Sa palette par défaut est <em>Flexoki-APCA Auto</em>, du plugin nikorion Palettes, qui suit le réglage clair ou sombre du système avec <em>Flexoki-APCA Light</em> et <em>Flexoki-APCA Dark</em>&nbsp;: les couleurs de <a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flexoki</span></a> retravaillées pour le contraste. Toute autre palette fonctionne aussi.</p>
+<p><strong>Palettes Flexoki-APCA.</strong> Les palettes claire et sombre sont générées par <code>scripts/flexoki-palettes.mjs</code> dans <code>src/palettes/palettes/</code>&nbsp;: ne les modifiez jamais à la main, changez le script, puis lancez <code>pnpm flexoki</code> et <code>pnpm palettes</code>. Elles ont 3 couches, comme les palettes Flexoki du cœur&nbsp;: couleurs de base, rôles (texte, texte atténué, lien…), puis clés de Vanilla. Pour chaque rôle de texte, le script part de la nuance de Flexoki et avance vers plus de contraste jusqu’à atteindre 7:1 et le niveau APCA du rôle&nbsp;: Lc 90 pour le texte courant en mode clair et Lc 85 en mode sombre, Lc 75 pour les liens, les titres et le code, Lc 60 pour le texte secondaire, Lc 45 pour le texte très atténué et les icônes. Les liens gardent une clarté fixe par mode, pour que tous les accents aient le même poids.</p>
 <p><strong>Typographie.</strong> Texte courant en 17&nbsp;px, graisse 400, en Segoe UI Variable ; titres en Palatino Linotype, jamais en gras ; code en JetBrains Mono, ramené à la hauteur des minuscules du texte. Chaque pile se termine par des polices libres présentes sous Linux. Domitian, un clone libre de Palatino, et Rochester, la police manuscrite du titre du wiki, sont livrées dans <code>src/folio/fonts/</code>. Les blocs de texte font 32,8&nbsp;em de large au plus, pour que les lignes restent sous 80 caractères (WCAG&nbsp;1.4.8) ; tableaux, code et formulaires gardent toute la largeur.</p>
 <p><strong>Composants.</strong> Chaque commande a une cible d’au moins 44&nbsp;×&nbsp;44&nbsp;px (WCAG&nbsp;2.5.5). Les boutons, champs et listes déroulantes sont dessinés à 36&nbsp;px quand aucun écran tactile n’est présent, dans cette cible plus grande ; les onglets sont toujours dessinés à 44&nbsp;px. Les tableaux défilent de côté au lieu de déborder. Alertes, notifications, brouillons, bandeau de rechargement et fenêtres modales ressemblent à de petits tiddlers bordés de couleur. Un bouton peut prendre l’une de 4 classes&nbsp;: <code>nk-btn-primary</code> (action principale), <code>nk-btn-quiet</code> (annuler), <code>nk-btn-danger</code> (suppression définitive) et <code>nk-btn-neutral</code>.</p>
 <p><strong>Éditeur.</strong> Avec une version dérivée du plugin CodeMirror 6 d’oeyoews, qui donne à la syntaxe des noms de classes stables (<code>tok-*</code>), l’éditeur prend les couleurs du thème et la coloration du code de la lecture. Le thème ne livre aucun réglage de ce plugin&nbsp;: la version dérivée reconnait seule une palette Flexoki-APCA et garde ses propres couleurs sinon.</p>
 <p><strong>Effets.</strong> 6 effets visuels sont coupés par défaut et s’activent un par un dans l’onglet de réglages&nbsp;: chrome sur le titre des tiddlers, titane irisé sur les titres et sur le titre du wiki, cadre métallique autour des tiddlers, papier glacé et paillettes. Ils sont en pur CSS et ne s’appliquent jamais en mode de couleurs forcées.</p>
 <h2 id="fr-kern">Kern<a class="ancre" href="#fr-kern"><span class="visuellement-cache">Lien vers la section « Kern »</span><span aria-hidden="true">#</span></a></h2>
 <p>Kern est le premier thème de nikorion, nommé Folio jusqu’au 21 décembre 2026, refait sur le socle commun. Par-dessus, ses propres feuilles mettent le titre du wiki et les titres en Palatino avec ligatures, le h1 centré entre deux filets, le h2 suivi d’un filet, le h3 dans la police du texte, en gras ; le séparateur (<code>&lt;hr&gt;</code>) orné du logo de la chèvre, dans la couleur du texte et sans masque CSS ; une double bordure autour des tiddlers ; le texte en Inter ; les encadrés <code>info0</code>, <code>interro0</code> et <code>alert0</code> en Verdana ; la coloration du code Obsidian ; et des surcharges de plugins Kookma (Refnotes, Tweaks, Shiraz).</p>
-<p>Il livre 3 palettes&nbsp;: <em>Kern Light</em>, <em>Kern Dark</em> et <em>Kern Auto</em>. <em>Kern Auto</em> (<code>auto.tid</code>, généré) prend chaque valeur dans <code>pick.tid</code>, qui lit la palette claire ou sombre nommée dans <code>$:/config/nikorion/kern/palette-light</code> et <code>palette-dark</code>, selon <code>$:/info/browser/darkmode</code>. N’importe quelle palette peut être choisie dans l’onglet de réglages. Kern Light et Kern Dark donnent aussi les couleurs d’Obsidian pour la coloration du code (clés <code>nk-hl-*</code>, sur un bloc sombre à part, <code>nk-hl-background</code>), que le socle commun applique dans chaque thème. Après avoir modifié <code>light.tid</code> ou <code>dark.tid</code>, lancez <code>pnpm palettes</code>.</p>
+<p>Sa palette par défaut est <em>Kern Auto</em>, du plugin nikorion Palettes, avec <em>Kern Light</em> et <em>Kern Dark</em>. <em>Kern Auto</em> (<code>kern-auto.tid</code>, généré) prend chaque valeur dans <code>pick/kern.tid</code>, qui lit la palette claire ou sombre nommée dans <code>$:/config/nikorion/palettes/kern-light</code> et <code>kern-dark</code>, selon <code>$:/info/browser/darkmode</code>. N’importe quelle palette peut être choisie dans l’onglet de réglages <em>nikorion Palettes</em>. Kern Light et Kern Dark donnent aussi les couleurs d’Obsidian pour la coloration du code (clés <code>nk-hl-*</code>, sur un bloc sombre à part, <code>nk-hl-background</code>), que le socle commun applique dans chaque thème. Après avoir modifié <code>kern-light.tid</code> ou <code>kern-dark.tid</code>, lancez <code>pnpm palettes</code>.</p>
 <p>Kern utilise les polices Inter et Palatino Linotype quand elles sont installées.</p>
 <h2 id="fr-installer-un-thème">Installer un thème<a class="ancre" href="#fr-installer-un-thème"><span class="visuellement-cache">Lien vers la section « Installer un thème »</span><span aria-hidden="true">#</span></a></h2>
 <ol>
-<li>Liez <code>src/&lt;thème&gt;</code> sous le nom <code>nikorion/&lt;thème&gt;</code> dans le dossier désigné par <code>TIDDLYWIKI_PLUGIN_PATH</code>, puis ajoutez <code>"nikorion/&lt;thème&gt;"</code> aux <code>plugins</code> du <code>tiddlywiki.info</code> du wiki.</li>
+<li>Liez <code>src/&lt;thème&gt;</code> sous le nom <code>nikorion/&lt;thème&gt;</code>, et <code>src/palettes</code> sous le nom <code>nikorion/palettes</code>, dans le dossier désigné par <code>TIDDLYWIKI_PLUGIN_PATH</code>, puis ajoutez <code>"nikorion/&lt;thème&gt;"</code> et <code>"nikorion/palettes"</code> aux <code>plugins</code> du <code>tiddlywiki.info</code> du wiki. Sans nikorion Palettes, le thème fonctionne quand même, avec la palette Vanilla.</li>
 <li>Gardez <code>tiddlywiki/vanilla</code> dans ses <code>themes</code>&nbsp;: les deux thèmes en ont besoin.</li>
 <li>Choisissez le thème dans <em>Panneau de contrôle → Apparence → Thème</em>, ou créez un tiddler <code>$:/theme</code> dont le texte est <code>$:/themes/nikorion/&lt;thème&gt;</code>. Un thème ne peut pas se choisir lui-même&nbsp;: TiddlyWiki lit <code>$:/theme</code> avant de charger les plugins de thème.</li>
 </ol>
@@ -1213,39 +1225,43 @@
 </tr>
 <tr>
 <td data-cell="2-0"><code>src/&lt;thème&gt;/palettes/</code></td>
-<td data-cell="2-1">Palettes et sélection par défaut</td>
+<td data-cell="2-1">Palette par défaut du thème</td>
 </tr>
 <tr>
-<td data-cell="3-0"><code>src/&lt;thème&gt;/overrides/</code></td>
-<td data-cell="3-1">Réglages de Vanilla et copies de tiddlers du cœur</td>
+<td data-cell="3-0"><code>src/palettes/</code></td>
+<td data-cell="3-1">Plugin nikorion Palettes&nbsp;: les palettes, leur bascule Auto et son réglage</td>
 </tr>
 <tr>
-<td data-cell="4-0"><code>src/&lt;thème&gt;/language/</code></td>
-<td data-cell="4-1">Readme, licence, historique et réglages en anglais et en français</td>
+<td data-cell="4-0"><code>src/&lt;thème&gt;/overrides/</code></td>
+<td data-cell="4-1">Réglages de Vanilla et copies de tiddlers du cœur</td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>src/folio/fonts/</code></td>
-<td data-cell="5-1">Domitian et Rochester, avec leurs licences</td>
+<td data-cell="5-0"><code>src/&lt;thème&gt;/language/</code></td>
+<td data-cell="5-1">Readme, licence, historique et réglages en anglais et en français</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>wiki/</code></td>
-<td data-cell="6-1">Wiki de dev : Dashboard, Specimen, Inventory</td>
+<td data-cell="6-0"><code>src/folio/fonts/</code></td>
+<td data-cell="6-1">Domitian et Rochester, avec leurs licences</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>demo/</code></td>
-<td data-cell="7-1">Réglages de la démo</td>
+<td data-cell="7-0"><code>wiki/</code></td>
+<td data-cell="7-1">Wiki de dev : Dashboard, Specimen, Inventory</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>design/</code></td>
-<td data-cell="8-1">Notes sur le design visuel de TiddlyWiki, en français</td>
+<td data-cell="8-0"><code>demo/</code></td>
+<td data-cell="8-1">Réglages de la démo</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>scripts/</code></td>
-<td data-cell="9-1">Générateurs de palettes, de contrastes et du fond de page</td>
+<td data-cell="9-0"><code>design/</code></td>
+<td data-cell="9-1">Notes sur le design visuel de TiddlyWiki, en français</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>package.json</code></td>
-<td data-cell="10-1">Commandes et règles de report (<code>twDev.writeBack</code>)</td>
+<td data-cell="10-0"><code>scripts/</code></td>
+<td data-cell="10-1">Générateurs de palettes, de contrastes et du fond de page</td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>package.json</code></td>
+<td data-cell="11-1">Commandes et règles de report (<code>twDev.writeBack</code>)</td>
 </tr>
 </tbody>
 </table>

@@ -9,40 +9,41 @@ type: text/vnd.tiddlywiki
 <!--
 Shared by the Dashboard, the theme picker and the light/dark switch.
 
-A theme's palettes: tagged $:/tags/Palette, titled under the theme title followed by "/"
-(for example $:/themes/nikorion/kern/palettes/dark). Light and dark variants: field
-color-scheme exactly "light" or "dark"; "light dark" = a palette that follows the system.
+The palettes are not in the themes: the nikorion Palettes plugin ($:/plugins/nikorion/palettes,
+src/palettes/) ships them all, titled $:/palettes/nikorion/<name> and tagged $:/tags/Palette, so
+they exist whatever the active theme and every one is offered with every theme, with the core's
+Vanilla palette. Light and dark variants: field color-scheme exactly "light" or "dark"; "light dark"
+= a palette that follows the system.
 
-TiddlyWiki registers the shadow tiddlers of the ACTIVE theme only: the palettes of another
-theme do not exist until it is activated. nk-themes.inventory reads them from the plugin
-tiddler itself (its JSON text), for every theme, active or not.
-Vanilla ships no palette: its palette is the core's $:/palettes/Vanilla. So activating a theme deletes $:/palette instead
-of setting it: the $:/palette shadow of the new theme (Flexoki-APCA Auto for Folio, Kern Auto for Kern) then applies,
-else the core one (Vanilla).
+A theme names its default palette in its own $:/palette shadow (palettes/select.tid). TiddlyWiki
+registers the shadow tiddlers of the ACTIVE theme only, so nk-themes.inventory reads that default
+from the plugin tiddler itself (its JSON text), for every theme, active or not. Activating a theme
+deletes $:/palette instead of setting it: the $:/palette shadow of the new theme (Flexoki-APCA Auto
+for Folio, Kern Auto for Kern) then applies, else the core one (Vanilla).
 -->
 
 \function nk-themes.list() [all[shadows+tiddlers]plugin-type[theme]prefix[$:/themes/nikorion/]sort[name]] [[$:/themes/tiddlywiki/vanilla]]
 
 \function nk-themes.current() [{$:/theme}!is[blank]] ~[[$:/themes/tiddlywiki/vanilla]]
 
-\function nk-themes.own-palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] :filter[removeprefix<theme>prefix[/]] :sort[get[name]else{!!title}]
+\function nk-themes.own-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/nikorion/]!is[draft]] :sort[get[name]else{!!title}]
 
 <!-- Core palettes offered with a theme for comparison: the original Flexoki palettes of TiddlyWiki,
-with Vanilla and with Folio (whose Flexoki-APCA palettes are Flexoki reworked for contrast). -->
+with Vanilla and with Folio (whose default Flexoki-APCA palettes are Flexoki reworked for contrast). -->
 \function nk-themes.compare-palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/Flexoki]sort[]] :filter[[$:/themes/tiddlywiki/vanilla $:/themes/nikorion/folio]enlist-input[]match<theme>]
 
 <!-- Splits a palette name at each capital: FlexokiLight → Flexoki Light -->
 \define nk-themes.camel-split() (?=[A-Z])
 
-\function nk-themes.palettes(theme) [<theme>match[$:/themes/tiddlywiki/vanilla]then[$:/palettes/Vanilla]] :else[function[nk-themes.own-palettes],<theme>]
+<!-- The palettes offered with a theme: Vanilla, then the nikorion palettes (any theme works with any palette) -->
+\function nk-themes.palettes(theme) [[$:/palettes/Vanilla]] [function[nk-themes.own-palettes]]
 
-\function nk-themes.packed-palettes(theme) [<theme>get[text]jsonindexes[tiddlers]] :filter[removeprefix<theme>prefix[/]] :filter[<theme>get[text]jsonget[tiddlers],<currentTiddler>,[tags]enlist-input[]match[$:/tags/Palette]] :sort[function[nk-themes.palette-name],<theme>,<currentTiddler>]
+<!-- The default palette of a theme: Vanilla for Vanilla, else the $:/palette shadow the theme ships -->
+\function nk-themes.inventory(theme) [<theme>match[$:/themes/tiddlywiki/vanilla]then[$:/palettes/Vanilla]] :else[<theme>get[text]jsonget[tiddlers],[$:/palette],[text]]
 
-\function nk-themes.inventory(theme) [<theme>match[$:/themes/tiddlywiki/vanilla]then[$:/palettes/Vanilla]] :else[function[nk-themes.packed-palettes],<theme>]
-
-<!-- Name shown for a palette: the end of its title when it lies under the theme's palettes/
-("auto", "dark", "light"), else its name field (Vanilla), else its title. -->
-\function nk-themes.palette-name(theme,palette) [<palette>removeprefix<theme>removeprefix[/palettes/]] :else[<palette>get[name]splitregexp<nk-themes.camel-split>join[ ]] :else[<theme>get[text]jsonget[tiddlers],<palette>,[name]] :else[<palette>]
+<!-- Name shown for a palette: its name field, split at each capital when it has no space (FlexokiLight →
+Flexoki Light; Flexoki-APCA Auto kept as it is), else its title -->
+\function nk-themes.palette-name(palette) [<palette>get[name]regexp[\s]] :else[<palette>get[name]splitregexp<nk-themes.camel-split>join[ ]] :else[<palette>]
 
 <!-- Sun or moon before the name of a palette, by its color-scheme (none for an Auto palette, "light dark") -->
 \procedure nk-themes-scheme-icon(palette)

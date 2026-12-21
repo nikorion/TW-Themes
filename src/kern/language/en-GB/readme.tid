@@ -9,12 +9,7 @@ A complete theme (plugin type //theme//): select it in //Control Panel → Appea
 
 ! Its palettes
 
-Kern works with any palette: pick one in //Control Panel → Appearance → Palette//. It ships three palettes of its own:
-
-* //Kern Light// and //Kern Dark//: soft colours, no pure white or black, text contrast of 7:1 or more.
-* //Kern Auto//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → Kern// (Kern Light and Kern Dark by default).
-
-While Kern is the active theme, //Kern Auto// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Kern Auto// in the list of palettes.
+Kern works with any palette: pick one in //Control Panel → Appearance → Palette//. Its default palette, //Kern Auto//, comes with the //nikorion Palettes// plugin, which also ships //Kern Light//, //Kern Dark// and the palettes of Folio: see the readme of that plugin. While Kern is the active theme, //Kern Auto// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Kern Auto// in the list of palettes.
 
 The stylesheets hard-code no colour: they read the palette. Code highlighting uses the optional keys `nk-hl-*`: Kern Light and Kern Dark give the Obsidian colours on a dark block, the Flexoki-APCA palettes their own; with a palette that lacks them, the highlight plugin keeps its colours.
 

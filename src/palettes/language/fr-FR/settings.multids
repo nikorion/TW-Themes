@@ -1,0 +1,10 @@
+title: $:/plugins/nikorion/palettes/language/fr-FR/
+type: text/vnd.tiddlywiki
+
+Settings/Caption: nikorion Palettes
+Settings/KernAuto/Heading: Kern Auto : palettes claire et sombre
+Settings/KernAuto/Hint: La palette //Kern Auto// suit le réglage clair ou sombre de votre système, avec les deux palettes ci-dessous. Vous pouvez choisir n’importe quelle palette ; celles qui n’indiquent pas si elles sont claires ou sombres figurent dans les deux listes.
+Settings/KernAuto/Light: Palette claire :
+Settings/KernAuto/Dark: Palette sombre :
+Settings/KernAuto/NotAuto: Ces palettes ne s’appliquent que si la palette actuelle est //Kern Auto//.
+Settings/KernAuto/UseAuto: Utiliser Kern Auto

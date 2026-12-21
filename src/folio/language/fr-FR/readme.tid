@@ -5,9 +5,4 @@ Folio est un thème de lecture fondé sur Vanilla. Ses propres palettes reprenne
 
 ! Ses palettes
 
-* //Flexoki-APCA Light// et //Flexoki-APCA Dark// : les couleurs de Flexoki, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens et le code gardent la teinte et la saturation de leur accent Flexoki et ne changent que de clarté, pour rester vifs), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 90 pour le texte courant de la palette claire, Lc 75 au moins pour le texte courant de la palette sombre et pour les liens, les titres et le code, Lc 60 pour le texte secondaire. Les liens restent sans soulignement.
-* //Flexoki-APCA Auto// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
-
-Tant que Folio est le thème actif, //Flexoki-APCA Auto// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors l’une de ces palettes dans //Panneau de contrôle → Apparence → Palette//.
-
-Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de TiddlyWiki, qui gardent les paliers d’origine de Flexoki.
+Folio fonctionne avec n’importe quelle palette. Sa palette par défaut, //Flexoki-APCA Auto//, vient avec le plugin //nikorion Palettes//, qui livre aussi //Flexoki-APCA Light//, //Flexoki-APCA Dark// et les palettes de Kern : voir le readme de ce plugin. Tant que Folio est le thème actif, //Flexoki-APCA Auto// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez-la alors dans //Panneau de contrôle → Apparence → Palette//.

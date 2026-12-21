@@ -1,0 +1,10 @@
+title: $:/plugins/nikorion/palettes/language/en-GB/
+type: text/vnd.tiddlywiki
+
+Settings/Caption: nikorion Palettes
+Settings/KernAuto/Heading: Kern Auto: light and dark palettes
+Settings/KernAuto/Hint: The //Kern Auto// palette follows the light or dark setting of your system, with the two palettes below. Any palette can be chosen; palettes that do not state whether they are light or dark appear in both lists.
+Settings/KernAuto/Light: Light palette:
+Settings/KernAuto/Dark: Dark palette:
+Settings/KernAuto/NotAuto: These palettes only apply while the current palette is //Kern Auto//.
+Settings/KernAuto/UseAuto: Use Kern Auto

@@ -11,5 +11,5 @@
   "source": "https://github.com/nikorion/TW-Themes",
   "type": "application/json",
   "plugin-type": "theme",
-  "dependents": "$:/themes/tiddlywiki/vanilla"
+  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/palettes"
 }

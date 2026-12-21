@@ -4,3 +4,4 @@ type: text/vnd.tiddlywiki
 * ''0.1.0'' (2026-12-01) -- Bonjour ! Le thème prend la suite du thème PKM (0.3.0) et du plugin PKM Palette (0.1.0), réunis en un seul thème qui livre sa palette et la sélectionne. Même apparence qu’avant ; la refonte vient ensuite.
 * (2026-12-21) -- Renommé Kern (il s’appelait Folio jusque-là) et refait sur le nouveau Folio : il garde son apparence (couleurs, titres, séparateur à la chèvre, encadrés) et gagne tout ce qu’apporte Folio. Le séparateur à la chèvre n’utilise plus de masque CSS.
 * (2026-12-21) -- Indépendant de Folio : Kern porte sa propre copie du socle commun des thèmes de nikorion et n’a besoin que de Vanilla.
+* (2026-12-21) -- Ses palettes et les réglages de Kern Auto passent dans le plugin //nikorion Palettes// (nouveaux titres `$:/palettes/nikorion/kern-…`), pour être présents avec n’importe quel thème ; Kern s’ouvre toujours sur Kern Auto.

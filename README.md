@@ -7,7 +7,7 @@
 
 TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in `src/<theme>/`. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Specimen page, and edit the theme from the browser.
 
-The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme.
+The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (`src/palettes/`), so that every palette is there whatever the active theme.
 
 The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.
 
@@ -16,7 +16,7 @@ The work stands in three layers. A common base, the same in every theme, makes t
 ```bash
 pnpm install
 pnpm dev      # dev wiki with hot reload; the URL (random free port) is printed on start
-pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, and the demo in docs/
+pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, TW-Palettes-Plugin.json, and the demo in docs/
 pnpm flexoki  # regenerate the Flexoki-APCA palettes of Folio
 pnpm palettes # regenerate the Auto palette of each theme, check the keys and the contrasts
 pnpm backdrop # regenerate the page backdrop of Folio
@@ -54,10 +54,14 @@ The files of `wiki/tiddlers/` present when the server started stay in the wiki, 
 1. Create `src/<theme>/plugin.info` with the title `$:/themes/nikorion/<theme>` and `"plugin-type": "theme"`.
 2. Link `src/<theme>` as `nikorion/<theme>` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, so TiddlyWiki finds the plugin.
 3. Add `"nikorion/<theme>"` to the `plugins` of `wiki/tiddlywiki.info`.
-4. Title its palettes `$:/themes/nikorion/<theme>/palettes/<variant>` and tag them `$:/tags/Palette`, so the Dashboard lists them.
-5. Give each palette a `color-scheme` field: `light`, `dark`, or `light dark` for a palette that follows the system.
+4. Name its default palette in `palettes/select.tid`, a `$:/palette` tiddler whose text is the title of that palette, and list `$:/plugins/nikorion/palettes` next to Vanilla in the `dependents` of its `plugin.info` when that palette comes from nikorion Palettes.
 
 The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the demo.
+
+## Add a palette
+
+1. Create its file in `src/palettes/palettes/`, with the title `$:/palettes/nikorion/<name>`, the tag `$:/tags/Palette`, a value for every key of the Vanilla palette, and a `color-scheme` field: `light`, `dark`, or `light dark` for a palette that follows the system. Do it with the dev server stopped: a palette created in the browser is written back into the active theme, not into the plugin.
+2. Add it to a family of `FAMILIES` in `scripts/palettes.mjs`, then run `pnpm palettes`, which writes the Auto palette of the family and checks the contrast.
 
 ## The demo
 
@@ -65,8 +69,8 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## Rules shared by the themes
 
-- **Any palette works.** The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (`var(--tpc-<key>)`), and hard-code no colour. An extra key (`nk-…`) names a role, with the same name in every theme and palette of the repository (`nk-hl-keyword`, `nk-tiddler-shade`), and always falls back to a Vanilla key, so a theme still renders with a palette it does not know.
-- **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla, never another nikorion theme.
+- **Any palette works.** The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (`var(--tpc-<key>)`), and hard-code no colour. An extra key (`nk-…`) names a role, with the same name in every theme and palette of the repository (`nk-hl-keyword`, `nk-tiddler-shade`), and always falls back to a Vanilla key, so a theme still renders with a palette it does not know. The palettes are in the nikorion Palettes plugin, not in a theme: each one is there whatever the active theme, and the dev wiki offers all of them with every theme.
+- **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla and nikorion Palettes, which holds its default palette, never another nikorion theme.
 - **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for the Flexoki-APCA palettes, 3:1 for field borders and the focus outline (WCAG 1.4.11).
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).
 - **A common base, copied in every theme**, for an interface that is accessible, readable, easy to use and elegant: typography, link icons, keyboard focus of fields, controls, tables, notices, editor, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them, and `pnpm socle` reports a copy that differs or is missing. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty `list-after` field so that they come after the common base and win over it. The look of Folio (page backdrop, effects, paper of the tiddlers, site title in Rochester) is its own, outside the common base.
@@ -74,9 +78,9 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## Folio
 
-Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21. Its own palettes take the colours of [Flexoki](https://stephango.com/flexoki) reworked for contrast: *Flexoki-APCA Light*, *Flexoki-APCA Dark*, and *Flexoki-APCA Auto*, which follows the light or dark setting of the system. Any other palette works too.
+Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21. Its default palette is *Flexoki-APCA Auto*, of the nikorion Palettes plugin, which follows the light or dark setting of the system with *Flexoki-APCA Light* and *Flexoki-APCA Dark*: the colours of [Flexoki](https://stephango.com/flexoki) reworked for contrast. Any other palette works too.
 
-**Palettes.** The light and dark palettes are generated by `scripts/flexoki-palettes.mjs`: never edit them by hand, change the script, then run `pnpm flexoki` and `pnpm palettes`. They have 3 layers, like the Flexoki palettes of the core: base colours, roles (text, muted text, link…), then the Vanilla keys. For each text role, the script moves from the Flexoki step towards more contrast until the role reaches 7:1 and its APCA level: Lc 90 for body text in light mode and Lc 85 in dark mode, Lc 75 for links, headings and code, Lc 60 for secondary text, Lc 45 for very muted text and icons. Links keep one fixed lightness per mode, so all accents look alike in weight.
+**Flexoki-APCA palettes.** The light and dark palettes are generated by `scripts/flexoki-palettes.mjs` into `src/palettes/palettes/`: never edit them by hand, change the script, then run `pnpm flexoki` and `pnpm palettes`. They have 3 layers, like the Flexoki palettes of the core: base colours, roles (text, muted text, link…), then the Vanilla keys. For each text role, the script moves from the Flexoki step towards more contrast until the role reaches 7:1 and its APCA level: Lc 90 for body text in light mode and Lc 85 in dark mode, Lc 75 for links, headings and code, Lc 60 for secondary text, Lc 45 for very muted text and icons. Links keep one fixed lightness per mode, so all accents look alike in weight.
 
 **Typography.** Body text at 17px, weight 400, in Segoe UI Variable; headings in Palatino Linotype, never bold; code in JetBrains Mono, brought to the x-height of the text. Each stack ends with free fonts found on Linux. Domitian, a free Palatino clone, and Rochester, the script font of the site title, are shipped in `src/folio/fonts/`. Text blocks are at most 32.8em wide, so lines keep under 80 characters (WCAG 1.4.8); tables, code and forms keep the whole width.
 
@@ -90,13 +94,13 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on the common base. On top of it, its own stylesheets set the site title and the headings in Palatino with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (`<hr>`) with the goat logo, inlined in the colour of the text without a CSS mask; a double border around tiddlers; the text in Inter; the coloured blocks `info0`, `interro0` and `alert0` in Verdana; the Obsidian code highlighting; and overrides of Kookma plugins (Refnotes, Tweaks, Shiraz).
 
-It ships 3 palettes: *Kern Light*, *Kern Dark*, and *Kern Auto*. *Kern Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads the light or dark palette named in `$:/config/nikorion/kern/palette-light` and `palette-dark` according to `$:/info/browser/darkmode`. Any palette can be chosen in the settings tab. Kern Light and Kern Dark also give the Obsidian colours of code highlighting (`nk-hl-*` keys, on a dark block of their own, `nk-hl-background`), which the common base applies in every theme. After changing `light.tid` or `dark.tid`, run `pnpm palettes`.
+Its default palette is *Kern Auto*, of the nikorion Palettes plugin, with *Kern Light* and *Kern Dark*. *Kern Auto* (`kern-auto.tid`, generated) takes each value from `pick/kern.tid`, which reads the light or dark palette named in `$:/config/nikorion/palettes/kern-light` and `kern-dark` according to `$:/info/browser/darkmode`. Any palette can be chosen in the *nikorion Palettes* settings tab. Kern Light and Kern Dark also give the Obsidian colours of code highlighting (`nk-hl-*` keys, on a dark block of their own, `nk-hl-background`), which the common base applies in every theme. After changing `kern-light.tid` or `kern-dark.tid`, run `pnpm palettes`.
 
 Kern uses the fonts Inter and Palatino Linotype when they are installed.
 
 ## Install a theme
 
-1. Link `src/<theme>` as `nikorion/<theme>` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list `"nikorion/<theme>"` in the `plugins` of the wiki’s `tiddlywiki.info`.
+1. Link `src/<theme>` as `nikorion/<theme>`, and `src/palettes` as `nikorion/palettes`, in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list `"nikorion/<theme>"` and `"nikorion/palettes"` in the `plugins` of the wiki’s `tiddlywiki.info`. Without nikorion Palettes the theme still works, with the Vanilla palette.
 2. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
 3. Select the theme in *Control Panel → Appearance → Theme*, or create a `$:/theme` tiddler whose text is `$:/themes/nikorion/<theme>`. A theme cannot select itself, because TiddlyWiki reads `$:/theme` before it loads the theme plugins.
 
@@ -108,7 +112,8 @@ Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs
 |---|---|
 | `src/<theme>/` | Sources of a theme plugin |
 | `src/<theme>/styles/` | Stylesheets |
-| `src/<theme>/palettes/` | Palettes and the default selection |
+| `src/<theme>/palettes/` | Default palette of the theme |
+| `src/palettes/` | nikorion Palettes plugin: the palettes, their Auto switch and its settings |
 | `src/<theme>/overrides/` | Vanilla settings and copies of core tiddlers |
 | `src/<theme>/language/` | Readme, licence, history and settings in English and French |
 | `src/folio/fonts/` | Domitian and Rochester, with their licences |

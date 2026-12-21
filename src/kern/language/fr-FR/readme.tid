@@ -9,12 +9,7 @@ Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de 
 
 ! Ses palettes
 
-Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Il livre trois palettes :
-
-* //Kern Light// et //Kern Dark// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus.
-* //Kern Auto// : claire ou sombre selon le réglage de votre système, et bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → Kern// (Kern Light et Kern Dark par défaut).
-
-Quand Kern est le thème actif, //Kern Auto// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern Auto// dans la liste des palettes.
+Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Sa palette par défaut, //Kern Auto//, vient avec le plugin //nikorion Palettes//, qui livre aussi //Kern Light//, //Kern Dark// et les palettes de Folio : voir le readme de ce plugin. Quand Kern est le thème actif, //Kern Auto// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern Auto// dans la liste des palettes.
 
 Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La coloration du code utilise les clés facultatives `nk-hl-*` : Kern Light et Kern Dark donnent les couleurs d’Obsidian sur un bloc sombre, les palettes Flexoki-APCA les leurs ; avec une palette qui ne les a pas, le plugin de coloration garde ses couleurs.
 

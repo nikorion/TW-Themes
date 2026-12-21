@@ -1,0 +1,20 @@
+title: $:/plugins/nikorion/palettes/language/fr-FR/readme
+type: text/vnd.tiddlywiki
+
+Les palettes des thèmes de nikorion, dans un plugin à part pour être présentes quel que soit le thème actif : chacune fonctionne avec Folio, avec Kern et avec n’importe quel autre thème, car elle donne une valeur à toutes les clés de la palette Vanilla. Choisissez-la dans //Panneau de contrôle → Apparence → Palette//.
+
+! Flexoki-APCA
+
+* //Flexoki-APCA Light// et //Flexoki-APCA Dark// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens et le code gardent la teinte et la saturation de leur accent Flexoki et ne changent que de clarté, pour rester vifs), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 90 pour le texte courant de la palette claire, Lc 75 au moins pour le texte courant de la palette sombre et pour les liens, les titres et le code, Lc 60 pour le texte secondaire. Les liens restent sans soulignement.
+* //Flexoki-APCA Auto// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent). C’est la palette par défaut du thème Folio.
+
+Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de TiddlyWiki, qui gardent les paliers d’origine de Flexoki.
+
+! Kern
+
+* //Kern Light// et //Kern Dark// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus ; le code sur un bloc sombre, aux couleurs du style Obsidian de highlight.js.
+* //Kern Auto// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → nikorion Palettes// (Kern Light et Kern Dark par défaut). C’est la palette par défaut du thème Kern.
+
+! Clés propres
+
+En plus des clés de Vanilla, les palettes donnent des rôles que lisent les thèmes de nikorion, sous les mêmes noms dans toutes les palettes (`nk-hl-keyword` pour la couleur des mots-clés du code, `nk-tiddler-shade` pour l’ombre des tiddlers…). Un autre thème les ignore.
