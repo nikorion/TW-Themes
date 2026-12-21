@@ -1,6 +1,6 @@
 created: 20261209160000000
 creator: nikorion
-modified: 20261221230000000
+modified: 20261222100000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/codemirror
@@ -23,8 +23,9 @@ type: text/vnd.tiddlywiki
    Selectors start with "html .cm-editor": the base theme of CodeMirror scopes its rules with a
    generated class (.ͼ1 .cm-gutters…), one class and an element outweigh it.
    A palette whose code has a background of its own (nk-hl-background: Kern Light and Dark) has
-   token colours for that background, not for the editor: nothing is emitted either. */
-<%if [{$:/palette}indexes[]match[nk-hl-keyword]] -[{$:/palette}indexes[]match[nk-hl-background]then[nk-hl-keyword]] %>
+   token colours for that background, not for the editor: it gives those of the editor in the
+   nk-editor-hl-* keys, which win over nk-hl-*; without them nothing is emitted either. */
+<%if [{$:/palette}indexes[]match[nk-hl-keyword]] -[{$:/palette}indexes[]match[nk-hl-background]then[nk-hl-keyword]] [{$:/palette}indexes[]match[nk-editor-hl-keyword]then[nk-hl-keyword]] %>
 html:root {
 	--codemirror-6-tok-colours: nikorion;
 }
@@ -131,13 +132,13 @@ html .cm-editor .cm-matchingBracket {
 }
 html .cm-editor .cm-nonmatchingBracket,
 html .cm-editor .cm-specialChar {
-	color: var(--tpc-nk-hl-invalid);
+	color: var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid));
 }
 html .cm-editor .cm-placeholder {
 	color: var(--tpc-muted-foreground);
 }
 html .cm-editor .cm-trailingSpace {
-	background-color: color-mix(in srgb, var(--tpc-nk-hl-invalid) 25%, transparent);
+	background-color: color-mix(in srgb, var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid)) 25%, transparent);
 }
 
 /* Search panel: the fork gives it the background and text of the tiddler (!important) and takes
@@ -215,7 +216,7 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-completionInfo {
 /* Bold tokens: Medium (500) in dark mode, where the Bold of JetBrains Mono glared (key
    nk-editor-bold of the palette, 2026-12-12); Bold in light mode. */
 html .cm-editor .tok-heading {
-	color: var(--tpc-nk-hl-constant);
+	color: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
 	font-weight: var(--tpc-nk-editor-bold, 600);
 }
 html .cm-editor .tok-strong {
@@ -226,50 +227,50 @@ html .cm-editor .tok-emphasis {
 }
 html .cm-editor .tok-link,
 html .cm-editor .tok-url {
-	color: var(--tpc-nk-hl-variable);
+	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
 }
 html .cm-editor .tok-comment {
-	color: var(--tpc-nk-hl-comment);
+	color: var(--tpc-nk-editor-hl-comment, var(--tpc-nk-hl-comment));
 }
 html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator {
-	color: var(--tpc-nk-hl-punct);
+	color: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
 }
 html .cm-editor .tok-keyword,
 html .cm-editor .tok-inserted {
-	color: var(--tpc-nk-hl-keyword);
+	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
 }
 html .cm-editor .tok-string,
 html .cm-editor .tok-string2 {
-	color: var(--tpc-nk-hl-string);
+	color: var(--tpc-nk-editor-hl-string, var(--tpc-nk-hl-string));
 }
 html .cm-editor .tok-number {
-	color: var(--tpc-nk-hl-number);
+	color: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
 }
 html .cm-editor .tok-className,
 html .cm-editor .tok-macroName,
 html .cm-editor .tok-variableName.tok-definition {
-	color: var(--tpc-nk-hl-function);
+	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
 }
 html .cm-editor .tok-atom,
 html .cm-editor .tok-bool,
 html .cm-editor .tok-literal,
 html .cm-editor .tok-typeName {
-	color: var(--tpc-nk-hl-constant);
+	color: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
 }
 html .cm-editor .tok-variableName,
 html .cm-editor .tok-variableName2,
 html .cm-editor .tok-propertyName,
 html .cm-editor .tok-labelName {
-	color: var(--tpc-nk-hl-variable);
+	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
 }
 html .cm-editor .tok-invalid,
 html .cm-editor .tok-deleted {
-	color: var(--tpc-nk-hl-invalid);
+	color: var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid));
 }
 html .cm-editor .tok-meta,
 html .cm-editor .tok-namespace {
-	color: var(--tpc-nk-hl-feature);
+	color: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
 }
 
 /* ---------- Alignment with the reading view (styles/highlight) ----------
@@ -289,11 +290,11 @@ html .cm-editor .tok-lang-json > [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > .tok-lang-json.tok-punctuation,
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"],
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"] > span {
-	color: var(--tpc-nk-hl-punct);
+	color: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
 }
 html .cm-editor .tok-lang-json.tok-bool,
 html .cm-editor .tok-lang-json.tok-null {
-	color: var(--tpc-nk-hl-keyword);
+	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
 }
 
 /* JavaScript: variables plain (properties keep the variable colour, like .hljs-property), "this" as a
@@ -302,13 +303,13 @@ html .cm-editor .tok-lang-javascript.tok-variableName {
 	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor .tok-lang-javascript.tok-self {
-	color: var(--tpc-nk-hl-variable);
+	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
 }
 html .cm-editor .tok-lang-javascript.tok-function {
-	color: var(--tpc-nk-hl-function);
+	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
 }
 html .cm-editor .tok-lang-javascript.tok-null {
-	color: var(--tpc-nk-hl-constant);
+	color: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
 }
 
 /* CSS */
@@ -317,26 +318,26 @@ html .cm-editor .tok-lang-css.tok-atom {
 	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 }
 html .cm-editor .tok-lang-css.tok-tagname {
-	color: var(--tpc-nk-hl-keyword);
+	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
 }
 html .cm-editor .tok-lang-css.tok-labelName {
-	color: var(--tpc-nk-hl-function);
+	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
 }
 html .cm-editor .tok-lang-css.tok-unit,
 html .cm-editor .tok-lang-css.tok-color {
-	color: var(--tpc-nk-hl-number);
+	color: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
 }
 html .cm-editor .tok-lang-css.tok-pseudo,
 html .cm-editor .tok-lang-css.tok-attribute,
 html .cm-editor .tok-lang-css.tok-modifier,
 html .cm-editor .tok-lang-css.tok-opkeyword {
-	color: var(--tpc-nk-hl-feature);
+	color: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
 }
 
 /* HTML: element names like the attributes (.hljs-name), brackets of the tags too (.hljs-tag) */
 html .cm-editor .tok-lang-html.tok-tagname,
 html .cm-editor .tok-lang-html.tok-punctuation {
-	color: var(--tpc-nk-hl-variable);
+	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
 }
 
 /* WikiText (the fork analyses it with the parser of TiddlyWiki): elements and widgets like HTML,
@@ -345,16 +346,16 @@ html .cm-editor .tok-lang-html.tok-punctuation {
 html .cm-editor .tok-lang-tiddlywiki.tok-tagname,
 html .cm-editor .tok-lang-tiddlywiki.tok-widget,
 html .cm-editor .tok-lang-tiddlywiki.tok-attribute {
-	color: var(--tpc-nk-hl-variable);
+	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-function {
-	color: var(--tpc-nk-hl-function);
+	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-opkeyword {
-	color: var(--tpc-nk-hl-keyword);
+	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-mark {
-	color: var(--tpc-nk-hl-punct);
+	color: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
 }
 /* Three kinds whose colour alone hardly stood out from the text (request of the user, 2026-12-20):
    7:1 on the editor leaves the light comments next to the text (#403E3C on #282726). Comments

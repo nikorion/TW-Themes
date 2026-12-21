@@ -240,6 +240,10 @@ const pairs = [
 	...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 		.map((k) => [`nk-hl-${k}`, "nk-hl-background", 7, 0]),
 	["nk-hl-comment", "nk-hl-background", 7, 0],
+	// The same tokens in the editor, for a palette whose nk-hl-* are made for a block of their own
+	["nk-editor-hl-comment", "tiddler-editor-background", 7, 60],
+	...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
+		.map((k) => [`nk-editor-hl-${k}`, "tiddler-editor-background", 7, 75]),
 ];
 
 // ---------- Main ----------

@@ -160,3 +160,14 @@ nk-hl-constant: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" k
 nk-hl-variable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-variable"/>
 nk-hl-invalid: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-invalid"/>
 nk-hl-feature: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-feature"/>
+nk-editor-hl-comment: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-comment"/>
+nk-editor-hl-punct: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-punct"/>
+nk-editor-hl-keyword: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-keyword"/>
+nk-editor-hl-string: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-string"/>
+nk-editor-hl-number: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-number"/>
+nk-editor-hl-function: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-function"/>
+nk-editor-hl-constant: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-constant"/>
+nk-editor-hl-variable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-variable"/>
+nk-editor-hl-invalid: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-invalid"/>
+nk-editor-hl-feature: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-feature"/>
+nk-editor-bold: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-bold"/>

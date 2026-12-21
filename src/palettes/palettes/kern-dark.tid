@@ -160,3 +160,14 @@ nk-hl-constant: #bbdc9d
 nk-hl-variable: #bdd8d0
 nk-hl-invalid: #ced3d6
 nk-hl-feature: #c0d5e4
+nk-editor-hl-comment: #ced3d6
+nk-editor-hl-punct: #ced3d6
+nk-editor-hl-keyword: #bbdc9d
+nk-editor-hl-string: #f8c99a
+nk-editor-hl-number: #ffcd22
+nk-editor-hl-function: #ffffff
+nk-editor-hl-constant: #bbdc9d
+nk-editor-hl-variable: #bdd8d0
+nk-editor-hl-invalid: #ced3d6
+nk-editor-hl-feature: #c0d5e4
+nk-editor-bold: 500
