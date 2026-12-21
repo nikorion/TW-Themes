@@ -10,14 +10,14 @@ type: text/vnd.tiddlywiki
 Shared by the Dashboard, the theme picker and the light/dark switch.
 
 A theme's palettes: tagged $:/tags/Palette, titled under the theme title followed by "/"
-(for example $:/themes/nikorion/folio/palettes/dark). Light and dark variants: field
+(for example $:/themes/nikorion/kern/palettes/dark). Light and dark variants: field
 color-scheme exactly "light" or "dark"; "light dark" = a palette that follows the system.
 
 TiddlyWiki registers the shadow tiddlers of the ACTIVE theme only: the palettes of another
 theme do not exist until it is activated. nk-themes.inventory reads them from the plugin
 tiddler itself (its JSON text), for every theme, active or not.
 Vanilla ships no palette: its palette is the core's $:/palettes/Vanilla. So activating a theme deletes $:/palette instead
-of setting it: the $:/palette shadow of the new theme (Folio Auto for Folio) then applies,
+of setting it: the $:/palette shadow of the new theme (Flexoki-APCA Auto for Folio, Kern Auto for Kern) then applies,
 else the core one (Vanilla).
 -->
 
@@ -28,8 +28,8 @@ else the core one (Vanilla).
 \function nk-themes.own-palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] :filter[removeprefix<theme>prefix[/]] :sort[get[name]else{!!title}]
 
 <!-- Core palettes offered with a theme for comparison: the original Flexoki palettes of TiddlyWiki,
-with Vanilla and with Flexoki-APCA (whose palettes are Flexoki reworked for contrast). -->
-\function nk-themes.compare-palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/Flexoki]sort[]] :filter[[$:/themes/tiddlywiki/vanilla $:/themes/nikorion/flexoki-apca]enlist-input[]match<theme>]
+with Vanilla and with Folio (whose Flexoki-APCA palettes are Flexoki reworked for contrast). -->
+\function nk-themes.compare-palettes(theme) [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/Flexoki]sort[]] :filter[[$:/themes/tiddlywiki/vanilla $:/themes/nikorion/folio]enlist-input[]match<theme>]
 
 <!-- Splits a palette name at each capital: FlexokiLight → Flexoki Light -->
 \define nk-themes.camel-split() (?=[A-Z])

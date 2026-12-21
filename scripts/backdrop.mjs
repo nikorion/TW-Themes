@@ -1,6 +1,6 @@
-// Page backdrop of Folio and Flexoki-APCA: a plain page background under a grain of worn steel.
+// Page backdrop of Folio (inherited by Kern): a plain page background under a grain of worn steel.
 //
-//   node scripts/backdrop.mjs     write src/folio/styles/backdrop.tid and src/flexoki-apca/styles/backdrop.tid
+//   node scripts/backdrop.mjs     write src/folio/styles/backdrop.tid
 //
 // The grain is one SVG image the size of the window (background-size: cover, fixed, not tiled: the
 // broad blotches of the wear would show the repeat of a tile), drawn by SVG filters, black and white
@@ -67,7 +67,7 @@ html body.tc-body::before {
 }
 `;
 
-for (const theme of ["folio", "flexoki-apca"]) {
+for (const theme of ["folio"]) {
 	const file = `src/${theme}/styles/backdrop.tid`;
 	const header = readFileSync(file, "utf8").split("\n\n")[0];
 	writeFileSync(file, `${header}\n\n${body}`);

@@ -18,7 +18,7 @@ text on the paper and the page, then the accents. Each value is rendered as wiki
 colour procedure that reads the previewed palette (the core one reads $:/palette), so that
 <<colour …>> links and values computed at render time (an Auto palette) resolve too. It lives here,
 not in $:/snippets/currpalettepreview, so that the theme overrides one tiddler of the core instead
-of two (choice of the user, 2026-12-20). Identical copy in Folio and Flexoki-APCA. -->
+of two (choice of the user, 2026-12-20). Kern inherits it from Folio. -->
 \procedure nk-palette-lingo(key)
 <$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
 <$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/]addsuffix<_lang>addsuffix[/]addsuffix<key>] }}}>

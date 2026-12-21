@@ -50,7 +50,7 @@ Wide3Status: To do
 Wide3Summary: Translate the interface strings of every plugin.
 Figure: A picture with its caption.
 H2Blocks: Coloured blocks
-Blocks: Classes `info0`, `interro0` and `alert0` of Folio; other themes show them as plain text.
+Blocks: Classes `info0`, `interro0` and `alert0` of Kern; other themes show them as plain text.
 H2Controls: Interface controls
 Notify: Show a notification
 Notice: A notification, to check its colours and its position.

@@ -1,0 +1,5 @@
+title: $:/themes/nikorion/kern/language/fr-FR/history
+type: text/vnd.tiddlywiki
+
+* ''0.1.0'' (2026-12-01) -- Bonjour ! Le thème prend la suite du thème PKM (0.3.0) et du plugin PKM Palette (0.1.0), réunis en un seul thème qui livre sa palette et la sélectionne. Même apparence qu’avant ; la refonte vient ensuite.
+* (2026-12-21) -- Renommé Kern (il s’appelait Folio jusque-là) et refait sur le nouveau Folio : il garde son apparence (couleurs, titres, séparateur à la chèvre, encadrés) et gagne tout ce qu’apporte Folio. Le séparateur à la chèvre n’utilise plus de masque CSS.

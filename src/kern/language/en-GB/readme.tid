@@ -1,0 +1,41 @@
+title: $:/themes/nikorion/kern/language/en-GB/readme
+type: text/vnd.tiddlywiki
+
+Kern is the first nikorion theme, rebuilt on top of Folio: it keeps everything Folio brings (contrast checked to WCAG AAA and APCA, controls, tables, notices, link icons, the CodeMirror 6 editor, optional effects) and gives it back the look of the first theme.
+
+! What it is
+
+A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It depends on Folio, which depends on Vanilla: both stay loaded, nothing is copied. Kern only adds what makes its look, and wins where both themes style the same thing. The settings of Folio (its effects) apply to Kern too.
+
+! Its palettes
+
+Kern works with any palette: pick one in //Control Panel → Appearance → Palette//. It ships three palettes of its own:
+
+* //Kern Light// and //Kern Dark//: soft colours, no pure white or black, text contrast of 7:1 or more.
+* //Kern Auto//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → Kern// (Kern Light and Kern Dark by default).
+
+While Kern is the active theme, //Kern Auto// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Kern Auto// in the list of palettes.
+
+The stylesheets hard-code no colour: they read the palette. Code highlighting uses optional keys (`nk-hljs-*`); a palette without them gets the dark Obsidian colours.
+
+! What it changes on top of Folio
+
+|!Part |!Tiddlers |
+|Headings |`$:/themes/nikorion/kern/styles/headings`: site title and headings in Palatino with discretionary ligatures, h1 centred between two rules, h2 followed by a rule, h3 in the text font, bold |
+|Rules |`$:/themes/nikorion/kern/styles/hr`: `<hr>` with the goat logo between two lines, in the colour of the text |
+|Body text |Inter font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
+|Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
+|Code highlighting |`$:/themes/nikorion/kern/styles/highlight`: Obsidian colours for highlight.js |
+|Palette variables |`$:/themes/nikorion/kern/styles/properties`: CSS variables for the optional keys of Kern, which the core does not emit |
+|Vanilla settings |text font, sticky titles |
+|Third-party overrides |Kookma Refnotes footnote counter, Kookma Tweaks headings (emptied), Shiraz Formatter highlight colours |
+
+! Loading order
+
+The plugin declares `plugin-priority` 110, above the 100 of Folio: TiddlyWiki registers the shadow tiddlers of plugins in ascending priority, the last one winning, so Kern overrides Folio, and both override the core (0) and ordinary plugins and themes (1).
+
+! Requirements
+
+* The Folio and Vanilla themes must be installed.
+* TiddlyWiki >= 5.3.5.
+* The fonts //Inter// and //Palatino Linotype// are not shipped (Folio ships Domitian, a free clone of Palatino, used where Palatino is missing): install Inter on the machine or with the Font Manager plugin.

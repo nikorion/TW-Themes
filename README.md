@@ -7,7 +7,7 @@
 
 TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in `src/<theme>/`. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Specimen page, and edit the theme from the browser.
 
-The repository has 2 themes, both experimental: Flexoki-APCA, the default of the dev wiki and the demo, and Folio.
+The repository has 2 themes, both experimental: Folio, the default of the dev wiki and the demo, and Kern, which builds on Folio with the look of the first nikorion theme.
 
 ## Work on the themes
 
@@ -15,7 +15,7 @@ The repository has 2 themes, both experimental: Flexoki-APCA, the default of the
 pnpm install
 pnpm dev      # dev wiki with hot reload; the URL (random free port) is printed on start
 pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, and the demo in docs/
-pnpm flexoki  # regenerate the light and dark palettes of Flexoki-APCA
+pnpm flexoki  # regenerate the Flexoki-APCA palettes of Folio
 pnpm palettes # regenerate the Auto palette of each theme, check the keys and the contrasts
 pnpm backdrop # regenerate the page backdrop of both themes
 ```
@@ -40,7 +40,7 @@ Activating a theme deletes `$:/palette` rather than setting it. TiddlyWiki regis
 While `pnpm dev` runs, whatever you create or edit in the browser is written into the sources of a theme and removed from `wiki/tiddlers/`:
 
 - a tiddler that a theme already ships updates its source file;
-- a new tiddler goes to the theme its title belongs to (`$:/themes/nikorion/<theme>/…`), otherwise to the active theme (Flexoki-APCA when Vanilla is active);
+- a new tiddler goes to the theme its title belongs to (`$:/themes/nikorion/<theme>/…`), otherwise to the active theme (Folio when Vanilla is active);
 - inside that theme, the type of the tiddler picks the folder: `overrides/` for a title that the core, Vanilla or another plugin already ships, then `images/`, `styles/`, `palettes/`, `procedures/`, `ui/`, `config/`, and `content/` for anything else;
 - a tiddler deleted in the browser deletes its source file or its line of a `.multids`, after a confirmation that names it and says what git can restore.
 
@@ -58,24 +58,24 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## The demo
 
-`pnpm build` writes a read-only demo into `docs/`: the dev wiki without the editing tools, opening on the Dashboard and the Specimen page with Flexoki-APCA. The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
+`pnpm build` writes a read-only demo into `docs/`: the dev wiki without the editing tools, opening on the Dashboard and the Specimen page with Folio. The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
 
 ## Rules shared by the themes
 
 - **Any palette works.** The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (`var(--tpc-<key>)`), and hard-code no colour. A key of their own (`nk-…`) always falls back to a Vanilla key, so a theme still renders with a palette it does not know.
-- **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins.
-- **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for Flexoki-APCA, 3:1 for field borders and the focus outline (WCAG 1.4.11).
+- **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Kern depends on Folio in the same way, with `plugin-priority` 110, so its shadow tiddlers win over Folio’s.
+- **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for the Flexoki-APCA palettes, 3:1 for field borders and the focus outline (WCAG 1.4.11).
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).
-- **Shared stylesheets**, identical in both themes: the page backdrop (plain background under a grain of worn steel, written by `pnpm backdrop`), link icons, keyboard focus of fields, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row.
+- **Kern inherits every stylesheet of Folio**, among them the page backdrop (plain background under a grain of worn steel, written by `pnpm backdrop`), link icons, keyboard focus of fields, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row.
 - **Copies of core tiddlers** (palette chooser, date under the title, tag list) sit in `overrides/`. Compare them with the core at each TiddlyWiki upgrade.
 
-## Flexoki-APCA
+## Folio
 
-Flexoki-APCA is a complete theme on top of Vanilla, with the colours of [Flexoki](https://stephango.com/flexoki) reworked for contrast. It ships 3 palettes: *Flexoki-APCA Light*, *Flexoki-APCA Dark*, and *Flexoki-APCA Auto*, which follows the light or dark setting of the system.
+Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21. Its own palettes take the colours of [Flexoki](https://stephango.com/flexoki) reworked for contrast: *Flexoki-APCA Light*, *Flexoki-APCA Dark*, and *Flexoki-APCA Auto*, which follows the light or dark setting of the system. Any other palette works too.
 
 **Palettes.** The light and dark palettes are generated by `scripts/flexoki-palettes.mjs`: never edit them by hand, change the script, then run `pnpm flexoki` and `pnpm palettes`. They have 3 layers, like the Flexoki palettes of the core: base colours, roles (text, muted text, link…), then the Vanilla keys. For each text role, the script moves from the Flexoki step towards more contrast until the role reaches 7:1 and its APCA level: Lc 90 for body text in light mode and Lc 85 in dark mode, Lc 75 for links, headings and code, Lc 60 for secondary text, Lc 45 for very muted text and icons. Links keep one fixed lightness per mode, so all accents look alike in weight.
 
-**Typography.** Body text at 17px, weight 400, in Segoe UI Variable; headings in Palatino Linotype, never bold; code in JetBrains Mono, brought to the x-height of the text. Each stack ends with free fonts found on Linux. Domitian, a free Palatino clone, and Rochester, the script font of the site title, are shipped in `src/flexoki-apca/fonts/`. Text blocks are at most 32.8em wide, so lines keep under 80 characters (WCAG 1.4.8); tables, code and forms keep the whole width.
+**Typography.** Body text at 17px, weight 400, in Segoe UI Variable; headings in Palatino Linotype, never bold; code in JetBrains Mono, brought to the x-height of the text. Each stack ends with free fonts found on Linux. Domitian, a free Palatino clone, and Rochester, the script font of the site title, are shipped in `src/folio/fonts/`. Text blocks are at most 32.8em wide, so lines keep under 80 characters (WCAG 1.4.8); tables, code and forms keep the whole width.
 
 **Components.** Every control has a target of at least 44 × 44 px (WCAG 2.5.5). Buttons, fields and drop-down lists are drawn at 36px when no touch screen is present, inside that larger target; tabs are always drawn at 44px. Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows look like small tiddlers with a coloured edge. A button can take one of 4 classes: `nk-btn-primary` (main action), `nk-btn-quiet` (cancel), `nk-btn-danger` (permanent deletion) and `nk-btn-neutral`.
 
@@ -83,18 +83,18 @@ Flexoki-APCA is a complete theme on top of Vanilla, with the colours of [Flexoki
 
 **Effects.** 6 visual effects are off by default and can be turned on one by one in the settings tab: chrome on the tiddler titles, iridescent titanium on headings and on the site title, a metal border around tiddlers, glossy paper and sparkles. They are pure CSS and never apply in forced-colour mode.
 
-## Folio
+## Kern
 
-Folio is a theme made for reading, on top of Vanilla. It ships 3 palettes: *Folio Light*, *Folio Dark*, and *Folio Auto*. Its redesign started with the palettes.
+Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on top of Folio: it depends on Folio, gains everything Folio brings (contrast, controls, tables, notices, editor, effects), and keeps its own look where the two differ. Its own stylesheets set the site title and the headings in Palatino with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (`<hr>`) with the goat logo, inlined in the colour of the text without a CSS mask; the text in Inter; the coloured blocks `info0`, `interro0` and `alert0` in Verdana; the Obsidian code highlighting; and overrides of Kookma plugins (Refnotes, Tweaks, Shiraz).
 
-*Folio Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads the light or dark palette named in `$:/config/nikorion/folio/palette-light` and `palette-dark` according to `$:/info/browser/darkmode`. Any palette can be chosen in the settings tab. Its optional keys (`nk-hljs-*` for code highlighting, `nk-site-title-shadow`) get their value from `palettes/fallbacks.tid` when the current palette lacks them. After changing `light.tid`, `dark.tid` or `fallbacks.tid`, run `pnpm palettes`.
+It ships 3 palettes: *Kern Light*, *Kern Dark*, and *Kern Auto*. *Kern Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads the light or dark palette named in `$:/config/nikorion/kern/palette-light` and `palette-dark` according to `$:/info/browser/darkmode`. Any palette can be chosen in the settings tab. Its optional keys (`nk-hljs-*` for code highlighting, `nk-site-title-shadow`) get their value from `palettes/fallbacks.tid` when the current palette lacks them. After changing `light.tid`, `dark.tid` or `fallbacks.tid`, run `pnpm palettes`.
 
-Folio uses the fonts Inter, Palatino Linotype and JetBrains Mono when they are installed.
+Kern uses the fonts Inter and Palatino Linotype when they are installed.
 
 ## Install a theme
 
 1. Link `src/<theme>` as `nikorion/<theme>` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list `"nikorion/<theme>"` in the `plugins` of the wiki’s `tiddlywiki.info`.
-2. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
+2. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it. Kern also needs Folio: list `nikorion/folio` too.
 3. Select the theme in *Control Panel → Appearance → Theme*, or create a `$:/theme` tiddler whose text is `$:/themes/nikorion/<theme>`. A theme cannot select itself, because TiddlyWiki reads `$:/theme` before it loads the theme plugins.
 
 Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs 5.4.
@@ -108,7 +108,7 @@ Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs
 | `src/<theme>/palettes/` | Palettes and the default selection |
 | `src/<theme>/overrides/` | Vanilla settings and copies of core tiddlers |
 | `src/<theme>/language/` | Readme, licence, history and settings in English and French |
-| `src/flexoki-apca/fonts/` | Domitian and Rochester, with their licences |
+| `src/folio/fonts/` | Domitian and Rochester, with their licences |
 | `wiki/` | Dev wiki: Dashboard, Specimen, Inventory |
 | `demo/` | Settings of the demo |
 | `design/` | Notes on the visual design of TiddlyWiki, in French |
@@ -125,4 +125,4 @@ Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs
 
 ## Licence
 
-MIT licence, see `LICENSE`. The code highlighting stylesheet of Folio is the Obsidian theme of highlight.js, ported by Alexander Marenin (BSD 3-Clause licence). The Domitian font is by (URW)++ Design & Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (`src/flexoki-apca/fonts/Domitian-OFL.txt`). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (`src/flexoki-apca/fonts/Rochester-LICENSE.txt`). The colours of Flexoki-APCA come from Flexoki by Steph Ango, under the MIT licence.
+MIT licence, see `LICENSE`. The code highlighting stylesheet of Kern is the Obsidian theme of highlight.js, ported by Alexander Marenin (BSD 3-Clause licence). The Domitian font is by (URW)++ Design & Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (`src/folio/fonts/Domitian-OFL.txt`). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (`src/folio/fonts/Rochester-LICENSE.txt`). The colours of the Flexoki-APCA palettes come from Flexoki by Steph Ango, under the MIT licence.

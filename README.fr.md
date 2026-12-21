@@ -7,7 +7,7 @@
 
 TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans `src/<thème>/`. Un seul wiki de dev les montre tous : vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Specimen et modifiez le thème depuis le navigateur.
 
-Le dépôt contient 2 thèmes, tous deux expérimentaux : Flexoki-APCA, thème par défaut du wiki de dev et de la démo, et Folio.
+Le dépôt contient 2 thèmes, tous deux expérimentaux : Folio, thème par défaut du wiki de dev et de la démo, et Kern, construit sur Folio avec l’apparence du premier thème de nikorion.
 
 ## Travailler sur les thèmes
 
@@ -15,7 +15,7 @@ Le dépôt contient 2 thèmes, tous deux expérimentaux : Flexoki-APCA, thème 
 pnpm install
 pnpm dev      # wiki de dev avec rechargement à chaud ; l’adresse (port libre au hasard) s’affiche au démarrage
 pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, et la démo dans docs/
-pnpm flexoki  # régénère les palettes claire et sombre de Flexoki-APCA
+pnpm flexoki  # régénère les palettes Flexoki-APCA de Folio
 pnpm palettes # régénère la palette Auto de chaque thème, contrôle les clés et les contrastes
 pnpm backdrop # régénère le fond de page des deux thèmes
 ```
@@ -40,7 +40,7 @@ Activer un thème supprime `$:/palette` au lieu de le régler. TiddlyWiki n’en
 Pendant que `pnpm dev` tourne, tout ce que vous créez ou modifiez dans le navigateur est écrit dans les sources d’un thème et retiré de `wiki/tiddlers/` :
 
 - un tiddler qu’un thème livre déjà met à jour son fichier source ;
-- un nouveau tiddler va au thème auquel son titre appartient (`$:/themes/nikorion/<thème>/…`), sinon au thème actif (Flexoki-APCA quand Vanilla est actif) ;
+- un nouveau tiddler va au thème auquel son titre appartient (`$:/themes/nikorion/<thème>/…`), sinon au thème actif (Folio quand Vanilla est actif) ;
 - dans ce thème, le genre du tiddler choisit le dossier : `overrides/` pour un titre que le cœur, Vanilla ou un autre plugin livre déjà, puis `images/`, `styles/`, `palettes/`, `procedures/`, `ui/`, `config/`, et `content/` pour tout le reste ;
 - un tiddler supprimé dans le navigateur supprime son fichier source ou sa ligne de `.multids`, après une confirmation qui le nomme et dit ce que git peut restaurer.
 
@@ -58,24 +58,24 @@ Le build produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème à la 
 
 ## La démo
 
-`pnpm build` écrit dans `docs/` une démo en lecture seule : le wiki de dev sans les outils d’édition, ouvert sur le Dashboard et la page Specimen avec Flexoki-APCA. Les fichiers de `demo/` règlent le thème et la page d’accueil, et masquent les boutons qui créent ou modifient des tiddlers.
+`pnpm build` écrit dans `docs/` une démo en lecture seule : le wiki de dev sans les outils d’édition, ouvert sur le Dashboard et la page Specimen avec Folio. Les fichiers de `demo/` règlent le thème et la page d’accueil, et masquent les boutons qui créent ou modifient des tiddlers.
 
 ## Les règles communes aux thèmes
 
 - **Toute palette fonctionne.** Les feuilles de style ne lisent que les clés de la palette Vanilla du cœur, sous forme de variables CSS (`var(--tpc-<clé>)`), et n’écrivent aucune couleur en dur. Une clé propre au thème (`nk-…`) a toujours un repli vers une clé de Vanilla : le thème s’affiche encore avec une palette qu’il ne connaît pas.
-- **Vanilla reste chargé** comme dépendance, et rien n’en est copié. `plugin-priority` 100 fait passer les tiddlers shadow du thème devant ceux de Vanilla et des plugins ordinaires.
-- **Le contraste est mesuré, pas estimé.** `pnpm palettes` contrôle toutes les palettes du dépôt : 7:1 pour le texte (WCAG 1.4.6, niveau AAA), niveaux APCA par rôle pour Flexoki-APCA, 3:1 pour la bordure des champs et le contour du focus (WCAG 1.4.11).
+- **Vanilla reste chargé** comme dépendance, et rien n’en est copié. `plugin-priority` 100 fait passer les tiddlers shadow du thème devant ceux de Vanilla et des plugins ordinaires. Kern dépend de Folio de la même façon, avec une `plugin-priority` de 110 : ses tiddlers shadow passent devant ceux de Folio.
+- **Le contraste est mesuré, pas estimé.** `pnpm palettes` contrôle toutes les palettes du dépôt : 7:1 pour le texte (WCAG 1.4.6, niveau AAA), niveaux APCA par rôle pour les palettes Flexoki-APCA, 3:1 pour la bordure des champs et le contour du focus (WCAG 1.4.11).
 - **Les liens portent une icône.** Les liens du texte ne sont pas soulignés : une petite icône suit donc chacun d’eux, un maillon pour un tiddler, un maillon brisé pour un tiddler manquant, une flèche qui sort d’une boîte pour un autre site. Avec le texte et les liens tous deux à 7:1, la couleur seule ne peut pas les distinguer (WCAG 1.4.1).
-- **Feuilles partagées**, identiques dans les deux thèmes : le fond de page (fond uni sous un grain d’acier usé, écrit par `pnpm backdrop`), les icônes de liens, le focus clavier des champs, et un sélecteur de palettes qui remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette. Palettes claires et sombres sont rangées en 2 colonnes, et les versions claire et sombre d’une même palette sont toujours sur la même ligne.
+- **Kern hérite de toutes les feuilles de Folio**, dont le fond de page (fond uni sous un grain d’acier usé, écrit par `pnpm backdrop`), les icônes de liens, le focus clavier des champs, et un sélecteur de palettes qui remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette. Palettes claires et sombres sont rangées en 2 colonnes, et les versions claire et sombre d’une même palette sont toujours sur la même ligne.
 - **Les copies de tiddlers du cœur** (sélecteur de palettes, date sous le titre, liste des tags) sont dans `overrides/`. Comparez-les au cœur à chaque montée de version de TiddlyWiki.
 
-## Flexoki-APCA
+## Folio
 
-Flexoki-APCA est un thème complet construit sur Vanilla, avec les couleurs de [Flexoki](https://stephango.com/flexoki) retravaillées pour le contraste. Il livre 3 palettes : *Flexoki-APCA Light*, *Flexoki-APCA Dark* et *Flexoki-APCA Auto*, qui suit le réglage clair ou sombre du système.
+Folio est un thème complet construit sur Vanilla, nommé Flexoki-APCA jusqu’au 21 décembre 2026. Ses propres palettes reprennent les couleurs de [Flexoki](https://stephango.com/flexoki) retravaillées pour le contraste : *Flexoki-APCA Light*, *Flexoki-APCA Dark* et *Flexoki-APCA Auto*, qui suit le réglage clair ou sombre du système. Toute autre palette fonctionne aussi.
 
 **Palettes.** Les palettes claire et sombre sont générées par `scripts/flexoki-palettes.mjs` : ne les modifiez jamais à la main, changez le script, puis lancez `pnpm flexoki` et `pnpm palettes`. Elles ont 3 couches, comme les palettes Flexoki du cœur : couleurs de base, rôles (texte, texte atténué, lien…), puis clés de Vanilla. Pour chaque rôle de texte, le script part de la nuance de Flexoki et avance vers plus de contraste jusqu’à atteindre 7:1 et le niveau APCA du rôle : Lc 90 pour le texte courant en mode clair et Lc 85 en mode sombre, Lc 75 pour les liens, les titres et le code, Lc 60 pour le texte secondaire, Lc 45 pour le texte très atténué et les icônes. Les liens gardent une clarté fixe par mode, pour que tous les accents aient le même poids.
 
-**Typographie.** Texte courant en 17 px, graisse 400, en Segoe UI Variable ; titres en Palatino Linotype, jamais en gras ; code en JetBrains Mono, ramené à la hauteur des minuscules du texte. Chaque pile se termine par des polices libres présentes sous Linux. Domitian, un clone libre de Palatino, et Rochester, la police manuscrite du titre du wiki, sont livrées dans `src/flexoki-apca/fonts/`. Les blocs de texte font 32,8 em de large au plus, pour que les lignes restent sous 80 caractères (WCAG 1.4.8) ; tableaux, code et formulaires gardent toute la largeur.
+**Typographie.** Texte courant en 17 px, graisse 400, en Segoe UI Variable ; titres en Palatino Linotype, jamais en gras ; code en JetBrains Mono, ramené à la hauteur des minuscules du texte. Chaque pile se termine par des polices libres présentes sous Linux. Domitian, un clone libre de Palatino, et Rochester, la police manuscrite du titre du wiki, sont livrées dans `src/folio/fonts/`. Les blocs de texte font 32,8 em de large au plus, pour que les lignes restent sous 80 caractères (WCAG 1.4.8) ; tableaux, code et formulaires gardent toute la largeur.
 
 **Composants.** Chaque commande a une cible d’au moins 44 × 44 px (WCAG 2.5.5). Les boutons, champs et listes déroulantes sont dessinés à 36 px quand aucun écran tactile n’est présent, dans cette cible plus grande ; les onglets sont toujours dessinés à 44 px. Les tableaux défilent de côté au lieu de déborder. Alertes, notifications, brouillons, bandeau de rechargement et fenêtres modales ressemblent à de petits tiddlers bordés de couleur. Un bouton peut prendre l’une de 4 classes : `nk-btn-primary` (action principale), `nk-btn-quiet` (annuler), `nk-btn-danger` (suppression définitive) et `nk-btn-neutral`.
 
@@ -83,18 +83,18 @@ Flexoki-APCA est un thème complet construit sur Vanilla, avec les couleurs de [
 
 **Effets.** 6 effets visuels sont coupés par défaut et s’activent un par un dans l’onglet de réglages : chrome sur le titre des tiddlers, titane irisé sur les titres et sur le titre du wiki, cadre métallique autour des tiddlers, papier glacé et paillettes. Ils sont en pur CSS et ne s’appliquent jamais en mode de couleurs forcées.
 
-## Folio
+## Kern
 
-Folio est un thème pensé pour la lecture, construit sur Vanilla. Il livre 3 palettes : *Folio Light*, *Folio Dark* et *Folio Auto*. Sa refonte a commencé par les palettes.
+Kern est le premier thème de nikorion, nommé Folio jusqu’au 21 décembre 2026, refait sur Folio : il dépend de Folio, gagne tout ce que Folio apporte (contraste, commandes, tableaux, notifications, éditeur, effets) et garde sa propre apparence là où les deux diffèrent. Ses feuilles mettent le titre du wiki et les titres en Palatino avec ligatures, le h1 centré entre deux filets, le h2 suivi d’un filet, le h3 dans la police du texte, en gras ; le séparateur (`<hr>`) orné du logo de la chèvre, dans la couleur du texte et sans masque CSS ; le texte en Inter ; les encadrés `info0`, `interro0` et `alert0` en Verdana ; la coloration du code Obsidian ; et des surcharges de plugins Kookma (Refnotes, Tweaks, Shiraz).
 
-*Folio Auto* (`auto.tid`, généré) prend chaque valeur dans `pick.tid`, qui lit la palette claire ou sombre nommée dans `$:/config/nikorion/folio/palette-light` et `palette-dark`, selon `$:/info/browser/darkmode`. N’importe quelle palette peut être choisie dans l’onglet de réglages. Ses clés facultatives (`nk-hljs-*` pour la coloration du code, `nk-site-title-shadow`) prennent leur valeur dans `palettes/fallbacks.tid` quand la palette courante ne les a pas. Après avoir modifié `light.tid`, `dark.tid` ou `fallbacks.tid`, lancez `pnpm palettes`.
+Il livre 3 palettes : *Kern Light*, *Kern Dark* et *Kern Auto*. *Kern Auto* (`auto.tid`, généré) prend chaque valeur dans `pick.tid`, qui lit la palette claire ou sombre nommée dans `$:/config/nikorion/kern/palette-light` et `palette-dark`, selon `$:/info/browser/darkmode`. N’importe quelle palette peut être choisie dans l’onglet de réglages. Ses clés facultatives (`nk-hljs-*` pour la coloration du code, `nk-site-title-shadow`) prennent leur valeur dans `palettes/fallbacks.tid` quand la palette courante ne les a pas. Après avoir modifié `light.tid`, `dark.tid` ou `fallbacks.tid`, lancez `pnpm palettes`.
 
-Folio utilise les polices Inter, Palatino Linotype et JetBrains Mono quand elles sont installées.
+Kern utilise les polices Inter et Palatino Linotype quand elles sont installées.
 
 ## Installer un thème
 
 1. Liez `src/<thème>` sous le nom `nikorion/<thème>` dans le dossier désigné par `TIDDLYWIKI_PLUGIN_PATH`, puis ajoutez `"nikorion/<thème>"` aux `plugins` du `tiddlywiki.info` du wiki.
-2. Gardez `tiddlywiki/vanilla` dans ses `themes` : les deux thèmes en ont besoin.
+2. Gardez `tiddlywiki/vanilla` dans ses `themes` : les deux thèmes en ont besoin. Kern a aussi besoin de Folio : ajoutez aussi `nikorion/folio`.
 3. Choisissez le thème dans *Panneau de contrôle → Apparence → Thème*, ou créez un tiddler `$:/theme` dont le texte est `$:/themes/nikorion/<thème>`. Un thème ne peut pas se choisir lui-même : TiddlyWiki lit `$:/theme` avant de charger les plugins de thème.
 
 Les deux thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou sombre en direct demande la version 5.4.
@@ -108,7 +108,7 @@ Les deux thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou som
 | `src/<thème>/palettes/` | Palettes et sélection par défaut |
 | `src/<thème>/overrides/` | Réglages de Vanilla et copies de tiddlers du cœur |
 | `src/<thème>/language/` | Readme, licence, historique et réglages en anglais et en français |
-| `src/flexoki-apca/fonts/` | Domitian et Rochester, avec leurs licences |
+| `src/folio/fonts/` | Domitian et Rochester, avec leurs licences |
 | `wiki/` | Wiki de dev : Dashboard, Specimen, Inventory |
 | `demo/` | Réglages de la démo |
 | `design/` | Notes sur le design visuel de TiddlyWiki, en français |
@@ -125,4 +125,4 @@ Les deux thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou som
 
 ## Licence
 
-Licence MIT, voir `LICENSE`. La feuille de coloration du code de Folio est le thème Obsidian de highlight.js, porté par Alexander Marenin (licence BSD à 3 clauses). La police Domitian est de (URW)++ Design & Development et Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 (`src/flexoki-apca/fonts/Domitian-OFL.txt`). La police Rochester est de Gillian Fisher pour Font Diner, sous licence Apache 2.0 (`src/flexoki-apca/fonts/Rochester-LICENSE.txt`). Les couleurs de Flexoki-APCA viennent de Flexoki, de Steph Ango, sous licence MIT.
+Licence MIT, voir `LICENSE`. La feuille de coloration du code de Kern est le thème Obsidian de highlight.js, porté par Alexander Marenin (licence BSD à 3 clauses). La police Domitian est de (URW)++ Design & Development et Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 (`src/folio/fonts/Domitian-OFL.txt`). La police Rochester est de Gillian Fisher pour Font Diner, sous licence Apache 2.0 (`src/folio/fonts/Rochester-LICENSE.txt`). Les couleurs des palettes Flexoki-APCA viennent de Flexoki, de Steph Ango, sous licence MIT.

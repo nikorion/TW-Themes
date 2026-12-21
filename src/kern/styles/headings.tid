@@ -1,0 +1,111 @@
+created: 20260716104934733
+modified: 20261221120000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/headings
+type: text/css
+
+/* Headings of Kern, the traits of the first nikorion theme, which win over those of Folio (Kern is
+   loaded after Folio, which it depends on). Selectors start with "html body.tc-body" to outweigh
+   the "html …" selectors of Folio (styles/typography). Own heading styles, in place of the Kookma
+   Tweaks ones too (see $:/plugins/kookma/tweaks/styles/headings, emptied by this theme).
+   Serif: --nk-flexoki-serif of Folio (Palatino Linotype, then free clones, Domitian shipped by Folio). */
+
+/* Site title in Palatino with discretionary ligatures and an outline (nk-site-title-shadow, transparent
+   unless the palette sets it), in place of the Rochester of Folio. */
+html body.tc-body .tc-site-title {
+	font-family: var(--nk-flexoki-serif);
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+	font-weight: normal;
+	font-size: 3em;
+	line-height: 1.2;
+	padding-inline: 0;
+	margin-inline-start: 0;
+	color: var(--tpc-site-title-foreground);
+	text-shadow: -1px -1px 0   var(--tpc-nk-site-title-shadow),
+	              1px -1px 0   var(--tpc-nk-site-title-shadow),
+	             -1px  1px 0   var(--tpc-nk-site-title-shadow),
+	              1px  1px 0   var(--tpc-nk-site-title-shadow),
+	              1px  2px 6px var(--tpc-nk-site-title-shadow);
+	text-indent: 0.1em; /* glyph overhang + text-shadow clipped by the scrollable sidebar */
+}
+
+/* Tiddler title: Palatino with discretionary ligatures (as in Folio). */
+html body.tc-body .tc-titlebar .tc-title {
+	font-family: var(--nk-flexoki-serif);
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+
+/* h1 of the text: Palatino, centred between two rules. */
+html body.tc-body h1:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor) {
+	font-family: var(--nk-flexoki-serif);
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+	font-weight: normal;
+	font-size: 2.8rem;
+	color: inherit;
+	padding-bottom: 0.15em; /* keeps the descenders of g, p… from being clipped */
+	margin-block: 0 0.65rem;
+	line-height: 1.15;
+	text-align: center;
+	overflow: clip; /* crops the rules that overflow */
+}
+html body.tc-body h1:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor)::before,
+html body.tc-body h1:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor)::after {
+	content: "";
+	display: inline-block;
+	vertical-align: middle;
+	width: 50%;
+	height: 2px;
+	background: currentColor;
+	opacity: 0.8;
+	position: relative;
+}
+html body.tc-body h1:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor)::before {
+	margin-left: -50%;
+	right: 0.5rem; /* gap rule ↔ text */
+}
+html body.tc-body h1:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor)::after {
+	margin-right: -50%;
+	left: 0.5rem;
+}
+
+/* h2 of the text: Palatino, followed by a rule up to the end of the line. */
+html body.tc-body h2:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor) {
+	font-family: var(--nk-flexoki-serif);
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+	color: inherit;
+	padding-bottom: 0.12em;
+	margin-block: 0.8rem 0.23rem;
+	line-height: 1.2;
+	font-size: 1.8rem;
+	font-weight: normal;
+	overflow: clip;
+}
+html body.tc-body h2:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor)::after {
+	content: "";
+	display: inline-block;
+	vertical-align: middle;
+	height: 1px;
+	width: 100%;
+	margin-right: -100%; /* cancels the width → stays on the text line */
+	margin-left: 0.75rem; /* gap text ↔ rule */
+	background: currentColor;
+	opacity: 0.8;
+}
+
+/* h3 of the text: Inter, bold (the text font, not the serif of Folio). */
+html body.tc-body h3:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor) {
+	font-family: inherit;
+	font-variant-ligatures: normal;
+	color: inherit;
+	margin-block: 0.8rem 0.3rem;
+	line-height: 1.25;
+	font-size: 1.2rem;
+	font-weight: bold;
+}
+
+/* Plugin info item opened as a tiddler: keep its text in the normal text colour instead of the
+   link colour. */
+html body.tc-body a.tc-tiddlylink.tc-plugin-info {
+	color: var(--tpc-foreground);
+}

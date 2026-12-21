@@ -2,7 +2,7 @@
     "description": "TW-Themes development wiki",
     "plugins": [
         "nikorion/folio",
-        "nikorion/flexoki-apca",
+        "nikorion/kern",
         "tiddlywiki/highlight",
         "tiddlywiki/katex",
         "nikorion/plugin-info-tree",

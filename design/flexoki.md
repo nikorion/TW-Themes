@@ -1,6 +1,6 @@
 # Flexoki et ses palettes TiddlyWiki
 
-Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle finit par les palettes du thème Flexoki-APCA de ce dépôt, qui reprennent ces couleurs avec d’autres seuils de contraste.
+Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle finit par les palettes Flexoki-APCA du thème Folio de ce dépôt, qui reprennent ces couleurs avec d’autres seuils de contraste.
 
 Les faits sur Flexoki viennent de la page de l’auteur et de son dépôt GitHub, lus le 13 décembre 2026. Ceux sur TiddlyWiki viennent du clone de TiddlyWiki 5.4.1 (`C:\projects\_clones\tiddlywiki5--tiddlywiki`, révision `d6613220f`). Les contrastes ont été mesurés avec `outils/mesurer.mjs` du guide de la documentation numérique.
 
@@ -176,9 +176,9 @@ FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’atteint le
 
 Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de bord du wiki de dev de ce dépôt, pour comparer.
 
-## Les palettes du thème Flexoki-APCA
+## Les palettes Flexoki-APCA du thème Folio
 
-Le thème Flexoki-APCA de ce dépôt ne reprend pas les palettes du cœur. Il a ses propres palettes : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
+Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés internes `nk-flexoki-…` :
 
 - les couleurs de base : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
 - les rôles : `nk-flexoki-tx` (texte), `nk-flexoki-tx-2` (texte atténué), `nk-flexoki-link`, `nk-flexoki-bg` (fond des tiddlers), `nk-flexoki-bg-2` (fond de la page)… ;
@@ -228,7 +228,7 @@ Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plu
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
 | titre du wiki | magenta 600 / 400 | magenta 600 | `#FF8CC4` |
 
-Les fonds suivent les choix de Folio. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
+Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
 
 Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.
 

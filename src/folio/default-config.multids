@@ -1,4 +1,8 @@
-title: $:/config/nikorion/folio/
+title: $:/config/nikorion/folio/effects/
 
-palette-light: $:/themes/nikorion/folio/palettes/light
-palette-dark: $:/themes/nikorion/folio/palettes/dark
+chrome: no
+headings: no
+site-title: no
+frame: no
+gloss: no
+sparkles: no

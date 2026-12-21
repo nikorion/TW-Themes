@@ -1,0 +1,34 @@
+created: 20210726203613953
+creator: Pr4xis
+modified: 20260621190057363
+modifier: Pr4xis
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/infobox
+type: text/css
+
+/* Coloured blocks (info0, interro0, alert0), in Verdana. Folio has no rule for these classes. */
+.info0, .interro0, .alert0{
+font-size : 1.15em;
+line-height: 1.5;
+margin: 10px 0px; /* vertical then horizontal */
+padding: 10px 10px 20px; /* top, horizontal, bottom */
+border-radius: 6px;
+/*font-family: patrickhand;*/
+font-family: Verdana;
+}
+/* Standard palette keys only (message, notification, alert), plain colours, no gradient */
+.info0{
+background: var(--tpc-message-background);
+color: var(--tpc-message-foreground);
+border: solid var(--tpc-message-border) 1px;
+}
+.interro0{
+background: var(--tpc-notification-background);
+color: var(--tpc-foreground);
+border: solid var(--tpc-notification-border) 1px;
+}
+.alert0{
+background: var(--tpc-alert-background);
+color: var(--tpc-foreground);
+border: solid var(--tpc-alert-border) 1px;
+}

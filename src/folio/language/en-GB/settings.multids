@@ -2,9 +2,11 @@ title: $:/themes/nikorion/folio/language/en-GB/
 type: text/vnd.tiddlywiki
 
 Configs/Caption: Folio
-Settings/Palettes/Heading: Light and dark palettes
-Settings/Palettes/Hint: The //Folio Auto// palette follows the light or dark setting of your system, with the two palettes below. Any palette can be chosen; palettes that do not state whether they are light or dark appear in both lists.
-Settings/Palettes/Light: Light palette:
-Settings/Palettes/Dark: Dark palette:
-Settings/Palettes/NotAuto: These palettes only apply while the current palette is //Folio Auto//.
-Settings/Palettes/UseAuto: Use Folio Auto
+Effects/Intro: Visual effects, all off by default.
+Effects/Chrome: Chrome titles and buttons of the tiddlers
+Effects/Headings: Animated iridescent level 1 and 2 headings
+Effects/SiteTitle: Rainbow title of the wiki
+Effects/Frame: Metal frame around the tiddlers
+Effects/Gloss: Glazed paper reflection
+Effects/Sparkles: Holographic sparkles
+Subtitle/Modified: modified on

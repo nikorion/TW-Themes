@@ -1,45 +1,13 @@
 title: $:/themes/nikorion/folio/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Folio est un thème TiddlyWiki basé sur Vanilla, pensé pour la lecture : les feuilles de style de l’auteur, les surcharges de shadow tiddlers tiers (réglages du thème Vanilla, plugins Kookma) et la palette dont le thème tire ses couleurs, réunies dans un seul plugin.
-
-! Ce que c’est
-
-Un thème complet (type de plugin //theme//) : sélectionnez-le dans //Panneau de contrôle → Apparence → Thème//. Il s’appuie sur Vanilla, qui reste chargé comme dépendance (rien n’est copié), et y ajoute par-dessus les valeurs de réglages, les feuilles et les surcharges de l’auteur. Le layout n’est pas fourni : utilisez n’importe quel layout (Layout par exemple).
+Folio est un thème de lecture fondé sur Vanilla. Ses propres palettes reprennent les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, retravaillé pour le contraste ; toute autre palette fonctionne aussi, le thème prend alors ses couleurs. Il ajoute un fond de page (un fond uni assorti à la palette, sous un léger grain d’acier usé) et des icônes de lien : une petite icône après chaque lien du texte d’un tiddler, un maillon pour un lien vers un tiddler, un maillon brisé pour un lien vers un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte pour un lien vers un autre site, pour reconnaitre les liens sans se fier à la couleur. Les bordures des champs de saisie et le focus clavier se voient nettement. Le texte est en 17 pixels, sur des lignes de 80 caractères au plus, avec des titres en Palatino ; quand une police manque, une police libre du même genre la remplace, et le thème livre Domitian, un clone libre de Palatino, pour les titres. Le titre du wiki est en Rochester, une police cursive livrée elle aussi avec le thème. Les titres écrits dans les tiddlers (`!`, `!!`…) gardent leur sens habituel. Les effets visuels (titres chromés, paillettes holographiques, papier glacé…) sont coupés par défaut et s’activent un par un dans les réglages du thème. La mise en page est celle de Vanilla.
 
 ! Ses palettes
 
-Folio fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Il livre aussi trois palettes à lui :
+* //Flexoki-APCA Light// et //Flexoki-APCA Dark// : les couleurs de Flexoki, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens et le code gardent la teinte et la saturation de leur accent Flexoki et ne changent que de clarté, pour rester vifs), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 90 pour le texte courant de la palette claire, Lc 75 au moins pour le texte courant de la palette sombre et pour les liens, les titres et le code, Lc 60 pour le texte secondaire. Les liens restent sans soulignement.
+* //Flexoki-APCA Auto// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
 
-* //Folio Light// et //Folio Dark// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus.
-* //Folio Auto// : claire ou sombre selon le réglage de votre système, et bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramétrage → Folio// (Folio Light et Folio Dark par défaut ; Solarized Light et Solarized Dark, par exemple, conviennent aussi).
+Tant que Folio est le thème actif, //Flexoki-APCA Auto// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors l’une de ces palettes dans //Panneau de contrôle → Apparence → Palette//.
 
-Tant que Folio est le thème actif, //Folio Auto// est sélectionnée d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Folio Auto// dans la liste des palettes.
-
-Les feuilles ne contiennent aucune couleur en dur : elles lisent la palette. La coloration du code utilise des clés optionnelles (`nk-hljs-*`) ; une palette qui ne les a pas reçoit les couleurs sombres d’Obsidian.
-
-! Ce qu’il change
-
-|!Partie |!Tiddlers |
-|Texte courant |`$:/themes/nikorion/folio/styles/body-text` : couleurs de texte et de fond, police Inter, pas de ligatures dans le code |
-|Titres |`$:/themes/nikorion/folio/styles/headings` : titres en Palatino avec filets, titre du site |
-|Filets |`$:/themes/nikorion/folio/styles/hr` : `<hr>` avec un logo central (logo livré avec le plugin) |
-|Coloration du code |`$:/themes/nikorion/folio/styles/highlight` : couleurs Obsidian pour highlight.js |
-|Cadres |`$:/themes/nikorion/folio/styles/layout-vanilla` : bordures des tiddlers et de la barre latérale |
-|Blocs colorés |`$:/themes/nikorion/folio/styles/infobox` : classes `info0`, `interro0`, `alert0` |
-|Variables de la palette |`$:/themes/nikorion/folio/styles/properties` : variables CSS des clés optionnelles de Folio, que le cœur n’émet pas |
-|Fond de page |`$:/themes/nikorion/folio/styles/backdrop` : un fond uni assorti à la palette, sous un léger grain d’acier usé |
-|Icônes de lien |`$:/themes/nikorion/folio/styles/links` : une petite icône après chaque lien du texte d’un tiddler, un maillon pour un lien vers un tiddler, un maillon brisé pour un lien vers un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte pour un lien vers un autre site, pour reconnaitre les liens sans se fier à la couleur ; les liens restent sans soulignement |
-|Focus |`$:/themes/nikorion/folio/styles/focus` : contour du focus clavier des champs de saisie tracé à l’intérieur de leur bordure, pour que les deux restent visibles |
-|Réglages Vanilla |polices, tailles, largeur de la barre latérale, titres collants |
-|Surcharges tierces |compteur de notes de Kookma Refnotes, titres de Kookma Tweaks (vidés), couleurs de surlignage de Shiraz Formatter |
-
-! Ordre de chargement
-
-Le plugin déclare `plugin-priority` 100. TiddlyWiki enregistre les shadow tiddlers des plugins par priorité croissante, le dernier l’emportant : le cœur a 0, les plugins et thèmes ordinaires 1, donc ce plugin les surcharge toujours, quel que soit leur ordre alphabétique.
-
-! Prérequis
-
-* Le thème Vanilla doit figurer dans les thèmes du wiki (c’est le cas par défaut).
-* TiddlyWiki >= 5.3.5.
-* Les polices //Inter//, //Palatino Linotype// et //JetBrains Mono// ne sont pas fournies : installez-les sur la machine ou avec le plugin Font Manager.
+Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de TiddlyWiki, qui gardent les paliers d’origine de Flexoki.

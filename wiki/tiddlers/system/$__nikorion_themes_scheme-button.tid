@@ -12,7 +12,7 @@ type: text/vnd.tiddlywiki
 Light/dark switch of the active theme, in the page controls. Shown only when the theme
 has both a light and a dark palette (see $:/nikorion/themes/procedures); a theme with a
 single variant keeps it. When the current palette follows the system ("light dark"),
-the current scheme is the system one. A theme may have several light/dark pairs (Folio
+the current scheme is the system one. A theme may have several light/dark pairs (Kern
 Light/Dark, Flexoki-APCA Light/Dark): the twin of the current palette, same title with
 "light" and "dark" (or "Light" and "Dark") swapped, wins over the first palette of the other scheme.
 The original Flexoki palettes offered for comparison count too: they give Vanilla a switch.

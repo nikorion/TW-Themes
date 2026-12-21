@@ -1,7 +1,7 @@
 {
   "title": "$:/themes/nikorion/folio",
   "name": "Folio",
-  "description": "A Vanilla-based reading theme that ships its own palette",
+  "description": "A Vanilla-based reading theme, WCAG AAA and APCA, with the Flexoki-APCA palettes",
   "author": "nikorion",
   "version": "0.1.0",
   "stability": "STABILITY_1_EXPERIMENTAL",

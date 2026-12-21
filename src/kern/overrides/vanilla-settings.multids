@@ -1,0 +1,7 @@
+modified: 20261221120000000
+modifier: nikorion
+title: $:/themes/tiddlywiki/vanilla/
+type: text/vnd.tiddlywiki
+
+options/stickytitles: yes
+settings/fontfamily: "Inter", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Noto Sans", "Source Sans 3", "DejaVu Sans", system-ui, sans-serif

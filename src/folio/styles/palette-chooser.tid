@@ -10,7 +10,7 @@ type: text/css
    Two columns, light and dark, a family per row; one column in the narrow drop-down of the page
    controls, the light card then the dark one. The preview takes its colours from the
    previewed palette (inline styles); its outlines follow the text around it. Sizes in em.
-   Identical copy in Folio and Flexoki-APCA. */
+   Kern inherits it from Folio. */
 
 .nk-palette-count {
 	font-size: 0.85em;

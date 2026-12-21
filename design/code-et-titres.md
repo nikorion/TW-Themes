@@ -41,11 +41,11 @@ Dans les thèmes de ce dépôt, les liens du texte sont colorés et ne sont soul
 ### Le code en ligne dans les thèmes
 
 - Vanilla, le thème de base de TiddlyWiki : texte rouge vif (`#dd1144`), fond gris clair, bordure de 1 px, arrondi de 3 px. Source : `themes/tiddlywiki/vanilla/base.tid` du dépôt de TiddlyWiki.
-- Flexoki-APCA : dosage discret, choisi le 19 décembre 2026. Le code garde la couleur du texte, sur un fond neutre : `#E6E4D9` en clair, `#343331` en sombre. Il n’a pas de bordure, et son arrondi de 2 px est le plus petit de l’échelle du thème. Auparavant, il était orange brun, mais il se confondait avec les liens.
+- Folio : dosage discret, choisi le 19 décembre 2026. Le code garde la couleur du texte, sur un fond neutre : `#E6E4D9` en clair, `#343331` en sombre. Il n’a pas de bordure, et son arrondi de 2 px est le plus petit de l’échelle du thème. Auparavant, il était orange brun, mais il se confondait avec les liens.
 
 ### Des seuils de contraste moins stricts que pour le texte
 
-Un fragment de code compte quelques caractères. Il ne se lit pas comme un long passage, et le niveau de contraste réservé à la lecture continue ne lui est donc pas nécessaire. Dans Flexoki-APCA, le code en ligne doit atteindre :
+Un fragment de code compte quelques caractères. Il ne se lit pas comme un long passage, et le niveau de contraste réservé à la lecture continue ne lui est donc pas nécessaire. Dans Folio, le code en ligne doit atteindre :
 
 - 7:1 sur son fond, le seuil du niveau le plus exigeant (AAA) des WCAG (Web Content Accessibility Guidelines, les règles d’accessibilité du web) ;
 - Lc 75 sur son fond, le minimum de l’APCA (Accessible Perceptual Contrast Algorithm, la méthode de contraste prévue pour les futures WCAG) pour du texte courant.
@@ -56,7 +56,7 @@ Le texte courant, lui, vise Lc 90 en clair et Lc 85 en sombre. Avec la couleur
 
 ### La forme d’abord, la couleur ensuite
 
-Dans l’édition soignée, un titre se distingue par sa taille, sa police, sa graisse et l’espace qui l’entoure. La couleur n’est qu’un supplément. Un titre à empattements au-dessus d’un texte sans empattements forme déjà un contraste net. Avec la taille, il suffit souvent, et la graisse forte devient superflue : en grande taille, une police à empattements de graisse normale parait plus élégante qu’en gras. Flexoki-APCA suit ce choix : ses titres en Palatino ne sont jamais gras.
+Dans l’édition soignée, un titre se distingue par sa taille, sa police, sa graisse et l’espace qui l’entoure. La couleur n’est qu’un supplément. Un titre à empattements au-dessus d’un texte sans empattements forme déjà un contraste net. Avec la taille, il suffit souvent, et la graisse forte devient superflue : en grande taille, une police à empattements de graisse normale parait plus élégante qu’en gras. Folio suit ce choix : ses titres en Palatino ne sont jamais gras.
 
 ### Ajouter de la couleur sans brouiller la lecture
 
@@ -69,7 +69,7 @@ Une couleur peut égayer les titres, à condition de rester au service de la hi�
 
 Quel que soit le choix, le titre doit tenir les seuils de contraste du thème.
 
-Flexoki-APCA propose en plus des effets de peinture métallique, coupés par défaut et activables un par un dans ses réglages. Le titre du wiki et les titres de niveau 1 et 2 sont alors peints en titane irisé, avec des rayons de lumière qui glissent au défilement, et le titre des tiddlers en chrome. Le niveau 3 garde la couleur du texte. Son script de palettes contrôle le contraste de chaque ton.
+Folio propose en plus des effets de peinture métallique, coupés par défaut et activables un par un dans ses réglages. Le titre du wiki et les titres de niveau 1 et 2 sont alors peints en titane irisé, avec des rayons de lumière qui glissent au défilement, et le titre des tiddlers en chrome. Le niveau 3 garde la couleur du texte. Son script de palettes contrôle le contraste de chaque ton.
 
 ## Sources consultées
 

@@ -29,7 +29,7 @@ Un thème de TW-Themes doit fonctionner avec n’importe quelle palette, et tout
 4. Ce repli vise de préférence une clé de Vanilla (`var(--tpc-primary)`, ou un mélange par `color-mix()`) plutôt qu’une couleur fixe : la couleur suit alors la palette active, claire ou sombre.
 5. Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des clés internes, ses couleurs de base et ses rôles, que seule la palette lit : le thème ne les lit jamais.
 
-Folio applique déjà les 5 points ; ses palettes n’ont pas de clés internes. Le thème Flexoki-APCA du dépôt, lui, en a : voir [Flexoki et ses palettes TiddlyWiki](flexoki.md). Les 13 replis actuels de Folio sont des couleurs fixes : 12 couleurs de coloration du code (`nk-hljs-…`) et l’ombre du titre du site.
+Kern applique déjà les 5 points ; ses palettes n’ont pas de clés internes. Le thème Folio du dépôt, lui, en a : voir [Flexoki et ses palettes TiddlyWiki](flexoki.md). Les 13 replis actuels de Kern sont des couleurs fixes : 12 couleurs de coloration du code (`nk-hljs-…`) et l’ombre du titre du site.
 
 ## Les clés, zone par zone
 
@@ -326,11 +326,11 @@ Avec cette palette, le thème est conforme. Avec la palette Vanilla ou une autre
 | danger | `nk-danger` | `alert-highlight` |
 | information | `nk-info` | `message-foreground` |
 
-La commande `pnpm palettes` contrôle aussi 2 couleurs d’interface dans toutes les palettes du dépôt, Folio compris. La bordure des champs de saisie doit atteindre 3:1 sur le fond des tiddlers : le fond d’un champ est presque celui du tiddler, et c’est sa bordure qui le montre (WCAG 1.4.11). Le contour du focus clavier (clé `primary`) doit atteindre 3:1 sur le champ, le tiddler et la page.
+La commande `pnpm palettes` contrôle aussi 2 couleurs d’interface dans toutes les palettes du dépôt, Kern compris. La bordure des champs de saisie doit atteindre 3:1 sur le fond des tiddlers : le fond d’un champ est presque celui du tiddler, et c’est sa bordure qui le montre (WCAG 1.4.11). Le contour du focus clavier (clé `primary`) doit atteindre 3:1 sur le champ, le tiddler et la page.
 
 ## Les palettes Flexoki
 
-Flexoki, le schéma de couleurs de Steph Ango, est à l’origine des palettes FlexokiLight et FlexokiDark du cœur et des palettes du thème Flexoki-APCA de ce dépôt. Les palettes du cœur sont un bon modèle de **structure** : elles suivent exactement les 3 couches décrites plus haut, couleurs de base, rôles, puis clés de Vanilla. Elles ne sont pas un modèle de **valeurs** : plusieurs de leurs couleurs restent sous les seuils des WCAG. Flexoki, ses palettes TiddlyWiki, leurs contrastes et les palettes de Flexoki-APCA sont décrits dans [Flexoki et ses palettes TiddlyWiki](flexoki.md).
+Flexoki, le schéma de couleurs de Steph Ango, est à l’origine des palettes FlexokiLight et FlexokiDark du cœur et des palettes Flexoki-APCA du thème Folio de ce dépôt. Les palettes du cœur sont un bon modèle de **structure** : elles suivent exactement les 3 couches décrites plus haut, couleurs de base, rôles, puis clés de Vanilla. Elles ne sont pas un modèle de **valeurs** : plusieurs de leurs couleurs restent sous les seuils des WCAG. Flexoki, ses palettes TiddlyWiki, leurs contrastes et les palettes de Flexoki-APCA sont décrits dans [Flexoki et ses palettes TiddlyWiki](flexoki.md).
 
 ## Les variables qui ne sont pas des couleurs
 
@@ -364,7 +364,7 @@ Le dossier `themes` du clone n’en contient aucune occurrence : tous les thèm
 
 Elles servent à écrire une feuille de style de type `text/css`, en CSS pur, au lieu d’une feuille en wikitext. Une feuille en wikitext mélange 2 syntaxes : elle a besoin d’une ligne `\rules` pour que TiddlyWiki ne transforme pas `--` en tiret, elle ne passe pas dans les outils de vérification du CSS et une erreur y casse une règle sans message. Une feuille en CSS pur n’a aucun de ces pièges : `var(--tpc-tag-background)` et `var(--tp-font-size)` y remplacent `<<colour tag-background>>` et la transclusion du réglage.
 
-Les feuilles de Folio et de Flexoki-APCA suivent déjà cette voie pour les couleurs, avec `var(--tpc-…)`. Elles n’utilisent pas encore les variables `--tp-…`. Ces variables lisent toujours les réglages de Vanilla, quel que soit le thème actif.
+Les feuilles de Folio et de Kern suivent déjà cette voie pour les couleurs, avec `var(--tpc-…)`. Elles n’utilisent pas encore les variables `--tp-…`. Ces variables lisent toujours les réglages de Vanilla, quel que soit le thème actif.
 
 Contrairement aux couleurs, ces réglages n’ont ni liste partagée entre thèmes, ni repli, ni documentation des unités : ce sont les réglages propres à Vanilla. Un thème qui ne repose pas sur Vanilla n’a pas ces réglages, et les variables restent vides.
 
@@ -381,7 +381,7 @@ Une variable CSS ne peut pas servir dans une requête média (`@media`) : `@med
 }
 ```
 
-Cette méthode fonctionne dans tous les navigateurs, même anciens. En revanche, chaque feuille qui en a besoin passe en wikitext, avec sa ligne `\rules`. La feuille `styles/frame.tid` de Flexoki-APCA suit cette voie.
+Cette méthode fonctionne dans tous les navigateurs, même anciens. En revanche, chaque feuille qui en a besoin passe en wikitext, avec sa ligne `\rules`. La feuille `styles/frame.tid` de Folio suit cette voie.
 
 ## Glossaire
 
