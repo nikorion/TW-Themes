@@ -9,6 +9,8 @@ TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. 
 
 The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme.
 
+The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.
+
 ## Work on the themes
 
 ```bash
@@ -67,7 +69,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 - **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla, never another nikorion theme.
 - **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for the Flexoki-APCA palettes, 3:1 for field borders and the focus outline (WCAG 1.4.11).
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).
-- **A common base, copied in every theme**, for accessibility and readability: typography, link icons, keyboard focus of fields, controls, tables, notices, editor, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them, and `pnpm socle` reports a copy that differs or is missing. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty `list-after` field so that they come after the common base and win over it. The look of Folio (page backdrop, effects, paper of the tiddlers, site title in Rochester) is its own, outside the common base.
+- **A common base, copied in every theme**, for an interface that is accessible, readable, easy to use and elegant: typography, link icons, keyboard focus of fields, controls, tables, notices, editor, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them, and `pnpm socle` reports a copy that differs or is missing. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty `list-after` field so that they come after the common base and win over it. The look of Folio (page backdrop, effects, paper of the tiddlers, site title in Rochester) is its own, outside the common base.
 - **Copies of core tiddlers** (palette chooser, date under the title, tag list) sit in `overrides/`. Compare them with the core at each TiddlyWiki upgrade.
 
 ## Folio
