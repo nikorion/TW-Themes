@@ -50,7 +50,7 @@ Un fragment de code compte quelques caractères. Il ne se lit pas comme un long 
 - 7:1 sur son fond, le seuil du niveau le plus exigeant (AAA) des WCAG (Web Content Accessibility Guidelines, les règles d’accessibilité du web) ;
 - Lc 75 sur son fond, le minimum de l’APCA (Accessible Perceptual Contrast Algorithm, la méthode de contraste prévue pour les futures WCAG) pour du texte courant.
 
-Le texte courant, lui, vise Lc 90 en clair et Lc 85 en sombre. Avec la couleur du texte sur un fond plus marqué que le papier, le code obtient 11,7:1 et Lc 86 en clair, 9,9:1 et Lc 84 en sombre : sous le niveau du texte courant, mais bien au-dessus de celui du code. La commande `pnpm palettes` contrôle ces seuils après chaque modification des palettes.
+Le texte courant, lui, vise au moins Lc 85, en clair comme en sombre. Avec la couleur du texte sur un fond plus marqué que le papier, le code obtient 11,7:1 et Lc 86 en clair, 9,9:1 et Lc 84 en sombre : sous le niveau du texte courant, mais bien au-dessus de celui du code. La commande `pnpm palettes` contrôle ces seuils après chaque modification des palettes.
 
 ## Distinguer les titres du texte
 

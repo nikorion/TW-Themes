@@ -31,3 +31,22 @@ type: text/vnd.tiddlywiki
 	font-style: italic;
 	font-display: swap;
 }
+
+/* Noto Sans, the text font (SIL Open Font License 1.1, see fonts/NotoSans-OFL.txt), shipped with the
+   theme so that the text looks the same everywhere: version 2.015, variable weight cut to 400-700
+   (bold and the 500 of the links included), characters cut to the Latin script, punctuation, arrows
+   and maths signs; other scripts fall back to the next font of the stack. */
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/themes/nikorion/kern/fonts/NotoSans-Roman-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/themes/nikorion/kern/fonts/NotoSans-Italic-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}

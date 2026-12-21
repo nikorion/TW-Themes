@@ -96,7 +96,7 @@ Kern est le premier thème de nikorion, nommé Folio jusqu’au 21 décembre 202
 
 Sa palette par défaut est *Kern Auto*, du plugin nikorion Palettes, avec *Kern Light* et *Kern Dark*. *Kern Auto* (`kern-auto.tid`, généré) prend chaque valeur dans `pick/kern.tid`, qui lit la palette claire ou sombre nommée dans `$:/config/nikorion/palettes/kern-light` et `kern-dark`, selon `$:/info/browser/darkmode`. N’importe quelle palette peut être choisie dans l’onglet de réglages *nikorion Palettes*. Kern Light et Kern Dark donnent aussi les couleurs d’Obsidian pour la coloration du code (clés `nk-hl-*`, sur un bloc sombre à part, `nk-hl-background`), que le socle commun applique dans chaque thème. Après avoir modifié `kern-light.tid` ou `kern-dark.tid`, lancez `pnpm palettes`.
 
-Kern utilise les polices Inter et Palatino Linotype quand elles sont installées.
+Kern livre Noto Sans (alphabet latin) ; il utilise Palatino Linotype quand elle est installée.
 
 ## Installer un thème
 

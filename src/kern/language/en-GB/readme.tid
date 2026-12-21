@@ -18,7 +18,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |!Part |!Tiddlers |
 |Headings |`$:/themes/nikorion/kern/styles/headings`: site title and headings in Palatino with discretionary ligatures, h1 centred between two rules, h2 followed by a rule, h3 in the text font, bold |
 |Rules |`$:/themes/nikorion/kern/styles/hr`: `<hr>` with the goat logo between two lines, in the colour of the text |
-|Body text |Inter font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
+|Body text |Noto Sans font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
 |Code highlighting |`$:/themes/nikorion/kern/styles/highlight-obsidian`: bold tokens of the Obsidian style for highlight.js |
@@ -31,4 +31,4 @@ These stylesheets come after the others of the theme (field `list-after` left em
 
 * The Vanilla theme must be installed (it ships with TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
-* The fonts //Inter// and //Palatino Linotype// are not shipped (Kern ships Domitian, a free clone of Palatino, used where Palatino is missing): install Inter on the machine or with the Font Manager plugin.
+* Kern ships //Noto Sans// (Latin script, weights 400 to 700, roman and italic). //Palatino Linotype// is not shipped (Kern ships Domitian, a free clone of Palatino, used where Palatino is missing): install it on the machine or with the Font Manager plugin.

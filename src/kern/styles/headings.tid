@@ -90,7 +90,7 @@ html body.tc-body h2:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title,
 	opacity: 0.8;
 }
 
-/* h3 of the text: Inter, bold (the text font, not the one of the headings). */
+/* h3 of the text: Noto Sans, bold (the text font, not the one of the headings). */
 html body.tc-body h3:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor) {
 	font-family: inherit;
 	font-variant-ligatures: normal;

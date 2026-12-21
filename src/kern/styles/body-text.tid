@@ -6,8 +6,8 @@ tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/body-text
 type: text/css
 
-/* Body text in Inter: the font is the Vanilla setting settings/fontfamily
-   (overrides/vanilla-settings.multids); size, line height and measure are those of the common base. */
+/* Body text in Noto Sans: the font is the Vanilla setting settings/fontfamily
+   (overrides/vanilla-settings.multids); size, line height and measure are those of the common base. The font itself is shipped: fonts.tid. */
 
 /* No ligatures in code. Some fonts (JetBrains Mono, used here) fuse sequences such as "<!--" into
    a single glyph: pretty at times, but confusing, and not always clean or symmetrical for markup. */

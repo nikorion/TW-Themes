@@ -14,8 +14,8 @@
 // value from the light or dark palette, following $:/info/browser/darkmode (live system preference,
 // TiddlyWiki >= 5.4). Kern's pick reads the palettes named in $:/config/nikorion/palettes/kern-light
 // and kern-dark; Flexoki-APCA's names them directly.
-// A family may set "apca": APCA levels by role that replace the Lc of the pairs below, as
-// [light, dark] by the color-scheme of the palette, plus pairs of its own.
+// "apca" of a family: APCA levels by role (APCA below) that replace the Lc of the pairs below, as
+// [light, dark] by the color-scheme of the palette. A family may also have ratios and pairs of its own.
 // Contrast measures (WCAG 2 ratio, APCA): outils/contrast.mjs of the sibling project
 // documents/documentation-numerique (C:\projects\documents), shared by several projects.
 
@@ -30,6 +30,43 @@ const checkOnly = process.argv.includes("--check");
 // The palettes, their families, and the Auto palette of each family: its name and description
 const DIR = join(root, "src", "palettes", "palettes");
 const PREFIX = "$:/palettes/nikorion/";
+// APCA bronze levels by role, common to every family (rule of the user, 2026-12-21): body text 90
+// preferred and 75 minimum, other content text 60, very muted text and icons 45, borders 15. Body
+// text, links, titles and code >= 75 in both modes (links never underlined; site and tiddler titles
+// 45, large text); body text 85 at least in both modes (user, 2026-12-21; 90 in light mode before; silver level for 17px text at
+// weight 400, 2026-12-11).
+const APCA = {
+	"foreground|background": 85,
+	"foreground|page-background": 75, "foreground|pre-background": 75, "foreground|tiddler-editor-background": 75,
+	"foreground|tiddler-info-background": 75, "foreground|dropdown-background": 75, "foreground|modal-footer-background": 75,
+	"foreground|table-header-background": 60, "foreground|table-footer-background": 60, "foreground|dropdown-tab-background": 60,
+	"foreground|notification-background": 60, "foreground|footnote-target-background": 60, "foreground|alert-background": 60,
+	"muted-foreground|background": 60, "muted-foreground|page-background": 45,
+	"very-muted-foreground|background": 45, "static-alert-foreground|background": 45, "sidebar-muted-foreground|page-background": 45,
+	"tiddler-title-foreground|background": 45, "tiddler-subtitle-foreground|background": 60,
+	"tiddler-link-foreground|background": 75, "external-link-foreground|background": 75, "external-link-foreground-visited|background": 75,
+	"tiddler-controls-foreground|background": 45, "tiddler-controls-foreground-hover|background": 75,
+	"sidebar-foreground|page-background": 45, "sidebar-tiddler-link-foreground|page-background": 45,
+	"sidebar-tiddler-link-foreground-hover|page-background": 60, "sidebar-controls-foreground|page-background": 45,
+	"site-title-foreground|page-background": 45,
+	"tab-foreground|tab-background": 45, "tab-foreground-selected|tab-background-selected": 60, "sidebar-tab-foreground|sidebar-tab-background": 45,
+	"code-foreground|code-background": 75,
+	"message-foreground|message-background": 60, "alert-highlight|alert-background": 60, "alert-muted-foreground|alert-background": 45,
+	"highlight-foreground|highlight-background": 75, "tag-foreground|tag-background": 60, "download-foreground|download-background": 60,
+	"diff-delete-foreground|diff-delete-background": 60, "diff-insert-foreground|diff-insert-background": 60,
+	"stability-stable|background": 45, "stability-experimental|background": 45, "stability-deprecated|background": 45, "stability-legacy|background": 45,
+	"nk-hl-foreground|nk-hl-background": 75, "nk-hl-comment|nk-hl-background": 60,
+	"nk-hl-punct|nk-hl-background": 75,
+	"nk-hl-keyword|nk-hl-background": 75,
+	"nk-hl-string|nk-hl-background": 75,
+	"nk-hl-number|nk-hl-background": 75,
+	"nk-hl-function|nk-hl-background": 75,
+	"nk-hl-constant|nk-hl-background": 75,
+	"nk-hl-variable|nk-hl-background": 75,
+	"nk-hl-invalid|nk-hl-background": 75,
+	"nk-hl-feature|nk-hl-background": 75,
+};
+
 const FAMILIES = {
 	kern: {
 		variants: ["kern-light", "kern-dark"],
@@ -37,6 +74,7 @@ const FAMILIES = {
 		pick: "$:/plugins/nikorion/palettes/pick/kern",
 		name: "Kern Auto",
 		description: "Light or dark following the setting of the system (palettes chosen in the nikorion Palettes settings)",
+		apca: APCA,
 	},
 	"flexoki-apca": {
 		variants: ["flexoki-apca-light", "flexoki-apca-dark"],
@@ -44,31 +82,7 @@ const FAMILIES = {
 		pick: "$:/plugins/nikorion/palettes/pick/flexoki-apca",
 		name: "Flexoki-APCA Auto",
 		description: "Flexoki-APCA Light or Flexoki-APCA Dark, following the setting of the system",
-		// APCA bronze levels by role: body text 90 preferred and 75 minimum, other content text 60,
-		// very muted text and icons 45, borders 15. Body text, links, titles and code >= 75 in both
-		// modes (rule of the user, links never underlined; site and tiddler titles 45, large text, 2026-12-21); body text 90 in light mode, 85 in dark mode
-		// (silver level for 17px text at weight 400, 2026-12-11).
-		apca: {
-			"foreground|background": [90, 85],
-			"foreground|page-background": 75, "foreground|pre-background": 75, "foreground|tiddler-editor-background": 75,
-			"foreground|tiddler-info-background": 75, "foreground|dropdown-background": 75, "foreground|modal-footer-background": 75,
-			"foreground|table-header-background": 60, "foreground|table-footer-background": 60, "foreground|dropdown-tab-background": 60,
-			"foreground|notification-background": 60, "foreground|footnote-target-background": 60, "foreground|alert-background": 60,
-			"muted-foreground|background": 60, "muted-foreground|page-background": 45,
-			"very-muted-foreground|background": 45, "static-alert-foreground|background": 45, "sidebar-muted-foreground|page-background": 45,
-			"tiddler-title-foreground|background": 45, "tiddler-subtitle-foreground|background": 60,
-			"tiddler-link-foreground|background": 75, "external-link-foreground|background": 75, "external-link-foreground-visited|background": 75,
-			"tiddler-controls-foreground|background": 45, "tiddler-controls-foreground-hover|background": 75,
-			"sidebar-foreground|page-background": 45, "sidebar-tiddler-link-foreground|page-background": 45,
-			"sidebar-tiddler-link-foreground-hover|page-background": 60, "sidebar-controls-foreground|page-background": 45,
-			"site-title-foreground|page-background": 45,
-			"tab-foreground|tab-background": 45, "tab-foreground-selected|tab-background-selected": 60, "sidebar-tab-foreground|sidebar-tab-background": 45,
-			"code-foreground|code-background": 75,
-			"message-foreground|message-background": 60, "alert-highlight|alert-background": 60, "alert-muted-foreground|alert-background": 45,
-			"highlight-foreground|highlight-background": 75, "tag-foreground|tag-background": 60, "download-foreground|download-background": 60,
-			"diff-delete-foreground|diff-delete-background": 60, "diff-insert-foreground|diff-insert-background": 60,
-			"stability-stable|background": 45, "stability-experimental|background": 45, "stability-deprecated|background": 45, "stability-legacy|background": 45,
-		},
+		apca: APCA,
 		// Secondary backgrounds (page, tabs, notices): muted text 4.5:1 there instead of 7:1, to keep
 		// the hierarchy of the text (choice of the user, 2026-12-08); its Lc is 45 above.
 		ratios: {

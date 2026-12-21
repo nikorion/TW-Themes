@@ -16,7 +16,7 @@ button-foreground:
 button-border:
 code-background: #252840
 code-border: #30344a
-code-foreground: #ffc48d
+code-foreground: #ffc792
 diff-delete-background: #4a2129
 diff-delete-foreground: <<colour foreground>>
 diff-equal-background:
@@ -42,7 +42,7 @@ external-link-foreground-hover: <<colour external-link-foreground>>
 external-link-foreground-visited: #d4c8ff
 external-link-foreground: #9fd6ff
 footnote-target-background: #2a3150
-foreground: #cacedc
+foreground: #dcdfe8
 highlight-background: #5c4d16
 highlight-foreground: #eef0f8
 message-background: #1f2c45
@@ -54,7 +54,7 @@ modal-border: #30344a
 modal-footer-background: #242739
 modal-footer-border: #30344a
 modal-header-border: #30344a
-muted-foreground: #a9aec2
+muted-foreground: #afb4c6
 network-activity-foreground: #86e3b0
 notification-background: #2e2a1c
 notification-border: #8a7230
@@ -68,11 +68,11 @@ select-tag-background:
 select-tag-foreground:
 sidebar-button-foreground: <<colour foreground>>
 sidebar-controls-foreground-hover: #eef0f8
-sidebar-controls-foreground: #8d92a8
+sidebar-controls-foreground: #9398ad
 sidebar-foreground-shadow: transparent
-sidebar-foreground: #a9aec2
-sidebar-muted-foreground-hover: #cacedc
-sidebar-muted-foreground: #8d92a8
+sidebar-foreground: #afb4c6
+sidebar-muted-foreground-hover: #dcdfe8
+sidebar-muted-foreground: #9398ad
 sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: #1c1e2c
 sidebar-tab-border-selected: <<colour tab-border-selected>>
@@ -87,7 +87,7 @@ stability-stable: #86e3b0
 stability-experimental: #ffc778
 stability-deprecated: #ff8f9f
 stability-legacy: #9fd6ff
-static-alert-foreground: #8d92a8
+static-alert-foreground: #9398ad
 tab-background-selected: <<colour background>>
 tab-background: #14151f
 tab-border-selected: #30344a
@@ -99,14 +99,14 @@ table-border: #30344a
 table-footer-background: #242739
 table-header-background: #242739
 tag-background: #2e3248
-tag-foreground: #cacedc
+tag-foreground: #dcdfe8
 testcase-accent-level-1: #2f5d80
 testcase-accent-level-2: #8a7230
 testcase-accent-level-3: #2f7a4a
 tiddler-background: <<colour background>>
 tiddler-border: #383c54
-tiddler-controls-foreground-hover: #cacedc
-tiddler-controls-foreground: #7d8299
+tiddler-controls-foreground-hover: #dcdfe8
+tiddler-controls-foreground: #9498ab
 tiddler-controls-foreground-selected: #eef0f8
 tiddler-editor-background: #191b28
 tiddler-editor-border-image: <<colour background>>
@@ -118,7 +118,7 @@ tiddler-info-border: #30344a
 tiddler-info-tab-background: #242739
 tiddler-link-background: <<colour background>>
 tiddler-link-foreground: <<colour primary>>
-tiddler-subtitle-foreground: #a9aec2
+tiddler-subtitle-foreground: #afb4c6
 tiddler-title-foreground: #e4e8f8
 toolbar-new-button:
 toolbar-options-button:
@@ -130,13 +130,13 @@ toolbar-delete-button:
 toolbar-cancel-button:
 toolbar-done-button:
 untagged-background: #5a5f78
-very-muted-foreground: #8d92a8
+very-muted-foreground: #9398ad
 wikilist-background: #14151f
 wikilist-item: <<colour background>>
 wikilist-info: <<colour foreground>>
 wikilist-title: #b4b9cb
 wikilist-title-svg: <<colour wikilist-title>>
-wikilist-url: #8d92a8
+wikilist-url: #9398ad
 wikilist-button-open: #86e3b0
 wikilist-button-open-hover: #b5f0cf
 wikilist-button-reveal: #9fd6ff
@@ -144,19 +144,19 @@ wikilist-button-reveal-hover: #c4e6ff
 wikilist-button-remove: #ff8f9f
 wikilist-button-remove-hover: #ffb7c4
 wikilist-toolbar-background: #242739
-wikilist-toolbar-foreground: #a9aec2
+wikilist-toolbar-foreground: #afb4c6
 wikilist-droplink-dragover: #4a2129
 wikilist-button-background: #30344a
 wikilist-button-foreground: #eef0f8
 nk-hl-background: #282b2e
 nk-hl-foreground: #e0e2e4
-nk-hl-comment: #b2babf
-nk-hl-punct: #b2babf
-nk-hl-keyword: #93c763
-nk-hl-string: #f3a659
+nk-hl-comment: #ced3d6
+nk-hl-punct: #ced3d6
+nk-hl-keyword: #bbdc9d
+nk-hl-string: #f8c99a
 nk-hl-number: #ffcd22
 nk-hl-function: #ffffff
-nk-hl-constant: #93c763
-nk-hl-variable: #93bfb2
-nk-hl-invalid: #b2babf
-nk-hl-feature: #9fbfd6
+nk-hl-constant: #bbdc9d
+nk-hl-variable: #bdd8d0
+nk-hl-invalid: #ced3d6
+nk-hl-feature: #c0d5e4
