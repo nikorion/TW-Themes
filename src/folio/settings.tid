@@ -3,6 +3,13 @@ tags: $:/tags/ControlPanel/SettingsTab
 caption: <<folio-lingo Configs/Caption>>
 type: text/vnd.tiddlywiki
 
+<!-- Sections of this theme alone, if any: $:/themes/nikorion/<theme>/settings/… -->
+<$list filter="[all[shadows+tiddlers]prefix[$:/themes/nikorion/folio/settings/]sort[]]">
+<$transclude $tiddler=<<currentTiddler>> $mode="block"/>
+</$list>
+
+! <<folio-lingo Effects/Heading>>
+
 <<folio-lingo Effects/Intro>>
 
 <ul style="list-style: none; padding: 0;">

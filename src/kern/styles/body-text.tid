@@ -1,12 +1,13 @@
 created: 20260717013713816
-modified: 20261221120000000
+modified: 20261221140000000
 modifier: nikorion
+list-after: 
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/body-text
 type: text/css
 
 /* Body text in Inter: the font is the Vanilla setting settings/fontfamily
-   (overrides/vanilla-settings.multids); size, line height and measure are those of Folio. */
+   (overrides/vanilla-settings.multids); size, line height and measure are those of the common base. */
 
 /* No ligatures in code. Some fonts (JetBrains Mono, used here) fuse sequences such as "<!--" into
    a single glyph: pretty at times, but confusing, and not always clean or symmetrical for markup. */

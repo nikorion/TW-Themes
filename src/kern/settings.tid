@@ -3,22 +3,20 @@ tags: $:/tags/ControlPanel/SettingsTab
 caption: <<kern-lingo Configs/Caption>>
 type: text/vnd.tiddlywiki
 
-\procedure nk-kern-palette-select(scheme)
-<$select tiddler=`$:/config/nikorion/kern/palette-$(scheme)$`>
-<$list filter="[all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] -[[$:/themes/nikorion/kern/palettes/auto]] :filter[get[color-scheme]else<scheme>match<scheme>] :sort[get[name]else{!!title}]">
-<option value=<<currentTiddler>>><$text text={{{ [<currentTiddler>get[name]else<currentTiddler>] }}}/></option>
+<!-- Sections of this theme alone, if any: $:/themes/nikorion/<theme>/settings/… -->
+<$list filter="[all[shadows+tiddlers]prefix[$:/themes/nikorion/kern/settings/]sort[]]">
+<$transclude $tiddler=<<currentTiddler>> $mode="block"/>
 </$list>
-</$select>
-\end
 
-! <<kern-lingo Settings/Palettes/Heading>>
+! <<kern-lingo Effects/Heading>>
 
-<<kern-lingo Settings/Palettes/Hint>>
+<<kern-lingo Effects/Intro>>
 
-<<kern-lingo Settings/Palettes/Light>> <<nk-kern-palette-select light>>
-
-<<kern-lingo Settings/Palettes/Dark>> <<nk-kern-palette-select dark>>
-
-<%if [{$:/palette}!match[$:/themes/nikorion/kern/palettes/auto]] %>
-<<kern-lingo Settings/Palettes/NotAuto>> <$button set="$:/palette" setTo="$:/themes/nikorion/kern/palettes/auto"><<kern-lingo Settings/Palettes/UseAuto>></$button>
-<%endif%>
+<ul style="list-style: none; padding: 0;">
+<li><$checkbox tiddler="$:/config/nikorion/kern/effects/chrome" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Chrome>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/kern/effects/headings" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Headings>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/kern/effects/site-title" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/SiteTitle>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/kern/effects/frame" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Frame>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/kern/effects/gloss" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Gloss>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/kern/effects/sparkles" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Sparkles>></$checkbox></li>
+</ul>

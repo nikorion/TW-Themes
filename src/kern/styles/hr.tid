@@ -1,6 +1,7 @@
 created: 20260718050121463
-modified: 20261221120000000
+modified: 20261221140000000
 modifier: nikorion
+list-after: 
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/hr
 type: text/vnd.tiddlywiki
@@ -10,7 +11,7 @@ type: text/vnd.tiddlywiki
 /* Rule between two parts of a text: two lines with the goat logo between them, in the colour of the
    text. No CSS mask (tearing when scrolling fast in Firefox): the logo (images/logo-goat-mech.svg,
    drawn in currentColor) is inlined as a data URI with currentColor replaced by the foreground of the
-   palette, read as Folio's styles/properties reads its keys. The stylesheet is rendered again when the
+   palette, read as styles/properties reads its keys. The stylesheet is rendered again when the
    palette changes (also with Kern Auto when the system switches between light and dark). */
 <$wikify name="nk-kern-fg" text='<$transclude $variable="colour" $mode="inline" name="foreground"/>'>
 <$let nk-kern-goat={{{ [[$:/themes/nikorion/kern/images/logo-goat-mech.svg]get[text]search-replace:g[currentColor],<nk-kern-fg>encodeuricomponent[]] }}}>

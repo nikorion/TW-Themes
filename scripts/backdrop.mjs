@@ -1,6 +1,6 @@
-// Page backdrop of Folio (inherited by Kern): a plain page background under a grain of worn steel.
+// Page backdrop of the common base of the themes: a plain page background under a grain of worn steel.
 //
-//   node scripts/backdrop.mjs     write src/folio/styles/backdrop.tid
+//   node scripts/backdrop.mjs     write src/<theme>/styles/backdrop.tid in every theme
 //
 // The grain is one SVG image the size of the window (background-size: cover, fixed, not tiled: the
 // broad blotches of the wear would show the repeat of a tile), drawn by SVG filters, black and white
@@ -14,7 +14,7 @@
 // Both stylesheets are written with the same body: do not edit them by hand, change this script and
 // run it again.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const W = 1600, H = 900;
 
@@ -67,7 +67,7 @@ html body.tc-body::before {
 }
 `;
 
-for (const theme of ["folio"]) {
+for (const theme of readdirSync("src").filter((d) => existsSync(`src/${d}/styles/backdrop.tid`))) {
 	const file = `src/${theme}/styles/backdrop.tid`;
 	const header = readFileSync(file, "utf8").split("\n\n")[0];
 	writeFileSync(file, `${header}\n\n${body}`);

@@ -2,7 +2,8 @@ title: $:/themes/nikorion/folio/language/fr-FR/
 type: text/vnd.tiddlywiki
 
 Configs/Caption: Folio
-Effects/Intro: Effets visuels, tous désactivés par défaut.
+Effects/Heading: Effets visuels
+Effects/Intro: Tous désactivés par défaut.
 Effects/Chrome: Titres et boutons chromés des tiddlers
 Effects/Headings: Titres de niveau 1 et 2 irisés et animés
 Effects/SiteTitle: Titre du wiki arc-en-ciel

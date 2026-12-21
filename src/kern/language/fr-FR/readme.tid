@@ -1,42 +1,40 @@
 title: $:/themes/nikorion/kern/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Kern est le premier thème de nikorion, refait sur Folio : il garde tout ce qu’apporte Folio (contraste contrôlé aux niveaux AAA des WCAG et APCA, commandes, tableaux, notifications, icônes de lien, éditeur CodeMirror 6, effets en option) et lui rend l’apparence du premier thème.
+Kern est le premier thème de nikorion, refait sur le socle commun des thèmes de nikorion : contraste contrôlé aux niveaux AAA des WCAG et APCA, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, effets facultatifs. Par-dessus, il garde l’apparence du premier thème.
 
 ! Ce que c’est
 
-Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il dépend de Folio, qui dépend de Vanilla : les deux restent chargés, rien n’est copié. Kern n’ajoute que ce qui fait son apparence, et l’emporte quand les deux thèmes stylent la même chose. Les réglages de Folio (ses effets) s’appliquent aussi à Kern.
+Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il n’a besoin que de Vanilla, sur lequel il s’appuie, et d’aucun autre thème de nikorion. Ses effets visuels, tous désactivés par défaut, se règlent dans //Panneau de contrôle → Paramètres → Kern//.
 
 ! Ses palettes
 
 Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Il livre trois palettes :
 
-* //Kern Light// et //Kern Dark// : des couleurs douces, sans blanc ni noir purs, avec un contraste du texte de 7:1 ou plus.
-* //Kern Auto// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Réglages → Kern// (Kern Light et Kern Dark par défaut).
+* //Kern Light// et //Kern Dark// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus.
+* //Kern Auto// : claire ou sombre selon le réglage de votre système, et bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → Kern// (Kern Light et Kern Dark par défaut).
 
-Tant que Kern est le thème actif, //Kern Auto// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern Auto// dans la liste des palettes.
+Quand Kern est le thème actif, //Kern Auto// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern Auto// dans la liste des palettes.
 
-Les feuilles de style n’imposent aucune couleur : elles lisent la palette. La coloration du code utilise des clés facultatives (`nk-hljs-*`) ; une palette qui ne les a pas reçoit les couleurs sombres d’Obsidian.
+Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La coloration du code utilise des clés facultatives (`nk-hljs-*`) ; une palette qui ne les a pas reçoit les couleurs sombres d’Obsidian.
 
-! Ce qu’il change par-dessus Folio
+! Son apparence propre
 
 |!Partie |!Tiddlers |
 |Titres |`$:/themes/nikorion/kern/styles/headings` : titre du wiki et titres en Palatino avec ligatures, h1 centré entre deux filets, h2 suivi d’un filet, h3 dans la police du texte, en gras |
-|Séparateurs |`$:/themes/nikorion/kern/styles/hr` : `<hr>` orné du logo de la chèvre entre deux traits, dans la couleur du texte |
+|Séparateurs |`$:/themes/nikorion/kern/styles/hr` : `<hr>` orné du logo de la chèvre entre deux traits, de la couleur du texte |
 |Texte |police Inter (réglage de Vanilla), pas de ligatures dans le code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Cadres |`$:/themes/nikorion/kern/styles/frames` : une double bordure autour des tiddlers |
 |Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana |
-|Coloration du code |`$:/themes/nikorion/kern/styles/highlight` : couleurs Obsidian pour highlight.js |
-|Variables de palette |`$:/themes/nikorion/kern/styles/properties` : variables CSS des clés facultatives de Kern, que le cœur n’émet pas |
+|Coloration du code |`$:/themes/nikorion/kern/styles/highlight-obsidian` : couleurs d’Obsidian pour highlight.js |
+|Variables de palette |`$:/themes/nikorion/kern/styles/own-keys` : variables CSS des clés facultatives de Kern, que le cœur n’émet pas |
 |Réglages de Vanilla |police du texte, titres collants |
 |Surcharges de plugins tiers |compteur de notes de Kookma Refnotes, titres de Kookma Tweaks (vidés), couleurs de surlignage de Shiraz Formatter |
 
-! Ordre de chargement
-
-Le plugin déclare une `plugin-priority` de 110, au-dessus des 100 de Folio : TiddlyWiki enregistre les tiddlers cachés des plugins par priorité croissante, le dernier l’emporte ; Kern surcharge donc Folio, et tous deux surchargent le cœur (0) et les plugins et thèmes ordinaires (1).
+Ces feuilles passent après les autres feuilles du thème (champ `list-after` laissé vide) : elles l’emportent quand les deux stylent la même chose.
 
 ! Prérequis
 
-* Les thèmes Folio et Vanilla doivent être installés.
-* TiddlyWiki 5.3.5 ou plus récent.
-* Les polices //Inter// et //Palatino Linotype// ne sont pas livrées (Folio livre Domitian, un clone libre de Palatino, utilisé quand Palatino manque) : installez Inter sur la machine ou avec le plugin Font Manager.
+* Le thème Vanilla doit être installé (il est livré avec TiddlyWiki).
+* TiddlyWiki >= 5.3.5.
+* Les polices //Inter// et //Palatino Linotype// ne sont pas livrées (Kern livre Domitian, un clone libre de Palatino, utilisé quand Palatino manque) : installez Inter sur la machine ou avec le plugin Font Manager.

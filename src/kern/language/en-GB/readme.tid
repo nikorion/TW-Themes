@@ -1,11 +1,11 @@
 title: $:/themes/nikorion/kern/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Kern is the first nikorion theme, rebuilt on top of Folio: it keeps everything Folio brings (contrast checked to WCAG AAA and APCA, controls, tables, notices, link icons, the CodeMirror 6 editor, optional effects) and gives it back the look of the first theme.
+Kern is the first nikorion theme, rebuilt on the common base of the nikorion themes: contrast checked to WCAG AAA and APCA, controls, tables, notices, link icons, the CodeMirror 6 editor, optional effects. On top of it, it keeps the look of the first theme.
 
 ! What it is
 
-A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It depends on Folio, which depends on Vanilla: both stay loaded, nothing is copied. Kern only adds what makes its look, and wins where both themes style the same thing. The settings of Folio (its effects) apply to Kern too.
+A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It only needs Vanilla, which it builds on, and no other nikorion theme. Its visual effects, all off by default, are set in //Control Panel → Settings → Kern//.
 
 ! Its palettes
 
@@ -18,7 +18,7 @@ While Kern is the active theme, //Kern Auto// is selected automatically, unless 
 
 The stylesheets hard-code no colour: they read the palette. Code highlighting uses optional keys (`nk-hljs-*`); a palette without them gets the dark Obsidian colours.
 
-! What it changes on top of Folio
+! Its own look
 
 |!Part |!Tiddlers |
 |Headings |`$:/themes/nikorion/kern/styles/headings`: site title and headings in Palatino with discretionary ligatures, h1 centred between two rules, h2 followed by a rule, h3 in the text font, bold |
@@ -26,17 +26,15 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Body text |Inter font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
-|Code highlighting |`$:/themes/nikorion/kern/styles/highlight`: Obsidian colours for highlight.js |
-|Palette variables |`$:/themes/nikorion/kern/styles/properties`: CSS variables for the optional keys of Kern, which the core does not emit |
+|Code highlighting |`$:/themes/nikorion/kern/styles/highlight-obsidian`: Obsidian colours for highlight.js |
+|Palette variables |`$:/themes/nikorion/kern/styles/own-keys`: CSS variables for the optional keys of Kern, which the core does not emit |
 |Vanilla settings |text font, sticky titles |
 |Third-party overrides |Kookma Refnotes footnote counter, Kookma Tweaks headings (emptied), Shiraz Formatter highlight colours |
 
-! Loading order
-
-The plugin declares `plugin-priority` 110, above the 100 of Folio: TiddlyWiki registers the shadow tiddlers of plugins in ascending priority, the last one winning, so Kern overrides Folio, and both override the core (0) and ordinary plugins and themes (1).
+These stylesheets come after the others of the theme (field `list-after` left empty), so they win where both style the same thing.
 
 ! Requirements
 
-* The Folio and Vanilla themes must be installed.
+* The Vanilla theme must be installed (it ships with TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
-* The fonts //Inter// and //Palatino Linotype// are not shipped (Folio ships Domitian, a free clone of Palatino, used where Palatino is missing): install Inter on the machine or with the Font Manager plugin.
+* The fonts //Inter// and //Palatino Linotype// are not shipped (Kern ships Domitian, a free clone of Palatino, used where Palatino is missing): install Inter on the machine or with the Font Manager plugin.

@@ -1,4 +1,8 @@
-title: $:/config/nikorion/kern/
+title: $:/config/nikorion/kern/effects/
 
-palette-light: $:/themes/nikorion/kern/palettes/light
-palette-dark: $:/themes/nikorion/kern/palettes/dark
+chrome: no
+headings: no
+site-title: no
+frame: no
+gloss: no
+sparkles: no

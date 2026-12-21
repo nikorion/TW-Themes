@@ -1,0 +1,16 @@
+created: 20261220120000000
+creator: nikorion
+modified: 20261220120000000
+modifier: nikorion
+tags: $:/tags/PageTemplate
+title: $:/core/ui/PageTemplate/drafts
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<$reveal state="$:/status/IsReadOnly" type="nomatch" text="yes" tag="div" class="tc-drafts-list">
+<$list filter="[has[draft.of]!sort[modified]] -[list[$:/StoryList]]">
+<$link>
+<$text text={{{ [{$:/language/Draft/Title}search-replace[<<draft-title>>],{!!draft.of}] }}}/>
+</$link>
+</$list>
+</$reveal>

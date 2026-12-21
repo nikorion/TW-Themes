@@ -1,20 +1,21 @@
 created: 20260716104934733
-modified: 20261221130000000
+modified: 20261221140000000
 modifier: nikorion
+list-after: 
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/headings
 type: text/css
 
-/* Headings of Kern, the traits of the first nikorion theme, which win over those of Folio (Kern is
-   loaded after Folio, which it depends on). Selectors start with "html body.tc-body" to outweigh
-   the "html …" selectors of Folio (styles/typography). Own heading styles, in place of the Kookma
+/* Headings of Kern, the traits of the first nikorion theme, which win over the common base
+   (styles/typography): this stylesheet comes after it (list-after empty), and its selectors start with
+   "html body.tc-body" to outweigh its "html …" selectors. Own heading styles, in place of the Kookma
    Tweaks ones too (see $:/plugins/kookma/tweaks/styles/headings, emptied by this theme).
-   Serif: --nk-flexoki-serif of Folio (Palatino Linotype, then free clones, Domitian shipped by Folio).
-   Sizes, line heights and margins of h1 to h3: those of Folio (styles/typography), each smaller than
+   Serif: --nk-flexoki-serif of the common base (Palatino Linotype, then free clones, Domitian shipped).
+   Sizes, line heights and margins of h1 to h3: those of the common base (styles/typography), each smaller than
    the tiddler title (rule of the themes, choice of the user 2026-12-21; 2.8rem, 1.8rem and 1.2rem before). */
 
 /* Site title in Palatino with discretionary ligatures and an outline (nk-site-title-shadow, transparent
-   unless the palette sets it), in place of the Rochester of Folio. */
+   unless the palette sets it), in place of the Rochester of the common base. */
 html body.tc-body .tc-site-title {
 	font-family: var(--nk-flexoki-serif);
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
@@ -32,7 +33,7 @@ html body.tc-body .tc-site-title {
 	text-indent: 0.1em; /* glyph overhang + text-shadow clipped by the scrollable sidebar */
 }
 
-/* Tiddler title: Palatino with discretionary ligatures (as in Folio). */
+/* Tiddler title: Palatino with discretionary ligatures (as in the common base). */
 html body.tc-body .tc-titlebar .tc-title {
 	font-family: var(--nk-flexoki-serif);
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
@@ -89,7 +90,7 @@ html body.tc-body h2:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title,
 	opacity: 0.8;
 }
 
-/* h3 of the text: Inter, bold (the text font, not the serif of Folio). */
+/* h3 of the text: Inter, bold (the text font, not the serif of the common base). */
 html body.tc-body h3:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title, .tc-titlebar .tc-title, .tc-titlebar.tc-edit-texteditor) {
 	font-family: inherit;
 	font-variant-ligatures: normal;

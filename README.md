@@ -7,7 +7,7 @@
 
 TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in `src/<theme>/`. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Specimen page, and edit the theme from the browser.
 
-The repository has 2 themes, both experimental: Folio, the default of the dev wiki and the demo, and Kern, which builds on Folio with the look of the first nikorion theme.
+The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme.
 
 ## Work on the themes
 
@@ -63,10 +63,10 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 ## Rules shared by the themes
 
 - **Any palette works.** The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (`var(--tpc-<key>)`), and hard-code no colour. A key of their own (`nk-…`) always falls back to a Vanilla key, so a theme still renders with a palette it does not know.
-- **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Kern depends on Folio in the same way, with `plugin-priority` 110, so its shadow tiddlers win over Folio’s.
+- **Vanilla stays loaded** as a dependency, and nothing of it is copied. `plugin-priority` 100 makes the theme’s shadow tiddlers win over Vanilla and ordinary plugins. Each theme needs only Vanilla, never another nikorion theme.
 - **Contrast is measured, not guessed.** `pnpm palettes` checks every palette of the repository: 7:1 for text (WCAG 1.4.6, level AAA), APCA levels per role for the Flexoki-APCA palettes, 3:1 for field borders and the focus outline (WCAG 1.4.11).
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. With text and links both at 7:1, colour alone cannot tell them apart (WCAG 1.4.1).
-- **Kern inherits every stylesheet of Folio**, among them the page backdrop (plain background under a grain of worn steel, written by `pnpm backdrop`), link icons, keyboard focus of fields, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row.
+- **A common base, copied in every theme**: the page backdrop (plain background under a grain of worn steel, written by `pnpm backdrop` in every theme), typography, link icons, keyboard focus of fields, controls, tables, notices, editor, effects, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty `list-after` field so that they come after the common base and win over it.
 - **Copies of core tiddlers** (palette chooser, date under the title, tag list) sit in `overrides/`. Compare them with the core at each TiddlyWiki upgrade.
 
 ## Folio
@@ -85,7 +85,7 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 ## Kern
 
-Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on top of Folio: it depends on Folio, gains everything Folio brings (contrast, controls, tables, notices, editor, effects), and keeps its own look where the two differ. Its own stylesheets set the site title and the headings in Palatino with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (`<hr>`) with the goat logo, inlined in the colour of the text without a CSS mask; the text in Inter; the coloured blocks `info0`, `interro0` and `alert0` in Verdana; the Obsidian code highlighting; and overrides of Kookma plugins (Refnotes, Tweaks, Shiraz).
+Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on the common base. On top of it, its own stylesheets set the site title and the headings in Palatino with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (`<hr>`) with the goat logo, inlined in the colour of the text without a CSS mask; a double border around tiddlers; the text in Inter; the coloured blocks `info0`, `interro0` and `alert0` in Verdana; the Obsidian code highlighting; and overrides of Kookma plugins (Refnotes, Tweaks, Shiraz).
 
 It ships 3 palettes: *Kern Light*, *Kern Dark*, and *Kern Auto*. *Kern Auto* (`auto.tid`, generated) takes each value from `pick.tid`, which reads the light or dark palette named in `$:/config/nikorion/kern/palette-light` and `palette-dark` according to `$:/info/browser/darkmode`. Any palette can be chosen in the settings tab. Its optional keys (`nk-hljs-*` for code highlighting, `nk-site-title-shadow`) get their value from `palettes/fallbacks.tid` when the current palette lacks them. After changing `light.tid`, `dark.tid` or `fallbacks.tid`, run `pnpm palettes`.
 
@@ -94,7 +94,7 @@ Kern uses the fonts Inter and Palatino Linotype when they are installed.
 ## Install a theme
 
 1. Link `src/<theme>` as `nikorion/<theme>` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list `"nikorion/<theme>"` in the `plugins` of the wiki’s `tiddlywiki.info`.
-2. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it. Kern also needs Folio: list `nikorion/folio` too.
+2. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
 3. Select the theme in *Control Panel → Appearance → Theme*, or create a `$:/theme` tiddler whose text is `$:/themes/nikorion/<theme>`. A theme cannot select itself, because TiddlyWiki reads `$:/theme` before it loads the theme plugins.
 
 Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs 5.4.

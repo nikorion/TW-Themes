@@ -7,7 +7,7 @@
 
 TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans `src/<thème>/`. Un seul wiki de dev les montre tous : vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Specimen et modifiez le thème depuis le navigateur.
 
-Le dépôt contient 2 thèmes, tous deux expérimentaux : Folio, thème par défaut du wiki de dev et de la démo, et Kern, construit sur Folio avec l’apparence du premier thème de nikorion.
+Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre : Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion.
 
 ## Travailler sur les thèmes
 
@@ -63,10 +63,10 @@ Le build produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème à la 
 ## Les règles communes aux thèmes
 
 - **Toute palette fonctionne.** Les feuilles de style ne lisent que les clés de la palette Vanilla du cœur, sous forme de variables CSS (`var(--tpc-<clé>)`), et n’écrivent aucune couleur en dur. Une clé propre au thème (`nk-…`) a toujours un repli vers une clé de Vanilla : le thème s’affiche encore avec une palette qu’il ne connaît pas.
-- **Vanilla reste chargé** comme dépendance, et rien n’en est copié. `plugin-priority` 100 fait passer les tiddlers shadow du thème devant ceux de Vanilla et des plugins ordinaires. Kern dépend de Folio de la même façon, avec une `plugin-priority` de 110 : ses tiddlers shadow passent devant ceux de Folio.
+- **Vanilla reste chargé** comme dépendance, et rien n’en est copié. `plugin-priority` 100 fait passer les tiddlers shadow du thème devant ceux de Vanilla et des plugins ordinaires. Chaque thème n’a besoin que de Vanilla, jamais d’un autre thème de nikorion.
 - **Le contraste est mesuré, pas estimé.** `pnpm palettes` contrôle toutes les palettes du dépôt : 7:1 pour le texte (WCAG 1.4.6, niveau AAA), niveaux APCA par rôle pour les palettes Flexoki-APCA, 3:1 pour la bordure des champs et le contour du focus (WCAG 1.4.11).
 - **Les liens portent une icône.** Les liens du texte ne sont pas soulignés : une petite icône suit donc chacun d’eux, un maillon pour un tiddler, un maillon brisé pour un tiddler manquant, une flèche qui sort d’une boîte pour un autre site. Avec le texte et les liens tous deux à 7:1, la couleur seule ne peut pas les distinguer (WCAG 1.4.1).
-- **Kern hérite de toutes les feuilles de Folio**, dont le fond de page (fond uni sous un grain d’acier usé, écrit par `pnpm backdrop`), les icônes de liens, le focus clavier des champs, et un sélecteur de palettes qui remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette. Palettes claires et sombres sont rangées en 2 colonnes, et les versions claire et sombre d’une même palette sont toujours sur la même ligne.
+- **Un socle commun, copié dans chaque thème** : le fond de page (fond uni sous un grain d’acier usé, écrit par `pnpm backdrop` dans chaque thème), la typographie, les icônes de liens, le focus clavier des champs, les commandes, les tableaux, les notifications, l’éditeur, les effets, et un sélecteur de palettes qui remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette. Palettes claires et sombres sont rangées en 2 colonnes, et les versions claire et sombre d’une même palette sont toujours sur la même ligne. Ces fichiers sont les mêmes dans chaque thème, au nom du thème près : une modification de l’un se reporte dans tous. Ce qui fait l’apparence propre d’un thème vit dans ses propres fichiers, dont les feuilles de style portent un champ `list-after` vide pour passer après le socle et l’emporter sur lui.
 - **Les copies de tiddlers du cœur** (sélecteur de palettes, date sous le titre, liste des tags) sont dans `overrides/`. Comparez-les au cœur à chaque montée de version de TiddlyWiki.
 
 ## Folio
@@ -85,7 +85,7 @@ Folio est un thème complet construit sur Vanilla, nommé Flexoki-APCA jusqu’a
 
 ## Kern
 
-Kern est le premier thème de nikorion, nommé Folio jusqu’au 21 décembre 2026, refait sur Folio : il dépend de Folio, gagne tout ce que Folio apporte (contraste, commandes, tableaux, notifications, éditeur, effets) et garde sa propre apparence là où les deux diffèrent. Ses feuilles mettent le titre du wiki et les titres en Palatino avec ligatures, le h1 centré entre deux filets, le h2 suivi d’un filet, le h3 dans la police du texte, en gras ; le séparateur (`<hr>`) orné du logo de la chèvre, dans la couleur du texte et sans masque CSS ; le texte en Inter ; les encadrés `info0`, `interro0` et `alert0` en Verdana ; la coloration du code Obsidian ; et des surcharges de plugins Kookma (Refnotes, Tweaks, Shiraz).
+Kern est le premier thème de nikorion, nommé Folio jusqu’au 21 décembre 2026, refait sur le socle commun. Par-dessus, ses propres feuilles mettent le titre du wiki et les titres en Palatino avec ligatures, le h1 centré entre deux filets, le h2 suivi d’un filet, le h3 dans la police du texte, en gras ; le séparateur (`<hr>`) orné du logo de la chèvre, dans la couleur du texte et sans masque CSS ; une double bordure autour des tiddlers ; le texte en Inter ; les encadrés `info0`, `interro0` et `alert0` en Verdana ; la coloration du code Obsidian ; et des surcharges de plugins Kookma (Refnotes, Tweaks, Shiraz).
 
 Il livre 3 palettes : *Kern Light*, *Kern Dark* et *Kern Auto*. *Kern Auto* (`auto.tid`, généré) prend chaque valeur dans `pick.tid`, qui lit la palette claire ou sombre nommée dans `$:/config/nikorion/kern/palette-light` et `palette-dark`, selon `$:/info/browser/darkmode`. N’importe quelle palette peut être choisie dans l’onglet de réglages. Ses clés facultatives (`nk-hljs-*` pour la coloration du code, `nk-site-title-shadow`) prennent leur valeur dans `palettes/fallbacks.tid` quand la palette courante ne les a pas. Après avoir modifié `light.tid`, `dark.tid` ou `fallbacks.tid`, lancez `pnpm palettes`.
 
@@ -94,7 +94,7 @@ Kern utilise les polices Inter et Palatino Linotype quand elles sont installées
 ## Installer un thème
 
 1. Liez `src/<thème>` sous le nom `nikorion/<thème>` dans le dossier désigné par `TIDDLYWIKI_PLUGIN_PATH`, puis ajoutez `"nikorion/<thème>"` aux `plugins` du `tiddlywiki.info` du wiki.
-2. Gardez `tiddlywiki/vanilla` dans ses `themes` : les deux thèmes en ont besoin. Kern a aussi besoin de Folio : ajoutez aussi `nikorion/folio`.
+2. Gardez `tiddlywiki/vanilla` dans ses `themes` : les deux thèmes en ont besoin.
 3. Choisissez le thème dans *Panneau de contrôle → Apparence → Thème*, ou créez un tiddler `$:/theme` dont le texte est `$:/themes/nikorion/<thème>`. Un thème ne peut pas se choisir lui-même : TiddlyWiki lit `$:/theme` avant de charger les plugins de thème.
 
 Les deux thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou sombre en direct demande la version 5.4.

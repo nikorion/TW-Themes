@@ -1,12 +1,13 @@
 created: 20210726203613953
 creator: Pr4xis
-modified: 20260621190057363
+modified: 20261221140000000
 modifier: Pr4xis
+list-after: 
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/infobox
 type: text/css
 
-/* Coloured blocks (info0, interro0, alert0), in Verdana. Folio has no rule for these classes. */
+/* Coloured blocks (info0, interro0, alert0), in Verdana. The common base has no rule for these classes. */
 .info0, .interro0, .alert0{
 font-size : 1.15em;
 line-height: 1.5;

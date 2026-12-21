@@ -1,0 +1,235 @@
+created: 20261220120000000
+creator: nikorion
+modified: 20261220120000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/notices
+type: text/css
+
+/* What shows out of the flow of the tiddlers (alerts, notifications, drafts, reload warning, modals)
+   is drawn as a small tiddler: paper, rounded, shaded, a strip of the colour of its kind on the left
+   and a round badge (variant D of the board plan9/planche.html, choice of the user, 2026-12-20). The
+   core gives no type to a notification: they all share one colour. */
+html :is(.tc-alert, .tc-notification, .tc-drafts-list, .tc-plugin-reload-warning, .tc-modal) {
+	--nk-kind: var(--tpc-primary);
+	box-sizing: border-box;
+	background: var(--tpc-nk-flexoki-panel-bg, var(--tpc-tiddler-background));
+	color: var(--tpc-foreground);
+	border: 1px solid var(--tpc-nk-flexoki-title-rule, var(--tpc-table-border));
+	border-inline-start: 6px solid var(--nk-kind);
+	border-radius: var(--nk-radius-xl);
+	box-shadow: 0 1px 3px var(--tpc-nk-flexoki-tiddler-shade, transparent),
+		0 6px 18px var(--tpc-nk-flexoki-tiddler-shade, transparent);
+}
+html .tc-alert {
+	--nk-kind: var(--tpc-alert-highlight);
+}
+html .tc-notification {
+	--nk-kind: var(--tpc-nk-flexoki-info, var(--tpc-primary));
+}
+/* a draft is no error: the colour of information (2026-12-20; orange first, read as an alert) */
+html .tc-drafts-list {
+	--nk-kind: var(--tpc-nk-flexoki-info, var(--tpc-primary));
+}
+html .tc-plugin-reload-warning {
+	--nk-kind: var(--tpc-nk-flexoki-warning, var(--tpc-notification-border));
+}
+
+/* The badges */
+html :is(.tc-alert, .tc-notification, .tc-drafts-list, .tc-plugin-reload-warning)::before,
+html .tc-modal-header h3::before {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--nk-kind) 20%, transparent);
+	color: color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground));
+	font: 700 16px/1 system-ui, sans-serif;
+}
+html :is(.tc-alert, .tc-notification, .tc-drafts-list)::before {
+	position: absolute;
+	top: 10px;
+	inset-inline-start: 12px;
+}
+html .tc-alert::before {
+	content: "!";
+}
+html .tc-notification::before {
+	content: "i";
+}
+html .tc-alert {
+	padding-inline-start: 52px;
+}
+html .tc-notification {
+	top: calc(14px + var(--nk-banner, 0px));
+	max-width: min(22em, calc(100% - 16px));
+	min-height: 48px;
+	padding: 0 16px 0 52px;
+}
+/* the margin of an alert is 14px: its top is level with that of a notification */
+html .tc-alerts {
+	top: var(--nk-banner, 0px);
+}
+
+/* Drafts: one panel, gone when there is no draft, under the veil of a modal (above it in Vanilla) */
+html .tc-drafts-list:not(:has(a)) {
+	display: none;
+}
+html .tc-drafts-list {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	z-index: 800;
+	left: 8px;
+	bottom: 8px;
+	max-width: min(20em, calc(100% - 16px));
+	max-height: 50vh;
+	overflow: auto;
+	min-height: 48px;
+	padding: 8px 12px 8px 52px;
+	font-size: 0.875em;
+}
+html .tc-drafts-list::before {
+	content: "✎";
+}
+html .tc-drafts-list a {
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+	min-height: 32px;
+	margin: 0;
+	padding: 0 4px;
+	border: 0;
+	border-radius: var(--nk-radius-m);
+	background: none;
+	color: var(--tpc-foreground);
+	fill: currentColor;
+	font-weight: 600;
+}
+html .tc-drafts-list a:hover {
+	background: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
+	color: var(--tpc-foreground);
+	fill: currentColor;
+}
+@media (any-pointer: coarse) {
+	html .tc-drafts-list a {
+		min-height: 44px;
+	}
+}
+
+/* Reload warning. The page makes room for it only while it is shown (a permanent gap would be wasted):
+   the height is fixed here, a theme cannot measure it. */
+html body:has(.tc-plugin-reload-warning) {
+	--nk-banner: 72px;
+	padding-top: var(--nk-banner);
+}
+@media (max-width: 960px) {
+	html body:has(.tc-plugin-reload-warning) {
+		--nk-banner: 156px;
+	}
+}
+html body:has(.tc-plugin-reload-warning) .tc-topbar {
+	margin-top: var(--nk-banner);
+}
+html body .tc-sidebar-scrollable {
+	top: var(--nk-banner, 0px);
+}
+html .tc-plugin-reload-warning {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	top: 8px;
+	left: 8px;
+	right: 8px;
+	width: fit-content;
+	max-width: calc(100% - 16px);
+	margin-inline: auto;
+	padding: 6px 12px;
+	text-align: start;
+}
+/* the paragraph of the message brought its margins, and the panel stood out of its room */
+html .tc-plugin-reload-warning p {
+	margin: 0;
+}
+html .tc-plugin-reload-warning::before {
+	content: "↻";
+}
+html .tc-plugin-reload-warning button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0;
+	vertical-align: middle;
+	border: 0;
+	border-radius: var(--nk-radius-m);
+	background: none;
+	color: var(--tpc-foreground);
+	fill: currentColor;
+	cursor: pointer;
+}
+html .tc-plugin-reload-warning button:hover {
+	background: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
+}
+
+/* Modals: the panel carries the colour, its three parts are transparent, with no line between them,
+   and the buttons are centred (request of the user, 2026-12-20) */
+html .tc-modal :is(.tc-modal-header, .tc-modal-body, .tc-modal-footer) {
+	background: none;
+	border: 0;
+}
+html .tc-modal-footer {
+	text-align: center;
+}
+/* Vanilla floats the two parts of the footer to its sides */
+html .tc-modal-footer > span {
+	float: none;
+}
+/* The title is centred with its badge just before it; less room around the content (request of the
+   user, 2026-12-20). "safe" keeps the start of a long title in view */
+html .tc-modal-header {
+	padding: 14px 16px 0;
+}
+html .tc-modal-header h3 {
+	display: flex;
+	align-items: center;
+	justify-content: safe center;
+	gap: 10px;
+	font-family: var(--nk-flexoki-serif);
+	font-weight: 400;
+}
+html .tc-modal-header h3::before {
+	content: "?";
+}
+html .tc-modal-body {
+	padding: 8px 24px;
+}
+/* Only a short message is centred: CSS cannot count the words, so one paragraph at most, and no list
+   or block of code (request of the user, 2026-12-20) */
+html .tc-modal-body:not(:has(p ~ p, ul, ol, pre, table)) {
+	text-align: center;
+}
+html .tc-modal-body p {
+	margin-block: 0.5em;
+}
+html .tc-modal-body table {
+	margin-inline: auto;
+}
+html .tc-modal-footer {
+	padding: 6px 15px 14px;
+}
+/* The help link, floated by the core in its style attribute, takes its own line */
+html .tc-modal-footer > span:first-child {
+	float: none !important;
+	display: block;
+}
+/* A short message needs no half of the screen. The plugin library and other wide content keep it. */
+@media (min-width: 55em) {
+	html .tc-modal-wrapper:not(.tc-modal-centered) .tc-modal:not(:has(table, .tc-plugin-info, .tc-tab-set)) {
+		width: min(50%, 32em);
+		left: calc(50% - min(25%, 16em));
+	}
+}

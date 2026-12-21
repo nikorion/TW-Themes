@@ -1,0 +1,4 @@
+title: $:/config/nikorion/kern/
+
+palette-light: $:/themes/nikorion/kern/palettes/light
+palette-dark: $:/themes/nikorion/kern/palettes/dark

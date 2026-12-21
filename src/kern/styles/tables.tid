@@ -1,0 +1,218 @@
+created: 20261212140000000
+creator: nikorion
+modified: 20261219235900000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/tables
+type: text/css
+
+/* Tables of the tiddler text (2026-12-12, request of the user: a KMS needs dense tables, often more
+   than four columns). The text keeps its measure (styles/typography); a table does not: it may reach
+   the full width of the tiddler, but only as far as it needs.
+
+   1. As wide as its content with no line break in any cell (max-content), when that fits.
+   2. Otherwise as wide as the tiddler, the cells wrapping between words, never inside one: the
+      columns never get narrower than their longest word (the min-content of an automatic table;
+      the break-word inherited from Vanilla does not lower it).
+   3. Wider still: the table scrolls sideways, as the tables of Dynamic Table do.
+
+   Limits, tested on 2026-12-12 (Chromium 156, Firefox 162). The browser shrinks every column in
+   proportion, so a short cell may wrap while a long one next to it could have wrapped more. And
+   Chromium breaks after a hyphen even before a digit ("2026-" / "12-02"), so it counts a date as two
+   words; Firefox does not (rule LB25 of UAX 14). Nothing in CSS prevents either without forbidding
+   every line break: on a cell, Chromium ignores a min-width or width of max-content or calc-size(),
+   and word-break: keep-all, line-break, hyphens: none and -webkit-line-break leave the hyphen
+   breakable. In the text itself, a non-breaking hyphen (U+2011) holds.
+
+   A table of wikitext has no wrapper to scroll, so the table itself is made a scrolling block. The
+   browser then puts an anonymous table box inside it, which lays out the rows and inherits
+   border-collapse and caption-side; the block is as wide as that box (max-content) up to the
+   width of the tiddler, and the box shrinks to the block, down to its min-content, and scrolls
+   past it. A block cannot draw the outer border of a collapsed grid: the border moves from the
+   table to its cells (Vanilla draws only their top and left edges).
+
+   Not for the tables that ask for a width (tc-max-width, tc-max-width-80 of Vanilla, w-100 of
+   Bootstrap, a style attribute): an anonymous box cannot be stretched to 100%, they keep the layout of
+   Vanilla. Nor for the tables of the interface (classes ending in -table, the diff and field tables,
+   the control panel, the plugin information, Dynamic Table, which scrolls its own wrapper). */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+	display: block;
+	inline-size: max-content;
+	max-inline-size: 100%;
+	overflow-x: auto;
+	border: none;
+}
+/* The caption above the table, as wide as the visible part of it and held there while the rows
+   scroll (sticky): as a table caption it took the width of all the columns, so a scrolling table
+   showed only a piece of it. It is a plain block now, so it follows the order of the document
+   (TiddlyWiki writes it first) and no longer the caption-side: bottom of Vanilla; above is also
+   where HTML puts it and where a screen reader announces it. contain: inline-size keeps a long
+   caption from widening a narrow table: it wraps to the width of the rows. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) > caption {
+	display: block;
+	contain: inline-size;
+	position: sticky;
+	inset-inline-start: 0;
+	padding-block: 0 0.3em;
+	text-align: center;
+}
+
+/* A rounded frame like that of the code blocks (request of the user, 2026-12-19). A collapsed grid
+   ignores the radius: separate borders with no spacing, each cell drawing its end and bottom edges,
+   the first row its top and the first column its start; the four corner cells rounded. The same
+   specificity as the padding below, so that the table classes of other plugins that remove or change
+   the borders still win. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	border: solid var(--tpc-table-border);
+	border-width: 0 1px 1px 0;
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th) {
+	border-top-width: 1px;
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:first-child) {
+	border-left-width: 1px;
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:first-child) {
+	border-top-left-radius: var(--nk-radius-l);
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:last-child) {
+	border-top-right-radius: var(--nk-radius-l);
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:first-child) {
+	border-bottom-left-radius: var(--nk-radius-l);
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:last-child) {
+	border-bottom-right-radius: var(--nk-radius-l);
+}
+
+/* Room inside the cells (request of the user, 2026-12-12: Vanilla has 0 7px, the text touched the
+   rules). A compromise with the density a KMS needs: a cell of one line is 35px high (27px of text
+   + 4px above and below), 10px on each side; a heading cell is 43px high, 13px on each side, the
+   height and the side room of the buttons of styles/controls (44px, 1em) less a pixel, so that a row
+   of headings reads as a row of controls without the body rows taking the height of buttons.
+   thead > td counts as a heading: Vanilla gives it the colour of the headings.
+   Specificity of three elements (no class, :where): above "table td" of Vanilla, which sorts after
+   this sheet, below the classes of other plugins (table-tight, table-lines…). */
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	padding: 0.25em 0.6em;
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(th, :where(thead > tr) > td) {
+	padding: 0.45em 0.75em;
+}
+
+/* Tables of settings: a table of a system tiddler that holds form controls (the control panel and
+   the tiddlers it gathers). A rounded frame round each group and horizontal lines between its rows,
+   no vertical ones (request of the user, 2026-12-20; no border at all the day before). Every cell
+   starts on the same line of text: a label sits level with the first line of its control instead of
+   the middle of a tall cell (2026-12-19). A system tiddler only, so that a table of checkboxes
+   written by the reader keeps its frame. Plain tables too, not the scrolling block above: opened on
+   its own, the tiddler showed a vertical scrollbar beside them.
+   A field with a list (the background image of Vanilla) has its arrow in the next cell: the field
+   fills its cell and the arrow is drawn against it, as in the editor. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) {
+	display: table;
+	inline-size: auto;
+	max-inline-size: none;
+	overflow: visible;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	border: solid var(--tpc-table-border);
+	border-width: 0 0 1px;
+	padding: 0.35em 0.6em;
+	vertical-align: baseline;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):first-child {
+	border-left-width: 1px;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):last-child {
+	border-right-width: 1px;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):first-of-type > tr:first-child > :is(td, th) {
+	border-top-width: 1px;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):first-of-type > tr:first-child > :is(td, th):first-child {
+	border-top-left-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):first-of-type > tr:first-child > :is(td, th):last-child {
+	border-top-right-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):last-of-type > tr:last-child > :is(td, th):first-child {
+	border-bottom-left-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot):last-of-type > tr:last-child > :is(td, th):last-child {
+	border-bottom-right-radius: var(--nk-radius-l);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(+ td .tc-drop-down-wrapper) {
+	padding-inline-end: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) {
+	padding-inline-start: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(+ td .tc-drop-down-wrapper) > input {
+	box-sizing: border-box;
+	width: 100%;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) button.tc-btn-invisible.tc-btn-dropdown {
+	box-sizing: border-box;
+	margin: 0;
+	border: 1px solid var(--tpc-tiddler-editor-border);
+	border-inline-start: 0;
+	border-radius: 0 var(--nk-radius-m) var(--nk-radius-m) 0;
+	background-color: var(--tpc-tiddler-editor-background);
+}
+/* drawn compact with a mouse, like the fields (styles/controls) */
+@media not all and (any-pointer: coarse) {
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(+ td .tc-drop-down-wrapper) > input {
+		width: calc(100% + 4px);
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) button.tc-btn-invisible.tc-btn-dropdown {
+		position: relative;
+		margin-inline-start: -4px;
+		min-height: 36px;
+		height: 36px;
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):has(.tc-drop-down-wrapper) button.tc-btn-invisible.tc-btn-dropdown::before {
+		content: "";
+		position: absolute;
+		inset: -5px 0;
+	}
+}
+/* On the baseline, the field (44px) pushes its label down: a label of two lines, the tallest cell of
+   its row, nearly touched the line below. The room it lost is given back under it; a label of one
+   line stays shorter than the field, so its row does not grow. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr > :is(td, th):first-child {
+	padding-block-end: 0.85em;
+}
+/* A row with a text editor (CodeMirror): the baseline of the editor does not count the label in the
+   height of the row. Aligned at the top instead, the label level with the first line of the text. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor) > :is(td, th) {
+	vertical-align: top;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor) > :is(td, th):first-child {
+	padding-block-start: 0.85em;
+}
+
+/* A light relief (request of the user, 2026-12-20): a shade under the tables, the shade of the
+   controls (palette). No shade under the heading cells (removed 2026-12-21, request of the user). */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"], :has(> caption)):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *),
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) {
+	border-radius: var(--nk-radius-l);
+	box-shadow: 0 3px 10px var(--tpc-nk-flexoki-control-shade, transparent);
+}
+/* A caption belongs to the box of its table: the shade would go round it too. Under the last row
+   instead, with room for it inside the scrolling block, which clips what goes past. */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:has(> caption) {
+	padding-block-end: 8px;
+}
+:where(html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:has(> caption)) > :is(tbody, tfoot):last-child > tr:last-child > :is(td, th) {
+	box-shadow: 0 4px 6px -2px var(--tpc-nk-flexoki-control-shade, transparent);
+}

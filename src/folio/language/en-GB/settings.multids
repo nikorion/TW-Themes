@@ -2,7 +2,8 @@ title: $:/themes/nikorion/folio/language/en-GB/
 type: text/vnd.tiddlywiki
 
 Configs/Caption: Folio
-Effects/Intro: Visual effects, all off by default.
+Effects/Heading: Visual effects
+Effects/Intro: All off by default.
 Effects/Chrome: Chrome titles and buttons of the tiddlers
 Effects/Headings: Animated iridescent level 1 and 2 headings
 Effects/SiteTitle: Rainbow title of the wiki

@@ -1,6 +1,6 @@
 created: 20261208230000000
 creator: nikorion
-modified: 20261220220000000
+modified: 20261221140000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/palette-chooser
@@ -10,7 +10,7 @@ type: text/css
    Two columns, light and dark, a family per row; one column in the narrow drop-down of the page
    controls, the light card then the dark one. The preview takes its colours from the
    previewed palette (inline styles); its outlines follow the text around it. Sizes in em.
-   Kern inherits it from Folio. */
+   */
 
 .nk-palette-count {
 	font-size: 0.85em;

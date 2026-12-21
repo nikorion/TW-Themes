@@ -1,0 +1,15 @@
+title: $:/themes/nikorion/kern/styles/own-keys
+list-after: 
+tags: $:/tags/Stylesheet
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+
+/* CSS variables for the optional keys of Kern (nk-…), which the core does not emit
+   (it only emits the keys of the Vanilla palette). Taken from the current palette when
+   it has them, otherwise from $:/themes/nikorion/kern/palettes/fallbacks: any palette works. */
+:root {
+<$list filter="[[$:/themes/nikorion/kern/palettes/fallbacks]indexes[]]" variable="key">
+	--tpc-<<key>>: <$transclude tiddler={{$:/palette}} index=<<key>>><$transclude tiddler="$:/themes/nikorion/kern/palettes/fallbacks" index=<<key>>/></$transclude>;
+</$list>
+}

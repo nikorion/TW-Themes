@@ -3,3 +3,4 @@ type: text/vnd.tiddlywiki
 
 * ''0.1.0'' (2026-12-01) -- Hello! The theme takes over from the PKM theme (0.3.0) and the PKM Palette plugin (0.1.0), merged into one theme that ships its palette and selects it. Same look as before; the redesign comes next.
 * (2026-12-21) -- Named Kern (it was Folio until then) and rebuilt on top of the new Folio: it keeps its look (colours, headings, goat rule, coloured blocks) and gains everything Folio brings. The goat rule no longer uses a CSS mask.
+* (2026-12-21) -- Independent of Folio: Kern carries its own copy of the common base of the nikorion themes and needs only Vanilla.

@@ -1,0 +1,143 @@
+created: 20261208230000000
+creator: nikorion
+modified: 20261221140000000
+modifier: nikorion
+title: $:/snippets/paletteswitcher
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<!-- Palette chooser (ControlPanel > Appearance > Palette, palette button of the page controls),
+replacing the single list of the core: two tabs, the palettes of TiddlyWiki and the others (by
+theme or plugin, then those of this wiki), each palette as a card with its preview. In each group
+a light column and a dark column: the light and dark palettes of a family (same name without
+light, dark, day or night) sit on the same row, the palettes without a twin below them, each in
+its column (choice of the user, 2026-12-20). Opens on the tab of the current palette. Auto palettes (color-scheme "light dark") are left out:
+a theme selects its own (choice of the user, 2026-12-08).
+The preview of each card (nk-palette-preview) replaces the seven swatches of the core: a sample of
+text on the paper and the page, then the accents. Each value is rendered as wikitext with a local
+colour procedure that reads the previewed palette (the core one reads $:/palette), so that
+<<colour …>> links and values computed at render time (an Auto palette) resolve too. It lives here,
+not in $:/snippets/currpalettepreview, so that the theme overrides one tiddler of the core instead
+of two (choice of the user, 2026-12-20). -->
+\procedure nk-palette-lingo(key)
+<$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/]addsuffix<_lang>addsuffix[/]addsuffix<key>] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/en-GB/]addsuffix<key>] }}}/>
+</$transclude>
+</$let>
+\end nk-palette-lingo
+\procedure nk-palette-preview()
+\whitespace trim
+\procedure colour(name)
+<$transclude tiddler=<<nk-preview-palette>> index=<<name>>><$transclude tiddler="$:/palettes/Vanilla" index=<<name>>/></$transclude>
+\end colour
+\define nk-preview-get(key) <$transclude $variable="colour" name="$key$"/>
+<$let nk-preview-palette=<<currentTiddler>>>
+<$wikify name="page" text=<<nk-preview-get page-background>> mode="inline">
+<$wikify name="paper" text=<<nk-preview-get background>> mode="inline">
+<$wikify name="ink" text=<<nk-preview-get foreground>> mode="inline">
+<$wikify name="muted" text=<<nk-preview-get muted-foreground>> mode="inline">
+<$wikify name="accents" text="""<$list filter="primary site-title-foreground tiddler-link-foreground external-link-foreground code-foreground" variable="key"><$transclude $variable="colour" name=<<key>>/>|</$list>""" mode="inline">
+<div class="tc-swatches-horiz nk-palette-preview" aria-hidden="true">
+<span class="nk-palette-preview-page" style.background-color=<<page>> title="page-background">
+<span class="nk-palette-preview-paper" style.background-color=<<paper>> title="background">
+<span style.color=<<ink>> title="foreground">Aa</span>
+<span style.color=<<muted>> title="muted-foreground">Aa</span>
+</span>
+</span>
+<$list filter="[<accents>split[|]!match[]each:value[]]" variable="swatch">
+<span class="nk-palette-preview-dot" style.background-color=<<swatch>> title=<<swatch>>/>
+</$list>
+</div>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$let>
+\end nk-palette-preview
+\function nk-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]!field:color-scheme[light dark]]
+\function nk-palettes-core() [function[nk-palettes]] :filter[shadowsource[]match[$:/core]]
+\function nk-palettes-others() [function[nk-palettes]] -[function[nk-palettes-core]]
+\procedure nk-palette-card()
+<$let _chosen={{{ [all[current]match{$:/palette}then[yes]] }}}>
+<div class={{{ [[nk-palette-card]] [<_chosen>match[yes]then[nk-palette-card-chosen]] +[join[ ]] }}}>
+<$link to=<<currentTiddler>>>
+<span class="nk-palette-card-name">
+<%if [<_chosen>match[yes]] %><span class="nk-palette-card-mark">✓</span><%endif%>
+<$view field="name" format="text"><$view field="title"/></$view>
+</span>
+<span class="nk-palette-card-description"><$view field="description" format="text"/></span>
+<<nk-palette-preview>>
+</$link>
+</div>
+</$let>
+\end nk-palette-card
+\function nk-palette-family() [<currentTiddler>get[name]else<currentTiddler>search-replace:i:regexp[\s*\(?(light|dark|day|night)\)?$],[]trim[]]
+\function nk-palette-of(filter, family, scheme) [subfilter<filter>] :filter[function[nk-palette-family]match<family>] :filter[get[color-scheme]else[light]match<scheme>] +[sort[name]]
+\procedure nk-palette-family-cards(filter, family, mode)
+<$let
+	_l={{{ [function[nk-palette-of],<filter>,<family>,[light]count[]] }}}
+	_d={{{ [function[nk-palette-of],<filter>,<family>,[dark]count[]] }}}
+	_paired={{{ [<_l>!match[0]then<_d>!match[0]then[yes]else[no]] }}}
+>
+<%if [<mode>match[pairs]then<_paired>match[yes]] %>
+<div class="nk-palette-cell"><$list filter="[function[nk-palette-of],<filter>,<family>,[light]]"><<nk-palette-card>></$list></div>
+<div class="nk-palette-cell"><$list filter="[function[nk-palette-of],<filter>,<family>,[dark]]"><<nk-palette-card>></$list></div>
+<%elseif [<mode>!match[pairs]then<_paired>match[no]] %>
+<$list filter="[function[nk-palette-of],<filter>,<family>,<mode>]"><<nk-palette-card>></$list>
+<%endif%>
+</$let>
+\end nk-palette-family-cards
+\procedure nk-palette-group(filter, key, caption)
+<%if [subfilter<filter>first[]] %>
+<div class="nk-palette-group">
+<%if [<key>!match[]] %>
+<div class="nk-palette-group-caption"><$transclude $variable="nk-palette-lingo" key=<<key>>/></div>
+<%elseif [<caption>!match[]] %>
+<div class="nk-palette-group-caption"><<caption>></div>
+<%endif%>
+<$let _families="[subfilter<filter>] :map[function[nk-palette-family]] +[each:value[]sort[]]">
+<div class="nk-palette-pairs">
+<div class="nk-palette-pairs-head"><<nk-palette-lingo Group/Light>></div>
+<div class="nk-palette-pairs-head"><<nk-palette-lingo Group/Dark>></div>
+<$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="pairs"/></$list>
+<div class="nk-palette-cell nk-palette-singles"><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="light"/></$list></div>
+<div class="nk-palette-cell nk-palette-singles"><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="dark"/></$list></div>
+</div>
+</$let>
+</div>
+<%endif%>
+\end nk-palette-group
+<$linkcatcher to="$:/palette">
+<$let
+	_state=<<qualify "$:/state/nikorion/palette-chooser/tab">>
+	_default={{{ [{$:/palette}shadowsource[]match[$:/core]then[tiddlywiki]else[others]] }}}
+	_tab={{{ [<_state>get[text]else<_default>] }}}
+>
+<div class="tc-tab-set nk-palette-chooser">
+<div class="tc-tab-buttons">
+<$button set=<<_state>> setTo="tiddlywiki" default=<<_default>> selectedClass="tc-tab-selected" role="switch">
+TiddlyWiki&#32;<span class="nk-palette-count"><$text text={{{ [function[nk-palettes-core]count[]] }}}/></span>
+</$button>
+<$button set=<<_state>> setTo="others" default=<<_default>> selectedClass="tc-tab-selected" role="switch">
+<<nk-palette-lingo Tab/Others>>&#32;<span class="nk-palette-count"><$text text={{{ [function[nk-palettes-others]count[]] }}}/></span>
+</$button>
+</div>
+<div class="tc-tab-divider"/>
+<div class="tc-tab-content">
+<%if [<_tab>match[tiddlywiki]] %>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]]"/>
+<%else%>
+<$list filter="[function[nk-palettes-others]is[shadow]shadowsource[]each:value[]sort[]]" variable="_source">
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]] :filter[shadowsource[]match<_source>]" caption={{{ [<_source>get[name]else<_source>] }}}/>
+</$list>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]!is[shadow]]" key="Group/ThisWiki"/>
+<%if [function[nk-palettes-others]count[]match[0]] %>
+<p class="nk-palette-empty"><<nk-palette-lingo Empty>></p>
+<%endif%>
+<%endif%>
+</div>
+</div>
+</$let>
+</$linkcatcher>

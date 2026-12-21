@@ -1,0 +1,341 @@
+created: 20261209000000000
+creator: nikorion
+modified: 20261219230000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/metal
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+/* Each effect is off unless its setting says yes (ControlPanel tab of the theme; request of the
+   user, 2026-12-19).
+
+   Metallic paint, in both modes, never in forced colours, only where the text can be clipped (a
+   browser without it keeps plain titles).
+
+   Iridescent titanium on the h1 and h2 headings of the text (request of the user, 2026-12-12, in
+   place of the chrome of 2026-12-11; on h3 too from later that day to 2026-12-19, when the user
+   asked for plain text colour there: its thresholds, 7:1, kept the rays out of light mode): broad bands of the rainbow at 115
+   degrees, repeating every 360 px. Light and metal as on the tiddler frame (request of the user,
+   2026-12-12, styles/frame): the bands move with the heading, the light in slanting rays at 135deg
+   repeating every 120px (10px, 3px, 6px; 160px with 4px, 1px, 3px as on the frame until the user
+   found them too faint, 2026-12-12) runs across the headings as the story scrolls, at 0.3 of the
+   scroll (a view timeline: down in the heading by 0.3 of the way it crosses the window, 100vh plus
+   its height taken as one line, 1lh). Fixed to the window first (background-attachment: fixed, and
+   in Gecko a view timeline at the full scroll, as fixed text clipped on a fixed background
+   disappears there): the user found the rays moved too much. The same in every browser, and they
+   keep moving with less motion, as fixed rays would (it is the page that moves); without view
+   timelines they stay with the heading. The bands drift a little as the heading crosses the window, 120px
+   sideways from bottom to top (a view timeline, no JS), a third of a cycle of colours (200px, half a
+   cycle, until the user asked for a softer effect, 2026-12-12): first 20vh
+   downwards, a fifth of the scroll, but the bands at 115deg change mostly from left to right, so
+   that a vertical drift moved them by a tenth of a cycle and could not be seen (2026-12-12, in the
+   Firefox of the user). The hue of a thin film of oxide
+   shifts with the angle of view (request of the user, 2026-12-12, the most realistic of the options
+   discussed: colours that belong to the metal, light that belongs to the window). Still with less
+   motion or without view timelines. Before that, the bands were fixed to the window and the headings
+   had no light (a swept band, then for a few hours the panes of the glazed paper, both removed the
+   same day). The rays are nk-flexoki-head-ray at half opacity, 7, 2 and 4px wide (opaque and 10, 3
+   and 6px until the user asked for a softer effect, 2026-12-12): the ray is held to the thresholds of
+   h3, and half of it over the titanium is lighter than the titanium alone, so it holds them too. Near
+   white in dark mode, none in light mode (transparent, choice of the user: at 7:1 a ray cannot be lighter than
+   the titanium, and a gold one was lost on the yellow bands). Tones from the palette, generated
+   and checked by scripts/flexoki-palettes.mjs: h1 and h2, large text, 4.5:1 in both modes since 2026-12-19 (7:1 in light mode before), Lc 60
+   (nk-flexoki-head-iris-N); h3, not large text, 7:1 in both modes, Lc 70 (nk-flexoki-h3-iris-N).
+   With another palette they fall back to currentColor (plain headings, no rays).
+
+   Chrome on the tiddler titles, their icon and the buttons of the title bar, still: a bright top
+   edge, a cool sky deepening then clearing down to a hard horizon at mid-letter, the warm ground
+   below with a glint of reflected light (request of the user, 2026-12-19; it was swept by a band
+   and slid with the scroll before). Stops around --nk-chrome-horizon, one period per line of a title
+   (1lh). Tones nk-flexoki-chrome-title-TONE, generated and checked by scripts/flexoki-palettes.mjs:
+   4.5:1 in both modes (large text), Lc 45; with another palette they fall back to currentColor (a
+   plain title). h1 and h2 define --nk-metal-chrome too but do not apply it (tones
+   nk-flexoki-chrome-TONE, still generated and checked).
+
+   The same titanium on the site title (choice of the user, 2026-12-11, replacing the magenta of
+   2026-12-08), held like the site title (4.5:1, Lc 60): nk-flexoki-site-iris-N, pastel in dark
+   mode until 2026-12-12, then at the thresholds with the highest chroma (request of the user). No
+   light at rest (choice of the user, 2026-12-12): a bright band (nk-flexoki-site-iris-flash), off to
+   the left of the title, crosses it only while its own scroller scrolls (the sidebar of Vanilla, or of
+   scroll-layout later; scroll(nearest), not the page), over the first 2em of scroll, about the height
+   of the title above the top of the sidebar: gone to the right when the title leaves, back to the
+   left when the sidebar returns to the top. Off, so nothing to see, when the scroller does not
+   overflow (inactive timeline), with less motion, or without scroll timelines.
+
+   Gecko loses text clipped on a fixed background while the page scrolls (seen by the user,
+   2026-12-09; not reproduced headless): there nothing is fixed. */
+<%if [{$:/config/nikorion/kern/effects/chrome}match[yes]] %>
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+	@media not (forced-colors: active) {
+		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-title {
+			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-title-mid, currentColor);
+			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-title-hi, currentColor);
+			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, currentColor);
+			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, currentColor);
+			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, currentColor);
+		}
+		/* The title of the draft in edit mode: the chrome in its own tones, at the thresholds of body
+		   text (16px), and its buttons in the same tones */
+		html body.tc-body .tc-tiddler-frame .tc-tiddler-edit-title,
+		html body.tc-body .tc-tiddler-frame .tc-tiddler-edit-title :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button)::after {
+			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-small-mid, currentColor);
+			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-small-hi, currentColor);
+			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-small-sky, currentColor);
+			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-small-lo, currentColor);
+			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-small-ground, currentColor);
+		}
+		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
+			--nk-metal-chrome: repeating-linear-gradient(180deg,
+				var(--nk-chrome-mid) calc(var(--nk-chrome-horizon, 0.75em) - 0.75em),
+				var(--nk-chrome-sky) calc(var(--nk-chrome-horizon, 0.75em) - 0.42em),
+				var(--nk-chrome-hi) calc(var(--nk-chrome-horizon, 0.75em) - 0.31em),
+				var(--nk-chrome-mid) calc(var(--nk-chrome-horizon, 0.75em) - 0.23em),
+				var(--nk-chrome-sky) calc(var(--nk-chrome-horizon, 0.75em) - 0.05em),
+				var(--nk-chrome-hi) var(--nk-chrome-horizon, 0.75em),
+				var(--nk-chrome-lo) var(--nk-chrome-horizon, 0.75em),
+				var(--nk-chrome-ground) calc(var(--nk-chrome-horizon, 0.75em) + 0.2em),
+				var(--nk-chrome-hi) calc(var(--nk-chrome-horizon, 0.75em) + 0.28em),
+				var(--nk-chrome-ground) calc(var(--nk-chrome-horizon, 0.75em) + 0.34em),
+				var(--nk-chrome-mid) calc(var(--nk-chrome-horizon, 0.75em) - 0.75em + 1lh));
+		}
+		/* Tiddler title, and the title of the draft in edit mode (request of the user, 2026-12-19, at the
+		   size of the text: the chrome of its buttons matches it): a swept band over the chrome (h1 and h2
+		   leave the chrome aside). The box of the draft title has overflow: hidden in Vanilla, which made
+		   it the scroller of the view timelines: clipped below, as the title bar. */
+		html body.tc-body .tc-tiddler-frame :is(.tc-titlebar .tc-title, .tc-tiddler-edit-title) {
+			background-image: var(--nk-metal-chrome);
+		}
+		/* Buttons of the title bar, in view mode and in edit mode (request of the user, 2026-12-19; the
+		   buttons of an edit frame sit in a reveal each, the items of a menu deeper: left out): the
+		   chrome of the title, seen through the icon.
+		   An icon is not text, so no clipped background: the icon is inked in black (light mode) or
+		   white (dark mode), and a layer of chrome over the button is blended with lighten (darken):
+		   the paper and the hover surface, lighter (darker) than every tone, stay as they are, the
+		   ink takes the tone. The same bands, still. With another
+		   palette the keys do not exist: the layer is transparent, the icon keeps its colour. */
+		html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button) {
+			position: relative;
+		}
+		html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button) svg {
+			fill: var(--tpc-nk-flexoki-chrome-ink, var(--tpc-tiddler-controls-foreground));
+		}
+		html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button):hover svg {
+			fill: var(--tpc-nk-flexoki-chrome-ink, var(--tpc-tiddler-controls-foreground-hover));
+		}
+		html body.tc-body .tc-tiddler-frame :is(.tc-tiddler-controls > button, .tc-tiddler-controls > .tc-reveal > button)::after {
+			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-title-mid, transparent);
+			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-title-hi, transparent);
+			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, transparent);
+			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, transparent);
+			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, transparent);
+			--nk-metal-chrome: repeating-linear-gradient(180deg,
+				var(--nk-chrome-mid) calc(50% - 0.75em),
+				var(--nk-chrome-sky) calc(50% - 0.42em),
+				var(--nk-chrome-hi) calc(50% - 0.31em),
+				var(--nk-chrome-mid) calc(50% - 0.23em),
+				var(--nk-chrome-sky) calc(50% - 0.05em),
+				var(--nk-chrome-hi) 50%,
+				var(--nk-chrome-lo) 50%,
+				var(--nk-chrome-ground) calc(50% + 0.2em),
+				var(--nk-chrome-hi) calc(50% + 0.28em),
+				var(--nk-chrome-ground) calc(50% + 0.34em),
+				var(--nk-chrome-mid) calc(50% - 0.75em + 3em));
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			pointer-events: none;
+			background-image: var(--nk-metal-chrome);
+			mix-blend-mode: var(--tpc-nk-flexoki-chrome-blend, normal);
+		}
+		/* The icon before the title of a tiddler (the cog of $:/ControlPanel; request of the user,
+		   2026-12-19): the same chrome as the buttons, inked and seen through the same layer. Only an
+		   SVG icon (a picture would be tinted by the layer). The colour field of a tiddler, which the
+		   core gives to the icon only (#bbb for $:/ControlPanel), is overridden, as the title itself
+		   is in chrome whatever its colour. */
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon:has(> svg) {
+			position: relative;
+			display: inline-block;
+		}
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon:has(> svg) > svg {
+			fill: var(--tpc-nk-flexoki-chrome-ink, var(--tpc-tiddler-title-foreground));
+		}
+		html body.tc-body .tc-tiddler-frame .tc-titlebar .tc-tiddler-title-icon:has(> svg)::after {
+			--nk-chrome-mid: var(--tpc-nk-flexoki-chrome-title-mid, transparent);
+			--nk-chrome-hi: var(--tpc-nk-flexoki-chrome-title-hi, transparent);
+			--nk-chrome-sky: var(--tpc-nk-flexoki-chrome-title-sky, transparent);
+			--nk-chrome-lo: var(--tpc-nk-flexoki-chrome-title-lo, transparent);
+			--nk-chrome-ground: var(--tpc-nk-flexoki-chrome-title-ground, transparent);
+			--nk-metal-chrome: repeating-linear-gradient(180deg,
+				var(--nk-chrome-mid) calc(50% - 0.75em),
+				var(--nk-chrome-sky) calc(50% - 0.42em),
+				var(--nk-chrome-hi) calc(50% - 0.31em),
+				var(--nk-chrome-mid) calc(50% - 0.23em),
+				var(--nk-chrome-sky) calc(50% - 0.05em),
+				var(--nk-chrome-hi) 50%,
+				var(--nk-chrome-lo) 50%,
+				var(--nk-chrome-ground) calc(50% + 0.2em),
+				var(--nk-chrome-hi) calc(50% + 0.28em),
+				var(--nk-chrome-ground) calc(50% + 0.34em),
+				var(--nk-chrome-mid) calc(50% - 0.75em + 3em));
+			content: "";
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			background-image: var(--nk-metal-chrome);
+			mix-blend-mode: var(--tpc-nk-flexoki-chrome-blend, normal);
+		}
+	}
+}
+<%endif%>
+<%if [{$:/config/nikorion/kern/effects/headings}match[yes]] %>
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+	@media not (forced-colors: active) {
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-iris-1: var(--tpc-nk-flexoki-head-iris-1, currentColor);
+			--nk-iris-2: var(--tpc-nk-flexoki-head-iris-2, currentColor);
+			--nk-iris-3: var(--tpc-nk-flexoki-head-iris-3, currentColor);
+			--nk-iris-4: var(--tpc-nk-flexoki-head-iris-4, currentColor);
+			--nk-iris-5: var(--tpc-nk-flexoki-head-iris-5, currentColor);
+			--nk-iris-6: var(--tpc-nk-flexoki-head-iris-6, currentColor);
+			--nk-lit-1: var(--tpc-nk-flexoki-head-lit-1, currentColor);
+			--nk-lit-2: var(--tpc-nk-flexoki-head-lit-2, currentColor);
+			--nk-lit-3: var(--tpc-nk-flexoki-head-lit-3, currentColor);
+			--nk-lit-4: var(--tpc-nk-flexoki-head-lit-4, currentColor);
+			--nk-lit-5: var(--tpc-nk-flexoki-head-lit-5, currentColor);
+			--nk-lit-6: var(--tpc-nk-flexoki-head-lit-6, currentColor);
+		}
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+			--nk-metal-titanium: repeating-linear-gradient(115deg,
+				var(--nk-iris-1) 0,
+				var(--nk-iris-2) 60px,
+				var(--nk-iris-3) 120px,
+				var(--nk-iris-4) 180px,
+				var(--nk-iris-5) 240px,
+				var(--nk-iris-6) 300px,
+				var(--nk-iris-1) 360px);
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+		/* h1 and h2: rays of lit titanium over the titanium. The lit bands (the same, lighter) are
+		   multiplied by a mask of rays (white in a ray, black elsewhere), then the titanium on top is
+		   blended with lighten: the lighter of the two, so the lit bands in the rays, the titanium
+		   elsewhere. With another palette both sets fall back to currentColor: plain headings. */
+		html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+			background-image:
+				var(--nk-metal-titanium),
+				repeating-linear-gradient(135deg,
+					black 0 16px,
+					white 16px 23px,
+					black 23px 53px,
+					white 53px 55px,
+					black 55px 87px,
+					white 87px 91px,
+					black 91px 120px),
+				repeating-linear-gradient(115deg,
+					var(--nk-lit-1) 0,
+					var(--nk-lit-2) 60px,
+					var(--nk-lit-3) 120px,
+					var(--nk-lit-4) 180px,
+					var(--nk-lit-5) 240px,
+					var(--nk-lit-6) 300px,
+					var(--nk-lit-1) 360px);
+			background-blend-mode: lighten, multiply, normal;
+			background-attachment: scroll, scroll, scroll;
+		}
+		@supports (animation-timeline: view()) {
+			html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+				animation: nk-flexoki-metal-rays linear both;
+				animation-timeline: view();
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2):not(.tc-control-panel *, .tc-plugin-info *) {
+					animation-name: nk-flexoki-metal-rays-drift;
+				}
+			}
+		}
+	}
+}
+<%endif%>
+<%if [{$:/config/nikorion/kern/effects/site-title}match[yes]] %>
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+	@media not (forced-colors: active) {
+		html body.tc-body .tc-site-title {
+			--nk-iris-1: var(--tpc-nk-flexoki-site-iris-1, currentColor);
+			--nk-iris-2: var(--tpc-nk-flexoki-site-iris-2, currentColor);
+			--nk-iris-3: var(--tpc-nk-flexoki-site-iris-3, currentColor);
+			--nk-iris-4: var(--tpc-nk-flexoki-site-iris-4, currentColor);
+			--nk-iris-5: var(--tpc-nk-flexoki-site-iris-5, currentColor);
+			--nk-iris-6: var(--tpc-nk-flexoki-site-iris-6, currentColor);
+			--nk-iris-flash: var(--tpc-nk-flexoki-site-iris-flash, transparent);
+		}
+		html body.tc-body .tc-site-title {
+			--nk-metal-titanium: repeating-linear-gradient(115deg,
+				var(--nk-iris-1) 0,
+				var(--nk-iris-2) 60px,
+				var(--nk-iris-3) 120px,
+				var(--nk-iris-4) 180px,
+				var(--nk-iris-5) 240px,
+				var(--nk-iris-6) 300px,
+				var(--nk-iris-1) 360px);
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+		/* Site title: a band off to the left at rest, over the titanium */
+		html body.tc-body .tc-site-title {
+			background-image:
+				linear-gradient(105deg, transparent 42%, var(--nk-iris-flash) 48%, var(--nk-iris-flash) 52%, transparent 58%),
+				var(--nk-metal-titanium);
+			background-size: 300% 100%, auto;
+			background-repeat: no-repeat, repeat;
+			background-attachment: scroll, fixed;
+			background-position: 100% 0, 0 0;
+		}
+		@supports (animation-timeline: scroll(nearest)) and (animation-range: 0 1px) {
+			@media (prefers-reduced-motion: no-preference) {
+				html body.tc-body .tc-site-title {
+					animation: nk-flexoki-metal-sweep linear both;
+					animation-timeline: scroll(nearest);
+					animation-range: 0 2em;
+				}
+			}
+		}
+		/* Gecko: nothing fixed in clipped text */
+		@supports (-moz-appearance: none) {
+			html body.tc-body .tc-site-title {
+				background-attachment: scroll, scroll;
+			}
+		}
+	}
+}
+<%endif%>
+
+}
+
+/* The bright band of the tiddler title and of the site title: off to the left of the title (100%),
+   then across it, then off to its right (0%) */
+@keyframes nk-flexoki-metal-sweep {
+	0%, 14.3% { background-position: 100% 0, 0 0; }
+	85.7%, 100% { background-position: 0% 0, 0 0; }
+}
+
+/* The rays of the headings run across them at 0.3 of the scroll (down in the heading as it moves up),
+   alone or with the titanium drifting sideways, across its bands */
+/* Layers: titanium, rays, lit titanium; the two titaniums move together */
+@keyframes nk-flexoki-metal-rays {
+	from { background-position: 0 0, 0 0, 0 0; }
+	to { background-position: 0 0, 0 calc((100vh + 1lh) * 0.3), 0 0; }
+}
+@keyframes nk-flexoki-metal-rays-drift {
+	from { background-position: -60px 0, 0 0, -60px 0; }
+	to { background-position: 60px 0, 0 calc((100vh + 1lh) * 0.3), 60px 0; }
+}
