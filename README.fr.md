@@ -34,7 +34,7 @@ Le wiki de dev (`wiki/`) s’ouvre sur le Dashboard :
 - *Edits here become the theme* explique où vont les modifications faites dans le navigateur (section suivante).
 - *Inventory* liste les tiddlers enregistrés dans le wiki lui-même, hors plugins et thèmes.
 
-Un bouton soleil et lune, dans la barre d’outils de la page, passe de la palette claire à la palette sombre du thème actif. Il va à la palette jumelle de la palette courante, celle dont le titre échange `light` et `dark`.
+Un bouton soleil et lune, dans la barre d’outils de la page, livré par nikorion Palettes à tout wiki qui le charge, remplace la palette actuelle par sa jumelle claire ou sombre : celle dont le titre échange `light` et `dark` (ou `day` et `night`). Depuis une palette Auto, il va à l’une des deux palettes qu’elle suit, et revenir au mode du système reprend la palette Auto. Une palette sans jumelle masque le bouton.
 
 Activer un thème supprime `$:/palette` au lieu de le régler. TiddlyWiki n’enregistre que les tiddlers shadow du thème actif : les palettes d’un autre thème n’existent pas tant qu’il n’est pas actif. Une fois `$:/palette` supprimé, le tiddler shadow `$:/palette` du thème s’applique et choisit sa palette Auto.
 

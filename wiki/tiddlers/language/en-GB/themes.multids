@@ -3,10 +3,6 @@ title: $:/nikorion/language/en-GB/
 Themes/Theme: Theme
 Themes/Palette: Palette
 Themes/NoPalette: The theme has no palette of its own.
-Scheme/Caption: light/dark
-Scheme/Description: Switch the active theme between its light and its dark palette
-Scheme/ToDark: Dark mode
-Scheme/ToLight: Light mode
 Site/Subtitle: Workshop for the nikorion TiddlyWiki themes: choose, check and edit them in the browser
 Site/SubtitleDemo: The nikorion TiddlyWiki themes: choose one and check its rendering
 Dashboard/Intro: Choose the active theme and its palette.

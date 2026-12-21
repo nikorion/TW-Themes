@@ -1,0 +1,7 @@
+title: $:/plugins/nikorion/palettes/language/en-GB/
+type: text/vnd.tiddlywiki
+
+Scheme/Caption: light/dark
+Scheme/Description: Switch between the light and the dark version of the current palette. Back to the mode of the system, an Auto palette follows the system again.
+Scheme/ToDark: Dark mode
+Scheme/ToLight: Light mode

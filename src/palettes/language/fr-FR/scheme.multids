@@ -1,0 +1,7 @@
+title: $:/plugins/nikorion/palettes/language/fr-FR/
+type: text/vnd.tiddlywiki
+
+Scheme/Caption: clair/sombre
+Scheme/Description: Fait passer la palette actuelle de sa version claire à sa version sombre, et inversement. De retour au mode du système, une palette Auto suit de nouveau le système.
+Scheme/ToDark: Mode sombre
+Scheme/ToLight: Mode clair

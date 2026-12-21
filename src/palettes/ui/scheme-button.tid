@@ -1,0 +1,43 @@
+title: $:/plugins/nikorion/palettes/ui/scheme-button
+tags: $:/tags/PageControls
+caption: {{$:/plugins/nikorion/palettes/images/moon}} <<palettes-lingo Scheme/Caption>>
+description: <<palettes-lingo Scheme/Description>>
+type: text/vnd.tiddlywiki
+
+<!--
+Light/dark switch of the page controls: sets $:/palette to the light or dark twin of the current
+palette, so it works with any theme and any palette that has a twin. Twin = the title with
+light/dark, Light/Dark, day/night or Day/Night swapped (Kern Light ↔ Kern Dark, FlexokiLight ↔
+FlexokiDark, SpartanDay ↔ SpartanNight), of the right color-scheme. An Auto palette ("light dark",
+it follows the system) counts as the scheme of the system; its twins are the palettes it follows
+(-auto → -light / -dark; Kern Auto: the two palettes of its settings).
+Going back to the scheme of the system from a variant of an Auto palette selects the Auto palette
+again: the wiki then follows the system once more, with no third state on the button.
+Hidden when the current palette has no twin (Vanilla, Blue…).
+-->
+\whitespace trim
+<$let _palette={{{ [[$:/palette]get[text]] }}}
+      _scheme={{{ [<_palette>get[color-scheme]] }}}
+      _system={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]] +[then[dark]else[light]] }}}
+      _current={{{ [<_scheme>match[dark]] [<_scheme>match[light]] +[limit[1]] :else[<_system>] }}}
+      _auto={{{ [<_palette>search-replace[-light],[-auto]search-replace[-dark],[-auto]] [<_palette>match{$:/config/nikorion/palettes/kern-light}then[$:/palettes/nikorion/kern-auto]] [<_palette>match{$:/config/nikorion/palettes/kern-dark}then[$:/palettes/nikorion/kern-auto]] :filter[get[color-scheme]match[light dark]] +[limit[1]] }}}
+      _light={{{ [<_palette>match[$:/palettes/nikorion/kern-auto]then{$:/config/nikorion/palettes/kern-light}] [<_palette>search-replace[-auto],[-light]] [<_palette>search-replace[dark],[light]search-replace[Dark],[Light]search-replace[night],[day]search-replace[Night],[Day]] :filter[get[color-scheme]match[light]] +[limit[1]] }}}
+      _dark={{{ [<_palette>match[$:/palettes/nikorion/kern-auto]then{$:/config/nikorion/palettes/kern-dark}] [<_palette>search-replace[-auto],[-dark]] [<_palette>search-replace[light],[dark]search-replace[Light],[Dark]search-replace[day],[night]search-replace[Day],[Night]] :filter[get[color-scheme]match[dark]] +[limit[1]] }}}
+      _darkOrAuto={{{ [<_system>match[dark]then<_auto>] [<_dark>] +[!is[blank]limit[1]] }}}
+      _lightOrAuto={{{ [<_system>match[light]then<_auto>] [<_light>] +[!is[blank]limit[1]] }}}>
+<%if [<_current>match[dark]] %>
+<%if [<_lightOrAuto>!is[blank]] %>
+<$button set="$:/palette" setTo=<<_lightOrAuto>> tooltip=<<palettes-lingo-text Scheme/ToLight>> aria-label=<<palettes-lingo-text Scheme/ToLight>> class=<<tv-config-toolbar-class>>>
+<%if [<tv-config-toolbar-icons>match[yes]] %>{{$:/plugins/nikorion/palettes/images/sun}}<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %><span class="tc-btn-text"><$text text=<<palettes-lingo-text Scheme/ToLight>>/></span><%endif%>
+</$button>
+<%endif%>
+<%else%>
+<%if [<_darkOrAuto>!is[blank]] %>
+<$button set="$:/palette" setTo=<<_darkOrAuto>> tooltip=<<palettes-lingo-text Scheme/ToDark>> aria-label=<<palettes-lingo-text Scheme/ToDark>> class=<<tv-config-toolbar-class>>>
+<%if [<tv-config-toolbar-icons>match[yes]] %>{{$:/plugins/nikorion/palettes/images/moon}}<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %><span class="tc-btn-text"><$text text=<<palettes-lingo-text Scheme/ToDark>>/></span><%endif%>
+</$button>
+<%endif%>
+<%endif%>
+</$let>

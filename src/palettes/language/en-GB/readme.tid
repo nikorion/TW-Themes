@@ -15,6 +15,10 @@ They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWi
 * //Kern Light// and //Kern Dark//: soft colours, no pure white or black, text contrast of 7:1 or more; code on a dark block, in the colours of the Obsidian style of highlight.js.
 * //Kern Auto//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → nikorion Palettes// (Kern Light and Kern Dark by default). It is the default palette of the Kern theme.
 
+! Light/dark switch
+
+A sun or moon button in the page toolbar switches the current palette to its light or dark twin (Kern Light ↔ Kern Dark, and also the twins of the core, such as Flexoki Light ↔ Flexoki Dark). From an Auto palette it goes to one of the two palettes it follows; going back to the mode of your system selects the Auto palette again, which then follows the system once more. The button is hidden for a palette without a twin. Show or hide it in //Control Panel → Appearance → Toolbars → Page Toolbar//.
+
 ! Keys of their own
 
 Besides the keys of Vanilla, the palettes give roles that the nikorion themes read, under the same names in every palette (`nk-hl-keyword` for the colour of keywords in code, `nk-tiddler-shade` for the shadow of the tiddlers…). Another theme ignores them.

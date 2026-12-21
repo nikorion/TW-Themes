@@ -7,7 +7,8 @@ title: $:/nikorion/themes/procedures
 type: text/vnd.tiddlywiki
 
 <!--
-Shared by the Dashboard, the theme picker and the light/dark switch.
+Shared by the Dashboard and the theme picker (the light/dark switch of the page controls is in the
+nikorion Palettes plugin).
 
 The palettes are not in the themes: the nikorion Palettes plugin ($:/plugins/nikorion/palettes,
 src/palettes/) ships them all, titled $:/palettes/nikorion/<name> and tagged $:/tags/Palette, so
@@ -49,8 +50,8 @@ Flexoki Light; Flexoki-APCA Auto kept as it is), else its title -->
 \procedure nk-themes-scheme-icon(palette)
 \whitespace trim
 <$let _scheme={{{ [<palette>get[color-scheme]] }}}>
-<%if [<_scheme>match[light]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/nikorion/themes/images/sun}}</span>
-<%elseif [<_scheme>match[dark]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/nikorion/themes/images/moon}}</span>
+<%if [<_scheme>match[light]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/plugins/nikorion/palettes/images/sun}}</span>
+<%elseif [<_scheme>match[dark]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/plugins/nikorion/palettes/images/moon}}</span>
 <%endif%>
 </$let>
 \end

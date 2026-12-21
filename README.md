@@ -34,7 +34,7 @@ The dev wiki (`wiki/`) opens on the Dashboard:
 - *Edits here become the theme* explains where the browser edits go (next section).
 - *Inventory* lists the tiddlers stored in the wiki itself, outside plugins and themes.
 
-A sun and moon button in the page toolbar switches between the light and dark palettes of the active theme. It goes to the twin of the current palette, with `light` and `dark` swapped in the title.
+A sun and moon button in the page toolbar, shipped by nikorion Palettes for every wiki that loads it, switches the current palette to its light or dark twin: the title with `light` and `dark` (or `day` and `night`) swapped. From an Auto palette it goes to one of the two palettes it follows, and going back to the mode of the system selects the Auto palette again. A palette without a twin hides the button.
 
 Activating a theme deletes `$:/palette` rather than setting it. TiddlyWiki registers the shadow tiddlers of the active theme only, so the palettes of another theme do not exist until it is active. Once `$:/palette` is gone, the theme’s own shadow tiddler `$:/palette` applies, which selects its Auto palette.
 

@@ -15,6 +15,10 @@ Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de Ti
 * //Kern Light// et //Kern Dark// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus ; le code sur un bloc sombre, aux couleurs du style Obsidian de highlight.js.
 * //Kern Auto// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → nikorion Palettes// (Kern Light et Kern Dark par défaut). C’est la palette par défaut du thème Kern.
 
+! Bascule clair/sombre
+
+Un bouton soleil ou lune, dans la barre d’outils de la page, remplace la palette actuelle par sa jumelle claire ou sombre (Kern Light ↔ Kern Dark, et aussi les jumelles du cœur, comme Flexoki Light ↔ Flexoki Dark). Depuis une palette Auto, il va à l’une des deux palettes qu’elle suit ; revenir au mode de votre système reprend la palette Auto, qui suit de nouveau le système. Le bouton est masqué pour une palette sans jumelle. Affichez-le ou masquez-le dans //Panneau de contrôle → Apparence → Barres d’outils → Barre d’outils de la page//.
+
 ! Clés propres
 
 En plus des clés de Vanilla, les palettes donnent des rôles que lisent les thèmes de nikorion, sous les mêmes noms dans toutes les palettes (`nk-hl-keyword` pour la couleur des mots-clés du code, `nk-tiddler-shade` pour l’ombre des tiddlers…). Un autre thème les ignore.

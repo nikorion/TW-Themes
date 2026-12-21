@@ -3,10 +3,6 @@ title: $:/nikorion/language/fr-FR/
 Themes/Theme: Thème
 Themes/Palette: Palette
 Themes/NoPalette: Le thème n’a pas de palette propre.
-Scheme/Caption: clair/sombre
-Scheme/Description: Fait passer le thème actif de sa palette claire à sa palette sombre, et inversement
-Scheme/ToDark: Mode sombre
-Scheme/ToLight: Mode clair
 Site/Subtitle: Atelier des thèmes TiddlyWiki de nikorion : les choisir, les vérifier et les modifier dans le navigateur
 Site/SubtitleDemo: Les thèmes TiddlyWiki de nikorion : choisissez-en un et vérifiez son rendu
 Dashboard/Intro: Choisissez le thème actif et sa palette.

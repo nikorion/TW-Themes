@@ -11,3 +11,13 @@ as wikitext (italics of the hints). -->
 </$transclude>
 </$let>
 \end
+
+<!-- palettes-lingo-text: the raw string of the current language, else the en-GB one, else the key;
+for attributes (tooltip, aria-label), where a procedure cannot go. -->
+\function palettes-lingo-text(title)
+[[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
++[addprefix[$:/plugins/nikorion/palettes/language/]] +[addsuffix[/]]
++[addsuffix<title>]
++[get[text]] +[limit[1]]
+:else[<title>]
+\end
