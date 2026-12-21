@@ -232,6 +232,15 @@ html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddl
 	width: min-content;
 	min-width: 0;
 }
+/* What precedes the title of a tiddler (icon, "$:/" prefix) takes the colour of the title (request
+   of the user, 2026-12-22); a "color" field of the tiddler still colours its icon (inline style). */
+html .tc-titlebar .tc-system-title-prefix {
+	color: inherit;
+}
+html .tc-titlebar .tc-tiddler-title-icon {
+	fill: currentColor;
+}
+
 /* Title of the draft in edit mode, in the text of Vanilla (request of the user, 2026-12-19): the
    same flexible row, the buttons at the end of the line, going up to a line of their own when the
    title does not fit beside them, the title wrapping between its words, centred on the

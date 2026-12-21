@@ -82,7 +82,7 @@ sidebar-tab-foreground-selected:
 sidebar-tab-foreground: <<colour tab-foreground>>
 sidebar-tiddler-link-foreground-hover: <<colour primary>>
 sidebar-tiddler-link-foreground: #b4b9cb
-site-title-foreground: <<colour primary>>
+site-title-foreground: #e4e8f8
 stability-stable: #86e3b0
 stability-experimental: #ffc778
 stability-deprecated: #ff8f9f
@@ -119,7 +119,7 @@ tiddler-info-tab-background: #242739
 tiddler-link-background: <<colour background>>
 tiddler-link-foreground: <<colour primary>>
 tiddler-subtitle-foreground: #afb4c6
-tiddler-title-foreground: #e4e8f8
+tiddler-title-foreground: <<colour site-title-foreground>>
 toolbar-new-button:
 toolbar-options-button:
 toolbar-save-button:
