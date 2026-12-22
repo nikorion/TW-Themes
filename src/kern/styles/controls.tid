@@ -635,8 +635,8 @@ html .tc-tab-buttons > button.tc-tab-selected:focus-visible {
 }
 /* Rows of tabs, like the dividers of a folder (requests of the user, 2026-12-19 and 2026-12-22):
    every tab is one surface, of one colour, from its top down to the sheet, its content, behind the
-   rows under it, so that the page never shows under a tab. In a tiddler the tabs keep their natural
-   width; in the sidebar each row fills the width.
+   rows under it, so that the page never shows under a tab. The tabs keep their natural width, in
+   the sidebar too, so that a selected tab at the end of an upper row stays uncovered.
    The surface is the ::after of the tab, sized with CSS anchor positioning from the tab to the
    bottom of the rows; the button itself is transparent. All the surfaces are painted under the
    labels (-1), each row over the one before. An inactive tab goes under the sheet: the line of the
@@ -677,9 +677,6 @@ html .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
 	font-weight: normal;
 	--nk-tab-surface: var(--tpc-tab-background);
 	--nk-tab-border: var(--tpc-tab-border);
-}
-html .tc-sidebar-lists .tc-tab-buttons:not(.tc-vertical) > button {
-	flex-grow: 1;
 }
 html .tc-sidebar-lists .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
 	--nk-tab-surface: var(--tpc-sidebar-tab-background);
