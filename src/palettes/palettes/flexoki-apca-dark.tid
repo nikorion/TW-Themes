@@ -6,6 +6,7 @@ type: application/x-tiddler-dictionary
 color-scheme: dark
 
 nk-flexoki-button-l34: #2A3B38
+nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-300: #B7B5AC
@@ -48,6 +49,7 @@ nk-flexoki-cyan-l83c: #73DDD2
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-400: #4385BE
+nk-flexoki-blue-700: #1A4F8C
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l24: #02213A
@@ -89,7 +91,9 @@ nk-tag-bg: <<colour nk-flexoki-cyan-l74>>
 nk-tag-tx: <<colour nk-flexoki-base-black>>
 nk-insert-bg: <<colour nk-flexoki-green-900>>
 nk-delete-bg: <<colour nk-flexoki-red-900>>
-nk-selection-bg: <<colour nk-flexoki-blue-800>>
+nk-selection-bg: <<colour nk-flexoki-blue-700>>
+nk-selection-tx: <<colour nk-flexoki-base-paper>>
+nk-editor-selection-bg: <<colour nk-flexoki-blue-800>>
 nk-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-on-accent: <<colour nk-flexoki-base-black>>
 nk-backdrop: <<colour nk-flexoki-base-black>>
@@ -261,7 +265,7 @@ pre-background: <<colour nk-inset>>
 pre-border: <<colour nk-ui>>
 primary: <<colour nk-link>>
 selection-background: <<colour nk-selection-bg>>
-selection-foreground: <<colour nk-tx>>
+selection-foreground: <<colour nk-selection-tx>>
 select-tag-background: <<colour background>>
 select-tag-foreground: <<colour foreground>>
 sidebar-button-foreground: <<colour foreground>>

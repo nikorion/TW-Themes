@@ -136,6 +136,9 @@ const FAMILIES = {
 			["tiddler-editor-border", "page-background", 3, 0], ["tiddler-editor-border", "modal-footer-background", 3, 0],
 			["dropdown-border", "dropdown-background", 3, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
+			// Text selected with the mouse (Vanilla), and in the editor (styles/codemirror.tid)
+			["selection-foreground", "selection-background", 7, 75],
+			["foreground", "nk-editor-selection-bg", 7, 60],
 			// Links on highlighted text (styles/links.tid)
 			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, 75]),
 			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge

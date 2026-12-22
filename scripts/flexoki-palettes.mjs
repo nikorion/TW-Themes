@@ -221,7 +221,12 @@ const ROLES = [
 	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
-	["selection-bg", "blue", "150", "800"],
+	// Text selected with the mouse: a solid blue under light text, as systems do, the same in both modes
+	// (request of the user, 2026-12-22: the blue 150 and 800 looked too much like highlighted text).
+	// The CodeMirror editor keeps those two: it draws the selection behind the colours of the code
+	["selection-bg", "blue", "700", "700"],
+	["selection-tx", "base", "paper", "paper", [["selection-bg", 7, 75]]],
+	["editor-selection-bg", "blue", "150", "800"],
 	["footnote-bg", "blue", "50", "950"],
 	["on-accent", "base", "paper", "black"], // text on a solid accent background
 	// Veil behind a modal: black in both modes. It was the text colour, which in dark mode lit the
@@ -238,7 +243,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ["info-bg", 7, 85], ["warning-bg", 7, 85], ["danger-bg", 7, 85]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ["info-bg", 7, 85], ["warning-bg", 7, 85], ["danger-bg", 7, 85]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -319,7 +324,7 @@ const KEYS = {
 	"muted-foreground": "tx-2", "network-activity-foreground": "success",
 	"notification-background": "notice-bg", "notification-border": "yellow-L600-D400",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
-	"selection-background": "selection-bg", "selection-foreground": "tx", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
+	"selection-background": "selection-bg", "selection-foreground": "selection-tx", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
 	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3-page",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",

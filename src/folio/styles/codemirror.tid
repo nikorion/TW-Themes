@@ -112,14 +112,22 @@ html .cm-editor .cm-activeLine {
 
 /* Cursor and selection. The fork draws the cursor and the outlines of the search matches and of
    the matching brackets in the current colour, with !important: the cursor takes the colour of
-   the text from the editor, the outlines that of the token they surround. */
+   the text from the editor, the outlines that of the token they surround.
+   A palette whose selection is a solid colour under light text gives the editor a softer one
+   (nk-editor-selection-bg): the selection is drawn behind the text, which keeps its colours. */
+<%if [{$:/palette}indexes[]match[nk-editor-selection-bg]] %>
+html .cm-editor .cm-content::selection,
+html .cm-editor .cm-content ::selection {
+	color: var(--tpc-foreground);
+}
+<%endif%>
 html .cm-editor .cm-selectionBackground,
 html .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
-	background-color: var(--tpc-selection-background);
+	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background));
 }
 html .cm-editor .cm-selectionMatch,
 html .cm-editor .cm-snippetField {
-	background-color: color-mix(in srgb, var(--tpc-selection-background) 55%, transparent);
+	background-color: color-mix(in srgb, var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) 55%, transparent);
 }
 html .cm-editor .cm-searchMatch {
 	background-color: var(--tpc-highlight-background);
@@ -130,7 +138,7 @@ html .cm-editor .cm-scroller .cm-searchMatch:not(.cm-searchMatch-selected) [clas
 	color: var(--tpc-highlight-foreground);
 }
 html .cm-editor .cm-searchMatch-selected {
-	background-color: var(--tpc-selection-background);
+	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background));
 }
 html .cm-editor .cm-matchingBracket {
 	background-color: color-mix(in srgb, var(--tpc-foreground) 14%, transparent);

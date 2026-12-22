@@ -190,6 +190,7 @@ nk-flexoki-cyan-l40h: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/f
 nk-flexoki-cyan-l42c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-cyan-l42c"/>
 nk-flexoki-blue-50: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-50"/>
 nk-flexoki-blue-150: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-150"/>
+nk-flexoki-blue-700: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-700"/>
 nk-flexoki-blue-800: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-800"/>
 nk-flexoki-blue-l92h: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-l92h"/>
 nk-flexoki-blue-l42: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-flexoki-blue-l42"/>
@@ -230,6 +231,8 @@ nk-tag-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca
 nk-insert-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-insert-bg"/>
 nk-delete-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-delete-bg"/>
 nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-selection-bg"/>
+nk-selection-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-selection-tx"/>
+nk-editor-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-editor-selection-bg"/>
 nk-footnote-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-footnote-bg"/>
 nk-on-accent: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-on-accent"/>
 nk-backdrop: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-backdrop"/>
