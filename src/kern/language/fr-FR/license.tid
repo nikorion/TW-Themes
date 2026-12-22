@@ -17,7 +17,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ! Composants tiers
 
-* `$:/themes/nikorion/kern/styles/highlight` est le thème //Obsidian// de [[highlight.js|https://highlightjs.org/]] porté par Alexander Marenin (BSD 3-Clause), avec un ajout personnel (couleur de la ponctuation).
-* Les fichiers de `overrides/` sont des copies modifiées de tiddlers de plugins [[Kookma|https://github.com/kookma]] (Refnotes, Shiraz Formatter ; MIT).
+* `$:/themes/nikorion/kern/styles/highlight-obsidian` garde les jetons en gras du style //Obsidian// de [[highlight.js|https://highlightjs.org/]], porté par Alexander Marenin (BSD 3-Clause).
+* Les fichiers de `overrides/` sont des copies modifiées de tiddlers du cœur de TiddlyWiki et de réglages de son thème Vanilla (BSD 3-Clause, Copyright (©) Jeremy Ruston).
 * Le texte utilise la police Noto Sans (alphabet latin), livrée avec le thème : Copyright (©) 2022 The Noto Project Authors, sous licence SIL Open Font License 1.1 ([[texte complet|$:/themes/nikorion/kern/fonts/NotoSans-OFL.txt]]).
 * Les titres utilisent la police Domitian, un clone libre de Palatino, livrée avec le thème : Copyright (©) 2014, 2015 (URW)++ Design & Development, Copyright (©) 2019–2020 Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 ([[texte complet|$:/themes/nikorion/kern/fonts/Domitian-OFL.txt]]).

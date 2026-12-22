@@ -1,5 +1,5 @@
 created: 20260717013713816
-modified: 20261221140000000
+modified: 20261222164000000
 modifier: nikorion
 list-after: 
 tags: $:/tags/Stylesheet
@@ -13,4 +13,10 @@ type: text/css
    a single glyph: pretty at times, but confusing, and not always clean or symmetrical for markup. */
 .hljs, .cm-scroller, code, pre, .tc-edit-texteditor {
 	font-variant-ligatures: none;
+}
+
+/* Counter of the footnotes of the Kookma Refnotes plugin: its colour only, the counter itself comes
+   from the plugin. */
+html body.tc-body .refnotes-footnote::after {
+	color: var(--tpc-primary);
 }

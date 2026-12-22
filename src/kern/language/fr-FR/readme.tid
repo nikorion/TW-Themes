@@ -33,9 +33,11 @@ Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La co
 |Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana |
 |Coloration du code |`$:/themes/nikorion/kern/styles/highlight-obsidian` : jetons en gras du style Obsidian pour highlight.js |
 |Réglages de Vanilla |police du texte, titres collants |
-|Surcharges de plugins tiers |compteur de notes de Kookma Refnotes, titres de Kookma Tweaks (vidés), couleurs de surlignage de Shiraz Formatter |
+|Notes de bas de page |couleur du compteur du plugin Kookma Refnotes (`$:/themes/nikorion/kern/styles/body-text`) |
 
 Ces feuilles passent après les autres feuilles du thème (champ `list-after` laissé vide) : elles l’emportent quand les deux stylent la même chose.
+
+Avec la version nikorion du plugin Kookma Tweaks, décochez //Style headings (h1, h2 and h3)// dans les réglages de Tweaks : sinon, il ajoute son propre filet sous les titres de Kern.
 
 ! Prérequis
 
