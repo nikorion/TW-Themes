@@ -109,6 +109,11 @@ html .cm-editor .cm-activeLine {
 	background-color: color-mix(in srgb, var(--tpc-background) 60%, transparent);
 	color: inherit; /* the fork gives it the body text, brighter than the editor text in dark mode */
 }
+/* The selection is drawn behind the lines: the background of the active line veiled it, so that text
+   selected on one line looked paler than on several. No such background while text is selected. */
+html .cm-editor:has(.cm-selectionBackground) .cm-activeLine {
+	background-color: transparent;
+}
 
 /* Cursor and selection. The fork draws the cursor and the outlines of the search matches and of
    the matching brackets in the current colour, with !important: the cursor takes the colour of
