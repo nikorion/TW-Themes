@@ -1,5 +1,6 @@
 title: $:/config/nikorion/folio/
 
+site-title-font: serif
 tiddler-shadow: yes
 effects/chrome: no
 effects/headings: no

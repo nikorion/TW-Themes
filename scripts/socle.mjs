@@ -24,8 +24,8 @@ const OWN_VALUES = [
 // font of the headings.
 const REFERENCE_OWN = [
 	/^styles\/(backdrop|metal|frame|without-effects|tiddlers-paper|site-title|fonts)\.tid$/,
-	/^settings\/(effects|tiddlers)\.tid$/,
-	/^language\/[^/]+\/(effects|tiddlers)\.multids$/,
+	/^settings\/(effects|site-title|tiddlers)\.tid$/,
+	/^language\/[^/]+\/(effects|site-title|tiddlers)\.multids$/,
 	/^default-config\.multids$/,
 	/^fonts\//,
 ];

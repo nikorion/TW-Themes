@@ -1,0 +1,15 @@
+created: 20261222120000000
+creator: nikorion
+modified: 20261222120000000
+modifier: nikorion
+title: $:/themes/nikorion/folio/settings/site-title
+type: text/vnd.tiddlywiki
+
+! <<folio-lingo SiteTitle/Heading>>
+
+<<folio-lingo SiteTitle/Intro>>
+
+<ul style="list-style: none; padding: 0;">
+<li><$radio tiddler="$:/config/nikorion/folio/site-title-font" field="text" value="serif"> <<folio-lingo SiteTitle/Serif>></$radio></li>
+<li><$radio tiddler="$:/config/nikorion/folio/site-title-font" field="text" value="script"> <<folio-lingo SiteTitle/Script>></$radio></li>
+</ul>

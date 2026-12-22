@@ -1,0 +1,7 @@
+title: $:/themes/nikorion/folio/language/fr-FR/
+type: text/vnd.tiddlywiki
+
+SiteTitle/Heading: Titre du wiki
+SiteTitle/Intro: Police du titre dans la barre latérale.
+SiteTitle/Serif: À empattements (serif), la police des titres (par défaut)
+SiteTitle/Script: Cursive (Rochester)

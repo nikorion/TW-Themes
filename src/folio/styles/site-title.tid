@@ -7,8 +7,11 @@ tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/site-title
 type: text/vnd.tiddlywiki
 
-\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
-/* The site title of Folio, its own look (not in the common base of the themes). */
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+/* The site title of Folio, its own look (not in the common base of the themes): in the serif of the
+   headings by default (request of the user, 2026-12-22), or in Rochester, a script font, chosen in
+   the settings of the theme ($:/config/nikorion/folio/site-title-font: serif or script). */
+<%if [{$:/config/nikorion/folio/site-title-font}match[script]] %>
 /* Rochester, a script font by Gillian Fisher for Font Diner (Apache License 2.0, see
    fonts/Rochester-LICENSE.txt), for the site title only (choice of the user, 2026-12-09, the font of
    the former wiki-pi). An installed Rochester is used first (local). */
@@ -20,7 +23,7 @@ type: text/vnd.tiddlywiki
 	font-display: swap;
 }
 
-/* Site title in Rochester, a script font (choice of the user, 2026-12-09); the headings
+/* Site title in Rochester; the headings
    font where it fails to load. Larger than the serif title (2.35em in Vanilla): a script font
    needs size to stay legible, and Rochester has lowercase letters 13% lower than Palatino's. */
 html .tc-site-title {
@@ -35,3 +38,11 @@ html .tc-site-title {
 	padding-inline: 0.15em;
 	margin-inline-start: -0.15em;
 }
+<%else%>
+/* Font and ligatures: those of the headings (styles/typography). The size gives lowercase letters
+   as tall as those of Rochester at 3.2em. */
+html .tc-site-title {
+	font-size: 2.8em;
+	line-height: 1.2;
+}
+<%endif%>

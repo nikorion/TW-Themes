@@ -1,0 +1,7 @@
+title: $:/themes/nikorion/folio/language/en-GB/
+type: text/vnd.tiddlywiki
+
+SiteTitle/Heading: Title of the wiki
+SiteTitle/Intro: Font of the title in the sidebar.
+SiteTitle/Serif: Serif, the font of the headings (default)
+SiteTitle/Script: Script (Rochester)
