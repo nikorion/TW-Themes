@@ -114,7 +114,7 @@ const EDITOR_BOLD = { light: 700, dark: 500 };
 // variant C): where the light mode is ink on paper, the dark one lays opaque, matt paint on a black
 // sheet. A solid is the accent 400 of Flexoki, its hue and chroma, lightened just until the black ink
 // (base black) written on it reaches 7:1 and the Lc asked; a ground is the lightest deep tone of a hue
-// (chroma 0.06 at most) on which the text keeps Lc 85 and the internal links 7:1 and Lc 75.
+// (chroma 0.06 at most, unless asked) on which the text keeps Lc 85 and the internal links 7:1 and Lc 75.
 function solid(hue, lc) {
 	const ink = parse(FLEXOKI.base.black), [L0, C, h] = toOklch(FLEXOKI[hue]["400"]);
 	for (let L = L0; L < 1; L += 0.002) {
@@ -123,11 +123,11 @@ function solid(hue, lc) {
 	}
 	throw new Error(`no solid of ${hue} at Lc ${lc}`);
 }
-function ground(hue) {
-	const h = toOklch(FLEXOKI[hue]["400"])[2], [, linkC, linkH] = toOklch(FLEXOKI.cyan["400"]);
+function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2]) {
+	const [, linkC, linkH] = toOklch(FLEXOKI.cyan["400"]);
 	const tx = parse(FLEXOKI.base["100"]), link = parse(inGamut(LINK_DARK.link, linkC, linkH));
 	for (let L = 0.45; L > 0.1; L -= 0.002) {
-		const c = inGamut(L, 0.06, h), b = parse(c);
+		const c = inGamut(L, chroma, h), b = parse(c);
 		if (Math.abs(apca(tx, b)) >= 85 && ratio(link, b) >= 7 && Math.abs(apca(link, b)) >= 75) return [hue, c];
 	}
 	throw new Error(`no ground of ${hue}`);
@@ -146,13 +146,15 @@ const TONED = {
 	// from the paper as the yellow it replaces (OKLab 0.087 and 0.084). The blue 50 of Flexoki was too
 	// faint (0.059, request of the user), and on its blue 100 the links, at Lc 75, came out nearly black; a yellow before (#FFE5AF, OKLCH 0.93
 	// 0.075 85). Dark mode (choice of the user, 2026-12-22,
-	// board plan11/surlignage.html, variant 6): the deep blue of the notifications, so that the
-	// links keep their colours. Refused: a line of blue under the text (removed in both modes the same day),
+	// board plan11/surlignage.html, variant 6): a deep blue, so that the
+	// links keep their colours. More vivid than the one of the notifications (request of the user): the
+	// links are at their limit, so it cannot be lighter; turned from hue 247 to 262, where the gamut holds
+	// more chroma at the same contrast, it stands 1.6 times as far from the tiddler (OKLab). Refused: a line of blue under the text (removed in both modes the same day),
 	// solid ochre (black ink and black links, tried a few hours the same day), the brown of the yellow
 	// 850, magenta.
 	"highlight-bg": {
 		light: () => ["blue", inGamut(0.92, 0.04, rad(234))],
-		dark: () => ground("blue"),
+		dark: () => ground("blue", 0.105, rad(262)),
 	},
 	// Links on highlighted text: in dark mode, those of the text
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
@@ -362,7 +364,7 @@ function build(mode) {
 			// a step of Flexoki, or a tone already made, keeps its name
 			const known = Object.keys(FLEXOKI[h] ?? {}).find((s) => FLEXOKI[h][s] === c)
 				?? [...tones].find(([k, v]) => k.startsWith(`${h}-`) && v === c)?.[0].slice(h.length + 1);
-			const step = known ?? `l${Math.round(toOklch(c)[0] * 100)}`;
+			const step = known ?? `l${Math.round(toOklch(c)[0] * 100)}${name.startsWith("highlight-") ? "h" : ""}`; // h: of the highlight
 			if (tones.has(`${h}-${step}`) && tones.get(`${h}-${step}`) !== c) throw new Error(`${mode}: two tones named ${h}-${step}`);
 			tones.set(`${h}-${step}`, c);
 			roles.set(name, { hue: h, step });

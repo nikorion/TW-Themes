@@ -48,7 +48,7 @@ nk-flexoki-cyan-l42c: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-800: #163B66
-nk-flexoki-blue-l92: #CCEAFC
+nk-flexoki-blue-l92h: #CCEAFC
 nk-flexoki-blue-l42: #084C92
 nk-flexoki-blue-l41h: #02488E
 nk-flexoki-blue-l42c: #084C92
@@ -81,7 +81,7 @@ nk-info-line: <<colour nk-flexoki-blue-800>>
 nk-warning-line: <<colour nk-flexoki-yellow-600>>
 nk-danger-line: <<colour nk-flexoki-red-800>>
 nk-message-bg: <<colour nk-flexoki-blue-50>>
-nk-highlight-bg: <<colour nk-flexoki-blue-l92>>
+nk-highlight-bg: <<colour nk-flexoki-blue-l92h>>
 nk-highlight-tx: <<colour nk-flexoki-base-950>>
 nk-tag-bg: <<colour nk-flexoki-cyan-100>>
 nk-tag-tx: <<colour nk-flexoki-base-900>>
