@@ -306,7 +306,7 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			? pairs.map(([t, b, r, lc]) => [t, b, (autoInfo.ratios || {})[`${t}|${b}`] ?? r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
 			: pairs;
 		for (const [t, b, minRatio, minLc] of themePairs) {
-			const own = resolve(pal, t), tv = own === "currentColor" ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
+			const own = resolve(pal, t), tv = ["currentColor", "initial"].includes(own) ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
 			// An optional key the palette does not have (nk-hl-background of Flexoki-APCA): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check

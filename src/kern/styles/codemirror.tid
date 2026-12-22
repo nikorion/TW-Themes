@@ -78,6 +78,7 @@ html .cm-editor .cm-scroller {
 	line-height: 1.6;
 }
 html .cm-editor .cm-content {
+	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground)); /* colour of the text, then of each token */
 	padding: 8px 0;
 }
 html .cm-editor .cm-line {
@@ -126,12 +127,13 @@ html .cm-editor .cm-activeLine::after {
    the text from the editor, the outlines that of the token they surround.
    A palette whose selection is a solid colour under light text gives the editor a softer one
    (nk-editor-selection-bg), and a colour for the text on it (nk-editor-selection-tx): each token keeps
-   60% of its own, a pastel of it (currentColor there leaves the tokens as they are). !important: the
-   fork has color: inherit !important. */
+   60% of its own, a pastel of it; "initial" there leaves the tokens as they are. The tokens give their
+   colour in --nk-tok: in ::selection, Chrome turns a color-mix of currentColor to grey. !important:
+   the fork has color: inherit !important. */
 <%if [{$:/palette}indexes[]match[nk-editor-selection-tx]] %>
 html .cm-editor .cm-content::selection,
 html .cm-editor .cm-content ::selection {
-	color: color-mix(in srgb, currentColor 60%, var(--tpc-nk-editor-selection-tx)) !important;
+	color: color-mix(in srgb, var(--nk-tok) 60%, var(--tpc-nk-editor-selection-tx, var(--nk-tok))) !important;
 }
 <%endif%>
 html .cm-editor .cm-selectionBackground,
@@ -248,7 +250,8 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-completionInfo {
 /* Bold tokens: Medium (500) in dark mode, where the Bold of JetBrains Mono glared (key
    nk-editor-bold of the palette, 2026-12-12); Bold in light mode. */
 html .cm-editor .tok-heading {
-	color: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	--nk-tok: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	color: var(--nk-tok);
 	font-weight: var(--tpc-nk-editor-bold, 600);
 }
 html .cm-editor .tok-strong {
@@ -259,50 +262,61 @@ html .cm-editor .tok-emphasis {
 }
 html .cm-editor .tok-link,
 html .cm-editor .tok-url {
-	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-comment {
-	color: var(--tpc-nk-editor-hl-comment, var(--tpc-nk-hl-comment));
+	--nk-tok: var(--tpc-nk-editor-hl-comment, var(--tpc-nk-hl-comment));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator {
-	color: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	--nk-tok: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-keyword,
 html .cm-editor .tok-inserted {
-	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-string,
 html .cm-editor .tok-string2 {
-	color: var(--tpc-nk-editor-hl-string, var(--tpc-nk-hl-string));
+	--nk-tok: var(--tpc-nk-editor-hl-string, var(--tpc-nk-hl-string));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-number {
-	color: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
+	--nk-tok: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-className,
 html .cm-editor .tok-macroName,
 html .cm-editor .tok-variableName.tok-definition {
-	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-atom,
 html .cm-editor .tok-bool,
 html .cm-editor .tok-literal,
 html .cm-editor .tok-typeName {
-	color: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	--nk-tok: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-variableName,
 html .cm-editor .tok-variableName2,
 html .cm-editor .tok-propertyName,
 html .cm-editor .tok-labelName {
-	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-invalid,
 html .cm-editor .tok-deleted {
-	color: var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid));
+	--nk-tok: var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-meta,
 html .cm-editor .tok-namespace {
-	color: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
+	--nk-tok: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
+	color: var(--nk-tok);
 }
 
 /* ---------- Alignment with the reading view (styles/highlight) ----------
@@ -314,7 +328,8 @@ html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator,
 html .cm-editor [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > span {
-	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-json.tok-punctuation,
 html .cm-editor .tok-lang-json[class*="rainbow-bracket-"],
@@ -322,54 +337,66 @@ html .cm-editor .tok-lang-json > [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > .tok-lang-json.tok-punctuation,
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"],
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"] > span {
-	color: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	--nk-tok: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-json.tok-bool,
 html .cm-editor .tok-lang-json.tok-null {
-	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	color: var(--nk-tok);
 }
 
 /* JavaScript: variables plain (properties keep the variable colour, like .hljs-property), "this" as a
    variable, functions as functions, null as a constant */
 html .cm-editor .tok-lang-javascript.tok-variableName {
-	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-javascript.tok-self {
-	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-javascript.tok-function {
-	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-javascript.tok-null {
-	color: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	--nk-tok: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	color: var(--nk-tok);
 }
 
 /* CSS */
 html .cm-editor .tok-lang-css.tok-variableName,
 html .cm-editor .tok-lang-css.tok-atom {
-	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-tagname {
-	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-labelName {
-	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-unit,
 html .cm-editor .tok-lang-css.tok-color {
-	color: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
+	--nk-tok: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-pseudo,
 html .cm-editor .tok-lang-css.tok-attribute,
 html .cm-editor .tok-lang-css.tok-modifier,
 html .cm-editor .tok-lang-css.tok-opkeyword {
-	color: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
+	--nk-tok: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
+	color: var(--nk-tok);
 }
 
 /* HTML: element names like the attributes (.hljs-name), brackets of the tags too (.hljs-tag) */
 html .cm-editor .tok-lang-html.tok-tagname,
 html .cm-editor .tok-lang-html.tok-punctuation {
-	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	color: var(--nk-tok);
 }
 
 /* WikiText (the fork analyses it with the parser of TiddlyWiki): elements and widgets like HTML,
@@ -378,16 +405,20 @@ html .cm-editor .tok-lang-html.tok-punctuation {
 html .cm-editor .tok-lang-tiddlywiki.tok-tagname,
 html .cm-editor .tok-lang-tiddlywiki.tok-widget,
 html .cm-editor .tok-lang-tiddlywiki.tok-attribute {
-	color: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-function {
-	color: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-opkeyword {
-	color: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-mark {
-	color: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	--nk-tok: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	color: var(--nk-tok);
 }
 /* Three kinds whose colour alone hardly stood out from the text (request of the user, 2026-12-20):
    7:1 on the editor leaves the light comments next to the text (#403E3C on #282726). Comments
@@ -415,16 +446,20 @@ html .cm-editor .tok-lang-tiddlywiki.tok-subscript {
    the colour of the text of the view (the dimmer tx-edit only tamed the monospace in dark mode),
    bold in the weight of the view, links in the colour and weight of the links of the text. */
 html .cm-editor.cm-tw-prose .cm-line {
-	color: var(--tpc-foreground);
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
 }
 html .cm-editor.cm-tw-prose .cm-tw-code {
-	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	color: var(--nk-tok);
 }
 html .cm-editor.cm-tw-prose .tok-heading:not(.tok-mark, .cm-tw-code *) {
-	color: var(--tpc-foreground);
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
 }
 html .cm-editor.cm-tw-prose .tok-link:not(.tok-mark, .cm-tw-code *) {
-	color: var(--tpc-tiddler-link-foreground);
+	--nk-tok: var(--tpc-tiddler-link-foreground);
+	color: var(--nk-tok);
 	font-weight: 500;
 }
 <%endif%>

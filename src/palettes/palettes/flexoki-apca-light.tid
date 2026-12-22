@@ -144,7 +144,7 @@ nk-holo-6: #DF9E4A
 nk-holo-7: #A1BC53
 nk-holo-8: #5FCD81
 nk-editor-bold: 700
-nk-editor-selection-tx: currentColor
+nk-editor-selection-tx: initial
 nk-sparkle-size: 400px
 nk-sparkle-extra: 0px
 nk-chrome-mid: #38485A
