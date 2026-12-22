@@ -236,12 +236,11 @@ Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit êt
 | Élément, en mode sombre | Couleur | Contraste du texte |
 |---|---|---|
 | tags | cyan `#53BFB4` | 8,6:1, Lc 60 |
-| texte surligné | ocre `#F3C449` | 11,7:1, Lc 75 |
 | filet des citations | ocre 400, `#D0A215` | sans texte |
 
 Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.
 
-Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 75. Sur un texte surligné, un lien prend la couleur du surlignage : son icône et sa graisse le signalent encore.
+Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 75. Le texte surligné suit le même principe : un fond bleu profond (`#02213A`), souligné d’un trait bleu 400 (`#4385BE`). Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage.
 
 ### Les valeurs retenues
 

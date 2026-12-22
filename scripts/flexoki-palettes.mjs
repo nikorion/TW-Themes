@@ -61,7 +61,7 @@ const FLEXOKI = {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["site-title", "tx-2", "tx-edit", "tx-term"]);
+const OKLCH = new Set(["site-title", "tx-2", "tx-edit", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Accents used as text (links, syntax highlighting): one fixed OKLCH lightness per mode, as Flexoki
 // fixes its steps 600 and 400 (choice of the user, 2026-12-19, board plan6/liens.html, variant F).
@@ -143,13 +143,19 @@ const TONED = {
 	"tag-bg": { dark: () => solid("cyan", 60) },
 	// Highlighted text (mark, @@). Light mode (choice of the user, 2026-12-12): the yellow 150 of Flexoki
 	// turned towards red; softened on 2026-12-19 (request of the user: too strong, above all in light
-	// mode): paler and less saturated, OKLCH 0.93 0.075 85. Dark mode: solid ochre, black ink (gouache,
-	// 2026-12-22), at Lc 75, the level of running text; a vivid blue (hue 250) before. Refused: the
-	// brown of the yellow 850, magenta.
+	// mode): paler and less saturated, OKLCH 0.93 0.075 85. Dark mode (choice of the user, 2026-12-22,
+	// board plan11/surlignage.html, variant 6): the deep blue of the notifications and a line of the
+	// blue 400 of Flexoki under the text (highlight-line), so that the links keep their colours. Refused:
+	// solid ochre (black ink and black links, tried a few hours the same day), the brown of the yellow
+	// 850, magenta.
 	"highlight-bg": {
 		light: () => ["yellow", inGamut(0.93, 0.075, rad(85))],
-		dark: () => solid("yellow", 75),
+		dark: () => ground("blue"),
 	},
+	// Links on highlighted text: in dark mode, those of the text
+	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
+	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
+	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
 	// Panels out of the flow, by kind
@@ -206,7 +212,7 @@ const ROLES = [
 	["danger-line", "red", "800", "400", [["danger-bg", 3, 0]]],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "yellow", "150", "850"],
-	["highlight-tx", "base", "950", "black"],
+	["highlight-tx", "base", "950", "100", [["highlight-bg", 7, 75]]],
 	["tag-bg", "cyan", "100", "850"],
 	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
 	["insert-bg", "green", "100", "900"],
@@ -247,6 +253,9 @@ const ROLES = [
 	// the other text of the page
 	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
+	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, 75]]],
+	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, 75]]],
+	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, 75]]],
 	// Plain site title and tiddler titles (choice of the user, 2026-12-21): the magenta of Flexoki, 600 as it
 	// is in light mode; in dark mode its 400 (#CE5D97, Lc 35) lightened just to Lc 45. Large text only.
 	["site-title", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
@@ -348,8 +357,9 @@ function build(mode) {
 	for (const [name, hue, lightStep, darkStep, checks = []] of ROLES) {
 		if (TONED[name]?.[mode]) {
 			const [h, c] = TONED[name][mode](hex);
-			// a step of Flexoki keeps its name
-			const known = Object.keys(FLEXOKI[h] ?? {}).find((s) => FLEXOKI[h][s] === c);
+			// a step of Flexoki, or a tone already made, keeps its name
+			const known = Object.keys(FLEXOKI[h] ?? {}).find((s) => FLEXOKI[h][s] === c)
+				?? [...tones].find(([k, v]) => k.startsWith(`${h}-`) && v === c)?.[0].slice(h.length + 1);
 			const step = known ?? `l${Math.round(toOklch(c)[0] * 100)}`;
 			if (tones.has(`${h}-${step}`) && tones.get(`${h}-${step}`) !== c) throw new Error(`${mode}: two tones named ${h}-${step}`);
 			tones.set(`${h}-${step}`, c);
@@ -402,7 +412,7 @@ function build(mode) {
 				L += dark ? 0.002 : -0.002;
 				if (L <= 0 || L >= 1) throw new Error(`${mode}: no OKLCH lightness of ${hue} passes for role ${name}`);
 			}
-			const step = `l${Math.round(toOklch(c)[0] * 100)}`;
+			const step = `l${Math.round(toOklch(c)[0] * 100)}${name.startsWith("highlight-") ? "h" : ""}`; // h: on the highlight
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
 			tones.set(`${hue}-${step}`, c);
 			roles.set(name, { hue, step });
@@ -463,6 +473,8 @@ function build(mode) {
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
 		`nk-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
 		`nk-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
+		// The line under highlighted text (styles/links); in light mode the background is enough
+		`nk-highlight-line: ${dark ? FLEXOKI.blue["400"] : "transparent"}`,
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
 		`nk-title-rule: ${hex("ui-2")}`,
 	];

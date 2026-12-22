@@ -33,7 +33,6 @@ nk-flexoki-yellow-400: #D0A215
 nk-flexoki-yellow-700: #8E6B01
 nk-flexoki-yellow-950: #241E08
 nk-flexoki-yellow-l24: #2A1E00
-nk-flexoki-yellow-l84: #F3C449
 nk-flexoki-yellow-l85c: #FCC400
 nk-flexoki-yellow-l75: #D6A821
 nk-flexoki-green-200: #BEC97E
@@ -83,8 +82,8 @@ nk-info-line: <<colour nk-flexoki-blue-400>>
 nk-warning-line: <<colour nk-flexoki-yellow-400>>
 nk-danger-line: <<colour nk-flexoki-red-400>>
 nk-message-bg: <<colour nk-flexoki-blue-950>>
-nk-highlight-bg: <<colour nk-flexoki-yellow-l84>>
-nk-highlight-tx: <<colour nk-flexoki-base-black>>
+nk-highlight-bg: <<colour nk-flexoki-blue-l24>>
+nk-highlight-tx: <<colour nk-flexoki-base-100>>
 nk-tag-bg: <<colour nk-flexoki-cyan-l74>>
 nk-tag-tx: <<colour nk-flexoki-base-black>>
 nk-insert-bg: <<colour nk-flexoki-green-900>>
@@ -104,6 +103,9 @@ nk-icon: <<colour nk-flexoki-base-400>>
 nk-link: <<colour nk-flexoki-cyan-l84x>>
 nk-link-ext: <<colour nk-flexoki-blue-l85x>>
 nk-link-visited: <<colour nk-flexoki-purple-l86x>>
+nk-highlight-link: <<colour nk-flexoki-cyan-l84x>>
+nk-highlight-link-ext: <<colour nk-flexoki-blue-l85x>>
+nk-highlight-link-visited: <<colour nk-flexoki-purple-l86x>>
 nk-site-title: <<colour nk-flexoki-magenta-l70>>
 nk-hl-comment: <<colour nk-flexoki-base-300>>
 nk-hl-punct: <<colour nk-flexoki-base-200>>
@@ -171,6 +173,7 @@ nk-field-shade: #000000
 nk-field-lip: #FFFCF01F
 nk-tab-shade: #00000052
 nk-tab-edge: #403E3C
+nk-highlight-line: #4385BE
 nk-title-rule: #403E3C
 nk-head-iris-1: #B0ADFF
 nk-head-iris-2: #E59DDF

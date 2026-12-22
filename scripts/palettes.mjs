@@ -136,6 +136,8 @@ const FAMILIES = {
 			["tiddler-editor-border", "page-background", 3, 0], ["tiddler-editor-border", "modal-footer-background", 3, 0],
 			["dropdown-border", "dropdown-background", 3, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
+			// Links on highlighted text (styles/links.tid)
+			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, 75]),
 			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge
 			...["info", "warning", "danger"].flatMap((k) => [
 				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, 7, 75],
