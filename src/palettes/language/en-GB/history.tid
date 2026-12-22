@@ -2,3 +2,4 @@ title: $:/plugins/nikorion/palettes/language/en-GB/history
 type: text/vnd.tiddlywiki
 
 * ''0.1.0'' (2026-12-21) -- Hello! The palettes of Folio (Flexoki-APCA Light, Dark and Auto) and of Kern (Kern Light, Dark and Auto) leave their themes for this plugin, so that each one is there whatever the active theme. New titles: `$:/palettes/nikorion/…`. The settings of Kern Auto move from the Kern tab to the nikorion Palettes tab. A light/dark switch in the page toolbar, for every wiki that loads the plugin (until now in the dev wiki only).
+* (2026-12-22) -- Flexoki-APCA Dark turns to gouache: solid, matt colours with black text on tags and highlighted text, an ochre bar beside quotes, deep tinted backgrounds for notifications and alerts. Links to other sites and visited links are a little deeper. The light palette keeps its look.

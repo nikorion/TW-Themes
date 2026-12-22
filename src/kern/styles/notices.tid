@@ -12,17 +12,30 @@ type: text/css
    core gives no type to a notification: they all share one colour. */
 html :is(.tc-alert, .tc-notification, .tc-drafts-list, .tc-plugin-reload-warning, .tc-modal) {
 	--nk-kind: var(--tpc-primary);
+	--nk-kind-bg: var(--tpc-nk-panel-bg, var(--tpc-tiddler-background));
 	box-sizing: border-box;
-	background: var(--tpc-nk-panel-bg, var(--tpc-tiddler-background));
+	background: var(--nk-kind-bg);
 	color: var(--tpc-foreground);
 	border: 1px solid var(--tpc-nk-title-rule, var(--tpc-table-border));
-	border-inline-start: 6px solid var(--nk-kind);
+	border-inline-start: 6px solid var(--nk-kind-line, var(--nk-kind));
 	border-radius: var(--nk-radius-xl);
 	box-shadow: 0 1px 3px var(--tpc-nk-tiddler-shade, transparent),
 		0 6px 18px var(--tpc-nk-tiddler-shade, transparent);
 }
+/* A palette may give each kind its own background, strip and badge (nk-info-*, nk-warning-*,
+   nk-danger-*: 2026-12-22); without them, the common panel and tints of the kind */
 html .tc-alert {
 	--nk-kind: var(--tpc-alert-highlight);
+	--nk-kind-bg: var(--tpc-nk-danger-bg, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
+	--nk-kind-line: var(--tpc-nk-danger-line, var(--nk-kind));
+	--nk-kind-badge: var(--tpc-nk-danger-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
+	--nk-kind-badge-tx: var(--tpc-nk-danger-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
+}
+html :is(.tc-notification, .tc-drafts-list) {
+	--nk-kind-bg: var(--tpc-nk-info-bg, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
+	--nk-kind-line: var(--tpc-nk-info-line, var(--nk-kind));
+	--nk-kind-badge: var(--tpc-nk-info-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
+	--nk-kind-badge-tx: var(--tpc-nk-info-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
 }
 html .tc-notification {
 	--nk-kind: var(--tpc-nk-info, var(--tpc-primary));
@@ -33,6 +46,10 @@ html .tc-drafts-list {
 }
 html .tc-plugin-reload-warning {
 	--nk-kind: var(--tpc-nk-warning, var(--tpc-notification-border));
+	--nk-kind-bg: var(--tpc-nk-warning-bg, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
+	--nk-kind-line: var(--tpc-nk-warning-line, var(--nk-kind));
+	--nk-kind-badge: var(--tpc-nk-warning-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
+	--nk-kind-badge-tx: var(--tpc-nk-warning-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
 }
 
 /* The badges */
@@ -44,8 +61,8 @@ html .tc-modal-header h3::before {
 	width: 28px;
 	height: 28px;
 	border-radius: 50%;
-	background: color-mix(in srgb, var(--nk-kind) 20%, transparent);
-	color: color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground));
+	background: var(--nk-kind-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
+	color: var(--nk-kind-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
 	font: 700 16px/1 system-ui, sans-serif;
 }
 html :is(.tc-alert, .tc-notification, .tc-drafts-list)::before {

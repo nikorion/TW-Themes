@@ -102,6 +102,11 @@ const FAMILIES = {
 			["tiddler-editor-border", "page-background", 3, 0], ["tiddler-editor-border", "modal-footer-background", 3, 0],
 			["dropdown-border", "dropdown-background", 3, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
+			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge
+			...["info", "warning", "danger"].flatMap((k) => [
+				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, 7, 75],
+				[`nk-${k}-line`, `nk-${k}-bg`, 3, 0], [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60],
+			]),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
 			// Text of the editors (styles/codemirror.tid, editor.tid): Lc 85 in dark mode, as the body text
 			["nk-tx-edit", "tiddler-editor-background", 7, 75],

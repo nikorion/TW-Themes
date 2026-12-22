@@ -119,7 +119,9 @@ const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // Internal links in dark mode (choice of the user, 2026-12-21): deeper than the shared lightness, to
 // come closer to the cyan of Flexoki. The lowest lightness that keeps 7:1 and Lc 75 under the glazed
 // paper, with the chroma of Flexoki: higher ones were found too vivid (#76E0D4).
-const LINK_DARK = { L: 0.84 };
+// External and visited links too since 2026-12-22 (request of the user: closer to Flexoki): each at its
+// own lowest lightness. The gain is small, the gamut leaves little chroma to a blue or a violet this light.
+const LINK_DARK = { "link": 0.84, "link-ext": 0.851, "link-visited": 0.859 };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -157,48 +159,58 @@ const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(
 // OKLCH hue 88) was tried on 2026-12-12 and removed the same day (choice of the user): back to the
 // paper of Flexoki, and to its page, base 50, so that the gap tiddler / page stays 1.11:1 (the cream
 // page under the white paper made 1.17:1).
+// Gouache of the dark mode (choice of the user, 2026-12-22, board C:\transit\TW-Themes\plan11\gouache.html,
+// variant C): where the light mode is ink on paper, the dark one lays opaque, matt paint on a black
+// sheet. A solid is the accent 400 of Flexoki, its hue and chroma, lightened just until the black ink
+// (base black) written on it reaches 7:1 and the Lc asked; a ground is the lightest deep tone of a hue
+// (chroma 0.06 at most) on which the text keeps Lc 85 and the internal links 7:1 and Lc 75.
+function solid(hue, lc) {
+	const ink = parse(FLEXOKI.base.black), [L0, C, h] = toOklch(FLEXOKI[hue]["400"]);
+	for (let L = L0; L < 1; L += 0.002) {
+		const c = inGamut(L, C, h);
+		if (ratio(ink, parse(c)) >= 7 && Math.abs(apca(ink, parse(c))) >= lc) return [hue, c];
+	}
+	throw new Error(`no solid of ${hue} at Lc ${lc}`);
+}
+function ground(hue) {
+	const h = toOklch(FLEXOKI[hue]["400"])[2], [, linkC, linkH] = toOklch(FLEXOKI.cyan["400"]);
+	const tx = parse(FLEXOKI.base["100"]), link = parse(inGamut(LINK_DARK.link, linkC, linkH));
+	for (let L = 0.45; L > 0.1; L -= 0.002) {
+		const c = inGamut(L, 0.06, h), b = parse(c);
+		if (Math.abs(apca(tx, b)) >= 85 && ratio(link, b) >= 7 && Math.abs(apca(link, b)) >= 75) return [hue, c];
+	}
+	throw new Error(`no ground of ${hue}`);
+}
+// Badges of the panels in light mode: the kind at 20% over the panel, its text at 45% over the body text
+const tint = (hue, top, a, under) => (hex) => [hue, toHex(over({ ...parse(hex(top)), a }, parse(hex(under))))];
 const TONED = {
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
 		["button", toHex(over({ ...parse(hex("link")), a: 0.16 }, parse(hex("bg"))))]])),
-	// Tag pills (request of the user, 2026-12-19: too dull, the text too white in dark mode). Dark mode:
-	// the text in the cyan 150 of Flexoki instead of the body text, and behind it the most vivid teal
-	// that keeps 7:1 and Lc 60 with it: the highest chroma of the sRGB gamut, at the lightest value that
-	// passes (hue 188; yellower or bluer is another colour). Light mode unchanged.
-	"tag-bg": {
-		dark: () => {
-			const t = parse(FLEXOKI.cyan["150"]);
-			let x;
-			for (let L = 0.25; L < 0.6; L += 0.002) {
-				const c = inGamut(L, 0.4, rad(188));
-				if (ratio(t, parse(c)) < 7 || Math.abs(apca(t, parse(c))) < 60) break;
-				x = c;
-			}
-			return ["cyan", x];
-		},
-	},
-	"tag-tx": { dark: () => ["cyan", FLEXOKI.cyan["150"]] },
-	// Highlighted text (mark, @@): choice of the user, 2026-12-12. Light mode: the yellow 150 of Flexoki
-	// turned towards red, hue 93 to 82. Softened on 2026-12-19 (request of the user: too strong, above
-	// all in light mode): paler and less saturated, OKLCH 0.93 0.075 85. Dark mode: the brown of the
-	// yellow 850 replaced by a greyish blue, the palest (OKLCH chroma 0.045, hue 250) on which the text
-	// of the highlights (role title, base 100) keeps 7:1 and Lc 75; lighter than the blue 800 of the
-	// selection. Then more vivid (request of the user, 2026-12-12): the highest chroma the sRGB gamut
-	// holds there (0.116, chroma 0.4 asked), same hue and thresholds.
-	// Magenta tried and refused (request of the user, 2026-12-20).
+	// Tag pills, dark mode: solid cyan, black ink (gouache, 2026-12-22). Before, from 2026-12-19: the cyan
+	// 150 on the most vivid deep teal. Light mode unchanged.
+	"tag-bg": { dark: () => solid("cyan", 60) },
+	// Highlighted text (mark, @@). Light mode (choice of the user, 2026-12-12): the yellow 150 of Flexoki
+	// turned towards red; softened on 2026-12-19 (request of the user: too strong, above all in light
+	// mode): paler and less saturated, OKLCH 0.93 0.075 85. Dark mode: solid ochre, black ink (gouache,
+	// 2026-12-22), at Lc 75, the level of running text; a vivid blue (hue 250) before. Refused: the
+	// brown of the yellow 850, magenta.
 	"highlight-bg": {
 		light: () => ["yellow", inGamut(0.93, 0.075, rad(85))],
-		dark: () => {
-			const t = parse(FLEXOKI.base["100"]);
-			let x;
-			for (let L = 0.3; L < 0.6; L += 0.002) {
-				const c = inGamut(L, 0.4, rad(250));
-				if (ratio(t, parse(c)) < 7 || Math.abs(apca(t, parse(c))) < 75) break;
-				x = c;
-			}
-			return ["blue", x];
-		},
+		dark: () => solid("yellow", 75),
 	},
+	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
+	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
+	// Panels out of the flow, by kind
+	"info-bg": { dark: () => ground("blue") },
+	"warning-bg": { dark: () => ground("yellow") },
+	"danger-bg": { dark: () => ground("red") },
+	"info-badge": { light: tint("blue", "info", 0.2, "info-bg"), dark: () => solid("blue", 60) },
+	"warning-badge": { light: tint("yellow", "warning", 0.2, "warning-bg"), dark: () => solid("yellow", 60) },
+	"danger-badge": { light: tint("red", "danger", 0.2, "danger-bg"), dark: () => solid("red", 60) },
+	"info-badge-tx": { light: tint("blue", "info", 0.45, "tx") },
+	"warning-badge-tx": { light: tint("yellow", "warning", 0.3, "tx") },
+	"danger-badge-tx": { light: tint("red", "danger", 0.45, "tx") },
 };
 const ROLES = [
 	// Backgrounds and borders (fixed)
@@ -219,7 +231,8 @@ const ROLES = [
 	// Lc 15 the dark mode went up to base 600, much heavier than in light mode. Borders of the fields,
 	// buttons and menus are not concerned (ui-field).
 	["ui-2", "base", "200", "800"],
-	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // blockquote bar, scrollbars
+	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // scrollbars, blockquote bar in light mode
+	["quote-bar", "base", "300", "700", [["bg", 0, 15]]],
 	// Border of the edit fields, buttons and drop-down menus: 3:1 (WCAG 1.4.11) on every surface they
 	// stand on (tiddler, page for the sidebar search, inset for the modal footer); the field and the
 	// button have nearly the colour of the tiddler, so their border is what shows where they are.
@@ -232,10 +245,19 @@ const ROLES = [
 	// The panels out of the flow (styles/notices): the paper in light mode, two steps lighter than the
 	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
 	["panel-bg", "base", "paper", "850"],
+	// Those panels by kind (styles/notices): paper in light mode, a deep tone of the kind in dark mode
+	// (TONED); -line, the strip on their side; -badge and -badge-tx, the round badge (end of this list)
+	["info-bg", "base", "paper", "950"],
+	["warning-bg", "base", "paper", "950"],
+	["danger-bg", "base", "paper", "950"],
+	["info-line", "blue", "800", "400", [["info-bg", 3, 0]]],
+	["warning-line", "yellow", "600", "400", [["warning-bg", 3, 0]]],
+	["danger-line", "red", "800", "400", [["danger-bg", 3, 0]]],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "yellow", "150", "850"],
+	["highlight-tx", "base", "950", "black"],
 	["tag-bg", "cyan", "100", "850"],
-	["tag-tx", "base", "900", "200"], // text of the tag pills: the body text, tinted in dark mode (TONED)
+	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
 	["selection-bg", "blue", "150", "800"],
@@ -255,21 +277,21 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ["info-bg", 7, 85], ["warning-bg", 7, 85], ["danger-bg", 7, 85]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
 	// where base 900 gives Lc 100; 7:1 alone would reach the muted text (tx-2) and lose the hierarchy.
 	// Dark mode: body text.
 	["tx-term", "base", "600", "100", [["bg", 7, [90, 85]]]],
-	["title", "base", "950", "100", [["bg", 7, 75], ["highlight-bg", 7, 75]]], // also the text of highlighted words
+	["title", "base", "950", "100", [["bg", 7, 75]]],
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
 	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
 	// relaxed; on the page background of the light palette, step 600 misses it (4.47:1), hence a role.
 	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
 	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
-	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60], ["panel-bg", 4.5, 60]]],
+	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60], ["panel-bg", 4.5, 60], ["info-bg", 7, 75], ["warning-bg", 7, 75], ["danger-bg", 7, 75]]],
 	// Text on the page, outside the tiddlers: 4.5:1 at least (rule of the user, 2026-12-19), Lc 45 as
 	// the other text of the page
 	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
@@ -298,6 +320,12 @@ const ROLES = [
 	["success", "green", "600", "400", [["bg", 3, 45]]],
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
 	["button-bg", "cyan", "100", "850"], // tint of the plain buttons (TONED)
+	["info-badge", "blue", "100", "400"],
+	["warning-badge", "yellow", "100", "400"],
+	["danger-badge", "red", "100", "400"],
+	["info-badge-tx", "base", "900", "black"],
+	["warning-badge-tx", "base", "900", "black"],
+	["danger-badge-tx", "base", "900", "black"],
 ];
 
 // ---------- Chrome of the headings (set aside) ----------
@@ -439,7 +467,7 @@ const HEAD_LIT = { light: { ratio: 4.5 }, dark: { white: "#FFFDF5", a: 0.5 } };
 
 const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
-	"background": "bg", "blockquote-bar": "ui-3",
+	"background": "bg", "blockquote-bar": "quote-bar",
 	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
 	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
 	"button-background": "button-bg", "button-foreground": "tx", "button-border": "link",
@@ -454,7 +482,7 @@ const KEYS = {
 	"external-link-background-hover": "inherit", "external-link-background-visited": "inherit", "external-link-background": "inherit",
 	"external-link-foreground-hover": "link-ext", "external-link-foreground-visited": "link-visited", "external-link-foreground": "link-ext",
 	"footnote-target-background": "footnote-bg", "foreground": "tx",
-	"highlight-background": "highlight-bg", "highlight-foreground": "title",
+	"highlight-background": "highlight-bg", "highlight-foreground": "highlight-tx",
 	"message-background": "message-bg", "message-border": "blue-L150-D800", "message-foreground": "info",
 	"modal-backdrop": "backdrop", "modal-background": "bg", "modal-border": "ui-2", "modal-footer-background": "inset", "modal-footer-border": "ui", "modal-header-border": "ui",
 	"muted-foreground": "tx-2", "network-activity-foreground": "success",
@@ -502,7 +530,9 @@ function build(mode) {
 	for (const [name, hue, lightStep, darkStep, checks = []] of ROLES) {
 		if (TONED[name]?.[mode]) {
 			const [h, c] = TONED[name][mode](hex);
-			const step = `l${Math.round(toOklch(c)[0] * 100)}`;
+			// a step of Flexoki keeps its name
+			const known = Object.keys(FLEXOKI[h] ?? {}).find((s) => FLEXOKI[h][s] === c);
+			const step = known ?? `l${Math.round(toOklch(c)[0] * 100)}`;
 			if (tones.has(`${h}-${step}`) && tones.get(`${h}-${step}`) !== c) throw new Error(`${mode}: two tones named ${h}-${step}`);
 			tones.set(`${h}-${step}`, c);
 			roles.set(name, { hue: h, step });
@@ -538,8 +568,8 @@ function build(mode) {
 		}
 		if (ACCENT_TEXT.has(name)) {
 			const [, C0, h] = toOklch(FLEXOKI[hue][steps[i]]);
-			const own = dark && name === "link";
-			const L = own ? LINK_DARK.L : ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
+			const own = dark && LINK_DARK[name];
+			const L = own ? LINK_DARK[name] : ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} (${hue} at OKLCH lightness ${L}) no longer passes its thresholds`);
 			const step = `l${Math.round(L * 100)}${own ? "x" : ""}`; // x: its own chroma
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);

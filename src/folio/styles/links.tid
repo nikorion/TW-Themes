@@ -56,6 +56,11 @@ type: text/css
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b, th, dt) a:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, .tc-plugin-info) {
 	font-weight: inherit;
 }
+/* On highlighted text a link takes its colour, made for that background (2026-12-22: the link colour
+   cannot be read on a solid ochre); its icon and its weight still tell it apart */
+html :is(mark, .tc-inline-style) a:is(.tc-tiddlylink, .tc-tiddlylink-external):is(:link, :visited, :hover, :not([href])) {
+	color: inherit;
+}
 /* Navigation inside a tiddler: table of contents, tabs, lists of links built by the list widget in
    a menu */
 :is(.tc-table-of-contents, .tc-tab-buttons, .tc-menu-list, .tc-tag-list-item) a::after {

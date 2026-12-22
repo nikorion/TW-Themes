@@ -219,13 +219,29 @@ Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode somb
 
 Chaque accent garde la teinte et le chroma de sa nuance Flexoki, 600 en clair et 400 en sombre. Seule la clarté change, calculée en OKLCH, une forme d’OKLab. 0,42 est la clarté la plus haute où les 8 accents tiennent 7:1 et Lc 75 sur le papier et sur la page. 0,87 est la plus basse, arrondie, où ils tiennent ces seuils sur le papier, sous le papier glacé et sur la page. Le chroma n’est réduit que là où l’écran ne peut pas l’afficher à cette clarté, dans l’espace sRGB. C’est le cas en clair pour l’orange, le jaune, le vert et le cyan ; en sombre pour le rouge, l’orange, le bleu, le violet et le magenta. Le bleu et le violet tombent à 0,068 et 0,069 au lieu de 0,110.
 
-Une exception date du 21 décembre 2026 : en mode sombre, le lien interne descend à la clarté 0,84 (`#76E0D4`), pour se rapprocher du cyan de Flexoki. C’est le plus profond qui garde 7:1 et Lc 75.
+Une exception date du 21 décembre 2026 : en mode sombre, le lien interne descend à la clarté 0,84 (`#76E0D4`), pour se rapprocher du cyan de Flexoki. C’est le plus profond qui garde 7:1 et Lc 75. Depuis le 22 décembre 2026, le lien externe (0,851) et le lien visité (0,859) suivent la même règle : la clarté commune de 0,87 ne sert plus à aucun lien.
 
 La coloration syntaxique suit une autre règle depuis le 19 décembre 2026 au soir. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, et le vert tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
 
 Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage : `nk-flexoki-cyan-l42` est le cyan de Flexoki à la clarté 0,42. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
 
 Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plus fort que l’écran peut afficher, et le lien externe et le lien visité tournaient vers d’autres teintes en mode sombre. Ces liens étaient trop marqués, surtout en sombre. En contrepartie, le lien externe et le lien visité se distinguent moins en mode sombre : ce sont deux pastels voisins, bleu et violet.
+
+### L’encre le jour, la gouache la nuit
+
+Le mode clair garde l’image de Flexoki : une encre sur un papier chaud. En mode sombre, cette image fonctionne moins bien, car une encre translucide ne se verrait pas sur du papier noir. Depuis le 22 décembre 2026, Flexoki-APCA Dark prend donc une autre image : la gouache, une peinture mate et opaque posée sur un papier noir.
+
+Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit être si claire que l’écran ne peut plus saturer le bleu, le violet, le magenta, l’orange ni le rouge : ils deviennent des pastels. La couleur dense va donc dans les surfaces, avec un texte à l’encre noire (`#100F0F`) :
+
+| Élément, en mode sombre | Couleur | Contraste du texte |
+|---|---|---|
+| tags | cyan `#53BFB4` | 8,6:1, Lc 60 |
+| texte surligné | ocre `#F3C449` | 11,7:1, Lc 75 |
+| filet des citations | ocre 400, `#D0A215` | sans texte |
+
+Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.
+
+Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 75. Sur un texte surligné, un lien prend la couleur du surlignage : son icône et sa graisse le signalent encore.
 
 ### Les valeurs retenues
 
@@ -234,8 +250,8 @@ Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plu
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
 | texte atténué | 600 / 500 | gris, `#585753` | gris, `#B7B5B0` |
 | lien interne | cyan 600 / 400 | `#005A54` | `#76E0D4` |
-| lien externe | bleu 600 / 400 | `#084C92` | `#B1D9FF` |
-| lien visité | violet 600 / 400 | `#553692` | `#D4CDFF` |
+| lien externe | bleu 600 / 400 | `#084C92` | `#A5D4FF` |
+| lien visité | violet 600 / 400 | `#553692` | `#D0C9FF` |
 | fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
 | titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E572AC` |

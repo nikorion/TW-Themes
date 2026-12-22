@@ -124,6 +124,11 @@ html .cm-editor .cm-snippetField {
 html .cm-editor .cm-searchMatch {
 	background-color: var(--tpc-highlight-background);
 }
+/* the colour of the highlight, whatever the token: those of the code are made for the editor */
+html .cm-editor .cm-scroller .cm-searchMatch:not(.cm-searchMatch-selected),
+html .cm-editor .cm-scroller .cm-searchMatch:not(.cm-searchMatch-selected) [class*="tok-"] {
+	color: var(--tpc-highlight-foreground);
+}
 html .cm-editor .cm-searchMatch-selected {
 	background-color: var(--tpc-selection-background);
 }
