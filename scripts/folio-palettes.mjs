@@ -219,6 +219,10 @@ const TONED = {
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
 	// Panels out of the flow and callouts, by kind (KIND_LEVEL)
 	...Object.fromEntries(Object.entries(KIND_LEVEL).map(([kind, level]) => [`${kind}-bg`, { dark: () => level(KIND_HUES[kind] ?? "base") }])),
+	// The same grounds for what the core draws with its own keys (alert-*, message-*, notification-*), in a
+	// tiddler or with another theme (request of the user, 2026-12-23)
+	"alert-bg": { dark: () => KIND_LEVEL.danger("red") },
+	"message-bg": { dark: () => KIND_LEVEL.info("blue") },
 	"info-badge": { light: tint("blue", "info", 0.2, "info-bg"), dark: () => solid("blue", 60) },
 	"warning-badge": { light: tint("yellow", "warning", 0.2, "warning-bg"), dark: () => solid("yellow", 60) },
 	"danger-badge": { light: tint("red", "danger", 0.2, "danger-bg"), dark: () => solid("red", 60) },
@@ -255,10 +259,9 @@ const ROLES = [
 	// button have nearly the colour of the tiddler, so their border is what shows where they are.
 	["ui-field", "base", "300", "700", [["bg", 3, 0], ["bg-2", 3, 0], ["inset", 3, 0]]],
 	// Alerts of the core (errors, lost connection): the soft red of Flexoki (choice of the user,
-	// 2026-12-19, board plan7/alertes.html, variant D; yellow before). Notifications ("saved"…) keep
-	// the soft yellow (notice-bg): they are not errors.
+	// 2026-12-19, board plan7/alertes.html, variant D; yellow before). Notifications ("saved"…) are
+	// not errors: the blue of the messages (message-bg), yellow until 2026-12-23.
 	["alert-bg", "red", "50", "950"],
-	["notice-bg", "yellow", "50", "950"],
 	// The panels out of the flow (styles/notices): the paper in light mode, two steps lighter than the
 	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
 	["panel-bg", "base", "paper", "850"],
@@ -301,7 +304,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ...KINDS.map((k) => [`${k}-bg`, 7, 85])].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ...KINDS.map((k) => [`${k}-bg`, 7, 85])].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -342,7 +345,9 @@ const ROLES = [
 	["hl-variable", "blue", "600", "400", [["inset", 7, 75]]], // variables, attributes, tags
 	["hl-invalid", "red", "600", "400", [["inset", 7, 75]]], // invalid, imports, deletions
 	["hl-feature", "magenta", "600", "400", [["inset", 7, 75]]], // language features, meta, built-ins
-	["danger", "red", "600", "400", [["alert-bg", 7, 60], ["bg", 3, 45], ["panel-bg", 4.5, 45]]],
+	["danger", "red", "600", "400", [["alert-bg", [7, 4.5], [60, 45]], ["bg", [3, 7], [45, 58]], ["panel-bg", 4.5, 45]]],
+	// Titles and count of an alert, on its ground
+	["alert-tx", "red", "600", "400", [["alert-bg", 7, 60], ["danger-bg", 7, 60]]],
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
 	["warning", "yellow", "600", "400", [["bg", 3, 45]]],
 	["success", "green", "600", "400", [["bg", 3, 45]]],
@@ -367,7 +372,7 @@ const ROLES = [
 // same day: as they were, 4.9:1 on the blue 150). Checked in scripts/palettes.mjs
 const EDITOR_SELECTION_TX = { light: "base-black", dark: "base-paper" };
 const KEYS = {
-	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
+	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-2",
 	"background": "bg", "blockquote-bar": "quote-bar",
 	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
 	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
@@ -387,7 +392,7 @@ const KEYS = {
 	"message-background": "message-bg", "message-border": "blue-L150-D800", "message-foreground": "info",
 	"modal-backdrop": "backdrop", "modal-background": "bg", "modal-border": "ui-2", "modal-footer-background": "inset", "modal-footer-border": "ui", "modal-header-border": "ui",
 	"muted-foreground": "tx-2", "network-activity-foreground": "success",
-	"notification-background": "notice-bg", "notification-border": "yellow-L600-D400",
+	"notification-background": "message-bg", "notification-border": "blue-L150-D800",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
 	"selection-background": "selection-bg", "selection-foreground": "currentColor", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",

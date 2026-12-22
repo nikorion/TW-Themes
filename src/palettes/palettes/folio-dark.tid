@@ -21,11 +21,11 @@ nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l24: #20201F
 nk-flexoki-base-l90: #DEDDD2
 nk-flexoki-base-l77: #B7B5B0
+nk-flexoki-red-150: #FDB2A2
 nk-flexoki-red-200: #F89A8A
 nk-flexoki-red-300: #E8705F
 nk-flexoki-red-400: #D14D41
 nk-flexoki-red-900: #3E1715
-nk-flexoki-red-950: #261312
 nk-flexoki-red-l31: #541A17
 nk-flexoki-red-l85c: #FFBBB1
 nk-flexoki-red-l77: #FF8F80
@@ -36,7 +36,6 @@ nk-flexoki-yellow-300: #DFB431
 nk-flexoki-yellow-400: #D0A215
 nk-flexoki-yellow-700: #8E6B01
 nk-flexoki-yellow-900: #3A2D04
-nk-flexoki-yellow-950: #241E08
 nk-flexoki-yellow-l85c: #FCC400
 nk-flexoki-yellow-l75: #D6A821
 nk-flexoki-green-200: #BEC97E
@@ -82,8 +81,7 @@ nk-ui-2: <<colour nk-flexoki-base-800>>
 nk-ui-3: <<colour nk-flexoki-base-600>>
 nk-quote-bar: <<colour nk-flexoki-yellow-400>>
 nk-ui-field: <<colour nk-flexoki-base-600>>
-nk-alert-bg: <<colour nk-flexoki-red-950>>
-nk-notice-bg: <<colour nk-flexoki-yellow-950>>
+nk-alert-bg: <<colour nk-flexoki-red-l31>>
 nk-panel-bg: <<colour nk-flexoki-base-850>>
 nk-info-bg: <<colour nk-flexoki-blue-l27>>
 nk-info-line: <<colour nk-flexoki-blue-200>>
@@ -103,7 +101,7 @@ nk-example-bg: <<colour nk-flexoki-magenta-900>>
 nk-example-line: <<colour nk-flexoki-magenta-300>>
 nk-note-bg: <<colour nk-flexoki-base-l24>>
 nk-note-line: <<colour nk-flexoki-base-400>>
-nk-message-bg: <<colour nk-flexoki-blue-950>>
+nk-message-bg: <<colour nk-flexoki-blue-l27>>
 nk-highlight-bg: <<colour nk-flexoki-blue-850>>
 nk-highlight-tx: <<colour nk-flexoki-base-100>>
 nk-tag-bg: <<colour nk-flexoki-cyan-l74>>
@@ -142,6 +140,7 @@ nk-hl-variable: <<colour nk-flexoki-blue-l84c>>
 nk-hl-invalid: <<colour nk-flexoki-red-l85c>>
 nk-hl-feature: <<colour nk-flexoki-magenta-l86c>>
 nk-danger: <<colour nk-flexoki-red-200>>
+nk-alert-tx: <<colour nk-flexoki-red-150>>
 nk-info: <<colour nk-flexoki-blue-200>>
 nk-warning: <<colour nk-flexoki-yellow-400>>
 nk-success: <<colour nk-flexoki-green-300>>
@@ -248,7 +247,7 @@ nk-tag-ink: #100F0F
 
 alert-background: <<colour nk-alert-bg>>
 alert-border: <<colour nk-flexoki-red-400>>
-alert-highlight: <<colour nk-danger>>
+alert-highlight: <<colour nk-alert-tx>>
 alert-muted-foreground: <<colour nk-tx-2>>
 background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
@@ -297,8 +296,8 @@ modal-footer-border: <<colour nk-ui>>
 modal-header-border: <<colour nk-ui>>
 muted-foreground: <<colour nk-tx-2>>
 network-activity-foreground: <<colour nk-success>>
-notification-background: <<colour nk-notice-bg>>
-notification-border: <<colour nk-flexoki-yellow-400>>
+notification-background: <<colour nk-message-bg>>
+notification-border: <<colour nk-flexoki-blue-800>>
 page-background: <<colour nk-bg-2>>
 pre-background: <<colour nk-inset>>
 pre-border: <<colour nk-ui>>
