@@ -1,6 +1,6 @@
 created: 20261212100000000
 creator: nikorion
-modified: 20261221230000000
+modified: 20261222210633000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/controls
@@ -566,7 +566,6 @@ html .tc-tab-set > .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
 html .tc-sidebar-tabs-main > .tc-tab-buttons > button {
 	min-inline-size: 44px;
 	padding-inline: 0.55em;
-	margin-inline-end: 0.2em;
 }
 /* The selected tab stands out (requests of the user, 2026-12-19): in dark mode a faint glow above
    its bar (nk-tab-glow); in light mode, where a light cannot show on the paper, it is lifted
@@ -620,13 +619,6 @@ html .tc-tab-buttons.tc-vertical > button.tc-tab-selected::before {
 	from { clip-path: inset(50% 0 round 3px); }
 	to { clip-path: inset(0 0 round 3px); }
 }
-html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
-	border-color: var(--tpc-nk-tab-edge, var(--tpc-tab-border-selected));
-	box-shadow: 0 -3px 6px -2px var(--tpc-nk-tab-glow, transparent),
-		0 -1px 2px var(--tpc-nk-lift, transparent),
-		0 -2px 10px var(--tpc-nk-lift, transparent);
-	clip-path: inset(-16px -16px 0 -16px);
-}
 html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
 	border-color: var(--tpc-nk-tab-edge, var(--tpc-tab-border-selected));
 	box-shadow: -3px 0 6px -2px var(--tpc-nk-tab-glow, transparent),
@@ -638,40 +630,172 @@ html .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
 html .tc-tab-buttons > button.tc-tab-selected:focus-visible {
 	clip-path: none;
 }
-/* The line under a row of tabs (request of the user, 2026-12-19): on the bottom edge of the tabs,
-   drawn over the inactive ones, which it cuts, and hidden by the selected one, which opens into its
-   content like a real tab. Vanilla lets the tabs overlap the line by 2px, so they stood 1px below it.
-   Here they overlap it by its width (1px), the line stands over them, the selected tab over it. */
+/* Rows of tabs, like the dividers of a folder (requests of the user, 2026-12-19 and 2026-12-22):
+   every tab is one surface, of one colour, from its top down to the sheet, its content, behind the
+   rows under it, so that the page never shows under a tab. In a tiddler the tabs keep their natural
+   width; in the sidebar each row fills the width.
+   The surface is the ::after of the tab, sized with CSS anchor positioning from the tab to the
+   bottom of the rows; the button itself is transparent. All the surfaces are painted under the
+   labels (-1), each row over the one before. An inactive tab goes under the sheet: the line of the
+   sheet and a light shade (nk-tab-shade; another palette: none) at its foot. The selected one has
+   neither and opens into its content, also from an upper row where no tab covers it. */
 html .tc-tab-buttons:not(.tc-vertical) {
-	margin-bottom: -1px;
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 3px;
+	margin-block-end: -1px; /* over the divider of Vanilla, hidden below */
+	padding-block-end: 1px; /* the line */
+	--nk-tab-line: var(--tpc-tab-divider);
+}
+html .tc-sidebar-lists .tc-tab-buttons:not(.tc-vertical) {
+	--nk-tab-line: var(--tpc-sidebar-tab-divider);
 }
 html .tc-tab-divider:not(.tc-vertical) {
-	position: relative;
-	z-index: 1;
+	visibility: hidden;
 }
-html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
-	position: relative;
-	z-index: 2;
+/* the line, where there is no tab */
+html .tc-tab-buttons:not(.tc-vertical)::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: auto 0 0;
+	block-size: 1px;
+	background: var(--nk-tab-line);
+}
+/* Outweighs the setting of the Shiraz plugin that makes the selected tab of the sidebar transparent,
+   bold and underlined (request of the user, 2026-12-22: the look of the theme prevails). */
+html .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
+	margin: 0;
+	border: solid transparent;
+	border-width: 1px 1px 0;
+	background: none;
+	font-weight: normal;
+	--nk-tab-surface: var(--tpc-tab-background);
+	--nk-tab-border: var(--tpc-tab-border);
+}
+html .tc-sidebar-lists .tc-tab-buttons:not(.tc-vertical) > button {
+	flex-grow: 1;
+}
+html .tc-sidebar-lists .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
+	--nk-tab-surface: var(--tpc-sidebar-tab-background);
+	--nk-tab-border: var(--tpc-sidebar-tab-border);
+}
+html .tc-drop-down .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
+	--nk-tab-surface: var(--tpc-dropdown-tab-background);
+}
+html .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	--nk-tab-surface: var(--tpc-tab-background-selected);
+	--nk-tab-border: var(--tpc-nk-tab-edge, var(--tpc-tab-border-selected));
+}
+html .tc-sidebar-lists .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	--nk-tab-surface: var(--tpc-sidebar-tab-background-selected);
+	--nk-tab-border: var(--tpc-nk-tab-edge, var(--tpc-sidebar-tab-border-selected));
+}
+html .tc-drop-down .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	--nk-tab-surface: var(--tpc-dropdown-tab-background-selected);
+}
+html .tc-tiddler-info .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	--nk-tab-surface: var(--tpc-tiddler-info-tab-background);
+}
+html .tc-tab-buttons:not(.tc-vertical) > button::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	box-sizing: border-box;
+	background-color: var(--nk-tab-surface);
+	border: 1px solid var(--nk-tab-border);
+	border-block-end-color: var(--nk-tab-line);
+	border-radius: var(--nk-radius-tab) var(--nk-radius-tab) 0 0;
+	box-shadow: inset 0 -18px 18px -12px var(--tpc-nk-tab-shade, transparent);
+	transition: background-color 0.15s ease-out;
+}
+html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
+	border-block-end: none;
+	box-shadow: 0 -3px 6px -2px var(--tpc-nk-tab-glow, transparent),
+		0 -1px 2px var(--tpc-nk-lift, transparent),
+		0 -2px 10px var(--tpc-nk-lift, transparent);
+	clip-path: inset(-16px -16px 0 -16px);
+}
+html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected):hover::after {
+	background-color: color-mix(in oklab, var(--nk-tab-surface), var(--tpc-foreground) 8%);
+	transition-duration: 0.2s;
+}
+@supports (anchor-scope: --a) {
+	/* not positioned, nor filtered, so that the rows are the containing block of the surface */
+	html .tc-tab-buttons:not(.tc-vertical) > button,
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+		position: static;
+		anchor-name: --nk-tab;
+		anchor-scope: --nk-tab;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button:focus-visible:focus-visible {
+		filter: none;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button::after {
+		position-anchor: --nk-tab;
+		inset: anchor(top) anchor(right) 0 anchor(left);
+	}
+	/* 1px further, so that its cut edge, on a fraction of a pixel, does not let the line show */
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
+		inset-block-end: -1px;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::before {
+		position-anchor: --nk-tab;
+		inset: anchor(top) calc(anchor(right) + var(--nk-radius-tab)) auto calc(anchor(left) + var(--nk-radius-tab));
+	}
+}
+/* Without anchor scopes (Firefox < 147, Safari < 26): the surface runs down further than the rows,
+   which cut it, without the shade at its foot; the line passes over the surfaces, and the selected
+   tab covers it when it is in the last row. */
+@supports not (anchor-scope: --a) {
+	html .tc-tab-buttons:not(.tc-vertical) {
+		overflow: hidden;
+		overflow: clip;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button {
+		position: relative;
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button::after {
+		inset: -1px -1px auto;
+		block-size: 100vh;
+	}
+	html .tc-tab-buttons:not(.tc-vertical)::before {
+		z-index: 0;
+	}
+	html .tc-tab-buttons.tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+		z-index: 1;
+		margin-block-end: -1px;
+		background: var(--nk-tab-surface);
+	}
+	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
+		block-size: auto;
+		inset-block-end: 0;
+	}
 }
 /* the link icon of link-to-tabs, which sits in its tab, stays over it */
 html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab {
 	z-index: 3;
 }
-/* An inactive tab goes under its content: a light shade on the edge where it does, the bottom in a
-   row, the end in a column (request of the user, 2026-12-20). Another palette: no key, no shade. */
-html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected) {
-	box-shadow: inset 0 -18px 18px -12px var(--tpc-nk-tab-shade, transparent);
-}
+/* In a column too an inactive tab goes under its content: the same shade on the edge where it does,
+   its end (request of the user, 2026-12-20). */
 html .tc-tab-buttons.tc-vertical > button:not(.tc-tab-selected) {
 	box-shadow: inset -18px 0 18px -12px var(--tpc-nk-tab-shade, transparent);
 }
 html .tc-tab-buttons > button:not(.tc-tab-selected):hover {
-	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
 	color: var(--tpc-foreground);
 	transition-duration: 0.2s;
 }
+html .tc-tab-buttons.tc-vertical > button:not(.tc-tab-selected):hover {
+	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 8%);
+}
 html .tc-tab-buttons > button:focus-visible {
 	border-radius: var(--nk-radius-tab);
+}
+/* inside the tab: around it, the ring would lie on the tabs beside and under it */
+html .tc-tab-buttons:not(.tc-vertical) > button:focus-visible {
+	outline-offset: -3px;
 }
 /* Link icon of the wikilabs/link-to-tabs plugin (a <span> after each tab, shown after the
    selected one by default; inert without the plugin). It belongs to its tab and sits inside it, at
@@ -690,11 +814,9 @@ html .tc-tab-buttons > .wltc-link-to-tab {
 	vertical-align: top;
 }
 html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab {
-	/* over the room left at the end of its tab, then the gap Vanilla puts after a tab */
-	margin-inline: -44px 0.3em;
-}
-html .tc-sidebar-tabs-main > .tc-tab-buttons > .wltc-link-to-tab {
-	margin-inline-end: 0.2em;
+	/* over the room left at the end of its tab, less the gap before it */
+	flex: none;
+	margin-inline: -47px 0;
 }
 html .tc-tab-buttons > .wltc-link-to-tab > a {
 	display: flex;
@@ -736,7 +858,7 @@ html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a:hover)
 		position: relative;
 	}
 	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a) {
-		anchor-name: --nk-linked-tab;
+		anchor-name: --nk-tab, --nk-linked-tab;
 	}
 	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab,
 	html .tc-tab-buttons:not(.tc-vertical) > .tc-tab-selected + .wltc-link-to-tab > a {
@@ -783,9 +905,6 @@ html .tc-tab-buttons > .wltc-link-to-tab svg.tc-image-edit-button {
    user, 2026-12-20, for consistency; it was over the top end corner). It stays a decoration: the
    whole selected tab is the link; on the other tabs a click selects. */
 @supports (anchor-name: --a) {
-	html .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab > a > svg.tc-image-edit-button) {
-		margin-inline-end: 0;
-	}
 	html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab > a > svg.tc-image-edit-button),
 	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:has(+ .wltc-link-to-tab > a > svg.tc-image-edit-button) {
 		padding-inline-end: 1.8em;
@@ -793,7 +912,7 @@ html .tc-tab-buttons > .wltc-link-to-tab svg.tc-image-edit-button {
 	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) {
 		display: inline-block;
 		inline-size: 0;
-		margin-inline: 0 0.3em;
+		margin-inline: -3px 0; /* less the gap before it */
 		pointer-events: none;
 	}
 	html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:has(> a > svg.tc-image-edit-button) > a {
@@ -861,7 +980,7 @@ html .tc-sidebar-scrollable .tc-tab-buttons.tc-vertical > button.tc-tab-selected
 	}
 	/* not the :not(:has()) of the rules below: :has() cannot be nested, the rule would be dropped */
 	html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a > svg:not(.tc-image-edit-button)) {
-		anchor-name: --nk-linked-tab;
+		anchor-name: --nk-tab, --nk-linked-tab;
 	}
 	html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab:not(:has(svg.tc-image-edit-button)) {
 		display: contents;
@@ -888,7 +1007,6 @@ html .tc-sidebar-scrollable .tc-tab-buttons.tc-vertical > button.tc-tab-selected
 @supports not (anchor-name: --a) {
 	html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons:not(.tc-vertical) > button:has(+ .wltc-link-to-tab) {
 		padding-inline: 0.4em 40px;
-		margin-inline-end: 0;
 	}
 	html :is(.tc-tiddler-frame, .tc-modal) .tc-tab-buttons.tc-vertical > button:has(+ .wltc-link-to-tab),
 	html .tc-sidebar-scrollable .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab) {

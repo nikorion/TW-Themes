@@ -1,6 +1,6 @@
 created: 20261222120000000
 creator: nikorion
-modified: 20261222120000000
+modified: 20261222210633000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/gloss
@@ -49,7 +49,8 @@ html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td) {
    2026-12-19): the same reflection, fixed to the window, so that it runs on from the tiddler across
    its tabs. Not in the sidebar, which lies on the page. Labels of the inactive tabs checked under it:
    dark 6.8:1, Lc 58 (4.5:1 and Lc 45 required); light, it lightens their surface. */
-html .tc-tiddler-frame .tc-tab-buttons > button {
+html .tc-tiddler-frame .tc-tab-buttons.tc-vertical > button,
+html .tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button::after {
 	background-image: var(--nk-tiddler-gloss);
 	background-attachment: fixed;
 }
