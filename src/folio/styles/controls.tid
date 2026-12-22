@@ -737,9 +737,11 @@ html .tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected):hover::aft
 		position-anchor: --nk-tab;
 		inset: anchor(top) anchor(right) 0 anchor(left);
 	}
-	/* 1px further, so that its cut edge, on a fraction of a pixel, does not let the line show */
+	/* 1px further, so that its cut edge, on a fraction of a pixel, does not let the line show; its
+	   side borders and its shadow stop at the line */
 	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
 		inset-block-end: -1px;
+		clip-path: polygon(-16px -16px, calc(100% + 16px) -16px, calc(100% + 16px) calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 100%, 1px 100%, 1px calc(100% - 1px), -16px calc(100% - 1px));
 	}
 	html .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::before {
 		position-anchor: --nk-tab;
