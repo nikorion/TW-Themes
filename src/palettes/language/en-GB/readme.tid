@@ -3,10 +3,10 @@ type: text/vnd.tiddlywiki
 
 The palettes of the nikorion themes, in a plugin of their own so that they are there whatever the active theme: each one works with Folio, with Kern and with any other theme, as it gives a value to every key of the Vanilla palette. Pick one in //Control Panel → Appearance → Palette//.
 
-! Flexoki-APCA
+! Folio
 
-* //Flexoki-APCA (Light)// and //Flexoki-APCA (Dark)//: the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, darker or lighter where needed (muted text takes another step of the Flexoki scales; links and code keep the hue and saturation of their Flexoki accent and only change lightness, so they stay vivid), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: at least Lc 85 for body text, Lc 75 for links, headings in the text and code, Lc 60 for secondary text. Links stay without underline.
-* //Flexoki-APCA (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later). It is the default palette of the Folio theme.
+* //Folio (Light)// and //Folio (Dark)//: the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, darker or lighter where needed (muted text takes another step of the Flexoki scales; links and code keep the hue and saturation of their Flexoki accent and only change lightness, so they stay vivid), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: at least Lc 85 for body text, Lc 75 for links, headings in the text and code, Lc 60 for secondary text. Links stay without underline.
+* //Folio (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later). It is the default palette of the Folio theme.
 
 They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWiki core, which use the original steps of Flexoki.
 
@@ -14,6 +14,13 @@ They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWi
 
 * //Kern (Light)// and //Kern (Dark)//: soft colours, no pure white or black, text contrast of 7:1 or more; code on a dark block, in the colours of the Obsidian style of highlight.js.
 * //Kern (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → nikorion Palettes// (Kern (Light) and Kern (Dark) by default). It is the default palette of the Kern theme.
+
+! What AAA and Lc mean
+
+Both tell how much text stands out from its background, hence how easy it is to read.
+
+* ''AAA'' is the highest level of the web accessibility guidelines (WCAG). It asks for a contrast of 7:1 at least for ordinary text; the usual level, AA, asks for 4.5:1.
+* ''Lc'' is the contrast as the eye perceives it, measured with APCA, a more recent method. The higher the figure, the clearer the text: 75 is the minimum for body text, 90 the ideal. The body text of these palettes reaches 85 at least; links, headings in the text and code 75.
 
 ! Light/dark switch
 

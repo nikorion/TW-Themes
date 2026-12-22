@@ -29,7 +29,7 @@ Un thème de TW-Themes doit fonctionner avec n’importe quelle palette, et tout
 4. Ce repli vise de préférence une clé de Vanilla (`var(--tpc-primary)`, ou un mélange par `color-mix()`) plutôt qu’une couleur fixe : la couleur suit alors la palette active, claire ou sombre.
 5. Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des rôles `nk-…`, que les thèmes lisent, et des couleurs de base internes (`nk-flexoki-…`), que seule la palette lit : aucun thème ne les lit.
 
-Les 2 thèmes du dépôt, Folio et Kern, appliquent les 5 points. Les palettes de Kern n’ont pas de couleurs de base internes ; elles donnent les couleurs de coloration du code d’Obsidian (`nk-hl-…`). Les palettes Flexoki-APCA de Folio ont des couleurs de base internes : voir [Flexoki et ses palettes TiddlyWiki](flexoki.md).
+Les 2 thèmes du dépôt, Folio et Kern, appliquent les 5 points. Les palettes de Kern n’ont pas de couleurs de base internes ; elles donnent les couleurs de coloration du code d’Obsidian (`nk-hl-…`). Les palettes Folio ont des couleurs de base internes : voir [Flexoki et ses palettes TiddlyWiki](flexoki.md).
 
 ## Les clés, zone par zone
 
@@ -331,7 +331,7 @@ La commande `pnpm palettes` contrôle aussi 2 couleurs d’interface dans toutes
 
 ## Les palettes Flexoki
 
-Flexoki, le schéma de couleurs de Steph Ango, est à l’origine des palettes FlexokiLight et FlexokiDark du cœur et des palettes Flexoki-APCA du thème Folio de ce dépôt. Les palettes du cœur sont un bon modèle de **structure** : elles suivent exactement les 3 couches décrites plus haut, couleurs de base, rôles, puis clés de Vanilla. Elles ne sont pas un modèle de **valeurs** : plusieurs de leurs couleurs restent sous les seuils des WCAG. Flexoki, ses palettes TiddlyWiki, leurs contrastes et les palettes de Flexoki-APCA sont décrits dans [Flexoki et ses palettes TiddlyWiki](flexoki.md).
+Flexoki, le schéma de couleurs de Steph Ango, est à l’origine des palettes FlexokiLight et FlexokiDark du cœur et des palettes Folio de ce dépôt. Les palettes du cœur sont un bon modèle de **structure** : elles suivent exactement les 3 couches décrites plus haut, couleurs de base, rôles, puis clés de Vanilla. Elles ne sont pas un modèle de **valeurs** : plusieurs de leurs couleurs restent sous les seuils des WCAG. Flexoki, ses palettes TiddlyWiki, leurs contrastes et les palettes de Folio sont décrits dans [Flexoki et ses palettes TiddlyWiki](flexoki.md).
 
 ## Les variables qui ne sont pas des couleurs
 

@@ -5,4 +5,4 @@ Folio est un thème de lecture fondé sur Vanilla. Ses propres palettes reprenne
 
 ! Ses palettes
 
-Folio fonctionne avec n’importe quelle palette. Sa palette par défaut, //Flexoki-APCA (Auto)//, vient avec le plugin //nikorion Palettes//, qui livre aussi //Flexoki-APCA (Light)//, //Flexoki-APCA (Dark)// et les palettes de Kern : voir le readme de ce plugin. Tant que Folio est le thème actif, //Flexoki-APCA (Auto)// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez-la alors dans //Panneau de contrôle → Apparence → Palette//.
+Folio fonctionne avec n’importe quelle palette. Sa palette par défaut, //Folio (Auto)//, vient avec le plugin //nikorion Palettes//, qui livre aussi //Folio (Light)//, //Folio (Dark)// et les palettes de Kern : voir le readme de ce plugin. Tant que Folio est le thème actif, //Folio (Auto)// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez-la alors dans //Panneau de contrôle → Apparence → Palette//.

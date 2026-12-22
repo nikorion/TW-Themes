@@ -11,7 +11,7 @@ Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de 
 
 Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Sa palette par défaut, //Kern (Auto)//, vient avec le plugin //nikorion Palettes//, qui livre aussi //Kern (Light)//, //Kern (Dark)// et les palettes de Folio : voir le readme de ce plugin. Quand Kern est le thème actif, //Kern (Auto)// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern (Auto)// dans la liste des palettes.
 
-Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La coloration du code utilise les clés facultatives `nk-hl-*` : Kern (Light) et Kern (Dark) donnent les couleurs d’Obsidian sur un bloc sombre, les palettes Flexoki-APCA les leurs ; avec une palette qui ne les a pas, le plugin de coloration garde ses couleurs.
+Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La coloration du code utilise les clés facultatives `nk-hl-*` : Kern (Light) et Kern (Dark) donnent les couleurs d’Obsidian sur un bloc sombre, les palettes Folio les leurs ; avec une palette qui ne les a pas, le plugin de coloration garde ses couleurs.
 
 ! Son apparence propre
 
@@ -20,7 +20,7 @@ Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La co
 |Séparateurs |`$:/themes/nikorion/kern/styles/hr` : `<hr>` orné du logo de la chèvre entre deux traits, de la couleur du texte |
 |Texte |police Noto Sans (réglage de Vanilla), pas de ligatures dans le code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Cadres |`$:/themes/nikorion/kern/styles/frames` : une double bordure autour des tiddlers |
-|Effets visuels |six effets, désactivés par défaut, dans //Panneau de contrôle → Paramètres → Kern// ; leurs couleurs viennent des palettes de nikorion |
+|Effets visuels |six effets, dans //Panneau de contrôle → Paramètres → Kern// ; papier glacé et paillettes activés par défaut ; leurs couleurs viennent des palettes de nikorion |
 |Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana |
 |Coloration du code |`$:/themes/nikorion/kern/styles/highlight-obsidian` : jetons en gras du style Obsidian pour highlight.js |
 |Réglages de Vanilla |police du texte, titres collants |

@@ -1,7 +1,7 @@
 // Tones of the visual effects (chrome, titanium, glazed paper, sparkles) in Kern Light and Kern Dark.
 // The two palettes are edited by hand, except these keys, computed from their backgrounds
 // (background, page-background) by scripts/effects.mjs, with the thresholds of the effects of
-// Flexoki-APCA. Run by pnpm palettes before the checks, so that they follow a change of background.
+// Folio. Run by pnpm palettes before the checks, so that they follow a change of background.
 //
 //   node scripts/kern-effects.mjs     rewrite the keys at the end of kern-light.tid and kern-dark.tid
 
@@ -14,7 +14,7 @@ import { effectTones, toHex } from "./effects.mjs";
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
 const KEYS = /^nk-(gloss|holo|sparkle|chrome|head-iris|head-lit|frame|site-iris)(-[\w-]+)?:/;
 // Hues of the sparkles: the accents of Flexoki, steps 600 (light mode) and 300 (dark mode), as in
-// Flexoki-APCA. The stylesheet blends them in mode difference: the complement to the paper in light mode.
+// Folio. The stylesheet blends them in mode difference: the complement to the paper in light mode.
 const HOLO = {
 	light: ["#AF3029", "#BC5215", "#AD8301", "#66800B", "#24837B", "#205EA6", "#5E409D", "#A02F6F"],
 	dark: ["#E8705F", "#EC8B49", "#DFB431", "#A0AF54", "#5ABDAC", "#66A0C8", "#A699D0", "#E47DA8"],

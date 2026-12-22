@@ -1,6 +1,0 @@
-title: $:/plugins/nikorion/palettes/pick/flexoki-apca
-type: text/vnd.tiddlywiki
-
-\parameters (key)
-\whitespace trim
-<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/flexoki-apca-dark]else[$:/palettes/nikorion/flexoki-apca-light]] }}} index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>/></$transclude>

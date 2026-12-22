@@ -1,0 +1,11 @@
+created: 20261222170000000
+creator: nikorion
+modified: 20261222170000000
+modifier: nikorion
+title: $:/language/Draft/Attribution
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<!-- The same as draft-title.tid, for a wiki whose user has a name -->
+\function nk-draft-name() [[$:/language]get[text]get[name]addprefix[$:/themes/nikorion/folio/language/]addsuffix[/Draft/Attribution]get[text]] :else[[$:/language]get[text]get[text]jsonget[tiddlers],[$:/language/Draft/Attribution],[text]] :else[[Draft of '<<draft-title>>' by {{$:/status/UserName}}]]
+<$text text={{{ [<nk-draft-name>search-replace[{{$:/status/UserName}}],{$:/status/UserName}search-replace[<<draft-title>>],<draft-title>] }}}/>

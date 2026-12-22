@@ -1,0 +1,14 @@
+created: 20261222170000000
+creator: nikorion
+modified: 20261222170000000
+modifier: nikorion
+title: $:/language/Draft/Title
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<!-- Title the core gives to a new draft (generateDraftTitle, variable draft-title), in the current
+language: the string of the theme (language/<lang>/settings.multids; French, which the fr-FR language
+of TiddlyWiki lacks), else the one of the language plugin, hidden by this override, else English.
+Also the names of the drafts panel (drafts.tid). No text around the widget: it would end up in the title. -->
+\function nk-draft-name() [[$:/language]get[text]get[name]addprefix[$:/themes/nikorion/kern/language/]addsuffix[/Draft/Title]get[text]] :else[[$:/language]get[text]get[text]jsonget[tiddlers],[$:/language/Draft/Title],[text]] :else[[Draft of '<<draft-title>>']]
+<$text text={{{ [<nk-draft-name>search-replace[<<draft-title>>],<draft-title>] }}}/>

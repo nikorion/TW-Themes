@@ -1,7 +1,7 @@
 {
   "title": "$:/plugins/nikorion/palettes",
   "name": "nikorion Palettes",
-  "description": "Light, dark and auto palettes of the nikorion themes (Flexoki-APCA, Kern), for any theme",
+  "description": "Light, dark and auto palettes of the nikorion themes (Folio, Kern), for any theme",
   "author": "nikorion",
   "version": "0.1.0",
   "stability": "STABILITY_1_EXPERIMENTAL",

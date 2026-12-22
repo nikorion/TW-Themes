@@ -8,4 +8,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- L’ombre des tiddlers sur le fond de la page est plus légère en mode clair, plus profonde en mode sombre avec un fin liseré lumineux sur les bords, et se désactive dans les réglages du thème.
 * (2026-12-22) -- Titre du wiki arc-en-ciel : en mode sombre, la bande de lumière qui le traverse au défilement de la barre latérale fonctionne de nouveau.
 * (2026-12-22) -- Sélecteur de palettes : toutes les palettes sur une seule page, sans onglets, dans la colonne claire ou sombre d’après la couleur de fond de leurs tiddlers. Les palettes de TiddlyWiki sans jumelle claire ou sombre ont leur propre groupe, à la fin.
-* (2026-12-22) -- Dans un wiki en français, le nom des brouillons en bas de la fenêtre et les descriptifs des palettes sont en français.
+* (2026-12-22) -- Dans un wiki en français, le titre des nouveaux brouillons et les descriptifs des palettes sont en français.

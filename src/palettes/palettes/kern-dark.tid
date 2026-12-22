@@ -1,6 +1,6 @@
 title: $:/palettes/nikorion/kern-dark
 name: Kern (Dark)
-description: Winter night, smoked glass, deep blue. Text AAA, Lc 85+.
+description: Winter night, smoked glass, deep blue. Very readable text (contrast AAA, Lc 85+).
 tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark

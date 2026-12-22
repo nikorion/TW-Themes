@@ -16,7 +16,7 @@ type: text/vnd.tiddlywiki
    loads neither One Dark nor GitHub Light, and these rules alone colour the editor; with another
    palette the property is gone and the editor goes back to the colours of the plugin. Forced to
    "no", these rules still win (more specific), the generated classes of those themes underneath.
-   Token colours: the nk-hl-* keys, checked by scripts/flexoki-palettes.mjs on the
+   Token colours: the nk-hl-* keys, checked by scripts/folio-palettes.mjs on the
    background of the code and the editor (inset: 7:1, APCA Lc 75; comments Lc 60). Surfaces: Vanilla
    keys, as in styles/editor. With a palette without the hl keys nothing is emitted, and
    the editor keeps the colours of the plugin.

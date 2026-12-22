@@ -1,6 +1,6 @@
 // Tones of the visual effects of the themes (settings "Visual effects": chrome, titanium, glazed paper,
 // sparkles), computed from the tiddler and page backgrounds of a palette and held to the contrast
-// thresholds. Shared by scripts/flexoki-palettes.mjs (Flexoki-APCA) and scripts/kern-effects.mjs (Kern).
+// thresholds. Shared by scripts/folio-palettes.mjs (Folio) and scripts/kern-effects.mjs (Kern).
 
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 

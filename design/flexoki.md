@@ -1,6 +1,6 @@
 # Flexoki et ses palettes TiddlyWiki
 
-Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle finit par les palettes Flexoki-APCA du thème Folio de ce dépôt, qui reprennent ces couleurs avec d’autres seuils de contraste.
+Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle finit par les palettes Folio, celles du thème du même nom de ce dépôt, qui reprennent ces couleurs avec d’autres seuils de contraste.
 
 Les faits sur Flexoki viennent de la page de l’auteur et de son dépôt GitHub, lus le 13 décembre 2026, et ceux sur Solarized de la page d’Ethan Schoonover, lue le 22 décembre 2026. Ceux sur TiddlyWiki viennent du clone de TiddlyWiki 5.4.1 (`C:\projects\_clones\tiddlywiki5--tiddlywiki`, révision `d6613220f`). Les contrastes ont été mesurés avec `outils/mesurer.mjs` du guide de la documentation numérique.
 
@@ -185,9 +185,9 @@ FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’atteint le
 
 Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de bord du wiki de dev de ce dépôt, pour comparer.
 
-## Les palettes Flexoki-APCA du thème Folio
+## Les palettes Folio, du thème du même nom
 
-Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Flexoki-APCA Light, Flexoki-APCA Dark et Flexoki-APCA Auto, qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :
+Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Folio (Light), Folio (Dark) et Folio (Auto), qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :
 
 - les couleurs de base, internes à la palette{I}: les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
 - les rôles : `nk-tx` (texte), `nk-tx-2` (texte atténué), `nk-link`, `nk-bg` (fond des tiddlers), `nk-bg-2` (fond de la page)… ; les thèmes en lisent certains (`nk-hl-keyword`, `nk-tiddler-shade`…), sous des noms communs à toutes les palettes du dépôt ;
@@ -195,7 +195,7 @@ Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026
 
 ### Comment le script choisit les couleurs
 
-Les palettes sont produites par le script `scripts/flexoki-palettes.mjs` (commande `pnpm flexoki`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
+Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
 
 - Lc 90 pour le texte courant en mode clair, Lc 85 en mode sombre ;
 - Lc 75 au moins pour les liens et le code, dans les 2 modes ;
@@ -210,7 +210,7 @@ Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a b
 
 ### Des clartés figées pour les accents de texte
 
-Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Flexoki-APCA fige donc ses propres clartés, une par mode, pour les liens.
+Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Folio fige donc ses propres clartés, une par mode, pour les liens.
 
 | Mode | Clarté OKLCH | Accent qui fixe la limite |
 |---|---|---|
@@ -229,7 +229,7 @@ Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plu
 
 ### L’encre le jour, la gouache la nuit
 
-Le mode clair garde l’image de Flexoki : une encre sur un papier chaud. En mode sombre, cette image fonctionne moins bien, car une encre translucide ne se verrait pas sur du papier noir. Depuis le 22 décembre 2026, Flexoki-APCA Dark prend donc une autre image : la gouache, une peinture mate et opaque posée sur un papier noir.
+Le mode clair garde l’image de Flexoki : une encre sur un papier chaud. En mode sombre, cette image fonctionne moins bien, car une encre translucide ne se verrait pas sur du papier noir. Depuis le 22 décembre 2026, Folio (Dark) prend donc une autre image : la gouache, une peinture mate et opaque posée sur un papier noir.
 
 Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit être si claire que l’écran ne peut plus saturer le bleu, le violet, le magenta, l’orange ni le rouge : ils deviennent des pastels. La couleur dense va donc dans les surfaces, avec un texte à l’encre noire (`#100F0F`) :
 

@@ -11,7 +11,7 @@ A complete theme (plugin type //theme//): select it in //Control Panel → Appea
 
 Kern works with any palette: pick one in //Control Panel → Appearance → Palette//. Its default palette, //Kern (Auto)//, comes with the //nikorion Palettes// plugin, which also ships //Kern (Light)//, //Kern (Dark)// and the palettes of Folio: see the readme of that plugin. While Kern is the active theme, //Kern (Auto)// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Kern (Auto)// in the list of palettes.
 
-The stylesheets hard-code no colour: they read the palette. Code highlighting uses the optional keys `nk-hl-*`: Kern (Light) and Kern (Dark) give the Obsidian colours on a dark block, the Flexoki-APCA palettes their own; with a palette that lacks them, the highlight plugin keeps its colours.
+The stylesheets hard-code no colour: they read the palette. Code highlighting uses the optional keys `nk-hl-*`: Kern (Light) and Kern (Dark) give the Obsidian colours on a dark block, the Folio palettes their own; with a palette that lacks them, the highlight plugin keeps its colours.
 
 ! Its own look
 
@@ -20,7 +20,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Rules |`$:/themes/nikorion/kern/styles/hr`: `<hr>` with the goat logo between two lines, in the colour of the text |
 |Body text |Noto Sans font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
-|Visual effects |six effects, off by default, in //Control Panel → Settings → Kern//; their colours come with the nikorion palettes |
+|Visual effects |six effects, in //Control Panel → Settings → Kern//; glazed paper and sparkles are on by default; their colours come with the nikorion palettes |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
 |Code highlighting |`$:/themes/nikorion/kern/styles/highlight-obsidian`: bold tokens of the Obsidian style for highlight.js |
 |Vanilla settings |text font, sticky titles |
