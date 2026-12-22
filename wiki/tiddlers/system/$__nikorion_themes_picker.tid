@@ -1,25 +1,34 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261208163000000
+modified: 20261222144218000
 modifier: nikorion
 title: $:/nikorion/themes/picker
 type: text/vnd.tiddlywiki
 
 \whitespace trim
 <!-- Radio buttons: one choice among several, with the current one shown as selected.
-Choosing a theme deletes $:/palette, so the theme opens on its default palette. -->
+Choosing a theme deletes $:/palette, so the theme opens on its default palette.
+Themes: one per row. Palettes: one row per family, one column per variant (light, dark, auto). -->
 <$let _current=<<nk-themes.current>>>
 <fieldset class="nk-themes-picker">
 <legend><<dev-lingo "Themes/Theme">></legend>
 <$list filter="[function[nk-themes.list]]" variable="theme">
+<div class="nk-themes-picker-row">
 <$radio tiddler="$:/theme" value=<<theme>> default=<<_current>> actions="""<$action-deletetiddler $tiddler="$:/palette"/>"""><$text text={{{ [<theme>get[name]else<theme>] }}}/></$radio>
+</div>
 </$list>
 </fieldset>
 <fieldset class="nk-themes-picker">
 <legend><<dev-lingo "Themes/Palette">></legend>
 <%if [function[nk-themes.palettes],<_current>count[]compare:number:gt[0]] %>
-<$list filter="[function[nk-themes.palettes],<_current>] [function[nk-themes.compare-palettes]]" variable="palette">
-<$radio tiddler="$:/palette" value=<<palette>>><<nk-themes-scheme-icon palette=<<palette>> >><$text text={{{ [function[nk-themes.palette-name],<palette>] }}}/></$radio>
+<$list filter="[function[nk-themes.families],<_current>]" variable="family">
+<div class="nk-themes-picker-row">
+<$list filter="light dark auto" variable="column">
+<$list filter="[function[nk-themes.palettes],<_current>] :filter[function[nk-themes.palette-family],<currentTiddler>match<family>] :filter[function[nk-themes.palette-column],<currentTiddler>match<column>]" variable="palette">
+<$radio tiddler="$:/palette" value=<<palette>> class={{{ [[nk-themes-picker-]addsuffix<column>] }}}><<nk-themes-scheme-icon palette=<<palette>> >><$text text={{{ [function[nk-themes.palette-name],<palette>] }}}/></$radio>
+</$list>
+</$list>
+</div>
 </$list>
 <%else%>
 <<dev-lingo "Themes/NoPalette">>

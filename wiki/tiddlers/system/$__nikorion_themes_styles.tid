@@ -1,19 +1,34 @@
 created: 20261208180000000
 creator: nikorion
-modified: 20261208161500000
+modified: 20261222143058000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/nikorion/themes/styles
 type: text/css
 
-/* Dev wiki only: the theme and palette picker, one group of radio buttons per line */
+/* Dev wiki only: the theme and palette picker, in columns shared by the themes and the palettes;
+one row per palette family, its light, dark and auto variants each in their own column */
 .nk-themes-picker {
 	border: 0;
 	margin: 0 0 0.75em;
 	padding: 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25em 1.5em;
+}
+.nk-themes-picker-row {
+	display: grid;
+	grid-template-columns: repeat(3, 10.5em);
+	gap: 0.25em 1em;
+}
+.nk-themes-picker-row + .nk-themes-picker-row {
+	margin-block-start: 0.25em;
+}
+.nk-themes-picker-light {
+	grid-column: 1;
+}
+.nk-themes-picker-dark {
+	grid-column: 2;
+}
+.nk-themes-picker-auto {
+	grid-column: 3;
 }
 .nk-themes-picker legend {
 	padding: 0;
@@ -25,6 +40,15 @@ type: text/css
 	align-items: center;
 	gap: 0.35em;
 	cursor: pointer;
+}
+/* Narrow screen: one choice per line, families kept together */
+@media (max-width: 40em) {
+	.nk-themes-picker-row {
+		grid-template-columns: 1fr;
+	}
+	.nk-themes-picker-row > .tc-radio {
+		grid-column: 1;
+	}
 }
 
 /* Dev wiki only: the sun and moon before the palette names of the picker */

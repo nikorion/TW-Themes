@@ -1,6 +1,6 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261208163000000
+modified: 20261222144218000
 modifier: nikorion
 tags: $:/tags/Global
 title: $:/nikorion/themes/procedures
@@ -23,7 +23,8 @@ deletes $:/palette instead of setting it: the $:/palette shadow of the new theme
 for Folio, Kern Auto for Kern) then applies, else the core one (Vanilla).
 -->
 
-\function nk-themes.list() [all[shadows+tiddlers]plugin-type[theme]prefix[$:/themes/nikorion/]sort[name]] [[$:/themes/tiddlywiki/vanilla]]
+<!-- The themes, in the same order as the palettes: Vanilla, then the nikorion themes -->
+\function nk-themes.list() [[$:/themes/tiddlywiki/vanilla]] [all[shadows+tiddlers]plugin-type[theme]prefix[$:/themes/nikorion/]sort[name]]
 
 \function nk-themes.current() [{$:/theme}!is[blank]] ~[[$:/themes/tiddlywiki/vanilla]]
 
@@ -36,8 +37,9 @@ TiddlyWiki (the Folio palettes are Flexoki reworked for contrast). -->
 <!-- Splits a palette name at each capital: FlexokiLight → Flexoki Light -->
 \define nk-themes.camel-split() (?=[A-Z])
 
-<!-- The palettes offered with a theme: Vanilla, then the nikorion palettes (any theme works with any palette) -->
-\function nk-themes.palettes(theme) [[$:/palettes/Vanilla]] [function[nk-themes.own-palettes]]
+<!-- The palettes offered with a theme: Vanilla, the core palettes to compare with, then the nikorion
+palettes (any theme works with any palette) -->
+\function nk-themes.palettes(theme) [[$:/palettes/Vanilla]] [function[nk-themes.compare-palettes]] [function[nk-themes.own-palettes]]
 
 <!-- The default palette of a theme: Vanilla for Vanilla, else the $:/palette shadow the theme ships -->
 \function nk-themes.inventory(theme) [<theme>match[$:/themes/tiddlywiki/vanilla]then[$:/palettes/Vanilla]] :else[<theme>get[text]jsonget[tiddlers],[$:/palette],[text]]
@@ -45,6 +47,18 @@ TiddlyWiki (the Folio palettes are Flexoki reworked for contrast). -->
 <!-- Name shown for a palette: its name field, split at each capital when it has no space (FlexokiLight →
 Flexoki Light; Folio (Auto) kept as it is), else its title -->
 \function nk-themes.palette-name(palette) [<palette>get[name]regexp[\s]] :else[<palette>get[name]splitregexp<nk-themes.camel-split>join[ ]] :else[<palette>]
+
+<!-- What a variant adds at the end of a palette name: "(Light)", "Dark"… -->
+\define nk-themes.variant-suffix() \s*\(?\b(?:light|dark|auto)\)?$
+
+<!-- The family of a palette: its name without the variant (Folio (Light) → Folio, Flexoki Dark → Flexoki) -->
+\function nk-themes.palette-family(palette) [function[nk-themes.palette-name],<palette>search-replace:i:regexp<nk-themes.variant-suffix>,[]]
+
+<!-- The families of the palettes offered with a theme, each once, in the same order -->
+\function nk-themes.families(theme) [function[nk-themes.palettes],<theme>] :map[function[nk-themes.palette-family],<currentTiddler>] +[unique[]]
+
+<!-- Column of a palette in the picker, by its color-scheme: light, dark, else auto ("light dark") -->
+\function nk-themes.palette-column(palette) [<palette>get[color-scheme]match[light]] :else[<palette>get[color-scheme]match[dark]] :else[[auto]]
 
 <!-- Sun or moon before the name of a palette, by its color-scheme (none for an Auto palette, "light dark") -->
 \procedure nk-themes-scheme-icon(palette)
