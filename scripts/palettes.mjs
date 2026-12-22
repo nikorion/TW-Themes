@@ -24,6 +24,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
+import { toHex } from "./effects.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -142,7 +143,12 @@ const FAMILIES = {
 			...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
 				.map((k) => [k, "selection-background", 7, 75]),
 			["foreground", "nk-editor-selection-bg", 7, 60],
-			["nk-editor-selection-tx", "nk-editor-selection-bg", 7, [60, 75]], ["nk-editor-selection-tx", "nk-editor-match-bg", 7, 75],
+			// Code selected there: 60% of the colour of the token, the rest of nk-editor-selection-tx
+			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [
+				...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
+					.map((k) => [`nk-hl-${k}~nk-editor-selection-tx`, b, 7, 75]),
+				["nk-tx-edit~nk-editor-selection-tx", b, 7, 75], ["nk-hl-comment~nk-editor-selection-tx", b, 7, 60],
+			]),
 			// Links on highlighted text (styles/links.tid)
 			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, 75]),
 			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge
@@ -306,7 +312,9 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			? pairs.map(([t, b, r, lc]) => [t, b, (autoInfo.ratios || {})[`${t}|${b}`] ?? r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
 			: pairs;
 		for (const [t, b, minRatio, minLc] of themePairs) {
-			const own = resolve(pal, t), tv = ["currentColor", "initial"].includes(own) ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
+			// "a~b": 60% of a, 40% of b
+			const [own, other] = t.split("~").map((k) => resolve(pal, k));
+			const tv = other ? toHex(over({ ...parse(own), a: 0.6 }, parse(other))) : own === "currentColor" ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
 			// An optional key the palette does not have (nk-hl-background of Flexoki-APCA): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check

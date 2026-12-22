@@ -50,7 +50,8 @@ nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-l92h: #CCEAFC
-nk-flexoki-blue-l91: #D9E4E4
+nk-flexoki-blue-l88: #B2DFFF
+nk-flexoki-blue-l92: #D5E8F1
 nk-flexoki-blue-l42: #084C92
 nk-flexoki-blue-l41h: #02488E
 nk-flexoki-blue-l42c: #084C92
@@ -90,8 +91,8 @@ nk-tag-tx: <<colour nk-flexoki-base-900>>
 nk-insert-bg: <<colour nk-flexoki-green-100>>
 nk-delete-bg: <<colour nk-flexoki-red-100>>
 nk-selection-bg: <<colour nk-flexoki-cyan-l94>>
-nk-editor-selection-bg: <<colour nk-flexoki-blue-150>>
-nk-editor-match-bg: <<colour nk-flexoki-blue-l91>>
+nk-editor-selection-bg: <<colour nk-flexoki-blue-l88>>
+nk-editor-match-bg: <<colour nk-flexoki-blue-l92>>
 nk-footnote-bg: <<colour nk-flexoki-blue-50>>
 nk-on-accent: <<colour nk-flexoki-base-paper>>
 nk-backdrop: <<colour nk-flexoki-base-black>>
@@ -144,7 +145,7 @@ nk-holo-6: #DF9E4A
 nk-holo-7: #A1BC53
 nk-holo-8: #5FCD81
 nk-editor-bold: 700
-nk-editor-selection-tx: initial
+nk-editor-selection-tx: <<colour nk-flexoki-base-black>>
 nk-sparkle-size: 400px
 nk-sparkle-extra: 0px
 nk-chrome-mid: #38485A

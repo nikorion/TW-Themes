@@ -166,10 +166,13 @@ const TONED = {
 	// or looks like the highlight (hues 234 and 262). Refused the same day: the blue 700 under light text
 	// (too strong, it changed the colour of the text), a mid blue (links at 4.6:1)
 	"selection-bg": { light: () => ["cyan", inGamut(0.944, 0.0935, rad(195))], dark: () => ground("cyan", 0.1, rad(195)) },
-	// Other occurrences of the word selected in the editor: the selection at 35% over the editor, 50% in
+	// Selection in the editor, light mode: OKLCH 0.882 0.065 240, the blue that stands out most from the
+	// editor where the darkened code reaches Lc 75; on the blue 150 even black hardly does (2026-12-22)
+	"editor-selection-bg": { light: () => ["blue", inGamut(0.882, 0.065, rad(240))] },
+	// Other occurrences of the word selected in the editor: the selection at 45% over the editor, 50% in
 	// dark mode, where 35% and 45% were too faint and 55% too visible (requests of the user, 2026-12-22)
 	"editor-match-bg": {
-		light: tint("blue", "editor-selection-bg", 0.35, "inset"),
+		light: tint("blue", "editor-selection-bg", 0.45, "inset"),
 		dark: tint("blue", "editor-selection-bg", 0.5, "inset"),
 	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
@@ -235,7 +238,7 @@ const ROLES = [
 	["delete-bg", "red", "100", "900"],
 	// Text selected with the mouse, apart from highlighted text (request of the user, 2026-12-22: the blue
 	// 150 and 800 looked too much like it): turquoise (TONED), under text and links that keep their colours
-	// The CodeMirror editor keeps those two: it draws the selection behind the colours of the code
+	// The CodeMirror editor has a blue of its own: it draws the selection behind the colours of the code
 	["selection-bg", "cyan", "100", "900"],
 	// (in dark mode the grey 800 and the purple 800 were tried and refused, 2026-12-22)
 	["editor-selection-bg", "blue", "150", "800"],
@@ -317,8 +320,9 @@ const ROLES = [
 // Text selected in the CodeMirror editor: in dark mode the colours of the code are mixed with the paper,
 // 60 / 40 (styles/codemirror.tid): pastels, on which the blue behind is seen better, all at 7:1 and Lc 75
 // on it, comments Lc 71 (requests of the user, 2026-12-22; a plain light text lost the syntax). In light
-// mode the code keeps its colours ("initial": the variable is then as if undefined)
-const EDITOR_SELECTION_TX = { light: "initial", dark: "<<colour nk-flexoki-base-paper>>" };
+// mode they are mixed with the black ink in the same way, all at 7:1 and Lc 75 (request of the user, the
+// same day: as they were, 4.9:1 on the blue 150). Checked in scripts/palettes.mjs
+const EDITOR_SELECTION_TX = { light: "base-black", dark: "base-paper" };
 const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
 	"background": "bg", "blockquote-bar": "quote-bar",
@@ -458,7 +462,7 @@ function build(mode) {
 		return m ? `${m[1]}-${dark ? m[3] : m[2]}` : null;
 	};
 	for (const v of Object.values(KEYS)) if (direct(v)) used.add(direct(v));
-	used.add("base-paper"); // nk-editor-selection-tx
+	used.add(EDITOR_SELECTION_TX[mode]);
 	if (dark) for (const h of HOLO) used.add(`${h}-${HOLO_STEP.dark}`);
 	const holo = (h) => {
 		if (dark) return `<<colour nk-flexoki-${h}-${HOLO_STEP.dark}>>`;
@@ -520,7 +524,7 @@ function build(mode) {
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,
-		`nk-editor-selection-tx: ${EDITOR_SELECTION_TX[mode]}`,
+		`nk-editor-selection-tx: <<colour nk-flexoki-${EDITOR_SELECTION_TX[mode]}>>`,
 		...effects.sparkles,
 		...effects.chrome,
 		...stateLines,
