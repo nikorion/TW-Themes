@@ -44,12 +44,12 @@ nk-flexoki-green-900: #252D09
 nk-flexoki-green-l83c: #BDD750
 nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-l74: #53BFB4
+nk-flexoki-cyan-l24: #002424
 nk-flexoki-cyan-l84x: #76E0D5
 nk-flexoki-cyan-l83c: #73DDD2
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-400: #4385BE
-nk-flexoki-blue-700: #1A4F8C
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l24: #02213A
@@ -92,7 +92,7 @@ nk-tag-bg: <<colour nk-flexoki-cyan-l74>>
 nk-tag-tx: <<colour nk-flexoki-base-black>>
 nk-insert-bg: <<colour nk-flexoki-green-900>>
 nk-delete-bg: <<colour nk-flexoki-red-900>>
-nk-selection-bg: <<colour nk-flexoki-blue-700>>
+nk-selection-bg: <<colour nk-flexoki-cyan-l24>>
 nk-editor-selection-bg: <<colour nk-flexoki-blue-800>>
 nk-editor-match-bg: <<colour nk-flexoki-blue-l26>>
 nk-footnote-bg: <<colour nk-flexoki-blue-950>>
@@ -147,6 +147,7 @@ nk-holo-6: <<colour nk-flexoki-blue-300>>
 nk-holo-7: <<colour nk-flexoki-purple-300>>
 nk-holo-8: <<colour nk-flexoki-magenta-300>>
 nk-editor-bold: 500
+nk-editor-selection-tx: <<colour nk-flexoki-base-paper>>
 nk-sparkle-size: 240px
 nk-sparkle-extra: 240px
 nk-chrome-mid: #A5B8CC
@@ -266,7 +267,7 @@ pre-background: <<colour nk-inset>>
 pre-border: <<colour nk-ui>>
 primary: <<colour nk-link>>
 selection-background: <<colour nk-selection-bg>>
-selection-foreground: <<colour nk-flexoki-base-paper>>
+selection-foreground: currentColor
 select-tag-background: <<colour background>>
 select-tag-foreground: <<colour foreground>>
 sidebar-button-foreground: <<colour foreground>>

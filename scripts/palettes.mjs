@@ -137,11 +137,12 @@ const FAMILIES = {
 			["dropdown-border", "dropdown-background", 3, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
 			// Text selected with the mouse (Vanilla), and in the editor (styles/codemirror.tid)
-			// In light mode the selected text and links keep their colours (currentColor)
-			["selection-foreground", "selection-background", 7, [60, 75]],
+			// The selected text and links keep their colours (currentColor), at the levels they have on the tiddler
+			["selection-foreground", "selection-background", 7, 85],
 			...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
-				.map((k) => [k, "selection-background", [4.5, 0], 0]),
+				.map((k) => [k, "selection-background", 7, 75]),
 			["foreground", "nk-editor-selection-bg", 7, 60],
+			["nk-editor-selection-tx", "nk-editor-selection-bg", 7, [60, 75]], ["nk-editor-selection-tx", "nk-editor-match-bg", 7, 75],
 			// Links on highlighted text (styles/links.tid)
 			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, 75]),
 			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge

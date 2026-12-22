@@ -125,19 +125,23 @@ html .cm-editor .cm-activeLine::after {
    the matching brackets in the current colour, with !important: the cursor takes the colour of
    the text from the editor, the outlines that of the token they surround.
    A palette whose selection is a solid colour under light text gives the editor a softer one
-   (nk-editor-selection-bg): the selection is drawn behind the text, which keeps its colours. */
-<%if [{$:/palette}indexes[]match[nk-editor-selection-bg]] %>
+   (nk-editor-selection-bg), and the colour of the text on it, the same for all the tokens or their own
+   (nk-editor-selection-tx; !important: the fork has color: inherit !important). */
+<%if [{$:/palette}indexes[]match[nk-editor-selection-tx]] %>
 html .cm-editor .cm-content::selection,
 html .cm-editor .cm-content ::selection {
-	color: var(--tpc-foreground);
+	color: var(--tpc-nk-editor-selection-tx) !important;
 }
 <%endif%>
 html .cm-editor .cm-selectionBackground,
 html .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
 	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background));
 }
-/* The other occurrences of the selected word: a hint, well under the selection itself. */
+/* The other occurrences of the selected word: a hint, well under the selection itself. The mark is
+   around the tokens: its fill colour reaches them, where its colour would not; currentColor leaves
+   each token its own. */
 html .cm-editor .cm-selectionMatch {
+	-webkit-text-fill-color: var(--tpc-nk-editor-selection-tx, currentColor);
 	background-color: var(--tpc-nk-editor-match-bg, color-mix(in srgb, var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) 35%, transparent));
 }
 html .cm-editor .cm-snippetField {

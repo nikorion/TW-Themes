@@ -160,10 +160,12 @@ const TONED = {
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
 	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
 	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
-	// Text selected with the mouse, light mode: OKLCH 0.82 0.08 255, light enough for the links to keep
-	// 4.5:1 on it, turned from the hue of the highlight (234) and further from the paper. Refused by the
-	// user, 2026-12-22: the blue 700 under light text, too strong
-	"selection-bg": { light: () => ["blue", inGamut(0.82, 0.08, rad(255))] },
+	// Text selected with the mouse: turquoise in both modes (choice of the user, 2026-12-22), OKLCH hue
+	// 195, as vivid as the gamut allows where text and links keep their own colours at the levels they have
+	// on the tiddler (7:1, Lc 75). The links are near their limit there: a blue that passes is too faint
+	// or looks like the highlight (hues 234 and 262). Refused the same day: the blue 700 under light text
+	// (too strong, it changed the colour of the text), a mid blue (links at 4.6:1)
+	"selection-bg": { light: () => ["cyan", inGamut(0.944, 0.0935, rad(195))], dark: () => ground("cyan", 0.1, rad(195)) },
 	// Other occurrences of the word selected in the editor: the selection at 35% over the editor, 50% in
 	// dark mode, where 35% and 45% were too faint and 55% too visible (requests of the user, 2026-12-22)
 	"editor-match-bg": {
@@ -232,10 +234,9 @@ const ROLES = [
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
 	// Text selected with the mouse, apart from highlighted text (request of the user, 2026-12-22: the blue
-	// 150 and 800 looked too much like it). Dark mode: a solid blue under light text. Light mode: a
-	// softer blue (TONED), under text and links that keep their colours (SELECTION_TX)
+	// 150 and 800 looked too much like it): turquoise (TONED), under text and links that keep their colours
 	// The CodeMirror editor keeps those two: it draws the selection behind the colours of the code
-	["selection-bg", "blue", "700", "700"],
+	["selection-bg", "cyan", "100", "900"],
 	// (in dark mode the grey 800 and the purple 800 were tried and refused, 2026-12-22)
 	["editor-selection-bg", "blue", "150", "800"],
 	["editor-match-bg", "blue", "50", "900"], // the other occurrences of the selected word (TONED)
@@ -313,8 +314,9 @@ const ROLES = [
 // "role" → <<colour nk-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
 // anything else is written as it is ("", inherit, transparent).
 
-// Text selected with the mouse: in light mode it keeps its colour, whatever it is (text, link, code)
-const SELECTION_TX = { light: "currentColor", dark: "base-Lpaper-Dpaper" };
+// Text selected in the CodeMirror editor: in dark mode the code turns to a light text, so that the blue
+// behind it is seen better (request of the user, 2026-12-22); in light mode it keeps its colours
+const EDITOR_SELECTION_TX = { light: "currentColor", dark: "<<colour nk-flexoki-base-paper>>" };
 const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
 	"background": "bg", "blockquote-bar": "quote-bar",
@@ -338,7 +340,7 @@ const KEYS = {
 	"muted-foreground": "tx-2", "network-activity-foreground": "success",
 	"notification-background": "notice-bg", "notification-border": "yellow-L600-D400",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
-	"selection-background": "selection-bg", "selection-foreground": SELECTION_TX, "select-tag-background": "=background", "select-tag-foreground": "=foreground",
+	"selection-background": "selection-bg", "selection-foreground": "currentColor", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
 	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3-page",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
@@ -453,7 +455,8 @@ function build(mode) {
 		const m = /^(\w+)-L(\w+)-D(\w+)$/.exec(v);
 		return m ? `${m[1]}-${dark ? m[3] : m[2]}` : null;
 	};
-	for (const v of Object.values(KEYS).map((v) => v[mode] ?? v)) if (direct(v)) used.add(direct(v));
+	for (const v of Object.values(KEYS)) if (direct(v)) used.add(direct(v));
+	used.add("base-paper"); // nk-editor-selection-tx
 	if (dark) for (const h of HOLO) used.add(`${h}-${HOLO_STEP.dark}`);
 	const holo = (h) => {
 		if (dark) return `<<colour nk-flexoki-${h}-${HOLO_STEP.dark}>>`;
@@ -515,6 +518,7 @@ function build(mode) {
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,
+		`nk-editor-selection-tx: ${EDITOR_SELECTION_TX[mode]}`,
 		...effects.sparkles,
 		...effects.chrome,
 		...stateLines,
@@ -522,7 +526,7 @@ function build(mode) {
 		...effects.frame,
 		...effects.siteTitle,
 		"",
-		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v[mode] ?? v)}`),
+		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
 	].join("\n");
 }
 
