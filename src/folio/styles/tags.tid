@@ -11,25 +11,36 @@ type: text/vnd.tiddlywiki
 /* Colours of the tags (request of the user, 2026-12-22: a colour chosen by the user was drawn as it is, too
    vivid beside the matt tones of the palette). The "color" field of a tag is not changed: tags/colour-filter,
    an entry of the colour cascade of the core, turns it into a tone of the palette. A colour of the list of
-   the tag manager becomes its tone, nk-tag-<name>; any other keeps its hue, takes the lightness nk-tag-l and
+   the tag manager becomes its tone, nk-tag-pink and so on; any other keeps its hue, takes the lightness nk-tag-l and
    loses the chroma above nk-tag-c (relative colour of CSS; a browser that does not know it shows the
-   default tag). A palette without these keys changes nothing: colours as they are.
-   The core gives the same colour to the icon beside the title of a tiddler, which stands on the paper and
-   not under a text: there, the tone takes the lightness nk-tag-icon-l, 3:1 on the tiddler. */
-<%if [{$:/palette}getindex[nk-tag-l]!is[blank]] %>
+   default tag). */
+<%if yes -[{$:/palette}getindex[nk-tag-l]!is[blank]then[yes]] %>
+/* A palette without these keys (TiddlyWiki, other authors; request of the user, 2026-12-22) borrows the tones
+   of Folio, light or dark after what is seen, the background of its tiddlers, as in the palette chooser. The
+   ink comes with them: the core picks the text of a tag for its own default tag, not for these tones. */
+<$wikify name="_paper" text="<<colour tiddler-background>>" mode="inline">
+<$wikify name="_under" text="<<colour background>>" mode="inline">
+<$wikify name="_ink" text="<$macrocall $name='contrastcolour' target=<<_paper>> fallbackTarget=<<_under>> colourA='black' colourB='white'/>" mode="inline">
+<$let _from={{{ [<_ink>match[white]then[$:/palettes/nikorion/folio-dark]else[$:/palettes/nikorion/folio-light]] }}}>
+html:root {
+<$list filter="[<_from>indexes[]prefix[nk-tag-]] -nk-tag-bg -nk-tag-tx" variable="key">
+	--tpc-<<key>>: <$transclude $tiddler=<<_from>> $index=<<key>>/>;
+</$list>
+}
+</$let>
+</$wikify>
+</$wikify>
+</$wikify>
+html .tc-tag-label[style*="--nk-tag-"] {
+	color: var(--tpc-nk-tag-ink) !important; /* over the inline style of the core */
+}
+<%endif%>
 html:root {
 	--nk-tag-l: var(--tpc-nk-tag-l);
 <$list filter="[[$:/plugins/nikorion/palettes/tag-colours]indexes[]] :map[[$:/plugins/nikorion/palettes/tag-colours]getindex<currentTiddler>]" variable="name">
 	--nk-tag-<<name>>: var(--tpc-nk-tag-<<name>>);
 </$list>
 }
-html .tc-titlebar .tc-tiddler-title-icon {
-	--nk-tag-l: var(--tpc-nk-tag-icon-l);
-<$list filter="[[$:/plugins/nikorion/palettes/tag-colours]indexes[]] :map[[$:/plugins/nikorion/palettes/tag-colours]getindex<currentTiddler>]" variable="name">
-	--nk-tag-<<name>>: oklch(from var(--tpc-nk-tag-<<name>>) var(--tpc-nk-tag-icon-l) c h);
-</$list>
-}
-<%endif%>
 
 /* The icon of a tag, in the colour of its text: the colour that the core works out for it is not a
    valid one with a palette whose values refer to others (cream on a pale tag in dark mode) */

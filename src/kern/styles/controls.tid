@@ -233,12 +233,15 @@ html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddl
 	min-width: 0;
 }
 /* What precedes the title of a tiddler (icon, "$:/" prefix) takes the colour of the title (request
-   of the user, 2026-12-22); a "color" field of the tiddler still colours its icon (inline style). */
+   of the user, 2026-12-22), over the "color" field of the tiddler too, which the core gives to the icon by an
+   inline style, hence !important. The title keeps its colour when it is a link
+   ($:/config/Tiddlers/TitleLinks), instead of the one of the links in a text (same request). */
+html .tc-titlebar > a.tc-tiddlylink,
 html .tc-titlebar .tc-system-title-prefix {
 	color: inherit;
 }
 html .tc-titlebar .tc-tiddler-title-icon {
-	fill: currentColor;
+	fill: currentColor !important;
 }
 
 /* Title of the draft in edit mode, in the text of Vanilla (request of the user, 2026-12-19): the

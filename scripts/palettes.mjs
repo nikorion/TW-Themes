@@ -340,9 +340,8 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 		}
 
 		// Colours of the tags (scripts/tag-colours.mjs): each tone, then any other colour once softened,
-		// under the text of the tags; the two closest tones, the default tag included; and the softened
-		// colour of an icon beside a tiddler title, 3:1 (WCAG 1.4.11)
-		const get = (k) => parse(resolve(pal, k)), tagText = get("tag-foreground"), paper = get("background");
+		// under the text of the tags; then the two closest tones, the default tag included
+		const get = (k) => parse(resolve(pal, k)), tagText = get("tag-foreground");
 		const tag = (label, value, min, unit = "") => {
 			if (!(value >= min)) failures++;
 			console.log(`  ${value >= min ? "✅" : "❌"} ${label}: ${value.toFixed(value < 20 ? 2 : 1)}${unit} (>= ${min})`);
@@ -353,6 +352,12 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			console.log(`  ❌ tag colours: missing ${list.filter(([, c]) => !c).map(([n]) => n).join(", ")}`);
 			continue;
 		}
+		// The ink lent with the tones to the other palettes is the one measured here (Folio)
+		const lent = resolve(pal, "nk-tag-ink");
+		if (lent && lent !== resolve(pal, "tag-foreground")) {
+			failures++;
+			console.log(`  ❌ nk-tag-ink (${lent}) is not the text of the tags (${resolve(pal, "tag-foreground")})`);
+		}
 		const others = softened(num("nk-tag-l"), num("nk-tag-c")).map(parse);
 		for (const [label, set] of [["16 tag colours", list.map(([, c]) => c)], ["other tag colours, softened", others]]) {
 			tag(`${label}, lowest contrast of the text`, Math.min(...set.map((c) => ratio(tagText, c))), 7, ":1");
@@ -361,7 +366,6 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 		const all = [["default", get("tag-background")], ...list];
 		const [closest] = all.flatMap(([n, a], i) => all.slice(0, i).map(([m, b]) => ({ pair: `${m} / ${n}`, d: gap(a, b) }))).sort((x, y) => x.d - y.d);
 		tag(`tag colours, smallest gap (${closest.pair}, CIEDE2000)`, closest.d, MIN_GAP);
-		tag("coloured icon of a title, lowest contrast", Math.min(...softened(num("nk-tag-icon-l"), num("nk-tag-c")).map((c) => ratio(parse(c), paper))), 3, ":1");
 	}
 
 	// Auto palette: one entry per key of Vanilla and of every variant

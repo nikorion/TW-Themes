@@ -58,7 +58,7 @@ palette and theme will draw it (macro tag-pill-body of the core): 16 tones that 
 enough apart (nk-tag-*, scripts/tag-colours.mjs), and the default one, which removes the field. The name
 of the tone stands beside it, so that colour is not the only cue. What is stored is the plain colour of
 $:/plugins/nikorion/palettes/tag-colours: another theme shows it as it is.
-A palette without nk-tag-* keys shows those plain colours. A colour already there but not in the list is
+A palette without nk-tag-* keys borrows the tones of Folio (styles/tags). A colour already there but not in the list is
 named as such, and stays until another one is picked.
 Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
 \procedure nk-tag-lingo(key)
@@ -78,7 +78,7 @@ Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
 \whitespace trim
 <$let _own={{{ [<currentTiddler>get[color]trim[]lowercase[]] }}}
       _on={{{ [<_own>match<stored>then[true]else[false]] }}}
-      _colour={{{ [{$:/palette}getindex[nk-tag-l]!is[blank]then<name>!is[blank]addprefix[var(--nk-tag-]addsuffix[)]] :else[<stored>] }}}>
+      _colour={{{ [<name>!is[blank]addprefix[var(--nk-tag-]addsuffix[)]] }}}>
 <$button class="tc-btn-invisible nk-tag-choice" aria-pressed=<<_on>>>
 <%if [<stored>!is[blank]] %>
 <$action-setfield $tiddler=<<currentTiddler>> color=<<stored>>/>

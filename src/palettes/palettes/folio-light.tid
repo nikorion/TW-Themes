@@ -225,7 +225,7 @@ nk-tag-grey: #B9B6AF
 nk-tag-light-grey: #E2DFDC
 nk-tag-l: 0.85
 nk-tag-c: 0.07
-nk-tag-icon-l: 0.58
+nk-tag-ink: #282726
 
 alert-background: <<colour nk-alert-bg>>
 alert-border: <<colour nk-flexoki-red-600>>

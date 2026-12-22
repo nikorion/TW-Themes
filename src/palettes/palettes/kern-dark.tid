@@ -189,7 +189,6 @@ nk-tag-grey: #2D2B27
 nk-tag-light-grey: #4A4642
 nk-tag-l: 0.38
 nk-tag-c: 0.08
-nk-tag-icon-l: 0.72
 nk-gloss: rgba(255, 255, 255, 0.025)
 nk-gloss-55: rgba(255, 255, 255, 0.0138)
 nk-gloss-85: rgba(255, 255, 255, 0.0213)

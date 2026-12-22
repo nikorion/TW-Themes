@@ -366,7 +366,7 @@ nk-tag-grey: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key
 nk-tag-light-grey: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-light-grey"/>
 nk-tag-l: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-l"/>
 nk-tag-c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-c"/>
-nk-tag-icon-l: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-icon-l"/>
+nk-tag-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-ink"/>
 nk-flexoki-button-l33: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-button-l33"/>
 nk-flexoki-base-400: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-400"/>
 nk-flexoki-base-850: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-850"/>

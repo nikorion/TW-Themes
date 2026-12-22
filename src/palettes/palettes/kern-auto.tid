@@ -188,7 +188,6 @@ nk-tag-grey: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key=
 nk-tag-light-grey: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tag-light-grey"/>
 nk-tag-l: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tag-l"/>
 nk-tag-c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tag-c"/>
-nk-tag-icon-l: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tag-icon-l"/>
 nk-gloss: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-gloss"/>
 nk-gloss-55: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-gloss-55"/>
 nk-gloss-85: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-gloss-85"/>

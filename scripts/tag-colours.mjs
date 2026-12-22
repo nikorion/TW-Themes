@@ -11,6 +11,8 @@
 // the look matt. Gap: CIEDE2000, normal vision. Choice of the user, the same day: no constraint for colour
 // blindness, which made the tones uneven and less beautiful (with it, 8 colours only); the name beside each
 // tone in the list is the second cue. 16 rather than 8, at the request of the user.
+// A palette without these keys (TiddlyWiki, other authors) borrows those of Folio, light or dark after its
+// own background, with their ink nk-tag-ink (styles/tags of the themes; request of the user, 2026-12-22).
 // Checked by scripts/palettes.mjs: text 7:1 and Lc 60 on every tone, gap of MIN_GAP at least.
 
 import { inGamut, rad } from "./effects.mjs";
@@ -25,12 +27,12 @@ export const FOLIO_TAGS = {
 	light: {
 		...tones(["#F39DB2", "#FFAA99", "#EBA773", "#C7B664", "#85C48E", "#8EB7F9", "#CDA7EE", "#B9B6AF"],
 			["#FFCAE2", "#FFDCD8", "#EBCAAE", "#F9E7AF", "#D3EDB7", "#C8E8FF", "#DFDCFF", "#E2DFDC"]),
-		"nk-tag-l": "0.85", "nk-tag-c": "0.07", "nk-tag-icon-l": "0.58",
+		"nk-tag-l": "0.85", "nk-tag-c": "0.07", "nk-tag-ink": "#282726",
 	},
 	dark: {
 		...tones(["#F690AA", "#F99481", "#EC9C5B", "#CDAB45", "#92BB62", "#5AB7F5", "#CA9CEF", "#B1AFAA"],
 			["#FFC6E0", "#FFDAD3", "#FECDA2", "#F4E6A0", "#C1F4C7", "#C0E5FF", "#DEDBFF", "#E6E4DF"]),
-		"nk-tag-l": "0.775", "nk-tag-c": "0.11", "nk-tag-icon-l": "0.775",
+		"nk-tag-l": "0.775", "nk-tag-c": "0.11", "nk-tag-ink": "#100F0F",
 	},
 };
 
