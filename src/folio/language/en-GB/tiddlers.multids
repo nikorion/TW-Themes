@@ -1,0 +1,5 @@
+title: $:/themes/nikorion/folio/language/en-GB/
+type: text/vnd.tiddlywiki
+
+Tiddlers/Heading: Tiddlers
+Tiddlers/Shadow: Shadow of the tiddlers on the page, with a thin light on their edges in dark mode (on by default)

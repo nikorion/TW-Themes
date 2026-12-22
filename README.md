@@ -88,7 +88,7 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 **Editor.** With a fork of the CodeMirror 6 plugin by oeyoews, which gives the syntax stable class names (`tok-*`), the editor takes the colours of the theme and the code highlighting of the reading view. The theme ships no setting of that plugin: the fork detects a Flexoki-APCA palette by itself and keeps its own colours otherwise.
 
-**Effects.** 6 visual effects are off by default and can be turned on one by one in the settings tab: chrome on the tiddler titles, iridescent titanium on headings and on the site title, a metal border around tiddlers, glossy paper and sparkles. They are pure CSS and never apply in forced-colour mode.
+**Effects.** 6 visual effects are off by default and can be turned on one by one in the settings tab: chrome on the tiddler titles, iridescent titanium on headings and on the site title, a metal border around tiddlers, glossy paper and sparkles. They are pure CSS and never apply in forced-colour mode. The shadow under the tiddlers, light in light mode, deep in dark mode with a thin light on the edges, is on by default and can be turned off in the same tab; the palette gives its colours (`nk-tiddler-shade`, `nk-tiddler-shade-deep`, `nk-tiddler-rim`, `nk-tiddler-rim-top`), `styles/tiddlers-paper.tid` its size and strength.
 
 ## Kern
 

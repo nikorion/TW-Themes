@@ -4,3 +4,4 @@ type: text/vnd.tiddlywiki
 * ''0.1.0'' (2026-12-08) -- Hello! The Flexoki-APCA Light and Flexoki-APCA Dark palettes, first made for Folio, become a theme of their own, with a Flexoki-APCA Auto palette that follows the system. Nothing else changes from Vanilla.
 * (2026-12-21) -- Renamed from Flexoki-APCA to Folio. Its palettes keep their names: Flexoki-APCA Light, Dark and Auto.
 * (2026-12-21) -- Its palettes move to the //nikorion Palettes// plugin (new titles `$:/palettes/nikorion/flexoki-apca-…`), so that they are there with any theme; Folio still opens on Flexoki-APCA Auto.
+* (2026-12-22) -- The shadow of the tiddlers on the page is lighter in light mode, deeper in dark mode with a thin light on the edges, and can be turned off in the settings of the theme.

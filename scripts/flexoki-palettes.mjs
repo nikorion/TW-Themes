@@ -616,6 +616,12 @@ function build(mode) {
 		`nk-button-shade: ${dark ? "#000000B3" : "#100F0F38"}`,
 		// softer in dark mode since 2026-12-21 (request of the user: full black was too strong)
 		`nk-tiddler-shade: ${dark ? "#00000099" : "#100F0F29"}`,
+		// Dark mode only (request of the user, 2026-12-22): a deeper shadow under the tiddlers, and a
+		// thin light on their edges, brighter at the top, since a shadow alone hardly shows on a page
+		// this dark (themes: styles/tiddlers-paper of Folio)
+		`nk-tiddler-shade-deep: ${dark ? "#000000D9" : "transparent"}`,
+		`nk-tiddler-rim: ${dark ? "#FFFCF014" : "transparent"}`,
+		`nk-tiddler-rim-top: ${dark ? "#FFFCF052" : "transparent"}`,
 		// inner relief of the text fields: a black shade cannot be seen on the black of a dark field
 		`nk-field-shade: ${dark ? "#000000" : "#100F0F29"}`,
 		`nk-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,

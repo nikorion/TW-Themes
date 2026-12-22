@@ -12,9 +12,20 @@ type: text/css
    removed on 2026-12-08). To make it transparent again, write it as
    color-mix(in srgb, var(--tpc-tiddler-background) <n>%, transparent): scripts/flexoki-palettes.mjs
    reads that percentage and checks the text on the background actually seen. */
-/* Tiddlers raised from the page (request of the user, 2026-12-20). */
+/* Tiddlers raised from the page (request of the user, 2026-12-20), by a lighter and tighter shadow
+   since 2026-12-22 (0 2px 6px and 0 8px 28px 2px at full strength before). The palette gives the
+   colour, shared with the notices; the size and the strength are set here. In dark mode, stronger on the contrary, with a thin light
+   on the edges, brighter at the top, as if lit from above (request of the user, the same day): the
+   keys nk-tiddler-shade-deep, nk-tiddler-rim and nk-tiddler-rim-top, transparent in the light
+   palette and absent from the others. Can be turned off in the
+   settings of the theme (styles/without-effects). */
 html body.tc-body .tc-tiddler-frame {
-	box-shadow: 0 2px 6px var(--tpc-nk-tiddler-shade, transparent), 0 8px 28px 2px var(--tpc-nk-tiddler-shade, transparent);
+	box-shadow: inset 0 1px 0 var(--tpc-nk-tiddler-rim-top, transparent),
+		inset 0 0 0 1px var(--tpc-nk-tiddler-rim, transparent),
+		0 1px 3px color-mix(in srgb, var(--tpc-nk-tiddler-shade, transparent) 60%, transparent),
+		0 3px 12px color-mix(in srgb, var(--tpc-nk-tiddler-shade, transparent) 50%, transparent),
+		0 3px 8px var(--tpc-nk-tiddler-shade-deep, transparent),
+		0 10px 30px 4px var(--tpc-nk-tiddler-shade-deep, transparent);
 }
 html body.tc-body .tc-tiddler-frame {
 	background-image: var(--nk-tiddler-gloss);

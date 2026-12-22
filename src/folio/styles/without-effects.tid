@@ -30,6 +30,12 @@ html:root body.tc-body .tc-tiddler-frame::before {
 	border-radius: calc(var(--nk-radius-tiddler) - 1px);
 }
 <%endif%>
+/* No shadow under the tiddlers (on by default, unlike the effects) */
+<%if [{$:/config/nikorion/folio/tiddler-shadow}match[no]] %>
+html:root body.tc-body .tc-tiddler-frame {
+	box-shadow: none;
+}
+<%endif%>
 /* No glazed paper: tiddlers, tabs and table headings all read this variable */
 <%if [{$:/config/nikorion/folio/effects/gloss}!match[yes]] %>
 html:root {

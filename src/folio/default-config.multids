@@ -1,8 +1,9 @@
-title: $:/config/nikorion/folio/effects/
+title: $:/config/nikorion/folio/
 
-chrome: no
-headings: no
-site-title: no
-frame: no
-gloss: no
-sparkles: no
+tiddler-shadow: yes
+effects/chrome: no
+effects/headings: no
+effects/site-title: no
+effects/frame: no
+effects/gloss: no
+effects/sparkles: no
