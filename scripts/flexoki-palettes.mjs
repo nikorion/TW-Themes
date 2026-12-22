@@ -142,14 +142,16 @@ const TONED = {
 	// 150 on the most vivid deep teal. Light mode unchanged.
 	"tag-bg": { dark: () => solid("cyan", 60) },
 	// Highlighted text (mark, @@). Light mode (request of the user, 2026-12-22: the hues of the dark
-	// mode): the blue 50 of Flexoki (on the
-	// blue 100 the links, at Lc 75, came out nearly black); a yellow before (#FFE5AF, OKLCH 0.93
+	// mode): a pale blue, OKLCH 0.92 0.04 234, as far
+	// from the paper as the yellow it replaces (OKLab 0.087 and 0.084). The blue 50 of Flexoki was too
+	// faint (0.059, request of the user), and on its blue 100 the links, at Lc 75, came out nearly black; a yellow before (#FFE5AF, OKLCH 0.93
 	// 0.075 85). Dark mode (choice of the user, 2026-12-22,
 	// board plan11/surlignage.html, variant 6): the deep blue of the notifications, so that the
 	// links keep their colours. Refused: a line of blue under the text (removed in both modes the same day),
 	// solid ochre (black ink and black links, tried a few hours the same day), the brown of the yellow
 	// 850, magenta.
 	"highlight-bg": {
+		light: () => ["blue", inGamut(0.92, 0.04, rad(234))],
 		dark: () => ground("blue"),
 	},
 	// Links on highlighted text: in dark mode, those of the text
