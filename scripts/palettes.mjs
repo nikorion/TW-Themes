@@ -150,7 +150,7 @@ const FAMILIES = {
 				["nk-tx-edit~nk-editor-selection-tx", b, 7, 75], ["nk-hl-comment~nk-editor-selection-tx", b, 7, 60],
 			]),
 			// Links on highlighted text (styles/links.tid)
-			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, [75, 65]]),
+			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, [75, 60]]),
 			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge
 			...["info", "warning", "danger"].flatMap((k) => [
 				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, [4.5, 7], [75, 65]],
@@ -200,7 +200,8 @@ function resolve(pal, key, seen = new Set()) {
 // Text 7:1 (WCAG 1.4.6, AAA). Body text, links and code also APCA Lc >= 74 (markdown-html rules).
 // A minimum given as [light, dark] differs by mode. Links in light mode: 4.5:1 (AA) with the same Lc 75
 // on the tiddlers, more vivid (choice of the user, 2026-12-22); on selected text, Lc 60. Links in dark
-// mode: 7:1 and Lc 65 everywhere in the tiddlers (choice of the user, 2026-12-22).
+// mode: 7:1 and Lc 65 everywhere in the tiddlers, Lc 60 on highlighted text (choices of the user,
+// 2026-12-22).
 // Icons and UI boundaries 3:1 (1.4.11). Code comments Lc >= 60.
 // Edit fields: the field has nearly the colour of the tiddler, so its border is what shows where it
 // is, 3:1 against the tiddler (1.4.11). Focus: a 2px outline in the primary colour, inside the

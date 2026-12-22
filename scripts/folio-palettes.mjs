@@ -157,16 +157,15 @@ const TONED = {
 	// mode): a pale blue, OKLCH 0.92 0.04 234, as far
 	// from the paper as the yellow it replaces (OKLab 0.087 and 0.084). The blue 50 of Flexoki was too
 	// faint (0.059, request of the user), and on its blue 100 the links, at Lc 75, came out nearly black; a yellow before (#FFE5AF, OKLCH 0.93
-	// 0.075 85). Dark mode (choice of the user, 2026-12-22,
-	// board plan11/surlignage.html, variant 6): a deep blue, so that the
-	// links keep their colours. More vivid than the one of the notifications (request of the user): the
-	// links are at their limit, so it cannot be lighter; turned from hue 247 to 262, where the gamut holds
-	// more chroma at the same contrast, it stands 1.6 times as far from the tiddler (OKLab). Refused: a line of blue under the text (removed in both modes the same day),
-	// solid ochre (black ink and black links, tried a few hours the same day), the brown of the yellow
-	// 850, magenta.
+	// 0.075 85). Dark mode (choice of the user, 2026-12-22, board
+	// C:\transit\TW-Themes\folio-sombre-surlignage.png, variant 3): the blue 850 of Flexoki as it is, matt
+	// and lighter than the notifications; text and links keep their colours, the links at Lc 62 there
+	// (Lc 60 accepted on the highlight, still 7:1). Refused: a deep blue of chroma 0.105 (#021B52, "electric",
+	// a few hours the same day), matt blues at Lc 65 (#0F2040, #1A1F41, too faint), a line of blue under the
+	// text (removed in both modes the same day), solid ochre (black ink and black links, tried a few hours
+	// the same day), the brown of the yellow 850, magenta.
 	"highlight-bg": {
 		light: () => ["blue", inGamut(0.92, 0.04, rad(234))],
-		dark: () => ground("blue", 0.105, rad(262)),
 	},
 	// Links on highlighted text: in dark mode, those of the text
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
@@ -244,7 +243,7 @@ const ROLES = [
 	["warning-line", "yellow", "600", "400", [["warning-bg", 3, 0]]],
 	["danger-line", "red", "800", "400", [["danger-bg", 3, 0]]],
 	["message-bg", "blue", "50", "950"],
-	["highlight-bg", "blue", "50", "950"],
+	["highlight-bg", "blue", "50", "850"],
 	["highlight-tx", "base", "950", "100", [["highlight-bg", 7, 75]]],
 	["tag-bg", "cyan", "100", "850"],
 	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
@@ -293,9 +292,9 @@ const ROLES = [
 	// the other text of the page
 	["link-ext", "blue", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45]]],
 	["link-visited", "purple", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45]]],
-	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, [75, 65]]]],
-	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, [75, 65]]]],
-	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, [75, 65]]]],
+	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, [75, 60]]]],
+	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, [75, 60]]]],
+	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, [75, 60]]]],
 	// Plain site title and tiddler titles (choice of the user, 2026-12-21): the magenta of Flexoki, 600 as it
 	// is in light mode; in dark mode its 400 (#CE5D97, Lc 35) lightened just to Lc 45. Large text only.
 	["site-title", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],

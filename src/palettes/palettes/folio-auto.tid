@@ -382,9 +382,9 @@ nk-flexoki-cyan-l83c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/f
 nk-flexoki-blue-200: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-200"/>
 nk-flexoki-blue-300: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-300"/>
 nk-flexoki-blue-400: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-400"/>
+nk-flexoki-blue-850: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-850"/>
 nk-flexoki-blue-950: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-950"/>
 nk-flexoki-blue-l24: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-l24"/>
-nk-flexoki-blue-l25h: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-l25h"/>
 nk-flexoki-blue-l26: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-l26"/>
 nk-flexoki-blue-l80x: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-l80x"/>
 nk-flexoki-blue-l84c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-blue-l84c"/>

@@ -9,3 +9,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- Les liens des palettes claires sont plus vifs : 4,5:1 au moins au lieu de 7:1, toujours Lc 75 ou plus sur les tiddlers.
 * (2026-12-22) -- Les liens des palettes sombres sont plus colorés et moins pastel : Lc 65 au moins au lieu de 75, toujours au-dessus de 7:1 (niveau AAA).
 * (2026-12-22) -- Folio, plus près de l’encre et de la gouache : le lien interne de la palette sombre est plus mat, accordé aux tags ; dans la palette claire, le texte sélectionné à la souris prend un lavis de cyan pâle au lieu d’un turquoise vif.
+* (2026-12-22) -- Folio (Dark) : le texte surligné prend le bleu 850 de Flexoki, plus mat et aussi visible que le bleu saturé d’avant.
