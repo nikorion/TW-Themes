@@ -2,7 +2,7 @@
 
 Flexoki est un schéma de couleurs pour lire et écrire à l’écran, créé par Steph Ango. Cette page décrit d’abord Flexoki tel que son auteur l’a conçu, puis la façon dont l’équipe de TiddlyWiki l’a adapté en 2 palettes du cœur, FlexokiLight et FlexokiDark. Elle finit par les palettes Flexoki-APCA du thème Folio de ce dépôt, qui reprennent ces couleurs avec d’autres seuils de contraste.
 
-Les faits sur Flexoki viennent de la page de l’auteur et de son dépôt GitHub, lus le 13 décembre 2026. Ceux sur TiddlyWiki viennent du clone de TiddlyWiki 5.4.1 (`C:\projects\_clones\tiddlywiki5--tiddlywiki`, révision `d6613220f`). Les contrastes ont été mesurés avec `outils/mesurer.mjs` du guide de la documentation numérique.
+Les faits sur Flexoki viennent de la page de l’auteur et de son dépôt GitHub, lus le 13 décembre 2026, et ceux sur Solarized de la page d’Ethan Schoonover, lue le 22 décembre 2026. Ceux sur TiddlyWiki viennent du clone de TiddlyWiki 5.4.1 (`C:\projects\_clones\tiddlywiki5--tiddlywiki`, révision `d6613220f`). Les contrastes ont été mesurés avec `outils/mesurer.mjs` du guide de la documentation numérique.
 
 ## Flexoki, le schéma de couleurs de Steph Ango
 
@@ -12,11 +12,20 @@ Steph Ango a créé Flexoki pour son site personnel. La version 1.0 date du 7 
 
 ### L’idée : de l’encre sur du papier
 
-Ce schéma de couleurs imite des encres sur un papier chaud. Son nom vient de la flexographie, un procédé d’impression sur papier et sur carton. L’auteur le décrit comme minimaliste et contrasté, réglé pour la lisibilité et pour un équilibre perçu entre les écrans et entre les modes clair et sombre.
+Ce schéma de couleurs imite des encres sur un papier chaud. Son nom vient de la flexographie, un procédé d’impression à plaques souples en relief et à encres à séchage rapide, très employé pour les emballages et les étiquettes. L’auteur le décrit comme minimaliste et contrasté, réglé pour la lisibilité et pour un équilibre perçu entre les écrans et entre les modes clair et sombre.
 
 L’auteur part d’une difficulté. L’encre sur le papier est une couleur soustractive : plus on en met, plus la couleur fonce. Un écran, au contraire, ajoute de la lumière. Diluer une couleur à l’écran en baissant son opacité la rend grise, alors qu’une aquarelle diluée reste vive.
 
-Pour garder les rapports de clarté que voit l’œil, Flexoki calcule ses couleurs dans l’espace OKLab. Il s’inspire en cela de Solarized, d’Ethan Schoonover (2011), construit sur un espace plus ancien, CIELAB. L’intensité des accents monte de façon exponentielle, comme celle d’un pigment. L’auteur admet un compromis : une égalité parfaite de clarté rendrait la coloration du code trop terne, donc il a parfois préféré des couleurs bien distinctes.
+Pour garder les rapports de clarté que voit l’œil, Flexoki calcule ses couleurs dans l’espace OKLab. Il s’inspire en cela de Solarized, d’Ethan Schoonover (2011), construit sur un espace plus ancien, CIELAB. Celui-ci prédit moins bien les teintes, surtout les bleus : un bleu mélangé à du blanc y tire vers le violet, un défaut qu’OKLab corrige. L’intensité des accents monte de façon exponentielle, comme celle d’un pigment. L’auteur admet un compromis : une égalité parfaite de clarté rendrait la coloration du code trop terne, donc il a parfois préféré des couleurs bien distinctes.
+
+### Ce que Flexoki change par rapport à Solarized
+
+Solarized compte 16 couleurs : 8 tons neutres et 8 accents. Ses clartés sont réglées pour passer du mode clair au mode sombre en gardant les mêmes écarts entre les tons neutres. Il réduit volontairement le contraste de clarté, pour reposer l’œil. Flexoki s’en écarte sur 4 points :
+
+- **une apparence d’encre sur papier** : un papier crème et un noir chaud, là où Solarized pose son texte sur un fond jaune pâle ou bleu-vert sombre ;
+- **plus de contraste** : le texte courant atteint 18,6:1 en clair et 12,0:1 en sombre, contre 4,1:1 et 4,8:1 chez Solarized ;
+- **des accents propres à chaque mode** : Solarized garde les 8 mêmes en clair et en sombre ;
+- **bien plus de nuances** : 15 tons neutres et, depuis la version 2.0, 13 nuances par accent.
 
 ### La gamme de base, du papier au noir
 
@@ -246,6 +255,7 @@ Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair
 - [TiddlyWiki5, demande de fusion n° 8807 : couleurs supplémentaires](https://github.com/TiddlyWiki/TiddlyWiki5/pull/8807)
 - [TiddlyWiki5, demande de fusion n° 9175 : correction de régressions](https://github.com/TiddlyWiki/TiddlyWiki5/pull/9175)
 - [Solarized, page d’Ethan Schoonover](https://ethanschoonover.com/solarized/)
+- [Björn Ottosson : l’espace de couleurs OKLab](https://bottosson.github.io/posts/oklab/)
 
 ## Glossaire
 
