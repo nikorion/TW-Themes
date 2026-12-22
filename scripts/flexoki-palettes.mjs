@@ -314,8 +314,10 @@ const ROLES = [
 // "role" → <<colour nk-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
 // anything else is written as it is ("", inherit, transparent).
 
-// Text selected in the CodeMirror editor: in dark mode the code turns to a light text, so that the blue
-// behind it is seen better (request of the user, 2026-12-22); in light mode it keeps its colours
+// Text selected in the CodeMirror editor: in dark mode the colours of the code are mixed with the paper,
+// 60 / 40 (styles/codemirror.tid): pastels, on which the blue behind is seen better, all at 7:1 and Lc 75
+// on it, comments Lc 71 (requests of the user, 2026-12-22; a plain light text lost the syntax). In light
+// mode the code keeps its colours
 const EDITOR_SELECTION_TX = { light: "currentColor", dark: "<<colour nk-flexoki-base-paper>>" };
 const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
