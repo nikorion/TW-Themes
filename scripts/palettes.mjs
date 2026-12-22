@@ -137,7 +137,10 @@ const FAMILIES = {
 			["dropdown-border", "dropdown-background", 3, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
 			// Text selected with the mouse (Vanilla), and in the editor (styles/codemirror.tid)
-			["selection-foreground", "selection-background", 7, 75],
+			// In light mode the selected text and links keep their colours (currentColor)
+			["selection-foreground", "selection-background", 7, [60, 75]],
+			...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
+				.map((k) => [k, "selection-background", [4.5, 0], 0]),
 			["foreground", "nk-editor-selection-bg", 7, 60],
 			// Links on highlighted text (styles/links.tid)
 			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, 75]),
@@ -302,7 +305,7 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			? pairs.map(([t, b, r, lc]) => [t, b, (autoInfo.ratios || {})[`${t}|${b}`] ?? r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
 			: pairs;
 		for (const [t, b, minRatio, minLc] of themePairs) {
-			const tv = resolve(pal, t), bv = resolve(pal, b);
+			const own = resolve(pal, t), tv = own === "currentColor" ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
 			// An optional key the palette does not have (nk-hl-background of Flexoki-APCA): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check

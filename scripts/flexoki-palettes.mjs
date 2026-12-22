@@ -160,6 +160,10 @@ const TONED = {
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
 	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
 	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
+	// Text selected with the mouse, light mode: OKLCH 0.82 0.08 255, light enough for the links to keep
+	// 4.5:1 on it, turned from the hue of the highlight (234) and further from the paper. Refused by the
+	// user, 2026-12-22: the blue 700 under light text, too strong
+	"selection-bg": { light: () => ["blue", inGamut(0.82, 0.08, rad(255))] },
 	// Other occurrences of the word selected in the editor: the selection at 35% over the editor, 50% in
 	// dark mode, where 35% and 45% were too faint and 55% too visible (requests of the user, 2026-12-22)
 	"editor-match-bg": {
@@ -227,11 +231,11 @@ const ROLES = [
 	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
-	// Text selected with the mouse: a solid blue under light text, as systems do, the same in both modes
-	// (request of the user, 2026-12-22: the blue 150 and 800 looked too much like highlighted text).
+	// Text selected with the mouse, apart from highlighted text (request of the user, 2026-12-22: the blue
+	// 150 and 800 looked too much like it). Dark mode: a solid blue under light text. Light mode: a
+	// softer blue (TONED), under text and links that keep their colours (SELECTION_TX)
 	// The CodeMirror editor keeps those two: it draws the selection behind the colours of the code
 	["selection-bg", "blue", "700", "700"],
-	["selection-tx", "base", "paper", "paper", [["selection-bg", 7, 75]]],
 	// (in dark mode the grey 800 and the purple 800 were tried and refused, 2026-12-22)
 	["editor-selection-bg", "blue", "150", "800"],
 	["editor-match-bg", "blue", "50", "900"], // the other occurrences of the selected word (TONED)
@@ -309,6 +313,8 @@ const ROLES = [
 // "role" → <<colour nk-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
 // anything else is written as it is ("", inherit, transparent).
 
+// Text selected with the mouse: in light mode it keeps its colour, whatever it is (text, link, code)
+const SELECTION_TX = { light: "currentColor", dark: "base-Lpaper-Dpaper" };
 const KEYS = {
 	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "danger", "alert-muted-foreground": "tx-2",
 	"background": "bg", "blockquote-bar": "quote-bar",
@@ -332,7 +338,7 @@ const KEYS = {
 	"muted-foreground": "tx-2", "network-activity-foreground": "success",
 	"notification-background": "notice-bg", "notification-border": "yellow-L600-D400",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
-	"selection-background": "selection-bg", "selection-foreground": "selection-tx", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
+	"selection-background": "selection-bg", "selection-foreground": SELECTION_TX, "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
 	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3-page",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
@@ -447,7 +453,7 @@ function build(mode) {
 		const m = /^(\w+)-L(\w+)-D(\w+)$/.exec(v);
 		return m ? `${m[1]}-${dark ? m[3] : m[2]}` : null;
 	};
-	for (const v of Object.values(KEYS)) if (direct(v)) used.add(direct(v));
+	for (const v of Object.values(KEYS).map((v) => v[mode] ?? v)) if (direct(v)) used.add(direct(v));
 	if (dark) for (const h of HOLO) used.add(`${h}-${HOLO_STEP.dark}`);
 	const holo = (h) => {
 		if (dark) return `<<colour nk-flexoki-${h}-${HOLO_STEP.dark}>>`;
@@ -516,7 +522,7 @@ function build(mode) {
 		...effects.frame,
 		...effects.siteTitle,
 		"",
-		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
+		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v[mode] ?? v)}`),
 	].join("\n");
 }
 

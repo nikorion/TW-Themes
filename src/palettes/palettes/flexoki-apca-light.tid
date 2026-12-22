@@ -47,9 +47,9 @@ nk-flexoki-cyan-l40h: #00534D
 nk-flexoki-cyan-l42c: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
-nk-flexoki-blue-700: #1A4F8C
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-l92h: #CCEAFC
+nk-flexoki-blue-l82: #A1C7F8
 nk-flexoki-blue-l91: #D9E4E4
 nk-flexoki-blue-l42: #084C92
 nk-flexoki-blue-l41h: #02488E
@@ -89,8 +89,7 @@ nk-tag-bg: <<colour nk-flexoki-cyan-100>>
 nk-tag-tx: <<colour nk-flexoki-base-900>>
 nk-insert-bg: <<colour nk-flexoki-green-100>>
 nk-delete-bg: <<colour nk-flexoki-red-100>>
-nk-selection-bg: <<colour nk-flexoki-blue-700>>
-nk-selection-tx: <<colour nk-flexoki-base-paper>>
+nk-selection-bg: <<colour nk-flexoki-blue-l82>>
 nk-editor-selection-bg: <<colour nk-flexoki-blue-150>>
 nk-editor-match-bg: <<colour nk-flexoki-blue-l91>>
 nk-footnote-bg: <<colour nk-flexoki-blue-50>>
@@ -264,7 +263,7 @@ pre-background: <<colour nk-inset>>
 pre-border: <<colour nk-ui>>
 primary: <<colour nk-link>>
 selection-background: <<colour nk-selection-bg>>
-selection-foreground: <<colour nk-selection-tx>>
+selection-foreground: currentColor
 select-tag-background: <<colour background>>
 select-tag-foreground: <<colour foreground>>
 sidebar-button-foreground: <<colour foreground>>
