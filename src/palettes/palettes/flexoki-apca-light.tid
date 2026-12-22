@@ -171,7 +171,6 @@ nk-field-shade: #100F0F29
 nk-field-lip: transparent
 nk-tab-shade: #100F0F1F
 nk-tab-edge: transparent
-nk-highlight-line: #205EA6
 nk-title-rule: #CECDC3
 nk-head-iris-1: #4D3DA4
 nk-head-iris-2: #7F257B

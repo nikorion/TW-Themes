@@ -142,11 +142,11 @@ const TONED = {
 	// 150 on the most vivid deep teal. Light mode unchanged.
 	"tag-bg": { dark: () => solid("cyan", 60) },
 	// Highlighted text (mark, @@). Light mode (request of the user, 2026-12-22: the hues of the dark
-	// mode): the blue 50 of Flexoki and a line of its blue 600 (on the
+	// mode): the blue 50 of Flexoki (on the
 	// blue 100 the links, at Lc 75, came out nearly black); a yellow before (#FFE5AF, OKLCH 0.93
 	// 0.075 85). Dark mode (choice of the user, 2026-12-22,
-	// board plan11/surlignage.html, variant 6): the deep blue of the notifications and a line of the
-	// blue 400 of Flexoki under the text (highlight-line), so that the links keep their colours. Refused:
+	// board plan11/surlignage.html, variant 6): the deep blue of the notifications, so that the
+	// links keep their colours. Refused: a line of blue under the text (removed in both modes the same day),
 	// solid ochre (black ink and black links, tried a few hours the same day), the brown of the yellow
 	// 850, magenta.
 	"highlight-bg": {
@@ -473,8 +473,6 @@ function build(mode) {
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
 		`nk-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
 		`nk-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
-		// The line under highlighted text (styles/links)
-		`nk-highlight-line: ${FLEXOKI.blue[dark ? "400" : "600"]}`,
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
 		`nk-title-rule: ${hex("ui-2")}`,
 	];

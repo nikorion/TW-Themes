@@ -240,7 +240,7 @@ Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit êt
 
 Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.
 
-Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 75. Le texte surligné suit le même principe : un fond bleu profond (`#02213A`), souligné d’un trait bleu 400 (`#4385BE`). Le mode clair en reprend les teintes : un fond bleu 50 (`#E1ECEB`) et un trait bleu 600 (`#205EA6`). Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage.
+Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 75. Le texte surligné suit le même principe : un fond bleu profond (`#02213A`). Le mode clair en reprend la teinte, avec le bleu 50 (`#E1ECEB`). Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage.
 
 ### Les valeurs retenues
 

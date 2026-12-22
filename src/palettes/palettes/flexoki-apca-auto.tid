@@ -313,7 +313,6 @@ nk-field-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki
 nk-field-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-field-lip"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-tab-shade"/>
 nk-tab-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-tab-edge"/>
-nk-highlight-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-highlight-line"/>
 nk-title-rule: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-title-rule"/>
 nk-head-iris-1: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-head-iris-1"/>
 nk-head-iris-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/flexoki-apca" key="nk-head-iris-2"/>
