@@ -1,0 +1,22 @@
+created: 20261222190000000
+creator: nikorion
+modified: 20261222190000000
+modifier: nikorion
+title: $:/core/ui/PluginListItemTemplate
+type: text/vnd.tiddlywiki
+
+<!-- Copy of the core (Plugins tab of the More tab of the sidebar), with the description in the
+current language (procedures/plugin-description). Compare on each TiddlyWiki upgrade. -->
+\whitespace trim
+<$link to={{!!title}} class="tc-plugin-info">
+	<div class="tc-plugin-info-chunk tc-plugin-info-icon">
+		<$transclude tiddler=<<currentTiddler>> subtiddler={{{ [<currentTiddler>addsuffix[/icon]] }}}>
+			<$transclude tiddler={{{ [<currentTiddler>get[plugin-type]addprefix[$:/core/images/plugin-generic-]] }}}/>
+		</$transclude>
+	</div>
+	<div class="tc-plugin-info-chunk tc-plugin-info-description">
+		<h1>
+			''<$text text={{{ [<currentTiddler>get[name]] ~[<currentTiddler>split[/]last[1]] }}}/>'':&nbsp;<$text text=<<nk-plugin-description>>/>
+		</h1>
+	</div>
+</$link>

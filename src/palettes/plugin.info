@@ -1,7 +1,8 @@
 {
   "title": "$:/plugins/nikorion/palettes",
   "name": "nikorion Palettes",
-  "description": "Light, dark and auto palettes of the nikorion themes (Folio, Kern), for any theme",
+  "description": "Light, dark and auto palettes of the nikorion themes. AAA contrast with the theme of the same name (Folio, Kern), compatibility mode with any other",
+  "description-fr-FR": "Palettes claires, sombres et automatiques des thèmes de nikorion. Contraste AAA avec le thème du même nom (Folio, Kern), mode compatibilité avec tout autre",
   "author": "nikorion",
   "version": "0.1.0",
   "stability": "STABILITY_1_EXPERIMENTAL",

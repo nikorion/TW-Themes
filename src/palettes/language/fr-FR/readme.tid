@@ -22,6 +22,11 @@ Les deux disent à quel point le texte se détache de son fond, donc s’il est 
 * ''AAA'' est le plus haut niveau des règles d’accessibilité du web (WCAG), qui couvrent bien plus que les couleurs. Pour le contraste, il demande 7:1 au moins pour le texte ordinaire ; le niveau courant, AA, demande 4,5:1.
 * ''Lc'' est le contraste tel que l’œil le perçoit, mesuré par une méthode plus récente, APCA. Plus le nombre est grand, plus le texte est net : 75 est le minimum pour le texte courant, 90 l’idéal. Le texte courant de ces palettes atteint 85 au moins ; les liens, les titres dans le texte et le code, 75.
 
+! Niveau AAA : avec le thème du même nom
+
+* ''Avec son thème'' (palettes Folio avec Folio, palettes Kern avec Kern), le contraste AAA du texte courant, des liens et du code est garanti : il est mesuré sur les fonds où le thème les pose. Certains textes secondaires, par exemple dans la barre latérale, peuvent rester au niveau AA (4,5:1).
+* ''Avec tout autre thème'', la palette fonctionne en mode compatibilité : toutes les couleurs sont là, mais c’est l’autre thème qui décide où elles vont, et le niveau AAA n’est donc plus garanti.
+
 ! Bascule clair/sombre
 
 Un bouton soleil ou lune, dans la barre d’outils de la page, remplace la palette actuelle par sa jumelle claire ou sombre (Kern (Light) ↔ Kern (Dark), et aussi les jumelles du cœur, comme Flexoki Light ↔ Flexoki Dark). Depuis une palette Auto, il va à l’une des deux palettes qu’elle suit ; revenir au mode de votre système reprend la palette Auto, qui suit de nouveau le système. Le bouton est masqué pour une palette sans jumelle. Affichez-le ou masquez-le dans //Panneau de contrôle → Apparence → Barres d’outils → Barre d’outils de la page//.

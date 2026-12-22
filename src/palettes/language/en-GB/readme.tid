@@ -22,6 +22,11 @@ Both tell how much text stands out from its background, hence how easy it is to 
 * ''AAA'' is the highest level of the web accessibility guidelines (WCAG), which cover far more than colours. For contrast, it asks for 7:1 at least for ordinary text; the usual level, AA, asks for 4.5:1.
 * ''Lc'' is the contrast as the eye perceives it, measured with APCA, a more recent method. The higher the figure, the clearer the text: 75 is the minimum for body text, 90 the ideal. The body text of these palettes reaches 85 at least; links, headings in the text and code 75.
 
+! AAA level: with the theme of the same name
+
+* ''With its own theme'' (Folio palettes with Folio, Kern palettes with Kern), the AAA contrast of body text, links and code is guaranteed: it is measured on the backgrounds where the theme puts them. Some secondary text, in the sidebar for example, may stay at level AA (4.5:1).
+* ''With any other theme'', the palette works in compatibility mode: every colour is there, but the other theme decides where it goes, so the AAA level is no longer guaranteed.
+
 ! Light/dark switch
 
 A sun or moon button in the page toolbar switches the current palette to its light or dark twin (Kern (Light) ↔ Kern (Dark), and also the twins of the core, such as Flexoki Light ↔ Flexoki Dark). From an Auto palette it goes to one of the two palettes it follows; going back to the mode of your system selects the Auto palette again, which then follows the system once more. The button is hidden for a palette without a twin. Show or hide it in //Control Panel → Appearance → Toolbars → Page Toolbar//.

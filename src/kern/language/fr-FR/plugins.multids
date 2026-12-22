@@ -1,0 +1,98 @@
+title: $:/themes/nikorion/kern/language/fr-FR/Plugin/
+type: text/vnd.tiddlywiki
+
+core: Cœur de TiddlyWiki 5
+plugins/tiddlywiki/async: Bibliothèque async.js
+plugins/tiddlywiki/aws: Extensions et outils pour Amazon Web Services
+plugins/tiddlywiki/bibtex: Import de fichiers BibTeX
+plugins/tiddlywiki/browser-sniff: Détection des capacités du navigateur
+plugins/tiddlywiki/browser-storage: Enregistrement local dans le navigateur
+plugins/tiddlywiki/classictools: Outils pour TiddlyWiki Classic
+plugins/tiddlywiki/codemirror: Éditeur CodeMirror
+plugins/tiddlywiki/codemirror-autocomplete: Complétion automatique pour CodeMirror
+plugins/tiddlywiki/codemirror-closebrackets: Fermeture automatique des crochets et parenthèses pour CodeMirror
+plugins/tiddlywiki/codemirror-closetag: Fermeture automatique des balises pour CodeMirror
+plugins/tiddlywiki/codemirror-fullscreen: Édition en plein écran pour CodeMirror
+plugins/tiddlywiki/codemirror-keymap-emacs: Raccourcis clavier d’Emacs pour CodeMirror
+plugins/tiddlywiki/codemirror-keymap-sublime-text: Raccourcis clavier de Sublime Text pour CodeMirror
+plugins/tiddlywiki/codemirror-keymap-vim: Raccourcis clavier de Vim pour CodeMirror
+plugins/tiddlywiki/codemirror-mode-css: Coloration du CSS pour CodeMirror
+plugins/tiddlywiki/codemirror-mode-htmlembedded: Coloration du HTML incorporé pour CodeMirror
+plugins/tiddlywiki/codemirror-mode-htmlmixed: Coloration du HTML mixte pour CodeMirror
+plugins/tiddlywiki/codemirror-mode-javascript: Coloration du JavaScript pour CodeMirror
+plugins/tiddlywiki/codemirror-mode-markdown: Coloration du Markdown pour CodeMirror
+plugins/tiddlywiki/codemirror-mode-x-tiddlywiki: Coloration de TiddlyWiki Classic pour CodeMirror
+plugins/tiddlywiki/codemirror-mode-xml: Coloration du XML pour CodeMirror
+plugins/tiddlywiki/codemirror-search-replace: Recherche et remplacement pour CodeMirror
+plugins/tiddlywiki/codemirror-trailingspace: Affichage des espaces en fin de ligne dans CodeMirror
+plugins/tiddlywiki/comments: Commentaires en fil de discussion sur les tiddlers
+plugins/tiddlywiki/confetti: Effet animé de confettis
+plugins/tiddlywiki/consent-banner: Bandeau de consentement (RGPD et autres règles)
+plugins/tiddlywiki/dom-to-image: Enregistre des éléments de la page en images
+plugins/tiddlywiki/dynannotate: Annotation dynamique du contenu
+plugins/tiddlywiki/dynaview: Effets dynamiques de défilement et de zoom
+plugins/tiddlywiki/evernote: Outils de migration depuis Evernote
+plugins/tiddlywiki/external-attachments: Pièces jointes externes pour TiddlyDesktop
+plugins/tiddlywiki/filesystem: Enregistre les modifications du serveur Node.js dans les fichiers locaux
+plugins/tiddlywiki/freelinks: Liens automatiques vers les titres de tiddlers
+plugins/tiddlywiki/geospatial: Outils géospatiaux
+plugins/tiddlywiki/github-fork-ribbon: Ruban d’angle inspiré de GitHub
+plugins/tiddlywiki/googleanalytics: Statistiques de visite de Google
+plugins/tiddlywiki/help: Panneau d’aide flottant
+plugins/tiddlywiki/highlight: Coloration syntaxique par Highlight.js
+plugins/tiddlywiki/innerwiki: Wikis imbriqués, pour les captures d’écran et les essais
+plugins/tiddlywiki/internals: Outils pour explorer le fonctionnement interne de TiddlyWiki
+plugins/tiddlywiki/jasmine: Outil de test Jasmine
+plugins/tiddlywiki/jszip: Bibliothèque JSZip
+plugins/tiddlywiki/katex: Formules mathématiques par la bibliothèque KaTeX
+plugins/tiddlywiki/lucide-core: Bibliothèque d’icônes Lucide
+plugins/tiddlywiki/markdown: Lecture du Markdown, fondée sur markdown-it
+plugins/tiddlywiki/markdown-legacy: Lecture du Markdown, fondée sur remarkable de Jon Schlinkert et remarkable-katex de Brad Howes
+plugins/tiddlywiki/menubar: Barre de menus
+plugins/tiddlywiki/pluginlibrary: Création de bibliothèques de plugins
+plugins/tiddlywiki/powered-by-tiddlywiki: Bandeau « Powered by TiddlyWiki »
+plugins/tiddlywiki/qrcode: Générateur de codes QR
+plugins/tiddlywiki/railroad: Générateur de diagrammes de syntaxe
+plugins/tiddlywiki/savetrail: Télécharge automatiquement les tiddlers modifiés
+plugins/tiddlywiki/sax: Bibliothèque sax.js
+plugins/tiddlywiki/share: Partage de tiddlers par une URL
+plugins/tiddlywiki/stacked-view: Affichage des tiddlers en cartes empilées
+plugins/tiddlywiki/text-slicer: Outils pour découper un texte en tiddlers
+plugins/tiddlywiki/tiddlyweb: Synchronise les modifications du navigateur avec TiddlyWiki 5 (Node.js) ou un serveur TiddlyWeb
+plugins/tiddlywiki/tour: Visite guidée de TiddlyWiki
+plugins/tiddlywiki/translators: Outils pour les traductions
+plugins/tiddlywiki/tw2parser: Lecture du format de TiddlyWiki Classic
+plugins/tiddlywiki/tw5.com-docs: Documentation de tiddlywiki.com
+plugins/tiddlywiki/twitter: Outils pour intégrer des contenus de Twitter
+plugins/tiddlywiki/twitter-archivist: Outils d’archivage de Twitter
+plugins/tiddlywiki/upgrade: Système de mise à niveau de TiddlyWiki
+plugins/tiddlywiki/wikitext-serialize: Reconvertit en wikitexte l’arbre syntaxique d’un wikitexte
+plugins/tiddlywiki/xlsx-utils: Outils pour les feuilles de calcul XLSX
+plugins/tiddlywiki/xmldom: Bibliothèque xmldom
+plugins/nikorion/chart: Widget de graphiques fondé sur Chart.js
+plugins/nikorion/detect-language: Ouvre le wiki dans la langue du navigateur, si le plugin de cette langue est installé
+plugins/nikorion/dev-lingo: Aide à la traduction du contenu propre des wikis de développement et de démonstration de nikorion
+plugins/nikorion/dyntable: Dynamic Table : tableaux HTML modifiables, triables et paginés, tirés d’un filtre
+plugins/nikorion/external-files: Dans un wiki Node.js, écrit les fichiers binaires déposés ou importés dans le dossier files/ et ne garde qu’un petit tiddler qui y renvoie
+plugins/nikorion/font-manager: Déposez des fichiers de police dans un wiki : ils deviennent des feuilles de style autonomes
+plugins/nikorion/hover-tilt: Widget $HoverTilt, qui applique à tout contenu l’effet 3D d’inclinaison et de reflet de hover-tilt
+plugins/nikorion/math: Widget de calcul fondé sur Math.js
+plugins/nikorion/pkm: Les champs d’un wiki de gestion des connaissances personnelles : définitions, vocabulaires, icônes, libellés et traductions, une API de lecture, et leurs commandes dans l’éditeur de tiddlers et les colonnes de Dynamic Table
+plugins/nikorion/plugin-info-tree: Affiche en arbre l’onglet du contenu d’un plugin
+plugins/nikorion/scroll-layout: Zones de défilement indépendantes : tiddlers, onglets de la barre latérale et contenu des onglets
+plugins/nikorion/table: Static Table : tableau HTML tiré d’un bloc CSV écrit dans un tiddler
+plugins/nikorion/palette: Palette de couleurs conçue pour le thème PKM
+plugins/nikorion/tiny-bootstrap: Classes CSS d’utilitaires et de composants de Bootstrap 5, extraites de Shiraz, sans effet si Shiraz est installé
+themes/nikorion/pkm: Thème conçu pour le plugin PKM
+plugins/kookma/commander: Gestion des tiddlers en lot : titres, tags et champs
+plugins/oeyoews/tiddlywiki-codemirror-6: Éditeur CodeMirror 6 (version dérivée de nikorion)
+plugins/wikilabs/link-to-tabs: Ajoute aux onglets les liens internes choisis
+themes/tiddlywiki/vanilla: Thème de base
+themes/tiddlywiki/snowwhite: Met chaque tiddler en valeur
+themes/tiddlywiki/starlight: Exemple d’un autre thème
+themes/tiddlywiki/centralised: Centre la colonne des tiddlers
+themes/tiddlywiki/heavier: Police plus grasse
+themes/tiddlywiki/readonly: Masque les commandes de modification des tiddlers
+themes/tiddlywiki/seamless: Retire la bordure des tiddlers
+themes/tiddlywiki/tight: Mise en page resserrée
+themes/tiddlywiki/tight-heavier: Mise en page resserrée et police plus grasse
