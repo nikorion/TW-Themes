@@ -1,11 +1,20 @@
 title: $:/themes/nikorion/kern/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Kern is the first nikorion theme, rebuilt on the common base of the nikorion themes: accessibility (WCAG AAA where possible), readability, controls, tables, notices, link icons, the CodeMirror 6 editor, palette chooser. On top of it, it keeps the look of the first theme.
+Kern is the first nikorion theme, rebuilt on the common base of the nikorion themes: accessibility (WCAG level AA and often more), readability, a compact display, controls, tables, notices, link icons, the CodeMirror 6 editor, palette chooser. On top of it, it keeps the look of the first theme.
 
 ! What it is
 
 A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It only needs Vanilla, which it builds on, and no other nikorion theme.
+
+! Mouse or touch screen
+
+The theme adapts to the device by itself, with any palette:
+
+* ''Mouse or touchpad'': a compact display, to see more content at once. Margins are smaller and most controls are 32 pixels high; none goes under 24 pixels, the minimum of level AA of the accessibility guidelines (WCAG).
+* ''Touch screen'': more room, and controls of 44 pixels at least, the size of level AAA. A laptop with a touch screen gets this display too.
+
+The text stays at 16 pixels in both cases.
 
 ! Its palettes
 

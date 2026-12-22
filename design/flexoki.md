@@ -195,7 +195,7 @@ Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026
 
 ### Comment le script choisit les couleurs
 
-Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
+Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué et pour les liens du mode clair, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
 
 - Lc 90 pour le texte courant en mode clair, Lc 85 en mode sombre ;
 - Lc 75 au moins pour les liens et le code, dans les 2 modes ;
@@ -221,9 +221,11 @@ Chaque accent garde la teinte et le chroma de sa nuance Flexoki, 600 en clair et
 
 Une exception date du 21 décembre 2026 : en mode sombre, le lien interne descend à la clarté 0,84 (`#76E0D4`), pour se rapprocher du cyan de Flexoki. C’est le plus profond qui garde 7:1 et Lc 75. Depuis le 22 décembre 2026, le lien externe (0,851) et le lien visité (0,859) suivent la même règle : la clarté commune de 0,87 ne sert plus à aucun lien.
 
+Le même jour, les liens du mode clair sont devenus plus vifs. Le lien externe et le lien visité reprennent la nuance 600 de Flexoki sans retouche. Le lien interne descend de son cyan 600 jusqu’à la clarté 0,49 (`#007169`), où il atteint Lc 75 même sous le papier glacé. Tous gardent Lc 75 sur les tiddlers, mais plus 7:1 : le minimum passe à 4,5:1, celui du niveau AA. Sur la page et sur du texte sélectionné, ils descendent vers Lc 70. La clarté de 0,42 ne sert donc plus qu’à la coloration du code.
+
 La coloration syntaxique suit une autre règle depuis le 19 décembre 2026 au soir. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, et le vert tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
 
-Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage : `nk-flexoki-cyan-l42` est le cyan de Flexoki à la clarté 0,42. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
+Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage : `nk-flexoki-cyan-l49x` est le cyan de Flexoki à la clarté 0,49. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
 
 Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plus fort que l’écran peut afficher, et le lien externe et le lien visité tournaient vers d’autres teintes en mode sombre. Ces liens étaient trop marqués, surtout en sombre. En contrepartie, le lien externe et le lien visité se distinguent moins en mode sombre : ce sont deux pastels voisins, bleu et violet.
 
@@ -240,7 +242,7 @@ Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit êt
 
 Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.
 
-Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 75. Le texte surligné suit le même principe : un fond bleu profond (`#021A50`), plus vif que celui des notifications. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, clair (`#A6FFFE`) ou profond (`#002424`) selon le mode. Le texte et les liens y gardent leur couleur et leurs seuils : 7:1 et Lc 75 au moins. Les liens sont déjà près de cette limite, et un bleu qui la respecte se voit trop peu ou ressemble au surlignage.
+Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 75. Le texte surligné suit le même principe : un fond bleu profond (`#021A50`), plus vif que celui des notifications. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, clair (`#A6FFFE`) ou profond (`#002424`) selon le mode. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 75 au moins (en clair, 4,5:1 et Lc 60). Les liens sont déjà près de cette limite, et un bleu qui la respecte se voit trop peu ou ressemble au surlignage.
 
 ### Les valeurs retenues
 
@@ -248,9 +250,9 @@ Les notifications, les alertes et le bandeau de rechargement prennent un fond pr
 |---|---|---|---|
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
 | texte atténué | 600 / 500 | gris, `#585753` | gris, `#B7B5B0` |
-| lien interne | cyan 600 / 400 | `#005A54` | `#76E0D4` |
-| lien externe | bleu 600 / 400 | `#084C92` | `#A5D4FF` |
-| lien visité | violet 600 / 400 | `#553692` | `#D0C9FF` |
+| lien interne | cyan 600 / 400 | `#007169` | `#76E0D4` |
+| lien externe | bleu 600 / 400 | `#205EA6` | `#A5D4FF` |
+| lien visité | violet 600 / 400 | `#5E409D` | `#D0C9FF` |
 | fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
 | titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E572AC` |

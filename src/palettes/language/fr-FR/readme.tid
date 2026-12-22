@@ -5,14 +5,14 @@ Les palettes des thèmes de nikorion, dans un plugin à part pour être présent
 
 ! Folio
 
-* //Folio (Light)// et //Folio (Dark)// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens et le code gardent la teinte et la saturation de leur accent Flexoki et ne changent que de clarté, pour rester vifs), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 85 au moins pour le texte courant, Lc 75 pour les liens, les titres dans le texte et le code, Lc 60 pour le texte secondaire. Les liens restent sans soulignement.
+* //Folio (Light)// et //Folio (Dark)// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens et le code gardent la teinte et la saturation de leur accent Flexoki et ne changent que de clarté, pour rester vifs), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 85 au moins pour le texte courant, Lc 75 pour les liens, les titres dans le texte et le code, Lc 60 pour le texte secondaire. En mode clair, les liens sont plus vifs : 4,5:1 au moins (niveau AA), avec le même Lc 75. Les liens restent sans soulignement.
 * //Folio (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent). C’est la palette par défaut du thème Folio.
 
 Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de TiddlyWiki, qui gardent les paliers d’origine de Flexoki.
 
 ! Kern
 
-* //Kern (Light)// et //Kern (Dark)// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus ; le code sur un bloc sombre, aux couleurs du style Obsidian de highlight.js.
+* //Kern (Light)// et //Kern (Dark)// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus (liens du mode clair, plus vifs : 4,5:1 ou plus) ; le code sur un bloc sombre, aux couleurs du style Obsidian de highlight.js.
 * //Kern (Auto)// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → Palettes de nikorion// (Kern (Light) et Kern (Dark) par défaut). C’est la palette par défaut du thème Kern.
 
 ! Ce que veulent dire AAA et Lc
@@ -24,7 +24,7 @@ Les deux disent à quel point le texte se détache de son fond, donc s’il est 
 
 ! Niveau AAA : avec le thème du même nom
 
-* ''Avec son thème'' (palettes Folio avec Folio, palettes Kern avec Kern), le contraste AAA du texte courant, des liens et du code est garanti : il est mesuré sur les fonds où le thème les pose. Certains textes secondaires, par exemple dans la barre latérale, peuvent rester au niveau AA (4,5:1).
+* ''Avec son thème'' (palettes Folio avec Folio, palettes Kern avec Kern), le contraste AAA du texte courant et du code est garanti : il est mesuré sur les fonds où le thème les pose. Les liens l’atteignent en mode sombre ; en mode clair, plus vifs, ils sont au niveau AA (4,5:1), comme certains textes secondaires, par exemple dans la barre latérale.
 * ''Avec tout autre thème'', la palette fonctionne en mode compatibilité : toutes les couleurs sont là, mais c’est l’autre thème qui décide où elles vont, et le niveau AAA n’est donc plus garanti.
 
 ! Bascule clair/sombre

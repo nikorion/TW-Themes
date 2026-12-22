@@ -39,8 +39,8 @@ external-link-background-hover: inherit
 external-link-background-visited: inherit
 external-link-background: inherit
 external-link-foreground-hover: <<colour external-link-foreground>>
-external-link-foreground-visited: #5733b8
-external-link-foreground: #184e89
+external-link-foreground-visited: #7449d5
+external-link-foreground: #1266bb
 footnote-target-background: #e3ebf9
 foreground: #272b39
 highlight-background: #fbe58a
@@ -61,7 +61,7 @@ notification-border: #b8922a
 page-background: #eceef4
 pre-background: #f1f3f8
 pre-border: #d8dce8
-primary: #184e89
+primary: #1266bb
 selection-background:
 selection-foreground:
 select-tag-background:

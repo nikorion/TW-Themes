@@ -9,3 +9,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- Palette chooser: every palette on one page, without tabs, in the light or the dark column after the background colour of its tiddlers. The palettes of TiddlyWiki without a light or dark twin have a group of their own, at the end.
 * (2026-12-22) -- In a wiki in French, the titles of new drafts and the descriptions of the palettes, themes and plugins are in French.
 * (2026-12-22) -- Glazed paper and sparkles are on by default.
+* (2026-12-22) -- Compact display with a mouse, to see more content. On a touch screen, all controls are 44 pixels at least, checkboxes, tags and lists of the sidebar included. The folders of the explorer, too pale, are legible.

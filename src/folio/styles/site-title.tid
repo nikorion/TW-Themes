@@ -28,7 +28,7 @@ type: text/vnd.tiddlywiki
    needs size to stay legible, and Rochester has lowercase letters 13% lower than Palatino's. */
 html .tc-site-title {
 	font-family: Rochester, var(--nk-heading-font, serif);
-	font-size: 3.2em;
+	font-size: calc(3.2em * var(--nk-site-title-scale, 1)); /* the scale: styles/density */
 	line-height: 1.1;
 	font-variant-ligatures: common-ligatures;
 	/* The swashes of a script font reach past the box of the text (4px left of the T of
@@ -42,7 +42,7 @@ html .tc-site-title {
 /* Font and ligatures: those of the headings (styles/typography). The size gives lowercase letters
    as tall as those of Rochester at 3.2em. */
 html .tc-site-title {
-	font-size: 2.8em;
+	font-size: calc(2.8em * var(--nk-site-title-scale, 1));
 	line-height: 1.2;
 }
 <%endif%>

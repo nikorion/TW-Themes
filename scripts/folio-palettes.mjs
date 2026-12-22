@@ -81,6 +81,11 @@ const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // paper, with the chroma of Flexoki: higher ones were found too vivid (#76E0D4).
 // External and visited links too since 2026-12-22 (request of the user: closer to Flexoki): each at its
 // own lowest lightness. The gain is small, the gamut leaves little chroma to a blue or a violet this light.
+// Light mode, links alone (choice of the user, 2026-12-22): a little more vivid, Lc 75 kept on the
+// tiddlers but no longer 7:1 (4.5:1 at least, WCAG AA): a knowledge base is read by its links. External
+// and visited links are the 600 of Flexoki, as they are; the internal link, its cyan 600, is darkened
+// until it reaches Lc 75 under the glazed paper too. The other accents (code) keep ACCENT_TEXT_L.
+const LINK_LIGHT = { "link": 0.493, "link-ext": null, "link-visited": null };
 const LINK_DARK = { "link": 0.84, "link-ext": 0.851, "link-visited": 0.859 };
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
@@ -273,11 +278,12 @@ const ROLES = [
 	// relaxed; on the page background of the light palette, step 600 misses it (4.47:1), hence a role.
 	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
 	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
-	["link", "cyan", "600", "400", [["bg", 7, 75], ["bg-2", 7, 60], ["panel-bg", 4.5, 60], ["info-bg", 7, 75], ["warning-bg", 7, 75], ["danger-bg", 7, 75]]],
+	// A ratio given as [light, dark] differs by mode: links in light mode, LINK_LIGHT above
+	["link", "cyan", "600", "400", [["bg", [4.5, 7], 75], ["bg-2", [4.5, 7], 60], ["panel-bg", 4.5, 60], ["info-bg", [4.5, 7], 75], ["warning-bg", [4.5, 7], 75], ["danger-bg", [4.5, 7], 75]]],
 	// Text on the page, outside the tiddlers: 4.5:1 at least (rule of the user, 2026-12-19), Lc 45 as
 	// the other text of the page
-	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
-	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["bg-2", 4.5, 45]]],
+	["link-ext", "blue", "600", "400", [["bg", [4.5, 7], 75], ["bg-2", 4.5, 45]]],
+	["link-visited", "purple", "600", "400", [["bg", [4.5, 7], 75], ["bg-2", 4.5, 45]]],
 	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, 75]]],
 	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, 75]]],
 	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, 75]]],
@@ -404,7 +410,7 @@ function build(mode) {
 		const passes = (c) => checks.every(([other, min, lc, under]) => seen(other).every((ob) => {
 			const me = parse(c), o = typeof ob === "string" ? parse(hex(ob)) : ob;
 			const [t, b] = under ? [o, me] : [me, o];
-			return ratio(t, b) >= min && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
+			return ratio(t, b) >= (Array.isArray(min) ? min[dark ? 1 : 0] : min) && Math.abs(apca(t, b)) >= (Array.isArray(lc) ? lc[dark ? 1 : 0] : lc);
 		}));
 		// Syntax colours (request of the user, 2026-12-19: less washed out, not brighter). Dark mode: each
 		// accent at the lowest OKLCH lightness at which it still passes, chroma up to CODE_CHROMA times that of
@@ -427,8 +433,13 @@ function build(mode) {
 		}
 		if (ACCENT_TEXT.has(name)) {
 			const [, C0, h] = toOklch(FLEXOKI[hue][steps[i]]);
-			const own = dark && LINK_DARK[name];
-			const L = own ? LINK_DARK[name] : ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
+			const links = dark ? LINK_DARK : LINK_LIGHT, own = name in links;
+			if (own && links[name] === null) {
+				if (!passes(FLEXOKI[hue][steps[i]])) throw new Error(`${mode}: role ${name} (${hue}-${steps[i]}) no longer passes its thresholds`);
+				roles.set(name, { hue, step: steps[i] });
+				continue;
+			}
+			const L = own ? links[name] : ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} (${hue} at OKLCH lightness ${L}) no longer passes its thresholds`);
 			const step = `l${Math.round(L * 100)}${own ? "x" : ""}`; // x: its own chroma
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);

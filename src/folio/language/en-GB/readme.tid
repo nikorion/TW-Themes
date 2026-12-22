@@ -3,6 +3,15 @@ type: text/vnd.tiddlywiki
 
 Folio is a reading theme built on Vanilla. Its own palettes take the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, reworked for contrast; any other palette works too, the theme then takes its colours from it. It adds a page backdrop (a plain background matching the palette, under a light grain of worn steel) and link icons: a small icon after each link in the text of a tiddler, a chain for a link to a tiddler, a broken chain for a link to a tiddler that does not exist yet, an arrow leaving a box for a link to another site, so that links can be told apart without colour. The borders of edit fields and the keyboard focus are clearly visible. Text is set in Noto Sans at 16 pixels, on lines of 80 characters at most, with headings in Palatino; the theme ships Noto Sans (Latin script); where a font is missing, a free font of the same kind takes its place, and the theme ships Domitian, a free clone of Palatino, for headings. The site title is in Palatino too; the settings of the theme can put it in Rochester, a script font also shipped with the theme. Headings written in tiddlers (`!`, `!!`…) keep their usual meaning. Visual effects (chrome titles, holographic glints, gloss…) are off by default and can be turned on one by one in the settings of the theme. The layout is that of Vanilla.
 
+! Mouse or touch screen
+
+The theme adapts to the device by itself, with any palette:
+
+* ''Mouse or touchpad'': a compact display, to see more content at once. Margins are smaller and most controls are 32 pixels high; none goes under 24 pixels, the minimum of level AA of the accessibility guidelines (WCAG).
+* ''Touch screen'': more room, and controls of 44 pixels at least, the size of level AAA. A laptop with a touch screen gets this display too.
+
+The text stays at 16 pixels in both cases.
+
 ! Its palettes
 
 Folio works with any palette. Its default palette, //Folio (Auto)//, comes with the //nikorion Palettes// plugin, which also ships //Folio (Light)//, //Folio (Dark)// and the palettes of Kern: see the readme of that plugin. While Folio is the active theme, //Folio (Auto)// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick one in //Control Panel → Appearance → Palette//.

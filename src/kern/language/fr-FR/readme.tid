@@ -1,11 +1,20 @@
 title: $:/themes/nikorion/kern/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Kern est le premier thème de nikorion, refait sur le socle commun des thèmes de nikorion : accessibilité (niveau AAA des WCAG autant que possible), lisibilité, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
+Kern est le premier thème de nikorion, refait sur le socle commun des thèmes de nikorion : accessibilité (règles WCAG, niveau AA et souvent plus), lisibilité, affichage compact, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
 
 ! Ce que c’est
 
 Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il n’a besoin que de Vanilla, sur lequel il s’appuie, et d’aucun autre thème de nikorion.
+
+! Souris ou écran tactile
+
+Le thème s’adapte seul à l’appareil, avec n’importe quelle palette :
+
+* ''Souris ou pavé tactile'' : affichage compact, pour voir plus de contenu à la fois. Les marges sont réduites et la plupart des commandes font 32 pixels ; aucune ne descend sous 24 pixels, le minimum du niveau AA des règles d’accessibilité (WCAG).
+* ''Écran tactile'' : plus d’espace, et des commandes de 44 pixels au moins, la taille du niveau AAA. Un ordinateur portable à écran tactile prend aussi cet affichage.
+
+Le texte garde 16 pixels dans les deux cas.
 
 ! Ses palettes
 

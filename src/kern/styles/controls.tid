@@ -13,8 +13,8 @@ type: text/vnd.tiddlywiki
    theme's and wins at equal specificity.
 
    Rules: plain colours, no gradient and no 3D shadow; every target 44 x 44 px at least (WCAG 2.5.5,
-   level AAA); the boundary of a button, field or menu contrasts 3:1 with what it stands on
-   (WCAG 1.4.11; button-border, tiddler-editor-border and dropdown-border, checked by pnpm palettes);
+   level AAA), then smaller without a touch screen (styles/density); the boundary of a button, field or
+   menu contrasts 3:1 with what it stands on (WCAG 1.4.11; button-border, tiddler-editor-border and dropdown-border, checked by pnpm palettes);
    a visible focus; transitions longer in than out, 0.2s / 0.15s.
 
    Corner radii: one scale for the whole theme, very slight, and growing with the size of the element
@@ -709,7 +709,7 @@ html .tc-tab-buttons > .wltc-link-to-tab > a {
 }
 /* The selected tab that leads to its source tiddler: its label and its icon in the colour of the
    links of the text (variant A of the board, request of the user, 2026-12-19), which says that the
-   tab holds a link; the colour of a link on the paper, at least 7:1. */
+   tab holds a link; the colour of a link on the paper (Lc 75). */
 html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab > a,
 html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a) {
 	color: var(--tpc-tiddler-link-foreground);
@@ -1248,4 +1248,13 @@ html .tc-tiddler-body td .tc-edit-tags {
 	flex-wrap: wrap;
 	align-items: center;
 	row-gap: 4px;
+}
+
+/* Tree of tiddlers (explorer, contents of a plugin): fixed pale greys in Vanilla, about 2:1 on a light
+   page; the muted text of the palette here (2026-12-22) */
+html .tc-tree :is(button, li span) {
+	color: var(--tpc-muted-foreground);
+}
+html .tc-tree svg {
+	fill: var(--tpc-muted-foreground);
 }

@@ -20,7 +20,7 @@ html body.tc-body .tc-site-title {
 	font-family: var(--nk-heading-font);
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 	font-weight: normal;
-	font-size: 3em;
+	font-size: calc(3em * var(--nk-site-title-scale, 1)); /* the scale: styles/density */
 	line-height: 1.2;
 	padding-inline: 0;
 	margin-inline-start: 0;

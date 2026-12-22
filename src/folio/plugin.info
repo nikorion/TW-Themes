@@ -1,8 +1,8 @@
 {
   "title": "$:/themes/nikorion/folio",
   "name": "Folio",
-  "description": "Content first: accessible, legible, elegant, true to conventions. Opens on the Folio palettes",
-  "description-fr-FR": "Le contenu d’abord : accessible, lisible, élégant, fidèle aux conventions. S’ouvre sur les palettes Folio",
+  "description": "Content first. A compromise between accessibility and density, made for a PKM. Opens on the Folio palettes",
+  "description-fr-FR": "Le contenu d’abord. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Folio",
   "author": "nikorion",
   "version": "0.1.0",
   "stability": "STABILITY_1_EXPERIMENTAL",

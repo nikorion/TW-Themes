@@ -141,7 +141,7 @@ const FAMILIES = {
 			// The selected text and links keep their colours (currentColor), at the levels they have on the tiddler
 			["selection-foreground", "selection-background", 7, 85],
 			...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
-				.map((k) => [k, "selection-background", 7, 75]),
+				.map((k) => [k, "selection-background", [4.5, 7], [60, 75]]),
 			["foreground", "nk-editor-selection-bg", 7, 60],
 			// Code selected there: 60% of the colour of the token, the rest of nk-editor-selection-tx
 			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [
@@ -153,7 +153,7 @@ const FAMILIES = {
 			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, 75]),
 			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge
 			...["info", "warning", "danger"].flatMap((k) => [
-				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, 7, 75],
+				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, [4.5, 7], 75],
 				[`nk-${k}-line`, `nk-${k}-bg`, 3, 0], [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60],
 			]),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
@@ -198,6 +198,8 @@ function resolve(pal, key, seen = new Set()) {
 
 // ---------- Pairs to check: [text key, background key, minimum WCAG ratio, minimum |Lc|] ----------
 // Text 7:1 (WCAG 1.4.6, AAA). Body text, links and code also APCA Lc >= 74 (markdown-html rules).
+// A minimum given as [light, dark] differs by mode. Links in light mode: 4.5:1 (AA) with the same Lc 75
+// on the tiddlers, more vivid (choice of the user, 2026-12-22); on selected text, Lc 60.
 // Icons and UI boundaries 3:1 (1.4.11). Code comments Lc >= 60.
 // Edit fields: the field has nearly the colour of the tiddler, so its border is what shows where it
 // is, 3:1 against the tiddler (1.4.11). Focus: a 2px outline in the primary colour, inside the
@@ -213,9 +215,9 @@ const pairs = [
 	["very-muted-foreground", "background", 4.5, 0],
 	["tiddler-title-foreground", "background", 4.5, 0], // large text (WCAG 1.4.6)
 	["tiddler-subtitle-foreground", "background", 7, 0],
-	["tiddler-link-foreground", "background", 7, 74],
-	["external-link-foreground", "background", 7, 74],
-	["external-link-foreground-visited", "background", 7, 74],
+	["tiddler-link-foreground", "background", [4.5, 7], 74],
+	["external-link-foreground", "background", [4.5, 7], 74],
+	["external-link-foreground-visited", "background", [4.5, 7], 74],
 	["tiddler-controls-foreground", "background", 3, 0],
 	["tiddler-controls-foreground-hover", "background", 7, 0],
 	// Any text on the page, outside the tiddlers (sidebar, links there, site title): 4.5:1 at least,
@@ -226,7 +228,7 @@ const pairs = [
 	["external-link-foreground-visited", "page-background", 4.5, 0],
 	["sidebar-foreground", "page-background", 7, 0],
 	["sidebar-tiddler-link-foreground", "page-background", 7, 0],
-	["sidebar-tiddler-link-foreground-hover", "page-background", 7, 0],
+	["sidebar-tiddler-link-foreground-hover", "page-background", [4.5, 7], 0],
 	["sidebar-muted-foreground", "page-background", 4.5, 0],
 	["sidebar-controls-foreground", "page-background", 3, 0],
 	["site-title-foreground", "page-background", 4.5, 0],
@@ -309,8 +311,8 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 		const mode = pal.fields["color-scheme"] === "dark" ? 1 : 0;
 		const level = (lc) => (Array.isArray(lc) ? lc[mode] : lc);
 		const themePairs = autoInfo.apca
-			? pairs.map(([t, b, r, lc]) => [t, b, (autoInfo.ratios || {})[`${t}|${b}`] ?? r, level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
-			: pairs;
+			? pairs.map(([t, b, r, lc]) => [t, b, level((autoInfo.ratios || {})[`${t}|${b}`] ?? r), level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
+			: pairs.map(([t, b, r, lc]) => [t, b, level(r), level(lc)]);
 		for (const [t, b, minRatio, minLc] of themePairs) {
 			// "a~b": 60% of a, 40% of b
 			const [own, other] = t.split("~").map((k) => resolve(pal, k));

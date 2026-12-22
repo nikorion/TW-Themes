@@ -1,0 +1,284 @@
+created: 20261222180000000
+creator: nikorion
+modified: 20261222180000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/density
+type: text/vnd.tiddlywiki
+
+\rules only html transcludeinline conditional
+
+/* Density of the interface: compact with a mouse, for a PKM, and larger as soon as there is a touch
+   screen (request of the user, 2026-12-22; no setting: one offering a "comfort" density was tried and
+   dropped the same day). Sizes and spacing only, never a colour.
+   - Touch screen (any-pointer: coarse): every target 44 x 44px (WCAG 2.5.5, level AAA), the sizes of
+     the other stylesheets.
+   - Mouse only: 24 x 24px at least (WCAG 2.5.8, level AA), 32px for most controls.
+   Selectors start with "html:root body.tc-body": this sheet comes before most of those it adjusts. */
+
+/* ---------- Targets ----------
+   What the other stylesheets leave small, brought to the size of a target: 44px on a touch screen, 24px
+   with a mouse. A link inside a sentence is left out, as in the criterion. */
+html:root body.tc-body {
+	--nk-target: 24px;
+	--nk-target-line: max(0px, (var(--nk-target) - 1lh) / 2); /* above and below a line of text */
+	--nk-target-link: max(0px, (var(--nk-target) - 22px) / 2); /* the same for an inline link, 22px high */
+}
+@media (any-pointer: coarse) {
+	html:root body.tc-body {
+		--nk-target: 44px;
+	}
+}
+/* Lists of the sidebar */
+html:root body.tc-body .tc-sidebar-tab-open-item > .tc-droppable > div:last-child {
+	display: flex;
+	align-items: center;
+	min-height: var(--nk-target);
+}
+html:root body.tc-body .tc-sidebar-tab-open-item button.tc-btn-mini {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	min-width: var(--nk-target);
+	min-height: var(--nk-target);
+	margin: 0 2px 0 calc((24px - var(--nk-target)) / 2 - 6px);
+}
+html:root body.tc-body .tc-sidebar-tab-open > div:last-child button.tc-btn-mini {
+	min-height: var(--nk-target);
+}
+html:root body.tc-body .tc-sidebar-tab-open-item a.tc-tiddlylink {
+	flex: 1;
+}
+html:root body.tc-body .tc-sidebar-lists :is(.tc-sidebar-tab-open-item a.tc-tiddlylink, .tc-menu-list-item a.tc-tiddlylink) {
+	display: flex;
+	align-items: center;
+	min-height: var(--nk-target);
+}
+/* Tree of the explorer */
+html:root body.tc-body .tc-tree :is(a.tc-tiddlylink, button.tc-btn-invisible) {
+	display: inline-block;
+	min-width: var(--nk-target);
+	padding-block: var(--nk-target-line);
+}
+/* Checkboxes and radio buttons with their label, folding titles */
+html:root body.tc-body label:is(.tc-checkbox, .tc-radio) {
+	display: inline-block;
+	min-width: var(--nk-target);
+	padding-block: var(--nk-target-line);
+}
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) summary:not(.nk-pm-layer > summary) {
+	padding-block: var(--nk-target-line);
+}
+/* Tools tab of the sidebar: the button to import, under its file field */
+html:root body.tc-body .tc-sidebar-tools-item :is(button, .tc-file-input-wrapper) {
+	min-height: var(--nk-target);
+}
+/* Tags: cross, "untagged", arrows of the tag manager */
+html:root body.tc-body .tc-edit-tags button.tc-remove-tag-button {
+	display: inline-grid;
+	place-items: center;
+	min-width: var(--nk-target);
+	min-height: var(--nk-target);
+	margin-block: calc((24px - var(--nk-target)) / 2 - 4px);
+}
+/* A tag keeps its drawing (22px): transparent bands above and below make its target, and its margins
+   keep the next line out of them. */
+html:root body.tc-body .tc-tag-label:not(.tc-edit-tags *, .tc-drop-down *) {
+	position: relative;
+	margin-block: var(--nk-target-link);
+}
+html:root body.tc-body .tc-tag-label:not(.tc-edit-tags *, .tc-drop-down *)::before {
+	content: "";
+	position: absolute;
+	inset: calc(-1 * var(--nk-target-link)) 0;
+}
+html:root body.tc-body .tc-tag-manager-table button.tc-btn-invisible:not(.tc-tag-label, .tc-untagged-label) {
+	min-width: var(--nk-target);
+	min-height: var(--nk-target);
+}
+/* Bin of a field */
+html:root body.tc-body .tc-edit-fields button.tc-btn-invisible {
+	min-width: var(--nk-target);
+	min-height: var(--nk-target);
+}
+/* Control panel: the name of a setting is a link, alone on its line; themes and languages */
+html:root body.tc-body .tc-control-panel :is(h1, h2, h3, label) a.tc-tiddlylink {
+	padding-block: var(--nk-target-link);
+}
+html:root body.tc-body .tc-control-panel :is(.tc-control-panel-setting, td) a.tc-tiddlylink:not(:is(h1, h2, h3, label) *) {
+	display: inline-block;
+	padding-block: var(--nk-target-line);
+}
+html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
+	padding-block: var(--nk-target-line);
+}
+
+/* ---------- Compact display, without a touch screen ---------- */
+@media not all and (any-pointer: coarse) {
+	/* Text: 16px as on a touch screen, the lines closer. A line height changed by the user in the
+	   settings of Vanilla wins. */
+	:root:root {
+		<%if [{$:/themes/tiddlywiki/vanilla/metrics/bodylineheight}match[27px]] %>--tp-body-line-height: 25px;<%endif%>
+		<%if [{$:/themes/tiddlywiki/vanilla/metrics/lineheight}match[24px]] %>--tp-line-height: 22px;<%endif%>
+		--nk-site-title-scale: 0.7; /* read by the sheet of the site title of each theme */
+	}
+	html:root body.tc-body {
+		line-height: var(--tp-line-height);
+	}
+	html:root body.tc-body .tc-tiddler-frame :is(.tc-tiddler-body, .tc-tiddler-preview-preview) {
+		line-height: var(--tp-body-line-height);
+	}
+	/* the links of the lists stay 24px apart (WCAG 2.5.8) */
+	html:root body.tc-body .tc-sidebar-lists .tc-tab-content {
+		line-height: 24px;
+	}
+	html :where(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, ul, ol, dl, table, pre, blockquote):where(:not(li *, td *, .tc-control-panel *, .tc-plugin-info *)) {
+		margin-block: 0.6em;
+	}
+	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) h1:where(:not(.tc-control-panel *, .tc-plugin-info *)) {
+		font-size: 1.65em;
+		margin: 0.75em 0 0.3em;
+	}
+	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) h2:where(:not(.tc-control-panel *, .tc-plugin-info *)) {
+		font-size: 1.35em;
+		margin: 0.8em 0 0.3em;
+	}
+	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) h3:where(:not(.tc-control-panel *, .tc-plugin-info *)) {
+		font-size: 1.15em;
+		margin: 0.8em 0 0.25em;
+	}
+	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h4, h5, h6):where(:not(.tc-control-panel *, .tc-plugin-info *)) {
+		margin: 0.7em 0 0.2em;
+	}
+	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
+		margin-block: 1.4em;
+	}
+	html :where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+		padding-block: 3px;
+	}
+
+	/* Tiddlers and page */
+	html:root body.tc-body .tc-tiddler-frame {
+		margin-bottom: 14px;
+	}
+	html:root body.tc-body .tc-titlebar .tc-title {
+		font-size: 0.86em;
+	}
+	html:root body.tc-body .tc-tiddler-view-frame .tc-tags-wrapper {
+		margin-block: 2px 4px;
+	}
+	html:root body.tc-body .tc-tiddler-view-frame .tc-subtitle {
+		margin-bottom: 8px;
+	}
+	html:root body.tc-body .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body {
+		padding-top: 12px;
+	}
+	html:root body.tc-body .tc-page-controls {
+		margin-block: 6px;
+	}
+	html:root body.tc-body .tc-tab-set > .tc-tab-content:not(.tc-vertical) {
+		margin-top: 0.5em;
+	}
+
+	/* Icon buttons: page, tiddlers, search, toolbar of the editor */
+	html:root body.tc-body :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible,
+	html:root body.tc-body button.tc-btn-invisible.tc-hide-sidebar-btn,
+	html:root body.tc-body .tc-search :is(button.tc-btn-invisible, a) {
+		min-width: 32px;
+		min-height: 32px;
+	}
+	html:root body.tc-body .tc-tiddler-controls > button.tc-btn-invisible,
+	html:root body.tc-body .tc-tiddler-controls > :not(.tc-drop-down) > button.tc-btn-invisible {
+		min-width: 34px;
+		margin-inline-start: 6px;
+	}
+	html:root body.tc-body .tc-tiddler-controls button.tc-btn-invisible:not(.tc-drop-down *) svg {
+		width: 22px;
+		height: 22px;
+	}
+	html:root body.tc-body .tc-page-controls button.tc-btn-invisible:not(.tc-drop-down *) {
+		min-width: 34px;
+		margin-inline-end: 6px;
+	}
+	html:root body.tc-body .tc-editor-toolbar button {
+		min-width: 32px;
+		min-height: 32px;
+		padding: 6px;
+	}
+	html:root body.tc-body .tc-editor-toolbar button.tc-text-editor-toolbar-item-adjunct {
+		min-width: 24px;
+		padding-inline: 4px;
+	}
+
+	/* Buttons, fields and lists: drawn 32px (a field has 4px of transparent border on each side) */
+	html:root body.tc-body button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button),
+	html:root body.tc-body .tc-btn-big-green {
+		min-height: 32px;
+	}
+	html:root body.tc-body :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), select):not(.tc-titlebar) {
+		min-height: 40px;
+	}
+	html:root body.tc-body button.tc-btn-invisible:is(.tc-btn-dropdown, .tc-type-selector .tc-btn-icon):not(.tc-editor-toolbar *) {
+		min-width: 32px;
+		min-height: 32px;
+	}
+	html:root body.tc-body .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible,
+	html:root body.tc-body .tc-tiddler-frame[data-tiddler-title^="$:/"] table:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) button.tc-btn-invisible.tc-btn-dropdown {
+		min-height: 32px;
+		height: 32px;
+	}
+	html:root body.tc-body :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) :is(.tc-keyboard, .tc-add-tag-name) input.tc-popup-handle {
+		width: calc(var(--nk-combo-width) - 28px);
+	}
+	html:root body.tc-body .tc-control-panel div.tc-edit-texteditor > .cm-editor {
+		min-height: 32px;
+	}
+	html:root body.tc-body .tc-control-panel div.tc-edit-texteditor > .cm-editor .cm-content {
+		padding-block: 2px;
+	}
+	html:root body.tc-body :is(.tc-drop-down :is(a, button):not(.tc-tab-buttons > button), .tc-block-dropdown a) {
+		min-height: 32px;
+	}
+	html:root body.tc-body .nk-pm-layer > summary {
+		min-height: 32px;
+		padding-block: 0.3em;
+	}
+
+	/* Tabs, and the pencil of wikilabs/link-to-tabs inside them (styles/controls) */
+	html:root body.tc-body .tc-tab-buttons > button {
+		min-height: 32px;
+	}
+	html:root body.tc-body .tc-tab-buttons.tc-vertical > button.tc-tab-selected::before {
+		inset-block: 7px;
+	}
+	html .tc-tab-buttons > .wltc-link-to-tab:is(.wltc-link-to-tab) > a:has(> svg.tc-image-edit-button) {
+		block-size: 32px;
+		padding-block-start: 6px;
+	}
+	html .tc-tab-buttons.tc-vertical > .wltc-link-to-tab:is(.wltc-link-to-tab) {
+		margin-block-start: -31px;
+	}
+	@supports (anchor-name: --a) {
+		html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:is(.wltc-link-to-tab):has(> a > svg.tc-image-edit-button) > a {
+			padding: 0;
+		}
+		html .tc-tab-buttons:not(.tc-vertical) > .wltc-link-to-tab:is(.wltc-link-to-tab):has(> a > svg.tc-image-edit-button) svg {
+			margin-block-start: 5px;
+		}
+	}
+}
+/* Room around the tiddlers, where the sidebar stands beside them (breakpoint of Vanilla); on a narrow
+   window Vanilla already takes little */
+@media not all and (any-pointer: coarse) {
+	@media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
+		html:root body.tc-body .tc-tiddler-frame {
+			padding: 18px 28px 22px;
+		}
+		html:root body.tc-body .tc-story-river {
+			padding-top: 22px;
+		}
+		html:root body.tc-body .tc-sidebar-scrollable {
+			padding-top: 46px;
+		}
+	}
+}
