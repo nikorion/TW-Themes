@@ -10,3 +10,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- Les liens des palettes sombres sont plus colorés et moins pastel : Lc 65 au moins au lieu de 75, toujours au-dessus de 7:1 (niveau AAA).
 * (2026-12-22) -- Folio, plus près de l’encre et de la gouache : le lien interne de la palette sombre est plus mat, accordé aux tags ; dans la palette claire, le texte sélectionné à la souris prend un lavis de cyan pâle au lieu d’un turquoise vif.
 * (2026-12-22) -- Folio (Dark) : le texte surligné prend le bleu 850 de Flexoki, plus mat et aussi visible que le bleu saturé d’avant.
+* (2026-12-22) -- 16 couleurs pour les tags dans chaque palette : 8 teintes, chacune soutenue et claire, toutes lisibles sous le texte du tag. Les thèmes Folio et Kern les proposent dans le gestionnaire de tags.

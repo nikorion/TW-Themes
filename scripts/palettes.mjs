@@ -25,6 +25,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { toHex } from "./effects.mjs";
+import { MIN_GAP, TAG_NAMES, gap, softened } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -337,6 +338,30 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			const need = `>= ${minRatio}` + (minLc ? `, Lc >= ${minLc}` : "");
 			console.log(`  ${ok ? "✅" : "❌"} ${t} on ${b}: ${r.toFixed(2)}:1, Lc ${lc.toFixed(1)} (${need})`);
 		}
+
+		// Colours of the tags (scripts/tag-colours.mjs): each tone, then any other colour once softened,
+		// under the text of the tags; the two closest tones, the default tag included; and the softened
+		// colour of an icon beside a tiddler title, 3:1 (WCAG 1.4.11)
+		const get = (k) => parse(resolve(pal, k)), tagText = get("tag-foreground"), paper = get("background");
+		const tag = (label, value, min, unit = "") => {
+			if (!(value >= min)) failures++;
+			console.log(`  ${value >= min ? "✅" : "❌"} ${label}: ${value.toFixed(value < 20 ? 2 : 1)}${unit} (>= ${min})`);
+		};
+		const list = TAG_NAMES.map((n) => [n, get(`nk-tag-${n}`)]), num = (k) => Number(resolve(pal, k));
+		if (list.some(([, c]) => !c)) {
+			failures++;
+			console.log(`  ❌ tag colours: missing ${list.filter(([, c]) => !c).map(([n]) => n).join(", ")}`);
+			continue;
+		}
+		const others = softened(num("nk-tag-l"), num("nk-tag-c")).map(parse);
+		for (const [label, set] of [["16 tag colours", list.map(([, c]) => c)], ["other tag colours, softened", others]]) {
+			tag(`${label}, lowest contrast of the text`, Math.min(...set.map((c) => ratio(tagText, c))), 7, ":1");
+			tag(`${label}, lowest Lc of the text`, Math.min(...set.map((c) => Math.abs(apca(tagText, c)))), 60);
+		}
+		const all = [["default", get("tag-background")], ...list];
+		const [closest] = all.flatMap(([n, a], i) => all.slice(0, i).map(([m, b]) => ({ pair: `${m} / ${n}`, d: gap(a, b) }))).sort((x, y) => x.d - y.d);
+		tag(`tag colours, smallest gap (${closest.pair}, CIEDE2000)`, closest.d, MIN_GAP);
+		tag("coloured icon of a title, lowest contrast", Math.min(...softened(num("nk-tag-icon-l"), num("nk-tag-c")).map((c) => ratio(parse(c), paper))), 3, ":1");
 	}
 
 	// Auto palette: one entry per key of Vanilla and of every variant

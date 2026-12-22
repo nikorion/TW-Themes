@@ -170,6 +170,25 @@ nk-editor-hl-constant: #2c5512
 nk-editor-hl-variable: #0d544c
 nk-editor-hl-invalid: #99082c
 nk-editor-hl-feature: #184a73
+nk-tag-pink: #F59FB4
+nk-tag-light-pink: #FFCCE3
+nk-tag-red: #FAA695
+nk-tag-light-red: #FFDED9
+nk-tag-orange: #ECA974
+nk-tag-light-orange: #FFD6B3
+nk-tag-yellow: #D1B565
+nk-tag-light-yellow: #F4E9B0
+nk-tag-green: #9EC37A
+nk-tag-light-green: #CEF4D2
+nk-tag-blue: #A3B9E2
+nk-tag-light-blue: #B9E2FF
+nk-tag-purple: #D0A8EE
+nk-tag-light-purple: #E3D7FF
+nk-tag-grey: #BBB7B3
+nk-tag-light-grey: #E1DDD6
+nk-tag-l: 0.85
+nk-tag-c: 0.07
+nk-tag-icon-l: 0.58
 nk-gloss: rgba(255, 255, 255, 1)
 nk-gloss-55: rgba(255, 255, 255, 0.55)
 nk-gloss-85: rgba(255, 255, 255, 0.85)

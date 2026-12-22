@@ -209,6 +209,25 @@ nk-site-iris-4: #DDAF00
 nk-site-iris-5: #00C9C1
 nk-site-iris-6: #76BAFF
 nk-site-iris-flash: #FFFDF5
+nk-tag-pink: #F690AA
+nk-tag-light-pink: #FFC6E0
+nk-tag-red: #F99481
+nk-tag-light-red: #FFDAD3
+nk-tag-orange: #EC9C5B
+nk-tag-light-orange: #FECDA2
+nk-tag-yellow: #CDAB45
+nk-tag-light-yellow: #F4E6A0
+nk-tag-green: #92BB62
+nk-tag-light-green: #C1F4C7
+nk-tag-blue: #5AB7F5
+nk-tag-light-blue: #C0E5FF
+nk-tag-purple: #CA9CEF
+nk-tag-light-purple: #DEDBFF
+nk-tag-grey: #B1AFAA
+nk-tag-light-grey: #E6E4DF
+nk-tag-l: 0.775
+nk-tag-c: 0.11
+nk-tag-icon-l: 0.775
 
 alert-background: <<colour nk-alert-bg>>
 alert-border: <<colour nk-flexoki-red-400>>

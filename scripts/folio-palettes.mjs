@@ -23,6 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, toHex, toOklch } from "./effects.mjs";
+import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = join(root, "src", "palettes", "palettes");
@@ -552,6 +553,8 @@ function build(mode) {
 		...effects.headings,
 		...effects.frame,
 		...effects.siteTitle,
+		// Colours of the tags (scripts/tag-colours.mjs)
+		...Object.entries(FOLIO_TAGS[mode]).map(([k, v]) => `${k}: ${v}`),
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
 	].join("\n");

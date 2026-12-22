@@ -1,0 +1,10 @@
+created: 20261222214500000
+creator: nikorion
+list-before: $:/config/TiddlerColourFilters/color-field
+modified: 20261222214500000
+modifier: nikorion
+tags: $:/tags/TiddlerColourFilter
+title: $:/themes/nikorion/kern/tags/colour-filter
+type: text/vnd.tiddlywiki
+
+[has[color]get[color]trim[]lowercase[]] :map[[$:/plugins/nikorion/palettes/tag-colours]getindex<currentTiddler>] +[!is[blank]addprefix[var(--nk-tag-]addsuffix[)]] :else[has[color]get[color]trim[]!is[blank]addprefix[oklch(from ]addsuffix[ var(--nk-tag-l) min(c, var(--tpc-nk-tag-c)) h)]] :filter[{$:/palette}getindex[nk-tag-l]!is[blank]]

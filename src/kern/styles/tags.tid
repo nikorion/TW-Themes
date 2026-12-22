@@ -1,0 +1,83 @@
+created: 20261222214500000
+creator: nikorion
+modified: 20261222214500000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/tags
+type: text/vnd.tiddlywiki
+
+\rules only html transcludeinline macrocallinline conditional
+
+/* Colours of the tags (request of the user, 2026-12-22: a colour chosen by the user was drawn as it is, too
+   vivid beside the matt tones of the palette). The "color" field of a tag is not changed: tags/colour-filter,
+   an entry of the colour cascade of the core, turns it into a tone of the palette. A colour of the list of
+   the tag manager becomes its tone, nk-tag-<name>; any other keeps its hue, takes the lightness nk-tag-l and
+   loses the chroma above nk-tag-c (relative colour of CSS; a browser that does not know it shows the
+   default tag). A palette without these keys changes nothing: colours as they are.
+   The core gives the same colour to the icon beside the title of a tiddler, which stands on the paper and
+   not under a text: there, the tone takes the lightness nk-tag-icon-l, 3:1 on the tiddler. */
+<%if [{$:/palette}getindex[nk-tag-l]!is[blank]] %>
+html:root {
+	--nk-tag-l: var(--tpc-nk-tag-l);
+<$list filter="[[$:/plugins/nikorion/palettes/tag-colours]indexes[]] :map[[$:/plugins/nikorion/palettes/tag-colours]getindex<currentTiddler>]" variable="name">
+	--nk-tag-<<name>>: var(--tpc-nk-tag-<<name>>);
+</$list>
+}
+html .tc-titlebar .tc-tiddler-title-icon {
+	--nk-tag-l: var(--tpc-nk-tag-icon-l);
+<$list filter="[[$:/plugins/nikorion/palettes/tag-colours]indexes[]] :map[[$:/plugins/nikorion/palettes/tag-colours]getindex<currentTiddler>]" variable="name">
+	--nk-tag-<<name>>: oklch(from var(--tpc-nk-tag-<<name>>) var(--tpc-nk-tag-icon-l) c h);
+</$list>
+}
+<%endif%>
+
+/* The icon of a tag, in the colour of its text: the colour that the core works out for it is not a
+   valid one with a palette whose values refer to others (cream on a pale tag in dark mode) */
+html .tc-tag-label svg {
+	fill: currentColor;
+}
+
+/* List of colours of the tag manager (overrides/tag-manager): the default one alone on its row, then one hue
+   per row, deep and light */
+html .tc-drop-down.nk-tag-choices {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(max-content, 1fr));
+	gap: 2px;
+	padding: 6px;
+	white-space: nowrap;
+}
+html .tc-drop-down.nk-tag-choices[hidden] {
+	display: none;
+}
+html .tc-drop-down.nk-tag-choices > .nk-tag-choice {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	width: auto;
+	margin: 0;
+	padding: 2px 8px;
+	min-height: max(30px, var(--nk-target, 44px));
+	border: 1px solid transparent;
+	border-radius: var(--nk-radius-m, 4px);
+	text-align: start;
+}
+html .tc-drop-down.nk-tag-choices > .nk-tag-choice:first-child,
+html .tc-drop-down.nk-tag-choices > .nk-tag-choice-other {
+	grid-column: 1 / -1;
+}
+html .tc-drop-down.nk-tag-choices .tc-tag-label {
+	max-width: 11em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: inherit;
+}
+/* The colour in use: a frame and a tick */
+html .tc-drop-down.nk-tag-choices > .nk-tag-choice[aria-pressed="true"] {
+	border-color: var(--tpc-primary);
+}
+html .tc-drop-down.nk-tag-choices > .nk-tag-choice[aria-pressed="true"]::after {
+	content: "\2713" / "";
+	margin-inline-start: auto;
+	color: var(--tpc-primary);
+}

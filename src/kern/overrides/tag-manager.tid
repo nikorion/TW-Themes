@@ -1,0 +1,161 @@
+color: #bbb
+created: 20261222214500000
+creator: nikorion
+icon: $:/core/images/tag-button
+modified: 20261222214500000
+modifier: nikorion
+title: $:/TagManager
+type: text/vnd.tiddlywiki
+
+\define lingo-base() $:/language/TagManager/
+
+\define iconEditorTab(type)
+\whitespace trim
+<$link to=""><<lingo Icons/None>></$link>
+<$list filter="[all[shadows+tiddlers]is[image]] [all[shadows+tiddlers]tag[$:/tags/Image]] -[type[application/pdf]] +[sort[title]] +[$type$is[system]]">
+	<$link to={{!!title}}>
+		<$transclude/> <$view field="title"/>
+	</$link>
+</$list>
+\end
+
+\define iconEditor(title)
+\whitespace trim
+<div class="tc-drop-down-wrapper">
+	<$button popupTitle={{{ [[$:/state/popup/icon/]addsuffix<__title__>] }}} class="tc-btn-invisible tc-btn-dropdown">
+		{{$:/core/images/down-arrow}}
+	</$button>
+	<$reveal stateTitle={{{ [[$:/state/popup/icon/]addsuffix<__title__>] }}} type="popup" position="belowleft" text="" default="">
+		<div class="tc-drop-down">
+			<$linkcatcher actions="""<$action-setfield $tiddler=<<__title__>> icon=<<navigateTo>>/>""">
+				<<iconEditorTab type:"!">>
+				<hr/>
+				<<iconEditorTab type:"">>
+			</$linkcatcher>
+		</div>
+	</$reveal>
+</div>
+\end
+
+\define toggleButton(state)
+\whitespace trim
+<$reveal stateTitle=<<__state__>> type="match" text="closed" default="closed">
+	<$button setTitle=<<__state__>> setTo="open" class="tc-btn-invisible tc-btn-dropdown" selectedClass="tc-selected">
+		{{$:/core/images/info-button}}
+	</$button>
+</$reveal>
+<$reveal stateTitle=<<__state__>> type="match" text="open" default="closed">
+	<$button setTitle=<<__state__>> setTo="closed" class="tc-btn-invisible tc-btn-dropdown" selectedClass="tc-selected">
+		{{$:/core/images/info-button}}
+	</$button>
+</$reveal>
+\end
+
+<!-- Tag manager of the core, with one change (request of the user, 2026-12-22): the colour of a tag is
+picked in a closed list instead of the free chooser of the core (150 named colours and a colour field)
+and of the text field of the details row. The list shows the tag itself in each colour, as the active
+palette and theme will draw it (macro tag-pill-body of the core): 16 tones that the palette keeps far
+enough apart (nk-tag-*, scripts/tag-colours.mjs), and the default one, which removes the field. The name
+of the tone stands beside it, so that colour is not the only cue. What is stored is the plain colour of
+$:/plugins/nikorion/palettes/tag-colours: another theme shows it as it is.
+A palette without nk-tag-* keys shows those plain colours. A colour already there but not in the list is
+named as such, and stays until another one is picked.
+Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
+\procedure nk-tag-lingo(key)
+<$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/tag-colours/language/]addsuffix<_lang>addsuffix[/]addsuffix<key>] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/tag-colours/language/en-GB/]addsuffix<key>] }}}/>
+</$transclude>
+</$let>
+\end nk-tag-lingo
+
+\procedure nk-tag-sample(colour)
+\whitespace trim
+<$macrocall $name="tag-pill-body" tag=<<currentTiddler>> icon={{!!icon}} colour=<<colour>> palette={{$:/palette}} element-tag="span"/>
+\end nk-tag-sample
+
+\procedure nk-tag-choice(stored,name)
+\whitespace trim
+<$let _own={{{ [<currentTiddler>get[color]trim[]lowercase[]] }}}
+      _on={{{ [<_own>match<stored>then[true]else[false]] }}}
+      _colour={{{ [{$:/palette}getindex[nk-tag-l]!is[blank]then<name>!is[blank]addprefix[var(--nk-tag-]addsuffix[)]] :else[<stored>] }}}>
+<$button class="tc-btn-invisible nk-tag-choice" aria-pressed=<<_on>>>
+<%if [<stored>!is[blank]] %>
+<$action-setfield $tiddler=<<currentTiddler>> color=<<stored>>/>
+<%else%>
+<$action-deletefield $tiddler=<<currentTiddler>> $field="color"/>
+<%endif%>
+<$transclude $variable="nk-tag-sample" colour=<<_colour>>/>
+<span class="nk-tag-choice-name"><$transclude $variable="nk-tag-lingo" key={{{ [<name>!is[blank]else[default]addprefix[Colour/]] }}}/></span>
+</$button>
+</$let>
+\end nk-tag-choice
+
+\procedure color-picker-button()
+\whitespace trim
+\function _data() [[$:/plugins/nikorion/palettes/tag-colours]]
+<div class="tc-drop-down-wrapper">
+<$button class="tc-btn-invisible" tooltip={{$:/language/TagManager/Colour/Heading}} aria-label={{$:/language/TagManager/Colour/Heading}} popup={{{ [[$:/state/tag-manager/color/]addsuffix<currentTiddler>] }}}>{{$:/core/images/palette}}</$button>
+<$reveal type="popup" tag="div" class="tc-drop-down tc-popup-keep nk-tag-choices" state={{{ [[$:/state/tag-manager/color/]addsuffix<currentTiddler>] }}}>
+<$transclude $variable="nk-tag-choice" stored="" name=""/>
+<$list filter="pink light-pink red light-red orange light-orange yellow light-yellow green light-green blue light-blue purple light-purple grey light-grey" variable="_name">
+<$transclude $variable="nk-tag-choice" stored={{{ [<_data>indexes[]] :filter[<_data>getindex<currentTiddler>match<_name>] }}} name=<<_name>>/>
+</$list>
+<$list filter="[<currentTiddler>get[color]trim[]lowercase[]!is[blank]] -[<_data>indexes[]]" variable="_other">
+<div class="nk-tag-choice nk-tag-choice-other">{{||$:/core/ui/TagTemplate}}<span class="nk-tag-choice-name"><$transclude $variable="nk-tag-lingo" key="Other"/> <code><$text text={{!!color}}/></code></span></div>
+</$list>
+</$reveal>
+</div>
+\end
+
+\whitespace trim
+<table class="tc-tag-manager-table">
+<tbody>
+	<tr>
+		<th><<lingo Colour/Heading>></th>
+		<th class="tc-tag-manager-tag"><<lingo Tag/Heading>></th>
+		<th><<lingo Count/Heading>></th>
+		<th><<lingo Icon/Heading>></th>
+		<th><<lingo Info/Heading>></th>
+	</tr>
+	<$list filter="[tags[]!is[system]sort[title]]">
+		<tr>
+			<td><$transclude $variable="color-picker-button"/></td>
+			<td>{{||$:/core/ui/TagTemplate}}</td>
+			<td><$count filter="[all[current]tagging[]]"/></td>
+			<td>
+				<$macrocall $name="iconEditor" title={{!!title}}/>
+			</td>
+			<td>
+				<$macrocall $name="toggleButton" state={{{ [[$:/state/tag-manager/]addsuffix<currentTiddler>] }}} />
+			</td>
+		</tr>
+		<tr>
+			<td></td>
+			<td colspan="4">
+				<$reveal stateTitle={{{ [[$:/state/tag-manager/]addsuffix<currentTiddler>] }}} type="match" text="open" default="">
+					<table>
+						<tbody>
+							<tr>
+								<td><<lingo Icon/Heading>></td>
+								<td><$edit-text field="icon" tag="input" size="45"/></td>
+							</tr>
+						</tbody>
+					</table>
+				</$reveal>
+			</td>
+		</tr>
+	</$list>
+	<tr>
+		<td></td>
+		<td style="position:relative;">
+			{{$:/core/ui/UntaggedTemplate}}
+		</td>
+		<td>
+			<small class="tc-menu-list-count"><$count filter="[untagged[]!is[system]] -[tags[]]"/></small>
+		</td>
+		<td></td>
+		<td></td>
+	</tr>
+</tbody>
+</table>
