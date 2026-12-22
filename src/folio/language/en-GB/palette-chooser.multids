@@ -4,6 +4,7 @@ type: text/vnd.tiddlywiki
 Group/Light: Light
 Group/Dark: Dark
 Group/ThisWiki: This wiki
+Group/CoreSingles: TiddlyWiki, without a light or dark twin
 Role/Title: Tiddler titles
 Role/Link: Links
 Role/Code: Inline code

@@ -4,6 +4,7 @@ type: text/vnd.tiddlywiki
 Group/Light: Claires
 Group/Dark: Sombres
 Group/ThisWiki: Ce wiki
+Group/CoreSingles: TiddlyWiki, sans jumelle claire ou sombre
 Role/Title: Titres des tiddlers
 Role/Link: Liens
 Role/Code: Code dans le texte

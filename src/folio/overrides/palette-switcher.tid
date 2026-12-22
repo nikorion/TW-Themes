@@ -12,7 +12,8 @@ at the request of the user), by theme or plugin, then those of this wiki, then t
 each palette as a card with its preview. In each group
 a light column and a dark column: the light and dark palettes of a family (same name without
 light, dark, day or night) sit on the same row, the palettes without a twin below them, each in
-its column (choice of the user, 2026-12-20). Light or dark as seen, from the background of the
+its column (choice of the user, 2026-12-20); those of TiddlyWiki without a twin make a last group of
+their own (request of the user, 2026-12-22). Light or dark as seen, from the background of the
 tiddlers, whatever the color-scheme field says (choice of the user, 2026-12-22): nk-palettes-dark-list
 of the palettes plugin. Auto palettes (color-scheme "light dark") are left out:
 a theme selects its own (choice of the user, 2026-12-08).
@@ -132,7 +133,8 @@ of two (choice of the user, 2026-12-20). -->
 <%endif%>
 </$let>
 \end nk-palette-family-cards
-\procedure nk-palette-group(filter, key, caption)
+<!-- show: "pairs" or "singles" for only the palettes with or without a twin, else both -->
+\procedure nk-palette-group(filter, key, caption, show)
 <%if [subfilter<filter>first[]] %>
 <div class="nk-palette-group">
 <%if [<key>!match[]] %>
@@ -144,9 +146,13 @@ of two (choice of the user, 2026-12-20). -->
 <div class="nk-palette-pairs">
 <div class="nk-palette-pairs-head"><<nk-palette-lingo Group/Light>></div>
 <div class="nk-palette-pairs-head"><<nk-palette-lingo Group/Dark>></div>
+<%if [<show>!match[singles]] %>
 <$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="pairs"/></$list>
-<div class="nk-palette-cell nk-palette-singles"><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="light"/></$list></div>
-<div class="nk-palette-cell nk-palette-singles"><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="dark"/></$list></div>
+<%endif%>
+<%if [<show>!match[pairs]] %>
+<div class={{{ [<show>match[singles]then[nk-palette-cell]else[nk-palette-cell nk-palette-singles]] }}}><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="light"/></$list></div>
+<div class={{{ [<show>match[singles]then[nk-palette-cell]else[nk-palette-cell nk-palette-singles]] }}}><$list filter="[subfilter<_families>]" variable="_family"><$transclude $variable="nk-palette-family-cards" filter=<<filter>> family=<<_family>> mode="dark"/></$list></div>
+<%endif%>
 </div>
 </$let>
 </div>
@@ -159,7 +165,8 @@ of two (choice of the user, 2026-12-20). -->
 <$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]] :filter[shadowsource[]match<_source>]" caption={{{ [<_source>get[name]else<_source>] }}}/>
 </$list>
 <$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]!is[shadow]]" key="Group/ThisWiki"/>
-<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]]" caption="TiddlyWiki"/>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]]" caption="TiddlyWiki" show="pairs"/>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]]" key="Group/CoreSingles" show="singles"/>
 </div>
 </$wikify>
 </$linkcatcher>
