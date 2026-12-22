@@ -160,3 +160,69 @@ html body.tc-body .tc-drop-down .nk-palette-preview {
 	height: 1.4em;
 	border-radius: 50%;
 }
+
+/* Palette editor: one folding box per layer of colours (overrides/palette-manager), each with its
+   own edge and tint so they cannot be taken for one another */
+html body.tc-body .nk-pm-layer {
+	--nk-pm-edge: var(--tpc-primary);
+	margin: 1em 0;
+	border: 1px solid var(--tpc-table-border);
+	border-left: 0.5em solid var(--nk-pm-edge);
+	border-radius: var(--nk-radius-xl);
+}
+
+html body.tc-body .nk-pm-layer-roles {
+	--nk-pm-edge: var(--tpc-code-foreground);
+}
+
+html body.tc-body .nk-pm-layer-tiddlywiki {
+	--nk-pm-edge: var(--tpc-tiddler-title-foreground);
+}
+
+html body.tc-body .nk-pm-layer > summary {
+	min-height: 44px;
+	box-sizing: border-box;
+	padding: 0.65em 0.75em;
+	background: color-mix(in srgb, var(--nk-pm-edge) 12%, var(--tpc-background));
+	font-weight: bold;
+	cursor: pointer;
+}
+
+/* The colours take the whole width of the tiddler, so that the fields show their whole value */
+html body.tc-body .nk-pm-layer {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+html body.tc-body .nk-pm-table {
+	width: 100%;
+}
+
+html body.tc-body .nk-pm-layer > .nk-pm-table {
+	width: calc(100% - 1em);
+	margin: 0.5em;
+}
+
+html body.tc-body .nk-pm-table td:first-child {
+	width: 16em;
+}
+
+html body.tc-body .nk-pm-table td:last-child input {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* A value the colour picker cannot show (link to another colour, transparency): its colour as is */
+html body.tc-body .nk-pm-swatch {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 2em;
+	border: 1px solid var(--tpc-muted-foreground);
+	border-radius: var(--nk-radius-m);
+}
+
+/* The core wraps the editor in a paragraph, which would keep it to the reading measure */
+html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> .nk-pm-layer, > .nk-pm-table) {
+	max-width: none;
+}

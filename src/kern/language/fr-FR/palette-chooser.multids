@@ -13,3 +13,7 @@ Role/Site: Titre du wiki
 Role/Accent: Accent
 Role/External: Liens externes
 Role/Text: Texte
+Layer/Base: Couleurs de base
+Layer/Roles: Rôles
+Layer/TiddlyWiki: Couleurs de TiddlyWiki
+Undo: Rétablir la couleur supprimée

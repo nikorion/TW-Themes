@@ -1,0 +1,169 @@
+created: 20261222100000000
+creator: nikorion
+modified: 20261222100000000
+modifier: nikorion
+title: $:/PaletteManager
+type: text/vnd.tiddlywiki
+
+<!-- Palette editor of the core ("show editor"), with the colours grouped by layer (request of the
+user, 2026-12-22): base colours (literal values of the palette's own keys that other keys point to,
+or named flexoki-*), roles (the other keys of its own), then the colours of TiddlyWiki (the keys of
+Vanilla). Each layer folds, closed by default. A palette with no key of its own keeps the single list of the core, unfolded.
+A value the colour picker cannot show (a link to another colour, transparency) shows its colour
+in a plain swatch, in place of the core's black picker and its unfolding arrow (2026-12-22).
+Deleting a colour keeps its row and its value in a state tiddler: an undo button takes the place
+of the trash until the page is reloaded. If undoing brings a shadow palette back to its original
+content, the copy is deleted so that it no longer counts as modified (2026-12-22).
+The checkbox of the core listing the colour names that are not in the palette is left out
+(choice of the user, 2026-12-22).
+Everything else is the core's $:/PaletteManager: compare on each TiddlyWiki upgrade. -->
+\procedure nk-palette-lingo(key)
+<$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/]addsuffix<_lang>addsuffix[/]addsuffix<key>] }}}>
+<$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/en-GB/]addsuffix<key>] }}}/>
+</$transclude>
+</$let>
+\end nk-palette-lingo
+\define lingo-base() $:/language/ControlPanel/Palette/Editor/
+\define describePaletteColour(colour)
+<$transclude tiddler="$:/language/Docs/PaletteColours/$colour$"><$text text="$colour$"/></$transclude>
+\end
+\define edit-colour-placeholder()
+ edit $(colourName)$
+\end
+
+\procedure palette-manager-colour-row-segment()
+\whitespace trim
+<$edit-text index=<<colourName>> tag="input" placeholder=<<edit-colour-placeholder>> default=""/>
+<br>
+<$let _raw={{{ [<currentTiddler>getindex<colourName>trim[]] }}} _hex="^#[0-9a-fA-F]{6}$">
+<%if [<_raw>!match[]!regexp<_hex>] %>
+<$wikify name="_resolved" text=<<_raw>> mode="inline">
+<span class="nk-pm-swatch" role="img" style.background-color={{{ [<_resolved>trim[]] }}} title={{{ [<_resolved>trim[]] }}} aria-label={{{ [<_resolved>trim[]] }}}/>
+</$wikify>
+<%else%>
+<$edit-text index=<<colourName>> type="color" tag="input" class="tc-palette-manager-colour-input"/>
+<%endif%>
+</$let>
+\end palette-manager-colour-row-segment
+
+\define palette-manager-colour-row()
+\whitespace trim
+<tr>
+<td>
+<span style="float:right;">
+<$let nk-state=<<nk-pm-state>>>
+<%if [<currentTiddler>indexes[]match<colourName>] %>
+<$button tooltip={{$:/language/ControlPanel/Palette/Editor/Delete/Hint}} aria-label={{$:/language/ControlPanel/Palette/Editor/Delete/Hint}} class="tc-btn-invisible" actions=<<nk-pm-delete-actions>>>
+{{$:/core/images/delete-button}}</$button>
+<%elseif [<nk-state>is[tiddler]] %>
+<$wikify name="nk-undo" text="<<nk-palette-lingo Undo>>" mode="inline">
+<$button tooltip={{{ [<nk-undo>trim[]] }}} aria-label={{{ [<nk-undo>trim[]] }}} class="tc-btn-invisible" actions=<<nk-pm-undo-actions>>>
+{{$:/themes/nikorion/kern/images/undo}}</$button>
+</$wikify>
+<%endif%>
+</$let>
+</span>
+''<$macrocall $name="describePaletteColour" colour=<<colourName>>/>''<br/>
+<$macrocall $name="colourName" $output="text/plain"/>
+</td>
+<td>
+<<palette-manager-colour-row-segment>>
+</td>
+</tr>
+\end
+
+\function nk-pm-state() [<currentTiddler>addprefix[$:/state/nikorion/palette-undo/]addsuffix[/]addsuffix<colourName>]
+\function nk-pm-undo-prefix() [<nk-pm-palette>addprefix[$:/state/nikorion/palette-undo/]addsuffix[/]]
+\function nk-pm-deleted() [all[tiddlers]prefix<nk-pm-undo-prefix>removeprefix<nk-pm-undo-prefix>]
+\function nk-pm-listed() [<nk-pm-palette>indexes[]] [function[nk-pm-deleted]] +[sort[]]
+
+\procedure nk-pm-delete-actions()
+<$action-setfield $tiddler=<<nk-state>> text={{{ [<currentTiddler>getindex<colourName>] }}}/>
+<$action-setfield $index=<<colourName>>/>
+\end nk-pm-delete-actions
+
+\function nk-pm-current-entries() [<nk-pm-target>indexes[]] :map[<nk-pm-target>getindex<currentTiddler>else[]trim[]addprefix[: ]addprefix<currentTiddler>]
+\function nk-pm-current-fields() [enlist<nk-pm-field-names>] :map[<nk-pm-target>get<currentTiddler>else[]addprefix[=]addprefix<currentTiddler>]
+\function nk-pm-current() [function[nk-pm-current-entries]] [function[nk-pm-current-fields]]
+\function nk-pm-shadow-text() [<nk-pm-source>get[text]jsonget[tiddlers],<nk-pm-target>,[text]]
+\function nk-pm-shadow-entries() [function[nk-pm-shadow-text]splitregexp<nk-pm-eol>!prefix[#]regexp[:]search-replace::regexp<nk-pm-line>,[$1: $2]]
+\function nk-pm-shadow-fields() [enlist<nk-pm-field-names>] :map[<nk-pm-source>get[text]jsonget[tiddlers],<nk-pm-target>,<currentTiddler>else[]addprefix[=]addprefix<currentTiddler>]
+\function nk-pm-shadow() [function[nk-pm-shadow-entries]] [function[nk-pm-shadow-fields]]
+\function nk-pm-added() [function[nk-pm-current]] -[function[nk-pm-shadow]]
+\function nk-pm-removed() [function[nk-pm-shadow]] -[function[nk-pm-current]]
+\function nk-pm-changes() [function[nk-pm-added]] [function[nk-pm-removed]]
+
+\procedure nk-pm-reset-if-pristine()
+<!-- a shadow palette back to its original content is no longer "modified": drop the copy -->
+<$let nk-pm-target=<<currentTiddler>>
+	nk-pm-source={{{ [<currentTiddler>shadowsource[]] }}}
+	nk-pm-field-names="name description color-scheme tags type"
+	nk-pm-eol="\r?\n"
+	nk-pm-line="^\s*([^:]*?)\s*:\s*(.*?)\s*$">
+<$action-deletetiddler $filter="[<nk-pm-target>is[shadow]is[tiddler]] :filter[function[nk-pm-changes]count[]match[0]]"/>
+</$let>
+\end nk-pm-reset-if-pristine
+
+\procedure nk-pm-undo-actions()
+<$action-setfield $index=<<colourName>> $value={{{ [<nk-state>get[text]else[]] }}}/>
+<$action-deletetiddler $tiddler=<<nk-state>>/>
+<<nk-pm-reset-if-pristine>>
+\end nk-pm-undo-actions
+
+\function nk-pm-standard() [[$:/palettes/Vanilla]indexes[]]
+\function nk-pm-refs() [function[nk-pm-listed]] :map:flat[function[nk-pm-value]trim[]removeprefix[<<colour]removesuffix[>>]trim[]]
+\function nk-pm-is-base() [all[current]regexp[^(nk-)?flexoki-]] ~[function[nk-pm-refs]match<currentTiddler>]
+\function nk-pm-own() [function[nk-pm-listed]] -[function[nk-pm-standard]]
+\function nk-pm-value() [<nk-pm-palette>getindex<currentTiddler>] ~[<nk-pm-undo-prefix>addsuffix<currentTiddler>get[text]] ~[[]]
+\function nk-pm-literal() [function[nk-pm-value]!prefix[<]]
+\function nk-pm-base() [function[nk-pm-own]] :filter[function[nk-pm-literal]] :filter[function[nk-pm-is-base]]
+\function nk-pm-roles() [function[nk-pm-own]] -[function[nk-pm-base]]
+\function nk-pm-main() [function[nk-pm-listed]] :intersection[function[nk-pm-standard]]
+
+\procedure nk-pm-rows(filter)
+<$list filter="[subfilter<filter>]" variable="colourName"> <<palette-manager-colour-row>> </$list>
+\end nk-pm-rows
+
+\procedure nk-pm-layer(filter, key, slug)
+\whitespace trim
+<%if [subfilter<filter>count[]compare:number:gt[0]then[yes]] %>
+<details class={{{ [<slug>addprefix[nk-pm-layer nk-pm-layer-]] }}}>
+<summary><$transclude $variable="nk-palette-lingo" key=<<key>>/>&#32;<span class="nk-pm-count">(<$text text={{{ [subfilter<filter>count[]] }}}/>)</span></summary>
+<table class="nk-pm-table"><tbody><$transclude $variable="nk-pm-rows" filter=<<filter>>/></tbody></table>
+</details>
+<%endif%>
+\end nk-pm-layer
+
+\define palette-manager-table()
+\whitespace trim
+<$let nk-pm-palette=<<currentTiddler>>>
+<!-- layers only when the palette has colours of its own, else the single table of the core -->
+<%if [function[nk-pm-own]count[]compare:number:gt[0]then[yes]] %>
+<$transclude $variable="nk-pm-layer" filter="[function[nk-pm-base]]" key="Layer/Base" slug="base"/>
+<$transclude $variable="nk-pm-layer" filter="[function[nk-pm-roles]]" key="Layer/Roles" slug="roles"/>
+<$transclude $variable="nk-pm-layer" filter="[function[nk-pm-main]]" key="Layer/TiddlyWiki" slug="tiddlywiki"/>
+<%else%>
+<table class="nk-pm-table"><tbody><$transclude $variable="nk-pm-rows" filter="[function[nk-pm-listed]]"/></tbody></table>
+<%endif%>
+</$let>
+\end
+
+\whitespace trim
+<$set name="currentTiddler" value={{$:/palette}}>
+
+<<lingo Prompt>>&#32;<$link to={{$:/palette}}><$macrocall $name="currentTiddler" $output="text/plain"/></$link>
+
+<$list filter="[all[current]is[shadow]is[tiddler]]" variable="listItem">
+<<lingo Prompt/Modified>>
+&#32;
+<$button message="tm-delete-tiddler" param={{$:/palette}}><<lingo Reset/Caption>></$button>
+</$list>
+
+<$list filter="[all[current]is[shadow]!is[tiddler]]" variable="listItem">
+<<lingo Clone/Prompt>>
+</$list>
+
+<$button message="tm-new-tiddler" param={{$:/palette}}><<lingo Clone/Caption>></$button>
+
+<<palette-manager-table>>
