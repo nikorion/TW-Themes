@@ -50,6 +50,7 @@ nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-700: #1A4F8C
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-l92h: #CCEAFC
+nk-flexoki-blue-l91: #D9E4E4
 nk-flexoki-blue-l42: #084C92
 nk-flexoki-blue-l41h: #02488E
 nk-flexoki-blue-l42c: #084C92
@@ -91,6 +92,7 @@ nk-delete-bg: <<colour nk-flexoki-red-100>>
 nk-selection-bg: <<colour nk-flexoki-blue-700>>
 nk-selection-tx: <<colour nk-flexoki-base-paper>>
 nk-editor-selection-bg: <<colour nk-flexoki-blue-150>>
+nk-editor-match-bg: <<colour nk-flexoki-blue-l91>>
 nk-footnote-bg: <<colour nk-flexoki-blue-50>>
 nk-on-accent: <<colour nk-flexoki-base-paper>>
 nk-backdrop: <<colour nk-flexoki-base-black>>

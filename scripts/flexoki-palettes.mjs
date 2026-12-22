@@ -160,6 +160,12 @@ const TONED = {
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
 	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
 	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
+	// Other occurrences of the word selected in the editor: the selection at 35% over the editor, 45% in
+	// dark mode, where 35% was too faint and 55% too visible (requests of the user, 2026-12-22)
+	"editor-match-bg": {
+		light: tint("blue", "editor-selection-bg", 0.35, "inset"),
+		dark: tint("blue", "editor-selection-bg", 0.45, "inset"),
+	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
 	// Panels out of the flow, by kind
@@ -227,6 +233,7 @@ const ROLES = [
 	["selection-bg", "blue", "700", "700"],
 	["selection-tx", "base", "paper", "paper", [["selection-bg", 7, 75]]],
 	["editor-selection-bg", "blue", "150", "800"],
+	["editor-match-bg", "blue", "50", "900"], // the other occurrences of the selected word (TONED)
 	["footnote-bg", "blue", "50", "950"],
 	["on-accent", "base", "paper", "black"], // text on a solid accent background
 	// Veil behind a modal: black in both modes. It was the text colour, which in dark mode lit the
