@@ -18,6 +18,7 @@ nk-flexoki-base-850: #343331
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
+nk-flexoki-base-l24: #20201F
 nk-flexoki-base-l90: #DEDDD2
 nk-flexoki-base-l77: #B7B5B0
 nk-flexoki-red-200: #F89A8A
@@ -25,16 +26,17 @@ nk-flexoki-red-300: #E8705F
 nk-flexoki-red-400: #D14D41
 nk-flexoki-red-900: #3E1715
 nk-flexoki-red-950: #261312
+nk-flexoki-red-l31: #541A17
 nk-flexoki-red-l85c: #FFBBB1
 nk-flexoki-red-l77: #FF8F80
 nk-flexoki-orange-300: #EC8B49
-nk-flexoki-orange-900: #40200D
+nk-flexoki-orange-l28: #3F1F0C
 nk-flexoki-orange-l85c: #FFBD99
 nk-flexoki-yellow-300: #DFB431
 nk-flexoki-yellow-400: #D0A215
 nk-flexoki-yellow-700: #8E6B01
-nk-flexoki-yellow-900: #3A2D04
 nk-flexoki-yellow-950: #241E08
+nk-flexoki-yellow-l31: #3D2D00
 nk-flexoki-yellow-l85c: #FCC400
 nk-flexoki-yellow-l75: #D6A821
 nk-flexoki-green-200: #BEC97E
@@ -42,6 +44,7 @@ nk-flexoki-green-300: #A0AF54
 nk-flexoki-green-700: #536907
 nk-flexoki-green-850: #313D07
 nk-flexoki-green-900: #252D09
+nk-flexoki-green-l27: #232B07
 nk-flexoki-green-l83c: #BDD750
 nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-900: #122F2C
@@ -53,14 +56,14 @@ nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-850: #133051
-nk-flexoki-blue-900: #12253B
 nk-flexoki-blue-950: #101A24
+nk-flexoki-blue-l27: #15283E
 nk-flexoki-blue-l26: #13253B
 nk-flexoki-blue-l80x: #82C4FF
 nk-flexoki-blue-l84c: #9FD1FF
 nk-flexoki-blue-l75: #71B4F0
 nk-flexoki-purple-300: #A699D0
-nk-flexoki-purple-900: #261C39
+nk-flexoki-purple-l28: #2C223F
 nk-flexoki-purple-l81x: #C0B5FF
 nk-flexoki-purple-l85c: #CDC5FF
 nk-flexoki-magenta-300: #E47DA8
@@ -82,23 +85,23 @@ nk-ui-field: <<colour nk-flexoki-base-600>>
 nk-alert-bg: <<colour nk-flexoki-red-950>>
 nk-notice-bg: <<colour nk-flexoki-yellow-950>>
 nk-panel-bg: <<colour nk-flexoki-base-850>>
-nk-info-bg: <<colour nk-flexoki-blue-900>>
+nk-info-bg: <<colour nk-flexoki-blue-l27>>
 nk-info-line: <<colour nk-flexoki-blue-200>>
-nk-success-bg: <<colour nk-flexoki-green-900>>
+nk-success-bg: <<colour nk-flexoki-green-l27>>
 nk-success-line: <<colour nk-flexoki-green-300>>
-nk-warning-bg: <<colour nk-flexoki-yellow-900>>
+nk-warning-bg: <<colour nk-flexoki-yellow-l31>>
 nk-warning-line: <<colour nk-flexoki-yellow-400>>
-nk-danger-bg: <<colour nk-flexoki-red-900>>
+nk-danger-bg: <<colour nk-flexoki-red-l31>>
 nk-danger-line: <<colour nk-flexoki-red-200>>
 nk-abstract-bg: <<colour nk-flexoki-cyan-900>>
 nk-abstract-line: <<colour nk-flexoki-cyan-300>>
-nk-tip-bg: <<colour nk-flexoki-orange-900>>
+nk-tip-bg: <<colour nk-flexoki-orange-l28>>
 nk-tip-line: <<colour nk-flexoki-orange-300>>
-nk-question-bg: <<colour nk-flexoki-purple-900>>
+nk-question-bg: <<colour nk-flexoki-purple-l28>>
 nk-question-line: <<colour nk-flexoki-purple-300>>
 nk-example-bg: <<colour nk-flexoki-magenta-900>>
 nk-example-line: <<colour nk-flexoki-magenta-300>>
-nk-note-bg: <<colour nk-flexoki-base-900>>
+nk-note-bg: <<colour nk-flexoki-base-l24>>
 nk-note-line: <<colour nk-flexoki-base-400>>
 nk-message-bg: <<colour nk-flexoki-blue-950>>
 nk-highlight-bg: <<colour nk-flexoki-blue-850>>

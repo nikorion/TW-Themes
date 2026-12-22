@@ -134,14 +134,14 @@ function solid(hue, lc) {
 	}
 	throw new Error(`no solid of ${hue} at Lc ${lc}`);
 }
-function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2]) {
+function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2], { linkLc = 65, from = 0.45, by = 0.002 } = {}) {
 	const tx = parse(FLEXOKI.base["100"]), links = [["link", "cyan"], ["link-ext", "blue"], ["link-visited", "purple"]].map(([k, of]) => {
 		const [, C, H] = toOklch(FLEXOKI[of]["400"]);
 		return parse(inGamut(LINK_DARK[k], C, H));
 	});
-	for (let L = 0.45; L > 0.1; L -= 0.002) {
+	for (let L = from; L > 0.1; L -= by) {
 		const c = inGamut(L, chroma, h), b = parse(c);
-		if (Math.abs(apca(tx, b)) >= 85 && links.every((l) => ratio(l, b) >= 7 && Math.abs(apca(l, b)) >= 65)) return [hue, c];
+		if (Math.abs(apca(tx, b)) >= 85 && links.every((l) => ratio(l, b) >= 7 && Math.abs(apca(l, b)) >= linkLc)) return [hue, c];
 	}
 	throw new Error(`no ground of ${hue}`);
 }
@@ -149,6 +149,29 @@ function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2]) {
 const tint = (hue, top, a, under) => (hex) => [hue, toHex(over({ ...parse(hex(top)), a }, parse(hex(under))))];
 // Hue of each kind of panel or callout; "note" is the grey of the base scale (ROLES)
 const KIND_HUES = { info: "blue", success: "green", warning: "yellow", danger: "red", abstract: "cyan", tip: "orange", question: "purple", example: "magenta" };
+// Their ground in dark mode: the hue of Flexoki, as strong as the kind matters (choice of the user,
+// 2026-12-23, board C:\transit\TW-Components\trois-niveaux.html). Before, the same day: the 900 for all, where
+// danger was one of the faintest. Links are at Lc 62 or more on them, still 7:1.
+// - STRONG: the chroma of the 850, as light as the text (Lc 85) and the links (7:1) allow;
+// - EVEN: the chroma of the 900, at 1.15:1 with the tiddler, the same for every hue;
+// - FAINT: 70% of that chroma, at 1.05:1;
+// - PLAIN: the 900 as it is, asked by the user for abstract and example (matt, nothing electric).
+const STRONG = (hue) => { const [, C, h] = toOklch(FLEXOKI[hue]["850"]); return ground(hue, C, h, { linkLc: 60, from: 0.5, by: 0.001 }); };
+const apart = (target, share) => (hue) => {
+	const [, C, h] = toOklch(FLEXOKI[hue]["900"]), tiddler = parse(FLEXOKI.base["950"]), black = parse("#000000");
+	for (let L = 0.15; L < 0.5; L += 0.001) {
+		const c = inGamut(L, C * share, h), b = parse(c);
+		if (ratio(b, tiddler) >= target && ratio(b, black) > ratio(tiddler, black)) return [hue, c];
+	}
+	throw new Error(`no ground of ${hue} at ${target}:1`);
+};
+const EVEN = apart(1.15, 1), FAINT = apart(1.05, 0.7), PLAIN = (hue) => [hue, FLEXOKI[hue]["900"]];
+const KIND_LEVEL = {
+	danger: STRONG, warning: STRONG,
+	info: EVEN, success: EVEN, question: EVEN, tip: EVEN,
+	abstract: PLAIN, example: PLAIN,
+	note: FAINT,
+};
 const TONED = {
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -193,10 +216,8 @@ const TONED = {
 	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
-	// Panels out of the flow and callouts, by kind: the 900 of Flexoki as they are (choice of the user,
-	// 2026-12-23, board C:\transit\TW-Components\calcules-ou-flexoki-900.html), softer and lighter than the
-	// grounds computed before (#03223B, #2D2000, #3A1511). Links are at Lc 62 or more there, still 7:1
-	...Object.fromEntries(Object.entries(KIND_HUES).map(([kind, hue]) => [`${kind}-bg`, { dark: () => [hue, FLEXOKI[hue]["900"]] }])),
+	// Panels out of the flow and callouts, by kind (KIND_LEVEL)
+	...Object.fromEntries(Object.entries(KIND_LEVEL).map(([kind, level]) => [`${kind}-bg`, { dark: () => level(KIND_HUES[kind] ?? "base") }])),
 	"info-badge": { light: tint("blue", "info", 0.2, "info-bg"), dark: () => solid("blue", 60) },
 	"warning-badge": { light: tint("yellow", "warning", 0.2, "warning-bg"), dark: () => solid("yellow", 60) },
 	"danger-badge": { light: tint("red", "danger", 0.2, "danger-bg"), dark: () => solid("red", 60) },
@@ -241,7 +262,7 @@ const ROLES = [
 	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
 	["panel-bg", "base", "paper", "850"],
 	// Those panels by kind (styles/notices), and the callouts of the plugin TW-Components, one kind for each
-	// type: paper in light mode, the 900 of the hue in dark mode (TONED); -line, the strip on their side and
+	// type: paper in light mode, a ground of the hue in dark mode (KIND_LEVEL); -line, the strip on their side and
 	// the icon of a callout, hence Lc 45; -badge and -badge-tx, the round badge (end of this list)
 	...Object.entries(KIND_HUES).flatMap(([kind, hue]) => [
 		[`${kind}-bg`, "base", "paper", "900"],

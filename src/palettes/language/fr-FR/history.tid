@@ -11,4 +11,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- Folio, plus près de l’encre et de la gouache : le lien interne de la palette sombre est plus mat, accordé aux tags ; dans la palette claire, le texte sélectionné à la souris prend un lavis de cyan pâle au lieu d’un turquoise vif.
 * (2026-12-22) -- Folio (Dark) : le texte surligné prend le bleu 850 de Flexoki, plus mat et aussi visible que le bleu saturé d’avant.
 * (2026-12-22) -- 16 couleurs pour les tags dans chaque palette : 8 teintes, chacune soutenue et claire, toutes lisibles sous le texte du tag. Les thèmes Folio et Kern les proposent dans le gestionnaire de tags.
-* (2026-12-23) -- Folio (Dark) : les notifications et les alertes prennent les tons 900 de Flexoki, plus doux et mieux visibles. Les deux palettes Folio reçoivent une couleur pour chaque type de callout du plugin Components.
+* (2026-12-23) -- Folio (Dark) : les notifications et les alertes prennent des fonds plus doux et mieux visibles, plus marqués pour une alerte que pour un simple message. Les deux palettes Folio reçoivent une couleur pour chaque type de callout du plugin Components.
