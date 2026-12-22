@@ -160,11 +160,15 @@ const TONED = {
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
 	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
 	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
+	// Selection in the editor, dark mode: the neutral grey of Flexoki (request of the user, 2026-12-22:
+	// the blue 800 was too close to the colours of the code, cyan strings and blue variables above all).
+	// Every other hue is the one of some token; the grey is as light as that blue
+	"editor-selection-bg": { dark: () => ["base", FLEXOKI.base["800"]] },
 	// Other occurrences of the word selected in the editor: the selection at 35% over the editor, 50% in
 	// dark mode, where 35% and 45% were too faint and 55% too visible (requests of the user, 2026-12-22)
 	"editor-match-bg": {
 		light: tint("blue", "editor-selection-bg", 0.35, "inset"),
-		dark: tint("blue", "editor-selection-bg", 0.5, "inset"),
+		dark: tint("base", "editor-selection-bg", 0.5, "inset"),
 	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
@@ -229,7 +233,7 @@ const ROLES = [
 	["delete-bg", "red", "100", "900"],
 	// Text selected with the mouse: a solid blue under light text, as systems do, the same in both modes
 	// (request of the user, 2026-12-22: the blue 150 and 800 looked too much like highlighted text).
-	// The CodeMirror editor keeps those two: it draws the selection behind the colours of the code
+	// The CodeMirror editor keeps the blue 150, and takes a grey in dark mode (TONED): it draws the selection behind the colours of the code
 	["selection-bg", "blue", "700", "700"],
 	["selection-tx", "base", "paper", "paper", [["selection-bg", 7, 75]]],
 	["editor-selection-bg", "blue", "150", "800"],
