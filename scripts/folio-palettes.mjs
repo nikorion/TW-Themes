@@ -155,7 +155,8 @@ const KIND_HUES = { info: "blue", success: "green", warning: "yellow", danger: "
 // - STRONG: the chroma of the 850, as light as the text (Lc 85) and the links (7:1) allow;
 // - EVEN: the chroma of the 900, at 1.15:1 with the tiddler, the same for every hue;
 // - FAINT: 70% of that chroma, at 1.05:1;
-// - PLAIN: the 900 as it is, asked by the user for abstract and example (matt, nothing electric).
+// - PLAIN: the 900 as it is, asked by the user for abstract, example and warning (matt, nothing electric);
+//   the yellow 900 is already as light as the thresholds allow, STRONG only made it more saturated.
 const STRONG = (hue) => { const [, C, h] = toOklch(FLEXOKI[hue]["850"]); return ground(hue, C, h, { linkLc: 60, from: 0.5, by: 0.001 }); };
 const apart = (target, share) => (hue) => {
 	const [, C, h] = toOklch(FLEXOKI[hue]["900"]), tiddler = parse(FLEXOKI.base["950"]), black = parse("#000000");
@@ -167,9 +168,9 @@ const apart = (target, share) => (hue) => {
 };
 const EVEN = apart(1.15, 1), FAINT = apart(1.05, 0.7), PLAIN = (hue) => [hue, FLEXOKI[hue]["900"]];
 const KIND_LEVEL = {
-	danger: STRONG, warning: STRONG,
+	danger: STRONG,
 	info: EVEN, success: EVEN, question: EVEN, tip: EVEN,
-	abstract: PLAIN, example: PLAIN,
+	warning: PLAIN, abstract: PLAIN, example: PLAIN,
 	note: FAINT,
 };
 const TONED = {

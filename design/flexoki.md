@@ -248,9 +248,9 @@ Les notifications, les alertes et le bandeau de rechargement prennent un fond pr
 
 Depuis le 23 décembre 2026, l’intensité de ces fonds suit leur importance :
 
-- **fort** (danger, avertissement) : aussi clair que le permettent les seuils, avec la saturation de la nuance 850 ;
+- **fort** (danger) : aussi clair que le permettent les seuils, avec la saturation de la nuance 850 ;
 - **moyen** (information, succès, question, conseil) : la saturation de la nuance 900, et le même écart avec le tiddler pour toutes les teintes, 1,15:1 ;
-- **nuance 900 telle quelle** (résumé, exemple) : allégés par le calcul, ces deux fonds perdaient leur aspect mat ;
+- **nuance 900 telle quelle** (avertissement, résumé, exemple) : retouchés par le calcul, ces trois fonds perdaient leur aspect mat, et le jaune 900 est déjà presque aussi clair que les seuils le permettent ;
 - **léger** (note, tâche) : un gris à peine plus clair que le tiddler, 1,05:1.
 
 Le texte y garde Lc 85, et les liens au moins Lc 62 et 7:1. Le texte surligné suit le même principe : le bleu 850 de Flexoki (`#133051`), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent Lc 62 et 7:1. Il remplace un bleu très saturé (`#021B52`), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, pâle (`#C3ECDD`) ou profond (`#002626`) selon le mode. Le pâle est le cyan 100 de Flexoki, à peine éclairci : un lavis de l’encre des tags et des boutons. Il remplace un turquoise vif (`#A6FFFE`) qui faisait plus feutre fluo qu’encre. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 65 au moins (en clair, 4,5:1 et Lc 60). Les liens sont déjà près de cette limite, et un bleu qui la respecte se voit trop peu ou ressemble au surlignage.
