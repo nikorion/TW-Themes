@@ -1,0 +1,23 @@
+title: $:/plugins/nikorion/palettes/ui/dark-list
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+<!-- nk-palettes-dark-list: the titles of the dark palettes, as a title list, to be wikified into a
+variable; every other palette is light. Judged on what is seen, the background of the tiddlers, not
+on the color-scheme field (choice of the user, 2026-12-22: Rocker says dark, its tiddlers are white):
+dark if white stands out on it more than black (contrastcolour macro of the core, which reads every
+CSS colour). The value is rendered with a local colour procedure, as it may refer to another key
+(<<colour background>>). Auto palettes ("light dark"), which are both, are left out. -->
+\procedure nk-palettes-dark-list()
+\whitespace trim
+\procedure colour(name) <$transclude $tiddler=<<_palette>> $index=<<name>>><$transclude $tiddler="$:/palettes/Vanilla" $index=<<name>>/></$transclude>
+<$list filter="[all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]!field:color-scheme[light dark]]" variable="_palette">
+<$wikify name="_paper" text="<<colour tiddler-background>>" mode="inline">
+<$wikify name="_under" text="<<colour background>>" mode="inline">
+<$wikify name="_ink" text="<$macrocall $name='contrastcolour' target=<<_paper>> fallbackTarget=<<_under>> colourA='black' colourB='white'/>" mode="inline">
+<%if [<_ink>match[white]] %><$text text={{{ [<_palette>format:titlelist[]addsuffix[ ]] }}}/><%endif%>
+</$wikify>
+</$wikify>
+</$wikify>
+</$list>
+\end nk-palettes-dark-list

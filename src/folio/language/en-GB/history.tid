@@ -7,3 +7,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- The site title is in the serif of the headings by default; the script font, Rochester, becomes a choice in the settings of the theme.
 * (2026-12-22) -- The shadow of the tiddlers on the page is lighter in light mode, deeper in dark mode with a thin light on the edges, and can be turned off in the settings of the theme.
 * (2026-12-22) -- Rainbow title of the wiki: in dark mode, the band of light that crosses it when the sidebar scrolls works again.
+* (2026-12-22) -- Palette chooser: every palette on one page, without tabs, in the light or the dark column after the background colour of its tiddlers.

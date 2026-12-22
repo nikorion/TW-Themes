@@ -7,11 +7,14 @@ type: text/vnd.tiddlywiki
 
 \whitespace trim
 <!-- Palette chooser (ControlPanel > Appearance > Palette, palette button of the page controls),
-replacing the single list of the core: two tabs, the palettes of TiddlyWiki and the others (by
-theme or plugin, then those of this wiki), each palette as a card with its preview. In each group
+replacing the single list of the core: one page with every palette (two tabs until 2026-12-22, removed
+at the request of the user), by theme or plugin, then those of this wiki, then those of TiddlyWiki,
+each palette as a card with its preview. In each group
 a light column and a dark column: the light and dark palettes of a family (same name without
 light, dark, day or night) sit on the same row, the palettes without a twin below them, each in
-its column (choice of the user, 2026-12-20). Opens on the tab of the current palette. Auto palettes (color-scheme "light dark") are left out:
+its column (choice of the user, 2026-12-20). Light or dark as seen, from the background of the
+tiddlers, whatever the color-scheme field says (choice of the user, 2026-12-22): nk-palettes-dark-list
+of the palettes plugin. Auto palettes (color-scheme "light dark") are left out:
 a theme selects its own (choice of the user, 2026-12-08).
 The preview of each card (nk-palette-preview) replaces the seven swatches of the core: a sample of
 text on the paper and the page, then three dots for the colours that take room when reading
@@ -113,7 +116,8 @@ of two (choice of the user, 2026-12-20). -->
 </$let>
 \end nk-palette-card
 \function nk-palette-family() [<currentTiddler>get[name]else<currentTiddler>search-replace:i:regexp[\s*\(?(light|dark|day|night)\)?$],[]trim[]]
-\function nk-palette-of(filter, family, scheme) [subfilter<filter>] :filter[function[nk-palette-family]match<family>] :filter[get[color-scheme]else[light]match<scheme>] +[sort[name]]
+\function nk-palette-scheme() [enlist<_dark>match<currentTiddler>then[dark]else[light]]
+\function nk-palette-of(filter, family, scheme) [subfilter<filter>] :filter[function[nk-palette-family]match<family>] :filter[function[nk-palette-scheme]match<scheme>] +[sort[name]]
 \procedure nk-palette-family-cards(filter, family, mode)
 <$let
 	_l={{{ [function[nk-palette-of],<filter>,<family>,[light]count[]] }}}
@@ -149,34 +153,13 @@ of two (choice of the user, 2026-12-20). -->
 <%endif%>
 \end nk-palette-group
 <$linkcatcher to="$:/palette">
-<$let
-	_state=<<qualify "$:/state/nikorion/palette-chooser/tab">>
-	_default={{{ [{$:/palette}shadowsource[]match[$:/core]then[tiddlywiki]else[others]] }}}
-	_tab={{{ [<_state>get[text]else<_default>] }}}
->
-<div class="tc-tab-set nk-palette-chooser">
-<div class="tc-tab-buttons">
-<$button set=<<_state>> setTo="tiddlywiki" default=<<_default>> selectedClass="tc-tab-selected" role="switch">
-TiddlyWiki&#32;<span class="nk-palette-count"><$text text={{{ [function[nk-palettes-core]count[]] }}}/></span>
-</$button>
-<$button set=<<_state>> setTo="others" default=<<_default>> selectedClass="tc-tab-selected" role="switch">
-<<nk-palette-lingo Tab/Others>>&#32;<span class="nk-palette-count"><$text text={{{ [function[nk-palettes-others]count[]] }}}/></span>
-</$button>
-</div>
-<div class="tc-tab-divider"/>
-<div class="tc-tab-content">
-<%if [<_tab>match[tiddlywiki]] %>
-<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]]"/>
-<%else%>
+<$wikify name="_dark" text="<<nk-palettes-dark-list>>" mode="inline">
+<div class="nk-palette-chooser">
 <$list filter="[function[nk-palettes-others]is[shadow]shadowsource[]each:value[]sort[]]" variable="_source">
 <$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]] :filter[shadowsource[]match<_source>]" caption={{{ [<_source>get[name]else<_source>] }}}/>
 </$list>
 <$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]!is[shadow]]" key="Group/ThisWiki"/>
-<%if [function[nk-palettes-others]count[]match[0]] %>
-<p class="nk-palette-empty"><<nk-palette-lingo Empty>></p>
-<%endif%>
-<%endif%>
+<$transclude $variable="nk-palette-group" filter="[function[nk-palettes-core]]" caption="TiddlyWiki"/>
 </div>
-</div>
-</$let>
+</$wikify>
 </$linkcatcher>

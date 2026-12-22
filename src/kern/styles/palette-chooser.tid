@@ -12,15 +12,6 @@ type: text/css
    previewed palette (inline styles); its outlines follow the text around it. Sizes in em.
    */
 
-.nk-palette-count {
-	font-size: 0.85em;
-	color: var(--tpc-muted-foreground);
-}
-
-.nk-palette-chooser .tc-tab-content {
-	margin-top: 0.75em;
-}
-
 .nk-palette-group + .nk-palette-group {
 	margin-top: 1.1em;
 }
@@ -111,10 +102,6 @@ html body.tc-body .nk-palette-card a.tc-tiddlylink::after {
 .nk-palette-card-description {
 	font-size: 0.85em;
 	line-height: 1.35;
-	color: var(--tpc-muted-foreground);
-}
-
-.nk-palette-empty {
 	color: var(--tpc-muted-foreground);
 }
 
@@ -222,7 +209,7 @@ html body.tc-body .nk-pm-swatch {
 	border-radius: var(--nk-radius-m);
 }
 
-/* The core wraps the editor in a paragraph, which would keep it to the reading measure */
-html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> .nk-pm-layer, > .nk-pm-table) {
+/* The core wraps the chooser and the editor in a paragraph, which would keep them to the reading measure */
+html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> .nk-pm-layer, > .nk-pm-table, > .nk-palette-chooser) {
 	max-width: none;
 }
