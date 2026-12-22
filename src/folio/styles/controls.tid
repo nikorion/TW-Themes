@@ -1258,3 +1258,13 @@ html .tc-tree :is(button, li span) {
 html .tc-tree svg {
 	fill: var(--tpc-muted-foreground);
 }
+
+/* Narrow window, or zoom at 400% (320px, WCAG 1.4.10, level AA): no horizontal scrolling of the page.
+   A list box is no wider than its place; the button that adds a field takes its own width (10% in
+   Vanilla, it stuck out) and goes to the next line. */
+html select {
+	max-width: 100%;
+}
+html .tc-edit-field-add-button {
+	width: auto;
+}

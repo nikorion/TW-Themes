@@ -10,3 +10,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- Sélecteur de palettes : toutes les palettes sur une seule page, sans onglets, dans la colonne claire ou sombre d’après la couleur de fond de leurs tiddlers. Les palettes de TiddlyWiki sans jumelle claire ou sombre ont leur propre groupe, à la fin.
 * (2026-12-22) -- Dans un wiki en français, le titre des nouveaux brouillons et les descriptifs des palettes, des thèmes et des plugins sont en français.
 * (2026-12-22) -- Affichage compact à la souris, pour voir plus de contenu. Sur un écran tactile, toutes les commandes font 44 pixels au moins, y compris les cases à cocher, les étiquettes et les listes de la barre latérale. Les dossiers de l’explorateur, trop pâles, sont lisibles.
+* (2026-12-22) -- Lignes de 90 caractères au plus, au lieu de 80. Au clavier, la croix d’une étiquette montre son focus, et un lien ne passe plus sous le titre collant. Sur 320 pixels de large, la page ne défile plus de côté.

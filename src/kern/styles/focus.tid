@@ -30,3 +30,23 @@ html :is(input, textarea, select):focus-visible,
 html button:not(.tc-tiddler-controls button):focus-visible {
 	filter: drop-shadow(0 0 3px var(--tpc-nk-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-lift, transparent));
 }
+
+/* The cross of a tag being edited: Vanilla removes its outline, so the keyboard focus was invisible
+   (WCAG 2.4.7, level AA). In the colour of the cross, which contrasts with any colour of tag. */
+html button.tc-btn-invisible.tc-remove-tag-button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+	border-radius: 50%;
+}
+html button.tc-btn-invisible.tc-remove-tag-button:-moz-focusring {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+	border-radius: 50%;
+}
+
+/* Going back with Shift+Tab, a link could take the focus under the sticky title of its tiddler, hidden
+   (WCAG 2.4.11, level AA; option of Vanilla, on in Kern): the page scrolls enough to show it below a
+   title of two lines. */
+html .tc-tiddler-frame :is(a, button, input, select, textarea, summary, [tabindex]):not(.tc-tiddler-title *) {
+	scroll-margin-top: 7rem;
+}

@@ -10,3 +10,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- In a wiki in French, the titles of new drafts and the descriptions of the palettes, themes and plugins are in French.
 * (2026-12-22) -- Glazed paper and sparkles are on by default.
 * (2026-12-22) -- Compact display with a mouse, to see more content. On a touch screen, all controls are 44 pixels at least, checkboxes, tags and lists of the sidebar included. The folders of the explorer, too pale, are legible.
+* (2026-12-22) -- Lines of 90 characters at most, instead of 80. With the keyboard, the cross of a tag shows its focus, and a link no longer goes under the sticky title. On 320 pixels of width, the page no longer scrolls sideways.

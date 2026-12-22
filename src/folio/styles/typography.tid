@@ -118,7 +118,8 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 	margin-top: 0;
 }
 
-/* Reading measure: at most 80 characters per line (WCAG 1.4.8, AAA). The story river may be fluid
+/* Reading measure: at most 90 characters per line (choice of the user, 2026-12-22: 80, the limit of
+   WCAG 1.4.8, level AAA, before; level AA sets none). The story river may be fluid
    (fluid-fixed layout), so the measure is set on the text blocks, not on the tiddler; tables, code
    blocks and pictures keep the whole width. Registered as a length so that the em is resolved
    once, at the body text size, and headings use the same width as the text under them. */
@@ -128,7 +129,7 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 	initial-value: 0px;
 }
 .tc-tiddler-body, .tc-tiddler-preview-preview {
-	--nk-measure: 32.8em;
+	--nk-measure: 36.9em;
 }
 /* Terms of the definition lists (dt, bold) a little lighter than the body text in light mode
    (request of the user, 2026-12-12): role tx-term of the palette, at the level of the body text rule
@@ -142,7 +143,7 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 /* Only the editorial text has the measure (request of the user, 2026-12-12). A paragraph that holds
    something else may use the whole width of the tiddler, wrapping what would not fit, never scrolling:
    a block of the interface (the control panel, a set of tabs: the tabs, 44px high, wrapped onto a
-   second row in 32.8em), form controls written on one line (fields, lists, buttons, checkboxes and
+   second row in the measure), form controls written on one line (fields, lists, buttons, checkboxes and
    radio buttons, which are labels around an input), pictures and frames, display maths. Blocks other
    than p, ul, ol, dl, blockquote and headings never had the measure: code blocks (styles/controls,
    wrapped by the codewrapping setting of Vanilla), tables (styles/tables), figures, details,
