@@ -160,11 +160,11 @@ const TONED = {
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
 	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
 	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
-	// Other occurrences of the word selected in the editor: the selection at 35% over the editor, 45% in
-	// dark mode, where 35% was too faint and 55% too visible (requests of the user, 2026-12-22)
+	// Other occurrences of the word selected in the editor: the selection at 35% over the editor, 50% in
+	// dark mode, where 35% and 45% were too faint and 55% too visible (requests of the user, 2026-12-22)
 	"editor-match-bg": {
 		light: tint("blue", "editor-selection-bg", 0.35, "inset"),
-		dark: tint("blue", "editor-selection-bg", 0.45, "inset"),
+		dark: tint("blue", "editor-selection-bg", 0.5, "inset"),
 	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
