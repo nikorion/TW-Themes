@@ -6,7 +6,7 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
-nk-flexoki-button-l32: #203835
+nk-flexoki-button-l33: #283835
 nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-200: #CECDC3
@@ -25,7 +25,7 @@ nk-flexoki-red-300: #E8705F
 nk-flexoki-red-400: #D14D41
 nk-flexoki-red-900: #3E1715
 nk-flexoki-red-950: #261312
-nk-flexoki-red-l25: #391410
+nk-flexoki-red-l25: #3A1511
 nk-flexoki-red-l85c: #FFBBB1
 nk-flexoki-red-l77: #FF8F80
 nk-flexoki-orange-300: #EC8B49
@@ -34,7 +34,7 @@ nk-flexoki-yellow-300: #DFB431
 nk-flexoki-yellow-400: #D0A215
 nk-flexoki-yellow-700: #8E6B01
 nk-flexoki-yellow-950: #241E08
-nk-flexoki-yellow-l25: #2B1F00
+nk-flexoki-yellow-l25: #2D2000
 nk-flexoki-yellow-l85c: #FCC400
 nk-flexoki-yellow-l75: #D6A821
 nk-flexoki-green-200: #BEC97E
@@ -45,8 +45,8 @@ nk-flexoki-green-900: #252D09
 nk-flexoki-green-l83c: #BDD750
 nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-l74: #53BFB4
-nk-flexoki-cyan-l24: #002525
-nk-flexoki-cyan-l78x: #38D2C5
+nk-flexoki-cyan-l24: #002626
+nk-flexoki-cyan-l79x: #65CFC4
 nk-flexoki-cyan-l83c: #73DDD2
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
@@ -54,7 +54,7 @@ nk-flexoki-blue-400: #4385BE
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l24: #03223B
-nk-flexoki-blue-l25h: #021B51
+nk-flexoki-blue-l25h: #021B52
 nk-flexoki-blue-l26: #13253B
 nk-flexoki-blue-l80x: #82C4FF
 nk-flexoki-blue-l84c: #9FD1FF
@@ -107,10 +107,10 @@ nk-tx-2: <<colour nk-flexoki-base-l77>>
 nk-tx-3: <<colour nk-flexoki-base-400>>
 nk-tx-3-page: <<colour nk-flexoki-base-400>>
 nk-icon: <<colour nk-flexoki-base-400>>
-nk-link: <<colour nk-flexoki-cyan-l78x>>
+nk-link: <<colour nk-flexoki-cyan-l79x>>
 nk-link-ext: <<colour nk-flexoki-blue-l80x>>
 nk-link-visited: <<colour nk-flexoki-purple-l81x>>
-nk-highlight-link: <<colour nk-flexoki-cyan-l78x>>
+nk-highlight-link: <<colour nk-flexoki-cyan-l79x>>
 nk-highlight-link-ext: <<colour nk-flexoki-blue-l80x>>
 nk-highlight-link-visited: <<colour nk-flexoki-purple-l81x>>
 nk-site-title: <<colour nk-flexoki-magenta-l70>>
@@ -129,7 +129,7 @@ nk-info: <<colour nk-flexoki-blue-200>>
 nk-warning: <<colour nk-flexoki-yellow-400>>
 nk-success: <<colour nk-flexoki-green-300>>
 nk-download-bg: <<colour nk-flexoki-green-200>>
-nk-button-bg: <<colour nk-flexoki-button-l32>>
+nk-button-bg: <<colour nk-flexoki-button-l33>>
 nk-info-badge: <<colour nk-flexoki-blue-l75>>
 nk-warning-badge: <<colour nk-flexoki-yellow-l75>>
 nk-danger-badge: <<colour nk-flexoki-red-l77>>

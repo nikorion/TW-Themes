@@ -221,7 +221,7 @@ Chaque accent garde la teinte et le chroma de sa nuance Flexoki, 600 en clair et
 
 Une exception date du 21 décembre 2026 : en mode sombre, le lien interne descend à la clarté 0,84 (`#76E0D4`), pour se rapprocher du cyan de Flexoki. C’est le plus profond qui garde 7:1 et Lc 75. Depuis le 22 décembre 2026, le lien externe (0,851) et le lien visité (0,859) suivent la même règle : la clarté commune de 0,87 ne sert plus à aucun lien.
 
-Le même jour, les 3 liens du mode sombre sont descendus plus bas encore, à Lc 65 au lieu de 75, pour être plus colorés : `#38D2C5`, `#82C4FF` et `#C0B5FF`, aux clartés 0,782, 0,798 et 0,808. À Lc 75, l’écran ne pouvait presque plus saturer le bleu ni le violet, qui restaient des pastels. Leur chroma monte jusqu’à 0,125, un peu plus que celui de Flexoki, là où l’écran le permet. Le contraste WCAG reste au niveau AAA, à 9,2:1 sur les tiddlers.
+Le même jour, les 3 liens du mode sombre sont descendus plus bas encore, à Lc 65 au lieu de 75, pour être plus colorés : `#65CFC4`, `#82C4FF` et `#C0B5FF`, aux clartés 0,788, 0,798 et 0,808. À Lc 75, l’écran ne pouvait presque plus saturer le bleu ni le violet, qui restaient des pastels. Leur chroma reste celui de Flexoki, là où l’écran le permet. Quelques heures plus tôt, le lien interne montait à 0,125 (`#38D2C5`) : il brillait comme un écran et ne s’accordait plus à la gouache mate des tags. Le contraste WCAG reste au niveau AAA, à 9,2:1 environ sur les tiddlers.
 
 Toujours le 22 décembre 2026, les liens du mode clair sont devenus plus vifs. Le lien externe et le lien visité reprennent la nuance 600 de Flexoki sans retouche. Le lien interne descend de son cyan 600 jusqu’à la clarté 0,49 (`#007169`), où il atteint Lc 75 même sous le papier glacé. Tous gardent Lc 75 sur les tiddlers, mais plus 7:1 : le minimum passe à 4,5:1, celui du niveau AA. Sur la page et sur du texte sélectionné, ils descendent vers Lc 70. La clarté de 0,42 ne sert donc plus qu’à la coloration du code.
 
@@ -244,7 +244,7 @@ Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit êt
 
 Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.
 
-Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 65. Le texte surligné suit le même principe : un fond bleu profond (`#021B51`), plus vif que celui des notifications. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, clair (`#A6FFFE`) ou profond (`#002525`) selon le mode. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 65 au moins (en clair, 4,5:1 et Lc 60). Les liens sont déjà près de cette limite, et un bleu qui la respecte se voit trop peu ou ressemble au surlignage.
+Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet de nuance 400 et une pastille opaque. Le texte y garde Lc 85 et les liens Lc 65. Le texte surligné suit le même principe : un fond bleu profond (`#021B52`), plus vif que celui des notifications. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, pâle (`#C3ECDD`) ou profond (`#002626`) selon le mode. Le pâle est le cyan 100 de Flexoki, à peine éclairci : un lavis de l’encre des tags et des boutons. Il remplace un turquoise vif (`#A6FFFE`) qui faisait plus feutre fluo qu’encre. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 65 au moins (en clair, 4,5:1 et Lc 60). Les liens sont déjà près de cette limite, et un bleu qui la respecte se voit trop peu ou ressemble au surlignage.
 
 ### Les valeurs retenues
 
@@ -252,7 +252,7 @@ Les notifications, les alertes et le bandeau de rechargement prennent un fond pr
 |---|---|---|---|
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
 | texte atténué | 600 / 500 | gris, `#585753` | gris, `#B7B5B0` |
-| lien interne | cyan 600 / 400 | `#007169` | `#38D2C5` |
+| lien interne | cyan 600 / 400 | `#007169` | `#65CFC4` |
 | lien externe | bleu 600 / 400 | `#205EA6` | `#82C4FF` |
 | lien visité | violet 600 / 400 | `#5E409D` | `#C0B5FF` |
 | fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
