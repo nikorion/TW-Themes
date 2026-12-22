@@ -1,6 +1,6 @@
 title: $:/palettes/nikorion/kern-auto
-name: Kern Auto
-description: Light or dark following the setting of the system (palettes chosen in the nikorion Palettes settings)
+name: Kern (Auto)
+description: Light or dark, following your system.
 tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: light dark

@@ -5,19 +5,19 @@ The palettes of the nikorion themes, in a plugin of their own so that they are t
 
 ! Flexoki-APCA
 
-* //Flexoki-APCA Light// and //Flexoki-APCA Dark//: the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, darker or lighter where needed (muted text takes another step of the Flexoki scales; links and code keep the hue and saturation of their Flexoki accent and only change lightness, so they stay vivid), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: Lc 90 for body text in the light palette, at least Lc 75 for body text in the dark palette and for links, titles and code, Lc 60 for secondary text. Links stay without underline.
-* //Flexoki-APCA Auto//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later). It is the default palette of the Folio theme.
+* //Flexoki-APCA (Light)// and //Flexoki-APCA (Dark)//: the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, darker or lighter where needed (muted text takes another step of the Flexoki scales; links and code keep the hue and saturation of their Flexoki accent and only change lightness, so they stay vivid), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: at least Lc 85 for body text, Lc 75 for links, headings in the text and code, Lc 60 for secondary text. Links stay without underline.
+* //Flexoki-APCA (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later). It is the default palette of the Folio theme.
 
 They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWiki core, which use the original steps of Flexoki.
 
 ! Kern
 
-* //Kern Light// and //Kern Dark//: soft colours, no pure white or black, text contrast of 7:1 or more; code on a dark block, in the colours of the Obsidian style of highlight.js.
-* //Kern Auto//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → nikorion Palettes// (Kern Light and Kern Dark by default). It is the default palette of the Kern theme.
+* //Kern (Light)// and //Kern (Dark)//: soft colours, no pure white or black, text contrast of 7:1 or more; code on a dark block, in the colours of the Obsidian style of highlight.js.
+* //Kern (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → nikorion Palettes// (Kern (Light) and Kern (Dark) by default). It is the default palette of the Kern theme.
 
 ! Light/dark switch
 
-A sun or moon button in the page toolbar switches the current palette to its light or dark twin (Kern Light ↔ Kern Dark, and also the twins of the core, such as Flexoki Light ↔ Flexoki Dark). From an Auto palette it goes to one of the two palettes it follows; going back to the mode of your system selects the Auto palette again, which then follows the system once more. The button is hidden for a palette without a twin. Show or hide it in //Control Panel → Appearance → Toolbars → Page Toolbar//.
+A sun or moon button in the page toolbar switches the current palette to its light or dark twin (Kern (Light) ↔ Kern (Dark), and also the twins of the core, such as Flexoki Light ↔ Flexoki Dark). From an Auto palette it goes to one of the two palettes it follows; going back to the mode of your system selects the Auto palette again, which then follows the system once more. The button is hidden for a palette without a twin. Show or hide it in //Control Panel → Appearance → Toolbars → Page Toolbar//.
 
 ! Keys of their own
 

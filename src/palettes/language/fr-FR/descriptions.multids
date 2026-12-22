@@ -1,0 +1,29 @@
+title: $:/plugins/nikorion/palettes/language/fr-FR/Description/
+type: text/vnd.tiddlywiki
+
+nikorion/flexoki-apca-light: Papier doux et chaud, couleurs d’encre d’imprimerie. Texte AAA, Lc ≥ 85.
+nikorion/flexoki-apca-dark: Papier noir doux et chaud, couleurs de gouache. Texte AAA, Lc ≥ 85.
+nikorion/flexoki-apca-auto: Claire ou sombre, selon votre système.
+nikorion/kern-light: Lumière d’hiver, verre givré, bleu profond. Texte AAA, Lc ≥ 85.
+nikorion/kern-dark: Nuit d’hiver, verre fumé, bleu profond. Texte AAA, Lc ≥ 85.
+nikorion/kern-auto: Claire ou sombre, selon votre système.
+Blanca: Blanche et épurée, pour se concentrer
+Blue: Une palette bleue
+ContrastDark: Contraste élevé, sans équivoque (version sombre)
+ContrastLight: Contraste élevé, sans équivoque (version claire)
+CupertinoDark: Palette sombre inspirée de macOS
+DarkPhotos: Convient à un fond en photo sombre
+DesertSand: Couleurs du sable du désert
+FlexokiDark: Des couleurs d’encre pour la prose et le code
+FlexokiLight: Des couleurs d’encre pour la prose et le code
+GruvboxDark: Des couleurs au style rétro
+Muted: Tiddlers clairs sur un fond aux tons sourds
+Nord: Palette arctique aux bleus du Nord
+Rocker: Une palette sombre
+SolarFlare: Tons de terre, chauds et apaisants
+SolarizedDark: Couleurs sombres de précision, pour les machines et les humains
+SolarizedLight: Couleurs de précision, pour les machines et les humains
+SpartanDay: Couleurs de jour, froides et spartiates
+SpartanNight: Couleurs sombres et spartiates
+Twilight: Une pénombre douce et agréable
+Vanilla: Pâle et discrète

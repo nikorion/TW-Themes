@@ -24,7 +24,10 @@ same, each named on hover after the roles of its colour, one per line, four at m
 colour procedure that reads the previewed palette (the core one reads $:/palette), so that
 <<colour …>> links and values computed at render time (an Auto palette) resolve too. It lives here,
 not in $:/snippets/currpalettepreview, so that the theme overrides one tiddler of the core instead
-of two (choice of the user, 2026-12-20). -->
+of two (choice of the user, 2026-12-20).
+Description of a palette (nk-palette-description): the translation shipped by the palettes plugin for
+the current language (its language/<lang>/descriptions.multids, the palettes of TiddlyWiki included),
+else the description field, in English (request of the user, 2026-12-22). -->
 \procedure nk-palette-lingo(key)
 <$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
 <$transclude $tiddler={{{ [[$:/nikorion/palette-chooser/language/]addsuffix<_lang>addsuffix[/]addsuffix<key>] }}}>
@@ -102,6 +105,8 @@ of two (choice of the user, 2026-12-20). -->
 \function nk-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]!field:color-scheme[light dark]]
 \function nk-palettes-core() [function[nk-palettes]] :filter[shadowsource[]match[$:/core]]
 \function nk-palettes-others() [function[nk-palettes]] -[function[nk-palettes-core]]
+\function nk-palette-language() [[$:/language]get[text]get[name]else[en-GB]]
+\function nk-palette-description() [all[current]removeprefix[$:/palettes/]addprefix[/Description/]addprefix<nk-palette-language>addprefix[$:/plugins/nikorion/palettes/language/]get[text]] :else[all[current]get[description]]
 \procedure nk-palette-card()
 <$let _chosen={{{ [all[current]match{$:/palette}then[yes]] }}}>
 <div class={{{ [[nk-palette-card]] [<_chosen>match[yes]then[nk-palette-card-chosen]] +[join[ ]] }}}>
@@ -110,7 +115,7 @@ of two (choice of the user, 2026-12-20). -->
 <%if [<_chosen>match[yes]] %><span class="nk-palette-card-mark">✓</span><%endif%>
 <$view field="name" format="text"><$view field="title"/></$view>
 </span>
-<span class="nk-palette-card-description"><$view field="description" format="text"/></span>
+<span class="nk-palette-card-description"><$text text=<<nk-palette-description>>/></span>
 <<nk-palette-preview>>
 </$link>
 </div>

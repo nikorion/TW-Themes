@@ -1,6 +1,6 @@
 title: $:/palettes/nikorion/flexoki-apca-auto
-name: Flexoki-APCA Auto
-description: Flexoki-APCA Light or Flexoki-APCA Dark, following the setting of the system
+name: Flexoki-APCA (Auto)
+description: Light or dark, following your system.
 tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: light dark

@@ -7,10 +7,14 @@ title: $:/core/ui/PageTemplate/drafts
 type: text/vnd.tiddlywiki
 
 \whitespace trim
+<!-- Name of a draft in the current language: the string of the theme (language/<lang>/settings.multids),
+else the one of TiddlyWiki, which its fr-FR plugin does not translate. The title of the draft
+tiddler itself stays as the core makes it. -->
+\function nk-draft-string() [[$:/language]get[text]get[name]addprefix[$:/themes/nikorion/kern/language/]addsuffix[/Draft/Title]get[text]] :else[{$:/language/Draft/Title}]
 <$reveal state="$:/status/IsReadOnly" type="nomatch" text="yes" tag="div" class="tc-drafts-list">
 <$list filter="[has[draft.of]!sort[modified]] -[list[$:/StoryList]]">
 <$link>
-<$text text={{{ [{$:/language/Draft/Title}search-replace[<<draft-title>>],{!!draft.of}] }}}/>
+<$text text={{{ [<nk-draft-string>search-replace[<<draft-title>>],{!!draft.of}] }}}/>
 </$link>
 </$list>
 </$reveal>

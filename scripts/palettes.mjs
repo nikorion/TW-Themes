@@ -106,8 +106,8 @@ const FAMILIES = {
 		variants: ["kern-light", "kern-dark"],
 		auto: "kern-auto",
 		pick: "$:/plugins/nikorion/palettes/pick/kern",
-		name: "Kern Auto",
-		description: "Light or dark following the setting of the system (palettes chosen in the nikorion Palettes settings)",
+		name: "Kern (Auto)",
+		description: "Light or dark, following your system.",
 		apca: APCA,
 		pairs: EFFECT_PAIRS,
 	},
@@ -115,8 +115,8 @@ const FAMILIES = {
 		variants: ["flexoki-apca-light", "flexoki-apca-dark"],
 		auto: "flexoki-apca-auto",
 		pick: "$:/plugins/nikorion/palettes/pick/flexoki-apca",
-		name: "Flexoki-APCA Auto",
-		description: "Flexoki-APCA Light or Flexoki-APCA Dark, following the setting of the system",
+		name: "Flexoki-APCA (Auto)",
+		description: "Light or dark, following your system.",
 		apca: APCA,
 		// Secondary backgrounds (page, tabs, notices): muted text 4.5:1 there instead of 7:1, to keep
 		// the hierarchy of the text (choice of the user, 2026-12-08); its Lc is 45 above.

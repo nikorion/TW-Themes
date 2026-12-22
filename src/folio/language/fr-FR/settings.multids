@@ -3,4 +3,5 @@ type: text/vnd.tiddlywiki
 
 Configs/Caption: Folio
 Subtitle/Modified: modifié le
+Draft/Title: Brouillon de « <<draft-title>> »
 Configs/None: Ce thème n’a pas de réglage propre. Les réglages de ses palettes sont dans l’onglet //Palettes de nikorion//.

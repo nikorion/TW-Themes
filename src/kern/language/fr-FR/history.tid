@@ -7,3 +7,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-21) -- Ses palettes et les réglages de Kern Auto passent dans le plugin //nikorion Palettes// (nouveaux titres `$:/palettes/nikorion/kern-…`), pour être présents avec n’importe quel thème ; Kern s’ouvre toujours sur Kern Auto.
 * (2026-12-22) -- Les six effets visuels de Folio, désactivés par défaut, dans les réglages du thème : titres et boutons chromés, titres irisés, titre du wiki arc-en-ciel, cadre métallique, papier glacé, paillettes.
 * (2026-12-22) -- Sélecteur de palettes : toutes les palettes sur une seule page, sans onglets, dans la colonne claire ou sombre d’après la couleur de fond de leurs tiddlers. Les palettes de TiddlyWiki sans jumelle claire ou sombre ont leur propre groupe, à la fin.
+* (2026-12-22) -- Dans un wiki en français, le nom des brouillons en bas de la fenêtre et les descriptifs des palettes sont en français.

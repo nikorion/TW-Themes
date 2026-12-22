@@ -5,19 +5,19 @@ Les palettes des thèmes de nikorion, dans un plugin à part pour être présent
 
 ! Flexoki-APCA
 
-* //Flexoki-APCA Light// et //Flexoki-APCA Dark// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens et le code gardent la teinte et la saturation de leur accent Flexoki et ne changent que de clarté, pour rester vifs), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 90 pour le texte courant de la palette claire, Lc 75 au moins pour le texte courant de la palette sombre et pour les liens, les titres et le code, Lc 60 pour le texte secondaire. Les liens restent sans soulignement.
-* //Flexoki-APCA Auto// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent). C’est la palette par défaut du thème Folio.
+* //Flexoki-APCA (Light)// et //Flexoki-APCA (Dark)// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens et le code gardent la teinte et la saturation de leur accent Flexoki et ne changent que de clarté, pour rester vifs), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 85 au moins pour le texte courant, Lc 75 pour les liens, les titres dans le texte et le code, Lc 60 pour le texte secondaire. Les liens restent sans soulignement.
+* //Flexoki-APCA (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent). C’est la palette par défaut du thème Folio.
 
 Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de TiddlyWiki, qui gardent les paliers d’origine de Flexoki.
 
 ! Kern
 
-* //Kern Light// et //Kern Dark// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus ; le code sur un bloc sombre, aux couleurs du style Obsidian de highlight.js.
-* //Kern Auto// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → Palettes de nikorion// (Kern Light et Kern Dark par défaut). C’est la palette par défaut du thème Kern.
+* //Kern (Light)// et //Kern (Dark)// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus ; le code sur un bloc sombre, aux couleurs du style Obsidian de highlight.js.
+* //Kern (Auto)// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → Palettes de nikorion// (Kern (Light) et Kern (Dark) par défaut). C’est la palette par défaut du thème Kern.
 
 ! Bascule clair/sombre
 
-Un bouton soleil ou lune, dans la barre d’outils de la page, remplace la palette actuelle par sa jumelle claire ou sombre (Kern Light ↔ Kern Dark, et aussi les jumelles du cœur, comme Flexoki Light ↔ Flexoki Dark). Depuis une palette Auto, il va à l’une des deux palettes qu’elle suit ; revenir au mode de votre système reprend la palette Auto, qui suit de nouveau le système. Le bouton est masqué pour une palette sans jumelle. Affichez-le ou masquez-le dans //Panneau de contrôle → Apparence → Barres d’outils → Barre d’outils de la page//.
+Un bouton soleil ou lune, dans la barre d’outils de la page, remplace la palette actuelle par sa jumelle claire ou sombre (Kern (Light) ↔ Kern (Dark), et aussi les jumelles du cœur, comme Flexoki Light ↔ Flexoki Dark). Depuis une palette Auto, il va à l’une des deux palettes qu’elle suit ; revenir au mode de votre système reprend la palette Auto, qui suit de nouveau le système. Le bouton est masqué pour une palette sans jumelle. Affichez-le ou masquez-le dans //Panneau de contrôle → Apparence → Barres d’outils → Barre d’outils de la page//.
 
 ! Clés propres
 
