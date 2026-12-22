@@ -106,13 +106,19 @@ html .cm-editor .cm-foldGutter .cm-gutterElement {
    a wash of the text colour darkened it and pushed them under 7:1. In the dark palette it is a
    little lighter than the editor, the tokens keep a wide margin there (9:1 and more). */
 html .cm-editor .cm-activeLine {
-	background-color: color-mix(in srgb, var(--tpc-background) 60%, transparent);
+	background-color: transparent;
 	color: inherit; /* the fork gives it the body text, brighter than the editor text in dark mode */
 }
-/* The selection is drawn behind the lines: the background of the active line veiled it, so that text
-   selected on one line looked paler than on several. No such background while text is selected. */
-html .cm-editor:has(.cm-selectionBackground) .cm-activeLine {
-	background-color: transparent;
+/* This background is drawn under the selection (layer -2 of CodeMirror), itself under the text: on
+   the line itself it veiled the selection, paler on one line than on several. The lines are already
+   positioned, and the marks of the indents use ::before. */
+html .cm-editor .cm-activeLine::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -3;
+	background-color: color-mix(in srgb, var(--tpc-background) 60%, transparent);
+	pointer-events: none;
 }
 
 /* Cursor and selection. The fork draws the cursor and the outlines of the search matches and of
