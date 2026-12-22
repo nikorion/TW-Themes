@@ -57,7 +57,8 @@ and of the text field of the details row. The list shows the tag itself in each 
 palette and theme will draw it (macro tag-pill-body of the core): 16 tones that the palette keeps far
 enough apart (nk-tag-*, scripts/tag-colours.mjs), and the default one, which removes the field. The name
 of the tone stands beside it, so that colour is not the only cue. What is stored is the plain colour of
-$:/plugins/nikorion/palettes/tag-colours: another theme shows it as it is.
+$:/plugins/nikorion/palettes/tag-colours: another theme shows it as it is. A round dot shows it beside the
+name, with a caption under the list (request of the user, same day).
 A palette without nk-tag-* keys borrows the tones of Folio (styles/tags). A colour already there but not in the list is
 named as such, and stays until another one is picked.
 Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
@@ -74,6 +75,10 @@ Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
 <$macrocall $name="tag-pill-body" tag=<<currentTiddler>> icon={{!!icon}} colour=<<colour>> palette={{$:/palette}} element-tag="span"/>
 \end nk-tag-sample
 
+\procedure nk-tag-stored(colour)
+<span class="nk-tag-stored" style.background-color=<<colour>> title=<<colour>>/>
+\end nk-tag-stored
+
 \procedure nk-tag-choice(stored,name)
 \whitespace trim
 <$let _own={{{ [<currentTiddler>get[color]trim[]lowercase[]] }}}
@@ -86,6 +91,7 @@ Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
 <$action-deletefield $tiddler=<<currentTiddler>> $field="color"/>
 <%endif%>
 <$transclude $variable="nk-tag-sample" colour=<<_colour>>/>
+<%if [<stored>!is[blank]] %><$transclude $variable="nk-tag-stored" colour=<<stored>>/><%endif%>
 <span class="nk-tag-choice-name"><$transclude $variable="nk-tag-lingo" key={{{ [<name>!is[blank]else[default]addprefix[Colour/]] }}}/></span>
 </$button>
 </$let>
@@ -102,8 +108,9 @@ Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
 <$transclude $variable="nk-tag-choice" stored={{{ [<_data>indexes[]] :filter[<_data>getindex<currentTiddler>match<_name>] }}} name=<<_name>>/>
 </$list>
 <$list filter="[<currentTiddler>get[color]trim[]lowercase[]!is[blank]] -[<_data>indexes[]]" variable="_other">
-<div class="nk-tag-choice nk-tag-choice-other">{{||$:/core/ui/TagTemplate}}<span class="nk-tag-choice-name"><$transclude $variable="nk-tag-lingo" key="Other"/> <code><$text text={{!!color}}/></code></span></div>
+<div class="nk-tag-choice nk-tag-choice-other">{{||$:/core/ui/TagTemplate}}<$transclude $variable="nk-tag-stored" colour={{!!color}}/><span class="nk-tag-choice-name"><$transclude $variable="nk-tag-lingo" key="Other"/> <code><$text text={{!!color}}/></code></span></div>
 </$list>
+<div class="nk-tag-choices-caption"><span class="nk-tag-stored"/><$transclude $variable="nk-tag-lingo" key="Stored"/></div>
 </$reveal>
 </div>
 \end

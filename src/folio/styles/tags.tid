@@ -83,6 +83,24 @@ html .tc-drop-down.nk-tag-choices .tc-tag-label {
 	white-space: nowrap;
 	cursor: inherit;
 }
+/* The plain colour that the tag stores, seen with another theme: a dot, and the caption of the dots */
+html .nk-tag-stored {
+	flex: none;
+	width: 0.85em;
+	height: 0.85em;
+	border: 1px solid; /* the ink of the list: the muted one of other palettes can be too pale */
+	border-radius: 50%;
+}
+html .tc-drop-down.nk-tag-choices > .nk-tag-choices-caption {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin-top: 4px;
+	padding: 6px 8px 2px;
+	border-top: 1px solid var(--tpc-table-border);
+	font-size: 0.875em;
+}
 /* The colour in use: a frame and a tick */
 html .tc-drop-down.nk-tag-choices > .nk-tag-choice[aria-pressed="true"] {
 	border-color: var(--tpc-primary);
