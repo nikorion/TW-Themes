@@ -19,7 +19,7 @@ Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de Ti
 
 Les deux disent à quel point le texte se détache de son fond, donc s’il est facile à lire.
 
-* ''AAA'' est le plus haut niveau des règles d’accessibilité du web (WCAG). Il demande un contraste de 7:1 au moins pour le texte ordinaire ; le niveau courant, AA, demande 4,5:1.
+* ''AAA'' est le plus haut niveau des règles d’accessibilité du web (WCAG), qui couvrent bien plus que les couleurs. Pour le contraste, il demande 7:1 au moins pour le texte ordinaire ; le niveau courant, AA, demande 4,5:1.
 * ''Lc'' est le contraste tel que l’œil le perçoit, mesuré par une méthode plus récente, APCA. Plus le nombre est grand, plus le texte est net : 75 est le minimum pour le texte courant, 90 l’idéal. Le texte courant de ces palettes atteint 85 au moins ; les liens, les titres dans le texte et le code, 75.
 
 ! Bascule clair/sombre

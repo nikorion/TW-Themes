@@ -7,5 +7,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-21) -- Its palettes and the settings of Kern Auto move to the //nikorion Palettes// plugin (new titles `$:/palettes/nikorion/kern-…`), so that they are there with any theme; Kern still opens on Kern Auto.
 * (2026-12-22) -- The six visual effects of Folio, off by default, in the settings of the theme: chrome titles and buttons, iridescent headings, rainbow site title, metal frame, glazed paper, sparkles.
 * (2026-12-22) -- Palette chooser: every palette on one page, without tabs, in the light or the dark column after the background colour of its tiddlers. The palettes of TiddlyWiki without a light or dark twin have a group of their own, at the end.
-* (2026-12-22) -- In a wiki in French, the titles of new drafts and the descriptions of the palettes are in French.
+* (2026-12-22) -- In a wiki in French, the titles of new drafts and the descriptions of the palettes and of the themes are in French.
 * (2026-12-22) -- Glazed paper and sparkles are on by default.

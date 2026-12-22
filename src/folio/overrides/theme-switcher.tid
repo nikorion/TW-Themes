@@ -1,0 +1,31 @@
+created: 20261222180000000
+creator: nikorion
+modified: 20261222180000000
+modifier: nikorion
+title: $:/snippets/themeswitcher
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<!-- Theme chooser of the core (ControlPanel > Appearance > Theme, theme button of the page controls), with
+the descriptions in the current language (request of the user, 2026-12-22): the description-<lang> field
+of the theme (its plugin.info: a field is there whether the theme is active or not), else, for the themes
+of TiddlyWiki, the string of language/<lang>/theme-chooser.multids, else the description field, in
+English. Everything else is the core's: compare on each TiddlyWiki upgrade. -->
+\function nk-theme-language() [[$:/language]get[text]get[name]else[en-GB]]
+\function nk-theme-field() [<nk-theme-language>addprefix[description-]]
+\function nk-theme-description() [all[current]get<nk-theme-field>] :else[all[current]removeprefix[$:/themes/tiddlywiki/]addprefix[/Theme/]addprefix<nk-theme-language>addprefix[$:/themes/nikorion/folio/language/]get[text]] :else[all[current]get[description]]
+\function theme.filter() [all[current]field:title{$:/theme}] [[$:/theme]!has[text]addsuffix[s/tiddlywiki/vanilla]field:title<currentTiddler>] +[limit[1]]
+
+<$linkcatcher to="$:/theme">
+<div class="tc-chooser" role="listbox">
+<$list filter="[plugin-type[theme]sort[title]]">
+	<div class={{{ [theme.filter[]then[tc-chooser-item tc-chosen]else[tc-chooser-item]] }}}>
+		<$link to={{!!title}} role="option" aria-selected={{{ [theme.filter[]then[true]else[false]] }}}>
+			''<$view field="name" format="text"/>''
+			&#32;
+			<$text text=<<nk-theme-description>>/>
+		</$link>
+	</div>
+</$list>
+</div>
+</$linkcatcher>

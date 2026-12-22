@@ -8,4 +8,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- The shadow of the tiddlers on the page is lighter in light mode, deeper in dark mode with a thin light on the edges, and can be turned off in the settings of the theme.
 * (2026-12-22) -- Rainbow title of the wiki: in dark mode, the band of light that crosses it when the sidebar scrolls works again.
 * (2026-12-22) -- Palette chooser: every palette on one page, without tabs, in the light or the dark column after the background colour of its tiddlers. The palettes of TiddlyWiki without a light or dark twin have a group of their own, at the end.
-* (2026-12-22) -- In a wiki in French, the titles of new drafts and the descriptions of the palettes are in French.
+* (2026-12-22) -- In a wiki in French, the titles of new drafts and the descriptions of the palettes and of the themes are in French.

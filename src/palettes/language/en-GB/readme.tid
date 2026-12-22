@@ -19,7 +19,7 @@ They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWi
 
 Both tell how much text stands out from its background, hence how easy it is to read.
 
-* ''AAA'' is the highest level of the web accessibility guidelines (WCAG). It asks for a contrast of 7:1 at least for ordinary text; the usual level, AA, asks for 4.5:1.
+* ''AAA'' is the highest level of the web accessibility guidelines (WCAG), which cover far more than colours. For contrast, it asks for 7:1 at least for ordinary text; the usual level, AA, asks for 4.5:1.
 * ''Lc'' is the contrast as the eye perceives it, measured with APCA, a more recent method. The higher the figure, the clearer the text: 75 is the minimum for body text, 90 the ideal. The body text of these palettes reaches 85 at least; links, headings in the text and code 75.
 
 ! Light/dark switch
