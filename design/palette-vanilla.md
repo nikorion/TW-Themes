@@ -326,6 +326,8 @@ Avec cette palette, le thème est conforme. Avec la palette Vanilla ou une autre
 | danger | `nk-danger` | `alert-highlight` |
 | information | `nk-info` | `message-foreground` |
 | fond d’une notification, d’une alerte | `nk-info-bg`, `nk-warning-bg`, `nk-danger-bg` | `tiddler-background` |
+| fond d’un callout, selon son type | `nk-<type>-bg` | `tiddler-background` |
+| filet et icône d’un callout | `nk-<type>-line` | mélange de clés `stability-*` |
 
 La commande `pnpm palettes` contrôle aussi 2 couleurs d’interface dans toutes les palettes du dépôt, Kern compris. La bordure des champs de saisie doit atteindre 3:1 sur le fond des tiddlers : le fond d’un champ est presque celui du tiddler, et c’est sa bordure qui le montre (WCAG 1.4.11). Le contour du focus clavier (clé `primary`) doit atteindre 3:1 sur le champ, le tiddler et la page.
 

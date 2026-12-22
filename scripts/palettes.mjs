@@ -152,11 +152,16 @@ const FAMILIES = {
 			]),
 			// Links on highlighted text (styles/links.tid)
 			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, [75, 60]]),
-			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge
-			...["info", "warning", "danger"].flatMap((k) => [
-				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, [4.5, 7], [75, 65]],
-				[`nk-${k}-line`, `nk-${k}-bg`, 3, 0], [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60],
+			// Panels out of the flow (styles/notices.tid) and callouts (plugin TW-Components), by kind: text,
+			// links (Lc 62 in dark mode, choice of the user, 2026-12-23), strip and icon
+			...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].flatMap((k) => [
+				["foreground", `nk-${k}-bg`, 7, 85],
+				...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
+					.map((l) => [l, `nk-${k}-bg`, [4.5, 7], [75, 62]]),
+				[`nk-${k}-line`, `nk-${k}-bg`, 3, 45],
 			]),
+			// The round badge of the panels
+			...["info", "warning", "danger"].map((k) => [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60]),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
 			// Text of the editors (styles/codemirror.tid, editor.tid): Lc 85 in dark mode, as the body text
 			["nk-tx-edit", "tiddler-editor-background", 7, 75],

@@ -147,6 +147,8 @@ function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2]) {
 }
 // Badges of the panels in light mode: the kind at 20% over the panel, its text at 45% over the body text
 const tint = (hue, top, a, under) => (hex) => [hue, toHex(over({ ...parse(hex(top)), a }, parse(hex(under))))];
+// Hue of each kind of panel or callout; "note" is the grey of the base scale (ROLES)
+const KIND_HUES = { info: "blue", success: "green", warning: "yellow", danger: "red", abstract: "cyan", tip: "orange", question: "purple", example: "magenta" };
 const TONED = {
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -191,10 +193,10 @@ const TONED = {
 	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
-	// Panels out of the flow, by kind
-	"info-bg": { dark: () => ground("blue") },
-	"warning-bg": { dark: () => ground("yellow") },
-	"danger-bg": { dark: () => ground("red") },
+	// Panels out of the flow and callouts, by kind: the 900 of Flexoki as they are (choice of the user,
+	// 2026-12-23, board C:\transit\TW-Components\calcules-ou-flexoki-900.html), softer and lighter than the
+	// grounds computed before (#03223B, #2D2000, #3A1511). Links are at Lc 62 or more there, still 7:1
+	...Object.fromEntries(Object.entries(KIND_HUES).map(([kind, hue]) => [`${kind}-bg`, { dark: () => [hue, FLEXOKI[hue]["900"]] }])),
 	"info-badge": { light: tint("blue", "info", 0.2, "info-bg"), dark: () => solid("blue", 60) },
 	"warning-badge": { light: tint("yellow", "warning", 0.2, "warning-bg"), dark: () => solid("yellow", 60) },
 	"danger-badge": { light: tint("red", "danger", 0.2, "danger-bg"), dark: () => solid("red", 60) },
@@ -202,6 +204,9 @@ const TONED = {
 	"warning-badge-tx": { light: tint("yellow", "warning", 0.3, "tx") },
 	"danger-badge-tx": { light: tint("red", "danger", 0.45, "tx") },
 };
+// Links on those panels: Lc 62 in dark mode (choice of the user, 2026-12-23), 65 elsewhere
+const KINDS = [...Object.keys(KIND_HUES), "note"];
+const ON_KINDS = KINDS.map((k) => [`${k}-bg`, [4.5, 7], [75, 62]]);
 const ROLES = [
 	// Backgrounds and borders (fixed)
 	["bg", "base", "paper", "950"], // tiddlers
@@ -235,14 +240,15 @@ const ROLES = [
 	// The panels out of the flow (styles/notices): the paper in light mode, two steps lighter than the
 	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
 	["panel-bg", "base", "paper", "850"],
-	// Those panels by kind (styles/notices): paper in light mode, a deep tone of the kind in dark mode
-	// (TONED); -line, the strip on their side; -badge and -badge-tx, the round badge (end of this list)
-	["info-bg", "base", "paper", "950"],
-	["warning-bg", "base", "paper", "950"],
-	["danger-bg", "base", "paper", "950"],
-	["info-line", "blue", "800", "400", [["info-bg", 3, 0]]],
-	["warning-line", "yellow", "600", "400", [["warning-bg", 3, 0]]],
-	["danger-line", "red", "800", "400", [["danger-bg", 3, 0]]],
+	// Those panels by kind (styles/notices), and the callouts of the plugin TW-Components, one kind for each
+	// type: paper in light mode, the 900 of the hue in dark mode (TONED); -line, the strip on their side and
+	// the icon of a callout, hence Lc 45; -badge and -badge-tx, the round badge (end of this list)
+	...Object.entries(KIND_HUES).flatMap(([kind, hue]) => [
+		[`${kind}-bg`, "base", "paper", "900"],
+		[`${kind}-line`, hue, "600", "400", [[`${kind}-bg`, 3, 45]]],
+	]),
+	["note-bg", "base", "paper", "900"],
+	["note-line", "base", "600", "400", [["note-bg", 3, 45]]],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "blue", "50", "850"],
 	["highlight-tx", "base", "950", "100", [["highlight-bg", 7, 75]]],
@@ -273,7 +279,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ["info-bg", 7, 85], ["warning-bg", 7, 85], ["danger-bg", 7, 85]].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ...KINDS.map((k) => [`${k}-bg`, 7, 85])].concat(["alert-bg", "notice-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -288,11 +294,11 @@ const ROLES = [
 	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
 	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
 	// A ratio given as [light, dark] differs by mode: links in light mode, LINK_LIGHT above
-	["link", "cyan", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", [4.5, 7], 60], ["panel-bg", 4.5, [60, 45]], ["info-bg", [4.5, 7], [75, 65]], ["warning-bg", [4.5, 7], [75, 65]], ["danger-bg", [4.5, 7], [75, 65]]]],
+	["link", "cyan", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", [4.5, 7], 60], ["panel-bg", 4.5, [60, 45]], ...ON_KINDS]],
 	// Text on the page, outside the tiddlers: 4.5:1 at least (rule of the user, 2026-12-19), Lc 45 as
 	// the other text of the page
-	["link-ext", "blue", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45]]],
-	["link-visited", "purple", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45]]],
+	["link-ext", "blue", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45], ...ON_KINDS]],
+	["link-visited", "purple", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45], ...ON_KINDS]],
 	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, [75, 60]]]],
 	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, [75, 60]]]],
 	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, [75, 60]]]],
