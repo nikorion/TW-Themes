@@ -39,8 +39,8 @@ external-link-background-hover: inherit
 external-link-background-visited: inherit
 external-link-background: inherit
 external-link-foreground-hover: <<colour external-link-foreground>>
-external-link-foreground-visited: #d4c8ff
-external-link-foreground: #9fd6ff
+external-link-foreground-visited: #c6b4ff
+external-link-foreground: #77c7ff
 footnote-target-background: #2a3150
 foreground: #dcdfe8
 highlight-background: #5c4d16
@@ -61,7 +61,7 @@ notification-border: #8a7230
 page-background: #14151f
 pre-background: #161722
 pre-border: #30344a
-primary: #9fd6ff
+primary: #77c7ff
 selection-background:
 selection-foreground:
 select-tag-background:
@@ -86,7 +86,7 @@ site-title-foreground: #e4e8f8
 stability-stable: #86e3b0
 stability-experimental: #ffc778
 stability-deprecated: #ff8f9f
-stability-legacy: #9fd6ff
+stability-legacy: #77c7ff
 static-alert-foreground: #9398ad
 tab-background-selected: <<colour background>>
 tab-background: #14151f
@@ -139,7 +139,7 @@ wikilist-title-svg: <<colour wikilist-title>>
 wikilist-url: #9398ad
 wikilist-button-open: #86e3b0
 wikilist-button-open-hover: #b5f0cf
-wikilist-button-reveal: #9fd6ff
+wikilist-button-reveal: #77c7ff
 wikilist-button-reveal-hover: #c4e6ff
 wikilist-button-remove: #ff8f9f
 wikilist-button-remove-hover: #ffb7c4

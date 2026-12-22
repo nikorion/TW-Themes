@@ -7,3 +7,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- Light, Dark and Auto now stand in brackets in the names of the palettes: Kern (Light), Flexoki-APCA (Dark)… Shorter descriptions, translated into French, like those of the palettes of TiddlyWiki.
 * (2026-12-22) -- The Flexoki-APCA palettes take the name of their theme: Folio (Light), Folio (Dark), Folio (Auto), titles `$:/palettes/nikorion/folio-…`. A wiki that had chosen one of them must choose it again.
 * (2026-12-22) -- Links of the light palettes are more vivid: 4.5:1 at least instead of 7:1, still Lc 75 or more on the tiddlers.
+* (2026-12-22) -- Links of the dark palettes are more colourful, less pastel: Lc 65 at least instead of 75, still above 7:1 (level AAA).

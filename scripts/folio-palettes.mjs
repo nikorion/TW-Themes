@@ -80,13 +80,17 @@ const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // come closer to the cyan of Flexoki. The lowest lightness that keeps 7:1 and Lc 75 under the glazed
 // paper, with the chroma of Flexoki: higher ones were found too vivid (#76E0D4).
 // External and visited links too since 2026-12-22 (request of the user: closer to Flexoki): each at its
-// own lowest lightness. The gain is small, the gamut leaves little chroma to a blue or a violet this light.
+// own lowest lightness.
+// Then, the same day, all three deeper and more colourful (choice of the user, variant 2 of the board
+// C:\transit\TW-Themes\liens-sombres-folio.png): Lc 65 instead of 75, still 7:1 (9.2:1). At Lc 75 the
+// gamut left little chroma to a blue or a violet, hence pastels. LINK_DARK: the lowest lightness that
+// keeps Lc 65 under the glazed paper; LINK_DARK_C: their chroma, a little above that of Flexoki.
 // Light mode, links alone (choice of the user, 2026-12-22): a little more vivid, Lc 75 kept on the
 // tiddlers but no longer 7:1 (4.5:1 at least, WCAG AA): a knowledge base is read by its links. External
 // and visited links are the 600 of Flexoki, as they are; the internal link, its cyan 600, is darkened
 // until it reaches Lc 75 under the glazed paper too. The other accents (code) keep ACCENT_TEXT_L.
 const LINK_LIGHT = { "link": 0.493, "link-ext": null, "link-visited": null };
-const LINK_DARK = { "link": 0.84, "link-ext": 0.851, "link-visited": 0.859 };
+const LINK_DARK = { "link": 0.782, "link-ext": 0.798, "link-visited": 0.808 }, LINK_DARK_C = 0.125;
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -119,7 +123,7 @@ const EDITOR_BOLD = { light: 700, dark: 500 };
 // variant C): where the light mode is ink on paper, the dark one lays opaque, matt paint on a black
 // sheet. A solid is the accent 400 of Flexoki, its hue and chroma, lightened just until the black ink
 // (base black) written on it reaches 7:1 and the Lc asked; a ground is the lightest deep tone of a hue
-// (chroma 0.06 at most, unless asked) on which the text keeps Lc 85 and the internal links 7:1 and Lc 75.
+// (chroma 0.06 at most, unless asked) on which the text keeps Lc 85 and the internal links 7:1 and Lc 65.
 function solid(hue, lc) {
 	const ink = parse(FLEXOKI.base.black), [L0, C, h] = toOklch(FLEXOKI[hue]["400"]);
 	for (let L = L0; L < 1; L += 0.002) {
@@ -129,11 +133,11 @@ function solid(hue, lc) {
 	throw new Error(`no solid of ${hue} at Lc ${lc}`);
 }
 function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2]) {
-	const [, linkC, linkH] = toOklch(FLEXOKI.cyan["400"]);
-	const tx = parse(FLEXOKI.base["100"]), link = parse(inGamut(LINK_DARK.link, linkC, linkH));
+	const [, , linkH] = toOklch(FLEXOKI.cyan["400"]);
+	const tx = parse(FLEXOKI.base["100"]), link = parse(inGamut(LINK_DARK.link, LINK_DARK_C, linkH));
 	for (let L = 0.45; L > 0.1; L -= 0.002) {
 		const c = inGamut(L, chroma, h), b = parse(c);
-		if (Math.abs(apca(tx, b)) >= 85 && ratio(link, b) >= 7 && Math.abs(apca(link, b)) >= 75) return [hue, c];
+		if (Math.abs(apca(tx, b)) >= 85 && ratio(link, b) >= 7 && Math.abs(apca(link, b)) >= 65) return [hue, c];
 	}
 	throw new Error(`no ground of ${hue}`);
 }
@@ -167,7 +171,7 @@ const TONED = {
 	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
 	// Text selected with the mouse: turquoise in both modes (choice of the user, 2026-12-22), OKLCH hue
 	// 195, as vivid as the gamut allows where text and links keep their own colours at the levels they have
-	// on the tiddler (7:1, Lc 75). The links are near their limit there: a blue that passes is too faint
+	// on the tiddler (7:1, Lc 65 for the links). The links are near their limit there: a blue that passes is too faint
 	// or looks like the highlight (hues 234 and 262). Refused the same day: the blue 700 under light text
 	// (too strong, it changed the colour of the text), a mid blue (links at 4.6:1)
 	"selection-bg": { light: () => ["cyan", inGamut(0.944, 0.0935, rad(195))], dark: () => ground("cyan", 0.1, rad(195)) },
@@ -256,7 +260,7 @@ const ROLES = [
 	// Text. APCA levels by role (APCA readability criterion, bronze level): body text Lc 90
 	// preferred, 75 minimum; other content text 60; very muted text and icons 45; borders 15.
 	// The user's rule (2026-12-08): body text, links, titles and code >= Lc 75 in both modes,
-	// links never underlined. Body text reaches Lc 90 in light mode, where it costs nothing; in
+	// links never underlined; links in dark mode Lc 65 (2026-12-22, LINK_DARK above). Body text reaches Lc 90 in light mode, where it costs nothing; in
 	// dark mode Lc 90 would need near-white text, against the "soft dark mode" rule, so 85: the
 	// silver level of APCA asked Lc 83.5 for 17px text at weight 400 (choice of the user, 2026-12-11:
 	// 17px kept then, weight and contrast raised instead; muted text stays at Lc 60, 25 points below).
@@ -279,14 +283,14 @@ const ROLES = [
 	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
 	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
 	// A ratio given as [light, dark] differs by mode: links in light mode, LINK_LIGHT above
-	["link", "cyan", "600", "400", [["bg", [4.5, 7], 75], ["bg-2", [4.5, 7], 60], ["panel-bg", 4.5, 60], ["info-bg", [4.5, 7], 75], ["warning-bg", [4.5, 7], 75], ["danger-bg", [4.5, 7], 75]]],
+	["link", "cyan", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", [4.5, 7], 60], ["panel-bg", 4.5, [60, 45]], ["info-bg", [4.5, 7], [75, 65]], ["warning-bg", [4.5, 7], [75, 65]], ["danger-bg", [4.5, 7], [75, 65]]]],
 	// Text on the page, outside the tiddlers: 4.5:1 at least (rule of the user, 2026-12-19), Lc 45 as
 	// the other text of the page
-	["link-ext", "blue", "600", "400", [["bg", [4.5, 7], 75], ["bg-2", 4.5, 45]]],
-	["link-visited", "purple", "600", "400", [["bg", [4.5, 7], 75], ["bg-2", 4.5, 45]]],
-	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, 75]]],
-	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, 75]]],
-	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, 75]]],
+	["link-ext", "blue", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45]]],
+	["link-visited", "purple", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45]]],
+	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, [75, 65]]]],
+	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, [75, 65]]]],
+	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, [75, 65]]]],
 	// Plain site title and tiddler titles (choice of the user, 2026-12-21): the magenta of Flexoki, 600 as it
 	// is in light mode; in dark mode its 400 (#CE5D97, Lc 35) lightened just to Lc 45. Large text only.
 	["site-title", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
@@ -439,7 +443,7 @@ function build(mode) {
 				roles.set(name, { hue, step: steps[i] });
 				continue;
 			}
-			const L = own ? links[name] : ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
+			const L = own ? links[name] : ACCENT_TEXT_L[mode], c = inGamut(L, own && dark ? LINK_DARK_C : C0, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} (${hue} at OKLCH lightness ${L}) no longer passes its thresholds`);
 			const step = `l${Math.round(L * 100)}${own ? "x" : ""}`; // x: its own chroma
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);

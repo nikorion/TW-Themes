@@ -35,7 +35,7 @@ const PREFIX = "$:/palettes/nikorion/";
 // APCA bronze levels by role, common to every family (rule of the user, 2026-12-21): body text 90
 // preferred and 75 minimum, other content text 60, very muted text and icons 45, borders 15. Body
 // text, links, titles and code >= 75 in both modes (links never underlined; site and tiddler titles
-// 45, large text); body text 85 at least in both modes (user, 2026-12-21; 90 in light mode before; text in Noto Sans 16px at
+// 45, large text; links in dark mode 65, deeper and more colourful, user, 2026-12-22); body text 85 at least in both modes (user, 2026-12-21; 90 in light mode before; text in Noto Sans 16px at
 // weight 400, 2026-12-21).
 const APCA = {
 	"foreground|background": 85,
@@ -46,7 +46,7 @@ const APCA = {
 	"muted-foreground|background": 60, "muted-foreground|page-background": 45,
 	"very-muted-foreground|background": 45, "static-alert-foreground|background": 45, "sidebar-muted-foreground|page-background": 45,
 	"tiddler-title-foreground|background": 45, "tiddler-subtitle-foreground|background": 60,
-	"tiddler-link-foreground|background": 75, "external-link-foreground|background": 75, "external-link-foreground-visited|background": 75,
+	"tiddler-link-foreground|background": [75, 65], "external-link-foreground|background": [75, 65], "external-link-foreground-visited|background": [75, 65],
 	"tiddler-controls-foreground|background": 45, "tiddler-controls-foreground-hover|background": 75,
 	"sidebar-foreground|page-background": 45, "sidebar-tiddler-link-foreground|page-background": 45,
 	"sidebar-tiddler-link-foreground-hover|page-background": 60, "sidebar-controls-foreground|page-background": 45,
@@ -141,7 +141,7 @@ const FAMILIES = {
 			// The selected text and links keep their colours (currentColor), at the levels they have on the tiddler
 			["selection-foreground", "selection-background", 7, 85],
 			...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
-				.map((k) => [k, "selection-background", [4.5, 7], [60, 75]]),
+				.map((k) => [k, "selection-background", [4.5, 7], [60, 65]]),
 			["foreground", "nk-editor-selection-bg", 7, 60],
 			// Code selected there: 60% of the colour of the token, the rest of nk-editor-selection-tx
 			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [
@@ -150,10 +150,10 @@ const FAMILIES = {
 				["nk-tx-edit~nk-editor-selection-tx", b, 7, 75], ["nk-hl-comment~nk-editor-selection-tx", b, 7, 60],
 			]),
 			// Links on highlighted text (styles/links.tid)
-			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, 75]),
+			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, [75, 65]]),
 			// Panels out of the flow (styles/notices.tid), by kind: text, link, strip and badge
 			...["info", "warning", "danger"].flatMap((k) => [
-				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, [4.5, 7], 75],
+				["foreground", `nk-${k}-bg`, 7, 85], ["tiddler-link-foreground", `nk-${k}-bg`, [4.5, 7], [75, 65]],
 				[`nk-${k}-line`, `nk-${k}-bg`, 3, 0], [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60],
 			]),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
@@ -199,7 +199,8 @@ function resolve(pal, key, seen = new Set()) {
 // ---------- Pairs to check: [text key, background key, minimum WCAG ratio, minimum |Lc|] ----------
 // Text 7:1 (WCAG 1.4.6, AAA). Body text, links and code also APCA Lc >= 74 (markdown-html rules).
 // A minimum given as [light, dark] differs by mode. Links in light mode: 4.5:1 (AA) with the same Lc 75
-// on the tiddlers, more vivid (choice of the user, 2026-12-22); on selected text, Lc 60.
+// on the tiddlers, more vivid (choice of the user, 2026-12-22); on selected text, Lc 60. Links in dark
+// mode: 7:1 and Lc 65 everywhere in the tiddlers (choice of the user, 2026-12-22).
 // Icons and UI boundaries 3:1 (1.4.11). Code comments Lc >= 60.
 // Edit fields: the field has nearly the colour of the tiddler, so its border is what shows where it
 // is, 3:1 against the tiddler (1.4.11). Focus: a 2px outline in the primary colour, inside the
@@ -215,9 +216,9 @@ const pairs = [
 	["very-muted-foreground", "background", 4.5, 0],
 	["tiddler-title-foreground", "background", 4.5, 0], // large text (WCAG 1.4.6)
 	["tiddler-subtitle-foreground", "background", 7, 0],
-	["tiddler-link-foreground", "background", [4.5, 7], 74],
-	["external-link-foreground", "background", [4.5, 7], 74],
-	["external-link-foreground-visited", "background", [4.5, 7], 74],
+	["tiddler-link-foreground", "background", [4.5, 7], [74, 65]],
+	["external-link-foreground", "background", [4.5, 7], [74, 65]],
+	["external-link-foreground-visited", "background", [4.5, 7], [74, 65]],
 	["tiddler-controls-foreground", "background", 3, 0],
 	["tiddler-controls-foreground-hover", "background", 7, 0],
 	// Any text on the page, outside the tiddlers (sidebar, links there, site title): 4.5:1 at least,
