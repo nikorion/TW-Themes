@@ -141,15 +141,15 @@ const TONED = {
 	// Tag pills, dark mode: solid cyan, black ink (gouache, 2026-12-22). Before, from 2026-12-19: the cyan
 	// 150 on the most vivid deep teal. Light mode unchanged.
 	"tag-bg": { dark: () => solid("cyan", 60) },
-	// Highlighted text (mark, @@). Light mode (choice of the user, 2026-12-12): the yellow 150 of Flexoki
-	// turned towards red; softened on 2026-12-19 (request of the user: too strong, above all in light
-	// mode): paler and less saturated, OKLCH 0.93 0.075 85. Dark mode (choice of the user, 2026-12-22,
+	// Highlighted text (mark, @@). Light mode (request of the user, 2026-12-22: the hues of the dark
+	// mode): the blue 50 of Flexoki and a line of its blue 600 (on the
+	// blue 100 the links, at Lc 75, came out nearly black); a yellow before (#FFE5AF, OKLCH 0.93
+	// 0.075 85). Dark mode (choice of the user, 2026-12-22,
 	// board plan11/surlignage.html, variant 6): the deep blue of the notifications and a line of the
 	// blue 400 of Flexoki under the text (highlight-line), so that the links keep their colours. Refused:
 	// solid ochre (black ink and black links, tried a few hours the same day), the brown of the yellow
 	// 850, magenta.
 	"highlight-bg": {
-		light: () => ["yellow", inGamut(0.93, 0.075, rad(85))],
 		dark: () => ground("blue"),
 	},
 	// Links on highlighted text: in dark mode, those of the text
@@ -211,7 +211,7 @@ const ROLES = [
 	["warning-line", "yellow", "600", "400", [["warning-bg", 3, 0]]],
 	["danger-line", "red", "800", "400", [["danger-bg", 3, 0]]],
 	["message-bg", "blue", "50", "950"],
-	["highlight-bg", "yellow", "150", "850"],
+	["highlight-bg", "blue", "50", "950"],
 	["highlight-tx", "base", "950", "100", [["highlight-bg", 7, 75]]],
 	["tag-bg", "cyan", "100", "850"],
 	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
@@ -473,8 +473,8 @@ function build(mode) {
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
 		`nk-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
 		`nk-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
-		// The line under highlighted text (styles/links); in light mode the background is enough
-		`nk-highlight-line: ${dark ? FLEXOKI.blue["400"] : "transparent"}`,
+		// The line under highlighted text (styles/links)
+		`nk-highlight-line: ${FLEXOKI.blue[dark ? "400" : "600"]}`,
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
 		`nk-title-rule: ${hex("ui-2")}`,
 	];

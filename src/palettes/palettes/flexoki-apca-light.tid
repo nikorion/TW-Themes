@@ -32,7 +32,6 @@ nk-flexoki-orange-l42c: #803100
 nk-flexoki-yellow-50: #FAEEC6
 nk-flexoki-yellow-200: #ECCB60
 nk-flexoki-yellow-600: #AD8301
-nk-flexoki-yellow-l93: #FFE5AF
 nk-flexoki-yellow-l42c: #624900
 nk-flexoki-yellow-l92: #EFE4C0
 nk-flexoki-yellow-l39: #50431B
@@ -44,18 +43,18 @@ nk-flexoki-green-700: #536907
 nk-flexoki-green-l42c: #105D09
 nk-flexoki-cyan-100: #BFE8D9
 nk-flexoki-cyan-l42: #005A54
-nk-flexoki-cyan-l40h: #00554F
+nk-flexoki-cyan-l41h: #005751
 nk-flexoki-cyan-l42c: #005A54
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-800: #163B66
 nk-flexoki-blue-l42: #084C92
-nk-flexoki-blue-l42h: #074B92
+nk-flexoki-blue-l42h: #094C93
 nk-flexoki-blue-l42c: #084C92
 nk-flexoki-blue-l87: #D0D5D4
 nk-flexoki-blue-l30: #203043
 nk-flexoki-purple-l42: #553692
-nk-flexoki-purple-l43h: #583995
+nk-flexoki-purple-l43h: #593A97
 nk-flexoki-purple-l42c: #553692
 nk-flexoki-magenta-600: #A02F6F
 nk-flexoki-magenta-l42c: #87135A
@@ -81,7 +80,7 @@ nk-info-line: <<colour nk-flexoki-blue-800>>
 nk-warning-line: <<colour nk-flexoki-yellow-600>>
 nk-danger-line: <<colour nk-flexoki-red-800>>
 nk-message-bg: <<colour nk-flexoki-blue-50>>
-nk-highlight-bg: <<colour nk-flexoki-yellow-l93>>
+nk-highlight-bg: <<colour nk-flexoki-blue-50>>
 nk-highlight-tx: <<colour nk-flexoki-base-950>>
 nk-tag-bg: <<colour nk-flexoki-cyan-100>>
 nk-tag-tx: <<colour nk-flexoki-base-900>>
@@ -102,7 +101,7 @@ nk-icon: <<colour nk-flexoki-base-500>>
 nk-link: <<colour nk-flexoki-cyan-l42>>
 nk-link-ext: <<colour nk-flexoki-blue-l42>>
 nk-link-visited: <<colour nk-flexoki-purple-l42>>
-nk-highlight-link: <<colour nk-flexoki-cyan-l40h>>
+nk-highlight-link: <<colour nk-flexoki-cyan-l41h>>
 nk-highlight-link-ext: <<colour nk-flexoki-blue-l42h>>
 nk-highlight-link-visited: <<colour nk-flexoki-purple-l43h>>
 nk-site-title: <<colour nk-flexoki-magenta-600>>
@@ -172,7 +171,7 @@ nk-field-shade: #100F0F29
 nk-field-lip: transparent
 nk-tab-shade: #100F0F1F
 nk-tab-edge: transparent
-nk-highlight-line: transparent
+nk-highlight-line: #205EA6
 nk-title-rule: #CECDC3
 nk-head-iris-1: #4D3DA4
 nk-head-iris-2: #7F257B
