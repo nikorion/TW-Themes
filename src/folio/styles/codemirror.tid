@@ -136,7 +136,10 @@ html .cm-editor .cm-selectionBackground,
 html .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
 	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background));
 }
-html .cm-editor .cm-selectionMatch,
+/* The other occurrences of the selected word: a hint, well under the selection itself. */
+html .cm-editor .cm-selectionMatch {
+	background-color: color-mix(in srgb, var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) 35%, transparent);
+}
 html .cm-editor .cm-snippetField {
 	background-color: color-mix(in srgb, var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) 55%, transparent);
 }
