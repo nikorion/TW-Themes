@@ -20,6 +20,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Rules |`$:/themes/nikorion/kern/styles/hr`: `<hr>` with the goat logo between two lines, in the colour of the text |
 |Body text |Noto Sans font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
+|Visual effects |six effects, off by default, in //Control Panel → Settings → Kern//; their colours come with the nikorion palettes |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
 |Code highlighting |`$:/themes/nikorion/kern/styles/highlight-obsidian`: bold tokens of the Obsidian style for highlight.js |
 |Vanilla settings |text font, sticky titles |

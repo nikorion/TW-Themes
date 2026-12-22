@@ -3,10 +3,31 @@ tags: $:/tags/ControlPanel/SettingsTab
 caption: <<palettes-lingo Settings/Caption>>
 type: text/vnd.tiddlywiki
 
+<!-- nk-palettes-option: the current palette as an option of the list of this scheme. The scheme is the
+color-scheme field; without it, computed from the background of the tiddlers: dark if white stands out
+on it more than black (contrastcolour macro of the core, which reads every CSS colour). The value is
+rendered with a local colour procedure, as it may refer to another key (<<colour background>>). -->
+\procedure nk-palettes-option()
+<option value=<<currentTiddler>>><$text text={{{ [<currentTiddler>get[name]else<currentTiddler>] }}}/></option>
+\end nk-palettes-option
+\procedure nk-palettes-computed-option(scheme)
+\procedure colour(name) <$transclude $tiddler=<<_palette>> $index=<<name>>><$transclude $tiddler="$:/palettes/Vanilla" $index=<<name>>/></$transclude>
+<$let _palette=<<currentTiddler>>>
+<$wikify name="_paper" text="<<colour tiddler-background>>" mode="inline">
+<$wikify name="_under" text="<<colour background>>" mode="inline">
+<$wikify name="_ink" text="<$macrocall $name='contrastcolour' target=<<_paper>> fallbackTarget=<<_under>> colourA='black' colourB='white'/>" mode="inline">
+<%if [<_ink>match[white]then[dark]else[light]match<scheme>] %><<nk-palettes-option>><%endif%>
+</$wikify>
+</$wikify>
+</$wikify>
+</$let>
+\end nk-palettes-computed-option
 \procedure nk-palettes-kern-auto-select(scheme)
 <$select tiddler=`$:/config/nikorion/palettes/kern-$(scheme)$`>
-<$list filter="[all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] -[[$:/palettes/nikorion/kern-auto]] :filter[get[color-scheme]else<scheme>match<scheme>] :sort[get[name]else{!!title}]">
-<option value=<<currentTiddler>>><$text text={{{ [<currentTiddler>get[name]else<currentTiddler>] }}}/></option>
+<$list filter="[all[shadows+tiddlers]tag[$:/tags/Palette]!is[draft]] -[[$:/palettes/nikorion/kern-auto]] :sort[get[name]else{!!title}]">
+<%if [{!!color-scheme}match<scheme>] %><<nk-palettes-option>>
+<%elseif [<currentTiddler>!has[color-scheme]] %><$transclude $variable="nk-palettes-computed-option" scheme=<<scheme>>/>
+<%endif%>
 </$list>
 </$select>
 \end

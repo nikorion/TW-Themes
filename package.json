@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "node ../tw-dev/dev.cjs",
     "build": "tiddlywiki wiki --build plugin-json demo",
-    "palettes": "node scripts/palettes.mjs",
+    "palettes": "node scripts/kern-effects.mjs && node scripts/palettes.mjs",
     "flexoki": "node scripts/flexoki-palettes.mjs",
     "backdrop": "node scripts/backdrop.mjs",
     "socle": "node scripts/socle.mjs"

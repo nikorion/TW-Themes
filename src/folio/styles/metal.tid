@@ -41,7 +41,7 @@ type: text/vnd.tiddlywiki
    h3, and half of it over the titanium is lighter than the titanium alone, so it holds them too. Near
    white in dark mode, none in light mode (transparent, choice of the user: at 7:1 a ray cannot be lighter than
    the titanium, and a gold one was lost on the yellow bands). Tones from the palette, generated
-   and checked by scripts/flexoki-palettes.mjs: h1 and h2, large text, 4.5:1 in both modes since 2026-12-19 (7:1 in light mode before), Lc 60
+   and checked by scripts/effects.mjs: h1 and h2, large text, 4.5:1 in both modes since 2026-12-19 (7:1 in light mode before), Lc 60
    (nk-head-iris-N); h3, not large text, 7:1 in both modes, Lc 70 (nk-h3-iris-N).
    With another palette they fall back to currentColor (plain headings, no rays).
 
@@ -49,7 +49,7 @@ type: text/vnd.tiddlywiki
    edge, a cool sky deepening then clearing down to a hard horizon at mid-letter, the warm ground
    below with a glint of reflected light (request of the user, 2026-12-19; it was swept by a band
    and slid with the scroll before). Stops around --nk-chrome-horizon, one period per line of a title
-   (1lh). Tones nk-chrome-title-TONE, generated and checked by scripts/flexoki-palettes.mjs:
+   (1lh). Tones nk-chrome-title-TONE, generated and checked by scripts/effects.mjs:
    4.5:1 in both modes (large text), Lc 45; with another palette they fall back to currentColor (a
    plain title). h1 and h2 define --nk-metal-chrome too but do not apply it (tones
    nk-chrome-TONE, still generated and checked).
@@ -290,6 +290,10 @@ type: text/vnd.tiddlywiki
 			background-clip: text;
 			-webkit-text-fill-color: transparent;
 		}
+		/* No outline or shadow of the text (Kern): it would be painted over the titanium */
+		html:root body.tc-body .tc-site-title {
+			text-shadow: none;
+		}
 		/* Site title: a band off to the left at rest, over the titanium */
 		html body.tc-body .tc-site-title {
 			background-image:
@@ -318,8 +322,6 @@ type: text/vnd.tiddlywiki
 	}
 }
 <%endif%>
-
-}
 
 /* The bright band of the tiddler title and of the site title: off to the left of the title (100%),
    then across it, then off to its right (0%) */

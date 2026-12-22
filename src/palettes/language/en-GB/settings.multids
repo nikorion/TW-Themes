@@ -3,7 +3,7 @@ type: text/vnd.tiddlywiki
 
 Settings/Caption: nikorion Palettes
 Settings/KernAuto/Heading: Kern Auto: light and dark palettes
-Settings/KernAuto/Hint: The //Kern Auto// palette follows the light or dark setting of your system, with the two palettes below. Any palette can be chosen; palettes that do not state whether they are light or dark appear in both lists.
+Settings/KernAuto/Hint: The //Kern Auto// palette follows the light or dark setting of your system, with the two palettes below. A palette that does not state whether it is light or dark is sorted by the background colour of its tiddlers.
 Settings/KernAuto/Light: Light palette:
 Settings/KernAuto/Dark: Dark palette:
 Settings/KernAuto/NotAuto: These palettes only apply while the current palette is //Kern Auto//.

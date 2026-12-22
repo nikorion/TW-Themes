@@ -36,15 +36,3 @@ html:root body.tc-body .tc-tiddler-frame {
 	box-shadow: none;
 }
 <%endif%>
-/* No glazed paper: tiddlers, tabs and table headings all read this variable */
-<%if [{$:/config/nikorion/folio/effects/gloss}!match[yes]] %>
-html:root {
-	--nk-tiddler-gloss: none;
-}
-<%endif%>
-/* No sparkles */
-<%if [{$:/config/nikorion/folio/effects/sparkles}!match[yes]] %>
-html:root body.tc-body .tc-tiddler-frame::before {
-	content: none;
-}
-<%endif%>

@@ -1,0 +1,65 @@
+created: 20261222120000000
+creator: nikorion
+modified: 20261222120000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/gloss
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+<%if [{$:/config/nikorion/kern/effects/gloss}match[yes]] %>
+/* Glazed paper: the reflection of a window on the tiddlers (choice of the user, 2026-12-08, among
+   4 variants): a broad pane and a narrow one, both with sharp edges (one pixel of blend, so that they
+   are not jagged), the broad one brighter towards its middle. It is fixed to the window, like the
+   reflection of a light: the tiddlers slide under it when the story scrolls or a tiddler moves, so the
+   sheen travels across them. Barely visible; never brighter than the key nk-gloss of the
+   palette (alpha by mode), which scripts/effects.mjs checks the text against. Dark mode only
+   at first (2026-12-08: invisible on the near-white light paper); in light mode too since 2026-12-12,
+   at 1 (pure white at the middle of the broad pane: on the near-white paper of Flexoki, the least
+   that shows without looking for it). Laid over the text, then put back under it the same day: over the text, the
+   light mode had to darken all its text to keep the contrast. */
+/* Stops as plain colours, the keys nk-gloss, -gloss-55 and -gloss-85 (55% and 85% of its
+   alpha), never color-mix(): with color-mix() stops Gecko drew a dark hairline at the one-pixel edges
+   of the panes, seen once the light gloss reached full white (2026-12-12). The clear stops are a
+   transparent white: the keys are always a white. */
+:root {
+	--nk-tiddler-gloss: linear-gradient(118deg,
+		#FFFFFF00 0 20%,
+		var(--tpc-nk-gloss-55, #FFFFFF00) 20%,
+		var(--tpc-nk-gloss, #FFFFFF00) 31%,
+		var(--tpc-nk-gloss-55, #FFFFFF00) 31.5%,
+		#FFFFFF00 calc(31.5% + 1px) 34%,
+		var(--tpc-nk-gloss-85, #FFFFFF00) 34% 36%,
+		#FFFFFF00 calc(36% + 1px));
+}
+html body.tc-body .tc-tiddler-frame {
+	background-image: var(--nk-tiddler-gloss);
+	background-attachment: fixed;
+}
+
+/* The glazed paper over the headings of the tables too (request of the user, 2026-12-19): their own
+   surface hides that of the tiddler. Same reflection, fixed to the window, so it runs on across. */
+html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td) {
+	background-image: var(--nk-tiddler-gloss);
+	background-attachment: fixed;
+}
+
+/* The glazed paper of the tiddlers (above) on their tabs too (request of the user,
+   2026-12-19): the same reflection, fixed to the window, so that it runs on from the tiddler across
+   its tabs. Not in the sidebar, which lies on the page. Labels of the inactive tabs checked under it:
+   dark 6.8:1, Lc 58 (4.5:1 and Lc 45 required); light, it lightens their surface. */
+html .tc-tiddler-frame .tc-tab-buttons > button {
+	background-image: var(--nk-tiddler-gloss);
+	background-attachment: fixed;
+}
+
+/* Sticky titles (setting of Vanilla) have an opaque background of their own, which cut the reflection
+   behind the title bar: the same reflection on them. */
+<%if [{$:/themes/tiddlywiki/vanilla/options/stickytitles}match[yes]] %>
+html body.tc-body .tc-tiddler-frame .tc-tiddler-title {
+	background-image: var(--nk-tiddler-gloss);
+	background-attachment: fixed;
+}
+<%endif%>
+<%endif%>
