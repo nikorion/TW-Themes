@@ -180,7 +180,6 @@ nk-flexoki-orange-l42c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick
 nk-flexoki-yellow-200: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-200"/>
 nk-flexoki-yellow-600: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-600"/>
 nk-flexoki-yellow-700: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-700"/>
-nk-flexoki-yellow-l96: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l96"/>
 nk-flexoki-yellow-l42c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l42c"/>
 nk-flexoki-yellow-l92: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l92"/>
 nk-flexoki-yellow-l39: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l39"/>
@@ -348,6 +347,8 @@ nk-code-orange: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" 
 nk-code-purple: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-purple"/>
 nk-code-magenta: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-magenta"/>
 nk-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-edge"/>
+nk-code-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-line"/>
+nk-code-mark-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-mark-ink"/>
 nk-code-tab: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-tab"/>
 nk-code-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-hover"/>
 nk-code-sheen: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-sheen"/>

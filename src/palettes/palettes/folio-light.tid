@@ -38,7 +38,6 @@ nk-flexoki-orange-l42c: #803100
 nk-flexoki-yellow-200: #ECCB60
 nk-flexoki-yellow-600: #AD8301
 nk-flexoki-yellow-700: #8E6B01
-nk-flexoki-yellow-l96: #FEF3B0
 nk-flexoki-yellow-l42c: #624900
 nk-flexoki-yellow-l92: #EFE4C0
 nk-flexoki-yellow-l39: #50431B
@@ -75,7 +74,7 @@ nk-flexoki-magenta-l42c: #87135A
 nk-bg: <<colour nk-flexoki-base-paper>>
 nk-bg-2: <<colour nk-flexoki-base-50>>
 nk-inset: <<colour nk-flexoki-base-50>>
-nk-code-mark: <<colour nk-flexoki-yellow-l96>>
+nk-code-mark: <<colour nk-flexoki-base-150>>
 nk-code-ground: <<colour nk-flexoki-base-l97>>
 nk-code-bg: <<colour nk-flexoki-base-100>>
 nk-surface: <<colour nk-flexoki-base-100>>
@@ -207,6 +206,8 @@ nk-code-orange: #923900
 nk-code-purple: #4F3685
 nk-code-magenta: #87285E
 nk-code-edge: 100%
+nk-code-line: #555451
+nk-code-mark-ink: 35%
 nk-code-tab: #0000004D
 nk-code-hover: #00000026
 nk-code-sheen: #FFFFFF33

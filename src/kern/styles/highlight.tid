@@ -29,6 +29,22 @@ type: text/vnd.tiddlywiki
 	background-color: var(--tpc-nk-code-ground);
 }
 <%endif%>
+/* On the marked lines of these blocks, whose ground is darker in light mode, the colours are deeper by the share of
+   black that the palette tells */
+<%if [{$:/palette}indexes[]match[nk-code-mark-ink]] %>
+.nk-code mark.nk-code-line {
+	--tpc-nk-hl-comment: color-mix(in srgb, <<colour nk-hl-comment>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-punct: color-mix(in srgb, <<colour nk-hl-punct>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-keyword: color-mix(in srgb, <<colour nk-hl-keyword>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-string: color-mix(in srgb, <<colour nk-hl-string>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-number: color-mix(in srgb, <<colour nk-hl-number>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-function: color-mix(in srgb, <<colour nk-hl-function>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-constant: color-mix(in srgb, <<colour nk-hl-constant>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-variable: color-mix(in srgb, <<colour nk-hl-variable>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-invalid: color-mix(in srgb, <<colour nk-hl-invalid>>, #000 <<colour nk-code-mark-ink>>);
+	--tpc-nk-hl-feature: color-mix(in srgb, <<colour nk-hl-feature>>, #000 <<colour nk-code-mark-ink>>);
+}
+<%endif%>
 <%if [{$:/palette}indexes[]match[nk-hl-keyword]] %>
 .hljs .hljs-comment,
 .hljs .hljs-quote {

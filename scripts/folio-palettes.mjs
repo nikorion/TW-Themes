@@ -178,14 +178,15 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 	links: ["link", "link-ext", "link-visited"].map(hex), levels: { body: 85, thead: 85, link: 7 },
 });
 // The rest of the code blocks of TW-Components (their headings: codeTints, scripts/kinds.mjs). Light mode: an edge all
-// around in the tone of the heading, to see the code better; dark mode: none (requests of the user, 2026-12-23). A light
+// around in the tone of the heading, to see the code better (requests of the user, 2026-12-23, for the light mode, then for both). A light
 // line above, for a little relief. The system shown, and the one under the pointer: a wash, dark where the heading is as
-// light as its text allows, light on the deeper headings of the dark mode
+// light as its text allows, light on the deeper headings of the dark mode. nk-code-line: the edge of a block with a grey
+// heading; in dark mode that heading is too close to the paper to draw an edge, so the base 800
 const codeTones = (mode) => [
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
 	...(mode === "dark"
-		? ["nk-code-edge: 0%", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
-		: ["nk-code-edge: 100%", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
+		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 0%", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
+		: ["nk-code-edge: 100%", `nk-code-line: ${codeTints(mode, FLEXOKI, FLEXOKI.base.paper)[0].split(": ")[1]}`, "nk-code-mark-ink: 35%", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
 ];
 const TONED = {
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
@@ -202,10 +203,8 @@ const TONED = {
 	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
 	"example-line": { light: () => ["magenta", inGamut(0.6, 0.13, toOklch(FLEXOKI.magenta["600"])[2])] },
 	"success-line": { dark: () => ["green", inGamut(0.74, 0.14, rad(138))] },
-	// Marked lines of a code block, light mode: a highlighter yellow, as light as the colours of the code need for 7:1.
-	// The paper they had, 1.07:1 on the ground, was not enough to see them (request of the user, 2026-12-23)
-	// Dark mode: a hair under the base 950, on which some of the code was under Lc 74
-	"code-mark": { light: () => ["yellow", inGamut(0.957, 0.085, rad(100))], dark: () => ["base", "#1A1918"] },
+	// Marked lines of a code block, dark mode: a hair under the base 950, on which some of the code was under Lc 74
+	"code-mark": { dark: () => ["base", "#1A1918"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -276,8 +275,10 @@ const ROLES = [
 	// it look like a link (links are coloured and underlined only on hover and focus); the monospace
 	// font carries the cue. Base 100 / 850: tinted enough to be seen on the paper (1.24:1 and 1.36:1),
 	// the body text keeps 11.7:1, Lc 86 and 9.9:1, Lc 84 on it (checked below, role tx).
-	// Marked lines of a code block of TW-Components (light mode: TONED)
-	["code-mark", "base", "paper", "950"],
+	// Marked lines of a code block of TW-Components (dark mode: TONED). Light mode: a grey of the family of the ground,
+	// clearly darker, 1.29:1 (request of the user, 2026-12-23; before: the paper, too close to the ground, then a
+	// highlighter yellow). The colours of the code are deeper on it, for 7:1 and Lc 75: nk-code-mark-ink, their share of black
+	["code-mark", "base", "150", "950"],
 	// The rest of that block: its ground, in light mode a little lighter than the other insets, so that the code keeps
 	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the
 	// user, 2026-12-23: too pale before); see codeTones

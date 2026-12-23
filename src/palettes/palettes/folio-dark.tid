@@ -208,7 +208,9 @@ nk-code-red: #6C201C
 nk-code-orange: #71320D
 nk-code-purple: #3C2A62
 nk-code-magenta: #641F46
-nk-code-edge: 0%
+nk-code-edge: 100%
+nk-code-line: #403E3C
+nk-code-mark-ink: 0%
 nk-code-tab: #FFFFFF1C
 nk-code-hover: #FFFFFF0F
 nk-code-sheen: #FFFFFF1F
