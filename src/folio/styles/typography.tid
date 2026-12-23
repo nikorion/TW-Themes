@@ -1,6 +1,6 @@
 created: 20261209120000000
 creator: nikorion
-modified: 20261221230000000
+modified: 20261223130000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/typography
@@ -10,8 +10,7 @@ type: text/css
    (overrides/vanilla-settings.multids); this sheet adds what Vanilla has no setting for.
 
    Font stacks: the text font is Noto Sans, shipped with the theme (styles/fonts); code is in
-   JetBrains Mono where installed, then free fonts found on Linux and elsewhere. The font of the headings is not
-   part of this sheet: a theme may set --nk-heading-font in a file of its own, else the text font. */
+   JetBrains Mono, shipped too. The font of the headings is not part of this sheet: a theme may set --nk-heading-font in a file of its own, else the text font. */
 
 /* The x-height of Noto Sans for whatever font shows the text (a script that the shipped subset
    does not cover, a font that does not load): 16px of Segoe UI would look smaller, under the size
@@ -56,7 +55,7 @@ html .tc-tiddler-view-frame .tc-subtitle {
 	margin-bottom: 14px;
 }
 
-/* Titles. Discretionary ligatures give the Th and Qu of Palatino; fonts without them ignore it. */
+/* Titles. Discretionary ligatures give the Th and Qu of Domitian; fonts without them ignore it. */
 html .tc-site-title,
 html .tc-titlebar .tc-title,
 :is(.tc-tiddler-body,.tc-tiddler-preview-preview) :is(h1, h2, h3) {
@@ -67,11 +66,13 @@ html .tc-titlebar .tc-title,
 }
 
 /* Headings of the tables and labels of the tabs in the font of the headings too (request of the user, 2026-12-19);
-   the x-height adjusted to that of the text, smaller in some fonts (Palatino). */
+   the x-height adjusted, whichever font is in use. 0.488, not the 0.536 of the text: Domitian
+   (x-height 0.473) then keeps the size Palatino Linotype had here (it declares 0.519, more than it
+   draws, and was enlarged by 3% only). */
 html .tc-tab-buttons > button,
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead > tr > td) {
 	font-family: var(--nk-heading-font, inherit);
-	font-size-adjust: 0.536;
+	font-size-adjust: 0.488;
 }
 
 /* A quiet rule between two parts of a text (request of the user, 2026-12-19). */

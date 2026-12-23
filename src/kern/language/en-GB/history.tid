@@ -17,3 +17,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- The title of a tiddler keeps the title colour of the palette when it is a link, and the icon before it takes the same colour.
 * (2026-12-23) -- The list of drafts, at the bottom left, is as wide as its longest title: a title only wraps when the window is too narrow.
 * (2026-12-23) -- The frame of a formula is always complete: at some screen scales, its top or bottom line was missing.
+* (2026-12-23) -- Headings and code look the same on every device: headings are always in Domitian, a free clone of Palatino, and JetBrains Mono, the code font, now comes with the theme.

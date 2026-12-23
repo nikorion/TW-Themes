@@ -1,21 +1,22 @@
 created: 20261209130000000
 creator: nikorion
-modified: 20261221160000000
+modified: 20261223130000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/fonts
 type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
-/* Font of the headings, a look of this theme (not in the common base): Palatino Linotype, then
-   Palatino (macOS), then free clones of it: Domitian (OFL), TeX Gyre Pagella, P052 and URW
-   Palladio L (URW, shipped with Ghostscript on most Linux systems). */
+/* Font of the headings, a look of this theme (not in the common base): Domitian, shipped with the
+   theme, so that headings look the same everywhere (request of the user, 2026-12-23; Palatino
+   Linotype came first before). The next fonts, of the same design, only serve the characters it
+   does not have. */
 :root {
-	--nk-heading-font: "Palatino Linotype", Palatino, Domitian, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
+	--nk-heading-font: Domitian, "Palatino Linotype", Palatino, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
 }
 
-/* Domitian, a free clone of Palatino (SIL Open Font License 1.1, see fonts/Domitian-OFL.txt),
-   shipped with the theme so that headings keep a Palatino design where Palatino is not installed.
+/* Domitian, a free clone of Palatino: same design, same widths (SIL Open Font License 1.1, see
+   fonts/Domitian-OFL.txt).
    Roman and italic only: headings are not bold. An installed Domitian is used first (local). */
 @font-face {
 	font-family: "Domitian";
@@ -46,6 +47,25 @@ type: text/vnd.tiddlywiki
 @font-face {
 	font-family: "Noto Sans";
 	src: url("<<datauri "$:/themes/nikorion/kern/fonts/NotoSans-Italic-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* JetBrains Mono, the code font (SIL Open Font License 1.1, see fonts/JetBrainsMono-OFL.txt),
+   shipped with the theme so that code looks the same everywhere (request of the user, 2026-12-23):
+   version 2.305, variable weight cut to 400-700, all its characters but Cyrillic and rare ones
+   (box drawing, arrows, maths and Greek kept), without its ligatures, which the themes turn off. */
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("<<datauri "$:/themes/nikorion/kern/fonts/JetBrainsMono-Roman-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("<<datauri "$:/themes/nikorion/kern/fonts/JetBrainsMono-Italic-latin.woff2">>") format("woff2");
 	font-weight: 400 700;
 	font-style: italic;
 	font-display: swap;

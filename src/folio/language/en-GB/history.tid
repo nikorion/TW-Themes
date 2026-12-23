@@ -18,3 +18,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- The tiddlers have the grain of a drawing paper, a honeycomb relief that is barely visible, in light and in dark mode. It can be turned off in the settings of the theme.
 * (2026-12-23) -- The frame of a formula is always complete: at some screen scales, its top or bottom line was missing.
 * (2026-12-23) -- With the palettes of Folio, the tiddlers no longer have a border, nor a light line on their edges in dark mode: like sheets of printing paper, their shadow alone sets them off from the page. In light mode, that shadow is crisper and the grain of the paper is as visible as in dark mode.
+* (2026-12-23) -- Headings and code look the same on every device: headings are always in Domitian, a free clone of Palatino, and JetBrains Mono, the code font, now comes with the theme.

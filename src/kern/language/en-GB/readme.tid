@@ -25,7 +25,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 ! Its own look
 
 |!Part |!Tiddlers |
-|Headings |`$:/themes/nikorion/kern/styles/headings`: site title and headings in Palatino with discretionary ligatures, h1 centred between two rules, h2 followed by a rule, h3 in the text font, bold |
+|Headings |`$:/themes/nikorion/kern/styles/headings`: site title and headings in Domitian, a free clone of Palatino, with discretionary ligatures, h1 centred between two rules, h2 followed by a rule, h3 in the text font, bold |
 |Rules |`$:/themes/nikorion/kern/styles/hr`: `<hr>` with the goat logo between two lines, in the colour of the text |
 |Body text |Noto Sans font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
@@ -43,4 +43,4 @@ With the nikorion version of the Kookma Tweaks plugin, clear //Style headings (h
 
 * The Vanilla theme must be installed (it ships with TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
-* Kern ships //Noto Sans// (Latin script, weights 400 to 700, roman and italic). //Palatino Linotype// is not shipped (Kern ships Domitian, a free clone of Palatino, used where Palatino is missing): install it on the machine or with the Font Manager plugin.
+* No font to install: Kern ships //Noto Sans// for the text, //Domitian// for the headings and //JetBrains Mono// for the code.

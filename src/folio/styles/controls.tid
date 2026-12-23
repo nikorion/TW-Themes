@@ -1,6 +1,6 @@
 created: 20261212100000000
 creator: nikorion
-modified: 20261222210633000
+modified: 20261223130000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/controls
@@ -1165,6 +1165,7 @@ html .tc-alert-subtitle {
 }
 html .tc-alert-body :is(h1, h2, h3, h4) {
 	font-family: var(--nk-heading-font, inherit);
+	font-size-adjust: none;
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;
 	line-height: 1.25;
