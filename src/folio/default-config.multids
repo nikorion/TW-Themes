@@ -2,6 +2,7 @@ title: $:/config/nikorion/folio/
 
 site-title-font: serif
 tiddler-shadow: yes
+tiddler-grain: yes
 effects/chrome: no
 effects/headings: no
 effects/site-title: no

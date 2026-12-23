@@ -20,13 +20,14 @@ const OWN_VALUES = [
 	/^(readme|history|licence)\.tid$/,
 	/^language\/[^/]+\/(readme|history|license)\.tid$/,
 ];
-// The own look of Folio: page backdrop, look without the effects, shadow of the tiddlers, site title,
+// The own look of Folio: page backdrop, look without the effects, shadow and grain of the tiddlers, site title,
 // font of the headings.
 const REFERENCE_OWN = [
-	/^styles\/(backdrop|without-effects|tiddlers-paper|site-title|fonts)\.tid$/,
+	/^styles\/(backdrop|without-effects|tiddlers-paper|tiddlers-grain|site-title|fonts)\.tid$/,
 	/^settings\/(site-title|tiddlers)\.tid$/,
 	/^language\/[^/]+\/(site-title|tiddlers)\.multids$/,
 	/^default-config\.multids$/,
+	/^images\/grain-/,
 	/^fonts\//,
 ];
 // The visual effects: not in the common base (a theme may do without them), but the same in every

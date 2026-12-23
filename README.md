@@ -20,6 +20,7 @@ pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, TW-Palettes-Plugin.j
 pnpm folio  # regenerate the Folio palettes
 pnpm palettes # regenerate the effect tones of Kern and the Auto palettes, check the keys and the contrasts
 pnpm backdrop # regenerate the page backdrop of Folio
+pnpm grain    # regenerate the paper grain of the tiddlers of Folio
 pnpm socle    # check that every theme carries the same common base
 ```
 
@@ -95,6 +96,8 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 **Effects.** 6 visual effects can be turned on one by one in the settings tab: chrome on the tiddler titles, iridescent titanium on headings and on the site title, a metal border around tiddlers, glossy paper and sparkles. Folio leaves them all off by default, Kern turns on glossy paper and sparkles. They are pure CSS and never apply in forced-colour mode. Kern has the same ones: their files (`styles/metal.tid`, `frame.tid`, `gloss.tid`, `sparkles.tid`, `settings/effects.tid`) are identical in both themes, and `pnpm socle` compares them. Their tones are `nk-*` keys of the nikorion palettes, computed by `scripts/effects.mjs`; with another palette, an effect without its tones leaves the plain look, except the sparkles, which turn silver. The shadow under the tiddlers, light in light mode, deep in dark mode with a thin light on the edges, is on by default and can be turned off in the same tab; the palette gives its colours (`nk-tiddler-shade`, `nk-tiddler-shade-deep`, `nk-tiddler-rim`, `nk-tiddler-rim-top`), `styles/tiddlers-paper.tid` its size and strength.
 
+**Paper grain.** In Folio only, the tiddlers have the faint honeycomb emboss of a drawing paper. It is on by default and can be turned off in the settings tab. `styles/tiddlers-grain.tid` picks one of 2 small tiles, for a light or a dark paper, from the background colour of the tiddlers, so it works with any palette. `scripts/grain.mjs` draws the tiles into `src/folio/images/` and sets their strength.
+
 ## Kern
 
 Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on the common base. On top of it, its own stylesheets set the site title and the headings in Palatino with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (`<hr>`) with the goat logo, inlined in the colour of the text without a CSS mask; a double border around tiddlers; the text in Noto Sans at 16px; the coloured blocks `info0`, `interro0` and `alert0` in Verdana; the Obsidian code highlighting; and the colour of the footnote counter of Kookma Refnotes.
@@ -125,7 +128,7 @@ Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs
 | `wiki/` | Dev wiki: Dashboard, Specimen, Inventory |
 | `demo/` | Settings of the demo |
 | `design/` | Notes on the visual design of TiddlyWiki, in French |
-| `scripts/` | Palette, contrast and backdrop generators |
+| `scripts/` | Palette, contrast, backdrop and paper grain generators |
 | `package.json` | Commands and write-back rules (`twDev.writeBack`) |
 
 ## Glossary

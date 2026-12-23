@@ -11,6 +11,7 @@
     "palettes": "node scripts/kern-effects.mjs && node scripts/palettes.mjs",
     "folio": "node scripts/folio-palettes.mjs",
     "backdrop": "node scripts/backdrop.mjs",
+    "grain": "node scripts/grain.mjs",
     "socle": "node scripts/socle.mjs"
   },
   "devDependencies": {

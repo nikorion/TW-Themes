@@ -33,9 +33,10 @@ type: text/vnd.tiddlywiki
 		var(--tpc-nk-gloss-85, #FFFFFF00) 34% 36%,
 		#FFFFFF00 calc(36% + 1px));
 }
+/* Under it, the grain of the paper, if the theme has one (--nk-tiddler-grain) */
 html body.tc-body .tc-tiddler-frame {
-	background-image: var(--nk-tiddler-gloss);
-	background-attachment: fixed;
+	background-image: var(--nk-tiddler-gloss), var(--nk-tiddler-grain, none);
+	background-attachment: fixed, scroll;
 }
 
 /* The glazed paper over the headings of the tables too (request of the user, 2026-12-19): their own
@@ -59,8 +60,8 @@ html .tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button::after {
    behind the title bar: the same reflection on them. */
 <%if [{$:/themes/tiddlywiki/vanilla/options/stickytitles}match[yes]] %>
 html body.tc-body .tc-tiddler-frame .tc-tiddler-title {
-	background-image: var(--nk-tiddler-gloss);
-	background-attachment: fixed;
+	background-image: var(--nk-tiddler-gloss), var(--nk-tiddler-grain, none);
+	background-attachment: fixed, scroll;
 }
 <%endif%>
 <%endif%>

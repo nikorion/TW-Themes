@@ -15,3 +15,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- Coloured tags take the tones of the palette: each one keeps its hue, softened, in light and in dark mode. In the tag manager, the colour is picked in a list of 16 tones, easy to tell apart, which shows the tag as it will be, and a dot of the colour stored, the one that another theme shows. The colours that your tags already have are not changed. With a palette from another author, they take the tones of Folio.
 * (2026-12-22) -- The title of a tiddler keeps the title colour of the palette when it is a link, and the icon before it takes the same colour.
 * (2026-12-23) -- The list of drafts, at the bottom left, is as wide as its longest title: a title only wraps when the window is too narrow.
+* (2026-12-23) -- The tiddlers have the grain of a drawing paper, a honeycomb relief that is barely visible, in light and in dark mode. It can be turned off in the settings of the theme.

@@ -9,4 +9,5 @@ type: text/vnd.tiddlywiki
 
 <ul style="list-style: none; padding: 0;">
 <li><$checkbox tiddler="$:/config/nikorion/folio/tiddler-shadow" field="text" checked="yes" unchecked="no" default="yes"> <<folio-lingo Tiddlers/Shadow>></$checkbox></li>
+<li><$checkbox tiddler="$:/config/nikorion/folio/tiddler-grain" field="text" checked="yes" unchecked="no" default="yes"> <<folio-lingo Tiddlers/Grain>></$checkbox></li>
 </ul>
