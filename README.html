@@ -957,7 +957,7 @@
 <nav class="langues" aria-label="Language"><ul><li><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></nav>
 <h1>TW-Themes</h1>
 <div class="chapo">
-<p>TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in <code>src/&lt;theme&gt;/</code>. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Specimen page, and edit the theme from the browser.</p>
+<p>TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in <code>src/&lt;theme&gt;/</code>. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Demo page, and edit the theme from the browser.</p>
 <p>The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (<code>src/palettes/</code>), so that every palette is there whatever the active theme.</p>
 <p>The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.</p>
 </div>
@@ -990,7 +990,7 @@
 <p>The dev wiki (<code>wiki/</code>) opens on the Dashboard:</p>
 <ul>
 <li><em>Dashboard</em> lists the themes with their version, source folder and palettes. Its radio buttons select the active theme and its <span class="gloss-mot"><a class="gloss" href="#en-glossaire-palette" id="en-glossaire-ref-palette" aria-describedby="en-glossaire-bulle-palette">palette<span class="visuellement-cache"> (see glossary)</span></a><span class="gloss-bulle" id="en-glossaire-bulle-palette" aria-hidden="true">The set of named colours a wiki uses, one tiddler with a value for each key such as <code>page-background</code> or <code>foreground</code>.</span></span>. The original Flexoki palettes of TiddlyWiki (<em>Flexoki Light</em> and <em>Flexoki Dark</em>) are offered too, for comparison.</li>
-<li><em>Specimen</em> shows every part of the interface a theme styles: headings, text, lists, tables, code, a picture, buttons, form fields, tabs, a modal window and a notification.</li>
+<li><em>Demo</em> shows every part of the interface a theme styles: headings, text, lists, tables, code, a picture, buttons, form fields, tabs, a modal window and a notification.</li>
 <li><em>Edits here become the theme</em> explains where the browser edits go (next section).</li>
 <li><em>Inventory</em> lists the tiddlers stored in the wiki itself, outside plugins and themes.</li>
 </ul>
@@ -1019,7 +1019,7 @@
 <li>Add it to a family of <code>FAMILIES</code> in <code>scripts/palettes.mjs</code>, then run <code>pnpm palettes</code>, which writes the Auto palette of the family and checks the contrast.</li>
 </ol>
 <h2 id="en-the-demo">The demo<a class="ancre" href="#en-the-demo"><span class="visuellement-cache">Link to section « The demo »</span><span aria-hidden="true">#</span></a></h2>
-<p><code>pnpm build</code> writes a read-only demo into <code>docs/</code>: the dev wiki without the editing tools, opening on the Dashboard and the Specimen page with Folio. The files of <code>demo/</code> set the theme and the opening page and hide the buttons that create or change tiddlers.</p>
+<p><code>pnpm build</code> writes a read-only demo into <code>docs/</code>: the dev wiki without the editing tools, opening on the Dashboard and the Demo page with Folio. The files of <code>demo/</code> set the theme and the opening page and hide the buttons that create or change tiddlers.</p>
 <h2 id="en-rules-shared-by-the-themes">Rules shared by the themes<a class="ancre" href="#en-rules-shared-by-the-themes"><span class="visuellement-cache">Link to section « Rules shared by the themes »</span><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><strong>Any palette works.</strong> The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (<code>var(--tpc-&lt;key&gt;)</code>), and hard-code no colour. An extra key (<code>nk-…</code>) names a role, with the same name in every theme and palette of the repository (<code>nk-hl-keyword</code>, <code>nk-tiddler-shade</code>), and always falls back to a Vanilla key, so a theme still renders with a palette it does not know. The palettes are in the nikorion Palettes plugin, not in a theme: each one is there whatever the active theme, and the dev wiki offers all of them with every theme.</li>
@@ -1093,7 +1093,7 @@
 </tr>
 <tr>
 <td data-cell="7-0"><code>wiki/</code></td>
-<td data-cell="7-1">Dev wiki: Dashboard, Specimen, Inventory</td>
+<td data-cell="7-1">Dev wiki: Dashboard, Demo, Inventory</td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>demo/</code></td>
@@ -1145,7 +1145,7 @@
 <nav class="langues" aria-label="Langue"><ul><li><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></li><li><button type="button" data-lang="fr" lang="fr" aria-pressed="true">Français</button></li></ul></nav>
 <h1>TW-Themes</h1>
 <div class="chapo">
-<p>TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans <code>src/&lt;thème&gt;/</code>. Un seul wiki de dev les montre tous&nbsp;: vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Specimen et modifiez le thème depuis le navigateur.</p>
+<p>TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans <code>src/&lt;thème&gt;/</code>. Un seul wiki de dev les montre tous&nbsp;: vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Demo et modifiez le thème depuis le navigateur.</p>
 <p>Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre&nbsp;: Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (<code>src/palettes/</code>), pour que chaque palette soit présente quel que soit le thème actif.</p>
 <p>Le travail se range en trois couches. Un socle commun, le même dans chaque thème, rend l’interface accessible, lisible, ergonomique et élégante. Chaque thème y ajoute son propre caractère (apparence, esthétique, agencement) et fonctionne avec n’importe quelle palette. Les palettes de nikorion suivent les mêmes buts et vont bien dans chaque thème ; elles donnent toutes les clés de la palette Vanilla, pour servir aussi à d’autres thèmes.</p>
 </div>
@@ -1178,7 +1178,7 @@
 <p>Le wiki de dev (<code>wiki/</code>) s’ouvre sur le Dashboard&nbsp;:</p>
 <ul>
 <li><em>Dashboard</em> liste les thèmes avec leur version, leur dossier source et leurs palettes. Ses boutons radio choisissent le thème actif et sa <span class="gloss-mot"><a class="gloss" href="#fr-glossaire-palette" id="fr-glossaire-ref-palette" aria-describedby="fr-glossaire-bulle-palette">palette<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="fr-glossaire-bulle-palette" aria-hidden="true">L’ensemble des couleurs nommées qu’utilise un wiki, un tiddler qui donne une valeur à chaque clé, comme <code>page-background</code> ou <code>foreground</code>.</span></span>. Les palettes Flexoki d’origine de TiddlyWiki (<em lang="en">Flexoki Light</em> et <em>Flexoki Dark</em>) sont proposées aussi, pour comparer.</li>
-<li><em>Specimen</em> montre chaque partie de l’interface qu’un thème met en forme&nbsp;: titres, texte, listes, tableaux, code, image, boutons, champs de formulaire, onglets, fenêtre modale et notification.</li>
+<li><em>Demo</em> montre chaque partie de l’interface qu’un thème met en forme&nbsp;: titres, texte, listes, tableaux, code, image, boutons, champs de formulaire, onglets, fenêtre modale et notification.</li>
 <li><em>Edits here become the theme</em> explique où vont les modifications faites dans le navigateur (section suivante).</li>
 <li><em>Inventory</em> liste les tiddlers enregistrés dans le wiki lui-même, hors plugins et thèmes.</li>
 </ul>
@@ -1207,7 +1207,7 @@
 <li>Ajoutez-la à une famille de <code>FAMILIES</code> dans <code>scripts/palettes.mjs</code>, puis lancez <code>pnpm palettes</code>, qui écrit la palette Auto de la famille et contrôle le contraste.</li>
 </ol>
 <h2 id="fr-la-démo">La démo<a class="ancre" href="#fr-la-démo"><span class="visuellement-cache">Lien vers la section « La démo »</span><span aria-hidden="true">#</span></a></h2>
-<p><code>pnpm build</code> écrit dans <code>docs/</code> une démo en lecture seule&nbsp;: le wiki de dev sans les outils d’édition, ouvert sur le Dashboard et la page Specimen avec Folio. Les fichiers de <code>demo/</code> règlent le thème et la page d’accueil, et masquent les boutons qui créent ou modifient des tiddlers.</p>
+<p><code>pnpm build</code> écrit dans <code>docs/</code> une démo en lecture seule&nbsp;: le wiki de dev sans les outils d’édition, ouvert sur le Dashboard et la page Demo avec Folio. Les fichiers de <code>demo/</code> règlent le thème et la page d’accueil, et masquent les boutons qui créent ou modifient des tiddlers.</p>
 <h2 id="fr-les-règles-communes-aux-thèmes">Les règles communes aux thèmes<a class="ancre" href="#fr-les-règles-communes-aux-thèmes"><span class="visuellement-cache">Lien vers la section « Les règles communes aux thèmes »</span><span aria-hidden="true">#</span></a></h2>
 <ul>
 <li><strong>Toute palette fonctionne.</strong> Les feuilles de style ne lisent que les clés de la palette Vanilla du cœur, sous forme de variables CSS (<code>var(--tpc-&lt;clé&gt;)</code>), et n’écrivent aucune couleur en dur. Une clé en plus (<code>nk-…</code>) désigne un rôle, sous le même nom dans tous les thèmes et toutes les palettes du dépôt (<code>nk-hl-keyword</code>, <code>nk-tiddler-shade</code>), et a toujours un repli vers une clé de Vanilla&nbsp;: le thème s’affiche encore avec une palette qu’il ne connaît pas. Les palettes sont dans le plugin nikorion Palettes, pas dans un thème&nbsp;: chacune est présente quel que soit le thème actif, et le wiki de dev les propose toutes avec chaque thème.</li>
@@ -1281,7 +1281,7 @@
 </tr>
 <tr>
 <td data-cell="7-0"><code>wiki/</code></td>
-<td data-cell="7-1">Wiki de dev : Dashboard, Specimen, Inventory</td>
+<td data-cell="7-1">Wiki de dev : Dashboard, Demo, Inventory</td>
 </tr>
 <tr>
 <td data-cell="8-0"><code>demo/</code></td>

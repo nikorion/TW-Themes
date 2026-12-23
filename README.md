@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.3.5-blue)
 
-TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in `src/<theme>/`. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Specimen page, and edit the theme from the browser.
+TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in `src/<theme>/`. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Demo page, and edit the theme from the browser.
 
 The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (`src/palettes/`), so that every palette is there whatever the active theme.
 
@@ -31,7 +31,7 @@ The commands rely on the sibling repository `tw-dev`, which runs the dev server.
 The dev wiki (`wiki/`) opens on the Dashboard:
 
 - *Dashboard* lists the themes with their version, source folder and palettes. Its radio buttons select the active theme and its palette. The original Flexoki palettes of TiddlyWiki (*Flexoki Light* and *Flexoki Dark*) are offered too, for comparison.
-- *Specimen* shows every part of the interface a theme styles: headings, text, lists, tables, code, a picture, buttons, form fields, tabs, a modal window and a notification.
+- *Demo* shows every part of the interface a theme styles: headings, text, lists, tables, code, a picture, buttons, form fields, tabs, a modal window and a notification.
 - *Edits here become the theme* explains where the browser edits go (next section).
 - *Inventory* lists the tiddlers stored in the wiki itself, outside plugins and themes.
 
@@ -66,7 +66,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 ## The demo
 
-`pnpm build` writes a read-only demo into `docs/`: the dev wiki without the editing tools, opening on the Dashboard and the Specimen page with Folio. The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
+`pnpm build` writes a read-only demo into `docs/`: the dev wiki without the editing tools, opening on the Dashboard and the Demo page with Folio. The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
 
 ## Rules shared by the themes
 
@@ -125,7 +125,7 @@ Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs
 | `src/<theme>/overrides/` | Vanilla settings and copies of core tiddlers |
 | `src/<theme>/language/` | Readme, licence, history and settings in English and French |
 | `src/folio/fonts/` | Domitian, Noto Sans, JetBrains Mono and Rochester, with their licences |
-| `wiki/` | Dev wiki: Dashboard, Specimen, Inventory |
+| `wiki/` | Dev wiki: Dashboard, Demo, Inventory |
 | `demo/` | Settings of the demo |
 | `design/` | Notes on the visual design of TiddlyWiki, in French |
 | `scripts/` | Palette, contrast, backdrop and paper grain generators |

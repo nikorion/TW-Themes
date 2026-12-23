@@ -2,7 +2,7 @@ title: $:/nikorion/language/fr-FR/Inventory/
 
 Intro: Tous les tiddlers enregistrés dans ce wiki lui-même, hors des plugins et des thèmes, regroupés par sorte, puis par type de contenu. L’état de la session, les brouillons et les tiddlers créés au démarrage n’y figurent pas.
 Content: Contenu
-ContentNote: Les tiddlers ordinaires : les pages de ce wiki, comme le Dashboard et le Specimen.
+ContentNote: Les tiddlers ordinaires : les pages de ce wiki, comme le Dashboard et Demo.
 Overrides: Surcharges
 OverridesNote: Les tiddlers système qui remplacent un tiddler livré par le cœur, un thème ou un plugin. En supprimer un fait revenir la version livrée.
 Interface: Interface et procédures

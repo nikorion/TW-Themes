@@ -1,0 +1,108 @@
+created: 20261203120000000
+creator: nikorion
+modified: 20261220003453000
+modifier: nikorion
+title: Demo
+type: text/vnd.tiddlywiki
+
+<<dev-lingo "Demo/Intro" mode="block">>
+
+! <<dev-lingo "Demo/H1">>
+
+<<dev-lingo "Demo/Body" mode="block">>
+
+<<dev-lingo "Demo/Styles" mode="block">>
+
+<<dev-lingo "Demo/HighlightedLinks" mode="block">>
+
+<<dev-lingo "Demo/ExternalLinks" mode="block">>
+
+<<dev-lingo "Demo/ButtonKinds" mode="block">>
+
+!! <<dev-lingo "Demo/H2">>
+
+* <<dev-lingo "Demo/Item1">>
+* <<dev-lingo "Demo/Item2">>
+** <<dev-lingo "Demo/Item3">>
+
+# <<dev-lingo "Demo/Step1">>
+# <<dev-lingo "Demo/Step2">>
+
+; <<dev-lingo "Demo/Term">>
+: <<dev-lingo "Demo/Definition">>
+
+!!! <<dev-lingo "Demo/H3">>
+
+<<<
+<<dev-lingo "Demo/Quote">>
+<<<
+
+|<<dev-lingo "Demo/Caption">>|c
+|!<<dev-lingo "Demo/Col1">> |!<<dev-lingo "Demo/Col2">> |!<<dev-lingo "Demo/Col3">>|h
+|<<dev-lingo "Demo/Row1Name">> |<<dev-lingo "Demo/Row1">> | 1,234|
+|<<dev-lingo "Demo/Row2Name">> |<<dev-lingo "Demo/Row2">> | 56|
+|<<dev-lingo "Demo/Row3Name">> |<<dev-lingo "Demo/Row3">> | 7,890|
+|<<dev-lingo "Demo/Total">> |<| 9,180|f
+
+|<<dev-lingo "Demo/WideCaption">>|c
+|!<<dev-lingo "Demo/WideNote">> |!<<dev-lingo "Demo/WideKind">> |!<<dev-lingo "Demo/WideStatus">> |!<<dev-lingo "Demo/WideTags">> |!<<dev-lingo "Demo/WideCreated">> |!<<dev-lingo "Demo/WideModified">> |!<<dev-lingo "Demo/WideWords">> |!<<dev-lingo "Demo/WideSummary">> |h
+|<<dev-lingo "Demo/Wide1Note">> |<<dev-lingo "Demo/Wide1Kind">> |<<dev-lingo "Demo/Wide1Status">> |PKM, Typography |2026-12-02 |2026-12-12 | 1,284|<<dev-lingo "Demo/Wide1Summary">> |
+|<<dev-lingo "Demo/Wide2Note">> |<<dev-lingo "Demo/Wide2Kind">> |<<dev-lingo "Demo/Wide2Status">> |Accessibility, Colour |2026-12-08 |2026-12-11 | 3,517|<<dev-lingo "Demo/Wide2Summary">> |
+|<<dev-lingo "Demo/Wide3Note">> |<<dev-lingo "Demo/Wide3Kind">> |<<dev-lingo "Demo/Wide3Status">> |Plugins |2026-10-11 |2026-12-01 | 96|<<dev-lingo "Demo/Wide3Summary">> |
+
+---
+
+```js
+// highlight.js
+const demo = { checks: ["contrast", "measure"], answer: 42 };
+```
+
+```
+plain text, no language
+```
+
+```js
+// a long line and a long token: they wrap inside the block, which never scrolls sideways
+const dense = notes.filter((note) => note.tags.includes("PKM") && note.status !== "archived").map((note) => ({ title: note.title, words: note.text.split(/\s+/).length }));
+const source = "https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/token/wraps/inside/the/block";
+```
+
+$$e^{i\pi} + 1 = 0$$
+
+<figure>
+[img[Demo/Picture]]
+<figcaption><<dev-lingo "Demo/Figure">></figcaption>
+</figure>
+
+!! <<dev-lingo "Demo/H2Blocks">>
+
+<<dev-lingo "Demo/Blocks" mode="block">>
+
+<div class="info0">info0</div>
+<div class="interro0">interro0</div>
+<div class="alert0">alert0</div>
+
+!! <<dev-lingo "Demo/H2Controls">>
+
+<$button message="tm-notify" param="Demo/Notice"><<dev-lingo "Demo/Notify">></$button>
+<$button message="tm-modal" param="Demo/Modal"><<dev-lingo "Demo/OpenModal">></$button>
+
+<$edit-text tiddler="$:/state/demo/text" tag="input" placeholder=<<dev-lingo-text "Demo/Placeholder">>/>
+
+<$edit-text tiddler="$:/state/demo/filter" tag="input" placeholder=<<dev-lingo-text "Demo/Placeholder">>/> <$select tiddler="$:/state/demo/choice" default="one"><option value="one"><<dev-lingo "Demo/Option1">></option><option value="two"><<dev-lingo "Demo/Option2">></option></$select> <$checkbox tiddler="$:/state/demo/check" field="text" checked="yes" unchecked="no" default="no"> <<dev-lingo "Demo/Check">></$checkbox> <$button message="tm-notify" param="Demo/Notice"><<dev-lingo "Demo/Notify">></$button>
+
+<$checkbox tiddler="$:/state/demo/check" field="text" checked="yes" unchecked="no" default="no"> <<dev-lingo "Demo/Check">></$checkbox>
+
+<$select tiddler="$:/state/demo/choice" default="one">
+<option value="one"><<dev-lingo "Demo/Option1">></option>
+<option value="two"><<dev-lingo "Demo/Option2">></option>
+</$select>
+
+<details>
+<summary><<dev-lingo "Demo/Summary">></summary>
+<<dev-lingo "Demo/Details">>
+</details>
+
+<<tabs "[[Demo/Tab 1]] [[Demo/Tab 2]]" "Demo/Tab 1" "$:/state/demo/tabs">>
+
+<<tabs "[[Demo/Tab 1]] [[Demo/Tab 2]]" "Demo/Tab 1" "$:/state/demo/vertical-tabs" "tc-vertical">>

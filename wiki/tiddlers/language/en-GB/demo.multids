@@ -1,10 +1,10 @@
-title: $:/nikorion/language/en-GB/Specimen/
+title: $:/nikorion/language/en-GB/Demo/
 
 Intro: Common elements of a tiddler and of the interface, to check a theme on the same text.
 H1: First-level heading
 Body: Running text with ''bold'', //italic//, `inline code`, a [[link to the control panel|$:/ControlPanel]] and a [[missing link|Nowhere]]. A paragraph long enough to wrap over several lines shows the measure, the line height and the colour of the text against its background, which decide most of the reading comfort.
 Styles: Other inline styles: __underlined__, ~~struck through~~, @@highlighted@@, E = mc^^2^^, H,,2,,O, the shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> and an external link to the [[TiddlyWiki website|https://tiddlywiki.com]].
-HighlightedLinks: Links in highlighted text: @@a passage with a [[link to a tiddler|Specimen]], a [[missing link|A tiddler that does not exist]] and an [[external link|https://tiddlywiki.com]]@@.
+HighlightedLinks: Links in highlighted text: @@a passage with a [[link to a tiddler|Demo]], a [[missing link|A tiddler that does not exist]] and an [[external link|https://tiddlywiki.com]]@@.
 ExternalLinks: External link, colours fixed for the example: <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground);">not visited</a>, <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground-visited);">already visited</a>.
 ButtonKinds: <$button class="nk-btn-primary">Confirm</$button><$button class="nk-btn-quiet">Cancel</$button><$button class="nk-btn-danger">Delete</$button><$button class="nk-btn-neutral">Neutral</$button><$button>No class</$button>
 H2: Second-level heading

@@ -15,7 +15,7 @@ Dashboard/Active: actif
 Dashboard/Core: cœur de TiddlyWiki, en référence
 Dashboard/Edit: !! Où vont vos modifications
 Dashboard/EditWhere: Pendant `pnpm dev`, ce que vous créez ou modifiez ici va dans les sources d’un thème (`src/<thème>/`), pas dans le wiki ; ce que vous y supprimez est supprimé des sources.
-Dashboard/EditNever: Jamais pris : les brouillons, le thème et la palette actifs, les tiddlers de ce wiki (Dashboard, Specimen…).
+Dashboard/EditNever: Jamais pris : les brouillons, le thème et la palette actifs, les tiddlers de ce wiki (Dashboard, Demo…).
 Dashboard/EditCare: Ne créez pas de fichier à la main dans `wiki/tiddlers/` pendant ce temps. Rien n’est commité tout seul.
 Dashboard/EditMore: Où va chaque tiddler : [[Edits here become the theme]].
-Dashboard/Specimen: Le [[Specimen]] montre les éléments courants d’un tiddler et de l’interface.
+Dashboard/Demo: La page [[Demo]] montre les éléments courants d’un tiddler et de l’interface.

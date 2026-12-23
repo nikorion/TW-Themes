@@ -2,8 +2,8 @@ created: 20261203120000000
 creator: nikorion
 modified: 20261203120000000
 modifier: nikorion
-title: Specimen/Tab 1
-caption: <<dev-lingo "Specimen/Tab1">>
+title: Demo/Modal
+subtitle: <<dev-lingo "Demo/ModalTitle">>
 type: text/vnd.tiddlywiki
 
-<<dev-lingo "Specimen/Tab1Text" mode="block">>
+<<dev-lingo "Demo/ModalText" mode="block">>

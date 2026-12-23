@@ -43,6 +43,6 @@ type: text/vnd.tiddlywiki
 
 <%endif%>
 
-<<dev-lingo "Dashboard/Specimen" mode="block">>
+<<dev-lingo "Dashboard/Demo" mode="block">>
 
 [[Inventory]]
