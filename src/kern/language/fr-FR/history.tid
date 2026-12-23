@@ -26,3 +26,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Les polices passent dans le plugin //nikorion Fonts//, commun à Folio et à Kern : un wiki qui a les deux thèmes ne les contient plus qu’une fois. Installez-le avec le thème.
 * (2026-12-23) -- La page a un fond : un léger grain d’acier usé, qui vient du thème Folio.
 * (2026-12-23) -- Le cadre du contenu des onglets est arrondi en haut à droite aussi.
+* (2026-12-23) -- Tableaux sans traits ni cadre : leurs cases sont posées sur un fond pâle et séparées par le papier. Des classes du plugin Components donnent les autres aspects.
+* (2026-12-23) -- Le cadre du contenu des onglets est plus foncé, pour ne plus ressembler au bord d’un tableau ou d’un champ.
+* (2026-12-23) -- Callouts et en-têtes colorés des tableaux : le jaune et le vert sont plus vifs.

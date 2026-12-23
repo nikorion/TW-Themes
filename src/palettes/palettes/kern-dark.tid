@@ -77,7 +77,7 @@ sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: #1c1e2c
 sidebar-tab-border-selected: <<colour tab-border-selected>>
 sidebar-tab-border: <<colour tab-border>>
-sidebar-tab-divider: #30344a
+sidebar-tab-divider: #727581
 sidebar-tab-foreground-selected:
 sidebar-tab-foreground: <<colour tab-foreground>>
 sidebar-tiddler-link-foreground-hover: <<colour primary>>
@@ -92,7 +92,7 @@ tab-background-selected: <<colour background>>
 tab-background: #14151f
 tab-border-selected: #30344a
 tab-border: #30344a
-tab-divider: #30344a
+tab-divider: #727581
 tab-foreground-selected: <<colour tab-foreground>>
 tab-foreground: #b4b9cb
 table-border: #30344a
@@ -258,12 +258,13 @@ nk-tip-line: #F1A685
 nk-question-line: #BFAEF4
 nk-example-line: #E9A1C9
 nk-note-line: #B5BAC8
+nk-tint-tx: #F3F4FA
 nk-info-head: #0E446B
 nk-info-body: #1B2A36
-nk-success-head: #0D4E2C
-nk-success-body: #1C2D22
-nk-warning-head: #563B00
-nk-warning-body: #302717
+nk-success-head: #006035
+nk-success-body: #173221
+nk-warning-head: #6E4D00
+nk-warning-body: #3B2700
 nk-danger-head: #70212E
 nk-danger-body: #392022
 nk-abstract-head: #004B4E
@@ -278,8 +279,8 @@ nk-note-head: #3D414A
 nk-note-body: #27282B
 nk-thead-red: #4C2126
 nk-thead-orange: #4B2512
-nk-thead-yellow: #422C00
-nk-thead-green: #0E3A22
+nk-thead-yellow: #483100
+nk-thead-green: #143F26
 nk-thead-cyan: #00393B
 nk-thead-blue: #0E334F
 nk-thead-purple: #33294E

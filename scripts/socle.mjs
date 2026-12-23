@@ -27,7 +27,7 @@ const REFERENCE_OWN = [
 	/^settings\/(site-title|tiddlers)\.tid$/,
 	/^language\/[^/]+\/(site-title|tiddlers)\.multids$/,
 	/^default-config\.multids$/,
-	/^images\/grain-/,
+	/^images\/(grain|gouache)-/,
 ];
 const KEYS_ONLY = "overrides/vanilla-settings.multids";
 const TEXT = /\.(tid|multids|meta|info|txt|css|js|json|svg)$/;

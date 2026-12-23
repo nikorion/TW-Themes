@@ -29,3 +29,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- The page backdrop is now the top of a wooden desk, barely visible, instead of worn steel, which goes to the Kern theme.
 * (2026-12-23) -- The tiddlers lie on the desk like sheets of paper: their shadow is shorter, still plain to see on the edge.
 * (2026-12-23) -- The frame around the content of tabs is rounded at its top end too.
+* (2026-12-23) -- Tables without lines nor frame: their cells are tiles on a pale ground, set apart by the paper. Classes of the Components plugin give the other looks.
+* (2026-12-23) -- The frame around the content of tabs is darker, so that it does not look like the edge of a table or a field.
+* (2026-12-23) -- Callouts and coloured headings of tables: denser colours, like gouache, with a light texture; the yellow and the green are livelier.

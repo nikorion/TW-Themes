@@ -112,7 +112,7 @@ const FAMILIES = {
 		description: "Light or dark, following your system.",
 		apca: APCA,
 		// Dark mode: the text of Kern is a little softer than that of Folio
-		pairs: [...EFFECT_PAIRS, ...kindPairs({ body: [85, 80], thead: [85, 80], link: 6 })],
+		pairs: [...EFFECT_PAIRS, ...kindPairs({ body: [85, 80], thead: [85, 80], link: 6, title: "nk-tint-tx" })],
 	},
 	"folio": {
 		variants: ["folio-light", "folio-dark"],
@@ -163,7 +163,7 @@ const FAMILIES = {
 				[`nk-${k}-line`, `nk-${k}-bg`, 3, 45],
 			]),
 			// Callouts and tinted header cells of the tables (plugin TW-Components, scripts/kinds.mjs)
-			...kindPairs({ body: 85, thead: 85, link: 7 }),
+			...kindPairs({ body: 85, thead: 85, link: 7, title: "nk-tint-tx" }),
 			// The round badge of the panels
 			...["info", "warning", "danger"].map((k) => [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60]),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60

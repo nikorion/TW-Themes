@@ -1,6 +1,14 @@
 // Tints read by the plugin TW-Components, for the Folio and the Kern palettes: the callouts, one hue for each
 // kind (nk-<kind>-head, their title, and nk-<kind>-body, the rest), and the header cells of the tables, at the
-// choice of the writer of a note (nk-thead-<hue>). Matt: one lightness and one chroma for all the hues.
+// choice of the writer of a note (nk-thead-<hue>). Matt.
+//
+// Folio (choice of the user, 2026-12-23, boards fonds-folio-*.png, "gouache"): the pigments of Flexoki, dense and
+// opaque, each as deep as the text on it allows (deepest), under the texture of scripts/gouache.mjs; the titles and
+// the headings in the black of the ink, or in the white of the paper (nk-tint-tx). Kern: one lightness and one
+// chroma for all the hues (TINTS).
+// Yellow and green apart, in both themes (LIVELY; "washed out", request of the user, the same day): at the lightness
+// of the other hues, a yellow is beige and an olive green is grey. A true yellow and a leaf green, or an emerald
+// in Kern, as deep as the text allows. The brown of the dark mode is the only yellow that a light text can stand on.
 //
 // Callouts (choice of the user among 4 versions, 2026-12-23, boards C:\transit\unification-tw\callouts-*.png):
 // always a full ground, in light and dark mode and in both themes, the title deeper than the rest. The panels
@@ -9,7 +17,9 @@
 // Header cells (same day, boards entetes-et-callouts-*.png): livelier than the first ones (OKLCH 0.968 0.018 and
 // 0.278 0.026, "too faint"), but behind the callouts: one step up in light mode, two in dark mode.
 
-import { inGamut, rad } from "./effects.mjs";
+import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
+import { inGamut, rad, toOklch } from "./effects.mjs";
+import { VEIL } from "./gouache.mjs";
 
 export const KIND_HUES = { info: "blue", success: "green", warning: "yellow", danger: "red", abstract: "cyan", tip: "orange", question: "purple", example: "magenta" };
 
@@ -18,20 +28,63 @@ const TINTS = {
 	dark: { head: [0.36, 0.085], body: [0.262, 0.03], thead: [0.297, 0.065] },
 };
 
-// hues: the OKLCH hue, in radians, of each colour name, and of "grey" for the kind note; lift: added to
-// the lightness, for a palette whose tiddlers are lighter (or darker) than those of Folio
-export function kindTints(mode, hues, lift = {}) {
+// [OKLCH hue in degrees, chroma of the title, of the text, of a header cell]
+const LIVELY = {
+	folio: {
+		light: { yellow: [90, 0.155, 0.085, 0.1], green: [134, 0.13, 0.065, 0.08] },
+		dark: { yellow: [80, 0.13, 0.07, 0.075], green: [140, 0.13, 0.06, 0.07] },
+	},
+	kern: {
+		light: { yellow: [88, 0.15, 0.08, 0.075], green: [155, 0.13, 0.06, 0.06] },
+		dark: { yellow: [80, 0.13, 0.06, 0.075], green: [155, 0.12, 0.045, 0.065] },
+	},
+};
+const PARTS = ["head", "body", "thead"];
+// Steps of Flexoki the gouache starts from
+const PIGMENTS = { light: { head: "200", body: "100", thead: "150" }, dark: { head: "700", body: "850", thead: "800" } };
+
+// The deepest tone of a hue, from lightness L, that its text and its links can stand on. env: the palette (title,
+// text, links: colours; levels: Lc of the text and of a header cell, ratio of the links; veil: over the tone)
+function deepest(mode, part, [L, C, h], env) {
+	const dark = mode === "dark";
+	const passes = (colour) => {
+		const ground = env.veil ? over({ ...parse("#FFFFFF"), a: env.veil }, parse(colour)) : parse(colour);
+		const on = (text, r, lc) => ratio(parse(text), ground) >= r && Math.abs(apca(parse(text), ground)) >= lc;
+		return on(part === "body" ? env.text : env.title, 7, { head: 75, body: env.levels.body, thead: env.levels.thead }[part])
+			&& (part === "head" || env.links.every((l) => on(l, dark ? env.levels.link : 4.5, part === "body" && !dark ? 65 : 60)));
+	};
+	for (; L > 0 && L < 1; L += dark ? -0.002 : 0.002) {
+		const colour = inGamut(L, C, h);
+		if (passes(colour)) return colour;
+	}
+	throw new Error(`${mode}: no ${part} of hue ${h} carries its text`);
+}
+const lively = (theme, mode, hue, part, env) => {
+	const spec = LIVELY[theme][mode][hue];
+	// in dark mode, the text stays well under its title, although it could be as light
+	return spec && deepest(mode, part, [mode === "dark" ? { head: 0.55, body: 0.29, thead: 0.33 }[part] : 0.6, spec[1 + PARTS.indexOf(part)], rad(spec[0])], env);
+};
+const keys = (tone, hues) => [
+	...Object.entries({ ...KIND_HUES, note: "grey" }).flatMap(([kind, hue]) => ["head", "body"].map((part) => `nk-${kind}-${part}: ${tone(part, hue, kind)}`)),
+	...hues.filter((h) => h !== "grey").map((h) => `nk-thead-${h}: ${tone("thead", h)}`),
+];
+
+// Folio. flexoki: its colours; env: see deepest
+export function gouacheTints(mode, flexoki, env) {
+	env = { ...env, veil: mode === "dark" ? VEIL : 0 };
+	return [`nk-tint-tx: ${env.title}`, ...keys((part, hue) => lively("folio", mode, hue, part, env)
+		?? deepest(mode, part, toOklch(flexoki[hue === "grey" ? "base" : hue][PIGMENTS[mode][part]]), env), Object.keys(KERN_HUES))];
+}
+
+// Kern. hues: the OKLCH hue, in radians, of each colour name, and of "grey" for the kind note; lift: added to
+// the lightness, for its tiddlers are lighter (or darker) than those of Folio; env: see deepest
+export function kindTints(mode, hues, lift, env) {
 	const t = (part, hue, share = 1) => {
 		const [L, C] = TINTS[mode][part];
 		return inGamut(L + (lift[part] ?? 0), C * share, hues[hue]);
 	};
-	return [
-		...Object.entries({ ...KIND_HUES, note: "grey" }).flatMap(([kind, hue]) => {
-			const share = kind === "note" ? 0.2 : kind === "danger" ? 1.3 : 1;
-			return [`nk-${kind}-head: ${t("head", hue, share)}`, `nk-${kind}-body: ${t("body", hue, share)}`];
-		}),
-		...Object.keys(hues).filter((h) => h !== "grey").map((h) => `nk-thead-${h}: ${t("thead", h)}`),
-	];
+	return [`nk-tint-tx: ${env.title}`, ...keys((part, hue, kind) => lively("kern", mode, hue, part, env)
+		?? t(part, hue, part === "thead" ? 1 : kind === "note" ? 0.2 : kind === "danger" ? 1.3 : 1), Object.keys(hues))];
 }
 
 // The hues of Kern, and the line of each kind (strip and icon of the callouts, border of the badges), which Folio
@@ -43,19 +96,19 @@ export const kernLines = (mode) => Object.entries({ ...KIND_HUES, note: "grey" }
 });
 
 // Contrast pairs, for scripts/palettes.mjs. lc: levels of the family for the text of a callout, the text of a header
-// cell, and the ratio of a link in dark mode
-export const kindPairs = ({ body, thead, link }) => {
+// cell, and the ratio of a link in dark mode; title: the key of the text of the titles and of the header cells
+export const kindPairs = ({ body, thead, link, title = "foreground" }) => {
 	const LINKS = ["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"];
 	return [
 		...[...Object.keys(KIND_HUES), "note"].flatMap((k) => [
-			["foreground", `nk-${k}-head`, 7, 75],
+			[title, `nk-${k}-head`, 7, 75],
 			// the icon: 60% of the line, 40% of the text (callout.css of TW-Components)
-			[`nk-${k}-line~foreground`, `nk-${k}-head`, 3, 45],
+			[`nk-${k}-line~${title}`, `nk-${k}-head`, 3, 45],
 			["foreground", `nk-${k}-body`, 7, body],
 			...LINKS.map((l) => [l, `nk-${k}-body`, [4.5, link], [65, 60]]),
 		]),
 		...Object.keys(KERN_HUES).filter((h) => h !== "grey").flatMap((h) => [
-			["foreground", `nk-thead-${h}`, 7, thead],
+			[title, `nk-thead-${h}`, 7, thead],
 			...LINKS.map((l) => [l, `nk-thead-${h}`, [4.5, link], 60]),
 		]),
 	];

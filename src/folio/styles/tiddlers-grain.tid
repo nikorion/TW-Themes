@@ -22,6 +22,7 @@ type: text/vnd.tiddlywiki
 @media not (forced-colors: active) {
 	:root {
 		--nk-tiddler-grain: url("<$macrocall $name="datauri" title={{{ [<_ink>match[white]then[dark]else[light]addprefix[$:/themes/nikorion/folio/images/grain-]addsuffix[.png]] }}}/>");
+		--nk-gouache: url("<$macrocall $name="datauri" title={{{ [<_ink>match[white]then[dark]else[light]addprefix[$:/themes/nikorion/folio/images/gouache-]addsuffix[.png]] }}}/>");
 		--nk-surface-grain: <%if [<_ink>match[white]] %>var(--nk-tiddler-grain)<%else%>url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/grain-light-soft.png"/>")<%endif%>;
 	}
 }
@@ -44,6 +45,13 @@ html .tc-tiddler-frame {
 .tc-tiddler-frame .tc-tab-buttons.tc-vertical > button,
 .tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button::after {
 	background-image: var(--nk-surface-grain, none);
+}
+/* On the coloured grounds of TW-Components, the callouts and the tinted headings, gouache instead of the
+   emboss of the paper (choice of the user, 2026-12-23; tiles: scripts/gouache.mjs) */
+html .nk-callout,
+html .nk-callout-head,
+.tc-tiddler-frame table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) :is(thead td, th) {
+	background-image: var(--nk-gouache, none);
 }
 <%if [{$:/themes/tiddlywiki/vanilla/options/stickytitles}match[yes]] %>
 html .tc-tiddler-frame .tc-tiddler-title {

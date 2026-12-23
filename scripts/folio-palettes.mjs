@@ -23,7 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, toHex, toOklch } from "./effects.mjs";
-import { KIND_HUES, kindTints } from "./kinds.mjs";
+import { KIND_HUES, gouacheTints } from "./kinds.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -172,9 +172,16 @@ const KIND_LEVEL = {
 	warning: PLAIN, abstract: PLAIN, example: PLAIN,
 	note: FAINT,
 };
-// Tints of the callouts and of the header cells of the tables: scripts/kinds.mjs, on the hues of Flexoki (their 600)
-const tints = (mode) => kindTints(mode, Object.fromEntries([...HOLO.map((h) => [h, toOklch(FLEXOKI[h]["600"])[2]]), ["grey", toOklch(FLEXOKI.base["600"])[2]]]));
+// Tints of the callouts and of the header cells of the tables: scripts/kinds.mjs, from the pigments of Flexoki
+const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
+	title: FLEXOKI.base[mode === "dark" ? "paper" : "black"], text: hex("tx"),
+	links: ["link", "link-ext", "link-visited"].map(hex), levels: { body: 85, thead: 85, link: 7 },
+});
 const TONED = {
+	// The frame round the content of the tabs, and the line under the row: a stroke of ink, 45% of the text (choice
+	// of the user, 2026-12-23, boards C:\transit\unification-tw\bordures-*.png, F). The grey of the other lines
+	// before: one could not tell it from the edge of a table or of a field inside
+	"tab-line": Object.fromEntries(["light", "dark"].map((m) => [m, tint("base", "tx", 0.45, "bg")])),
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
 		["button", toHex(over({ ...parse(hex("link")), a: 0.16 }, parse(hex("bg"))))]])),
@@ -362,6 +369,7 @@ const ROLES = [
 	["warning-tx", "yellow", "600", "400", [["bg", 4.5, 45]]],
 	["success-tx", "green", "600", "400", [["bg", 4.5, 45]]],
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
+	["tab-line", "base", "300", "700"], // frame of the tabs (TONED)
 	["button-bg", "cyan", "100", "850"], // tint of the plain buttons (TONED)
 	["info-badge", "blue", "100", "400"],
 	["warning-badge", "yellow", "100", "400"],
@@ -408,11 +416,11 @@ const KEYS = {
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
 	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3-page",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
-	"sidebar-tab-divider": "ui", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",
+	"sidebar-tab-divider": "tab-line", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",
 	"sidebar-tiddler-link-foreground-hover": "link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
 	"stability-stable": "success-tx", "stability-experimental": "warning-tx", "stability-deprecated": "danger", "stability-legacy": "info",
 	"static-alert-foreground": "tx-3",
-	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "ui-2", "tab-border": "ui-2", "tab-divider": "ui-2",
+	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "ui-2", "tab-border": "ui-2", "tab-divider": "tab-line",
 	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",
 	"table-border": "ui-2", "table-footer-background": "surface-2", "table-header-background": "surface",
 	"tag-background": "tag-bg", "tag-foreground": "tag-tx",
@@ -595,7 +603,7 @@ function build(mode) {
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
-		...tints(mode),
+		...tints(mode, hex),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,

@@ -257,6 +257,7 @@ nk-tip-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key=
 nk-question-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-question-line"/>
 nk-example-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-example-line"/>
 nk-note-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-note-line"/>
+nk-tint-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tint-tx"/>
 nk-info-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-info-head"/>
 nk-info-body: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-info-body"/>
 nk-success-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-success-head"/>

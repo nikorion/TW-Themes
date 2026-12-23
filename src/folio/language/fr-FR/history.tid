@@ -29,3 +29,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Le fond de page devient un bureau en bois à peine visible, au lieu de l’acier usé, qui passe dans le thème Kern.
 * (2026-12-23) -- Les tiddlers sont posés sur le bureau comme des feuilles : leur ombre est plus courte, mais reste nette au bord.
 * (2026-12-23) -- Le cadre du contenu des onglets est arrondi en haut à droite aussi.
+* (2026-12-23) -- Tableaux sans traits ni cadre : leurs cases sont posées sur un fond pâle et séparées par le papier. Des classes du plugin Components donnent les autres aspects.
+* (2026-12-23) -- Le cadre du contenu des onglets est plus foncé, pour ne plus ressembler au bord d’un tableau ou d’un champ.
+* (2026-12-23) -- Callouts et en-têtes colorés des tableaux : couleurs plus denses, comme de la gouache, avec une légère texture ; le jaune et le vert sont plus vifs.

@@ -23,6 +23,7 @@ nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l39: #464541
 nk-flexoki-base-l46: #585753
 nk-flexoki-base-l50: #64635E
+nk-flexoki-base-l69: #9E9C95
 nk-flexoki-red-50: #FFE1D5
 nk-flexoki-red-100: #FFCABB
 nk-flexoki-red-600: #AF3029
@@ -145,6 +146,7 @@ nk-success: <<colour nk-flexoki-green-600>>
 nk-warning-tx: <<colour nk-flexoki-yellow-700>>
 nk-success-tx: <<colour nk-flexoki-green-700>>
 nk-download-bg: <<colour nk-flexoki-green-700>>
+nk-tab-line: <<colour nk-flexoki-base-l69>>
 nk-button-bg: <<colour nk-flexoki-button-l91>>
 nk-info-badge: <<colour nk-flexoki-blue-l87>>
 nk-warning-badge: <<colour nk-flexoki-yellow-l92>>
@@ -152,32 +154,33 @@ nk-danger-badge: <<colour nk-flexoki-red-l87>>
 nk-info-badge-tx: <<colour nk-flexoki-blue-l30>>
 nk-warning-badge-tx: <<colour nk-flexoki-yellow-l39>>
 nk-danger-badge-tx: <<colour nk-flexoki-red-l31>>
-nk-info-head: #C0DCFF
-nk-info-body: #E7F1FF
-nk-success-head: #CFE2A8
-nk-success-body: #EDF3E0
-nk-warning-head: #F1D69C
-nk-warning-body: #F8EFDD
-nk-danger-head: #FFCBC3
-nk-danger-body: #FFEBE8
-nk-abstract-head: #9AEBE2
-nk-abstract-body: #DEF6F3
-nk-tip-head: #FFCCB6
-nk-tip-body: #FFECE3
-nk-question-head: #DBD2FF
-nk-question-body: #F1EDFF
-nk-example-head: #FFC6E0
-nk-example-body: #FFE9F3
-nk-note-head: #DCD9CE
-nk-note-body: #F1F0EC
-nk-thead-red: #FFE6E3
-nk-thead-orange: #FFE7DD
-nk-thead-yellow: #F8ECD2
-nk-thead-green: #E8F1D7
-nk-thead-cyan: #D3F5F1
-nk-thead-blue: #E1EEFF
-nk-thead-purple: #EEE9FF
-nk-thead-magenta: #FFE4F0
+nk-tint-tx: #100F0F
+nk-info-head: #A4D1EE
+nk-info-body: #D4ECF7
+nk-success-head: #A4DA81
+nk-success-body: #D4F0C4
+nk-warning-head: #F2C53A
+nk-warning-body: #FEE6A6
+nk-danger-head: #FFBAAE
+nk-danger-body: #FFE2D9
+nk-abstract-head: #8DD9C9
+nk-abstract-body: #C7F1E2
+nk-tip-head: #FFBC8C
+nk-tip-body: #FFE3CC
+nk-question-head: #D0C5ED
+nk-question-body: #EEE5F5
+nk-example-head: #FFB6D1
+nk-example-body: #FFE0E7
+nk-note-head: #CECDC3
+nk-note-body: #EAE8DD
+nk-thead-red: #FFD9D0
+nk-thead-orange: #FFDBBE
+nk-thead-yellow: #FBDF93
+nk-thead-green: #CAECB6
+nk-thead-cyan: #B1EEDE
+nk-thead-blue: #C2E7FA
+nk-thead-purple: #E6DDF9
+nk-thead-magenta: #FFD7E4
 nk-gloss: rgba(255, 255, 255, 1)
 nk-gloss-55: rgba(255, 255, 255, 0.55)
 nk-gloss-85: rgba(255, 255, 255, 0.85)
@@ -346,7 +349,7 @@ sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: <<colour nk-surface>>
 sidebar-tab-border-selected: <<colour tab-border-selected>>
 sidebar-tab-border: <<colour tab-border>>
-sidebar-tab-divider: <<colour nk-ui>>
+sidebar-tab-divider: <<colour nk-tab-line>>
 sidebar-tab-foreground-selected: 
 sidebar-tab-foreground: <<colour tab-foreground>>
 sidebar-tiddler-link-foreground-hover: <<colour nk-link>>
@@ -361,7 +364,7 @@ tab-background-selected: <<colour nk-bg>>
 tab-background: <<colour nk-surface>>
 tab-border-selected: <<colour nk-ui-2>>
 tab-border: <<colour nk-ui-2>>
-tab-divider: <<colour nk-ui-2>>
+tab-divider: <<colour nk-tab-line>>
 tab-foreground-selected: <<colour tab-foreground>>
 tab-foreground: <<colour nk-tx-2>>
 table-border: <<colour nk-ui-2>>

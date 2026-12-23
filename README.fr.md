@@ -98,6 +98,8 @@ Folio est un thème complet construit sur Vanilla, nommé Flexoki-APCA jusqu’a
 
 **Grain du papier.** Dans Folio seulement, les tiddlers ont le très léger relief en nid d’abeille d’un papier à dessin. Il est activé par défaut et se désactive dans l’onglet de réglages. `styles/tiddlers-grain.tid` choisit l’une des 2 petites images, pour un papier clair ou sombre, d’après la couleur de fond des tiddlers : il fonctionne donc avec n’importe quelle palette. Les onglets et les en-têtes de tableaux l’ont aussi ; sur leur gris, un papier clair prend une troisième image, plus douce, pour que le grain y paraisse aussi marqué qu’autour. `scripts/grain.mjs` dessine ces images dans `src/folio/images/` et règle leur force.
 
+**Gouache.** Dans Folio seulement, les callouts et les en-têtes de tableaux colorés du plugin TW-Components ont à la place une légère texture, celle d’une peinture posée à la main. Elle suit le réglage du grain du papier. `scripts/gouache.mjs` dessine ses 2 images ; `scripts/kinds.mjs` choisit les couleurs, aussi denses que le permet le contraste du texte.
+
 ## Kern
 
 Kern est le premier thème de nikorion, nommé Folio jusqu’au 21 décembre 2026, refait sur le socle commun. Par-dessus, ses propres feuilles mettent le titre du wiki et les titres en Domitian avec ligatures, le h1 centré entre deux filets, le h2 suivi d’un filet, le h3 dans la police du texte, en gras ; le séparateur (`<hr>`) orné du logo de la chèvre, dans la couleur du texte et sans masque CSS ; une double bordure autour des tiddlers ; le texte en Noto Sans à 16 px ; les encadrés `info0`, `interro0` et `alert0` en Verdana ; la coloration du code Obsidian ; et la couleur du compteur de notes de Kookma Refnotes.

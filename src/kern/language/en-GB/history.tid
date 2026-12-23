@@ -26,3 +26,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- The fonts move to the plugin //nikorion Fonts//, shared by Folio and Kern: a wiki with both themes holds them only once. Install it along with the theme.
 * (2026-12-23) -- The page has a backdrop: a light grain of worn steel, which comes from the Folio theme.
 * (2026-12-23) -- The frame around the content of tabs is rounded at its top end too.
+* (2026-12-23) -- Tables without lines nor frame: their cells are tiles on a pale ground, set apart by the paper. Classes of the Components plugin give the other looks.
+* (2026-12-23) -- The frame around the content of tabs is darker, so that it does not look like the edge of a table or a field.
+* (2026-12-23) -- Callouts and coloured headings of tables: the yellow and the green are livelier.

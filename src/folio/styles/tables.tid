@@ -57,35 +57,51 @@ type: text/css
 	text-align: center;
 }
 
-/* A rounded frame like that of the code blocks (request of the user, 2026-12-19). A collapsed grid
-   ignores the radius: separate borders with no spacing, each cell drawing its end and bottom edges,
-   the first row its top and the first column its start; the four corner cells rounded. The same
-   specificity as the padding below, so that the table classes of other plugins that remove or change
-   the borders still win. */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+/* A table is a set of tiles laid on the paper (choice of the user, 2026-12-23, boards
+   C:\transit\unification-tw\bordures-*.png, B): its headings, and its rows on a pale ground of the same
+   tint, set apart by the paper itself, 2px of it, with no line and no frame. The grey frame there before was
+   the same as that of the tabs, the fields and the callouts around. The joint is a transparent border, outside
+   the ground of the cell (background-clip), so that the paper, or a callout, shows through; Windows
+   high contrast draws it. Each cell has it at its end and under it, but the last ones. The four corner cells
+   are rounded: separate borders with no spacing, for a collapsed grid ignores the radius. Low specificity (three
+   elements), so that the table classes of the plugins still win: TW-Components has table-bordered,
+   table-lines, table-borderless and table-ground for the other looks. The tables that ask for a width
+   have it too: only their layout is that of Vanilla. */
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) {
+	--nk-table-rows: var(--nk-table-tint, color-mix(in srgb, var(--tpc-foreground) 4%, var(--tpc-tiddler-background)));
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+	border: 0;
 	border-collapse: separate;
 	border-spacing: 0;
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
-	border: solid var(--tpc-table-border);
-	border-width: 0 1px 1px 0;
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	border: solid transparent;
+	border-width: 0 2px 2px 0;
+	background-clip: padding-box;
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th) {
-	border-top-width: 1px;
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(tbody, tfoot) > tr > td {
+	background-color: var(--nk-table-rows);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:first-child) {
-	border-left-width: 1px;
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > tfoot > tr > td {
+	background-color: var(--tpc-table-footer-background);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:first-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th) {
+	border-bottom-width: 0;
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:last-child) {
+	border-right-width: 0;
+}
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:first-child) {
 	border-top-left-radius: var(--nk-radius-l);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:last-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:last-child) {
 	border-top-right-radius: var(--nk-radius-l);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:first-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:first-child) {
 	border-bottom-left-radius: var(--nk-radius-l);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:last-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:last-child) {
 	border-bottom-right-radius: var(--nk-radius-l);
 }
 
@@ -204,18 +220,12 @@ html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, t
 	padding-block-start: 0.85em;
 }
 
-/* A light relief (request of the user, 2026-12-20): a shade under the tables, the shade of the
-   controls (palette). No shade under the heading cells (removed 2026-12-21, request of the user). */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"], :has(> caption)):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *),
+/* A light relief under the tables of settings, which keep their frame: the shade of the controls (palette).
+   The tables of the text had it too, from 2026-12-20 until they lost their frame (2026-12-23). */
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) {
 	border-radius: var(--nk-radius-l);
 	box-shadow: 0 3px 10px var(--tpc-nk-control-shade, transparent);
 }
-/* A caption belongs to the box of its table: the shade would go round it too. Under the last row
-   instead, with room for it inside the scrolling block, which clips what goes past. */
-html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:has(> caption) {
-	padding-block-end: 8px;
-}
-:where(html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:has(> caption)) > :is(tbody, tfoot):last-child > tr:last-child > :is(td, th) {
-	box-shadow: 0 4px 6px -2px var(--tpc-nk-control-shade, transparent);
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) > tbody > tr > td {
+	background-color: transparent;
 }

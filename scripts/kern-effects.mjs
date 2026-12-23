@@ -13,7 +13,7 @@ import { effectTones, toHex } from "./effects.mjs";
 import { KERN_HUES, kernLines, kindTints } from "./kinds.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
-const KEYS = /^nk-(gloss|holo|sparkle|chrome|head-iris|head-lit|frame|site-iris|thead|\w+(?=-(?:line|head|body):))(-[\w-]+)?:/;
+const KEYS = /^nk-(gloss|holo|sparkle|chrome|head-iris|head-lit|frame|site-iris|thead|tint|\w+(?=-(?:line|head|body):))(-[\w-]+)?:/;
 // Hues of the sparkles: the accents of Flexoki, steps 600 (light mode) and 300 (dark mode), as in
 // Folio. The stylesheet blends them in mode difference: the complement to the paper in light mode.
 const HOLO = {
@@ -38,7 +38,10 @@ for (const mode of ["light", "dark"]) {
 	const tones = effectTones(mode, { bg, page: hex("page-background") });
 	lines.push(...tones.gloss, ...holo.map((h, i) => `nk-holo-${i + 1}: ${h}`), ...tones.sparkles,
 		...tones.chrome, ...tones.headings, ...tones.frame, ...tones.siteTitle,
-		...kernLines(mode), ...kindTints(mode, KERN_HUES, mode === "dark" ? { head: 0.015, body: 0.015, thead: 0.015 } : { thead: -0.01 }));
+		...kernLines(mode), ...kindTints(mode, KERN_HUES, mode === "dark" ? { head: 0.015, body: 0.015, thead: 0.015 } : { thead: -0.01 }, {
+			title: mode === "dark" ? "#F3F4FA" : hex("foreground"), text: hex("foreground"), levels: { body: mode === "dark" ? 80 : 85, thead: mode === "dark" ? 80 : 85, link: 6 },
+			links: ["primary", "external-link-foreground", "external-link-foreground-visited"].map(hex),
+		}));
 	writeFileSync(file, lines.join("\n"), "utf8");
 	console.log(`Wrote the effects of src/palettes/palettes/kern-${mode}.tid`);
 }
