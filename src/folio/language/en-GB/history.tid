@@ -26,3 +26,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Tabs: the thin line also frames the main tab of the sidebar and its content, and a light shadow sets this outline off. The cards of the palette chooser have a shadow too.
 * (2026-12-23) -- Folio is printing paper and ink, so its shiny effects are gone, with their settings: glazed paper, metal, rainbow titles and sparkles. They stay in the Kern theme.
 * (2026-12-23) -- The fonts move to the plugin //nikorion Fonts//, shared by Folio and Kern: a wiki with both themes holds them only once. Install it along with the theme.
+* (2026-12-23) -- The page backdrop is now the top of a wooden desk, barely visible, instead of worn steel, which goes to the Kern theme.

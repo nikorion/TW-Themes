@@ -26,3 +26,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Onglets : le trait fin encadre aussi l’onglet principal de la barre latérale et son contenu, et une ombre légère souligne ce contour. Les cartes du sélecteur de palettes ont une ombre, elles aussi.
 * (2026-12-23) -- Folio, c’est du papier d’imprimerie et de l’encre : ses effets brillants disparaissent, avec leurs réglages (papier glacé, métal, titres irisés, paillettes). Ils restent dans le thème Kern.
 * (2026-12-23) -- Les polices passent dans le plugin //nikorion Fonts//, commun à Folio et à Kern : un wiki qui a les deux thèmes ne les contient plus qu’une fois. Installez-le avec le thème.
+* (2026-12-23) -- Le fond de page devient un bureau en bois à peine visible, au lieu de l’acier usé, qui passe dans le thème Kern.

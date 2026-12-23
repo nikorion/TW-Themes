@@ -28,6 +28,7 @@ Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La co
 |Titres |`$:/themes/nikorion/kern/styles/headings` : titre du wiki et titres en Domitian, un clone libre de Palatino, avec ligatures, h1 centré entre deux filets, h2 suivi d’un filet, h3 dans la police du texte, en gras |
 |Séparateurs |`$:/themes/nikorion/kern/styles/hr` : `<hr>` orné du logo de la chèvre entre deux traits, de la couleur du texte |
 |Texte |police Noto Sans (réglage de Vanilla), pas de ligatures dans le code (`$:/themes/nikorion/kern/styles/body-text`) |
+|Fond de page |`$:/themes/nikorion/kern/styles/backdrop` : un léger grain d’acier usé, sur la couleur de page de la palette |
 |Cadres |`$:/themes/nikorion/kern/styles/frames` : une double bordure autour des tiddlers |
 |Effets visuels |six effets, dans //Panneau de contrôle → Paramètres → Kern// ; papier glacé et paillettes activés par défaut ; leurs couleurs viennent des palettes de nikorion |
 |Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana |

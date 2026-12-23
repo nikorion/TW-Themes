@@ -19,7 +19,7 @@ pnpm dev      # wiki de dev avec rechargement à chaud ; l’adresse (port libre
 pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, TW-Palettes-Plugin.json, et la démo dans docs/
 pnpm folio  # régénère les palettes Folio
 pnpm palettes # régénère les tons des effets de Kern et les palettes Auto, contrôle les clés et les contrastes
-pnpm backdrop # régénère le fond de page de Folio
+pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern
 pnpm grain    # régénère le grain du papier des tiddlers de Folio
 pnpm socle    # contrôle que chaque thème porte le même socle commun
 ```

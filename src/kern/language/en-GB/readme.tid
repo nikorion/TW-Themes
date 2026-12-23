@@ -28,6 +28,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Headings |`$:/themes/nikorion/kern/styles/headings`: site title and headings in Domitian, a free clone of Palatino, with discretionary ligatures, h1 centred between two rules, h2 followed by a rule, h3 in the text font, bold |
 |Rules |`$:/themes/nikorion/kern/styles/hr`: `<hr>` with the goat logo between two lines, in the colour of the text |
 |Body text |Noto Sans font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
+|Page backdrop |`$:/themes/nikorion/kern/styles/backdrop`: a light grain of worn steel, over the page colour of the palette |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
 |Visual effects |six effects, in //Control Panel → Settings → Kern//; glazed paper and sparkles are on by default; their colours come with the nikorion palettes |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
