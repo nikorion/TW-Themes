@@ -183,12 +183,28 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 // light as its text allows, light on the deeper headings of the dark mode. nk-code-line: the edge of a block with a grey
 // heading; in dark mode that heading is too close to the paper to draw an edge, so the base 800
 const codeTones = (mode) => [
+	// Edge of the inline code, whose ground is that of the tiddler (request of the user, 2026-12-23, boards
+	// folio-code-magenta-bordure-clair.png, variant A, and folio-code-fonds-doux-sombre.png, variant 9)
+	`nk-inline-code-edge: ${FLEXOKI.base[mode === "dark" ? "850" : "100"]}`,
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
 	...(mode === "dark"
 		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 10%", "nk-code-mark-tone: #FFFFFF", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
 		: ["nk-code-edge: 100%", `nk-code-line: ${codeTints(mode, FLEXOKI, FLEXOKI.base.paper)[0].split(": ")[1]}`, "nk-code-mark-ink: 25%", "nk-code-mark-tone: #000000", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
 ];
+// Inline code (choice of the user, 2026-12-23, boards C:\transit\TW-Themes\code-magenta, variants 6 and 9): a raspberry, the
+// magenta of Flexoki turned by 10 degrees towards the red, with the chroma of its accent (600 in light mode, 400 in dark
+// mode, as far as the gamut holds it) and the lightness closest to it that keeps 7:1 and Lc 75 on code-bg; Lc 65 in dark
+// mode, the level of the links there (choice of the user): at Lc 75 a pink can only be pale (#FFBBCE)
+const codeText = (mode) => (hex) => {
+	const dark = mode === "dark", b = parse(hex("code-bg")), [L0, C] = toOklch(FLEXOKI.magenta[dark ? "400" : "600"]);
+	for (let L = L0; L > 0 && L < 1; L += dark ? 0.001 : -0.001) {
+		const c = inGamut(L, C, 0), t = parse(c);
+		if (ratio(t, b) >= 7 && Math.abs(apca(t, b)) >= (dark ? 65 : 75)) return ["magenta", c];
+	}
+	throw new Error(`${mode}: no colour of inline code`);
+};
 const TONED = {
+	"code-tx": { light: codeText("light"), dark: codeText("dark") },
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
 	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
 	// C:\transit\unification-tw\bordures-*.png, F), then with a discreet reminder of the accent, the colour of the
@@ -271,11 +287,6 @@ const ROLES = [
 	["bg", "base", "paper", "950"], // tiddlers
 	["bg-2", "base", "50", "black"], // page, behind the tiddlers
 	["inset", "base", "50", "black"], // code blocks, editor, info panel
-	// Inline code (choice of the user, 2026-12-19, variant B of the board plan6/code-en-ligne.html): text
-	// colour and monospace font on a neutral background, no border, no accent colour. An accent made
-	// it look like a link (links are coloured and underlined only on hover and focus); the monospace
-	// font carries the cue. Base 100 / 850: tinted enough to be seen on the paper (1.24:1 and 1.36:1),
-	// the body text keeps 11.7:1, Lc 86 and 9.9:1, Lc 84 on it (checked below, role tx).
 	// Marked lines of a code block of TW-Components: a grey of the family of the ground (requests of the user, 2026-12-23).
 	// Both modes in TONED. Light mode: not the paper, too close to the ground, nor a highlighter yellow, nor the base 150,
 	// a little too strong. Dark mode: the base 950 was too faint, the base 900 too strong. The colours of the code are stronger on it, for 7:1 and
@@ -285,7 +296,15 @@ const ROLES = [
 	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the
 	// user, 2026-12-23: too pale before); see codeTones
 	["code-ground", "base", "50", "black"],
-	["code-bg", "base", "100", "850"],
+	// Inline code: a raspberry (code-tx, TONED) on the ground of the tiddler, with a thin edge (nk-inline-code-edge;
+	// choices of the user, 2026-12-23). In light mode this ground allows the lightest raspberry at 7:1.
+	// From 2026-12-19: the text colour on the base 100 / 850, as an orange accent looked like a link. Refused on the
+	// boards: magenta or plum on that grey, too dark or too pale; a pink or burgundy ground;
+	// then the base 50 in light mode and the black in dark mode (holes in the tiddler), applied for an hour
+	["code-bg", "base", "paper", "950"],
+	["code-tx", "magenta", "600", "400"],
+	// Inline code in the CodeMirror editor, whose own ground is close to code-bg: the former grey, or it would not be seen
+	["editor-code-bg", "base", "100", "850"],
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
 	["surface-2", "base", "150", "850"], // table footer, selected list items
 	["ui", "base", "150", "850"], // subtle borders and dividers
@@ -346,7 +365,7 @@ const ROLES = [
 	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
 	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
 	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ...KINDS.map((k) => [`${k}-bg`, 7, 85])].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["editor-code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ...KINDS.map((k) => [`${k}-bg`, 7, 85])].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -430,7 +449,7 @@ const KEYS = {
 	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
 	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
 	"button-background": "button-bg", "button-foreground": "tx", "button-border": "link",
-	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "tx",
+	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "code-tx",
 	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
 	"dirty-indicator": "danger", "download-background": "download-bg", "download-foreground": "on-accent",

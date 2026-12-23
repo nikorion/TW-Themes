@@ -422,14 +422,15 @@ html .cm-editor .tok-lang-tiddlywiki.tok-mark {
 }
 /* Three kinds whose colour alone hardly stood out from the text (request of the user, 2026-12-20):
    7:1 on the editor leaves the light comments next to the text (#403E3C on #282726). Comments
-   slanted; inline code on the tinted background of the inline code of the view (code-background),
-   without its radius, split between the spans of the marks and of the code; superscript and
-   subscript smaller and moved up or down, by a relative shift that leaves the line height alone. */
+   slanted; inline code on a tinted background, that of the inline code of the view (code-background)
+   unless the palette has one for the editor (nk-editor-code-bg), without its radius, split between
+   the spans of the marks and of the code; superscript and subscript smaller and moved up or down,
+   by a relative shift that leaves the line height alone. */
 html .cm-editor .tok-comment {
 	font-style: italic;
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-monospace {
-	background-color: var(--tpc-code-background);
+	background-color: var(--tpc-nk-editor-code-bg, var(--tpc-code-background));
 }
 html .cm-editor .tok-lang-tiddlywiki:is(.tok-superscript, .tok-subscript) {
 	position: relative;

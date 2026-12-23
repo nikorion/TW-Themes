@@ -69,6 +69,7 @@ nk-flexoki-purple-600: #5E409D
 nk-flexoki-purple-l42h: #553692
 nk-flexoki-purple-l42c: #553692
 nk-flexoki-magenta-600: #A02F6F
+nk-flexoki-magenta-l48: #9F2659
 nk-flexoki-magenta-l60: #B85D8B
 nk-flexoki-magenta-l42c: #87135A
 
@@ -77,7 +78,9 @@ nk-bg-2: <<colour nk-flexoki-base-50>>
 nk-inset: <<colour nk-flexoki-base-50>>
 nk-code-mark: <<colour nk-flexoki-base-l90>>
 nk-code-ground: <<colour nk-flexoki-base-l97>>
-nk-code-bg: <<colour nk-flexoki-base-100>>
+nk-code-bg: <<colour nk-flexoki-base-paper>>
+nk-code-tx: <<colour nk-flexoki-magenta-l48>>
+nk-editor-code-bg: <<colour nk-flexoki-base-100>>
 nk-surface: <<colour nk-flexoki-base-100>>
 nk-surface-2: <<colour nk-flexoki-base-150>>
 nk-ui: <<colour nk-flexoki-base-150>>
@@ -196,6 +199,7 @@ nk-thead-purple: #E9E0FD
 nk-thead-purple-line: #BEB7D0
 nk-thead-magenta: #FFDBE7
 nk-thead-magenta-line: #D2B2BD
+nk-inline-code-edge: #E6E4D9
 nk-code-head: #555451
 nk-code-head-tx: #FFFCF0
 nk-code-blue: #1A4F8C
@@ -331,7 +335,7 @@ button-foreground: <<colour nk-tx>>
 button-border: <<colour nk-link>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-code-bg>>
-code-foreground: <<colour nk-tx>>
+code-foreground: <<colour nk-code-tx>>
 diff-delete-background: <<colour nk-delete-bg>>
 diff-delete-foreground: <<colour foreground>>
 diff-equal-background: 

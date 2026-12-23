@@ -182,12 +182,15 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 }
 
 /* Inline code (choice of the user, 2026-12-19): the monospace font carries the cue, on a lightly
-   tinted background (code-background) with the small radius of the scale; no border of Vanilla.
-   Its colour is the text colour in the palettes of the theme: an accent made it look like a link. */
+   tinted background (code-background) with the small radius of the scale; no border of Vanilla,
+   but a thin edge if the palette has one (nk-inline-code-edge). It stays open where a code is cut at
+   the end of a line, so that its parts read as one code (choice of the user, 2026-12-23; closed parts
+   looked like two codes). A real border: Firefox draws an inner shadow wrong there.
+   Its colour (code-foreground) is up to the palette: never a hue of the links, or it looks like one. */
 :not(pre) > code {
-	border: 0;
+	border: 1px solid var(--tpc-nk-inline-code-edge, transparent);
 	border-radius: var(--nk-radius-s, 2px);
-	padding: 0.1em 0.3em;
+	padding: calc(0.1em - 1px) calc(0.3em - 1px);
 }
 
 /* Images of the text: rounded corners and a light relief (request of the user, 2026-12-20) */

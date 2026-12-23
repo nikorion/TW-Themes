@@ -264,7 +264,8 @@ Le texte y garde Lc 85, et les liens au moins Lc 62 et 7:1. Le texte surligné s
 | lien interne | cyan 600 / 400 | `#007169` | `#65CFC4` |
 | lien externe | bleu 600 / 400 | `#205EA6` | `#82C4FF` |
 | lien visité | violet 600 / 400 | `#5E409D` | `#C0B5FF` |
-| fond du code en ligne | base 100 / 850 | `#E6E4D9` | `#343331` |
+| fond du code en ligne | base 100 / 850 | papier, `#FFFCF0` | base 950, `#1C1B1A` |
+| texte du code en ligne | magenta 600 / 400 | framboise, `#9F2659` | rose, `#FFA1BE` |
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
 | titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E572AC` |
 
