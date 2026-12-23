@@ -152,14 +152,32 @@ nk-danger-badge: <<colour nk-flexoki-red-l87>>
 nk-info-badge-tx: <<colour nk-flexoki-blue-l30>>
 nk-warning-badge-tx: <<colour nk-flexoki-yellow-l39>>
 nk-danger-badge-tx: <<colour nk-flexoki-red-l31>>
-nk-thead-red: #FFF1EF
-nk-thead-orange: #FFF1EB
-nk-thead-yellow: #FAF4E7
-nk-thead-green: #F2F7EA
-nk-thead-cyan: #E8F9F6
-nk-thead-blue: #EEF5FF
-nk-thead-purple: #F5F2FF
-nk-thead-magenta: #FFF0F6
+nk-info-head: #C0DCFF
+nk-info-body: #E7F1FF
+nk-success-head: #CFE2A8
+nk-success-body: #EDF3E0
+nk-warning-head: #F1D69C
+nk-warning-body: #F8EFDD
+nk-danger-head: #FFCBC3
+nk-danger-body: #FFEBE8
+nk-abstract-head: #9AEBE2
+nk-abstract-body: #DEF6F3
+nk-tip-head: #FFCCB6
+nk-tip-body: #FFECE3
+nk-question-head: #DBD2FF
+nk-question-body: #F1EDFF
+nk-example-head: #FFC6E0
+nk-example-body: #FFE9F3
+nk-note-head: #DCD9CE
+nk-note-body: #F1F0EC
+nk-thead-red: #FFE6E3
+nk-thead-orange: #FFE7DD
+nk-thead-yellow: #F8ECD2
+nk-thead-green: #E8F1D7
+nk-thead-cyan: #D3F5F1
+nk-thead-blue: #E1EEFF
+nk-thead-purple: #EEE9FF
+nk-thead-magenta: #FFE4F0
 nk-gloss: rgba(255, 255, 255, 1)
 nk-gloss-55: rgba(255, 255, 255, 0.55)
 nk-gloss-85: rgba(255, 255, 255, 0.85)

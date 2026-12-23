@@ -23,6 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, toHex, toOklch } from "./effects.mjs";
+import { KIND_HUES, kindTints } from "./kinds.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -147,8 +148,6 @@ function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2], { linkL
 }
 // Badges of the panels in light mode: the kind at 20% over the panel, its text at 45% over the body text
 const tint = (hue, top, a, under) => (hex) => [hue, toHex(over({ ...parse(hex(top)), a }, parse(hex(under))))];
-// Hue of each kind of panel or callout; "note" is the grey of the base scale (ROLES)
-const KIND_HUES = { info: "blue", success: "green", warning: "yellow", danger: "red", abstract: "cyan", tip: "orange", question: "purple", example: "magenta" };
 // Their ground in dark mode: the hue of Flexoki, as strong as the kind matters (choice of the user,
 // 2026-12-23, board C:\transit\TW-Components\trois-niveaux.html). Before, the same day: the 900 for all, where
 // danger was one of the faintest. Links are at Lc 62 or more on them, still 7:1.
@@ -173,12 +172,8 @@ const KIND_LEVEL = {
 	warning: PLAIN, abstract: PLAIN, example: PLAIN,
 	note: FAINT,
 };
-// Header cells of the tables, tinted at the choice of the writer of a note (classes thead-<hue> of the plugin
-// TW-Components; keys nk-thead-<hue>): matt, barely apart from the tiddler, the 8 hues of Flexoki (their 600)
-// at one lightness and chroma. Choice of the user among 3 strengths, 2026-12-23 (board
-// C:\transit\unification-tw\entetes-tableaux-3-forces.html): the faintest in light mode, the middle one in dark mode.
-const THEAD = { light: [0.968, 0.018], dark: [0.278, 0.026] };
-const thead = (mode, hue) => inGamut(...THEAD[mode], toOklch(FLEXOKI[hue]["600"])[2]);
+// Tints of the callouts and of the header cells of the tables: scripts/kinds.mjs, on the hues of Flexoki (their 600)
+const tints = (mode) => kindTints(mode, Object.fromEntries([...HOLO.map((h) => [h, toOklch(FLEXOKI[h]["600"])[2]]), ["grey", toOklch(FLEXOKI.base["600"])[2]]]));
 const TONED = {
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -223,7 +218,7 @@ const TONED = {
 	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
-	// Panels out of the flow and callouts, by kind (KIND_LEVEL)
+	// Panels out of the flow and badges, by kind (KIND_LEVEL)
 	...Object.fromEntries(Object.entries(KIND_LEVEL).map(([kind, level]) => [`${kind}-bg`, { dark: () => level(KIND_HUES[kind] ?? "base") }])),
 	// The same grounds for what the core draws with its own keys (alert-*, message-*, notification-*), in a
 	// tiddler or with another theme (request of the user, 2026-12-23)
@@ -271,9 +266,9 @@ const ROLES = [
 	// The panels out of the flow (styles/notices): the paper in light mode, two steps lighter than the
 	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
 	["panel-bg", "base", "paper", "850"],
-	// Those panels by kind (styles/notices), and the callouts of the plugin TW-Components, one kind for each
-	// type: paper in light mode, a ground of the hue in dark mode (KIND_LEVEL); -line, the strip on their side and
-	// the icon of a callout, hence Lc 45; -badge and -badge-tx, the round badge (end of this list)
+	// Those panels by kind (styles/notices), and the badges of the plugin TW-Components: paper in light mode, a
+	// ground of the hue in dark mode (KIND_LEVEL); the callouts have their own grounds (scripts/kinds.mjs); -line, the
+	// strip on their side and the icon of a callout, hence Lc 45; -badge and -badge-tx, the round badge (end of this list)
 	...Object.entries(KIND_HUES).flatMap(([kind, hue]) => [
 		[`${kind}-bg`, "base", "paper", "900"],
 		[`${kind}-line`, hue, "600", "400", [[`${kind}-bg`, 3, 45]]],
@@ -600,7 +595,7 @@ function build(mode) {
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
-		...HOLO.map((h) => `nk-thead-${h}: ${thead(mode, h)}`),
+		...tints(mode),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,

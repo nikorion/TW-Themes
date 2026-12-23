@@ -25,6 +25,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { toHex } from "./effects.mjs";
+import { kindPairs } from "./kinds.mjs";
 import { MIN_GAP, TAG_NAMES, gap, softened } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -110,7 +111,8 @@ const FAMILIES = {
 		name: "Kern (Auto)",
 		description: "Light or dark, following your system.",
 		apca: APCA,
-		pairs: EFFECT_PAIRS,
+		// Dark mode: the text of Kern is a little softer than that of Folio
+		pairs: [...EFFECT_PAIRS, ...kindPairs({ body: [85, 80], thead: [85, 80], link: 6 })],
 	},
 	"folio": {
 		variants: ["folio-light", "folio-dark"],
@@ -152,7 +154,7 @@ const FAMILIES = {
 			]),
 			// Links on highlighted text (styles/links.tid)
 			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, [75, 60]]),
-			// Panels out of the flow (styles/notices.tid) and callouts (plugin TW-Components), by kind: text,
+			// Panels out of the flow (styles/notices.tid) and badges (plugin TW-Components), by kind: text,
 			// links (Lc 62 in dark mode, choice of the user, 2026-12-23), strip and icon
 			...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].flatMap((k) => [
 				["foreground", `nk-${k}-bg`, 7, 85],
@@ -160,12 +162,8 @@ const FAMILIES = {
 					.map((l) => [l, `nk-${k}-bg`, [4.5, 7], [75, 62]]),
 				[`nk-${k}-line`, `nk-${k}-bg`, 3, 45],
 			]),
-			// Tinted header cells of the tables (classes thead-* of the plugin TW-Components): text and links
-			...["red", "orange", "yellow", "green", "cyan", "blue", "purple", "magenta"].flatMap((h) => [
-				["foreground", `nk-thead-${h}`, 7, 85],
-				...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
-					.map((l) => [l, `nk-thead-${h}`, [4.5, 7], [60, 60]]),
-			]),
+			// Callouts and tinted header cells of the tables (plugin TW-Components, scripts/kinds.mjs)
+			...kindPairs({ body: 85, thead: 85, link: 7 }),
 			// The round badge of the panels
 			...["info", "warning", "danger"].map((k) => [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60]),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60

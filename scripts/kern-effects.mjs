@@ -1,7 +1,7 @@
 // Tones of the visual effects (chrome, titanium, glazed paper, sparkles) in Kern Light and Kern Dark.
 // The two palettes are edited by hand, except these keys, computed from their backgrounds
 // (background, page-background) by scripts/effects.mjs, with the thresholds of the effects of
-// Folio. Run by pnpm palettes before the checks, so that they follow a change of background.
+// Folio, and the colours of the callouts and tables (scripts/kinds.mjs). Run by pnpm palettes before the checks, so that they follow a change of background.
 //
 //   node scripts/kern-effects.mjs     rewrite the keys at the end of kern-light.tid and kern-dark.tid
 
@@ -10,9 +10,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { effectTones, toHex } from "./effects.mjs";
+import { KERN_HUES, kernLines, kindTints } from "./kinds.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
-const KEYS = /^nk-(gloss|holo|sparkle|chrome|head-iris|head-lit|frame|site-iris)(-[\w-]+)?:/;
+const KEYS = /^nk-(gloss|holo|sparkle|chrome|head-iris|head-lit|frame|site-iris|thead|\w+(?=-(?:line|head|body):))(-[\w-]+)?:/;
 // Hues of the sparkles: the accents of Flexoki, steps 600 (light mode) and 300 (dark mode), as in
 // Folio. The stylesheet blends them in mode difference: the complement to the paper in light mode.
 const HOLO = {
@@ -36,7 +37,8 @@ for (const mode of ["light", "dark"]) {
 	});
 	const tones = effectTones(mode, { bg, page: hex("page-background") });
 	lines.push(...tones.gloss, ...holo.map((h, i) => `nk-holo-${i + 1}: ${h}`), ...tones.sparkles,
-		...tones.chrome, ...tones.headings, ...tones.frame, ...tones.siteTitle);
+		...tones.chrome, ...tones.headings, ...tones.frame, ...tones.siteTitle,
+		...kernLines(mode), ...kindTints(mode, KERN_HUES, mode === "dark" ? { head: 0.015, body: 0.015, thead: 0.015 } : { thead: -0.01 }));
 	writeFileSync(file, lines.join("\n"), "utf8");
 	console.log(`Wrote the effects of src/palettes/palettes/kern-${mode}.tid`);
 }
