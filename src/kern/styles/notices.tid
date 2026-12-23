@@ -90,7 +90,8 @@ html .tc-alerts {
 	top: var(--nk-banner, 0px);
 }
 
-/* Drafts: one panel, gone when there is no draft, under the veil of a modal (above it in Vanilla) */
+/* Drafts: one panel, gone when there is no draft, under the veil of a modal (above it in Vanilla); as wide
+   as its longest title, which only wraps when the window is too narrow (request of the user, 2026-12-23) */
 html .tc-drafts-list:not(:has(a)) {
 	display: none;
 }
@@ -101,7 +102,8 @@ html .tc-drafts-list {
 	z-index: 800;
 	left: 8px;
 	bottom: 8px;
-	max-width: min(20em, calc(100% - 16px));
+	width: max-content;
+	max-width: calc(100% - 16px);
 	max-height: 50vh;
 	overflow: auto;
 	min-height: 48px;
