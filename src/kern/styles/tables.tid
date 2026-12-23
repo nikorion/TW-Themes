@@ -42,6 +42,12 @@ type: text/css
 	overflow-x: auto;
 	border: none;
 }
+/* The classes of Bootstrap that ask for a part of the width (w-75 of Shiraz) only held the table back:
+   its cells wrapped with room left beside it. The rows never filled that width anyway. !important, as
+   in their own rule. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.w-25, .w-50, .w-75):not([class*="-table"], .tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+	inline-size: max-content !important;
+}
 /* The caption above the table, as wide as the visible part of it and held there while the rows
    scroll (sticky): as a table caption it took the width of all the columns, so a scrolling table
    showed only a piece of it. It is a plain block now, so it follows the order of the document

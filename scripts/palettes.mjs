@@ -174,6 +174,7 @@ const FAMILIES = {
 				.map((k) => [`nk-hl-${k}`, "pre-background", 7, 75]),
 			// Code blocks of TW-Components
 			...["head", ...CODE_HUES].map((h) => ["nk-code-head-tx", `nk-code-${h}`, 7, 75]),
+			...CODE_HUES.map((h) => [`nk-code-${h}-bar`, "nk-code-mark", 3, 0]),
 			...["nk-code-ground", "nk-code-mark"].flatMap((ground) => [
 				["foreground", ground, 7, ground === "nk-code-mark" ? 75 : 85],
 				["nk-hl-comment", ground, 7, 60],

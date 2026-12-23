@@ -132,6 +132,12 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 .tc-tiddler-body, .tc-tiddler-preview-preview {
 	--nk-measure: 36.9em;
 }
+/* No measure in the cells of a table: their text wraps only once the table is as wide as the tiddler
+   (styles/tables). A callout, a list or a code block there kept its table narrower (request of the
+   user, 2026-12-23). A length, for the property is one: the width of the window, more than any cell. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(td, th) {
+	--nk-measure: 100vw;
+}
 /* Terms of the definition lists (dt, bold) a little lighter than the body text in light mode
    (request of the user, 2026-12-12): role tx-term of the palette, at the level of the body text rule
    (Lc 90); the same as the body text in dark mode. Another palette: not defined, body text. */
@@ -143,7 +149,7 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 }
 /* Only the editorial text has the measure (request of the user, 2026-12-12). A paragraph that holds
    something else may use the whole width of the tiddler, wrapping what would not fit, never scrolling:
-   a block of the interface (the control panel, a set of tabs: the tabs, 44px high, wrapped onto a
+   a table, even inside another block (a card, a fold), a block of the interface (the control panel, a set of tabs: the tabs, 44px high, wrapped onto a
    second row in the measure), form controls written on one line (fields, lists, buttons, checkboxes and
    radio buttons, which are labels around an input), pictures and frames, display maths. Blocks other
    than p, ul, ol, dl, blockquote and headings never had the measure: code blocks (styles/controls,
@@ -151,7 +157,7 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
    the divs of widgets and plugins.
    A paragraph of prose with a button or a picture inside also loses the measure: CSS cannot tell it
    from a line of controls. Not for svg: the core icons are svg, transcluded into sentences. */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(pre, .tc-control-panel, .tc-tab-set, input, select, textarea, button, img, video, audio, iframe, canvas, object, embed), > label > :is(input, select, textarea), > span > .katex-display) {
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(pre, .tc-control-panel, .tc-tab-set, input, select, textarea, button, img, video, audio, iframe, canvas, object, embed), table, > label > :is(input, select, textarea), > span > .katex-display) {
 	max-inline-size: none;
 }
 /* Display maths cannot wrap: an equation wider than the tiddler scrolls, the only element besides

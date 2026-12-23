@@ -35,3 +35,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- The grain of the paper shows through the coloured grounds of the callouts and tables.
 * (2026-12-23) -- The frame of tabs keeps a hint of the accent colour, and their edges still less.
 * (2026-12-23) -- The code blocks of the Components plugin have the grain of the paper too, and the gouache on their heading.
+* (2026-12-23) -- Tables: the text of a cell goes to a new line only when the table is as wide as the tiddler, even with a callout or a list in the cell, or in a card.

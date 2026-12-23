@@ -32,3 +32,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Silver sparkles, like a thin layer of ice, by default. The multicoloured ones are still in the settings.
 * (2026-12-23) -- The glazed paper runs over the callouts too, titles and icons included. It is fainter in dark mode.
 * (2026-12-23) -- The frame of tabs keeps a hint of the accent colour, and their edges still less.
+* (2026-12-23) -- Tables: the text of a cell goes to a new line only when the table is as wide as the tiddler, even with a callout or a list in the cell, or in a card.
