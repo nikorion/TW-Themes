@@ -9,8 +9,8 @@ type: text/css
 /* Headings of Kern, the traits of the first nikorion theme, which win over the common base
    (styles/typography): this stylesheet comes after it (list-after empty), and its selectors start with
    "html body.tc-body" to outweigh its "html …" selectors. Own heading styles, in place of the Kookma
-   Tweaks ones too: with the nikorion fork of Tweaks, turn those off by setting the index
-   heading-styles of $:/config/Tweaks to "no" (otherwise they add a rule under h1, h2 and h3).
+   Tweaks ones too: the original Kookma Tweaks adds a rule under h1, h2 and h3; the
+   nikorion fork has no heading styles since 0.3.0.
    Font: --nk-heading-font (styles/fonts: Domitian, shipped).
    Sizes, line heights and margins of h1 to h3: those of the common base (styles/typography), each smaller than
    the tiddler title (rule of the themes, choice of the user 2026-12-21; 2.8rem, 1.8rem and 1.2rem before). */

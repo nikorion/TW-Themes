@@ -38,8 +38,6 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 
 These stylesheets come after the others of the theme (field `list-after` left empty), so they win where both style the same thing.
 
-With the nikorion version of the Kookma Tweaks plugin, clear //Style headings (h1, h2 and h3)// in the settings of Tweaks: otherwise it adds its own rule under the headings of Kern.
-
 ! Requirements
 
 * The Vanilla theme must be installed (it ships with TiddlyWiki).

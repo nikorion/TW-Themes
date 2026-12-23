@@ -552,6 +552,12 @@ html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
 	flex: 1 1 0;
 	min-inline-size: 0;
 }
+/* In the sidebar, the content of the vertical tabs ("More") does not scroll by itself: a tag wider than
+   the column by a few pixels gave it a horizontal scrollbar, and cut the menus that open from its tags
+   (rule formerly provided by the Tweaks plugin). */
+html .tc-sidebar-tabs-main .tc-tab-content.tc-vertical {
+	overflow: visible;
+}
 /* The line beside a column of tabs, like the line under a row (request of the user, 2026-12-19):
    drawn over the inactive tabs, which overlap it by its width, and hidden by the selected one, which
    opens into its content. */
@@ -1495,4 +1501,12 @@ html select {
 }
 html .tc-edit-field-add-button {
 	width: auto;
+}
+/* Thin scrollbars everywhere (rule formerly provided by the Tweaks plugin; the property is not inherited).
+   Not on the two zones that a layout with separate scrolling gives scrollbars of its own: in Chromium,
+   any value of scrollbar-width turns off the ::-webkit-scrollbar rules that draw them. In the standard
+   layout these zones do not scroll. */
+html,
+html *:not(.tc-story-river, .tc-tab-content.tc-sidebar-tabs-main, .nk-scrollbar-probe) {
+	scrollbar-width: thin;
 }

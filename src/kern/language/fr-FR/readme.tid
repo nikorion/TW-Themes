@@ -38,8 +38,6 @@ Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La co
 
 Ces feuilles passent après les autres feuilles du thème (champ `list-after` laissé vide) : elles l’emportent quand les deux stylent la même chose.
 
-Avec la version nikorion du plugin Kookma Tweaks, décochez //Style headings (h1, h2 and h3)// dans les réglages de Tweaks : sinon, il ajoute son propre filet sous les titres de Kern.
-
 ! Prérequis
 
 * Le thème Vanilla doit être installé (il est livré avec TiddlyWiki).
