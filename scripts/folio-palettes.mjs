@@ -569,8 +569,8 @@ function build(mode) {
 		// of Folio). Light mode: crisp on the edge, like a sheet laid on the page (choice of the user, 2026-12-23)
 		`nk-tiddler-shade-near: ${dark ? "#0000005C" : "#100F0F3D"}`,
 		`nk-tiddler-shade-far: ${dark ? "#0000004D" : "#100F0F24"}`,
-		// Dark mode only (request of the user, 2026-12-22): a deeper shadow under the tiddlers
-		// (themes: styles/tiddlers-paper of Folio)
+		// Dark mode only: one more layer, as short as the others, or the shadow would not show on a page
+		// that is nearly black (themes: styles/tiddlers-paper of Folio)
 		`nk-tiddler-shade-deep: ${dark ? "#000000D9" : "transparent"}`,
 		// The border of the tiddlers (themes: styles/tiddlers-edge of Folio): none, the shadow
 		// alone sets them off, like a sheet of printing paper (choice of the user, 2026-12-23; in dark

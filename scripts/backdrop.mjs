@@ -44,9 +44,10 @@ const base =
 // the noise goes from dark to light and back, WOOD.rings times), crossed by fine fibres, stretched too. Barely
 // visible (request of the user, 2026-12-23): dark and light are the alpha per unit of grain, for a light and a
 // dark page, half of it at the very most. 0.13 was plainly wood, 0.6 shows the drawing; dark is 0.07 so that
-// the icons of the sidebar keep 3:1 on the darkest fibres (3.2:1 on the plain page of Folio). 3 octaves of noise in all, 5 for the steel: no
+// the icons of the sidebar keep 3:1 on the darkest fibres (3.2:1 on the plain page of Folio); light went from 0.08 to 0.055 the same day (request of the user:
+// a little fainter in dark mode). 3 octaves of noise in all, 5 for the steel: no
 // slower to paint.
-const WOOD = { rings: 14, dark: 0.07, light: 0.08 };
+const WOOD = { rings: 14, dark: 0.07, light: 0.055 };
 const wood =
 	"<filter id='base' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>" +
 	"<feTurbulence type='fractalNoise' baseFrequency='0.0005 0.0065' numOctaves='1' seed='7'/>" +

@@ -12,18 +12,16 @@ type: text/css
    removed on 2026-12-08). To make it transparent again, write it as
    color-mix(in srgb, var(--tpc-tiddler-background) <n>%, transparent): scripts/folio-palettes.mjs
    reads that percentage and checks the text on the background actually seen. */
-/* Tiddlers raised from the page (request of the user, 2026-12-20), by a lighter and tighter shadow
-   since 2026-12-22 (0 2px 6px and 0 8px 28px 2px at full strength before). Crisper on the
-   edge since 2026-12-23, like a sheet of printing paper laid on the page (choice of the user). The
-   palette gives the colour and the strength of the two layers (nk-tiddler-shade-near and -far); the
-   size is set here. In dark mode, stronger on the contrary (request of the
-   user, the same day): the key nk-tiddler-shade-deep, transparent in the light palette and absent
-   from the others. The thin light on the edges that came with it was removed on 2026-12-23, with
+/* Tiddlers are sheets of paper laid on the desk (request of the user, 2026-12-23): a short shadow, plain
+   to see on the edge, that lifts them as little as possible. No wide layer: it is the spread of the
+   shadow that raises a sheet (4px 14px in light mode, 10px 30px in dark mode before, the same day). The
+   palette gives the colour and the strength of the layers (nk-tiddler-shade-near and -far); the size is
+   set here. In dark mode, black hardly shows on a page that is nearly black: one more layer, the key
+   nk-tiddler-shade-deep, transparent in the light palette and absent from the others. The thin light on the edges that came with it was removed on 2026-12-23, with
    the border (choice of the user: no line at all). Can be turned off in the settings of the theme
    (styles/tiddlers-edge). */
 html body.tc-body .tc-tiddler-frame {
 	box-shadow: 0 1px 2px var(--tpc-nk-tiddler-shade-near, transparent),
-		0 4px 14px var(--tpc-nk-tiddler-shade-far, transparent),
-		0 3px 8px var(--tpc-nk-tiddler-shade-deep, transparent),
-		0 10px 30px 4px var(--tpc-nk-tiddler-shade-deep, transparent);
+		0 2px 5px var(--tpc-nk-tiddler-shade-far, transparent),
+		0 2px 5px 1px var(--tpc-nk-tiddler-shade-deep, transparent);
 }
