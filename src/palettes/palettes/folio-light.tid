@@ -22,6 +22,7 @@ nk-flexoki-base-800: #403E3C
 nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
+nk-flexoki-base-l90: #E0DED3
 nk-flexoki-base-l97: #F6F4E8
 nk-flexoki-base-l39: #464541
 nk-flexoki-base-l46: #585753
@@ -74,7 +75,7 @@ nk-flexoki-magenta-l42c: #87135A
 nk-bg: <<colour nk-flexoki-base-paper>>
 nk-bg-2: <<colour nk-flexoki-base-50>>
 nk-inset: <<colour nk-flexoki-base-50>>
-nk-code-mark: <<colour nk-flexoki-base-150>>
+nk-code-mark: <<colour nk-flexoki-base-l90>>
 nk-code-ground: <<colour nk-flexoki-base-l97>>
 nk-code-bg: <<colour nk-flexoki-base-100>>
 nk-surface: <<colour nk-flexoki-base-100>>
@@ -207,7 +208,8 @@ nk-code-purple: #4F3685
 nk-code-magenta: #87285E
 nk-code-edge: 100%
 nk-code-line: #555451
-nk-code-mark-ink: 35%
+nk-code-mark-ink: 25%
+nk-code-mark-tone: #000000
 nk-code-tab: #0000004D
 nk-code-hover: #00000026
 nk-code-sheen: #FFFFFF33

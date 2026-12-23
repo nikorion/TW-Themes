@@ -185,8 +185,8 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 const codeTones = (mode) => [
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
 	...(mode === "dark"
-		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 0%", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
-		: ["nk-code-edge: 100%", `nk-code-line: ${codeTints(mode, FLEXOKI, FLEXOKI.base.paper)[0].split(": ")[1]}`, "nk-code-mark-ink: 35%", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
+		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 15%", "nk-code-mark-tone: #FFFFFF", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
+		: ["nk-code-edge: 100%", `nk-code-line: ${codeTints(mode, FLEXOKI, FLEXOKI.base.paper)[0].split(": ")[1]}`, "nk-code-mark-ink: 25%", "nk-code-mark-tone: #000000", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
 ];
 const TONED = {
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
@@ -203,8 +203,8 @@ const TONED = {
 	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
 	"example-line": { light: () => ["magenta", inGamut(0.6, 0.13, toOklch(FLEXOKI.magenta["600"])[2])] },
 	"success-line": { dark: () => ["green", inGamut(0.74, 0.14, rad(138))] },
-	// Marked lines of a code block, dark mode: a hair under the base 950, on which some of the code was under Lc 74
-	"code-mark": { dark: () => ["base", "#1A1918"] },
+	// Marked lines of a code block, light mode: between the base 100 and 150, 1.22:1 on the ground
+	"code-mark": { light: () => ["base", "#E0DED3"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -275,10 +275,11 @@ const ROLES = [
 	// it look like a link (links are coloured and underlined only on hover and focus); the monospace
 	// font carries the cue. Base 100 / 850: tinted enough to be seen on the paper (1.24:1 and 1.36:1),
 	// the body text keeps 11.7:1, Lc 86 and 9.9:1, Lc 84 on it (checked below, role tx).
-	// Marked lines of a code block of TW-Components (dark mode: TONED). Light mode: a grey of the family of the ground,
-	// clearly darker, 1.29:1 (request of the user, 2026-12-23; before: the paper, too close to the ground, then a
-	// highlighter yellow). The colours of the code are deeper on it, for 7:1 and Lc 75: nk-code-mark-ink, their share of black
-	["code-mark", "base", "150", "950"],
+	// Marked lines of a code block of TW-Components: a grey of the family of the ground (requests of the user, 2026-12-23).
+	// Light mode (TONED): not the paper, too close to the ground, nor a highlighter yellow, nor the base 150, a little too
+	// strong. Dark mode: 1.28:1, for the base 950 was too faint. The colours of the code are stronger on it, for 7:1 and
+	// Lc 75: they take a share, nk-code-mark-ink, of black or white, nk-code-mark-tone
+	["code-mark", "base", "150", "900"],
 	// The rest of that block: its ground, in light mode a little lighter than the other insets, so that the code keeps
 	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the
 	// user, 2026-12-23: too pale before); see codeTones

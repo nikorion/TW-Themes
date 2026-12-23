@@ -178,7 +178,7 @@ const FAMILIES = {
 				["foreground", ground, 7, ground === "nk-code-mark" ? 75 : 85],
 				["nk-hl-comment", ground, 7, 60],
 				...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
-					.map((k) => [`nk-hl-${k}`, ground, 7, ground === "nk-code-mark" ? 74 : 75]),
+					.map((k) => [`nk-hl-${k}`, ground, 7, 75]),
 			]),
 			...EFFECT_PAIRS,
 		],
@@ -343,9 +343,9 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check
 			if (tv === "transparent") continue;
 			const bgRaw = parse(bv);
-			// The colours of the code on a marked line have a share of black (styles/highlight.tid)
+			// The colours of the code on a marked line have a share of black or white (styles/highlight.tid)
 			const ink = b === "nk-code-mark" && t.startsWith("nk-hl-") ? parseFloat(resolve(pal, "nk-code-mark-ink") ?? "0") / 100 : 0;
-			const fgRaw = ink ? over({ ...parse("#000000"), a: ink }, parse(tv)) : parse(tv);
+			const fgRaw = ink ? over({ ...parse(resolve(pal, "nk-code-mark-tone")), a: ink }, parse(tv)) : parse(tv);
 			if (!bgRaw || !fgRaw) {
 				console.log(`  ❓ ${t} on ${b}: not a plain colour (${tv} / ${bv})`);
 				continue;
