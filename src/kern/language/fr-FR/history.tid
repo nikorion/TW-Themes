@@ -25,3 +25,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Tableaux : les en-têtes teintés par une classe du plugin Components (`thead-blue`…) sont mats, sans le reflet du papier glacé.
 * (2026-12-23) -- Les polices passent dans le plugin //nikorion Fonts//, commun à Folio et à Kern : un wiki qui a les deux thèmes ne les contient plus qu’une fois. Installez-le avec le thème.
 * (2026-12-23) -- La page a un fond : un léger grain d’acier usé, qui vient du thème Folio.
+* (2026-12-23) -- Le cadre du contenu des onglets est arrondi en haut à droite aussi.

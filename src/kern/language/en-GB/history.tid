@@ -25,3 +25,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Tables: the headings tinted by a class of the Components plugin (`thead-blue`…) are matt, without the reflection of the glazed paper.
 * (2026-12-23) -- The fonts move to the plugin //nikorion Fonts//, shared by Folio and Kern: a wiki with both themes holds them only once. Install it along with the theme.
 * (2026-12-23) -- The page has a backdrop: a light grain of worn steel, which comes from the Folio theme.
+* (2026-12-23) -- The frame around the content of tabs is rounded at its top end too.

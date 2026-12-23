@@ -28,3 +28,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Les polices passent dans le plugin //nikorion Fonts//, commun à Folio et à Kern : un wiki qui a les deux thèmes ne les contient plus qu’une fois. Installez-le avec le thème.
 * (2026-12-23) -- Le fond de page devient un bureau en bois à peine visible, au lieu de l’acier usé, qui passe dans le thème Kern.
 * (2026-12-23) -- Les tiddlers sont posés sur le bureau comme des feuilles : leur ombre est plus courte, mais reste nette au bord.
+* (2026-12-23) -- Le cadre du contenu des onglets est arrondi en haut à droite aussi.

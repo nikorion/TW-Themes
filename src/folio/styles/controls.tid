@@ -806,11 +806,15 @@ html .tc-tab-buttons:not(.tc-vertical) > button:focus-visible {
    The selected tab has its line in light mode too (nk-tab-edge hid it there) and no longer the shadow
    that stood in for it, which stopped short at the frame; the glow of the dark mode stays. */
 html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-content:not(.tc-vertical) {
-	margin-block-start: 0;
+	margin-block-start: -1px; /* its top line lies on that of the row of tabs, and turns the corner at its end */
 	padding: 0.25em 14px 8px;
 	border: 1px solid var(--tpc-tab-divider);
-	border-block-start: none; /* the line under the row of tabs */
-	border-radius: 0 0 var(--nk-radius-tab) var(--nk-radius-tab);
+	border-radius: var(--nk-radius-tab);
+	border-start-start-radius: 0; /* the first tab stands there */
+}
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical)::before,
+html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-buttons:not(.tc-vertical)::before {
+	inset-inline-end: var(--nk-radius-tab);
 }
 html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	--nk-tab-border: var(--nk-tab-line);
@@ -821,11 +825,11 @@ html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-buttons:not
 /* The same frame for the main tabs of the sidebar (request of the user, 2026-12-23), a little closer to
    the content; their sub-tabs stay without one, there is no room. */
 html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-content:not(.tc-vertical) {
-	margin-block-start: 0;
+	margin-block-start: -1px;
 	padding: 0.5em 10px 8px;
 	border: 1px solid var(--tpc-sidebar-tab-divider);
-	border-block-start: none;
-	border-radius: 0 0 var(--nk-radius-tab) var(--nk-radius-tab);
+	border-radius: var(--nk-radius-tab);
+	border-start-start-radius: 0;
 }
 html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	--nk-tab-border: var(--nk-tab-line);
