@@ -77,7 +77,7 @@ sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: #1c1e2c
 sidebar-tab-border-selected: <<colour tab-border-selected>>
 sidebar-tab-border: <<colour tab-border>>
-sidebar-tab-divider: #727581
+sidebar-tab-divider: #3f5e7c
 sidebar-tab-foreground-selected:
 sidebar-tab-foreground: <<colour tab-foreground>>
 sidebar-tiddler-link-foreground-hover: <<colour primary>>
@@ -90,9 +90,9 @@ stability-legacy: #77c7ff
 static-alert-foreground: #9398ad
 tab-background-selected: <<colour background>>
 tab-background: #14151f
-tab-border-selected: #30344a
-tab-border: #30344a
-tab-divider: #727581
+tab-border-selected: #394660
+tab-border: #394660
+tab-divider: #3f5e7c
 tab-foreground-selected: <<colour tab-foreground>>
 tab-foreground: #b4b9cb
 table-border: #30344a
@@ -152,6 +152,7 @@ nk-control-shade: #00000080
 nk-tab-content-shade: transparent
 nk-tab-content-shade-wide: #00000080
 nk-hl-background: #282b2e
+nk-code-mark: #1b1e21
 nk-hl-foreground: #e0e2e4
 nk-hl-comment: #ced3d6
 nk-hl-punct: #ced3d6
@@ -192,9 +193,9 @@ nk-tag-grey: #2D2B27
 nk-tag-light-grey: #4A4642
 nk-tag-l: 0.38
 nk-tag-c: 0.08
-nk-gloss: rgba(255, 255, 255, 0.025)
-nk-gloss-55: rgba(255, 255, 255, 0.0138)
-nk-gloss-85: rgba(255, 255, 255, 0.0213)
+nk-gloss: rgba(255, 255, 255, 0.017)
+nk-gloss-55: rgba(255, 255, 255, 0.0094)
+nk-gloss-85: rgba(255, 255, 255, 0.0145)
 nk-holo-1: #E8705F
 nk-holo-2: #EC8B49
 nk-holo-3: #DFB431
@@ -205,9 +206,12 @@ nk-holo-7: #A699D0
 nk-holo-8: #E47DA8
 nk-sparkle-size: 240px
 nk-sparkle-extra: 240px
-nk-chrome-mid: #A6B9CD
+nk-silver-dark: 240px
+nk-silver-light: 0px
+nk-silver-blend: screen
+nk-chrome-mid: #A5B8CC
 nk-chrome-sky: #ADCEF1
-nk-chrome-lo: #BEB5AD
+nk-chrome-lo: #BDB4AC
 nk-chrome-ground: #DFAC84
 nk-chrome-hi: #D0D4D9
 nk-chrome-title-mid: #91A3B7
@@ -222,16 +226,16 @@ nk-chrome-small-ground: #F9C69D
 nk-chrome-small-hi: #DBDFE4
 nk-chrome-ink: #FFFFFF
 nk-chrome-blend: darken
-nk-head-iris-1: #B1AFFF
+nk-head-iris-1: #B0ADFF
 nk-head-iris-2: #E69EE0
 nk-head-iris-3: #FD9C8C
-nk-head-iris-4: #D5B355
+nk-head-iris-4: #D3B253
 nk-head-iris-5: #35C9C2
 nk-head-iris-6: #77BBFF
-nk-head-lit-1: #D8D6FA
+nk-head-lit-1: #D8D5FA
 nk-head-lit-2: #F3CEEB
 nk-head-lit-3: #FECDC1
-nk-head-lit-4: #EAD8A5
+nk-head-lit-4: #E9D8A4
 nk-head-lit-5: #9AE3DC
 nk-head-lit-6: #BBDCFA
 nk-frame-iris-1: #6E69B7
@@ -242,13 +246,19 @@ nk-frame-iris-5: #008681
 nk-frame-iris-6: #3578B8
 nk-frame-flash: #FFFDF5
 nk-frame-glint: #FFFDF5
-nk-site-iris-1: #B1AEFF
+nk-site-iris-1: #B0ADFF
 nk-site-iris-2: #FF8BF6
-nk-site-iris-3: #FF9B8B
+nk-site-iris-3: #FF9A89
 nk-site-iris-4: #DEB000
 nk-site-iris-5: #00CAC2
 nk-site-iris-6: #78BBFF
 nk-site-iris-flash: #FFFDF5
+nk-tint-gloss: rgba(255, 255, 255, 0.018)
+nk-tint-gloss-55: rgba(255, 255, 255, 0.0099)
+nk-tint-gloss-85: rgba(255, 255, 255, 0.0153)
+nk-tint-glare: rgba(255, 255, 255, 0.012)
+nk-tint-glare-55: rgba(255, 255, 255, 0.0066)
+nk-tint-glare-85: rgba(255, 255, 255, 0.0102)
 nk-info-line: #82C2F7
 nk-success-line: #85CE9E
 nk-warning-line: #DCB46E
@@ -258,12 +268,12 @@ nk-tip-line: #F1A685
 nk-question-line: #BFAEF4
 nk-example-line: #E9A1C9
 nk-note-line: #B5BAC8
-nk-tint-tx: #F3F4FA
+nk-tint-tx: #FCFCFF
 nk-info-head: #0E446B
 nk-info-body: #1B2A36
 nk-success-head: #006035
 nk-success-body: #173221
-nk-warning-head: #6E4D00
+nk-warning-head: #6D4C00
 nk-warning-body: #3B2700
 nk-danger-head: #70212E
 nk-danger-body: #392022
@@ -278,10 +288,18 @@ nk-example-body: #33222B
 nk-note-head: #3D414A
 nk-note-body: #27282B
 nk-thead-red: #4C2126
+nk-thead-red-line: #24060A
 nk-thead-orange: #4B2512
-nk-thead-yellow: #483100
-nk-thead-green: #143F26
+nk-thead-orange-line: #240900
+nk-thead-yellow: #462F00
+nk-thead-yellow-line: #1E1200
+nk-thead-green: #103B23
+nk-thead-green-line: #001809
 nk-thead-cyan: #00393B
+nk-thead-cyan-line: #001617
 nk-thead-blue: #0E334F
+nk-thead-blue-line: #001325
 nk-thead-purple: #33294E
+nk-thead-purple-line: #140C26
 nk-thead-magenta: #472238
+nk-thead-magenta-line: #210717

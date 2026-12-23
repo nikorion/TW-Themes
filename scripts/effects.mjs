@@ -13,7 +13,8 @@ import { parse, ratio, apca, over } from "../../../../documents/documentation-nu
 // C:\transit\TW-Themes\plan4\papier-glace-clair.html): an OKLab difference of 0.020 from the
 // paper, near the 0.024 of the dark mode. Back on the paper of Flexoki (#FFFCF0) the same day, white
 // over near-white: 0.45 makes only 0.0085, and full white 0.019, about the cream value; hence 1.
-export const GLOSS = { light: 1, dark: 0.025 };
+// Dark: 0.025, then 0.017 (request of the user, 2026-12-23: a little less strong everywhere).
+export const GLOSS = { light: 1, dark: 0.017 };
 
 // ---------- OKLCH (Björn Ottosson, "A perceptual color space for image processing", 2020) ----------
 
@@ -56,6 +57,9 @@ export const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).to
 // (request of the user, 2026-12-12; board C:\transit\TW-Themes\plan2\paillettes.html): the denser
 // layer moved from the light mode (about 2.4 times fewer glints) to the dark one (about 2.9 times more).
 const SPARKLE = { light: { size: "400px", extra: "0px" }, dark: { size: "240px", extra: "240px" } };
+// The silver sparkles of Kern (its styles/sparkles) have dots drawn for each mode: tile of those of the dark mode
+// (nk-silver-dark) and of the light one (nk-silver-light); 0px = the other mode. blend: how they lie on the paper.
+const SILVER = { light: { dark: "0px", light: "400px", blend: "difference" }, dark: { dark: "240px", light: "0px", blend: "screen" } };
 
 // ---------- Chrome of the headings (set aside) ----------
 // Set aside on 2026-12-12 (request of the user: titanium on the headings, see below), kept for later:
@@ -248,7 +252,8 @@ export function effectTones(mode, { bg, page, opacity = 1 }) {
 			// at the one-pixel edges of a gradient whose stops were color-mix() of the key (2026-12-12)
 			...[55, 85].map((p) => `nk-gloss-${p}: rgba(255, 255, 255, ${+(GLOSS[mode] * p / 100).toFixed(4)})`),
 		],
-		sparkles: [`nk-sparkle-size: ${SPARKLE[mode].size}`, `nk-sparkle-extra: ${SPARKLE[mode].extra}`],
+		sparkles: [`nk-sparkle-size: ${SPARKLE[mode].size}`, `nk-sparkle-extra: ${SPARKLE[mode].extra}`,
+			`nk-silver-dark: ${SILVER[mode].dark}`, `nk-silver-light: ${SILVER[mode].light}`, `nk-silver-blend: ${SILVER[mode].blend}`],
 		chrome: chromeLines,
 		headings: headLines,
 		frame: frameLines,

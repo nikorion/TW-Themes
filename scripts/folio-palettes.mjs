@@ -178,10 +178,20 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 	links: ["link", "link-ext", "link-visited"].map(hex), levels: { body: 85, thead: 85, link: 7 },
 });
 const TONED = {
-	// The frame round the content of the tabs, and the line under the row: a stroke of ink, 45% of the text (choice
-	// of the user, 2026-12-23, boards C:\transit\unification-tw\bordures-*.png, F). The grey of the other lines
-	// before: one could not tell it from the edge of a table or of a field inside
-	"tab-line": Object.fromEntries(["light", "dark"].map((m) => [m, tint("base", "tx", 0.45, "bg")])),
+	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
+	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
+	// C:\transit\unification-tw\bordures-*.png, F), then with a discreet reminder of the accent, the colour of the
+	// bar of the active tab (request of the user, the same day): 40% of it in the ink in light mode, the accent much
+	// darkened in dark mode. The edges of the tabs: their grey, with still less of it.
+	"tab-line": {
+		light: (hex) => ["button", toHex(over({ ...over({ ...parse(hex("link")), a: 0.4 }, parse(hex("tx"))), a: 0.45 }, parse(hex("bg"))))],
+		dark: (hex) => ["button", toHex(over({ ...parse(hex("link")), a: 0.38 }, parse(hex("bg"))))],
+	},
+	"tab-edge": { light: tint("button", "link", 0.16, "ui-2"), dark: tint("button", "link", 0.12, "ui-2") },
+	// Strips of 2 callouts (request of the user, 2026-12-23). Example, light mode: the magenta 600 was too strong.
+	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
+	"example-line": { light: () => ["magenta", inGamut(0.6, 0.13, toOklch(FLEXOKI.magenta["600"])[2])] },
+	"success-line": { dark: () => ["green", inGamut(0.74, 0.14, rad(138))] },
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
 		["button", toHex(over({ ...parse(hex("link")), a: 0.16 }, parse(hex("bg"))))]])),
@@ -251,6 +261,9 @@ const ROLES = [
 	// it look like a link (links are coloured and underlined only on hover and focus); the monospace
 	// font carries the cue. Base 100 / 850: tinted enough to be seen on the paper (1.24:1 and 1.36:1),
 	// the body text keeps 11.7:1, Lc 86 and 9.9:1, Lc 84 on it (checked below, role tx).
+	// Marked lines of a code block of TW-Components: lighter than the block in light mode, where its colours reach 7:1
+	// by little (they lost it on a darker ground, 2026-12-23)
+	["code-mark", "base", "paper", "950"],
 	["code-bg", "base", "100", "850"],
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
 	["surface-2", "base", "150", "850"], // table footer, selected list items
@@ -370,6 +383,7 @@ const ROLES = [
 	["success-tx", "green", "600", "400", [["bg", 4.5, 45]]],
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
 	["tab-line", "base", "300", "700"], // frame of the tabs (TONED)
+	["tab-edge", "base", "200", "800"], // edges of the tabs (TONED)
 	["button-bg", "cyan", "100", "850"], // tint of the plain buttons (TONED)
 	["info-badge", "blue", "100", "400"],
 	["warning-badge", "yellow", "100", "400"],
@@ -420,7 +434,7 @@ const KEYS = {
 	"sidebar-tiddler-link-foreground-hover": "link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
 	"stability-stable": "success-tx", "stability-experimental": "warning-tx", "stability-deprecated": "danger", "stability-legacy": "info",
 	"static-alert-foreground": "tx-3",
-	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "ui-2", "tab-border": "ui-2", "tab-divider": "tab-line",
+	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "tab-edge", "tab-border": "tab-edge", "tab-divider": "tab-line",
 	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",
 	"table-border": "ui-2", "table-footer-background": "surface-2", "table-header-background": "surface",
 	"tag-background": "tag-bg", "tag-foreground": "tag-tx",
@@ -584,7 +598,7 @@ function build(mode) {
 		`nk-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)
 		`nk-tab-shade: ${dark ? "#00000052" : "#100F0F1F"}`,
-		`nk-tab-edge: ${dark ? hex("ui-2") : "transparent"}`,
+		`nk-tab-edge: ${dark ? hex("tab-edge") : "transparent"}`,
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
 		`nk-title-rule: ${hex("ui-2")}`,
 	];

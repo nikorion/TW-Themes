@@ -8,7 +8,11 @@
 // chroma for all the hues (TINTS).
 // Yellow and green apart, in both themes (LIVELY; "washed out", request of the user, the same day): at the lightness
 // of the other hues, a yellow is beige and an olive green is grey. A true yellow and a leaf green, or an emerald
-// in Kern, as deep as the text allows. The brown of the dark mode is the only yellow that a light text can stand on.
+// in Kern, as deep as the text allows. The brown of the dark mode is the only yellow that a light text can stand on
+// (kept as it is, choice of the user: no solid yellow with a dark text). Then, still the same day, blue and red
+// in light mode, a little stronger, and the green of Folio: they go down to the levels STRONG.
+// Lines of a tinted table (nk-thead-<hue>-line): the tint itself, muted in light mode, much darker in dark mode,
+// instead of the grey of the other lines (request of the user, the same day).
 //
 // Callouts (choice of the user among 4 versions, 2026-12-23, boards C:\transit\unification-tw\callouts-*.png):
 // always a full ground, in light and dark mode and in both themes, the title deeper than the rest. The panels
@@ -31,15 +35,22 @@ const TINTS = {
 // [OKLCH hue in degrees, chroma of the title, of the text, of a header cell]
 const LIVELY = {
 	folio: {
-		light: { yellow: [90, 0.155, 0.085, 0.1], green: [134, 0.13, 0.065, 0.08] },
+		light: { yellow: [90, 0.155, 0.085, 0.1], green: [134, 0.155, 0.085, 0.08], blue: [238, 0.12, 0.07], red: [26, 0.14, 0.08] },
 		dark: { yellow: [80, 0.13, 0.07, 0.075], green: [140, 0.13, 0.06, 0.07] },
 	},
 	kern: {
-		light: { yellow: [88, 0.15, 0.08, 0.075], green: [155, 0.13, 0.06, 0.06] },
+		light: { yellow: [88, 0.15, 0.08, 0.075], green: [155, 0.13, 0.06, 0.06], blue: [248, 0.12, 0.07], red: [17, 0.14, 0.08] },
 		dark: { yellow: [80, 0.13, 0.06, 0.075], green: [155, 0.12, 0.045, 0.065] },
 	},
 };
 const PARTS = ["head", "body", "thead"];
+// Lc of the title (bold, 7:1 kept) and of the links in the text (4.5:1 kept; 62 as in the panels of the dark mode)
+// on the grounds made stronger in light mode; 75 and 65 on the others
+const STRONG = { title: 70, links: 62 };
+const isStrong = (theme, mode, hue) => mode === "light" && (hue === "blue" || hue === "red" || (hue === "green" && theme === "folio"));
+// The grain of the paper that shows through the gouache (styles/tiddlers-grain): its strongest shade in light mode,
+// its strongest light in dark mode (scripts/grain.mjs)
+const PAPER = { light: 0.0118, dark: 0.014 };
 // Steps of Flexoki the gouache starts from
 const PIGMENTS = { light: { head: "200", body: "100", thead: "150" }, dark: { head: "700", body: "850", thead: "800" } };
 
@@ -48,10 +59,10 @@ const PIGMENTS = { light: { head: "200", body: "100", thead: "150" }, dark: { he
 function deepest(mode, part, [L, C, h], env) {
 	const dark = mode === "dark";
 	const passes = (colour) => {
-		const ground = env.veil ? over({ ...parse("#FFFFFF"), a: env.veil }, parse(colour)) : parse(colour);
+		const ground = env.veil ? over({ ...parse(dark ? "#FFFFFF" : "#000000"), a: env.veil }, parse(colour)) : parse(colour);
 		const on = (text, r, lc) => ratio(parse(text), ground) >= r && Math.abs(apca(parse(text), ground)) >= lc;
-		return on(part === "body" ? env.text : env.title, 7, { head: 75, body: env.levels.body, thead: env.levels.thead }[part])
-			&& (part === "head" || env.links.every((l) => on(l, dark ? env.levels.link : 4.5, part === "body" && !dark ? 65 : 60)));
+		return on(part === "body" ? env.text : env.title, 7, { head: env.strong ? STRONG.title : 75, body: env.levels.body, thead: env.levels.thead }[part])
+			&& (part === "head" || env.links.every((l) => on(l, dark ? env.levels.link : 4.5, part === "body" && !dark ? (env.strong ? STRONG.links : 65) : 60)));
 	};
 	for (; L > 0 && L < 1; L += dark ? -0.002 : 0.002) {
 		const colour = inGamut(L, C, h);
@@ -61,17 +72,21 @@ function deepest(mode, part, [L, C, h], env) {
 }
 const lively = (theme, mode, hue, part, env) => {
 	const spec = LIVELY[theme][mode][hue];
+	if (!spec?.[1 + PARTS.indexOf(part)]) return undefined;
 	// in dark mode, the text stays well under its title, although it could be as light
-	return spec && deepest(mode, part, [mode === "dark" ? { head: 0.55, body: 0.29, thead: 0.33 }[part] : 0.6, spec[1 + PARTS.indexOf(part)], rad(spec[0])], env);
+	return deepest(mode, part, [mode === "dark" ? { head: 0.55, body: 0.29, thead: 0.33 }[part] : 0.6, spec[1 + PARTS.indexOf(part)], rad(spec[0])], { ...env, strong: isStrong(theme, mode, hue) });
 };
 const keys = (tone, hues) => [
 	...Object.entries({ ...KIND_HUES, note: "grey" }).flatMap(([kind, hue]) => ["head", "body"].map((part) => `nk-${kind}-${part}: ${tone(part, hue, kind)}`)),
-	...hues.filter((h) => h !== "grey").map((h) => `nk-thead-${h}: ${tone("thead", h)}`),
+	...hues.filter((h) => h !== "grey").flatMap((h) => {
+		const colour = tone("thead", h), [L, C, angle] = toOklch(colour);
+		return [`nk-thead-${h}: ${colour}`, `nk-thead-${h}-line: ${L > 0.5 ? inGamut(L - 0.13, C * 0.9, angle) : inGamut(L - 0.13, C * 0.8, angle)}`];
+	}),
 ];
 
 // Folio. flexoki: its colours; env: see deepest
 export function gouacheTints(mode, flexoki, env) {
-	env = { ...env, veil: mode === "dark" ? VEIL : 0 };
+	env = { ...env, veil: PAPER[mode] + (mode === "dark" ? VEIL : 0) };
 	return [`nk-tint-tx: ${env.title}`, ...keys((part, hue) => lively("folio", mode, hue, part, env)
 		?? deepest(mode, part, toOklch(flexoki[hue === "grey" ? "base" : hue][PIGMENTS[mode][part]]), env), Object.keys(KERN_HUES))];
 }
@@ -91,7 +106,8 @@ export function kindTints(mode, hues, lift, env) {
 // has among its roles
 export const KERN_HUES = Object.fromEntries(Object.entries({ red: 15, orange: 45, yellow: 80, green: 155, cyan: 200, blue: 245, purple: 295, magenta: 345, grey: 270 }).map(([k, d]) => [k, rad(d)]));
 export const kernLines = (mode) => Object.entries({ ...KIND_HUES, note: "grey" }).map(([kind, hue]) => {
-	const [L, C] = mode === "dark" ? [0.79, 0.1] : [0.5, 0.13];
+	// the yellow of the light mode lighter: at 0.5 it is a brown, too strong beside its ground (user, 2026-12-23)
+	const [L, C] = mode === "dark" ? [0.79, 0.1] : [hue === "yellow" ? 0.62 : 0.5, 0.13];
 	return `nk-${kind}-line: ${inGamut(L, kind === "note" ? C * 0.2 : C, KERN_HUES[hue])}`;
 });
 
@@ -101,11 +117,11 @@ export const kindPairs = ({ body, thead, link, title = "foreground" }) => {
 	const LINKS = ["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"];
 	return [
 		...[...Object.keys(KIND_HUES), "note"].flatMap((k) => [
-			[title, `nk-${k}-head`, 7, 75],
+			[title, `nk-${k}-head`, 7, [STRONG.title, 75]],
 			// the icon: 60% of the line, 40% of the text (callout.css of TW-Components)
 			[`nk-${k}-line~${title}`, `nk-${k}-head`, 3, 45],
 			["foreground", `nk-${k}-body`, 7, body],
-			...LINKS.map((l) => [l, `nk-${k}-body`, [4.5, link], [65, 60]]),
+			...LINKS.map((l) => [l, `nk-${k}-body`, [4.5, link], [STRONG.links, 60]]),
 		]),
 		...Object.keys(KERN_HUES).filter((h) => h !== "grey").flatMap((h) => [
 			[title, `nk-thead-${h}`, 7, thead],

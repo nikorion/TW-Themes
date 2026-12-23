@@ -8,7 +8,9 @@ type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
 
-<%if [{$:/config/nikorion/kern/effects/sparkles}match[yes]] %>
+<%if [{$:/config/nikorion/kern/effects/sparkles}match[yes]] [{$:/config/nikorion/kern/effects/sparkles}match[silver]] %>
+/* Two looks, in the setting effects/sparkles: "silver", the default since 2026-12-23 (request of the user), and
+   "yes", the holographic one that came first; "no" for none. Both work in the same way, told here. */
 /* Holographic sparkles: tiny glints on the tiddlers that twinkle and change colour while the story
    scrolls (silver on 2026-12-08, holographic the same day, choices of the user). A pseudo-element
    behind the text paints soft spots fixed to the window, tinted by bands of the Flexoki accents
@@ -45,6 +47,10 @@ html body.tc-body .tc-tiddler-frame::before {
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;
+	mix-blend-mode: difference;
+}
+<%if [{$:/config/nikorion/kern/effects/sparkles}match[yes]] %>
+html body.tc-body .tc-tiddler-frame::before {
 	background:
 		repeating-linear-gradient(115deg,
 			var(--tpc-nk-holo-1, white) 0,
@@ -61,6 +67,39 @@ html body.tc-body .tc-tiddler-frame::before {
 		var(--nk-sparkle-dots-more) 0 0 / var(--tpc-nk-sparkle-extra, 0px) var(--tpc-nk-sparkle-extra, 0px) repeat,
 		linear-gradient(black, black);
 	background-blend-mode: multiply, normal, normal, normal, normal;
-	mix-blend-mode: difference;
 }
+<%else%>
+/* Silver: the dots of a very light, cold silver, like a thin layer of ice, lit by the same spots. About 1 in 10 shines more, with a small halo, and
+   1 in 20 keeps a colour, that of the bands (requests of the user, 2026-12-23). Closer together than the holographic
+   ones, and each mode has its own dots. Dark mode: the blend mode screen (key nk-silver-blend), which only lightens;
+   with difference, the faint dots came out black. Light mode, where nothing can be lighter than the paper: a silver
+   grey, bluish too, written here as the paper of Kern minus the tone seen, for the difference. */
+:root {
+	--nk-silver-dots-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.44 0 0 0 0 0.53 0 0 0 0 0.64 24 0 0 0 -17' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='1' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.94 0 0 0 0 1 24 0 0 0 -18.5' result='b'/%3E%3CfeGaussianBlur in='b' stdDeviation='0.7'/%3E%3CfeComponentTransfer result='c'%3E%3CfeFuncA type='linear' slope='2'/%3E%3C/feComponentTransfer%3E%3CfeMerge%3E%3CfeMergeNode in='a'/%3E%3CfeMergeNode in='c'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
+	--nk-silver-dots-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.34 0 0 0 0 0.27 0 0 0 0 0.2 24 0 0 0 -17.5' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='1' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.38 0 0 0 0 0.25 24 0 0 0 -18.8' result='b'/%3E%3CfeGaussianBlur in='b' stdDeviation='0.7'/%3E%3CfeComponentTransfer result='c'%3E%3CfeFuncA type='linear' slope='2'/%3E%3C/feComponentTransfer%3E%3CfeMerge%3E%3CfeMergeNode in='a'/%3E%3CfeMergeNode in='c'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
+	--nk-silver-hues-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 24 0 0 0 -18.9' result='a'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
+	--nk-silver-hues-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 24 0 0 0 -19.3' result='a'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
+}
+html body.tc-body .tc-tiddler-frame::before {
+	background:
+		var(--nk-sparkle-spots) 0 0 / 400px 400px repeat fixed,
+		var(--nk-silver-dots-dark) 0 0 / var(--tpc-nk-silver-dark, 240px) var(--tpc-nk-silver-dark, 240px) repeat,
+		var(--nk-silver-dots-light) 0 0 / var(--tpc-nk-silver-light, 0px) var(--tpc-nk-silver-light, 0px) repeat,
+		repeating-linear-gradient(115deg,
+			var(--tpc-nk-holo-1, white) 0,
+			var(--tpc-nk-holo-2, white) 70px,
+			var(--tpc-nk-holo-3, white) 140px,
+			var(--tpc-nk-holo-4, white) 210px,
+			var(--tpc-nk-holo-5, white) 280px,
+			var(--tpc-nk-holo-6, white) 350px,
+			var(--tpc-nk-holo-7, white) 420px,
+			var(--tpc-nk-holo-8, white) 490px,
+			var(--tpc-nk-holo-1, white) 560px) fixed,
+		var(--nk-silver-hues-dark) 0 0 / var(--tpc-nk-silver-dark, 240px) var(--tpc-nk-silver-dark, 240px) repeat,
+		var(--nk-silver-hues-light) 0 0 / var(--tpc-nk-silver-light, 0px) var(--tpc-nk-silver-light, 0px) repeat,
+		linear-gradient(black, black);
+	background-blend-mode: normal, normal, normal, multiply, normal, normal, normal;
+	mix-blend-mode: var(--tpc-nk-silver-blend, screen);
+}
+<%endif%>
 <%endif%>

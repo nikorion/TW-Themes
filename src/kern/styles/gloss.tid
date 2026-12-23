@@ -49,6 +49,47 @@ html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td):not(table[class*="t
 	background-attachment: fixed, scroll;
 }
 
+/* On the callouts of TW-Components too (request of the user, 2026-12-23): their ground hides that of the tiddler.
+   The same reflection, fixed to the window. Fainter keys, for the white of the light mode would wipe their colour
+   out: nk-tint-gloss under the text and, over the title and its icon, nk-tint-glare, the sheen of a glass laid on
+   them, weak enough for the contrast of the title (scripts/kern-effects.mjs). ::before: the ::after of a title
+   that folds is its chevron. */
+:root {
+	--nk-tint-gloss: linear-gradient(118deg,
+		#FFFFFF00 0 20%,
+		var(--tpc-nk-tint-gloss-55, #FFFFFF00) 20%,
+		var(--tpc-nk-tint-gloss, #FFFFFF00) 31%,
+		var(--tpc-nk-tint-gloss-55, #FFFFFF00) 31.5%,
+		#FFFFFF00 calc(31.5% + 1px) 34%,
+		var(--tpc-nk-tint-gloss-85, #FFFFFF00) 34% 36%,
+		#FFFFFF00 calc(36% + 1px));
+	--nk-tint-glare: linear-gradient(118deg,
+		#FFFFFF00 0 20%,
+		var(--tpc-nk-tint-glare-55, #FFFFFF00) 20%,
+		var(--tpc-nk-tint-glare, #FFFFFF00) 31%,
+		var(--tpc-nk-tint-glare-55, #FFFFFF00) 31.5%,
+		#FFFFFF00 calc(31.5% + 1px) 34%,
+		var(--tpc-nk-tint-glare-85, #FFFFFF00) 34% 36%,
+		#FFFFFF00 calc(36% + 1px));
+}
+html .nk-callout,
+html .nk-callout-head {
+	background-image: var(--nk-tint-gloss);
+	background-attachment: fixed;
+}
+html .nk-callout-head {
+	position: relative;
+}
+html .nk-callout-head::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+	background: var(--nk-tint-glare) fixed;
+	pointer-events: none;
+}
+
 /* The glazed paper of the tiddlers (above) on their tabs too (request of the user,
    2026-12-19): the same reflection, fixed to the window, so that it runs on from the tiddler across
    its tabs. Not in the sidebar, which lies on the page. Labels of the inactive tabs checked under it:

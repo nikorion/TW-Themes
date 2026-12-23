@@ -8,4 +8,7 @@ Effects/Headings: Animated iridescent level 1 and 2 headings
 Effects/SiteTitle: Rainbow title of the wiki
 Effects/Frame: Metal frame around the tiddlers
 Effects/Gloss: Glazed paper reflection
-Effects/Sparkles: Holographic sparkles
+Effects/Sparkles: Sparkles on the tiddlers
+Effects/Sparkles/Silver: Silver
+Effects/Sparkles/Holographic: Multicoloured
+Effects/Sparkles/None: None

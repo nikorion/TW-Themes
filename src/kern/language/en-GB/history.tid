@@ -29,3 +29,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Tables without lines nor frame: their cells are tiles on a pale ground, set apart by the paper. Classes of the Components plugin give the other looks.
 * (2026-12-23) -- The frame around the content of tabs is darker, so that it does not look like the edge of a table or a field.
 * (2026-12-23) -- Callouts and coloured headings of tables: the yellow and the green are livelier.
+* (2026-12-23) -- Silver sparkles, like a thin layer of ice, by default. The multicoloured ones are still in the settings.
+* (2026-12-23) -- The glazed paper runs over the callouts too, titles and icons included. It is fainter in dark mode.
+* (2026-12-23) -- The frame of tabs keeps a hint of the accent colour, and their edges still less.

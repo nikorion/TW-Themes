@@ -29,3 +29,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Tableaux sans traits ni cadre : leurs cases sont posées sur un fond pâle et séparées par le papier. Des classes du plugin Components donnent les autres aspects.
 * (2026-12-23) -- Le cadre du contenu des onglets est plus foncé, pour ne plus ressembler au bord d’un tableau ou d’un champ.
 * (2026-12-23) -- Callouts et en-têtes colorés des tableaux : le jaune et le vert sont plus vifs.
+* (2026-12-23) -- Paillettes argentées par défaut, comme une fine couche de glace. Les multicolores restent dans les réglages.
+* (2026-12-23) -- Le papier glacé passe aussi sur les callouts, titres et icônes compris. Il est plus discret en mode sombre.
+* (2026-12-23) -- Le cadre des onglets garde un rappel de la couleur d’accent, et leurs bords encore moins.

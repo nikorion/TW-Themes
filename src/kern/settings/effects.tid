@@ -15,5 +15,10 @@ type: text/vnd.tiddlywiki
 <li><$checkbox tiddler="$:/config/nikorion/kern/effects/site-title" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/SiteTitle>></$checkbox></li>
 <li><$checkbox tiddler="$:/config/nikorion/kern/effects/frame" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Frame>></$checkbox></li>
 <li><$checkbox tiddler="$:/config/nikorion/kern/effects/gloss" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Gloss>></$checkbox></li>
-<li><$checkbox tiddler="$:/config/nikorion/kern/effects/sparkles" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Sparkles>></$checkbox></li>
 </ul>
+
+<label><<kern-lingo Effects/Sparkles>> <$select tiddler="$:/config/nikorion/kern/effects/sparkles" default="silver">
+<option value="silver"><<kern-lingo Effects/Sparkles/Silver>></option>
+<option value="yes"><<kern-lingo Effects/Sparkles/Holographic>></option>
+<option value="no"><<kern-lingo Effects/Sparkles/None>></option>
+</$select></label>

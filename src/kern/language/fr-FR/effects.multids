@@ -8,4 +8,7 @@ Effects/Headings: Titres de niveau 1 et 2 irisés et animés
 Effects/SiteTitle: Titre du wiki arc-en-ciel
 Effects/Frame: Cadre métallique des tiddlers
 Effects/Gloss: Reflet de papier glacé
-Effects/Sparkles: Paillettes brillantes
+Effects/Sparkles: Paillettes sur les tiddlers
+Effects/Sparkles/Silver: Argentées
+Effects/Sparkles/Holographic: Multicolores
+Effects/Sparkles/None: Aucune
