@@ -1,7 +1,7 @@
 // Grain of the tiddlers of Folio (its own look, not in the common base): the faint honeycomb emboss of
 // a drawing paper, Canson Mi-Teintes, barely visible.
 //
-//   node scripts/grain.mjs     write src/folio/images/grain-light.png and grain-dark.png
+//   node scripts/grain.mjs     write src/folio/images/grain-light.png, grain-light-soft.png and grain-dark.png
 //
 // Honeycomb and strength chosen by the user (2026-12-23) among 3 grains, then 4 strengths, on the
 // boards C:\transit\TW-Themes\gaufrage\planche.html and planche-nid-abeille.html: number 3 in
@@ -19,7 +19,9 @@ import { crc32, deflateSync } from "node:zlib";
 
 const SIZE = 288; // a multiple of the 6px and 4px steps of the honeycomb, so that the edges join
 // Alpha of the shadows (black) and of the lights (white) where the relief is the strongest
-const STRENGTH = { light: { shadow: 0.024, light: 0.3 }, dark: { shadow: 0.07, light: 0.014 } };
+// light-soft: the light tile on the grey surfaces of the tabs and of the headings of tables, where its lights
+// show too: same deviation of L* there as on the paper (choice of the user, 2026-12-23)
+const STRENGTH = { light: { shadow: 0.024, light: 0.3 }, "light-soft": { shadow: 0.0118, light: 0.133 }, dark: { shadow: 0.07, light: 0.014 } };
 const LEVELS = 8; // few levels of alpha, for a lighter file
 
 const wrap = (i) => ((i % SIZE) + SIZE) % SIZE;

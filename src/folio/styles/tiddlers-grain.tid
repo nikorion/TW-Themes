@@ -22,6 +22,7 @@ type: text/vnd.tiddlywiki
 @media not (forced-colors: active) {
 	:root {
 		--nk-tiddler-grain: url("<$macrocall $name="datauri" title={{{ [<_ink>match[white]then[dark]else[light]addprefix[$:/themes/nikorion/folio/images/grain-]addsuffix[.png]] }}}/>");
+		--nk-surface-grain: <%if [<_ink>match[white]] %>var(--nk-tiddler-grain)<%else%>url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/grain-light-soft.png"/>")<%endif%>;
 	}
 }
 </$wikify>
@@ -32,6 +33,18 @@ type: text/vnd.tiddlywiki
    opaque background of their own: the same grain on them. */
 html .tc-tiddler-frame {
 	background-image: var(--nk-tiddler-grain, none);
+}
+/* On what lies on the paper with a surface of its own too (request of the user, 2026-12-23): the tabs,
+   the headings and the foot of the tables. On their grey, the light tile showed twice as much as on the
+   near-white paper, which hides its lights: a softer tile there, as strong to the eye as the paper. The
+   selected tab has the surface of the paper, so its tile. Weaker selectors than styles/gloss again. */
+.tc-tiddler-frame .tc-tab-buttons > button.tc-tab-selected {
+	--nk-surface-grain: var(--nk-tiddler-grain, none);
+}
+.tc-tiddler-frame :is(th, :is(thead, tfoot) > tr > td),
+.tc-tiddler-frame .tc-tab-buttons.tc-vertical > button,
+.tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button::after {
+	background-image: var(--nk-surface-grain, none);
 }
 <%if [{$:/themes/tiddlywiki/vanilla/options/stickytitles}match[yes]] %>
 html .tc-tiddler-frame .tc-tiddler-title {

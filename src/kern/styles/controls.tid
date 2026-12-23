@@ -799,6 +799,62 @@ html .tc-tab-buttons > button:focus-visible {
 html .tc-tab-buttons:not(.tc-vertical) > button:focus-visible {
 	outline-offset: -3px;
 }
+/* The content of the selected tab is framed (request of the user, 2026-12-23): one thin line, that of the
+   rows of tabs, runs round the tab and its content, open between the two; the content stands 14px off
+   it. It shows what belongs to which tab, sub-tabs above all. Not in the sidebar nor in menus, too
+   narrow, nor in the unfolded card of a plugin, which has a frame already (its tabs look the same).
+   The selected tab has its line in light mode too (nk-tab-edge hid it there) and no longer the shadow
+   that stood in for it, which stopped short at the frame; the glow of the dark mode stays. */
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-content:not(.tc-vertical) {
+	margin-block-start: 0;
+	padding: 0.25em 14px 8px;
+	border: 1px solid var(--tpc-tab-divider);
+	border-block-start: none; /* the line under the row of tabs */
+	border-radius: 0 0 var(--nk-radius-tab) var(--nk-radius-tab);
+}
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	--nk-tab-border: var(--nk-tab-line);
+}
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
+	box-shadow: 0 -3px 6px -2px var(--tpc-nk-tab-glow, transparent);
+}
+/* A column: its first tab starts level with the frame, and the frame runs on below its last one, so that
+   the rounded corner stays clear of it. */
+html .tc-tab-set.tc-vertical:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-content.tc-vertical {
+	margin-block-start: 0;
+	padding: 0.6em 14px 12px;
+	border: 1px solid var(--tpc-tab-divider);
+	border-radius: var(--nk-radius-tab);
+	border-start-start-radius: 0;
+}
+html .tc-tab-set.tc-vertical:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons.tc-vertical {
+	margin-block-start: 0;
+	padding-block: 0 calc(var(--nk-radius-tab) + 4px);
+}
+html .tc-tab-set.tc-vertical:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons.tc-vertical > button:first-child {
+	margin-block-start: 0;
+}
+html .tc-tab-set.tc-vertical:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons.tc-vertical > button.tc-tab-selected {
+	border-color: var(--tpc-tab-divider);
+	border-inline-end-color: transparent;
+	box-shadow: -3px 0 6px -2px var(--tpc-nk-tab-glow, transparent);
+}
+/* 1px further than the tab: a cut on a fraction of a pixel would let the line of the frame show */
+html .tc-tab-set.tc-vertical:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons.tc-vertical > button.tc-tab-selected:not(:focus-visible) {
+	clip-path: inset(-16px -1px -16px -16px);
+}
+/* The end of the tab, over the line of the frame: its surface, and its own lines up to the frame, which
+   the transparent border above would cut slantwise */
+html .tc-tab-set.tc-vertical:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons.tc-vertical > button.tc-tab-selected::after {
+	content: "";
+	position: absolute;
+	inset-block: -1px;
+	inset-inline-end: -1px;
+	inline-size: 2px;
+	border-block: 1px solid var(--tpc-tab-divider);
+	background: var(--tpc-tab-background-selected);
+	pointer-events: none;
+}
 /* Link icon of the wikilabs/link-to-tabs plugin (a <span> after each tab, shown after the
    selected one by default; inert without the plugin). It belongs to its tab and sits inside it, at
    the end, beside the label that serves as the text of the link (request of the user, 2026-12-19:

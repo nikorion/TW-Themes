@@ -40,10 +40,11 @@ html body.tc-body .tc-tiddler-frame {
 }
 
 /* The glazed paper over the headings of the tables too (request of the user, 2026-12-19): their own
-   surface hides that of the tiddler. Same reflection, fixed to the window, so it runs on across. */
+   surface hides that of the tiddler. Same reflection, fixed to the window, so it runs on across. Under
+   it, the grain of these surfaces, if the theme has one (--nk-surface-grain), as on the tabs below */
 html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td) {
-	background-image: var(--nk-tiddler-gloss);
-	background-attachment: fixed;
+	background-image: var(--nk-tiddler-gloss), var(--nk-surface-grain, none);
+	background-attachment: fixed, scroll;
 }
 
 /* The glazed paper of the tiddlers (above) on their tabs too (request of the user,
@@ -52,8 +53,8 @@ html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td) {
    dark 6.8:1, Lc 58 (4.5:1 and Lc 45 required); light, it lightens their surface. */
 html .tc-tiddler-frame .tc-tab-buttons.tc-vertical > button,
 html .tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button::after {
-	background-image: var(--nk-tiddler-gloss);
-	background-attachment: fixed;
+	background-image: var(--nk-tiddler-gloss), var(--nk-surface-grain, none);
+	background-attachment: fixed, scroll;
 }
 
 /* Sticky titles (setting of Vanilla) have an opaque background of their own, which cut the reflection

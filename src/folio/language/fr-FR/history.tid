@@ -20,3 +20,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Avec les palettes de Folio, les tiddlers n’ont plus de bordure, ni de trait lumineux sur les bords en mode sombre : comme des feuilles de papier d’imprimerie, seule leur ombre les détache de la page. En mode clair, cette ombre est plus nette et le grain du papier se voit autant qu’en mode sombre.
 * (2026-12-23) -- Les titres et le code ont la même apparence sur tous les appareils : les titres sont toujours en Domitian, un clone libre de Palatino, et JetBrains Mono, la police du code, est livrée avec le thème.
 * (2026-12-23) -- Dans les listes de plugins, le statut et la version sont écrits plus gros, et le statut ne touche plus la ligne du dessus.
+* (2026-12-23) -- Un trait fin encadre l’onglet actif et son contenu d’un seul contour : on voit tout de suite ce qui appartient à quel onglet, surtout avec des sous-onglets. La barre latérale ne change pas.
+* (2026-12-23) -- Le grain du papier se voit aussi sur les onglets des tiddlers, l’en-tête et le pied des tableaux.
