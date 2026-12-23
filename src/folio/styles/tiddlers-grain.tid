@@ -47,12 +47,14 @@ html .tc-tiddler-frame {
 .tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button::after {
 	background-image: var(--nk-surface-grain, none);
 }
-/* On the grounds of TW-Components, the callouts, the code blocks and the tinted headings, gouache (choice of the user,
-   2026-12-23; tiles: scripts/gouache.mjs), and the emboss of the paper showing through a little (request of
-   the user, the same day) */
+/* On the headings of TW-Components, those of the callouts, the code blocks and the tinted tables, gouache (choice of the
+   user, 2026-12-23; tiles: scripts/gouache.mjs), and the emboss of the paper showing through a little (request of
+   the user, the same day). Below them, the emboss alone: no gouache under a text (request of the user, 2026-12-23) */
 html .nk-callout,
+html .nk-code {
+	background-image: var(--nk-surface-grain, none);
+}
 html .nk-callout-head,
-html .nk-code,
 .tc-tiddler-frame table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) :is(thead td, th) {
 	background-image: var(--nk-surface-grain, none), var(--nk-gouache, none);
 }

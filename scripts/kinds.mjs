@@ -95,12 +95,12 @@ export function gouacheTints(mode, flexoki, env) {
 // a little pale" at the base 300 with ink on it, and between that grey and the base 700 no text reaches Lc 60; the hues,
 // those of the headings of tables, at the choice of the writer of a note. Deep in both modes with a light text, as the
 // title bar of a terminal, which tells them from the pale headings of tables: steps 700 of Flexoki in light mode, 800 in
-// dark mode, less where the text asks for it. The gouache only darkens them (styles/tiddlers-grain).
+// dark mode, less where the text asks for it. The grey of the dark mode, too light at 800 (user, 2026-12-23): 900. The gouache only darkens them (styles/tiddlers-grain).
 export function codeTints(mode, flexoki, title) {
 	const dark = mode === "dark";
 	const tone = (hue) => {
 		const spec = LIVELY.folio.dark[hue];
-		return deepest("dark", "head", spec ? [dark ? 0.33 : 0.5, spec[dark ? 3 : 1], rad(spec[0])] : toOklch(flexoki[hue][dark ? "800" : "700"]), { title, levels: {}, links: [], veil: PAPER.dark });
+		return deepest("dark", "head", spec ? [dark ? 0.33 : 0.5, spec[dark ? 3 : 1], rad(spec[0])] : toOklch(flexoki[hue][!dark ? "700" : hue === "base" ? "900" : "800"]), { title, levels: {}, links: [], veil: PAPER.dark });
 	};
 	return [`nk-code-head: ${tone("base")}`, `nk-code-head-tx: ${title}`, ...CODE_HUES.map((hue) => `nk-code-${hue}: ${tone(hue)}`)];
 }

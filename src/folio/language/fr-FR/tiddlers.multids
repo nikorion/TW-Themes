@@ -3,4 +3,4 @@ type: text/vnd.tiddlywiki
 
 Tiddlers/Heading: Tiddlers
 Tiddlers/Shadow: Ombre des tiddlers sur le fond de la page, avec un fin liseré lumineux en mode sombre (activée par défaut)
-Tiddlers/Grain: Grain du papier : un très léger relief en nid d’abeille sur les tiddlers, comme un papier à dessin, et une légère texture de gouache sur les callouts et les en-têtes colorés des tableaux (activé par défaut)
+Tiddlers/Grain: Grain du papier : un très léger relief en nid d’abeille sur les tiddlers, comme un papier à dessin, et une légère texture de gouache sur les en-têtes des callouts, des blocs de code et des tableaux colorés (activé par défaut)

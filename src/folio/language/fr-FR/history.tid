@@ -31,7 +31,7 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Le cadre du contenu des onglets est arrondi en haut à droite aussi.
 * (2026-12-23) -- Tableaux sans traits ni cadre : leurs cases sont posées sur un fond pâle et séparées par le papier. Des classes du plugin Components donnent les autres aspects.
 * (2026-12-23) -- Le cadre du contenu des onglets est plus foncé, pour ne plus ressembler au bord d’un tableau ou d’un champ.
-* (2026-12-23) -- Callouts et en-têtes colorés des tableaux : couleurs plus denses, comme de la gouache, avec une légère texture ; le jaune et le vert sont plus vifs.
+* (2026-12-23) -- Callouts et en-têtes colorés des tableaux : couleurs plus denses, comme de la gouache, avec une légère texture sur les en-têtes ; le jaune et le vert sont plus vifs.
 * (2026-12-23) -- Le grain du papier transparaît dans les fonds colorés des callouts et des tableaux.
 * (2026-12-23) -- Le cadre des onglets garde un rappel de la couleur d’accent, et leurs bords encore moins.
-* (2026-12-23) -- Les blocs de code du plugin Components ont aussi la gouache et le grain du papier.
+* (2026-12-23) -- Les blocs de code du plugin Components ont aussi le grain du papier, et la gouache sur leur en-tête.

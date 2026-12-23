@@ -202,6 +202,10 @@ const TONED = {
 	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
 	"example-line": { light: () => ["magenta", inGamut(0.6, 0.13, toOklch(FLEXOKI.magenta["600"])[2])] },
 	"success-line": { dark: () => ["green", inGamut(0.74, 0.14, rad(138))] },
+	// Marked lines of a code block, light mode: a highlighter yellow, as light as the colours of the code need for 7:1.
+	// The paper they had, 1.07:1 on the ground, was not enough to see them (request of the user, 2026-12-23)
+	// Dark mode: a hair under the base 950, on which some of the code was under Lc 74
+	"code-mark": { light: () => ["yellow", inGamut(0.957, 0.085, rad(100))], dark: () => ["base", "#1A1918"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -272,8 +276,7 @@ const ROLES = [
 	// it look like a link (links are coloured and underlined only on hover and focus); the monospace
 	// font carries the cue. Base 100 / 850: tinted enough to be seen on the paper (1.24:1 and 1.36:1),
 	// the body text keeps 11.7:1, Lc 86 and 9.9:1, Lc 84 on it (checked below, role tx).
-	// Marked lines of a code block of TW-Components: lighter than the block in light mode, where its colours reach 7:1
-	// by little (they lost it on a darker ground, 2026-12-23)
+	// Marked lines of a code block of TW-Components (light mode: TONED)
 	["code-mark", "base", "paper", "950"],
 	// The rest of that block: its ground, in light mode a little lighter than the other insets, so that the code keeps
 	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the

@@ -180,6 +180,7 @@ nk-flexoki-orange-l42c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick
 nk-flexoki-yellow-200: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-200"/>
 nk-flexoki-yellow-600: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-600"/>
 nk-flexoki-yellow-700: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-700"/>
+nk-flexoki-yellow-l96: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l96"/>
 nk-flexoki-yellow-l42c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l42c"/>
 nk-flexoki-yellow-l92: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l92"/>
 nk-flexoki-yellow-l39: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-yellow-l39"/>
@@ -452,6 +453,7 @@ nk-flexoki-button-l42: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/
 nk-flexoki-button-l33: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-button-l33"/>
 nk-flexoki-base-400: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-400"/>
 nk-flexoki-base-850: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-850"/>
+nk-flexoki-base-l21: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l21"/>
 nk-flexoki-base-l24: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l24"/>
 nk-flexoki-base-l90: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l90"/>
 nk-flexoki-base-l77: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l77"/>
