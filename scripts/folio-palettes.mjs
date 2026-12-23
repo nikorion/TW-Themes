@@ -185,7 +185,7 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 const codeTones = (mode) => [
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
 	...(mode === "dark"
-		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 15%", "nk-code-mark-tone: #FFFFFF", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
+		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 10%", "nk-code-mark-tone: #FFFFFF", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
 		: ["nk-code-edge: 100%", `nk-code-line: ${codeTints(mode, FLEXOKI, FLEXOKI.base.paper)[0].split(": ")[1]}`, "nk-code-mark-ink: 25%", "nk-code-mark-tone: #000000", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
 ];
 const TONED = {
@@ -203,8 +203,9 @@ const TONED = {
 	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
 	"example-line": { light: () => ["magenta", inGamut(0.6, 0.13, toOklch(FLEXOKI.magenta["600"])[2])] },
 	"success-line": { dark: () => ["green", inGamut(0.74, 0.14, rad(138))] },
-	// Marked lines of a code block, light mode: between the base 100 and 150, 1.22:1 on the ground
-	"code-mark": { light: () => ["base", "#E0DED3"] },
+	// Marked lines of a code block. Light mode: between the base 100 and 150, 1.22:1 on the ground. Dark mode: between
+	// the base 950 and 900, 1.16:1
+	"code-mark": { light: () => ["base", "#E0DED3"], dark: () => ["base", "#20201F"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -276,8 +277,8 @@ const ROLES = [
 	// font carries the cue. Base 100 / 850: tinted enough to be seen on the paper (1.24:1 and 1.36:1),
 	// the body text keeps 11.7:1, Lc 86 and 9.9:1, Lc 84 on it (checked below, role tx).
 	// Marked lines of a code block of TW-Components: a grey of the family of the ground (requests of the user, 2026-12-23).
-	// Light mode (TONED): not the paper, too close to the ground, nor a highlighter yellow, nor the base 150, a little too
-	// strong. Dark mode: 1.28:1, for the base 950 was too faint. The colours of the code are stronger on it, for 7:1 and
+	// Both modes in TONED. Light mode: not the paper, too close to the ground, nor a highlighter yellow, nor the base 150,
+	// a little too strong. Dark mode: the base 950 was too faint, the base 900 too strong. The colours of the code are stronger on it, for 7:1 and
 	// Lc 75: they take a share, nk-code-mark-ink, of black or white, nk-code-mark-tone
 	["code-mark", "base", "150", "900"],
 	// The rest of that block: its ground, in light mode a little lighter than the other insets, so that the code keeps

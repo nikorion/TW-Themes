@@ -76,7 +76,7 @@ nk-flexoki-magenta-l86c: #FFB7D8
 nk-bg: <<colour nk-flexoki-base-950>>
 nk-bg-2: <<colour nk-flexoki-base-black>>
 nk-inset: <<colour nk-flexoki-base-black>>
-nk-code-mark: <<colour nk-flexoki-base-900>>
+nk-code-mark: <<colour nk-flexoki-base-l24>>
 nk-code-ground: <<colour nk-flexoki-base-black>>
 nk-code-bg: <<colour nk-flexoki-base-850>>
 nk-surface: <<colour nk-flexoki-base-900>>
@@ -209,7 +209,7 @@ nk-code-purple: #3C2A62
 nk-code-magenta: #641F46
 nk-code-edge: 100%
 nk-code-line: #403E3C
-nk-code-mark-ink: 15%
+nk-code-mark-ink: 10%
 nk-code-mark-tone: #FFFFFF
 nk-code-tab: #FFFFFF1C
 nk-code-hover: #FFFFFF0F
