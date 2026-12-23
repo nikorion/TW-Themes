@@ -91,6 +91,21 @@ export function gouacheTints(mode, flexoki, env) {
 		?? deepest(mode, part, toOklch(flexoki[hue === "grey" ? "base" : hue][PIGMENTS[mode][part]]), env), Object.keys(KERN_HUES))];
 }
 
+// Headings of the code blocks of TW-Components in Folio (requests of the user, 2026-12-23): the grey by default, "still
+// a little pale" at the base 300 with ink on it, and between that grey and the base 700 no text reaches Lc 60; the hues,
+// those of the headings of tables, at the choice of the writer of a note. Deep in both modes with a light text, as the
+// title bar of a terminal, which tells them from the pale headings of tables: steps 700 of Flexoki in light mode, 800 in
+// dark mode, less where the text asks for it. The gouache only darkens them (styles/tiddlers-grain).
+export function codeTints(mode, flexoki, title) {
+	const dark = mode === "dark";
+	const tone = (hue) => {
+		const spec = LIVELY.folio.dark[hue];
+		return deepest("dark", "head", spec ? [dark ? 0.33 : 0.5, spec[dark ? 3 : 1], rad(spec[0])] : toOklch(flexoki[hue][dark ? "800" : "700"]), { title, levels: {}, links: [], veil: PAPER.dark });
+	};
+	return [`nk-code-head: ${tone("base")}`, `nk-code-head-tx: ${title}`, ...CODE_HUES.map((hue) => `nk-code-${hue}: ${tone(hue)}`)];
+}
+export const CODE_HUES = ["blue", "cyan", "green", "yellow", "red", "orange", "purple", "magenta"];
+
 // Kern. hues: the OKLCH hue, in radians, of each colour name, and of "grey" for the kind note; lift: added to
 // the lightness, for its tiddlers are lighter (or darker) than those of Folio; env: see deepest
 export function kindTints(mode, hues, lift, env) {

@@ -195,11 +195,20 @@ nk-thead-purple: #E9E0FD
 nk-thead-purple-line: #BEB7D0
 nk-thead-magenta: #FFDBE7
 nk-thead-magenta-line: #D2B2BD
-nk-code-head: #B7B5AC
-nk-code-head-tx: <<colour nk-tint-tx>>
-nk-code-tab: #FFFFFF61
-nk-code-hover: #FFFFFF33
-nk-code-sheen: #FFFFFF80
+nk-code-head: #555451
+nk-code-head-tx: #FFFCF0
+nk-code-blue: #1A4F8C
+nk-code-cyan: #055F5A
+nk-code-green: #226210
+nk-code-yellow: #704E00
+nk-code-red: #942822
+nk-code-orange: #923900
+nk-code-purple: #4F3685
+nk-code-magenta: #87285E
+nk-code-edge: 100%
+nk-code-tab: #0000004D
+nk-code-hover: #00000026
+nk-code-sheen: #FFFFFF33
 nk-gloss: rgba(255, 255, 255, 1)
 nk-gloss-55: rgba(255, 255, 255, 0.55)
 nk-gloss-85: rgba(255, 255, 255, 0.85)

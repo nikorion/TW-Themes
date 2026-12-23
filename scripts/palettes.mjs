@@ -25,7 +25,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { toHex } from "./effects.mjs";
-import { kindPairs } from "./kinds.mjs";
+import { CODE_HUES, kindPairs } from "./kinds.mjs";
 import { MIN_GAP, TAG_NAMES, gap, softened } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -173,7 +173,7 @@ const FAMILIES = {
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 				.map((k) => [`nk-hl-${k}`, "pre-background", 7, 75]),
 			// Code blocks of TW-Components
-			["nk-code-head-tx", "nk-code-head", 7, [60, 75]],
+			...["head", ...CODE_HUES].map((h) => ["nk-code-head-tx", `nk-code-${h}`, 7, 75]),
 			["foreground", "nk-code-ground", 7, 85],
 			["nk-hl-comment", "nk-code-ground", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]

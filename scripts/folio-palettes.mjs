@@ -23,7 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, toHex, toOklch } from "./effects.mjs";
-import { KIND_HUES, gouacheTints } from "./kinds.mjs";
+import { KIND_HUES, codeTints, gouacheTints } from "./kinds.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -177,14 +177,16 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 	title: FLEXOKI.base[mode === "dark" ? "paper" : "black"], text: hex("tx"),
 	links: ["link", "link-ext", "link-visited"].map(hex), levels: { body: 85, thead: 85, link: 7 },
 });
-// Heading of the code blocks of TW-Components, and the light edge above it, for a little relief (requests of the user,
-// 2026-12-23): a grey deeper than the title of a callout "note", itself too pale. Light mode: the base 300 of Flexoki,
-// ink on it (Lc 62: names in medium or bold, not a running text). Dark mode: the lightest grey that keeps 7:1 under the
-// lights of the grain; the gouache only darkens it (styles/tiddlers-grain). The system shown, and the one under the
-// pointer: a wash that takes the grey away from the text, so that its contrast can only grow
-const codeTones = (mode) => (mode === "dark"
-	? ["nk-code-head: #555451", "nk-code-head-tx: <<colour nk-tint-tx>>", "nk-code-tab: #00000047", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF26"]
-	: ["nk-code-head: #B7B5AC", "nk-code-head-tx: <<colour nk-tint-tx>>", "nk-code-tab: #FFFFFF61", "nk-code-hover: #FFFFFF33", "nk-code-sheen: #FFFFFF80"]);
+// The rest of the code blocks of TW-Components (their headings: codeTints, scripts/kinds.mjs). Light mode: an edge all
+// around in the tone of the heading, to see the code better; dark mode: none (requests of the user, 2026-12-23). A light
+// line above, for a little relief. The system shown, and the one under the pointer: a wash, dark where the heading is as
+// light as its text allows, light on the deeper headings of the dark mode
+const codeTones = (mode) => [
+	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
+	...(mode === "dark"
+		? ["nk-code-edge: 0%", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
+		: ["nk-code-edge: 100%", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
+];
 const TONED = {
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
 	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
