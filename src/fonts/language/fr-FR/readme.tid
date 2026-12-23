@@ -1,0 +1,24 @@
+title: $:/plugins/nikorion/fonts/language/fr-FR/readme
+type: text/vnd.tiddlywiki
+
+Les polices des thèmes de nikorion, Folio et Kern, une seule fois pour les deux. Le texte garde ainsi la même apparence sur tous les appareils, sans police à installer ni requête réseau.
+
+|!Police |!Usage |
+|Noto Sans |le texte |
+|Domitian, un clone libre de Palatino |les titres et le titre du wiki |
+|JetBrains Mono |le code |
+|Rochester, une police cursive |le titre du wiki, si vous la choisissez dans les réglages de Folio |
+
+Noto Sans couvre l’alphabet latin, JetBrains Mono les alphabets latin et grec. Les autres écritures prennent une police de votre appareil.
+
+Il n’y a rien à régler : le thème actif prend les polices dont il a besoin. Sans ce plugin, les thèmes fonctionnent encore, avec des polices proches de votre appareil. Avec un autre thème que Folio ou Kern, ce plugin ne fait rien.
+
+Pour employer une de ces polices dans votre propre feuille de style, incluez ses règles, puis nommez la police :
+
+```
+{{$:/plugins/nikorion/fonts/faces/domitian}}
+
+.tc-tiddler-title { font-family: Domitian, serif; }
+```
+
+Les noms sont `noto-sans`, `domitian`, `jetbrains-mono` et `rochester`.

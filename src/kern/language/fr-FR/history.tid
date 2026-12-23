@@ -22,3 +22,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Un trait fin encadre l’onglet actif et son contenu d’un seul contour : on voit tout de suite ce qui appartient à quel onglet, surtout avec des sous-onglets.
 * (2026-12-23) -- Panneau de contrôle : un champ est de nouveau aligné sur la première ligne de son libellé, le tableau des raccourcis clavier a le même aspect que les autres, et le bouton qui déplie un plugin s’éclaire au survol.
 * (2026-12-23) -- Onglets : le trait fin encadre aussi l’onglet principal de la barre latérale et son contenu, et une ombre légère souligne ce contour. Les cartes du sélecteur de palettes ont une ombre, elles aussi.
+* (2026-12-23) -- Tableaux : les en-têtes teintés par une classe du plugin Components (`thead-blue`…) sont mats, sans le reflet du papier glacé.
+* (2026-12-23) -- Les polices passent dans le plugin //nikorion Fonts//, commun à Folio et à Kern : un wiki qui a les deux thèmes ne les contient plus qu’une fois. Installez-le avec le thème.

@@ -43,4 +43,4 @@ With the nikorion version of the Kookma Tweaks plugin, clear //Style headings (h
 
 * The Vanilla theme must be installed (it ships with TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
-* No font to install: Kern ships //Noto Sans// for the text, //Domitian// for the headings and //JetBrains Mono// for the code.
+* No font to install: the plugin //nikorion Fonts//, used by Kern, brings //Noto Sans// for the text, //Domitian// for the headings and //JetBrains Mono// for the code.

@@ -1,0 +1,13 @@
+title: $:/plugins/nikorion/fonts/faces/rochester
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+/* Rochester, a script font by Gillian Fisher for Font Diner (Apache License 2.0, see
+   files/Rochester-LICENSE.txt). An installed Rochester is used first (local). */
+@font-face {
+	font-family: "Rochester";
+	src: local("Rochester"), local("Rochester-Regular"), url("<<datauri "$:/plugins/nikorion/fonts/files/Rochester-Regular.ttf">>") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}

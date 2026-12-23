@@ -1,0 +1,21 @@
+title: $:/plugins/nikorion/fonts/faces/noto-sans
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+/* Noto Sans (SIL Open Font License 1.1, see files/NotoSans-OFL.txt): version 2.015, variable weight cut
+   to 400-700 (bold and the 500 of the links included), characters cut to the Latin script, punctuation,
+   arrows and maths signs; other scripts fall back to the next font of the stack. */
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/plugins/nikorion/fonts/files/NotoSans-Roman-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/plugins/nikorion/fonts/files/NotoSans-Italic-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}

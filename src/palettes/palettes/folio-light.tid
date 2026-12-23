@@ -152,6 +152,14 @@ nk-danger-badge: <<colour nk-flexoki-red-l87>>
 nk-info-badge-tx: <<colour nk-flexoki-blue-l30>>
 nk-warning-badge-tx: <<colour nk-flexoki-yellow-l39>>
 nk-danger-badge-tx: <<colour nk-flexoki-red-l31>>
+nk-thead-red: #FFF1EF
+nk-thead-orange: #FFF1EB
+nk-thead-yellow: #FAF4E7
+nk-thead-green: #F2F7EA
+nk-thead-cyan: #E8F9F6
+nk-thead-blue: #EEF5FF
+nk-thead-purple: #F5F2FF
+nk-thead-magenta: #FFF0F6
 nk-gloss: rgba(255, 255, 255, 1)
 nk-gloss-55: rgba(255, 255, 255, 0.55)
 nk-gloss-85: rgba(255, 255, 255, 0.85)

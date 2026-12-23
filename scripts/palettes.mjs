@@ -160,6 +160,12 @@ const FAMILIES = {
 					.map((l) => [l, `nk-${k}-bg`, [4.5, 7], [75, 62]]),
 				[`nk-${k}-line`, `nk-${k}-bg`, 3, 45],
 			]),
+			// Tinted header cells of the tables (classes thead-* of the plugin TW-Components): text and links
+			...["red", "orange", "yellow", "green", "cyan", "blue", "purple", "magenta"].flatMap((h) => [
+				["foreground", `nk-thead-${h}`, 7, 85],
+				...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
+					.map((l) => [l, `nk-thead-${h}`, [4.5, 7], [60, 60]]),
+			]),
 			// The round badge of the panels
 			...["info", "warning", "danger"].map((k) => [`nk-${k}-badge-tx`, `nk-${k}-badge`, 7, 60]),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60

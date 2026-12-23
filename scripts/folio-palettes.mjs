@@ -173,6 +173,12 @@ const KIND_LEVEL = {
 	warning: PLAIN, abstract: PLAIN, example: PLAIN,
 	note: FAINT,
 };
+// Header cells of the tables, tinted at the choice of the writer of a note (classes thead-<hue> of the plugin
+// TW-Components; keys nk-thead-<hue>): matt, barely apart from the tiddler, the 8 hues of Flexoki (their 600)
+// at one lightness and chroma. Choice of the user among 3 strengths, 2026-12-23 (board
+// C:\transit\unification-tw\entetes-tableaux-3-forces.html): the faintest in light mode, the middle one in dark mode.
+const THEAD = { light: [0.968, 0.018], dark: [0.278, 0.026] };
+const thead = (mode, hue) => inGamut(...THEAD[mode], toOklch(FLEXOKI[hue]["600"])[2]);
 const TONED = {
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
@@ -566,7 +572,7 @@ function build(mode) {
 		// Dark mode only (request of the user, 2026-12-22): a deeper shadow under the tiddlers
 		// (themes: styles/tiddlers-paper of Folio)
 		`nk-tiddler-shade-deep: ${dark ? "#000000D9" : "transparent"}`,
-		// The border of the tiddlers (themes: styles/without-effects of Folio): none, the shadow
+		// The border of the tiddlers (themes: styles/tiddlers-edge of Folio): none, the shadow
 		// alone sets them off, like a sheet of printing paper (choice of the user, 2026-12-23; in dark
 		// mode, a thin light was there before)
 		`nk-tiddler-edge: transparent`,
@@ -594,6 +600,7 @@ function build(mode) {
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
+		...HOLO.map((h) => `nk-thead-${h}: ${thead(mode, h)}`),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,

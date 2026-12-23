@@ -15,3 +15,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Folio (Light) : dans les listes de plugins, les statuts « stable » et « expérimental » sont plus foncés, donc plus lisibles.
 * (2026-12-23) -- L’onglet de réglages affiche le nom de la palette active.
 * (2026-12-23) -- Le texte atténué des palettes //Folio (Light)// et //Kern (Light)// se détache mieux du texte courant. Avec les palettes Kern, les tableaux, les listes déroulantes et les images ont une ombre légère, comme avec les palettes Folio.
+* (2026-12-23) -- Les deux palettes Folio reçoivent une teinte pâle et mate de chacune des 8 couleurs pour les en-têtes de tableau, utilisée par le plugin Components.

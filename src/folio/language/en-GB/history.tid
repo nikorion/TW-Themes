@@ -24,3 +24,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- The grain of the paper also shows on the tabs of the tiddlers, and on the headings and the foot of the tables.
 * (2026-12-23) -- Control panel: a field is level again with the first line of its label, the table of the keyboard shortcuts looks like the others, and the button that unfolds a plugin lights up when hovered.
 * (2026-12-23) -- Tabs: the thin line also frames the main tab of the sidebar and its content, and a light shadow sets this outline off. The cards of the palette chooser have a shadow too.
+* (2026-12-23) -- Folio is printing paper and ink, so its shiny effects are gone, with their settings: glazed paper, metal, rainbow titles and sparkles. They stay in the Kern theme.
+* (2026-12-23) -- The fonts move to the plugin //nikorion Fonts//, shared by Folio and Kern: a wiki with both themes holds them only once. Install it along with the theme.

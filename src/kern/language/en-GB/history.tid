@@ -22,3 +22,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- A thin line frames the selected tab and its content as one outline: what belongs to which tab shows at once, with sub-tabs above all.
 * (2026-12-23) -- Control panel: a field is level again with the first line of its label, the table of the keyboard shortcuts looks like the others, and the button that unfolds a plugin lights up when hovered.
 * (2026-12-23) -- Tabs: the thin line also frames the main tab of the sidebar and its content, and a light shadow sets this outline off. The cards of the palette chooser have a shadow too.
+* (2026-12-23) -- Tables: the headings tinted by a class of the Components plugin (`thead-blue`…) are matt, without the reflection of the glazed paper.
+* (2026-12-23) -- The fonts move to the plugin //nikorion Fonts//, shared by Folio and Kern: a wiki with both themes holds them only once. Install it along with the theme.

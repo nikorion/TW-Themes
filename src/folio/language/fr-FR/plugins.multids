@@ -70,6 +70,7 @@ plugins/tiddlywiki/wikitext-serialize: Reconvertit en wikitexte l’arbre syntax
 plugins/tiddlywiki/xlsx-utils: Outils pour les feuilles de calcul XLSX
 plugins/tiddlywiki/xmldom: Bibliothèque xmldom
 plugins/nikorion/chart: Widget de graphiques fondé sur Chart.js
+plugins/nikorion/components: Callouts, badges, fiches, exemples et tableaux ; couleurs de votre palette
 plugins/nikorion/detect-language: Ouvre le wiki dans la langue du navigateur, si le plugin de cette langue est installé
 plugins/nikorion/dev-lingo: Aide à la traduction du contenu propre des wikis de développement et de démonstration de nikorion
 plugins/nikorion/dyntable: Dynamic Table : tableaux HTML modifiables, triables et paginés, tirés d’un filtre
@@ -77,11 +78,10 @@ plugins/nikorion/external-files: Dans un wiki Node.js, écrit les fichiers binai
 plugins/nikorion/font-manager: Déposez des fichiers de police dans un wiki : ils deviennent des feuilles de style autonomes
 plugins/nikorion/hover-tilt: Widget $HoverTilt, qui applique à tout contenu l’effet 3D d’inclinaison et de reflet de hover-tilt
 plugins/nikorion/math: Widget de calcul fondé sur Math.js
+plugins/nikorion/palette: Palette de couleurs conçue pour le thème PKM
 plugins/nikorion/pkm: Les champs d’un wiki de gestion des connaissances personnelles : définitions, vocabulaires, icônes, libellés et traductions, une API de lecture, et leurs commandes dans l’éditeur de tiddlers et les colonnes de Dynamic Table
 plugins/nikorion/plugin-info-tree: Affiche en arbre l’onglet du contenu d’un plugin
 plugins/nikorion/scroll-layout: Zones de défilement indépendantes : tiddlers, onglets de la barre latérale et contenu des onglets
-plugins/nikorion/table: Static Table : tableau HTML tiré d’un bloc CSV écrit dans un tiddler
-plugins/nikorion/palette: Palette de couleurs conçue pour le thème PKM
 plugins/nikorion/tiny-bootstrap: Classes CSS d’utilitaires et de composants de Bootstrap 5, extraites de Shiraz, sans effet si Shiraz est installé
 themes/nikorion/pkm: Thème conçu pour le plugin PKM
 plugins/kookma/commander: Gestion des tiddlers en lot : titres, tags et champs

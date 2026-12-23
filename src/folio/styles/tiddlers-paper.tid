@@ -7,7 +7,7 @@ title: $:/themes/nikorion/folio/styles/tiddlers-paper
 type: text/css
 
 /* The paper of Folio, its own look (not in the common base of the themes): tiddlers raised from
-   the page. Glazed paper and sparkles, two visual effects: styles/gloss and styles/sparkles. */
+   the page. */
 /* Tiddlers: opaque background, the colour of the palette (a transparent one, 65%, was tried and
    removed on 2026-12-08). To make it transparent again, write it as
    color-mix(in srgb, var(--tpc-tiddler-background) <n>%, transparent): scripts/folio-palettes.mjs
@@ -20,7 +20,7 @@ type: text/css
    user, the same day): the key nk-tiddler-shade-deep, transparent in the light palette and absent
    from the others. The thin light on the edges that came with it was removed on 2026-12-23, with
    the border (choice of the user: no line at all). Can be turned off in the settings of the theme
-   (styles/without-effects). */
+   (styles/tiddlers-edge). */
 html body.tc-body .tc-tiddler-frame {
 	box-shadow: 0 1px 2px var(--tpc-nk-tiddler-shade-near, transparent),
 		0 4px 14px var(--tpc-nk-tiddler-shade-far, transparent),

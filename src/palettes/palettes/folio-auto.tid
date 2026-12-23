@@ -293,6 +293,14 @@ nk-danger-badge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio"
 nk-info-badge-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-info-badge-tx"/>
 nk-warning-badge-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-warning-badge-tx"/>
 nk-danger-badge-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-danger-badge-tx"/>
+nk-thead-red: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-red"/>
+nk-thead-orange: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-orange"/>
+nk-thead-yellow: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-yellow"/>
+nk-thead-green: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-green"/>
+nk-thead-cyan: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-cyan"/>
+nk-thead-blue: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-blue"/>
+nk-thead-purple: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-purple"/>
+nk-thead-magenta: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-magenta"/>
 nk-gloss: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-gloss"/>
 nk-gloss-55: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-gloss-55"/>
 nk-gloss-85: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-gloss-85"/>

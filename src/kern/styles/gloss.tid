@@ -41,8 +41,10 @@ html body.tc-body .tc-tiddler-frame {
 
 /* The glazed paper over the headings of the tables too (request of the user, 2026-12-19): their own
    surface hides that of the tiddler. Same reflection, fixed to the window, so it runs on across. Under
-   it, the grain of these surfaces, if the theme has one (--nk-surface-grain), as on the tabs below */
-html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td) {
+   it, the grain of these surfaces, if the theme has one (--nk-surface-grain), as on the tabs below.
+   Not on the headings tinted by a class of TW-Components (thead-blue…): matt (request of the user,
+   2026-12-23). The neutral ones look like those of any table. */
+html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td):not(table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) *) {
 	background-image: var(--nk-tiddler-gloss), var(--nk-surface-grain, none);
 	background-attachment: fixed, scroll;
 }

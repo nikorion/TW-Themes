@@ -1,0 +1,21 @@
+title: $:/plugins/nikorion/fonts/faces/jetbrains-mono
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+/* JetBrains Mono (SIL Open Font License 1.1, see files/JetBrainsMono-OFL.txt): version 2.305, variable
+   weight cut to 400-700, all its characters but Cyrillic and rare ones (box drawing, arrows, maths and
+   Greek kept), without its ligatures, which the themes turn off. */
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("<<datauri "$:/plugins/nikorion/fonts/files/JetBrainsMono-Roman-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("<<datauri "$:/plugins/nikorion/fonts/files/JetBrainsMono-Italic-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}

@@ -1,0 +1,34 @@
+created: 20261219235000000
+creator: nikorion
+modified: 20261219235000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/folio/styles/tiddlers-edge
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+/* Printing paper and ink: no gloss, metal, iridescence or sparkles in Folio, those belong to Kern (request
+   of the user, 2026-12-23). Selectors start with html:root: the sheets they override sort around this one. */
+/* The buttons of the title bar, in view and edit mode, in the grey of the other control buttons, those of the editor toolbar and of the
+   sidebar (request of the user, 2026-12-19: not as strong) */
+html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button svg {
+	fill: var(--tpc-tiddler-controls-foreground);
+}
+html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button:is(:hover, :focus-visible) svg {
+	fill: var(--tpc-tiddler-controls-foreground-hover);
+}
+/* A thin border around the tiddlers, that of the tabs, unless the palette gives its own colour:
+   transparent in the palettes of Folio, where the shadow alone sets them off, like a sheet of printing
+   paper (choice of the user, 2026-12-23). Transparent rather than absent: same size with every
+   palette, and still drawn in forced colours */
+html:root body.tc-body .tc-tiddler-frame {
+	border: 1px solid var(--tpc-nk-tiddler-edge, var(--tpc-tab-border));
+	border-radius: var(--nk-radius-tiddler);
+}
+/* No shadow under the tiddlers (on by default) */
+<%if [{$:/config/nikorion/folio/tiddler-shadow}match[no]] %>
+html:root body.tc-body .tc-tiddler-frame {
+	box-shadow: none;
+}
+<%endif%>

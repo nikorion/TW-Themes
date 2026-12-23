@@ -20,22 +20,14 @@ const OWN_VALUES = [
 	/^(readme|history|licence)\.tid$/,
 	/^language\/[^/]+\/(readme|history|license)\.tid$/,
 ];
-// The own look of Folio: page backdrop, look without the effects, shadow and grain of the tiddlers, site title,
+// The own look of Folio: page backdrop, edge of the tiddlers, shadow and grain of the tiddlers, site title,
 // font of the headings.
 const REFERENCE_OWN = [
-	/^styles\/(backdrop|without-effects|tiddlers-paper|tiddlers-grain|site-title|fonts)\.tid$/,
+	/^styles\/(backdrop|tiddlers-edge|tiddlers-paper|tiddlers-grain|site-title|fonts)\.tid$/,
 	/^settings\/(site-title|tiddlers)\.tid$/,
 	/^language\/[^/]+\/(site-title|tiddlers)\.multids$/,
 	/^default-config\.multids$/,
 	/^images\/grain-/,
-	/^fonts\//,
-];
-// The visual effects: not in the common base (a theme may do without them), but the same in every
-// theme that has them.
-const EFFECTS = [
-	/^styles\/(metal|frame|gloss|sparkles)\.tid$/,
-	/^settings\/effects\.tid$/,
-	/^language\/[^/]+\/effects\.multids$/,
 ];
 const KEYS_ONLY = "overrides/vanilla-settings.multids";
 const TEXT = /\.(tid|multids|meta|info|txt|css|js|json|svg)$/;
@@ -72,9 +64,7 @@ let problems = 0;
 
 for (const theme of themes.filter((t) => t !== REFERENCE)) {
 	const errors = [];
-	const effects = existsSync(join("src", theme, "settings/effects.tid"));
-	const expected = reference.filter((f) => effects || !EFFECTS.some((re) => re.test(f)));
-	for (const file of expected) {
+	for (const file of reference) {
 		const ref = join("src", REFERENCE, file), copy = join("src", theme, file);
 		if (!existsSync(copy)) { errors.push(`missing: ${file}`); continue; }
 		const a = readFileSync(ref), b = readFileSync(copy);
@@ -85,8 +75,8 @@ for (const theme of themes.filter((t) => t !== REFERENCE)) {
 			errors.push(`differs: ${file}`);
 		}
 	}
-	const own = files(join("src", theme)).filter((f) => !expected.includes(f));
-	console.log(`${errors.length ? "❌" : "✅"} ${theme}: ${expected.length - errors.length}/${expected.length} files of the common base${effects ? " and of the effects" : ""} the same as in ${REFERENCE}, ${own.length} files of its own`);
+	const own = files(join("src", theme)).filter((f) => !reference.includes(f));
+	console.log(`${errors.length ? "❌" : "✅"} ${theme}: ${reference.length - errors.length}/${reference.length} files of the common base the same as in ${REFERENCE}, ${own.length} files of its own`);
 	for (const e of errors) console.log(`   ${e}`);
 	problems += errors.length;
 }

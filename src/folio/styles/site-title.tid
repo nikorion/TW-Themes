@@ -12,16 +12,9 @@ type: text/vnd.tiddlywiki
    headings by default (request of the user, 2026-12-22), or in Rochester, a script font, chosen in
    the settings of the theme ($:/config/nikorion/folio/site-title-font: serif or script). */
 <%if [{$:/config/nikorion/folio/site-title-font}match[script]] %>
-/* Rochester, a script font by Gillian Fisher for Font Diner (Apache License 2.0, see
-   fonts/Rochester-LICENSE.txt), for the site title only (choice of the user, 2026-12-09, the font of
-   the former wiki-pi). An installed Rochester is used first (local). */
-@font-face {
-	font-family: "Rochester";
-	src: local("Rochester"), local("Rochester-Regular"), url("<<datauri "$:/themes/nikorion/folio/fonts/Rochester-Regular.ttf">>") format("truetype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
+/* Rochester, a script font of the nikorion Fonts plugin, for the site title only (choice of the user,
+   2026-12-09, the font of the former wiki-pi). */
+{{$:/plugins/nikorion/fonts/faces/rochester}}
 
 /* Site title in Rochester; the headings
    font where it fails to load. Larger than the serif title (2.35em in Vanilla): a script font
@@ -32,7 +25,7 @@ html .tc-site-title {
 	line-height: 1.1;
 	font-variant-ligatures: common-ligatures;
 	/* The swashes of a script font reach past the box of the text (4px left of the T of
-	   "TW-Themes"); the metallic paint (styles/metal) is clipped to that box. A padding widens it,
+	   "TW-Themes"). A padding widens it,
 	   the negative start margin keeps the title where it was (a negative end margin too would make
 	   the sidebar scroll sideways). */
 	padding-inline: 0.15em;

@@ -7,66 +7,16 @@ title: $:/themes/nikorion/folio/styles/fonts
 type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
-/* Font of the headings, a look of this theme (not in the common base): Domitian, shipped with the
-   theme, so that headings look the same everywhere (request of the user, 2026-12-23; Palatino
-   Linotype came first before). The next fonts, of the same design, only serve the characters it
-   does not have. */
+/* Font of the headings, a look of this theme (not in the common base): Domitian, so that headings look
+   the same everywhere (request of the user, 2026-12-23; Palatino Linotype came first before). The next
+   fonts, of the same design, serve the characters it does not have, or replace it without the fonts plugin. */
 :root {
 	--nk-heading-font: Domitian, "Palatino Linotype", Palatino, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
 }
 
-/* Domitian, a free clone of Palatino: same design, same widths (SIL Open Font License 1.1, see
-   fonts/Domitian-OFL.txt).
-   Roman and italic only: headings are not bold. An installed Domitian is used first (local). */
-@font-face {
-	font-family: "Domitian";
-	src: local("Domitian Roman"), local("Domitian-Roman"), url("<<datauri "$:/themes/nikorion/folio/fonts/Domitian-Roman.otf">>") format("opentype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Domitian";
-	src: local("Domitian Italic"), local("Domitian-Italic"), url("<<datauri "$:/themes/nikorion/folio/fonts/Domitian-Italic.otf">>") format("opentype");
-	font-weight: 400;
-	font-style: italic;
-	font-display: swap;
-}
-
-/* Noto Sans, the text font (SIL Open Font License 1.1, see fonts/NotoSans-OFL.txt), shipped with the
-   theme so that the text looks the same everywhere: version 2.015, variable weight cut to 400-700
-   (bold and the 500 of the links included), characters cut to the Latin script, punctuation, arrows
-   and maths signs; other scripts fall back to the next font of the stack. */
-@font-face {
-	font-family: "Noto Sans";
-	src: url("<<datauri "$:/themes/nikorion/folio/fonts/NotoSans-Roman-latin.woff2">>") format("woff2");
-	font-weight: 400 700;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Noto Sans";
-	src: url("<<datauri "$:/themes/nikorion/folio/fonts/NotoSans-Italic-latin.woff2">>") format("woff2");
-	font-weight: 400 700;
-	font-style: italic;
-	font-display: swap;
-}
-
-/* JetBrains Mono, the code font (SIL Open Font License 1.1, see fonts/JetBrainsMono-OFL.txt),
-   shipped with the theme so that code looks the same everywhere (request of the user, 2026-12-23):
-   version 2.305, variable weight cut to 400-700, all its characters but Cyrillic and rare ones
-   (box drawing, arrows, maths and Greek kept), without its ligatures, which the themes turn off. */
-@font-face {
-	font-family: "JetBrains Mono";
-	src: url("<<datauri "$:/themes/nikorion/folio/fonts/JetBrainsMono-Roman-latin.woff2">>") format("woff2");
-	font-weight: 400 700;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: "JetBrains Mono";
-	src: url("<<datauri "$:/themes/nikorion/folio/fonts/JetBrainsMono-Italic-latin.woff2">>") format("woff2");
-	font-weight: 400 700;
-	font-style: italic;
-	font-display: swap;
-}
+/* The @font-face rules and the files are in the nikorion Fonts plugin, once for all the themes (request of
+   the user, 2026-12-23): only the active theme includes them, so another theme pays nothing for them.
+   Without the plugin, nothing is included: the text takes the next installed font of each stack. */
+{{$:/plugins/nikorion/fonts/faces/domitian}}
+{{$:/plugins/nikorion/fonts/faces/noto-sans}}
+{{$:/plugins/nikorion/fonts/faces/jetbrains-mono}}

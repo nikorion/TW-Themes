@@ -43,4 +43,4 @@ Avec la version nikorion du plugin Kookma Tweaks, décochez //Style headings (h1
 
 * Le thème Vanilla doit être installé (il est livré avec TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
-* Aucune police à installer : Kern livre //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.
+* Aucune police à installer : le plugin //nikorion Fonts//, dont Kern se sert, apporte //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.

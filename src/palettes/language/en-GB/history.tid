@@ -15,3 +15,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Folio (Light): in the lists of plugins, the statuses “stable” and “experimental” are darker, easier to read.
 * (2026-12-23) -- The settings tab shows the name of the current palette.
 * (2026-12-23) -- The muted text of the //Folio (Light)// and //Kern (Light)// palettes stands further from the body text. With the Kern palettes, tables, drop-down lists and images have a light shadow, as with the Folio palettes.
+* (2026-12-23) -- The two Folio palettes have a pale, matt tint of each of the 8 hues for the headings of tables, used by the Components plugin.

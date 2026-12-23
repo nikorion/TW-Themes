@@ -1,0 +1,21 @@
+title: $:/plugins/nikorion/fonts/faces/domitian
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+/* Domitian, a free clone of Palatino: same design, same widths (SIL Open Font License 1.1, see
+   files/Domitian-OFL.txt). Roman and italic only: the headings of the themes are not bold. An installed
+   Domitian is used first (local). */
+@font-face {
+	font-family: "Domitian";
+	src: local("Domitian Roman"), local("Domitian-Roman"), url("<<datauri "$:/plugins/nikorion/fonts/files/Domitian-Roman.otf">>") format("opentype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Domitian";
+	src: local("Domitian Italic"), local("Domitian-Italic"), url("<<datauri "$:/plugins/nikorion/fonts/files/Domitian-Italic.otf">>") format("opentype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
