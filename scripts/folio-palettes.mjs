@@ -62,7 +62,7 @@ const FLEXOKI = {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["site-title", "tx-2", "tx-edit", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
+const OKLCH = new Set(["site-title", "tx-2", "tx-muted", "tx-edit", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Accents used as text (links, syntax highlighting): one fixed OKLCH lightness per mode, as Flexoki
 // fixes its steps 600 and 400 (choice of the user, 2026-12-19, board plan6/liens.html, variant F).
@@ -313,6 +313,11 @@ const ROLES = [
 	["tx-term", "base", "600", "100", [["bg", 7, [90, 85]]]],
 	["title", "base", "950", "100", [["bg", 7, 75]]],
 	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
+	// Muted text in the tiddlers (muted-foreground, tiddler-subtitle-foreground), further from the body
+	// text than tx-2, which stays that of the sidebar and of the tabs (choice of the user, 2026-12-23,
+	// moderate variant): level AA is enough here, but 5.8:1 in light mode so that it keeps 4.5:1 on the
+	// grey surfaces; Lc 52 in dark mode, below the usual 60, accepted by the user.
+	["tx-muted", "base", "600", "500", [["bg", [5.8, 4.5], [60, 52]], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
 	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
 	// relaxed; on the page background of the light palette, step 600 misses it (4.47:1), hence a role.
@@ -394,7 +399,7 @@ const KEYS = {
 	"highlight-background": "highlight-bg", "highlight-foreground": "highlight-tx",
 	"message-background": "message-bg", "message-border": "blue-L150-D800", "message-foreground": "info",
 	"modal-backdrop": "backdrop", "modal-background": "bg", "modal-border": "ui-2", "modal-footer-background": "inset", "modal-footer-border": "ui", "modal-header-border": "ui",
-	"muted-foreground": "tx-2", "network-activity-foreground": "success",
+	"muted-foreground": "tx-muted", "network-activity-foreground": "success",
 	"notification-background": "message-bg", "notification-border": "blue-L150-D800",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
 	"selection-background": "selection-bg", "selection-foreground": "currentColor", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
@@ -416,7 +421,7 @@ const KEYS = {
 	"tiddler-editor-fields-even": "inset", "tiddler-editor-fields-odd": "bg",
 	"tiddler-info-background": "inset", "tiddler-info-border": "ui", "tiddler-info-tab-background": "inset",
 	"tiddler-link-background": "=background", "tiddler-link-foreground": "=primary",
-	"tiddler-subtitle-foreground": "tx-2", "tiddler-title-foreground": "site-title",
+	"tiddler-subtitle-foreground": "tx-muted", "tiddler-title-foreground": "site-title",
 	"toolbar-new-button": "", "toolbar-options-button": "", "toolbar-save-button": "", "toolbar-info-button": "", "toolbar-edit-button": "",
 	"toolbar-close-button": "", "toolbar-delete-button": "", "toolbar-cancel-button": "", "toolbar-done-button": "",
 	"untagged-background": "icon", "very-muted-foreground": "tx-3",
@@ -545,6 +550,10 @@ function build(mode) {
 		`nk-lift: ${dark ? "transparent" : "#100F0F24"}`,
 		// The shadow under form buttons, check boxes and radio buttons (styles/controls)
 		`nk-control-shade: ${dark ? "#00000080" : "#100F0F29"}`,
+		// The shadow under the framed content of the tabs: very light in light mode, light and wider in
+		// dark mode (choice of the user, 2026-12-23; styles/controls)
+		`nk-tab-content-shade: ${dark ? "transparent" : "#100F0F29"}`,
+		`nk-tab-content-shade-wide: ${dark ? "#00000080" : "transparent"}`,
 		// stronger, for the buttons and, in dark mode, for the tiddlers (request of the user, 2026-12-20)
 		`nk-button-shade: ${dark ? "#000000B3" : "#100F0F38"}`,
 		// softer in dark mode since 2026-12-21 (request of the user: full black was too strong)

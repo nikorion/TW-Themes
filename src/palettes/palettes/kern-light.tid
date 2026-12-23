@@ -54,7 +54,7 @@ modal-border: #b8bfd0
 modal-footer-background: #f1f3f8
 modal-footer-border: #e1e4ec
 modal-header-border: #e1e4ec
-muted-foreground: #484e60
+muted-foreground: #5c6275
 network-activity-foreground: #2f6e48
 notification-background: #fdf6dc
 notification-border: #b8922a
@@ -118,7 +118,7 @@ tiddler-info-border: #e1e4ec
 tiddler-info-tab-background: #f1f3f8
 tiddler-link-background: <<colour background>>
 tiddler-link-foreground: <<colour primary>>
-tiddler-subtitle-foreground: #484e60
+tiddler-subtitle-foreground: #5c6275
 tiddler-title-foreground: <<colour site-title-foreground>>
 toolbar-new-button:
 toolbar-options-button:
@@ -148,6 +148,9 @@ wikilist-toolbar-foreground: #484e60
 wikilist-droplink-dragover: #fbd5d9
 wikilist-button-background: #cfd4e0
 wikilist-button-foreground: #161926
+nk-control-shade: #272b3929
+nk-tab-content-shade: #272b3929
+nk-tab-content-shade-wide: transparent
 nk-hl-background: #282b2e
 nk-hl-foreground: #e0e2e4
 nk-hl-comment: #ced3d6

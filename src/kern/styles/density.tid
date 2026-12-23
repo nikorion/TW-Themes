@@ -181,7 +181,7 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		margin-block: 6px;
 	}
 	/* not where the content is framed (styles/controls) */
-	html:root body.tc-body :is(.tc-sidebar-lists, .tc-drop-down, .tc-plugin-info-dropdown) .tc-tab-set > .tc-tab-content:not(.tc-vertical) {
+	html:root body.tc-body :is(.tc-sidebar-lists, .tc-drop-down, .tc-plugin-info-dropdown) .tc-tab-set:not(.tc-sidebar-tabs-main) > .tc-tab-content:not(.tc-vertical) {
 		margin-top: 0.5em;
 	}
 

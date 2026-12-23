@@ -22,6 +22,7 @@ nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l39: #464541
 nk-flexoki-base-l46: #585753
+nk-flexoki-base-l50: #64635E
 nk-flexoki-red-50: #FFE1D5
 nk-flexoki-red-100: #FFCABB
 nk-flexoki-red-600: #AF3029
@@ -115,6 +116,7 @@ nk-tx-edit: <<colour nk-flexoki-base-900>>
 nk-tx-term: <<colour nk-flexoki-base-l39>>
 nk-title: <<colour nk-flexoki-base-950>>
 nk-tx-2: <<colour nk-flexoki-base-l46>>
+nk-tx-muted: <<colour nk-flexoki-base-l50>>
 nk-tx-3: <<colour nk-flexoki-base-600>>
 nk-tx-3-page: <<colour nk-flexoki-base-700>>
 nk-icon: <<colour nk-flexoki-base-500>>
@@ -186,6 +188,8 @@ nk-glow: transparent
 nk-tab-glow: transparent
 nk-lift: #100F0F24
 nk-control-shade: #100F0F29
+nk-tab-content-shade: #100F0F29
+nk-tab-content-shade-wide: transparent
 nk-button-shade: #100F0F38
 nk-tiddler-shade: #100F0F29
 nk-tiddler-shade-near: #100F0F3D
@@ -293,7 +297,7 @@ modal-border: <<colour nk-ui-2>>
 modal-footer-background: <<colour nk-inset>>
 modal-footer-border: <<colour nk-ui>>
 modal-header-border: <<colour nk-ui>>
-muted-foreground: <<colour nk-tx-2>>
+muted-foreground: <<colour nk-tx-muted>>
 network-activity-foreground: <<colour nk-success>>
 notification-background: <<colour nk-message-bg>>
 notification-border: <<colour nk-flexoki-blue-150>>
@@ -357,7 +361,7 @@ tiddler-info-border: <<colour nk-ui>>
 tiddler-info-tab-background: <<colour nk-inset>>
 tiddler-link-background: <<colour background>>
 tiddler-link-foreground: <<colour primary>>
-tiddler-subtitle-foreground: <<colour nk-tx-2>>
+tiddler-subtitle-foreground: <<colour nk-tx-muted>>
 tiddler-title-foreground: <<colour nk-site-title>>
 toolbar-new-button: 
 toolbar-options-button: 

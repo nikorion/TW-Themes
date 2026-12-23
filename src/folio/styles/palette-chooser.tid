@@ -62,6 +62,7 @@ type: text/css
 .nk-palette-card {
 	border: 1px solid var(--tpc-table-border);
 	border-radius: var(--nk-radius-l, 0.4em);
+	box-shadow: 0 2px 5px var(--tpc-nk-control-shade, transparent); /* request of the user, 2026-12-23 */
 }
 
 .nk-palette-card:hover {
@@ -70,7 +71,7 @@ type: text/css
 
 .nk-palette-card-chosen {
 	border-color: var(--tpc-primary);
-	box-shadow: 0 0 0 1px var(--tpc-primary), 0 0 6px 1px var(--tpc-nk-glow, transparent), 0 1px 2px var(--tpc-nk-lift, transparent), 0 3px 10px var(--tpc-nk-lift, transparent);
+	box-shadow: 0 0 0 1px var(--tpc-primary), 0 0 6px 1px var(--tpc-nk-glow, transparent), 0 1px 2px var(--tpc-nk-lift, transparent), 0 3px 10px var(--tpc-nk-lift, transparent), 0 2px 5px var(--tpc-nk-control-shade, transparent);
 }
 
 html body.tc-body .nk-palette-card a.tc-tiddlylink {

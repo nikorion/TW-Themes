@@ -14,3 +14,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Folio (Dark): notifications and alerts take softer grounds, easier to see, and stronger for an alert than for a message. Both Folio palettes gain a colour for each type of callout of the Components plugin.
 * (2026-12-23) -- Folio (Light): in the lists of plugins, the statuses “stable” and “experimental” are darker, easier to read.
 * (2026-12-23) -- The settings tab shows the name of the current palette.
+* (2026-12-23) -- The muted text of the Folio and Kern palettes stands further from the body text. With the Kern palettes, tables, drop-down lists and images have a light shadow, as with the Folio palettes.

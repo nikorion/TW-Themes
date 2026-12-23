@@ -164,6 +164,7 @@ nk-flexoki-base-950: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/fo
 nk-flexoki-base-black: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-black"/>
 nk-flexoki-base-l39: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l39"/>
 nk-flexoki-base-l46: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l46"/>
+nk-flexoki-base-l50: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l50"/>
 nk-flexoki-red-50: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-red-50"/>
 nk-flexoki-red-100: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-red-100"/>
 nk-flexoki-red-600: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-red-600"/>
@@ -256,6 +257,7 @@ nk-tx-edit: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key=
 nk-tx-term: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-term"/>
 nk-title: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-title"/>
 nk-tx-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-2"/>
+nk-tx-muted: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-muted"/>
 nk-tx-3: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-3"/>
 nk-tx-3-page: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-3-page"/>
 nk-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-icon"/>
@@ -327,6 +329,8 @@ nk-glow: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk
 nk-tab-glow: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-glow"/>
 nk-lift: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-lift"/>
 nk-control-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-control-shade"/>
+nk-tab-content-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-content-shade"/>
+nk-tab-content-shade-wide: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-content-shade-wide"/>
 nk-button-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-shade"/>
 nk-tiddler-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade"/>
 nk-tiddler-shade-near: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade-near"/>
@@ -390,6 +394,7 @@ nk-flexoki-base-850: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/fo
 nk-flexoki-base-l24: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l24"/>
 nk-flexoki-base-l90: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l90"/>
 nk-flexoki-base-l77: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l77"/>
+nk-flexoki-base-l73: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l73"/>
 nk-flexoki-red-150: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-red-150"/>
 nk-flexoki-red-200: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-red-200"/>
 nk-flexoki-red-300: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-red-300"/>
