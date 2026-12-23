@@ -154,8 +154,10 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 	max-inline-size: none;
 }
 /* Display maths cannot wrap: an equation wider than the tiddler scrolls, the only element besides
-   tables that does (KaTeX sets it on one line and lets it overflow). */
+   tables that does (KaTeX sets it on one line and lets it overflow). The padding keeps the frame
+   of \boxed off the clipping edge: at some screen scales, rounding cut its top or bottom line. */
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) .katex-display {
+	padding: 2px;
 	overflow-x: auto;
 	overflow-y: hidden;
 }
