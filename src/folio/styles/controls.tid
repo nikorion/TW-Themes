@@ -1075,6 +1075,16 @@ html :is(.tc-list-item-selected a.tc-tiddlylink, a.tc-list-item-selected, .tc-li
 	}
 }
 
+/* The status of a plugin and its version (lists of plugins): a line of their own, 4px lower, so that the
+   border of the badge no longer touches the title above, and at a readable size (choice of the user,
+   2026-12-23): Vanilla shrinks them three times over, down to 8px for the status. */
+html .tc-plugin-info-chunk.tc-plugin-info-description h2 > div {
+	font-size: 1em;
+}
+html .tc-plugin-info-chunk .tc-plugin-info-stability {
+	display: inline-block;
+	margin-block-start: 4px;
+}
 /* A plugin of the lists of plugins, hovered: a solid primary in Vanilla, too garish (request of the
    user, 2026-12-20): the same surface and bar as an item chosen with the arrow keys. */
 html a.tc-tiddlylink.tc-plugin-info:hover {

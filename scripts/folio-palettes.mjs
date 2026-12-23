@@ -351,6 +351,9 @@ const ROLES = [
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
 	["warning", "yellow", "600", "400", [["bg", 3, 45]]],
 	["success", "green", "600", "400", [["bg", 3, 45]]],
+	// The same as text: the status of a plugin (2026-12-23), a small text, so 4.5:1
+	["warning-tx", "yellow", "600", "400", [["bg", 4.5, 45]]],
+	["success-tx", "green", "600", "400", [["bg", 4.5, 45]]],
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
 	["button-bg", "cyan", "100", "850"], // tint of the plain buttons (TONED)
 	["info-badge", "blue", "100", "400"],
@@ -400,7 +403,7 @@ const KEYS = {
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
 	"sidebar-tab-divider": "ui", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",
 	"sidebar-tiddler-link-foreground-hover": "link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
-	"stability-stable": "success", "stability-experimental": "warning", "stability-deprecated": "danger", "stability-legacy": "info",
+	"stability-stable": "success-tx", "stability-experimental": "warning-tx", "stability-deprecated": "danger", "stability-legacy": "info",
 	"static-alert-foreground": "tx-3",
 	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "ui-2", "tab-border": "ui-2", "tab-divider": "ui-2",
 	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",

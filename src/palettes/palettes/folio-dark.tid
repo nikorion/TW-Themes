@@ -144,6 +144,8 @@ nk-alert-tx: <<colour nk-flexoki-red-150>>
 nk-info: <<colour nk-flexoki-blue-200>>
 nk-warning: <<colour nk-flexoki-yellow-400>>
 nk-success: <<colour nk-flexoki-green-300>>
+nk-warning-tx: <<colour nk-flexoki-yellow-400>>
+nk-success-tx: <<colour nk-flexoki-green-300>>
 nk-download-bg: <<colour nk-flexoki-green-200>>
 nk-button-bg: <<colour nk-flexoki-button-l33>>
 nk-info-badge: <<colour nk-flexoki-blue-l75>>
@@ -324,8 +326,8 @@ sidebar-tab-foreground: <<colour tab-foreground>>
 sidebar-tiddler-link-foreground-hover: <<colour nk-link>>
 sidebar-tiddler-link-foreground: <<colour nk-tx-2>>
 site-title-foreground: <<colour nk-site-title>>
-stability-stable: <<colour nk-success>>
-stability-experimental: <<colour nk-warning>>
+stability-stable: <<colour nk-success-tx>>
+stability-experimental: <<colour nk-warning-tx>>
 stability-deprecated: <<colour nk-danger>>
 stability-legacy: <<colour nk-info>>
 static-alert-foreground: <<colour nk-tx-3>>
