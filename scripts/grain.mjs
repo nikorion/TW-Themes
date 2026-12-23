@@ -4,20 +4,22 @@
 //   node scripts/grain.mjs     write src/folio/images/grain-light.png and grain-dark.png
 //
 // Honeycomb and strength chosen by the user (2026-12-23) among 3 grains, then 4 strengths, on the
-// boards C:\transit\TW-Themes\gaufrage\planche.html and planche-nid-abeille.html: number 2 in
-// light mode; number 3 in dark mode, where number 2 hardly showed (request of the user, the same day).
+// boards C:\transit\TW-Themes\gaufrage\planche.html and planche-nid-abeille.html: number 3 in
+// dark mode, where number 2 hardly showed (request of the user, the same day). Light mode: number 2 at
+// first, then as strong to the eye as the dark mode (same deviation of L*, choice of the user, the same
+// day; 0.034 was tried: its diagonals began to read as a pattern).
 // Small pre-rendered tiles rather than an SVG filter: Firefox runs the filters again at each repaint
 // (see scripts/backdrop.mjs), and there is one of these per tiddler. Black and white with a low alpha,
 // so they suit any palette: one for a light paper, one for a dark one (styles/tiddlers-grain picks it).
 // Contrast measured on the darkest or lightest 1% of the paper, with the Folio palettes: body text
-// Lc 97 in light mode and 88 in dark mode; links Lc 74.6 (76.4 on average) and 65.7.
+// Lc 97 in light mode and 88 in dark mode; links Lc 74.0 (76.4 on average, accepted by the user) and 65.7.
 
 import { writeFileSync } from "node:fs";
 import { crc32, deflateSync } from "node:zlib";
 
 const SIZE = 288; // a multiple of the 6px and 4px steps of the honeycomb, so that the edges join
 // Alpha of the shadows (black) and of the lights (white) where the relief is the strongest
-const STRENGTH = { light: { shadow: 0.018, light: 0.3 }, dark: { shadow: 0.07, light: 0.014 } };
+const STRENGTH = { light: { shadow: 0.024, light: 0.3 }, dark: { shadow: 0.07, light: 0.014 } };
 const LEVELS = 8; // few levels of alpha, for a lighter file
 
 const wrap = (i) => ((i % SIZE) + SIZE) % SIZE;

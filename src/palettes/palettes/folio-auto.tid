@@ -326,9 +326,10 @@ nk-lift: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk
 nk-control-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-control-shade"/>
 nk-button-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-shade"/>
 nk-tiddler-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade"/>
+nk-tiddler-shade-near: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade-near"/>
+nk-tiddler-shade-far: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade-far"/>
 nk-tiddler-shade-deep: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade-deep"/>
-nk-tiddler-rim: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-rim"/>
-nk-tiddler-rim-top: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-rim-top"/>
+nk-tiddler-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-edge"/>
 nk-field-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-shade"/>
 nk-field-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-lip"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-shade"/>

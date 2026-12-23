@@ -17,3 +17,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- La liste des brouillons, en bas à gauche, s’élargit selon le titre le plus long : un titre ne passe à la ligne que si la fenêtre est trop étroite.
 * (2026-12-23) -- Les tiddlers ont le grain d’un papier à dessin, un relief en nid d’abeille à peine visible, en mode clair comme en mode sombre. Il se désactive dans les réglages du thème.
 * (2026-12-23) -- Le cadre d’une formule est toujours complet : à certaines échelles d’écran, son trait du haut ou du bas manquait.
+* (2026-12-23) -- Avec les palettes de Folio, les tiddlers n’ont plus de bordure, ni de trait lumineux sur les bords en mode sombre : comme des feuilles de papier d’imprimerie, seule leur ombre les détache de la page. En mode clair, cette ombre est plus nette et le grain du papier se voit autant qu’en mode sombre.

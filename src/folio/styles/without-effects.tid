@@ -20,10 +20,13 @@ html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button:is(:hover, 
 	fill: var(--tpc-tiddler-controls-foreground-hover);
 }
 <%endif%>
-/* A thin border around the tiddlers, that of the tabs */
+/* A thin border around the tiddlers, that of the tabs, unless the palette gives its own colour:
+   transparent in the palettes of Folio, where the shadow alone sets them off, like a sheet of printing
+   paper (choice of the user, 2026-12-23). Transparent rather than absent: same size with every
+   palette, and still drawn in forced colours */
 <%if [{$:/config/nikorion/folio/effects/frame}!match[yes]] %>
 html:root body.tc-body .tc-tiddler-frame {
-	border: 1px solid var(--tpc-tab-border);
+	border: 1px solid var(--tpc-nk-tiddler-edge, var(--tpc-tab-border));
 	border-radius: var(--nk-radius-tiddler);
 }
 html:root body.tc-body .tc-tiddler-frame::before {

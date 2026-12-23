@@ -185,9 +185,10 @@ nk-lift: #100F0F24
 nk-control-shade: #100F0F29
 nk-button-shade: #100F0F38
 nk-tiddler-shade: #100F0F29
+nk-tiddler-shade-near: #100F0F3D
+nk-tiddler-shade-far: #100F0F24
 nk-tiddler-shade-deep: transparent
-nk-tiddler-rim: transparent
-nk-tiddler-rim-top: transparent
+nk-tiddler-edge: transparent
 nk-field-shade: #100F0F29
 nk-field-lip: transparent
 nk-tab-shade: #100F0F1F
