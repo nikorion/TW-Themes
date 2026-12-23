@@ -6,5 +6,6 @@ Settings/KernAuto/Heading: Kern (Auto): light and dark palettes
 Settings/KernAuto/Hint: The //Kern (Auto)// palette follows the light or dark setting of your system, with the two palettes below. Each palette is sorted by the background colour of its tiddlers.
 Settings/KernAuto/Light: Light palette:
 Settings/KernAuto/Dark: Dark palette:
-Settings/KernAuto/NotAuto: These palettes only apply while the current palette is //Kern (Auto)//.
+Settings/KernAuto/Current: Current palette:
+Settings/KernAuto/NotAuto: The two palettes chosen above only apply with //Kern (Auto)//.
 Settings/KernAuto/UseAuto: Use Kern (Auto)

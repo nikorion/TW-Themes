@@ -23,6 +23,8 @@ type: text/vnd.tiddlywiki
 
 <<palettes-lingo Settings/KernAuto/Dark>> <<nk-palettes-kern-auto-select dark "[enlist<_dark>]">>
 
+<<palettes-lingo Settings/KernAuto/Current>> ''<$text text={{{ [{$:/palette}get[name]else{$:/palette}] }}}/>''
+
 <%if [{$:/palette}!match[$:/palettes/nikorion/kern-auto]] %>
 <<palettes-lingo Settings/KernAuto/NotAuto>> <$button set="$:/palette" setTo="$:/palettes/nikorion/kern-auto"><<palettes-lingo Settings/KernAuto/UseAuto>></$button>
 <%endif%>

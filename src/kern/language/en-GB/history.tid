@@ -20,3 +20,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Headings and code look the same on every device: headings are always in Domitian, a free clone of Palatino, and JetBrains Mono, the code font, now comes with the theme.
 * (2026-12-23) -- In the lists of plugins, the status and the version are larger, and the status no longer touches the line above.
 * (2026-12-23) -- A thin line frames the selected tab and its content as one outline: what belongs to which tab shows at once, with sub-tabs above all. The sidebar does not change.
+* (2026-12-23) -- Control panel: a field is level again with the first line of its label, the table of the keyboard shortcuts looks like the others, and the button that unfolds a plugin lights up when hovered.

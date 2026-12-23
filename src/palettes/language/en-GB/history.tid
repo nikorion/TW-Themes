@@ -13,3 +13,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-22) -- 16 colours for the tags in each palette: 8 hues, each deep and light, all legible under the text of the tag. The Folio and Kern themes offer them in the tag manager.
 * (2026-12-23) -- Folio (Dark): notifications and alerts take softer grounds, easier to see, and stronger for an alert than for a message. Both Folio palettes gain a colour for each type of callout of the Components plugin.
 * (2026-12-23) -- Folio (Light): in the lists of plugins, the statuses “stable” and “experimental” are darker, easier to read.
+* (2026-12-23) -- The settings tab shows the name of the current palette.

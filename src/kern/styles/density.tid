@@ -105,8 +105,12 @@ html:root body.tc-body .tc-edit-fields button.tc-btn-invisible {
 html:root body.tc-body .tc-control-panel :is(h1, h2, h3, label) a.tc-tiddlylink {
 	padding-block: var(--nk-target-link);
 }
+/* inline-table, not inline-block: its baseline is that of its first line, not of its last, so that the
+   field beside a name of two lines stands level with the first one */
 html:root body.tc-body .tc-control-panel :is(.tc-control-panel-setting, td) a.tc-tiddlylink:not(:is(h1, h2, h3, label) *) {
-	display: inline-block;
+	display: inline-table;
+	border-collapse: separate;
+	border-spacing: 0;
 	padding-block: var(--nk-target-line);
 }
 html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {

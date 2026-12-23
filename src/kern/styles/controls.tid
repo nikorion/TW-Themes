@@ -1149,6 +1149,11 @@ html a.tc-tiddlylink.tc-plugin-info:hover {
 	fill: var(--tpc-muted-foreground);
 	box-shadow: inset 3px 0 0 var(--tpc-primary);
 }
+/* Its button to unfold it, hovered: the surface of the other icon buttons is that of the hovered card,
+   on which it did not show (request of the user, 2026-12-23): one step further */
+html a.tc-tiddlylink.tc-plugin-info .tc-plugin-info-toggle button.tc-btn-invisible.tc-btn-dropdown:hover {
+	background-color: color-mix(in oklab, var(--tpc-tab-background), var(--tpc-foreground) 12%);
+}
 html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk > svg {
 	fill: var(--tpc-muted-foreground);
 }
