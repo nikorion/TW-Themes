@@ -98,7 +98,7 @@ Folio est un thème complet construit sur Vanilla, nommé Flexoki-APCA jusqu’a
 
 **Grain du papier.** Dans Folio seulement, les tiddlers ont le très léger relief en nid d’abeille d’un papier à dessin. Il est activé par défaut et se désactive dans l’onglet de réglages. `styles/tiddlers-grain.tid` choisit l’une des 2 petites images, pour un papier clair ou sombre, d’après la couleur de fond des tiddlers : il fonctionne donc avec n’importe quelle palette. Les onglets et les en-têtes de tableaux l’ont aussi ; sur leur gris, un papier clair prend une troisième image, plus douce, pour que le grain y paraisse aussi marqué qu’autour. `scripts/grain.mjs` dessine ces images dans `src/folio/images/` et règle leur force.
 
-**Gouache.** Dans Folio seulement, les callouts et les en-têtes de tableaux colorés du plugin TW-Components ont à la place une légère texture, celle d’une peinture posée à la main. Elle suit le réglage du grain du papier. `scripts/gouache.mjs` dessine ses 2 images ; `scripts/kinds.mjs` choisit les couleurs, aussi denses que le permet le contraste du texte.
+**Gouache.** Dans Folio seulement, les callouts, les blocs de code et les en-têtes de tableaux colorés du plugin TW-Components ont à la place une légère texture, celle d’une peinture posée à la main. Elle suit le réglage du grain du papier. `scripts/gouache.mjs` dessine ses 2 images ; `scripts/kinds.mjs` choisit les couleurs, aussi denses que le permet le contraste du texte.
 
 ## Kern
 

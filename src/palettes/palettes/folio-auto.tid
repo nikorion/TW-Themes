@@ -164,6 +164,7 @@ nk-flexoki-base-800: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/fo
 nk-flexoki-base-900: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-900"/>
 nk-flexoki-base-950: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-950"/>
 nk-flexoki-base-black: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-black"/>
+nk-flexoki-base-l97: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l97"/>
 nk-flexoki-base-l39: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l39"/>
 nk-flexoki-base-l46: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l46"/>
 nk-flexoki-base-l50: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-flexoki-base-l50"/>
@@ -215,6 +216,7 @@ nk-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-b
 nk-bg-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-bg-2"/>
 nk-inset: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-inset"/>
 nk-code-mark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-mark"/>
+nk-code-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-ground"/>
 nk-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-bg"/>
 nk-surface: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-surface"/>
 nk-surface-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-surface-2"/>
@@ -334,6 +336,10 @@ nk-thead-purple: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio"
 nk-thead-purple-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-purple-line"/>
 nk-thead-magenta: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-magenta"/>
 nk-thead-magenta-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-magenta-line"/>
+nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-head"/>
+nk-code-head-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-head-tx"/>
+nk-code-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-hover"/>
+nk-code-sheen: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-sheen"/>
 nk-gloss: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-gloss"/>
 nk-gloss-55: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-gloss-55"/>
 nk-gloss-85: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-gloss-85"/>

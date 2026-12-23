@@ -34,3 +34,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Callouts and coloured headings of tables: denser colours, like gouache, with a light texture; the yellow and the green are livelier.
 * (2026-12-23) -- The grain of the paper shows through the coloured grounds of the callouts and tables.
 * (2026-12-23) -- The frame of tabs keeps a hint of the accent colour, and their edges still less.
+* (2026-12-23) -- The code blocks of the Components plugin have the gouache and the grain of the paper too.

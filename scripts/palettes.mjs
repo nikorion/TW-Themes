@@ -172,6 +172,12 @@ const FAMILIES = {
 			["nk-hl-comment", "pre-background", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 				.map((k) => [`nk-hl-${k}`, "pre-background", 7, 75]),
+			// Code blocks of TW-Components
+			["nk-code-head-tx", "nk-code-head", 7, 75],
+			["foreground", "nk-code-ground", 7, 85],
+			["nk-hl-comment", "nk-code-ground", 7, 60],
+			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
+				.map((k) => [`nk-hl-${k}`, "nk-code-ground", 7, 75]),
 			...EFFECT_PAIRS,
 		],
 	},

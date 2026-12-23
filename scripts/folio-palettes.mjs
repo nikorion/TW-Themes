@@ -177,6 +177,14 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 	title: FLEXOKI.base[mode === "dark" ? "paper" : "black"], text: hex("tx"),
 	links: ["link", "link-ext", "link-visited"].map(hex), levels: { body: 85, thead: 85, link: 7 },
 });
+// Heading of the code blocks of TW-Components, and the light line inside their border, for a little relief (request of
+// the user, 2026-12-23). Under the pointer, a button goes towards the ground of the code: the other way, the text lost 7:1
+const codeTones = (mode) => [
+	"nk-code-head: <<colour nk-note-head>>",
+	"nk-code-head-tx: <<colour nk-tint-tx>>",
+	`nk-code-hover: ${mode === "dark" ? "#0000004D" : "#FFFFFF66"}`,
+	`nk-code-sheen: ${mode === "dark" ? "#FFFFFF1F" : "#FFFFFFA6"}`,
+];
 const TONED = {
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
 	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
@@ -192,6 +200,7 @@ const TONED = {
 	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
 	"example-line": { light: () => ["magenta", inGamut(0.6, 0.13, toOklch(FLEXOKI.magenta["600"])[2])] },
 	"success-line": { dark: () => ["green", inGamut(0.74, 0.14, rad(138))] },
+	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
 		["button", toHex(over({ ...parse(hex("link")), a: 0.16 }, parse(hex("bg"))))]])),
@@ -264,6 +273,10 @@ const ROLES = [
 	// Marked lines of a code block of TW-Components: lighter than the block in light mode, where its colours reach 7:1
 	// by little (they lost it on a darker ground, 2026-12-23)
 	["code-mark", "base", "paper", "950"],
+	// The rest of that block: its ground, in light mode a little lighter than the other insets, so that the code keeps
+	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the
+	// user, 2026-12-23: too pale before); see codeTones
+	["code-ground", "base", "50", "black"],
 	["code-bg", "base", "100", "850"],
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
 	["surface-2", "base", "150", "850"], // table footer, selected list items
@@ -618,6 +631,7 @@ function build(mode) {
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
 		...tints(mode, hex),
+		...codeTones(mode),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,

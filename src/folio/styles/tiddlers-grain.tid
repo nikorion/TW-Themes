@@ -46,13 +46,19 @@ html .tc-tiddler-frame {
 .tc-tiddler-frame .tc-tab-buttons:not(.tc-vertical) > button::after {
 	background-image: var(--nk-surface-grain, none);
 }
-/* On the coloured grounds of TW-Components, the callouts and the tinted headings, gouache (choice of the user,
+/* On the grounds of TW-Components, the callouts, the code blocks and the tinted headings, gouache (choice of the user,
    2026-12-23; tiles: scripts/gouache.mjs), and the emboss of the paper showing through a little (request of
    the user, the same day) */
 html .nk-callout,
 html .nk-callout-head,
+html .nk-code,
+html .nk-code-head,
+html .nk-code.nk-code button.nk-code-tab[aria-selected="true"],
 .tc-tiddler-frame table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) :is(thead td, th) {
 	background-image: var(--nk-surface-grain, none), var(--nk-gouache, none);
+}
+html .nk-code mark.nk-code-line {
+	background-image: var(--nk-surface-grain, none);
 }
 /* The pale ground of the rows (styles/tables). Three elements only: a class of TW-Components still lays its tint
    over it (stripes, row under the mouse) */

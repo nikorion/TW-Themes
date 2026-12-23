@@ -98,7 +98,7 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 **Paper grain.** In Folio only, the tiddlers have the faint honeycomb emboss of a drawing paper. It is on by default and can be turned off in the settings tab. `styles/tiddlers-grain.tid` picks one of 2 small tiles, for a light or a dark paper, from the background colour of the tiddlers, so it works with any palette. The tabs and the headings of the tables have it too; on their grey, a light paper takes a third, softer tile, so that the grain looks as strong there as around them. `scripts/grain.mjs` draws the tiles into `src/folio/images/` and sets their strength.
 
-**Gouache.** In Folio only, the callouts and the coloured headings of tables of the TW-Components plugin have a light texture instead, that of paint laid by hand. It follows the setting of the paper grain. `scripts/gouache.mjs` draws its 2 tiles; `scripts/kinds.mjs` picks the colours, as deep as the contrast of the text allows.
+**Gouache.** In Folio only, the callouts, the code blocks and the coloured headings of tables of the TW-Components plugin have a light texture instead, that of paint laid by hand. It follows the setting of the paper grain. `scripts/gouache.mjs` draws its 2 tiles; `scripts/kinds.mjs` picks the colours, as deep as the contrast of the text allows.
 
 ## Kern
 

@@ -23,6 +23,12 @@ type: text/vnd.tiddlywiki
 	background: var(--tpc-nk-hl-background);
 }
 <%endif%>
+/* The code blocks of TW-Components have a ground of their own in some palettes: that of the tab shown, too */
+<%if [{$:/palette}indexes[]match[nk-code-ground]] %>
+.nk-code.hljs {
+	background-color: var(--tpc-nk-code-ground);
+}
+<%endif%>
 <%if [{$:/palette}indexes[]match[nk-hl-keyword]] %>
 .hljs .hljs-comment,
 .hljs .hljs-quote {
