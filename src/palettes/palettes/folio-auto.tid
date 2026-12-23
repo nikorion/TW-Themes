@@ -338,6 +338,7 @@ nk-thead-magenta: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio
 nk-thead-magenta-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-magenta-line"/>
 nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-head"/>
 nk-code-head-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-head-tx"/>
+nk-code-tab: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-tab"/>
 nk-code-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-hover"/>
 nk-code-sheen: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-sheen"/>
 nk-gloss: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-gloss"/>

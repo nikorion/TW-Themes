@@ -24,6 +24,7 @@ type: text/vnd.tiddlywiki
 		--nk-tiddler-grain: url("<$macrocall $name="datauri" title={{{ [<_ink>match[white]then[dark]else[light]addprefix[$:/themes/nikorion/folio/images/grain-]addsuffix[.png]] }}}/>");
 		--nk-gouache: url("<$macrocall $name="datauri" title={{{ [<_ink>match[white]then[dark]else[light]addprefix[$:/themes/nikorion/folio/images/gouache-]addsuffix[.png]] }}}/>");
 		--nk-surface-grain: <%if [<_ink>match[white]] %>var(--nk-tiddler-grain)<%else%>url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/grain-light-soft.png"/>")<%endif%>;
+		--nk-code-blend: <%if [<_ink>match[white]] %>darken<%else%>normal<%endif%>;
 	}
 }
 </$wikify>
@@ -53,9 +54,12 @@ html .nk-callout,
 html .nk-callout-head,
 html .nk-code,
 html .nk-code-head,
-html .nk-code.nk-code button.nk-code-tab[aria-selected="true"],
 .tc-tiddler-frame table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) :is(thead td, th) {
 	background-image: var(--nk-surface-grain, none), var(--nk-gouache, none);
+}
+/* In dark mode the grey of this heading is as light as its text allows: the gouache only darkens it */
+html .nk-code-head {
+	background-blend-mode: normal, var(--nk-code-blend, normal);
 }
 html .nk-code mark.nk-code-line {
 	background-image: var(--nk-surface-grain, none);

@@ -195,10 +195,11 @@ nk-thead-purple: #E9E0FD
 nk-thead-purple-line: #BEB7D0
 nk-thead-magenta: #FFDBE7
 nk-thead-magenta-line: #D2B2BD
-nk-code-head: <<colour nk-note-head>>
+nk-code-head: #B7B5AC
 nk-code-head-tx: <<colour nk-tint-tx>>
-nk-code-hover: #FFFFFF66
-nk-code-sheen: #FFFFFFA6
+nk-code-tab: #FFFFFF61
+nk-code-hover: #FFFFFF33
+nk-code-sheen: #FFFFFF80
 nk-gloss: rgba(255, 255, 255, 1)
 nk-gloss-55: rgba(255, 255, 255, 0.55)
 nk-gloss-85: rgba(255, 255, 255, 0.85)

@@ -177,14 +177,14 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 	title: FLEXOKI.base[mode === "dark" ? "paper" : "black"], text: hex("tx"),
 	links: ["link", "link-ext", "link-visited"].map(hex), levels: { body: 85, thead: 85, link: 7 },
 });
-// Heading of the code blocks of TW-Components, and the light line inside their border, for a little relief (request of
-// the user, 2026-12-23). Under the pointer, a button goes towards the ground of the code: the other way, the text lost 7:1
-const codeTones = (mode) => [
-	"nk-code-head: <<colour nk-note-head>>",
-	"nk-code-head-tx: <<colour nk-tint-tx>>",
-	`nk-code-hover: ${mode === "dark" ? "#0000004D" : "#FFFFFF66"}`,
-	`nk-code-sheen: ${mode === "dark" ? "#FFFFFF1F" : "#FFFFFFA6"}`,
-];
+// Heading of the code blocks of TW-Components, and the light edge above it, for a little relief (requests of the user,
+// 2026-12-23): a grey deeper than the title of a callout "note", itself too pale. Light mode: the base 300 of Flexoki,
+// ink on it (Lc 62: names in medium or bold, not a running text). Dark mode: the lightest grey that keeps 7:1 under the
+// lights of the grain; the gouache only darkens it (styles/tiddlers-grain). The system shown, and the one under the
+// pointer: a wash that takes the grey away from the text, so that its contrast can only grow
+const codeTones = (mode) => (mode === "dark"
+	? ["nk-code-head: #555451", "nk-code-head-tx: <<colour nk-tint-tx>>", "nk-code-tab: #00000047", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF26"]
+	: ["nk-code-head: #B7B5AC", "nk-code-head-tx: <<colour nk-tint-tx>>", "nk-code-tab: #FFFFFF61", "nk-code-hover: #FFFFFF33", "nk-code-sheen: #FFFFFF80"]);
 const TONED = {
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
 	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
