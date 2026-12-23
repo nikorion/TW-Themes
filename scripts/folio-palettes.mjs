@@ -316,8 +316,9 @@ const ROLES = [
 	// Muted text in the tiddlers (muted-foreground, tiddler-subtitle-foreground), further from the body
 	// text than tx-2, which stays that of the sidebar and of the tabs (choice of the user, 2026-12-23,
 	// moderate variant): level AA is enough here, but 5.8:1 in light mode so that it keeps 4.5:1 on the
-	// grey surfaces; Lc 52 in dark mode, below the usual 60, accepted by the user.
-	["tx-muted", "base", "600", "500", [["bg", [5.8, 4.5], [60, 52]], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
+	// grey surfaces. Never below Lc 60 (rule of the user): in dark mode this gives the grey of tx-2, Lc 52
+	// was tried and refused the same day.
+	["tx-muted", "base", "600", "500", [["bg", [5.8, 4.5], 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
 	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
 	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
 	// relaxed; on the page background of the light palette, step 600 misses it (4.47:1), hence a role.

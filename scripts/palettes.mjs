@@ -44,10 +44,9 @@ const APCA = {
 	"foreground|tiddler-info-background": 75, "foreground|dropdown-background": 75, "foreground|modal-footer-background": 75,
 	"foreground|table-header-background": 60, "foreground|table-footer-background": 60, "foreground|dropdown-tab-background": 60,
 	"foreground|notification-background": 60, "foreground|footnote-target-background": 60, "foreground|alert-background": 60,
-	// secondary text: 60, 52 accepted in dark mode, further from the body text (user, 2026-12-23)
-	"muted-foreground|background": [60, 52], "muted-foreground|page-background": 45,
+	"muted-foreground|background": 60, "muted-foreground|page-background": 45,
 	"very-muted-foreground|background": 45, "static-alert-foreground|background": 45, "sidebar-muted-foreground|page-background": 45,
-	"tiddler-title-foreground|background": 45, "tiddler-subtitle-foreground|background": [60, 52],
+	"tiddler-title-foreground|background": 45, "tiddler-subtitle-foreground|background": 60,
 	"tiddler-link-foreground|background": [75, 65], "external-link-foreground|background": [75, 65], "external-link-foreground-visited|background": [75, 65],
 	"tiddler-controls-foreground|background": 45, "tiddler-controls-foreground-hover|background": 75,
 	"sidebar-foreground|page-background": 45, "sidebar-tiddler-link-foreground|page-background": 45,

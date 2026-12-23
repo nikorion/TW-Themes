@@ -21,7 +21,6 @@ nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l24: #20201F
 nk-flexoki-base-l90: #DEDDD2
 nk-flexoki-base-l77: #B7B5B0
-nk-flexoki-base-l73: #A9A7A2
 nk-flexoki-red-150: #FDB2A2
 nk-flexoki-red-200: #F89A8A
 nk-flexoki-red-300: #E8705F
@@ -120,7 +119,7 @@ nk-tx-edit: <<colour nk-flexoki-base-l90>>
 nk-tx-term: <<colour nk-flexoki-base-100>>
 nk-title: <<colour nk-flexoki-base-100>>
 nk-tx-2: <<colour nk-flexoki-base-l77>>
-nk-tx-muted: <<colour nk-flexoki-base-l73>>
+nk-tx-muted: <<colour nk-flexoki-base-l77>>
 nk-tx-3: <<colour nk-flexoki-base-400>>
 nk-tx-3-page: <<colour nk-flexoki-base-400>>
 nk-icon: <<colour nk-flexoki-base-400>>

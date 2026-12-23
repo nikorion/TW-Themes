@@ -200,7 +200,7 @@ Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande
 - Lc 90 pour le texte courant en mode clair, Lc 85 en mode sombre ;
 - Lc 75 au moins pour le code, dans les 2 modes, et pour les liens du mode clair ; Lc 65 pour les liens du mode sombre ;
 - Lc 45 et 4,5:1 pour le titre du wiki et les titres de tiddlers, du grand texte ;
-- Lc 60 pour le reste du texte de contenu, sauf le texte atténué des tiddlers en mode sombre : Lc 52, avec 4,5:1 dans les 2 modes ;
+- Lc 60 pour le reste du texte de contenu ; le texte atténué des tiddlers n’y demande que 4,5:1 ;
 - Lc 45 pour le texte très atténué et les icônes ;
 - Lc 15 pour les bordures, en mode clair seulement : en sombre, les lignes d’interface restent discrètes (environ 1,6:1), comme en clair.
 
@@ -260,7 +260,7 @@ Le texte y garde Lc 85, et les liens au moins Lc 62 et 7:1. Le texte surligné s
 | Rôle | Flexoki | Light | Dark |
 |---|---|---|---|
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
-| texte atténué | 600 / 500 | gris, `#64635E` | gris, `#A9A7A2` |
+| texte atténué | 600 / 500 | gris, `#64635E` | gris, `#B7B5B0` |
 | lien interne | cyan 600 / 400 | `#007169` | `#65CFC4` |
 | lien externe | bleu 600 / 400 | `#205EA6` | `#82C4FF` |
 | lien visité | violet 600 / 400 | `#5E409D` | `#C0B5FF` |
