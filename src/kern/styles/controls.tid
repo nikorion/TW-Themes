@@ -211,11 +211,11 @@ html .tc-search :is(button.tc-btn-invisible, a):focus-visible {
    the word ("Specime" / "n" at 360px, seen 2026-12-12) while Firefox put the title under the
    buttons; a bar without break-word let a long unspaced title (a system title) run out of the
    tiddler. Here the bar is a flexible row that wraps upwards: the title first, as wide as its
-   longest word at least, then the buttons at the end of the line. When that word and the buttons
-   do not fit side by side, the buttons go up to a line of their own and the title takes the whole
-   width below; only a word longer than the whole bar is broken. The buttons stay aligned on the
-   top of the title, as with the float of Vanilla. The bar of the edit template has no buttons
-   inside: unchanged (the title of the draft has its own rules below). */
+   whole text, then the buttons at the end of the line. When the title does not fit on one line
+   beside the buttons, they go up to a line of their own and the title takes the whole width below
+   (request of the user, 2026-12-24; before, it wrapped in the narrow room beside them), as in edit
+   mode; only a word longer than the whole bar is broken. The bar of the edit template has no
+   buttons inside: unchanged (the title of the draft has its own rules below). */
 html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) {
 	display: flex;
 	flex-wrap: wrap-reverse;
@@ -230,7 +230,7 @@ html .tc-tiddler-frame .tc-titlebar > .tc-tiddler-controls {
 html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddler-controls) {
 	order: 1;
 	flex: 1 1 auto;
-	width: min-content;
+	width: max-content;
 	min-width: 0;
 }
 /* What precedes the title of a tiddler (icon, "$:/" prefix) takes the colour of the title (request
@@ -248,8 +248,9 @@ html .tc-titlebar .tc-tiddler-title-icon {
 /* Title of the draft in edit mode, in the text of Vanilla (request of the user, 2026-12-19): the
    same flexible row, the buttons at the end of the line, going up to a line of their own when the
    title does not fit beside them, the title wrapping between its words, centred on the
-   buttons. The title is a bare text node there (an anonymous flex item, no width to set): its basis is its whole length, so the buttons go up as soon as the title is longer than the room
-   beside them, earlier than in view mode; a word longer than the line is broken (overflow-wrap). */
+   buttons. The title is a bare text node there (an anonymous flex item, no width to set): its
+   basis is its whole length, as in view mode; a word longer than the line is broken
+   (overflow-wrap). */
 html .tc-tiddler-frame .tc-tiddler-edit-title {
 	display: flex;
 	flex-wrap: wrap-reverse;
