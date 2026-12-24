@@ -1,0 +1,16 @@
+created: 20261224210000000
+creator: nikorion
+modified: 20261224210000000
+modifier: nikorion
+title: $:/themes/nikorion/folio/settings/sidebar
+type: text/vnd.tiddlywiki
+
+! <<folio-lingo Sidebar/Heading>>
+
+<<folio-lingo Sidebar/Intro>>
+
+<ul style="list-style: none; padding: 0;">
+<li><$radio tiddler="$:/config/nikorion/folio/sidebar-tabs" field="text" value="tiles"> <<folio-lingo Sidebar/Tiles>></$radio></li>
+<li><$radio tiddler="$:/config/nikorion/folio/sidebar-tabs" field="text" value="cells"> <<folio-lingo Sidebar/Cells>></$radio></li>
+<li><$radio tiddler="$:/config/nikorion/folio/sidebar-tabs" field="text" value="pill"> <<folio-lingo Sidebar/Pill>></$radio></li>
+</ul>

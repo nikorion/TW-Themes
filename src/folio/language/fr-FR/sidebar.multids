@@ -1,0 +1,8 @@
+title: $:/themes/nikorion/folio/language/fr-FR/
+type: text/vnd.tiddlywiki
+
+Sidebar/Heading: Barre latérale
+Sidebar/Intro: Style des onglets principaux.
+Sidebar/Tiles: Tuiles : chaque onglet a son propre fond
+Sidebar/Cells: Cases : un quadrillage de traits fins
+Sidebar/Pill: Pastille : l’onglet actif dans une pastille, un trait fin entre les noms

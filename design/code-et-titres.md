@@ -41,7 +41,7 @@ Dans les thèmes de ce dépôt, les liens du texte sont colorés et ne sont soul
 ### Le code en ligne dans les thèmes
 
 - Vanilla, le thème de base de TiddlyWiki : texte rouge vif (`#dd1144`), fond gris clair, bordure de 1 px, arrondi de 3 px. Source : `themes/tiddlywiki/vanilla/base.tid` du dépôt de TiddlyWiki.
-- Folio : dosage repérable, choisi le 23 décembre 2026. Le code est framboise, le magenta de Flexoki tourné un peu vers le rouge : `#9F2659` en clair, `#FFA1BE` en sombre. Son fond est celui du tiddler, et une bordure très légère dessine la pastille : `#E6E4D9` en clair, `#343331` en sombre. Ce fond permet une couleur plus vive que le gris plus marqué employé auparavant. L’arrondi de 2 px est le plus petit de l’échelle du thème. Avant le 19 décembre, le code était orange brun et se confondait avec les liens ; il a ensuite gardé la couleur du texte pendant quelques jours.
+- Folio : dosage discret, choisi le 24 décembre 2026. Le code garde la couleur du texte, et une bordure très légère dessine la pastille. En clair, son fond est celui du tiddler (`#FFFCF0`), avec une bordure `#E6E4D9`. En sombre, le fond et la bordure sont des voiles translucides de la couleur du texte : ils prennent la teinte de ce qui se trouve derrière. Dans un callout coloré, un fond opaque presque noir ferait un trou. L’arrondi de 2 px est le plus petit de l’échelle du thème. Deux couleurs ont été essayées avant : un orange brun, qui se confondait avec les liens, puis un framboise pendant une journée.
 
 ### Des seuils de contraste moins stricts que pour le texte
 
@@ -50,7 +50,7 @@ Un fragment de code compte quelques caractères. Il ne se lit pas comme un long 
 - 7:1 sur son fond, le seuil du niveau le plus exigeant (AAA) des WCAG (Web Content Accessibility Guidelines, les règles d’accessibilité du web) ;
 - Lc 75 sur son fond, le minimum de l’APCA (Accessible Perceptual Contrast Algorithm, la méthode de contraste prévue pour les futures WCAG) pour du texte courant.
 
-Le texte courant, lui, vise au moins Lc 85, en clair comme en sombre. Le code framboise obtient 7,0:1 et Lc 82 en clair, 9,1:1 et Lc 65 en sombre. En clair, il touche le seuil de 7:1, car un contraste plus fort donnerait une couleur plus terne. En sombre, il fait exception au minimum de Lc 75 : un rose n’y serait que pâle, même sur un fond noir pur. Il prend donc le niveau des liens en mode sombre, Lc 65. La commande `pnpm palettes` contrôle ces seuils après chaque modification des palettes.
+Le texte courant, lui, vise au moins Lc 85, en clair comme en sombre. Comme le code de Folio en a la couleur, il dépasse largement ces seuils : 14,5:1 en clair, et 11:1 au moins en sombre, callouts compris. La commande `pnpm palettes` contrôle les seuils sur le fond du tiddler après chaque modification des palettes.
 
 ## Distinguer les titres du texte
 

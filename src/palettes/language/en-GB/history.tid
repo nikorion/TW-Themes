@@ -22,3 +22,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Folio: code within the text turns raspberry, on the ground of the tiddler with a thin grey edge, instead of the colour of the text on grey. In the dark palette it reaches Lc 65 instead of 75, like the links, to stay colourful.
 * (2026-12-24) -- Folio and Kern: the frame around the content of tabs and the edges of the tabs are a neutral grey again, without the accent colour.
 * (2026-12-24) -- Folio and Kern: in the lists of plugins, the status (stable, experimental…) is a solid, livelier badge instead of an outline, with a light text in the light palettes and a black one in the dark palettes.
+* (2026-12-24) -- Folio: code within the text takes the colour of the text again, with its thin edge. In the dark palette its ground is translucent and takes the colour of what is behind, a callout for instance. Folio and Kern: fainter lines around the tabs.

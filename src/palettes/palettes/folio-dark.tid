@@ -21,7 +21,6 @@ nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l24: #20201F
 nk-flexoki-base-l90: #DEDDD2
 nk-flexoki-base-l77: #B7B5B0
-nk-flexoki-base-l46: #595854
 nk-flexoki-base-l42: #4F4D4A
 nk-flexoki-red-150: #FDB2A2
 nk-flexoki-red-200: #F89A8A
@@ -70,7 +69,6 @@ nk-flexoki-purple-l81x: #C0B5FF
 nk-flexoki-purple-l85c: #CDC5FF
 nk-flexoki-magenta-300: #E47DA8
 nk-flexoki-magenta-900: #39172B
-nk-flexoki-magenta-l81: #FFA1BE
 nk-flexoki-magenta-l70: #E471AB
 nk-flexoki-magenta-l86c: #FFB7D8
 
@@ -80,7 +78,6 @@ nk-inset: <<colour nk-flexoki-base-black>>
 nk-code-mark: <<colour nk-flexoki-base-l24>>
 nk-code-ground: <<colour nk-flexoki-base-black>>
 nk-code-bg: <<colour nk-flexoki-base-950>>
-nk-code-tx: <<colour nk-flexoki-magenta-l81>>
 nk-editor-code-bg: <<colour nk-flexoki-base-850>>
 nk-surface: <<colour nk-flexoki-base-900>>
 nk-surface-2: <<colour nk-flexoki-base-850>>
@@ -156,7 +153,7 @@ nk-success: <<colour nk-flexoki-green-300>>
 nk-warning-tx: <<colour nk-flexoki-yellow-400>>
 nk-success-tx: <<colour nk-flexoki-green-300>>
 nk-download-bg: <<colour nk-flexoki-green-200>>
-nk-tab-line: <<colour nk-flexoki-base-l46>>
+nk-tab-line: <<colour nk-flexoki-base-l42>>
 nk-tab-edge: <<colour nk-flexoki-base-l42>>
 nk-button-bg: <<colour nk-flexoki-button-l33>>
 nk-info-badge: <<colour nk-flexoki-blue-l75>>
@@ -200,7 +197,9 @@ nk-thead-purple: #2E1B52
 nk-thead-purple-line: #0F0127
 nk-thead-magenta: #500A35
 nk-thead-magenta-line: #210013
-nk-inline-code-edge: #343331
+nk-inline-code-edge: #E6E4D91F
+nk-inline-code-bg: #E6E4D908
+nk-callout-band: 70%
 nk-code-head: #282726
 nk-code-head-tx: #FFFCF0
 nk-code-blue: #163B66
@@ -341,7 +340,7 @@ button-foreground: <<colour nk-tx>>
 button-border: <<colour nk-link>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-code-bg>>
-code-foreground: <<colour nk-code-tx>>
+code-foreground: <<colour nk-tx>>
 diff-delete-background: <<colour nk-delete-bg>>
 diff-delete-foreground: <<colour foreground>>
 diff-equal-background: 

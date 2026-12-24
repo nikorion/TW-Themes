@@ -1,6 +1,6 @@
 created: 20261223120000000
 creator: nikorion
-modified: 20261223120000000
+modified: 20261224210000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/tiddlers-grain
@@ -24,6 +24,7 @@ type: text/vnd.tiddlywiki
 		--nk-tiddler-grain: url("<$macrocall $name="datauri" title={{{ [<_ink>match[white]then[dark]else[light]addprefix[$:/themes/nikorion/folio/images/grain-]addsuffix[.png]] }}}/>");
 		--nk-gouache: url("<$macrocall $name="datauri" title={{{ [<_ink>match[white]then[dark]else[light]addprefix[$:/themes/nikorion/folio/images/gouache-]addsuffix[.png]] }}}/>");
 		--nk-surface-grain: <%if [<_ink>match[white]] %>var(--nk-tiddler-grain)<%else%>url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/grain-light-soft.png"/>")<%endif%>;
+		--nk-tag-gouache: <%if [<_ink>match[white]] %>url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/gouache-light.png"/>")<%else%>var(--nk-gouache)<%endif%>;
 		<%if [{$:/palette}indexes[]match[nk-code-head]] %><%if [<_ink>match[white]] %>--nk-code-grain: var(--nk-tiddler-grain), var(--nk-gouache);<%else%>--nk-code-grain: url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/grain-dark.png"/>"), url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/gouache-dark.png"/>");<%endif%><%endif%>
 	}
 }
@@ -57,6 +58,11 @@ html .nk-code {
 html .nk-callout-head,
 .tc-tiddler-frame table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) :is(thead td, th) {
 	background-image: var(--nk-surface-grain, none), var(--nk-gouache, none);
+}
+/* On the tags too, the gouache of a light paper in both modes, for their tones are light in both (choice of the
+   user, 2026-12-24, the one that shows most) */
+html .tc-tag-label {
+	background-image: var(--nk-surface-grain, none), var(--nk-tag-gouache, none);
 }
 /* The headings of the code blocks are deep in both modes: the tiles of a dark paper. They are as light as their text
    allows, so the gouache only darkens them */

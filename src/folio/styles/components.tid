@@ -1,0 +1,37 @@
+created: 20261224210000000
+creator: nikorion
+modified: 20261224210000000
+modifier: nikorion
+list-after: 
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/folio/styles/components
+type: text/vnd.tiddlywiki
+
+\rules only html
+
+/* What is laid in the text, the look of Folio (not in the common base of the themes; requests of the user,
+   2026-12-24): sheets with nearly square corners, as cut paper, for the tables and the components of
+   TW-Components. */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table {
+	--nk-radius-l: 2px;
+	--nk-radius-m: 2px;
+}
+html:root body.tc-body :is(.nk-callout, .nk-card, .nk-badge, .nk-code) {
+	border-radius: 2px;
+}
+html:root body.tc-body .nk-callout-head {
+	border-start-end-radius: 2px;
+}
+/* Callouts without the bright line at their start: its colour goes to the band that holds the icon, when
+   there is no title. nk-callout-band: the share of that colour, the rest being that of a heading; whole
+   in light mode, softened in dark mode, the icon at 3:1 at least in both */
+html:root body.tc-body .nk-callout {
+	border-inline-start: 0;
+}
+html:root body.tc-body .nk-callout-untitled > .nk-callout-head {
+	border-radius: 2px 0 0 2px;
+	background-color: color-mix(in oklab, var(--nk-components-line) var(--tpc-nk-callout-band, 100%), var(--nk-components-head, var(--nk-components-line)));
+}
+html:root body.tc-body .nk-callout-untitled .nk-callout-icon {
+	color: var(--tpc-tiddler-background);
+}

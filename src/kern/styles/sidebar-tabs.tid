@@ -1,0 +1,106 @@
+created: 20261224210000000
+creator: nikorion
+modified: 20261224210000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/kern/styles/sidebar-tabs
+type: text/vnd.tiddlywiki
+
+\rules only html transcludeinline conditional
+
+/* The main tabs of the sidebar (requests of the user, 2026-12-24): a fixed heading, no longer the tabs of a
+   sheet, for their content scrolls under them. As many tabs as possible on each row, spread over its whole
+   width, each one set apart from the next, the one shown brighter than all. Three styles, chosen in the
+   settings of the theme ($:/config/nikorion/kern/sidebar-tabs; boards: C:\transit\TW-Themes\lot-2026-12-24):
+   - tiles: each tab on a ground of its own;
+   - cells: a grid of thin lines;
+   - pill: the tab shown in a pill, a short thin line between the names.
+   Their sub-tabs keep the look of the other tabs, without a frame: there is no room. */
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) {
+	--nk-tab-on: var(--tpc-nk-sidebar-tab-on, color-mix(in srgb, var(--tpc-foreground) 17%, var(--tpc-sidebar-tab-background)));
+	justify-content: flex-start;
+	gap: 3px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 3px;
+	overflow: hidden;
+	overflow: clip;
+	border: 1px solid var(--tpc-sidebar-tab-divider);
+	border-radius: var(--nk-radius-tab) var(--nk-radius-tab) 0 0;
+	background-color: var(--tpc-sidebar-tab-background);
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical)::before,
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button::after,
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::before {
+	content: none;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	max-inline-size: 12em; /* a tab alone on the last row is not as wide as the sidebar */
+	padding-inline: 0.35em;
+	border: 0;
+	border-radius: var(--nk-radius-m);
+	text-align: center;
+	transition: background-color 0.15s ease-out;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected):hover {
+	background-color: color-mix(in srgb, var(--tpc-foreground) 10%, var(--tpc-sidebar-tab-background));
+	transition-duration: 0.2s;
+}
+/* Brighter than the others in both modes: the paper of the tiddlers in the light palettes of nikorion
+   (nk-sidebar-tab-on), a lighter ground elsewhere */
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	margin: 0;
+	background-color: var(--nk-tab-on);
+	color: var(--tpc-foreground);
+	font-weight: 700;
+}
+<%if [{$:/config/nikorion/kern/sidebar-tabs}match[cells]] %>
+/* The lines are drawn around the cells, not by the ground between them: it stays plain after the last tab */
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) {
+	gap: 1px;
+	padding: 0;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
+	border-radius: 0;
+	box-shadow: 0 0 0 1px var(--tpc-sidebar-tab-divider);
+}
+<%elseif [{$:/config/nikorion/kern/sidebar-tabs}match[pill]] %>
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) {
+	column-gap: 7px;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
+	position: relative;
+	border-radius: 999px;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button::after {
+	content: "";
+	inset: 9px auto 9px -4px;
+	inline-size: 1px;
+	block-size: auto;
+	z-index: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	clip-path: none;
+	background: var(--tpc-sidebar-tab-divider);
+}
+<%else%>
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected, :hover) {
+	background-color: color-mix(in srgb, var(--tpc-foreground) 6%, var(--tpc-sidebar-tab-background));
+}
+<%endif%>
+@media (forced-colors: active) {
+	html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}
+html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-content:not(.tc-vertical) {
+	margin-block-start: 0;
+	padding: 0.5em 8px 8px;
+	border: 1px solid var(--tpc-sidebar-tab-divider);
+	border-block-start: 0;
+	border-radius: 0 0 var(--nk-radius-tab) var(--nk-radius-tab);
+}

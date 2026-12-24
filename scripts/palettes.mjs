@@ -120,8 +120,7 @@ const FAMILIES = {
 		pick: "$:/plugins/nikorion/palettes/pick/folio",
 		name: "Folio (Auto)",
 		description: "Light or dark, following your system.",
-		// Inline code in dark mode: Lc 65, as the links, for a deeper pink (choice of the user, 2026-12-23)
-		apca: { ...APCA, "code-foreground|code-background": [75, 65] },
+		apca: APCA,
 		// Secondary backgrounds (page, tabs, notices): muted text 4.5:1 there instead of 7:1, to keep
 		// the hierarchy of the text (choice of the user, 2026-12-08); its Lc is 45 above.
 		ratios: {

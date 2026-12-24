@@ -183,35 +183,29 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 // light as its text allows, light on the deeper headings of the dark mode. nk-code-line: the edge of a block with a grey
 // heading; in dark mode that heading is too close to the paper to draw an edge, so the base 800
 const codeTones = (mode) => [
-	// Edge of the inline code, whose ground is that of the tiddler (request of the user, 2026-12-23, boards
-	// folio-code-magenta-bordure-clair.png, variant A, and folio-code-fonds-doux-sombre.png, variant 9)
-	`nk-inline-code-edge: ${FLEXOKI.base[mode === "dark" ? "850" : "100"]}`,
+	// Edge of the inline code. In dark mode, edge and ground are washes of the text colour, which take the colour of what
+	// they lie on (request of the user, 2026-12-24: a nearly black ground was ugly in a coloured callout); on the
+	// tiddler, the edge comes out as the base 850
+	...(mode === "dark" ? ["nk-inline-code-edge: #E6E4D91F", "nk-inline-code-bg: #E6E4D908"] : [`nk-inline-code-edge: ${FLEXOKI.base["100"]}`]),
+	// The band of a callout without a title: the share of its bright colour (choice of the user, 2026-12-24, variants 1 in
+	// light mode, where the softened one left an icon at 2.6:1, and 2 in dark mode)
+	`nk-callout-band: ${mode === "dark" ? "70%" : "100%"}`,
+	// The main tab of the sidebar that is shown: the paper in light mode, brighter than the others; the theme mixes one in dark mode
+	...(mode === "dark" ? [] : ["nk-sidebar-tab-on: <<colour nk-bg>>"]),
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
 	...(mode === "dark"
 		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 10%", "nk-code-mark-tone: #FFFFFF", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
 		: ["nk-code-edge: 100%", `nk-code-line: ${codeTints(mode, FLEXOKI, FLEXOKI.base.paper)[0].split(": ")[1]}`, "nk-code-mark-ink: 25%", "nk-code-mark-tone: #000000", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
 ];
-// Inline code (choice of the user, 2026-12-23, boards C:\transit\TW-Themes\code-magenta, variants 6 and 9): a raspberry, the
-// magenta of Flexoki turned by 10 degrees towards the red, with the chroma of its accent (600 in light mode, 400 in dark
-// mode, as far as the gamut holds it) and the lightness closest to it that keeps 7:1 and Lc 75 on code-bg; Lc 65 in dark
-// mode, the level of the links there (choice of the user): at Lc 75 a pink can only be pale (#FFBBCE)
-const codeText = (mode) => (hex) => {
-	const dark = mode === "dark", b = parse(hex("code-bg")), [L0, C] = toOklch(FLEXOKI.magenta[dark ? "400" : "600"]);
-	for (let L = L0; L > 0 && L < 1; L += dark ? 0.001 : -0.001) {
-		const c = inGamut(L, C, 0), t = parse(c);
-		if (ratio(t, b) >= 7 && Math.abs(apca(t, b)) >= (dark ? 65 : 75)) return ["magenta", c];
-	}
-	throw new Error(`${mode}: no colour of inline code`);
-};
 const TONED = {
-	"code-tx": { light: codeText("light"), dark: codeText("dark") },
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
 	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
 	// C:\transit\unification-tw\bordures-*.png, F), then with a discreet reminder of the accent, the colour of the
 	// bar of the active tab, removed the next day (request of the user, 2026-12-24: a neutral grey, no hue): the ink
-	// alone, at the contrast the tinted lines had, 2.4:1 (C:\transit\TW-Themes\onglets-fermeture, variant 1).
+	// alone (C:\transit\TW-Themes\onglets-fermeture, variant 1), then a little fainter, by a fifth, more subtle (request
+	// of the user, the same day).
 	// tab-edge: the edges of the tabs, at the contrast they had too; not drawn in light mode.
-	"tab-line": { light: tint("base", "tx", 0.41, "bg"), dark: tint("base", "tx", 0.302, "bg") },
+	"tab-line": { light: tint("base", "tx", 0.34, "bg"), dark: tint("base", "tx", 0.25, "bg") },
 	"tab-edge": { light: tint("base", "tx", 0.31, "bg"), dark: tint("base", "tx", 0.25, "bg") },
 	// Strips of 2 callouts (request of the user, 2026-12-23). Example, light mode: the magenta 600 was too strong.
 	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
@@ -294,13 +288,10 @@ const ROLES = [
 	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the
 	// user, 2026-12-23: too pale before); see codeTones
 	["code-ground", "base", "50", "black"],
-	// Inline code: a raspberry (code-tx, TONED) on the ground of the tiddler, with a thin edge (nk-inline-code-edge;
-	// choices of the user, 2026-12-23). In light mode this ground allows the lightest raspberry at 7:1.
-	// From 2026-12-19: the text colour on the base 100 / 850, as an orange accent looked like a link. Refused on the
-	// boards: magenta or plum on that grey, too dark or too pale; a pink or burgundy ground;
-	// then the base 50 in light mode and the black in dark mode (holes in the tiddler), applied for an hour
+	// Inline code: the text colour on the ground of the tiddler, with a thin edge (nk-inline-code-edge; choice of the
+	// user, 2026-12-24, board C:\transit\TW-Themes\lot-2026-12-24, 6-code-dans-le-texte, variant B). A raspberry
+	// tried for a day drew the eye before the links; before it, the text colour on the base 100 / 850, no edge
 	["code-bg", "base", "paper", "950"],
-	["code-tx", "magenta", "600", "400"],
 	// Inline code in the CodeMirror editor, whose own ground is close to code-bg: the former grey, or it would not be seen
 	["editor-code-bg", "base", "100", "850"],
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
@@ -447,7 +438,7 @@ const KEYS = {
 	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
 	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
 	"button-background": "button-bg", "button-foreground": "tx", "button-border": "link",
-	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "code-tx",
+	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "tx",
 	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
 	"dirty-indicator": "danger", "download-background": "download-bg", "download-foreground": "on-accent",

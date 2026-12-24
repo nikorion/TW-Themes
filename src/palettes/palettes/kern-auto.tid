@@ -150,6 +150,7 @@ wikilist-button-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/
 wikilist-button-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="wikilist-button-foreground"/>
 nk-stability-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-tx"/>
 nk-scrollbar: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-scrollbar"/>
+nk-sidebar-tab-on: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-sidebar-tab-on"/>
 nk-stability-stable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-stable"/>
 nk-stability-experimental: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-experimental"/>
 nk-stability-deprecated: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-deprecated"/>

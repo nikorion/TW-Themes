@@ -21,9 +21,9 @@ const OWN_VALUES = [
 	/^language\/[^/]+\/(readme|history|license)\.tid$/,
 ];
 // The own look of Folio: page backdrop, edge of the tiddlers, shadow and grain of the tiddlers, site title,
-// font of the headings.
+// font of the headings, callouts and corners of the tables and components.
 const REFERENCE_OWN = [
-	/^styles\/(backdrop|tiddlers-edge|tiddlers-paper|tiddlers-grain|site-title|fonts)\.tid$/,
+	/^styles\/(backdrop|tiddlers-edge|tiddlers-paper|tiddlers-grain|site-title|fonts|components)\.tid$/,
 	/^settings\/(site-title|tiddlers)\.tid$/,
 	/^language\/[^/]+\/(site-title|tiddlers)\.multids$/,
 	/^default-config\.multids$/,

@@ -1,7 +1,7 @@
 /* The scrollbars of the story river and of the tabs of the sidebar (modules/scrollbar.js), in place of
    those of the browser: the same in all of them. That of the river stands 3px before the line
    (--nk-scroll-layout-bar-end, its right edge, set in styles.tid), that of the tabs
-   beside their frame, in the middle of the margin of the sidebar (16px, base.css), so that it reads as
+   beside their frame, in the middle of the margin of the sidebar (10px, base.css), so that it reads as
    the scrollbar of the whole panel (request of the user, 2026-12-24). The zone to grab is 10px wider than
    the bar drawn in it, and goes to the edge of the window for the tabs. */
 html :is(.tc-story-river, .tc-tab-content.tc-sidebar-tabs-main) {
@@ -26,7 +26,7 @@ html :is(.tc-story-river, .tc-tab-content.tc-sidebar-tabs-main)::-webkit-scrollb
 	left: calc(var(--nk-scroll-layout-bar-end) - var(--nk-scrollbar-width) - 10px);
 }
 .nk-scroll-layout-bar.nk-scroll-layout-bar-tabs {
-	--nk-scroll-layout-bar-margin: max(0px, (16px - var(--nk-scrollbar-width)) / 2);
+	--nk-scroll-layout-bar-margin: max(0px, (10px - var(--nk-scrollbar-width)) / 2);
 	box-sizing: border-box;
 	width: calc(var(--nk-scrollbar-width) + 10px + var(--nk-scroll-layout-bar-margin));
 	padding-inline-end: var(--nk-scroll-layout-bar-margin);

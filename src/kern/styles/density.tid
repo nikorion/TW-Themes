@@ -1,6 +1,6 @@
 created: 20261222180000000
 creator: nikorion
-modified: 20261224150000000
+modified: 20261224210000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/density
@@ -126,7 +126,7 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	:root:root {
 		<%if [{$:/themes/tiddlywiki/vanilla/metrics/bodylineheight}match[27px]] %>--tp-body-line-height: 25px;<%endif%>
 		<%if [{$:/themes/tiddlywiki/vanilla/metrics/lineheight}match[24px]] %>--tp-line-height: 22px;<%endif%>
-		--nk-site-title-scale: 0.7; /* read by the sheet of the site title of each theme */
+		--nk-site-title-scale: 0.82; /* read by the sheet of the site title of each theme */
 	}
 	html:root body.tc-body {
 		line-height: var(--tp-line-height);
@@ -168,7 +168,7 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		margin-bottom: 14px;
 	}
 	html:root body.tc-body .tc-titlebar .tc-title {
-		font-size: 0.86em;
+		line-height: 1.15; /* a larger title (request of the user, 2026-12-24), in the same height */
 	}
 	html:root body.tc-body .tc-tiddler-view-frame .tc-tags-wrapper {
 		margin-block: 2px 4px;
@@ -187,25 +187,23 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		margin-top: 0.5em;
 	}
 
-	/* Icon buttons: page, tiddlers, search, toolbar of the editor */
+	/* Icon buttons: page, tiddlers, search, toolbar of the editor. Those of the page and of the tiddlers are
+	   44px wide, side by side, with a larger icon (request of the user, 2026-12-24) */
 	html:root body.tc-body :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible,
 	html:root body.tc-body button.tc-btn-invisible.tc-hide-sidebar-btn,
 	html:root body.tc-body .tc-search :is(button.tc-btn-invisible, a) {
 		min-width: 32px;
 		min-height: 32px;
 	}
-	html:root body.tc-body .tc-tiddler-controls > button.tc-btn-invisible,
-	html:root body.tc-body .tc-tiddler-controls > :not(.tc-drop-down) > button.tc-btn-invisible {
-		min-width: 34px;
-		margin-inline-start: 6px;
+	html:root body.tc-body :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible:not(.tc-drop-down *),
+	html:root body.tc-body button.tc-btn-invisible.tc-hide-sidebar-btn {
+		min-width: 44px;
+		min-height: 36px;
+		margin-inline: 0;
 	}
-	html:root body.tc-body .tc-tiddler-controls button.tc-btn-invisible:not(.tc-drop-down *) svg {
-		width: 22px;
-		height: 22px;
-	}
-	html:root body.tc-body .tc-page-controls button.tc-btn-invisible:not(.tc-drop-down *) {
-		min-width: 34px;
-		margin-inline-end: 6px;
+	html:root body.tc-body :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible:not(.tc-drop-down *) svg {
+		width: 24px;
+		height: 24px;
 	}
 	html:root body.tc-body .tc-editor-toolbar button {
 		min-width: 32px;
@@ -283,8 +281,14 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
    (overrides/vanilla-settings) makes up for the room taken. */
 @media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
 	html:root body.tc-body .tc-sidebar-scrollable {
-		padding-inline-end: 16px;
+		padding-inline: 16px 10px; /* denser than the tiddlers (request of the user, 2026-12-24) */
 		scrollbar-gutter: stable;
+	}
+	/* The search field: nearly the whole width of the narrowest sidebar, half of the widest one (half of the
+	   window, less its margins), and less and less in between, centred (request of the user, 2026-12-24) */
+	html:root body.tc-body .tc-sidebar-search .tc-search {
+		inline-size: min(100% - 8px, max(276px, 50% + 0.37 * (50vw - 20px - 100%)));
+		margin-inline: auto;
 	}
 }
 /* Room around the tiddlers, where the sidebar stands beside them (breakpoint of Vanilla); on a narrow
@@ -292,7 +296,7 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 @media not all and (any-pointer: coarse) {
 	@media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
 		html:root body.tc-body .tc-tiddler-frame {
-			padding: 18px 28px 22px;
+			padding: 34px 56px 44px; /* twice as much as before (request of the user, 2026-12-24) */
 		}
 		html:root body.tc-body .tc-story-river {
 			padding-top: 22px;

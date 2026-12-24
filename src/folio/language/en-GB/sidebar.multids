@@ -1,0 +1,8 @@
+title: $:/themes/nikorion/folio/language/en-GB/
+type: text/vnd.tiddlywiki
+
+Sidebar/Heading: Sidebar
+Sidebar/Intro: Style of the main tabs.
+Sidebar/Tiles: Tiles: each tab on a ground of its own
+Sidebar/Cells: Cells: a grid of thin lines
+Sidebar/Pill: Pill: the current tab in a pill, a thin line between the names

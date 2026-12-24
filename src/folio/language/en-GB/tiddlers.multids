@@ -3,4 +3,4 @@ type: text/vnd.tiddlywiki
 
 Tiddlers/Heading: Tiddlers
 Tiddlers/Shadow: Shadow of the tiddlers on the page, with a thin light on their edges in dark mode (on by default)
-Tiddlers/Grain: Grain of the paper: a very faint honeycomb relief on the tiddlers, like drawing paper, and a light texture of gouache on the headings of the callouts, the code blocks and the coloured tables (on by default)
+Tiddlers/Grain: Grain of the paper: a very faint honeycomb relief on the tiddlers, like drawing paper, and a light texture of gouache on the headings of the callouts, the code blocks and the coloured tables, and on the tags (on by default)

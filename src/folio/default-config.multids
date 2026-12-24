@@ -3,3 +3,4 @@ title: $:/config/nikorion/folio/
 site-title-font: serif
 tiddler-shadow: yes
 tiddler-grain: yes
+sidebar-tabs: cells

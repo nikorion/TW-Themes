@@ -5,7 +5,7 @@
    accent colour of the palette under the pointer and during a move. */
 .nk-scroll-layout-splitter.nk-scroll-layout-splitter {
 	display: block; /* hidden on a narrow window: narrow.css */
-	--nk-splitter-colour: color-mix(in srgb, var(--tpc-sidebar-foreground) 38%, transparent);
+	--nk-splitter-colour: color-mix(in srgb, var(--tpc-sidebar-foreground) 30%, transparent);
 	position: fixed;
 	top: 0;
 	bottom: 0;

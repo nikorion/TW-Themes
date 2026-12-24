@@ -77,7 +77,7 @@ sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: #dfe2ea
 sidebar-tab-border-selected: <<colour tab-border-selected>>
 sidebar-tab-border: <<colour tab-border>>
-sidebar-tab-divider: #a4a6ad
+sidebar-tab-divider: #b1b3ba
 sidebar-tab-foreground-selected:
 sidebar-tab-foreground: <<colour tab-foreground>>
 sidebar-tiddler-link-foreground-hover: <<colour primary>>
@@ -92,7 +92,7 @@ tab-background-selected: <<colour background>>
 tab-background: #e4e7ef
 tab-border-selected: #bec0c6
 tab-border: #bec0c6
-tab-divider: #a4a6ad
+tab-divider: #b1b3ba
 tab-foreground-selected: <<colour tab-foreground>>
 tab-foreground: #40465a
 table-border: #cfd4e0
@@ -150,6 +150,7 @@ wikilist-button-background: #cfd4e0
 wikilist-button-foreground: #161926
 nk-stability-tx: <<colour background>>
 nk-scrollbar: <<colour code-foreground>>
+nk-sidebar-tab-on: <<colour background>>
 nk-stability-stable: <<colour stability-stable>>
 nk-stability-experimental: <<colour stability-experimental>>
 nk-stability-deprecated: <<colour stability-deprecated>>

@@ -264,12 +264,12 @@ Le texte y garde Lc 85, et les liens au moins Lc 62 et 7:1. Le texte surligné s
 | lien interne | cyan 600 / 400 | `#007169` | `#65CFC4` |
 | lien externe | bleu 600 / 400 | `#205EA6` | `#82C4FF` |
 | lien visité | violet 600 / 400 | `#5E409D` | `#C0B5FF` |
-| fond du code en ligne | base 100 / 850 | papier, `#FFFCF0` | base 950, `#1C1B1A` |
-| texte du code en ligne | magenta 600 / 400 | framboise, `#9F2659` | rose, `#FFA1BE` |
+| fond du code en ligne | base 100 / 850 | papier, `#FFFCF0` | voile du texte à 3 % |
+| texte du code en ligne | magenta 600 / 400 | base 900, `#282726` | base 100, `#E6E4D9` |
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
 | titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E572AC` |
 
-Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, sur un fond neutre un peu plus foncé en clair et un peu plus clair en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
+Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, dans un fin contour, sur le fond du tiddler en clair et sur un voile translucide en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
 
 Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (`#CE5D97`) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45. Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.
 

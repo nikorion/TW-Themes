@@ -76,9 +76,9 @@ html, body.tc-body {
     .tc-sidebar-scrollable is the chain root; no min-height:0 needed here. */
 .tc-sidebar-scrollable {
     overflow: hidden !important;
-    /* the same room on both sides, from the line to the edge of the window; less than the 42px around
-       the tiddlers, the content is denser here. !important: a theme sets its own, on one side */
-    padding-inline: 16px !important;
+    /* the same room on both sides, from the line to the edge of the window; much less than the 42px around
+       the tiddlers, the content is denser here (10px, request of the user, 2026-12-24; 16px before). !important: a theme sets its own, on one side */
+    padding-inline: 10px !important;
     scrollbar-gutter: auto !important; /* a theme may keep the place of its scrollbar, which is in the tab content here */
     display: flex;
     flex-direction: column;
@@ -114,6 +114,10 @@ html, body.tc-body {
 /* Narrow window only (narrow.css) */
 html button.nk-scroll-layout-tabs-button {
     display: none;
+}
+/* nor the margins of the paragraph around it, which added to the room under the search field */
+.tc-sidebar-header p:has(.nk-scroll-layout-tabs-button) {
+    margin: 0;
 }
 .tc-sidebar-header:has(.nk-scroll-layout-tabs-button[aria-expanded="false"]) .tc-sidebar-lists.tc-sidebar-tabs {
     display: flex;
