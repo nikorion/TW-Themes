@@ -11,6 +11,22 @@ The repository has 2 themes, both experimental and independent of each other: Fo
 
 The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.
 
+## Installation
+
+**Live demo**: [nikorion.github.io/TW-Themes](https://nikorion.github.io/TW-Themes/), to try the themes and their palettes before installing them.
+
+**From the nikorion plugin library** (TiddlyWiki then offers each new version as an update):
+
+1. On [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), drag the **nikorion plugin library** button onto your wiki (once per wiki).
+2. Open *Control Panel → Plugins → Get more plugins → Open plugin library*, pick the nikorion tab and install **Folio** or **Kern**, in the themes. Check that **nikorion Palettes** and **nikorion Fonts** come with it. **Scroll Layout** is optional.
+3. Save and reload the wiki, then select the theme in *Control Panel → Appearance → Theme*. A theme cannot select itself, because TiddlyWiki reads `$:/theme` before it loads the theme plugins.
+
+**By hand**: download the theme, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) or [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), with [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) and [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), and drag them onto your wiki. [`TW-Scroll-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Scroll-Layout-Plugin.json) is optional.
+
+**On Node.js, from the sources**: link `src/<theme>`, `src/palettes` and `src/fonts` as `nikorion/<theme>`, `nikorion/palettes` and `nikorion/fonts` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list them in the `plugins` of the wiki’s `tiddlywiki.info`. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
+
+Without nikorion Palettes a theme still works, with the Vanilla palette; without nikorion Fonts, it takes similar installed fonts. Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs 5.4.
+
 ## Work on the themes
 
 ```bash
@@ -111,14 +127,6 @@ Its default palette is *Kern (Auto)*, of the nikorion Palettes plugin, with *Ker
 **Effects.** 6 visual effects, of Kern only, can be turned on one by one in its settings tab: chrome on the tiddler titles, iridescent titanium on headings and on the site title, a metal border around tiddlers, glossy paper and sparkles. Glossy paper and sparkles are on by default. The sparkles are silver, like a thin layer of ice, or multicoloured, at your choice. They are pure CSS and never apply in forced-colour mode. Their tones are `nk-*` keys of the nikorion palettes, those of Folio included, computed by `scripts/effects.mjs`; with another palette, an effect without its tones leaves the plain look, except the sparkles, which turn silver.
 
 Kern uses the same fonts as Folio, except Rochester.
-
-## Install a theme
-
-1. Link `src/<theme>` as `nikorion/<theme>`, and `src/palettes` as `nikorion/palettes`, in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list `"nikorion/<theme>"` and `"nikorion/palettes"` in the `plugins` of the wiki’s `tiddlywiki.info`. Without nikorion Palettes the theme still works, with the Vanilla palette.
-2. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
-3. Select the theme in *Control Panel → Appearance → Theme*, or create a `$:/theme` tiddler whose text is `$:/themes/nikorion/<theme>`. A theme cannot select itself, because TiddlyWiki reads `$:/theme` before it loads the theme plugins.
-
-Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs 5.4.
 
 ## Files
 
