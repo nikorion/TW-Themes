@@ -17,7 +17,7 @@ Le travail se range en trois couches. Un socle commun, le même dans chaque thè
 pnpm install
 pnpm dev      # wiki de dev avec rechargement à chaud ; l’adresse (port libre au hasard) s’affiche au démarrage
 pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, un pour chaque autre plugin, et la démo dans docs/
-pnpm folio  # régénère les palettes Folio
+pnpm folio    # régénère les palettes Folio
 pnpm palettes # régénère les tons des effets de Kern et les palettes Auto, contrôle les clés et les contrastes
 pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern
 pnpm grain    # régénère le grain du papier des tiddlers de Folio
@@ -148,4 +148,4 @@ Les deux thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou som
 
 ## Licence
 
-Licence MIT, voir `LICENSE`. La coloration du code de Kern (jetons en gras dans `highlight-obsidian`, couleurs dans les palettes de Kern) vient du thème Obsidian de highlight.js, porté par Alexander Marenin (licence BSD à 3 clauses). La police Domitian est de (URW)++ Design & Development et Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 (`src/fonts/files/Domitian-OFL.txt`). La police JetBrains Mono est de The JetBrains Mono Project Authors, sous la même licence (`src/fonts/files/JetBrainsMono-OFL.txt`). La police Rochester est de Gillian Fisher pour Font Diner, sous licence Apache 2.0 (`src/fonts/files/Rochester-LICENSE.txt`). Les couleurs des palettes Folio viennent de Flexoki, de Steph Ango, sous licence MIT.
+Licence MIT, voir `LICENSE`. La coloration du code de Kern (jetons en gras dans `highlight-obsidian`, couleurs dans les palettes de Kern) vient du thème Obsidian de highlight.js, porté par Alexander Marenin (licence BSD à 3 clauses). La police Domitian est de (URW)++ Design & Development et Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 (`src/fonts/files/Domitian-OFL.txt`). La police Noto Sans est de The Noto Project Authors, sous la même licence (`src/fonts/files/NotoSans-OFL.txt`). La police JetBrains Mono est de The JetBrains Mono Project Authors, sous la même licence (`src/fonts/files/JetBrainsMono-OFL.txt`). La police Rochester est de Gillian Fisher pour Font Diner, sous licence Apache 2.0 (`src/fonts/files/Rochester-LICENSE.txt`). Les couleurs des palettes Folio viennent de Flexoki, de Steph Ango, sous licence MIT.

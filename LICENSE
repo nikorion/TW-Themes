@@ -22,8 +22,29 @@ SOFTWARE.
 
 ---
 
-The highlight stylesheet is the Obsidian theme of highlight.js
-(https://highlightjs.org/), ported by Alexander Marenin, BSD 3-Clause License.
-The files of src/folio/overrides/ are modified copies of tiddlers of Kookma
-plugins (https://github.com/kookma, MIT License) and of the TiddlyWiki core
-(Copyright (c) Jeremy Ruston, BSD 3-Clause License).
+Third-party components
+
+Themes and plugins (src/):
+- src/folio/overrides/ and src/kern/overrides/: modified copies of tiddlers of
+  the TiddlyWiki core and settings of its Vanilla theme (BSD 3-Clause License,
+  Copyright (c) Jeremy Ruston).
+- Colours of the Folio palettes: Flexoki (https://stephango.com/flexoki, MIT
+  License, Copyright (c) 2023 Steph Ango).
+- Colours of the code of the Kern palettes and bold tokens of
+  src/kern/styles/highlight-obsidian.tid: the Obsidian style of highlight.js
+  (https://highlightjs.org/), ported by Alexander Marenin (BSD 3-Clause
+  License).
+- Logos of Wikipedia and TiddlyWiki placed after links: Tweaks plugin
+  (https://github.com/kookma/TW-Tweaks, MIT License, Copyright (c) 2024 Mohammad
+  Rahmani). The logos belong to their sites.
+- Fonts (src/fonts/files/, each with the text of its licence): Domitian, Noto
+  Sans and JetBrains Mono (SIL Open Font License 1.1), Rochester (Apache License
+  2.0).
+
+Plugins used by the development wiki only (wiki/tiddlers/system/plugins/), under
+their own licences:
+- Commander (https://github.com/kookma/TW-Commander, MIT License).
+- TW-CodeMirror6, fork of the plugin of oeyoews (MIT License).
+- Link to Tabs, by wikilabs (Creative Commons
+  Attribution-NonCommercial-ShareAlike).
+- Lucide icons, TiddlyWiki plugin (ISC License).
