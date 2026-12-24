@@ -454,6 +454,22 @@ html .cm-editor.cm-tw-prose .cm-tw-code {
 	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
 	color: var(--nk-tok);
 }
+/* Inline code of the text as in the view, styles/typography (request of the user, 2026-12-24); its
+   marks stay visible inside. In a code block, it keeps the look of the code mode. */
+html .cm-editor.cm-tw-prose .cm-tw-inline-code {
+	--nk-tok: var(--tpc-code-foreground);
+	color: var(--nk-tok);
+	background-color: var(--tpc-code-background);
+	border: 1px solid var(--tpc-nk-inline-code-edge, transparent);
+	border-radius: var(--nk-radius-s, 2px);
+	padding: calc(0.1em - 1px) calc(0.3em - 1px);
+}
+html .cm-editor.cm-tw-prose .cm-tw-inline-code .tok-monospace {
+	background-color: transparent;
+}
+html .cm-editor.cm-tw-prose .cm-tw-inline-code .tok-monospace:not(.tok-mark) {
+	color: inherit;
+}
 html .cm-editor.cm-tw-prose .tok-heading:not(.tok-mark, .cm-tw-code *) {
 	--nk-tok: var(--tpc-foreground);
 	color: var(--nk-tok);

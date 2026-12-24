@@ -119,4 +119,43 @@ type: text/vnd.tiddlywiki
 .hljs .hljs-params {
 	color: var(--tpc-nk-hl-foreground, var(--tpc-foreground));
 }
+
+/* WikiText (Highlight Languages plugin), in the forms of the editor in code mode, styles/codemirror
+   (request of the user, 2026-12-24): bold for headings and bold text only, comments slanted,
+   superscript and subscript smaller and shifted, inline code on the ground it has in the editor;
+   a palette whose code has a ground of its own (nk-hl-background) keeps the colour of strings */
+.hljs.language-tiddlywiki [class*="hljs-"] {
+	font-weight: inherit;
+}
+.hljs.language-tiddlywiki .hljs-section {
+	font-weight: var(--tpc-nk-editor-bold, 600);
+}
+.hljs.language-tiddlywiki .hljs-strong {
+	font-weight: var(--tpc-nk-editor-bold, 700);
+}
+.hljs.language-tiddlywiki .hljs-comment {
+	font-style: italic;
+}
+.hljs.language-tiddlywiki .hljs-underline {
+	text-decoration: underline;
+}
+.hljs.language-tiddlywiki .hljs-strikethrough {
+	text-decoration: line-through;
+}
+.hljs.language-tiddlywiki :is(.hljs-superscript, .hljs-subscript) {
+	position: relative;
+	font-size: 0.85em;
+}
+.hljs.language-tiddlywiki .hljs-superscript {
+	top: -0.35em;
+}
+.hljs.language-tiddlywiki .hljs-subscript {
+	top: 0.25em;
+}
+<%if [{$:/palette}indexes[]match[nk-editor-code-bg]] %>
+.hljs.language-tiddlywiki .hljs-code {
+	color: inherit;
+	background-color: var(--tpc-nk-editor-code-bg);
+}
+<%endif%>
 <%endif%>
