@@ -13,7 +13,7 @@ Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de Ti
 ! Kern
 
 * //Kern (Light)// et //Kern (Dark)// : couleurs douces, ni blanc ni noir purs, contraste du texte de 7:1 ou plus (liens du mode clair, plus vifs : 4,5:1 ou plus) ; le code sur un bloc sombre, aux couleurs du style Obsidian de highlight.js.
-* //Kern (Auto)// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramètres → Palettes de nikorion// (Kern (Light) et Kern (Dark) par défaut). C’est la palette par défaut du thème Kern.
+* //Kern (Auto)// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramétrage → Palettes de nikorion// (Kern (Light) et Kern (Dark) par défaut). C’est la palette par défaut du thème Kern.
 
 ! Ce que veulent dire AAA et Lc
 
