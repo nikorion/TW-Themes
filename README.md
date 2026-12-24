@@ -86,6 +86,8 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 `pnpm build` writes a read-only demo into `docs/`: the dev wiki without the editing tools, opening on the Dashboard and the Demo page with Folio. The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
 
+**Theme of the other demos.** The build also writes `docs/demo-theme.js`: Folio, nikorion Palettes, nikorion Fonts and Scroll Layout in one script. The demo of a nikorion plugin loads it from this site before TiddlyWiki starts, so publishing TW-Themes updates the look of these demos without building them again. If the script does not load, the demo opens with Vanilla. `pnpm check`, run at the end of the build, opens a wiki with this script in Chrome, light and dark, and stops the publication if Folio does not appear or if an error does.
+
 ## Rules shared by the themes
 
 - **Any palette works.** The stylesheets read only the keys of the Vanilla palette of the core, as CSS variables (`var(--tpc-<key>)`), and hard-code no colour. An extra key (`nk-…`) names a role, with the same name in every theme and palette of the repository (`nk-hl-keyword`, `nk-tiddler-shade`), and always falls back to a Vanilla key, so a theme still renders with a palette it does not know. The palettes are in the nikorion Palettes plugin, not in a theme: each one is there whatever the active theme, and the dev wiki offers all of them with every theme.

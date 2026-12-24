@@ -8,7 +8,8 @@
   "scripts": {
     "lint": "eslint \"src/*/modules/*.js\"",
     "dev": "node ../tw-dev/dev.cjs",
-    "build": "tiddlywiki wiki --build plugin-json demo",
+    "build": "tiddlywiki wiki --build plugin-json demo && pnpm check",
+    "check": "tiddlywiki wiki --build check && node scripts/check-demo-theme.mjs",
     "palettes": "node scripts/kern-effects.mjs && node scripts/palettes.mjs",
     "folio": "node scripts/folio-palettes.mjs",
     "backdrop": "node scripts/backdrop.mjs",

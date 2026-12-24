@@ -29,3 +29,6 @@ wiki/tiddlers/system/$__palette.tid
 # Layout chosen in the dev wiki and place of the line of scroll-layout (its default is in the plugin)
 wiki/tiddlers/system/$__layout.tid
 wiki/tiddlers/system/$__config_nikorion_scroll-layout_splitter-shift.tid
+
+# Page of `pnpm check`
+.check/
