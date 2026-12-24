@@ -132,6 +132,19 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 .tc-tiddler-body, .tc-tiddler-preview-preview {
 	--nk-measure: 36.9em;
 }
+/* Muted text a little smaller than the text around it, 15px in the body (choice of the user,
+   2026-12-24: at 16px its colour alone hardly set it apart; 14px judged too small). Its colours stay,
+   at 4.5:1 and Lc 60 at least; no thinner weight, which would ask for more contrast. */
+.tc-muted {
+	font-size: 0.9375em;
+}
+.tc-muted .tc-muted {
+	font-size: inherit;
+}
+/* the same number of characters per line for a whole paragraph of it */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) > .tc-muted {
+	--nk-measure: 36.9em;
+}
 /* No measure in the cells of a table: their text wraps only once the table is as wide as the tiddler
    (styles/tables). A callout, a list or a code block there kept its table narrower (request of the
    user, 2026-12-23). A length, for the property is one: the width of the window, more than any cell. */

@@ -149,6 +149,7 @@ wikilist-droplink-dragover: <$transclude $tiddler="$:/plugins/nikorion/palettes/
 wikilist-button-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="wikilist-button-background"/>
 wikilist-button-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="wikilist-button-foreground"/>
 nk-stability-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-tx"/>
+nk-scrollbar: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-scrollbar"/>
 nk-stability-stable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-stable"/>
 nk-stability-experimental: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-experimental"/>
 nk-stability-deprecated: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-deprecated"/>

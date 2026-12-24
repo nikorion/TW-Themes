@@ -7,7 +7,7 @@
 
 TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans `src/<thème>/`. Un seul wiki de dev les montre tous : vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Demo et modifiez le thème depuis le navigateur.
 
-Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre : Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (`src/palettes/`), pour que chaque palette soit présente quel que soit le thème actif.
+Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre : Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (`src/palettes/`), pour que chaque palette soit présente quel que soit le thème actif. Scroll Layout (`src/scroll-layout/`), une mise en page où les tiddlers et la barre latérale défilent séparément, est conçu ici aussi, car il doit aller avec chaque thème.
 
 Le travail se range en trois couches. Un socle commun, le même dans chaque thème, rend l’interface accessible, lisible, ergonomique et élégante. Chaque thème y ajoute son propre caractère (apparence, esthétique, agencement) et fonctionne avec n’importe quelle palette. Les palettes de nikorion suivent les mêmes buts et vont bien dans chaque thème ; elles donnent toutes les clés de la palette Vanilla, pour servir aussi à d’autres thèmes.
 
@@ -16,12 +16,13 @@ Le travail se range en trois couches. Un socle commun, le même dans chaque thè
 ```bash
 pnpm install
 pnpm dev      # wiki de dev avec rechargement à chaud ; l’adresse (port libre au hasard) s’affiche au démarrage
-pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, TW-Palettes-Plugin.json, et la démo dans docs/
+pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, un pour chaque autre plugin, et la démo dans docs/
 pnpm folio  # régénère les palettes Folio
 pnpm palettes # régénère les tons des effets de Kern et les palettes Auto, contrôle les clés et les contrastes
 pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern
 pnpm grain    # régénère le grain du papier des tiddlers de Folio
 pnpm socle    # contrôle que chaque thème porte le même socle commun
+pnpm lint     # contrôle les modules JavaScript de Scroll Layout
 ```
 
 Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le serveur de dev. `pnpm folio` et `pnpm palettes` importent aussi leurs mesures de contraste d’un projet voisin, situé quatre dossiers plus haut : `documents/documentation-numerique`. Sans lui, ces 2 commandes s’arrêtent sur une erreur ; les thèmes se construisent quand même, car les palettes qu’elles écrivent sont commitées.
@@ -45,10 +46,11 @@ Pendant que `pnpm dev` tourne, tout ce que vous créez ou modifiez dans le navig
 
 - un tiddler qu’un thème livre déjà met à jour son fichier source ;
 - un nouveau tiddler va au thème auquel son titre appartient (`$:/themes/nikorion/<thème>/…`), sinon au thème actif (Folio quand Vanilla est actif) ;
+- un tiddler de Scroll Layout met aussi à jour sa source, feuilles de style et modules compris (un module modifié redémarre le wiki) ;
 - dans ce thème, le genre du tiddler choisit le dossier : `overrides/` pour un titre que le cœur, Vanilla ou un autre plugin livre déjà, puis `images/`, `styles/`, `palettes/`, `procedures/`, `ui/`, `config/`, et `content/` pour tout le reste ;
 - un tiddler supprimé dans le navigateur supprime son fichier source ou sa ligne de `.multids`, après une confirmation qui le nomme et dit ce que git peut restaurer.
 
-Les fichiers présents dans `wiki/tiddlers/` au démarrage du serveur restent dans le wiki, de même que `$:/theme` et `$:/palette`, que git ignore : chaque ordinateur garde son propre choix. Les règles sont dans le champ `twDev.writeBack` de `package.json` et appliquées par `tw-dev` ; le tiddler *Edits here become the theme* les donne en entier.
+Les fichiers présents dans `wiki/tiddlers/` au démarrage du serveur restent dans le wiki, de même que `$:/theme`, `$:/palette`, `$:/layout` et la place de la ligne de Scroll Layout, que git ignore : chaque ordinateur garde son propre choix. Les règles sont dans le champ `twDev.writeBack` de `package.json` et appliquées par `tw-dev` ; le tiddler *Edits here become the theme* les donne en entier.
 
 ## Ajouter un thème
 
@@ -125,6 +127,7 @@ Les deux thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou som
 | `src/<thème>/` | Sources d’un plugin de thème |
 | `src/<thème>/styles/` | Feuilles de style |
 | `src/<thème>/palettes/` | Palette par défaut du thème |
+| `src/scroll-layout/` | Plugin Scroll Layout : mise en page à zones de défilement séparées, avec une ligne pour partager la largeur |
 | `src/palettes/` | Plugin nikorion Palettes : les palettes, leur bascule Auto et son réglage |
 | `src/<thème>/overrides/` | Réglages de Vanilla et copies de tiddlers du cœur |
 | `src/<thème>/language/` | Readme, licence, historique et réglages en anglais et en français |

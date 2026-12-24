@@ -1,0 +1,21 @@
+title: $:/plugins/nikorion/scroll-layout/sidebar-tabs-button
+tags: $:/tags/SideBarSegment
+list-before: $:/core/ui/SideBarSegments/tabs
+
+\whitespace trim
+<!-- Narrow window: unfolds the tabs of the sidebar (styles/narrow.css) -->
+<$reveal state="$:/layout" type="match" text="$:/plugins/nikorion/scroll-layout/layout" default="">
+<$let tabs-state="$:/state/nikorion/scroll-layout/sidebar-tabs">
+<%if [<tabs-state>get[text]match[open]] %>
+<$button class="nk-scroll-layout-tabs-button" aria-expanded="true">
+<$action-deletetiddler $tiddler=<<tabs-state>>/>
+{{$:/core/images/chevron-down}} <$text text=<<scroll-layout-lingo-text "Tabs/Hide">>/>
+</$button>
+<%else%>
+<$button class="nk-scroll-layout-tabs-button" aria-expanded="false">
+<$action-setfield $tiddler=<<tabs-state>> text="open"/>
+{{$:/core/images/chevron-right}} <$text text=<<scroll-layout-lingo-text "Tabs/Show">>/>
+</$button>
+<%endif%>
+</$let>
+</$reveal>

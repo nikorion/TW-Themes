@@ -1,0 +1,17 @@
+title: $:/plugins/nikorion/scroll-layout/language/fr-FR/
+
+Settings/Caption: Scroll Layout
+Settings/Heading: Scroll Layout — Réglages
+Settings/Intro: Modifier une valeur crée un tiddler de configuration qui surcharge le défaut. Le bouton ↺ supprime ce tiddler et restaure la valeur par défaut.
+Settings/Section/ScrollbarAppearance: Apparence de la barre de défilement
+Settings/Note/StoryWidth: La largeur du contenu ne dépend pas du mode de largeur : le plugin conserve la mise en page du thème standard (métriques story/sidebar de Theme Tweaks et les marges du thème) et ne fait que placer la barre de défilement de la rivière à côté de la ligne qui la sépare de la barre latérale. Le plugin dessine lui-même ses barres de défilement, identiques dans tous les navigateurs.
+Settings/Note/FixedFluid: Dans la disposition "fixed-fluid", la barre de défilement suit la métrique "story width" (Theme Tweaks) — "tiddler width" et "story width" sont des métriques indépendantes dans le thème standard ; gardez donc "tiddler width" dans les limites de "story width" (au plus story width − 84px, les deux gouttières de 42px du thème). Si "tiddler width" dépasse, la rivière s’élargit pour l’accueillir et la barre suit alors "tiddler width" — rien n’est tronqué, mais la colonne de story ne correspond plus à "story width".
+Settings/Label/Width: Largeur
+Settings/Label/Radius: Rayon du curseur
+Settings/Label/ThumbColor: Couleur du curseur
+Settings/Label/ThumbHoverColor: Couleur du curseur au survol
+Settings/Label/TrackColor: Couleur de la piste
+Settings/ResetTooltip: Restaurer la valeur par défaut
+Settings/DefaultLabel: défaut :
+Settings/Default/Thumb: deuxième couleur de la palette (titres)
+Settings/Default/ThumbHover: la même, à peine éclaircie

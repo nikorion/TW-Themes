@@ -1,6 +1,6 @@
 created: 20261212100000000
 creator: nikorion
-modified: 20261223130000000
+modified: 20261224150000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/folio/styles/controls
@@ -559,6 +559,48 @@ html .tc-tab-set.tc-vertical > .tc-tab-content.tc-vertical {
 html .tc-sidebar-tabs-main .tc-tab-content.tc-vertical {
 	overflow: visible;
 }
+/* In the lists of the sidebar, a link too long for its line is cut with an ellipsis (choice of the user,
+   2026-12-24): some ran out of the frame, others went to the next line. Its tooltip gives the
+   whole title (overrides/sidebar-tabs). */
+html .tc-sidebar-lists :is(.tc-sidebar-tab-open-item a, .tc-menu-list-item a, .tc-tab-content li > a, .kk-trashbin-link > a).tc-tiddlylink {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+html .tc-sidebar-lists :is(.tc-tab-content li > a, .kk-trashbin-link > a).tc-tiddlylink {
+	display: inline-block;
+	max-inline-size: 100%;
+	vertical-align: bottom; /* without it, the hidden overflow makes the line higher */
+}
+/* The title of a missing tiddler too, a button: its menu gives the whole title */
+html .tc-sidebar-lists .tc-tiddler-missing > .tc-missing-tiddler-label {
+	max-inline-size: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: bottom;
+}
+/* The rest of the content keeps inside the frame: a long word is broken (the headings of the lists
+   included, on one line in Vanilla), and what has a width of its own is no wider than its place:
+   fields and their labels, plugins, notes of the pinboard (Shiraz plugin, 300px). */
+html .tc-sidebar-lists .tc-tab-content {
+	overflow-wrap: break-word;
+}
+html .tc-sidebar-lists .tc-menu-list-item {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+html .tc-sidebar-lists .tc-tab-content :is(input, select, textarea, label) {
+	max-inline-size: 100%;
+}
+html .tc-sidebar-lists .tc-plugin-info-description {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+html .tc-sidebar-lists .st-note {
+	max-inline-size: 100%;
+	margin-inline-end: 0;
+}
 /* The line beside a column of tabs, like the line under a row (request of the user, 2026-12-19):
    drawn over the inactive tabs, which overlap it by its width, and hidden by the selected one, which
    opens into its content. */
@@ -819,8 +861,7 @@ html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropd
 	border-radius: var(--nk-radius-tab);
 	border-start-start-radius: 0; /* the first tab stands there */
 }
-html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical)::before,
-html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-buttons:not(.tc-vertical)::before {
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical)::before {
 	inset-inline-end: var(--nk-radius-tab);
 }
 html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
@@ -829,33 +870,70 @@ html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-buttons:not
 html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
 	box-shadow: 0 -3px 6px -2px var(--tpc-nk-tab-glow, transparent);
 }
-/* The same frame for the main tabs of the sidebar (request of the user, 2026-12-23), a little closer to
-   the content; their sub-tabs stay without one, there is no room. */
+/* The main tabs of the sidebar: pills in a fixed heading, like the systems of a code block (TW-Components),
+   and no longer the tabs of a sheet, for their content scrolls under them (request of the user, 2026-12-24).
+   Spread over the whole width, on the axis of the centred head of the sidebar. The one shown: its name in
+   bold on a faint ground, without a bar. Their sub-tabs stay as they are, without a frame: there is no room. */
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) {
+	justify-content: center;
+	column-gap: 2px;
+	row-gap: 2px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 4px;
+	border: 1px solid var(--tpc-sidebar-tab-divider);
+	border-radius: var(--nk-radius-tab) var(--nk-radius-tab) 0 0;
+	background-color: var(--tpc-sidebar-tab-background);
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical)::before,
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button::after,
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::before {
+	content: none;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button {
+	flex: 1 1 auto;
+	max-inline-size: 8em; /* several rows: the few tabs of the last one are centred, not stretched */
+	padding-inline: 0.4em;
+	border: 0;
+	border-radius: 999px;
+	text-align: center;
+	transition: background-color 0.15s ease-out;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button:not(.tc-tab-selected):hover {
+	background-color: color-mix(in srgb, currentColor 7%, transparent);
+	transition-duration: 0.2s;
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	margin: 0;
+	background-color: color-mix(in srgb, currentColor 15%, transparent);
+	color: var(--tpc-foreground);
+	font-weight: 700;
+}
+@media (forced-colors: active) {
+	html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}
 html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-content:not(.tc-vertical) {
-	margin-block-start: -1px;
+	margin-block-start: 0;
 	padding: 0.5em 10px 8px;
 	border: 1px solid var(--tpc-sidebar-tab-divider);
-	border-radius: var(--nk-radius-tab);
-	border-start-start-radius: 0;
-}
-html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
-	--nk-tab-border: var(--nk-tab-line);
+	border-block-start: 0;
+	border-radius: 0 0 var(--nk-radius-tab) var(--nk-radius-tab);
 }
 /* A light shadow under the frame and its tab (request of the user, 2026-12-23): very light in light
    mode (nk-tab-content-shade), wider in dark mode, where it would not show (nk-tab-content-shade-wide).
    The two shadows meet as one, along one outline: that of a first tab runs on beside the frame, which
    fades in there, as its own fades out. The first layer, in the colour of the tab, covers the shadow on
    the open side, where the cut on a fraction of a pixel would let it show as a pale line. */
-html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-content,
-html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-content:not(.tc-vertical) {
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-content {
 	box-shadow: 0 1px 4px var(--tpc-nk-tab-content-shade, transparent), 0 3px 10px var(--tpc-nk-tab-content-shade-wide, transparent);
 }
-html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after,
-html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected::after {
 	box-shadow: 0 2px 0 var(--nk-tab-surface), 0 -3px 6px -2px var(--tpc-nk-tab-glow, transparent), 0 1px 4px var(--tpc-nk-tab-content-shade, transparent), 0 3px 10px var(--tpc-nk-tab-content-shade-wide, transparent);
 }
-html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:first-child::after,
-html .tc-sidebar-lists .tc-sidebar-tabs-main > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:first-child::after {
+html .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected:first-child::after {
 	clip-path: polygon(-16px -16px, calc(100% + 16px) -16px, calc(100% + 16px) calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 100%, 1px 100%, 1px calc(100% - 1px), 0 calc(100% - 1px), 0 calc(100% + 16px), -16px calc(100% + 16px));
 }
 /* A column: its first tab starts level with the frame, and the frame runs on below its last one, so that
@@ -1601,11 +1679,123 @@ html select {
 html .tc-edit-field-add-button {
 	width: auto;
 }
-/* Thin scrollbars everywhere (rule formerly provided by the Tweaks plugin; the property is not inherited).
-   Not on the two zones that a layout with separate scrolling gives scrollbars of its own: in Chromium,
-   any value of scrollbar-width turns off the ::-webkit-scrollbar rules that draw them. In the standard
-   layout these zones do not scroll. */
-html,
-html *:not(.tc-story-river, .tc-tab-content.tc-sidebar-tabs-main, .nk-scrollbar-probe) {
-	scrollbar-width: thin;
+/* Head of the sidebar centred: title, subtitle, buttons (request of the user, 2026-12-24). The lists of
+   the tabs stay on the left, titles of unequal lengths read badly when centred. */
+html:root body.tc-body .tc-sidebar-header :is(.tc-site-title, .tc-site-subtitle, .tc-page-controls) {
+	padding-inline: 0;
+	margin-inline: 0;
+	text-align: center;
+	text-indent: 0;
+}
+html:root body.tc-body .tc-sidebar-header .tc-page-controls {
+	padding-inline-start: 6px; /* the margin after the last button */
+}
+html:root body.tc-body .tc-sidebar-header .tc-page-controls .tc-drop-down {
+	text-align: start;
+}
+/* Search of the sidebar: the field and its buttons (advanced search; clear and results, once something is
+   typed) are one control, as wide as the panel, like the fields with a list above. The frame, the ground
+   and the ring of focus go to the box around them (request of the user, 2026-12-24). */
+html:root body.tc-body .tc-sidebar-search .tc-search {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	border: 1px solid var(--tpc-tiddler-editor-border);
+	border-radius: var(--nk-radius-button);
+	background-color: var(--tpc-tiddler-editor-background);
+	box-shadow: inset 0 2px 4px var(--tpc-nk-field-shade, transparent), inset 0 -2px 0 var(--tpc-nk-field-lip, transparent);
+}
+html:root body.tc-body .tc-sidebar-search .tc-search > .tc-keyboard {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+}
+html:root body.tc-body .tc-sidebar-search .tc-search > .tc-reveal {
+	display: flex;
+	flex: none;
+}
+html:root body.tc-body .tc-sidebar-search .tc-search > .tc-reveal[hidden] {
+	display: none;
+}
+html:root body.tc-body .tc-sidebar-search .tc-search form {
+	display: flex;
+	margin: 0;
+}
+html:root body.tc-body .tc-sidebar-search .tc-search input.tc-popup-handle {
+	flex: 1;
+	min-width: 0;
+	width: 100%;
+	margin: 0;
+	border-color: transparent;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	filter: none;
+}
+html:root body.tc-body .tc-sidebar-search .tc-search :is(button, a) {
+	margin: 0;
+	white-space: nowrap;
+}
+html:root body.tc-body .tc-sidebar-search .tc-search button.tc-btn-invisible:has(> svg.tc-image-down-arrow) {
+	padding-inline-end: 8px; /* the number of results, at the end */
+}
+/* The ring inside the box: the sidebar cuts what sticks out of it */
+html:root body.tc-body .tc-sidebar-search .tc-search:has(input:focus-visible) {
+	outline: 2px solid var(--tpc-primary);
+	outline-offset: -2px;
+}
+/* The scrollbars drawn by the browser, horizontal or vertical (long code, wide table, lists, editors): the
+   shape of those that scroll-layout draws for the story river and the tabs of the sidebar, 6px thick and
+   rounded, but in the grey of the palette, so that these two stand out (choice of the user, 2026-12-24;
+   refused: their full colour, and the same softened). In the standard layout, the page and the sidebar scroll
+   in their place, in their colour. Chromium and Safari: ::-webkit-scrollbar, which any scrollbar-width or
+   scrollbar-color would turn off. Firefox has only these two properties: the thickness and the shade under
+   the pointer are its own. */
+html {
+	--nk-scrollbar-main: var(--tpc-nk-scrollbar, var(--tpc-tiddler-title-foreground));
+	--nk-scrollbar-ink: color-mix(in oklab, var(--tpc-muted-foreground) 80%, var(--tpc-tiddler-background));
+}
+@supports selector(::-webkit-scrollbar) {
+	html::-webkit-scrollbar,
+	html *::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+		background: transparent;
+	}
+	html::-webkit-scrollbar-thumb,
+	html *::-webkit-scrollbar-thumb {
+		min-width: 40px;
+		min-height: 40px;
+		border: 2px solid transparent;
+		border-radius: 5px;
+		background: var(--nk-scrollbar-ink) padding-box;
+	}
+	html::-webkit-scrollbar-thumb:is(:hover, :active),
+	html *::-webkit-scrollbar-thumb:is(:hover, :active) {
+		background-color: color-mix(in oklab, var(--nk-scrollbar-ink), var(--tpc-foreground) 25%);
+	}
+	html:root::-webkit-scrollbar-thumb,
+	html .tc-sidebar-scrollable::-webkit-scrollbar-thumb {
+		background-color: var(--nk-scrollbar-main);
+	}
+	html:root::-webkit-scrollbar-thumb:is(:hover, :active),
+	html .tc-sidebar-scrollable::-webkit-scrollbar-thumb:is(:hover, :active) {
+		background-color: color-mix(in oklab, var(--nk-scrollbar-main), white 14%);
+	}
+	html::-webkit-scrollbar-corner,
+	html *::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+}
+@supports not selector(::-webkit-scrollbar) {
+	html,
+	html * {
+		scrollbar-width: thin;
+		scrollbar-color: var(--nk-scrollbar-ink) transparent;
+	}
+	html:root,
+	html .tc-sidebar-scrollable {
+		scrollbar-color: var(--nk-scrollbar-main) transparent;
+	}
 }

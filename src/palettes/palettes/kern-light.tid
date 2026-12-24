@@ -149,6 +149,7 @@ wikilist-droplink-dragover: #fbd5d9
 wikilist-button-background: #cfd4e0
 wikilist-button-foreground: #161926
 nk-stability-tx: <<colour background>>
+nk-scrollbar: <<colour code-foreground>>
 nk-stability-stable: <<colour stability-stable>>
 nk-stability-experimental: <<colour stability-experimental>>
 nk-stability-deprecated: <<colour stability-deprecated>>

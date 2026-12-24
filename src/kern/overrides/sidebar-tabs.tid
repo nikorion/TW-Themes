@@ -1,0 +1,18 @@
+created: 20261224150000000
+creator: nikorion
+modified: 20261224150000000
+modifier: nikorion
+tags: $:/tags/SideBarSegment
+title: $:/core/ui/SideBarSegments/tabs
+type: text/vnd.tiddlywiki
+
+<!-- Copy of the core, with one addition: every link of the tabs has the title of its tiddler as a tooltip, since a long one is cut (styles/controls) -->
+<$let tv-wikilink-tooltip="<$text text=<<currentTiddler>>/>">
+
+<div class="tc-sidebar-lists tc-sidebar-tabs" role="region" aria-label={{$:/language/SideBar/Caption}}>
+
+<$macrocall $name="tabs" tabsList="[all[shadows+tiddlers]tag[$:/tags/SideBar]!has[draft.of]]" default={{$:/config/DefaultSidebarTab}} state="$:/state/tab/sidebar" class="tc-sidebar-tabs-main" explicitState="$:/state/tab/sidebar--595412856"/>
+
+</div>
+
+</$let>

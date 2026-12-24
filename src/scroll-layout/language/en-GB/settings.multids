@@ -1,0 +1,17 @@
+title: $:/plugins/nikorion/scroll-layout/language/en-GB/
+
+Settings/Caption: Scroll Layout
+Settings/Heading: Scroll Layout — Settings
+Settings/Intro: Modified values create a config tiddler that overrides the default. The ↺ button deletes the tiddler and restores the default value.
+Settings/Section/ScrollbarAppearance: Scrollbar appearance
+Settings/Note/StoryWidth: The story content width does not depend on the width mode: the plugin keeps the standard theme layout (Theme Tweaks story/sidebar metrics and the theme's gutters) and only places the river's scrollbar beside the line that separates it from the sidebar. The plugin draws its scrollbars itself, the same in every browser.
+Settings/Note/FixedFluid: In the "fixed-fluid" sidebar layout the scrollbar follows the "story width" metric (Theme Tweaks) — "tiddler width" and "story width" are independent metrics in the standard theme, so keep "tiddler width" within "story width" (at most story width − 84px, the theme's two 42px gutters). Should "tiddler width" exceed that, the river widens to fit and the scrollbar follows "tiddler width" instead — nothing gets clipped, but the story column no longer matches "story width".
+Settings/Label/Width: Width
+Settings/Label/Radius: Thumb radius
+Settings/Label/ThumbColor: Thumb colour
+Settings/Label/ThumbHoverColor: Thumb colour under the pointer
+Settings/Label/TrackColor: Track colour
+Settings/ResetTooltip: Restore default value
+Settings/DefaultLabel: default:
+Settings/Default/Thumb: second colour of the palette (titles)
+Settings/Default/ThumbHover: the same, slightly lighter

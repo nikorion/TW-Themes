@@ -958,7 +958,7 @@
 <h1>TW-Themes</h1>
 <div class="chapo">
 <p>TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in <code>src/&lt;theme&gt;/</code>. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Demo page, and edit the theme from the browser.</p>
-<p>The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (<code>src/palettes/</code>), so that every palette is there whatever the active theme.</p>
+<p>The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (<code>src/palettes/</code>), so that every palette is there whatever the active theme. Scroll Layout (<code>src/scroll-layout/</code>), a page layout where the tiddlers and the sidebar scroll separately, is designed here too, since it has to look right with each theme.</p>
 <p>The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/status-experimental-orange" alt="Status" loading="lazy" decoding="async">
@@ -978,12 +978,13 @@
 <div class="code-tete"><span class="code-gauche" id="en-code-1-l"><span class="code-langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"></path></svg>Bash</span></span><button type="button" class="copier" id="en-code-1-b" data-copier="" hidden aria-labelledby="en-code-1-b code-1-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copier-texte">Copy</span></button></div>
 <pre tabindex="0"><code class="hljs language-bash"><span class="hljs-commande">pnpm</span> install
 <span class="hljs-commande">pnpm</span> dev      <span class="hljs-comment"># dev wiki with hot reload; the URL (random free port) is printed on start</span>
-<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Theme&gt;-Plugin.json for each theme, TW-Palettes-Plugin.json, and the demo in docs/</span>
+<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Theme&gt;-Plugin.json for each theme, one for each other plugin, and the demo in docs/</span>
 <span class="hljs-commande">pnpm</span> folio  <span class="hljs-comment"># regenerate the Folio palettes</span>
 <span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># regenerate the effect tones of Kern and the Auto palettes, check the keys and the contrasts</span>
 <span class="hljs-commande">pnpm</span> backdrop <span class="hljs-comment"># regenerate the page backdrops: wood in Folio, steel in Kern</span>
 <span class="hljs-commande">pnpm</span> grain    <span class="hljs-comment"># regenerate the paper grain of the tiddlers of Folio</span>
-<span class="hljs-commande">pnpm</span> socle    <span class="hljs-comment"># check that every theme carries the same common base</span></code></pre>
+<span class="hljs-commande">pnpm</span> socle    <span class="hljs-comment"># check that every theme carries the same common base</span>
+<span class="hljs-commande">pnpm</span> lint     <span class="hljs-comment"># check the JavaScript modules of Scroll Layout</span></code></pre>
 </div>
 <p>The commands rely on the sibling repository <code>tw-dev</code>, which runs the dev server. <code>pnpm folio</code> and <code>pnpm palettes</code> also import their contrast measures from a sibling project found four folders up, <code>documents/documentation-numerique</code>. Without it, these 2 commands stop with an error; the themes still build, since the palettes they write are committed.</p>
 <h2 id="en-the-dev-wiki">The dev wiki<a class="ancre" href="#en-the-dev-wiki"><span class="visuellement-cache">Link to section « The dev wiki »</span><span aria-hidden="true">#</span></a></h2>
@@ -1001,10 +1002,11 @@
 <ul>
 <li>a tiddler that a theme already ships updates its source file;</li>
 <li>a new tiddler goes to the theme its title belongs to (<code>$:/themes/nikorion/&lt;theme&gt;/…</code>), otherwise to the active theme (Folio when Vanilla is active);</li>
+<li>a tiddler of Scroll Layout updates its source too, its stylesheets and modules included (a changed module restarts the wiki);</li>
 <li>inside that theme, the type of the tiddler picks the folder: <code>overrides/</code> for a title that the core, Vanilla or another plugin already ships, then <code>images/</code>, <code>styles/</code>, <code>palettes/</code>, <code>procedures/</code>, <code>ui/</code>, <code>config/</code>, and <code>content/</code> for anything else;</li>
 <li>a tiddler deleted in the browser deletes its source file or its line of a <code>.multids</code>, after a confirmation that names it and says what git can restore.</li>
 </ul>
-<p>The files of <code>wiki/tiddlers/</code> present when the server started stay in the wiki, and so do <code>$:/theme</code> and <code>$:/palette</code>, which git ignores: each computer keeps its own choice. The rules live in the <code>twDev.writeBack</code> field of <code>package.json</code> and are applied by <code>tw-dev</code>; the tiddler <em>Edits here become the theme</em> gives them in full.</p>
+<p>The files of <code>wiki/tiddlers/</code> present when the server started stay in the wiki, and so do <code>$:/theme</code>, <code>$:/palette</code>, <code>$:/layout</code> and the place of the line of Scroll Layout, which git ignores: each computer keeps its own choice. The rules live in the <code>twDev.writeBack</code> field of <code>package.json</code> and are applied by <code>tw-dev</code>; the tiddler <em>Edits here become the theme</em> gives them in full.</p>
 <h2 id="en-add-a-theme">Add a theme<a class="ancre" href="#en-add-a-theme"><span class="visuellement-cache">Link to section « Add a theme »</span><span aria-hidden="true">#</span></a></h2>
 <ol>
 <li>Create <code>src/&lt;theme&gt;/plugin.info</code> with the title <code>$:/themes/nikorion/&lt;theme&gt;</code> and <code>"plugin-type": "theme"</code>.</li>
@@ -1082,36 +1084,40 @@
 <td data-cell="3-1">nikorion Palettes plugin: the palettes, their Auto switch and its settings</td>
 </tr>
 <tr>
-<td data-cell="4-0"><code>src/&lt;theme&gt;/overrides/</code></td>
-<td data-cell="4-1">Vanilla settings and copies of core tiddlers</td>
+<td data-cell="4-0"><code>src/scroll-layout/</code></td>
+<td data-cell="4-1">Scroll Layout plugin: page layout with separate scroll areas and a line to share the width</td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>src/&lt;theme&gt;/language/</code></td>
-<td data-cell="5-1">Readme, licence, history and settings in English and French</td>
+<td data-cell="5-0"><code>src/&lt;theme&gt;/overrides/</code></td>
+<td data-cell="5-1">Vanilla settings and copies of core tiddlers</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>src/fonts/</code></td>
-<td data-cell="6-1">nikorion Fonts plugin: Domitian, Noto Sans, JetBrains Mono and Rochester, with their licences and their <code>@font-face</code> rules</td>
+<td data-cell="6-0"><code>src/&lt;theme&gt;/language/</code></td>
+<td data-cell="6-1">Readme, licence, history and settings in English and French</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>wiki/</code></td>
-<td data-cell="7-1">Dev wiki: Dashboard, Demo, Inventory</td>
+<td data-cell="7-0"><code>src/fonts/</code></td>
+<td data-cell="7-1">nikorion Fonts plugin: Domitian, Noto Sans, JetBrains Mono and Rochester, with their licences and their <code>@font-face</code> rules</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>demo/</code></td>
-<td data-cell="8-1">Settings of the demo</td>
+<td data-cell="8-0"><code>wiki/</code></td>
+<td data-cell="8-1">Dev wiki: Dashboard, Demo, Inventory</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>design/</code></td>
-<td data-cell="9-1">Notes on the visual design of TiddlyWiki, in French</td>
+<td data-cell="9-0"><code>demo/</code></td>
+<td data-cell="9-1">Settings of the demo</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>scripts/</code></td>
-<td data-cell="10-1">Palette, contrast, backdrop and paper grain generators</td>
+<td data-cell="10-0"><code>design/</code></td>
+<td data-cell="10-1">Notes on the visual design of TiddlyWiki, in French</td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>package.json</code></td>
-<td data-cell="11-1">Commands and write-back rules (<code>twDev.writeBack</code>)</td>
+<td data-cell="11-0"><code>scripts/</code></td>
+<td data-cell="11-1">Palette, contrast, backdrop and paper grain generators</td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>package.json</code></td>
+<td data-cell="12-1">Commands and write-back rules (<code>twDev.writeBack</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1136,7 +1142,7 @@
 </div>
 <footer class="pied" aria-label="English">
 <div class="grille">
-<p>Page generated from <code>README.md</code> · <time datetime="2026-12-23">December 23, 2026</time> · <a href="#en-contenu">Back to top</a></p>
+<p>Page generated from <code>README.md</code> · <time datetime="2026-12-24">December 24, 2026</time> · <a href="#en-contenu">Back to top</a></p>
 <ul class="normes" aria-label="Standards and conventions followed"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA: no violation detected by axe-core (automated check, not exhaustive)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">Valid HTML: html-validate, recommended rules, 0 errors</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Offline, no trackers: system fonts, no external script or stylesheet</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Full keyboard support: skip link, contents (Alt+S, arrows), every control reachable</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Reduced motion honoured: animations off when the system asks for it</span></li></ul>
 </div>
 </footer></div>
@@ -1148,7 +1154,7 @@
 <h1>TW-Themes</h1>
 <div class="chapo">
 <p>TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans <code>src/&lt;thème&gt;/</code>. Un seul wiki de dev les montre tous&nbsp;: vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Demo et modifiez le thème depuis le navigateur.</p>
-<p>Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre&nbsp;: Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (<code>src/palettes/</code>), pour que chaque palette soit présente quel que soit le thème actif.</p>
+<p>Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre&nbsp;: Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (<code>src/palettes/</code>), pour que chaque palette soit présente quel que soit le thème actif. Scroll Layout (<code>src/scroll-layout/</code>), une mise en page où les tiddlers et la barre latérale défilent séparément, est conçu ici aussi, car il doit aller avec chaque thème.</p>
 <p>Le travail se range en trois couches. Un socle commun, le même dans chaque thème, rend l’interface accessible, lisible, ergonomique et élégante. Chaque thème y ajoute son propre caractère (apparence, esthétique, agencement) et fonctionne avec n’importe quelle palette. Les palettes de nikorion suivent les mêmes buts et vont bien dans chaque thème ; elles donnent toutes les clés de la palette Vanilla, pour servir aussi à d’autres thèmes.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/statut-exp%C3%A9rimental-orange" alt="Statut" loading="lazy" decoding="async">
@@ -1168,12 +1174,13 @@
 <div class="code-tete"><span class="code-gauche" id="fr-code-1-l"><span class="code-langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"></path></svg>Bash</span></span><button type="button" class="copier" id="fr-code-1-b" data-copier="" hidden aria-labelledby="fr-code-1-b code-1-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copier-texte">Copier</span></button></div>
 <pre tabindex="0"><code class="hljs language-bash"><span class="hljs-commande">pnpm</span> install
 <span class="hljs-commande">pnpm</span> dev      <span class="hljs-comment"># wiki de dev avec rechargement à chaud ; l’adresse (port libre au hasard) s’affiche au démarrage</span>
-<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Thème&gt;-Plugin.json pour chaque thème, TW-Palettes-Plugin.json, et la démo dans docs/</span>
+<span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-&lt;Thème&gt;-Plugin.json pour chaque thème, un pour chaque autre plugin, et la démo dans docs/</span>
 <span class="hljs-commande">pnpm</span> folio  <span class="hljs-comment"># régénère les palettes Folio</span>
 <span class="hljs-commande">pnpm</span> palettes <span class="hljs-comment"># régénère les tons des effets de Kern et les palettes Auto, contrôle les clés et les contrastes</span>
 <span class="hljs-commande">pnpm</span> backdrop <span class="hljs-comment"># régénère les fonds de page&nbsp;: bois dans Folio, acier dans Kern</span>
 <span class="hljs-commande">pnpm</span> grain    <span class="hljs-comment"># régénère le grain du papier des tiddlers de Folio</span>
-<span class="hljs-commande">pnpm</span> socle    <span class="hljs-comment"># contrôle que chaque thème porte le même socle commun</span></code></pre>
+<span class="hljs-commande">pnpm</span> socle    <span class="hljs-comment"># contrôle que chaque thème porte le même socle commun</span>
+<span class="hljs-commande">pnpm</span> lint     <span class="hljs-comment"># contrôle les modules JavaScript de Scroll Layout</span></code></pre>
 </div>
 <p>Les commandes s’appuient sur le dépôt voisin <code>tw-dev</code>, qui fait tourner le serveur de dev. <code>pnpm folio</code> et <code>pnpm palettes</code> importent aussi leurs mesures de contraste d’un projet voisin, situé quatre dossiers plus haut&nbsp;: <code>documents/documentation-numerique</code>. Sans lui, ces 2 commandes s’arrêtent sur une erreur ; les thèmes se construisent quand même, car les palettes qu’elles écrivent sont commitées.</p>
 <h2 id="fr-le-wiki-de-dev">Le wiki de dev<a class="ancre" href="#fr-le-wiki-de-dev"><span class="visuellement-cache">Lien vers la section « Le wiki de dev »</span><span aria-hidden="true">#</span></a></h2>
@@ -1191,10 +1198,11 @@
 <ul>
 <li>un tiddler qu’un thème livre déjà met à jour son fichier source ;</li>
 <li>un nouveau tiddler va au thème auquel son titre appartient (<code>$:/themes/nikorion/&lt;thème&gt;/…</code>), sinon au thème actif (Folio quand Vanilla est actif) ;</li>
+<li>un tiddler de Scroll Layout met aussi à jour sa source, feuilles de style et modules compris (un module modifié redémarre le wiki) ;</li>
 <li>dans ce thème, le genre du tiddler choisit le dossier&nbsp;: <code>overrides/</code> pour un titre que le cœur, Vanilla ou un autre plugin livre déjà, puis <code>images/</code>, <code>styles/</code>, <code>palettes/</code>, <code>procedures/</code>, <code>ui/</code>, <code>config/</code>, et <code>content/</code> pour tout le reste ;</li>
 <li>un tiddler supprimé dans le navigateur supprime son fichier source ou sa ligne de <code>.multids</code>, après une confirmation qui le nomme et dit ce que git peut restaurer.</li>
 </ul>
-<p>Les fichiers présents dans <code>wiki/tiddlers/</code> au démarrage du serveur restent dans le wiki, de même que <code>$:/theme</code> et <code>$:/palette</code>, que git ignore&nbsp;: chaque ordinateur garde son propre choix. Les règles sont dans le champ <code>twDev.writeBack</code> de <code>package.json</code> et appliquées par <code>tw-dev</code> ; le tiddler <em>Edits here become the theme</em> les donne en entier.</p>
+<p>Les fichiers présents dans <code>wiki/tiddlers/</code> au démarrage du serveur restent dans le wiki, de même que <code>$:/theme</code>, <code>$:/palette</code>, <code>$:/layout</code> et la place de la ligne de Scroll Layout, que git ignore&nbsp;: chaque ordinateur garde son propre choix. Les règles sont dans le champ <code>twDev.writeBack</code> de <code>package.json</code> et appliquées par <code>tw-dev</code> ; le tiddler <em>Edits here become the theme</em> les donne en entier.</p>
 <h2 id="fr-ajouter-un-thème">Ajouter un thème<a class="ancre" href="#fr-ajouter-un-thème"><span class="visuellement-cache">Lien vers la section « Ajouter un thème »</span><span aria-hidden="true">#</span></a></h2>
 <ol>
 <li>Créez <code>src/&lt;thème&gt;/plugin.info</code> avec le titre <code>$:/themes/nikorion/&lt;thème&gt;</code> et <code>"plugin-type": "theme"</code>.</li>
@@ -1268,40 +1276,44 @@
 <td data-cell="2-1">Palette par défaut du thème</td>
 </tr>
 <tr>
-<td data-cell="3-0"><code>src/palettes/</code></td>
-<td data-cell="3-1">Plugin nikorion Palettes&nbsp;: les palettes, leur bascule Auto et son réglage</td>
+<td data-cell="3-0"><code>src/scroll-layout/</code></td>
+<td data-cell="3-1">Plugin Scroll Layout : mise en page à zones de défilement séparées, avec une ligne pour partager la largeur</td>
 </tr>
 <tr>
-<td data-cell="4-0"><code>src/&lt;thème&gt;/overrides/</code></td>
-<td data-cell="4-1">Réglages de Vanilla et copies de tiddlers du cœur</td>
+<td data-cell="4-0"><code>src/palettes/</code></td>
+<td data-cell="4-1">Plugin nikorion Palettes&nbsp;: les palettes, leur bascule Auto et son réglage</td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>src/&lt;thème&gt;/language/</code></td>
-<td data-cell="5-1">Readme, licence, historique et réglages en anglais et en français</td>
+<td data-cell="5-0"><code>src/&lt;thème&gt;/overrides/</code></td>
+<td data-cell="5-1">Réglages de Vanilla et copies de tiddlers du cœur</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>src/fonts/</code></td>
-<td data-cell="6-1">Plugin nikorion Fonts&nbsp;: Domitian, Noto Sans, JetBrains Mono et Rochester, avec leurs licences et leurs règles <code>@font-face</code></td>
+<td data-cell="6-0"><code>src/&lt;thème&gt;/language/</code></td>
+<td data-cell="6-1">Readme, licence, historique et réglages en anglais et en français</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>wiki/</code></td>
-<td data-cell="7-1">Wiki de dev : Dashboard, Demo, Inventory</td>
+<td data-cell="7-0"><code>src/fonts/</code></td>
+<td data-cell="7-1">Plugin nikorion Fonts&nbsp;: Domitian, Noto Sans, JetBrains Mono et Rochester, avec leurs licences et leurs règles <code>@font-face</code></td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>demo/</code></td>
-<td data-cell="8-1">Réglages de la démo</td>
+<td data-cell="8-0"><code>wiki/</code></td>
+<td data-cell="8-1">Wiki de dev : Dashboard, Demo, Inventory</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>design/</code></td>
-<td data-cell="9-1">Notes sur le design visuel de TiddlyWiki, en français</td>
+<td data-cell="9-0"><code>demo/</code></td>
+<td data-cell="9-1">Réglages de la démo</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>scripts/</code></td>
-<td data-cell="10-1">Générateurs de palettes, de contrastes, du fond de page et du grain du papier</td>
+<td data-cell="10-0"><code>design/</code></td>
+<td data-cell="10-1">Notes sur le design visuel de TiddlyWiki, en français</td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>package.json</code></td>
-<td data-cell="11-1">Commandes et règles de report (<code>twDev.writeBack</code>)</td>
+<td data-cell="11-0"><code>scripts/</code></td>
+<td data-cell="11-1">Générateurs de palettes, de contrastes, du fond de page et du grain du papier</td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>package.json</code></td>
+<td data-cell="12-1">Commandes et règles de report (<code>twDev.writeBack</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1326,7 +1338,7 @@
 </div>
 <footer class="pied" aria-label="Français">
 <div class="grille">
-<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-23">23 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
+<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-24">24 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer></div>

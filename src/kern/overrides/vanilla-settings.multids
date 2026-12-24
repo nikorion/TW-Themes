@@ -6,7 +6,7 @@ metrics/bodylineheight: 27px
 metrics/fontsize: 16px
 metrics/lineheight: 24px
 metrics/sidebarbreakpoint: 960px
-metrics/sidebarwidth: 350px
+metrics/sidebarwidth: 366px
 metrics/storyleft: 0px
 metrics/storyright: 770px
 metrics/storytop: 0px
