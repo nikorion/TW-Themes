@@ -256,6 +256,9 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	html:root body.tc-body .tc-tab-buttons.tc-vertical > button.tc-tab-selected::before {
 		inset-block: 7px;
 	}
+	html:root body.tc-body .tc-tab-buttons {
+		--nk-tab-cross: 32px;
+	}
 	html .tc-tab-buttons > .wltc-link-to-tab:is(.wltc-link-to-tab) > a:has(> svg.tc-image-edit-button) {
 		block-size: 32px;
 		padding-block-start: 6px;

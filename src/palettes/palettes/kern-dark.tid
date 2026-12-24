@@ -77,7 +77,7 @@ sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: #1c1e2c
 sidebar-tab-border-selected: <<colour tab-border-selected>>
 sidebar-tab-border: <<colour tab-border>>
-sidebar-tab-divider: #3f5e7c
+sidebar-tab-divider: #585b67
 sidebar-tab-foreground-selected:
 sidebar-tab-foreground: <<colour tab-foreground>>
 sidebar-tiddler-link-foreground-hover: <<colour primary>>
@@ -90,9 +90,9 @@ stability-legacy: #77c7ff
 static-alert-foreground: #9398ad
 tab-background-selected: <<colour background>>
 tab-background: #14151f
-tab-border-selected: #394660
-tab-border: #394660
-tab-divider: #3f5e7c
+tab-border-selected: #434552
+tab-border: #434552
+tab-divider: #585b67
 tab-foreground-selected: <<colour tab-foreground>>
 tab-foreground: #b4b9cb
 table-border: #30344a

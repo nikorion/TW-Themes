@@ -34,3 +34,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- The frame of tabs keeps a hint of the accent colour, and their edges still less.
 * (2026-12-23) -- Tables: the text of a cell goes to a new line only when the table is as wide as the tiddler, even with a callout or a list in the cell, or in a card.
 * (2026-12-23) -- External links: the logo of Wikipedia, GitHub or TiddlyWiki replaces the arrow when the link leads to one of these sites. Scrollbars are thin everywhere, and the “More” tab of the sidebar no longer has a horizontal one. The Tweaks plugin is no longer needed for this.
+* (2026-12-24) -- Tabs that close: put `X` last in the list of a set of tabs, as in `<<tabs "[[Note 1]] [[Note 2]] X">>`, and the theme shows a small cross that closes the open tab. Once closed, only the tabs and their line stay, without an empty frame.

@@ -208,13 +208,11 @@ const TONED = {
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
 	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
 	// C:\transit\unification-tw\bordures-*.png, F), then with a discreet reminder of the accent, the colour of the
-	// bar of the active tab (request of the user, the same day): 40% of it in the ink in light mode, the accent much
-	// darkened in dark mode. The edges of the tabs: their grey, with still less of it.
-	"tab-line": {
-		light: (hex) => ["button", toHex(over({ ...over({ ...parse(hex("link")), a: 0.4 }, parse(hex("tx"))), a: 0.45 }, parse(hex("bg"))))],
-		dark: (hex) => ["button", toHex(over({ ...parse(hex("link")), a: 0.38 }, parse(hex("bg"))))],
-	},
-	"tab-edge": { light: tint("button", "link", 0.16, "ui-2"), dark: tint("button", "link", 0.12, "ui-2") },
+	// bar of the active tab, removed the next day (request of the user, 2026-12-24: a neutral grey, no hue): the ink
+	// alone, at the contrast the tinted lines had, 2.4:1 (C:\transit\TW-Themes\onglets-fermeture, variant 1).
+	// tab-edge: the edges of the tabs, at the contrast they had too; not drawn in light mode.
+	"tab-line": { light: tint("base", "tx", 0.41, "bg"), dark: tint("base", "tx", 0.302, "bg") },
+	"tab-edge": { light: tint("base", "tx", 0.31, "bg"), dark: tint("base", "tx", 0.25, "bg") },
 	// Strips of 2 callouts (request of the user, 2026-12-23). Example, light mode: the magenta 600 was too strong.
 	// Success, dark mode: the green 400, an olive, did not go with the leaf green of its ground
 	"example-line": { light: () => ["magenta", inGamut(0.6, 0.13, toOklch(FLEXOKI.magenta["600"])[2])] },

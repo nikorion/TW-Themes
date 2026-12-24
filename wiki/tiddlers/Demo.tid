@@ -103,6 +103,6 @@ $$e^{i\pi} + 1 = 0$$
 <<dev-lingo "Demo/Details">>
 </details>
 
-<<tabs "[[Demo/Tab 1]] [[Demo/Tab 2]]" "Demo/Tab 1" "$:/state/demo/tabs">>
+<<tabs "[[Demo/Tab 1]] [[Demo/Tab 2]] X" "Demo/Tab 1" "$:/state/demo/tabs">>
 
 <<tabs "[[Demo/Tab 1]] [[Demo/Tab 2]]" "Demo/Tab 1" "$:/state/demo/vertical-tabs" "tc-vertical">>

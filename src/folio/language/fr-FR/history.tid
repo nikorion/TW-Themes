@@ -37,3 +37,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Les blocs de code du plugin Components ont aussi le grain du papier, et la gouache sur leur en-tête.
 * (2026-12-23) -- Tableaux : le texte d’une case passe à la ligne seulement quand le tableau a atteint la largeur du tiddler, même avec un callout ou une liste dans la case, ou dans une fiche.
 * (2026-12-23) -- Liens externes : le logo de Wikipédia, de GitHub ou de TiddlyWiki remplace la flèche quand le lien mène à l’un de ces sites. Les barres de défilement sont fines partout, et l’onglet « Plus » de la barre latérale n’en a plus d’horizontale. Le plugin Tweaks n’est plus nécessaire pour cela.
+* (2026-12-24) -- Onglets qui se ferment : mettez `X` à la fin de la liste d’onglets, comme dans `<<tabs "[[Note 1]] [[Note 2]] X">>`, et le thème affiche une petite croix qui ferme l’onglet ouvert. Une fois fermé, il ne reste que les onglets et leur ligne, sans cadre vide.

@@ -6,8 +6,6 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
-nk-flexoki-button-l46: #385F5B
-nk-flexoki-button-l42: #444F4C
 nk-flexoki-button-l33: #283835
 nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
@@ -23,6 +21,8 @@ nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l24: #20201F
 nk-flexoki-base-l90: #DEDDD2
 nk-flexoki-base-l77: #B7B5B0
+nk-flexoki-base-l46: #595854
+nk-flexoki-base-l42: #4F4D4A
 nk-flexoki-red-150: #FDB2A2
 nk-flexoki-red-200: #F89A8A
 nk-flexoki-red-300: #E8705F
@@ -156,8 +156,8 @@ nk-success: <<colour nk-flexoki-green-300>>
 nk-warning-tx: <<colour nk-flexoki-yellow-400>>
 nk-success-tx: <<colour nk-flexoki-green-300>>
 nk-download-bg: <<colour nk-flexoki-green-200>>
-nk-tab-line: <<colour nk-flexoki-button-l46>>
-nk-tab-edge: <<colour nk-flexoki-button-l42>>
+nk-tab-line: <<colour nk-flexoki-base-l46>>
+nk-tab-edge: <<colour nk-flexoki-base-l42>>
 nk-button-bg: <<colour nk-flexoki-button-l33>>
 nk-info-badge: <<colour nk-flexoki-blue-l75>>
 nk-warning-badge: <<colour nk-flexoki-yellow-l75>>
@@ -276,7 +276,7 @@ nk-tiddler-edge: transparent
 nk-field-shade: #000000
 nk-field-lip: #FFFCF01F
 nk-tab-shade: #00000052
-nk-tab-edge: #444F4C
+nk-tab-edge: #4F4D4A
 nk-title-rule: #403E3C
 nk-head-iris-1: #AFACFF
 nk-head-iris-2: #E59DDF

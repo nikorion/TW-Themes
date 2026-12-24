@@ -6,7 +6,8 @@ tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/kern/styles/controls
 type: text/vnd.tiddlywiki
 
-\rules only conditional
+\rules only conditional macrodef macrocallinline
+\define nk-tab-close() :is([data-tab-title="X"], [data-tab-title="✕"], [data-tab-title="✖"], [data-tab-title="×"])
 
 /* Controls of the interface: buttons, edit fields and list boxes, tabs, drop-down menus, modals
    (2026-12-12). Every selector starts with "html": the stylesheet of Vanilla comes after the
@@ -1116,6 +1117,95 @@ html .tc-sidebar-scrollable .tc-tab-buttons.tc-vertical > button.tc-tab-selected
 /* The tabs of the "More" sidebar tab have a border in a fixed grey (#ccc) in Vanilla. */
 html .tc-more-sidebar > .tc-tab-set > .tc-tab-buttons > button {
 	border-inline-end-color: var(--tpc-tab-border);
+}
+
+/* A cross that closes the tabs (request of the user, 2026-12-24, version A of the boards
+   C:\transit\TW-Themes\onglets-fermeture): a tab named X (or ✕, ✖, ×), put last in the list of a set of
+   tabs, as the wikis of the user already did to show none of them. The theme draws it as a small cross
+   without the shape of a tab, and shows it only while a tab is open; once closed, neither the content nor
+   its frame is there, and the line under the tabs stays. Another theme shows it as a plain tab.
+   Nothing but CSS: the macro tabs of the core is also replaced by link-to-tabs. */
+html .tc-tab-buttons {
+	--nk-tab-cross: 44px;
+}
+html:root body.tc-body .tc-tab-set > .tc-tab-buttons.tc-tab-buttons > button<<nk-tab-close>> {
+	position: relative;
+	flex: none;
+	inline-size: var(--nk-tab-cross);
+	min-inline-size: 0;
+	padding: 0;
+	border-color: transparent;
+	background: none;
+	box-shadow: none;
+	clip-path: none;
+	font-size: 0;
+	font-size-adjust: none; /* else Chromium still draws the letter */
+}
+/* Rows: it stands in a room of its own at the end of the last row, where no tab ever goes, not even the
+   surface of a tab of an upper row (request of the user, the same day). The rows are as wide as their tabs:
+   with one row, the cross follows the last tab; once they wrap, they take the whole width, and the cross
+   stands at the end, over the corner of the frame. */
+html .tc-tab-set > .tc-tab-buttons:not(.tc-vertical):has(> button<<nk-tab-close>>) {
+	padding-inline-end: calc(var(--nk-tab-cross) + 3px); /* and the gap before it */
+}
+html body.tc-body .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *) > .tc-tab-buttons:not(.tc-vertical):has(> button<<nk-tab-close>>) {
+	inline-size: fit-content;
+}
+html:root body.tc-body .tc-tab-set > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button<<nk-tab-close>> {
+	position: absolute;
+	inset: auto 0 1px auto;
+}
+/* A column: under the last tab, at the end of its label */
+html:root body.tc-body .tc-tab-set > .tc-tab-buttons.tc-tab-buttons.tc-vertical > button<<nk-tab-close>> {
+	display: block;
+	margin-inline-start: auto;
+}
+html:root body.tc-body .tc-tab-set > .tc-tab-buttons.tc-tab-buttons > button<<nk-tab-close>>::before {
+	content: none;
+}
+html:root body.tc-body .tc-tab-set > .tc-tab-buttons.tc-tab-buttons > button<<nk-tab-close>>::after {
+	--nk-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 1.5l9 9m0-9l-9 9' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+	content: "";
+	position: absolute;
+	z-index: auto;
+	inset: 0;
+	margin: auto;
+	inline-size: 12px;
+	block-size: 12px;
+	border: none;
+	border-radius: 0;
+	background: currentColor;
+	box-shadow: none;
+	clip-path: none;
+	-webkit-mask: var(--nk-cross) no-repeat center / 100%;
+	mask: var(--nk-cross) no-repeat center / 100%;
+}
+html .tc-tab-buttons > button<<nk-tab-close>> + .wltc-link-to-tab.wltc-link-to-tab.wltc-link-to-tab {
+	display: none;
+}
+/* No tab is open: the cross is only there for the keyboard, and the content comes down to the line */
+html:root body.tc-body .tc-tab-set > .tc-tab-buttons.tc-tab-buttons:not(:has(> button.tc-tab-selected:not(<<nk-tab-close>>))) > button<<nk-tab-close>>:not(:focus-visible) {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+html body.tc-body .tc-tab-set:has(> .tc-tab-buttons > button<<nk-tab-close>>):not(:has(> .tc-tab-buttons > button.tc-tab-selected:not(<<nk-tab-close>>))) > .tc-tab-content.tc-tab-content {
+	display: none;
+}
+html body.tc-body .tc-tab-set:not(.tc-sidebar-lists *, .tc-drop-down *, .tc-plugin-info-dropdown *):has(> .tc-tab-buttons > button<<nk-tab-close>>):not(:has(> .tc-tab-buttons > button.tc-tab-selected:not(<<nk-tab-close>>))) > .tc-tab-content.tc-tab-content:not(.tc-vertical) {
+	display: block;
+	block-size: 0;
+	padding: 0;
+	border-width: 1px 0 0;
+	border-radius: 0;
+	box-shadow: none;
+	overflow: hidden;
+}
+@media (forced-colors: active) {
+	html:root body.tc-body .tc-tab-set > .tc-tab-buttons.tc-tab-buttons > button<<nk-tab-close>>::after {
+		forced-color-adjust: none;
+		background: ButtonText;
+	}
 }
 
 /* ---------- Drop-down menus ----------
