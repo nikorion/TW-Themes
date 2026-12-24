@@ -148,6 +148,11 @@ wikilist-toolbar-foreground: #484e60
 wikilist-droplink-dragover: #fbd5d9
 wikilist-button-background: #cfd4e0
 wikilist-button-foreground: #161926
+nk-stability-tx: <<colour background>>
+nk-stability-stable: <<colour stability-stable>>
+nk-stability-experimental: <<colour stability-experimental>>
+nk-stability-deprecated: <<colour stability-deprecated>>
+nk-stability-legacy: <<colour stability-legacy>>
 nk-control-shade: #272b3929
 nk-tab-content-shade: #272b3929
 nk-tab-content-shade-wide: transparent

@@ -21,3 +21,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Folio: the heading of the code blocks of the Components plugin is a deep grey with a light text, or one of 8 colours at your choice. An edge in the same tone surrounds the block. The marked lines stand out on a grey of their own.
 * (2026-12-23) -- Folio: code within the text turns raspberry, on the ground of the tiddler with a thin grey edge, instead of the colour of the text on grey. In the dark palette it reaches Lc 65 instead of 75, like the links, to stay colourful.
 * (2026-12-24) -- Folio and Kern: the frame around the content of tabs and the edges of the tabs are a neutral grey again, without the accent colour.
+* (2026-12-24) -- Folio and Kern: in the lists of plugins, the status (stable, experimental…) is a solid, livelier badge instead of an outline, with a light text in the light palettes and a black one in the dark palettes.

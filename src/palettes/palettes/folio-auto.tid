@@ -417,6 +417,11 @@ nk-field-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" 
 nk-field-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-lip"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-shade"/>
 nk-title-rule: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-title-rule"/>
+nk-stability-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-stability-tx"/>
+nk-stability-stable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-stability-stable"/>
+nk-stability-experimental: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-stability-experimental"/>
+nk-stability-deprecated: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-stability-deprecated"/>
+nk-stability-legacy: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-stability-legacy"/>
 nk-head-iris-1: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-head-iris-1"/>
 nk-head-iris-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-head-iris-2"/>
 nk-head-iris-3: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-head-iris-3"/>

@@ -278,6 +278,11 @@ nk-field-lip: #FFFCF01F
 nk-tab-shade: #00000052
 nk-tab-edge: #4F4D4A
 nk-title-rule: #403E3C
+nk-stability-tx: #100F0F
+nk-stability-stable: #7FC765
+nk-stability-experimental: #E9B021
+nk-stability-deprecated: #FB7668
+nk-stability-legacy: #68B5F9
 nk-head-iris-1: #AFACFF
 nk-head-iris-2: #E59DDF
 nk-head-iris-3: #FC9B8B

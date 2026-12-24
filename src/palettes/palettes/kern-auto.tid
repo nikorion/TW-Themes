@@ -148,6 +148,11 @@ wikilist-toolbar-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes
 wikilist-droplink-dragover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="wikilist-droplink-dragover"/>
 wikilist-button-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="wikilist-button-background"/>
 wikilist-button-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="wikilist-button-foreground"/>
+nk-stability-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-tx"/>
+nk-stability-stable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-stable"/>
+nk-stability-experimental: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-experimental"/>
+nk-stability-deprecated: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-deprecated"/>
+nk-stability-legacy: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-stability-legacy"/>
 nk-control-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-control-shade"/>
 nk-tab-content-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tab-content-shade"/>
 nk-tab-content-shade-wide: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tab-content-shade-wide"/>

@@ -277,6 +277,11 @@ nk-field-lip: transparent
 nk-tab-shade: #100F0F1F
 nk-tab-edge: transparent
 nk-title-rule: #CECDC3
+nk-stability-tx: #FFFCF0
+nk-stability-stable: #33790F
+nk-stability-experimental: #A55800
+nk-stability-deprecated: #AF3029
+nk-stability-legacy: #205EA6
 nk-head-iris-1: #4D3DA4
 nk-head-iris-2: #7F257B
 nk-head-iris-3: #961B10

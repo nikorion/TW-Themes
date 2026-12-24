@@ -283,6 +283,9 @@ const pairs = [
 	["stability-experimental", "background", 4.5, 0],
 	["stability-deprecated", "background", 4.5, 0],
 	["stability-legacy", "background", 4.5, 0],
+	// The solid badges of the themes (styles/controls), a small text; vivid grounds under a black ink in dark mode, 7:1 and
+	// Lc 50 there (choice of the user, 2026-12-24)
+	...["stable", "experimental", "deprecated", "legacy"].map((k) => ["nk-stability-tx", `nk-stability-${k}`, [4.5, 7], [75, 50]]),
 	["tiddler-editor-border", "background", 3, 0],
 	["primary", "tiddler-editor-background", 3, 0],
 	["primary", "background", 3, 0],

@@ -640,6 +640,20 @@ function build(mode) {
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
 		`nk-title-rule: ${hex("ui-2")}`,
 	];
+	// Badges of the status of a plugin (styles/controls): solid and vivid (choice of the user, 2026-12-24, variant 3 of the
+	// boards C:\transit\TW-Themes\pastilles-plugins in both modes). Light mode, under the paper: a leaf green, a burnt
+	// ochre (a yellow deep enough for a light text is a dull brown), and the red and blue 600 of Flexoki. Dark mode,
+	// under the black ink, like the tags: the same four hues, light. The keys stability-* stay the colours of the
+	// outlines drawn by the other themes.
+	const statusLines = [
+		`nk-stability-tx: ${FLEXOKI.base[dark ? "black" : "paper"]}`,
+		...Object.entries({
+			stable: [inGamut(0.51, 0.15, rad(138)), inGamut(0.76, 0.15, rad(138))],
+			experimental: [inGamut(0.54, 0.14, rad(58)), inGamut(0.79, 0.155, rad(84))],
+			deprecated: [FLEXOKI.red["600"], inGamut(0.72, 0.165, rad(28))],
+			legacy: [FLEXOKI.blue["600"], inGamut(0.75, 0.125, rad(247))],
+		}).map(([status, tones]) => `nk-stability-${status}: ${tones[dark ? 1 : 0]}`),
+	];
 	const order = (k) => { const [h, s] = k.split("-"); const i = (h === "base" ? BASE_STEPS : STEPS).indexOf(s); return Object.keys(FLEXOKI).indexOf(h) * 100 + (i < 0 ? 50 : i); };
 	const name = dark ? "Folio (Dark)" : "Folio (Light)";
 	return [
@@ -664,6 +678,7 @@ function build(mode) {
 		...effects.sparkles,
 		...effects.chrome,
 		...stateLines,
+		...statusLines,
 		...effects.headings,
 		...effects.frame,
 		...effects.siteTitle,

@@ -21,3 +21,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-23) -- Folio : l’en-tête des blocs de code du plugin Components est d’un gris profond au texte clair, ou d’une des 8 couleurs au choix. Une bordure du même ton entoure le bloc. Les lignes mises en valeur se détachent sur un gris à elles.
 * (2026-12-23) -- Folio : le code dans le texte devient framboise, sur le fond du tiddler avec une fine bordure grise, au lieu de la couleur du texte sur du gris. Dans la palette sombre, il atteint Lc 65 au lieu de 75, comme les liens, pour rester coloré.
 * (2026-12-24) -- Folio et Kern : le cadre du contenu des onglets et le bord des onglets redeviennent d’un gris neutre, sans la couleur d’accent.
+* (2026-12-24) -- Folio et Kern : dans les listes de plugins, le statut (stable, expérimental…) devient une pastille pleine et plus vive au lieu d’un simple contour, au texte clair dans les palettes claires et noir dans les palettes sombres.

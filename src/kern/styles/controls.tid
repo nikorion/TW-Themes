@@ -1273,6 +1273,31 @@ html .tc-plugin-info-chunk .tc-plugin-info-stability {
 	display: inline-block;
 	margin-block-start: 4px;
 }
+/* The badge itself: solid, text and ground given by the palette (nk-stability-*, choice of the
+   user, 2026-12-24); with a palette without these keys, the outline of Vanilla. The same when the plugin
+   is hovered, where Vanilla paints the badge in the colour of the background. */
+html .tc-plugin-info-chunk .tc-plugin-info-stability-stable {
+	--nk-status: var(--tpc-stability-stable);
+	--nk-status-ground: var(--tpc-nk-stability-stable);
+}
+html .tc-plugin-info-chunk .tc-plugin-info-stability-experimental {
+	--nk-status: var(--tpc-stability-experimental);
+	--nk-status-ground: var(--tpc-nk-stability-experimental);
+}
+html .tc-plugin-info-chunk .tc-plugin-info-stability-deprecated {
+	--nk-status: var(--tpc-stability-deprecated);
+	--nk-status-ground: var(--tpc-nk-stability-deprecated);
+}
+html .tc-plugin-info-chunk .tc-plugin-info-stability-legacy {
+	--nk-status: var(--tpc-stability-legacy);
+	--nk-status-ground: var(--tpc-nk-stability-legacy);
+}
+html .tc-plugin-info-chunk .tc-plugin-info-stability,
+html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk .tc-plugin-info-stability {
+	border-color: var(--nk-status-ground, var(--nk-status));
+	background-color: var(--nk-status-ground, transparent);
+	color: var(--tpc-nk-stability-tx, var(--nk-status));
+}
 /* A plugin of the lists of plugins, hovered: a solid primary in Vanilla, too garish (request of the
    user, 2026-12-20): the same surface and bar as an item chosen with the arrow keys. */
 html a.tc-tiddlylink.tc-plugin-info:hover {
@@ -1288,22 +1313,6 @@ html a.tc-tiddlylink.tc-plugin-info .tc-plugin-info-toggle button.tc-btn-invisib
 }
 html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk > svg {
 	fill: var(--tpc-muted-foreground);
-}
-html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk .tc-plugin-info-stability-stable {
-	border-color: var(--tpc-stability-stable);
-	color: var(--tpc-stability-stable);
-}
-html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk .tc-plugin-info-stability-experimental {
-	border-color: var(--tpc-stability-experimental);
-	color: var(--tpc-stability-experimental);
-}
-html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk .tc-plugin-info-stability-deprecated {
-	border-color: var(--tpc-stability-deprecated);
-	color: var(--tpc-stability-deprecated);
-}
-html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk .tc-plugin-info-stability-legacy {
-	border-color: var(--tpc-stability-legacy);
-	color: var(--tpc-stability-legacy);
 }
 
 /* ---------- Modals and notifications ---------- */
