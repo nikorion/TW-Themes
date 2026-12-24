@@ -74,8 +74,11 @@ plugins/nikorion/components: Callouts, badges, fiches, exemples et tableaux ; 
 plugins/nikorion/detect-language: Ouvre le wiki dans la langue du navigateur, si le plugin de cette langue est installé
 plugins/nikorion/dev-lingo: Aide à la traduction du contenu propre des wikis de développement et de démonstration de nikorion
 plugins/nikorion/dyntable: Dynamic Table : tableaux HTML modifiables, triables et paginés, tirés d’un filtre
+plugins/nikorion/editor: Éditeur CodeMirror 6 : WikiText en couleurs, mode prose, complétion et vérifications pendant la saisie
 plugins/nikorion/external-files: Dans un wiki Node.js, écrit les fichiers binaires déposés ou importés dans le dossier files/ et ne garde qu’un petit tiddler qui y renvoie
+plugins/nikorion/font-awesome: Icônes de Font Awesome 7 Free, embarquées dans le wiki
 plugins/nikorion/font-manager: Déposez des fichiers de police dans un wiki : ils deviennent des feuilles de style autonomes
+plugins/nikorion/highlight-languages: Langages en plus pour le plugin Highlight : WikiText, PowerShell, batch, GLSL, AutoIt, LaTeX, nginx, Apache
 plugins/nikorion/hover-tilt: Widget $HoverTilt, qui applique à tout contenu l’effet 3D d’inclinaison et de reflet de hover-tilt
 plugins/nikorion/math: Widget de calcul fondé sur Math.js
 plugins/nikorion/palette: Palette de couleurs conçue pour le thème PKM
