@@ -142,6 +142,11 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 :is(.tc-muted, .tc-tiddler-help) :is(.tc-muted, .tc-tiddler-help) {
 	font-size: inherit;
 }
+/* Its lines closer by the same share: the line height of the body text is a length, which the smaller size
+   alone does not shrink (request of the user, 2026-12-25) */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(.tc-muted, .tc-tiddler-help) {
+	line-height: calc(var(--tp-body-line-height) * 0.9375);
+}
 /* Hint in an empty field: the muted text, whole. The browsers fade it, under 4.5:1 (2026-12-25) */
 html :is(input, textarea)::placeholder {
 	color: var(--tpc-muted-foreground);
