@@ -198,7 +198,7 @@ Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026
 Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué et pour les liens du mode clair, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
 
 - Lc 90 pour le texte courant en mode clair, Lc 85 en mode sombre ;
-- Lc 75 au moins pour le code, dans les 2 modes, et pour les liens du mode clair ; Lc 65 pour les liens du mode sombre ;
+- Lc 75 au moins pour le code, dans les 2 modes, et pour les liens ;
 - Lc 45 et 4,5:1 pour le titre du wiki et les titres de tiddlers, du grand texte ;
 - Lc 60 pour le reste du texte de contenu ; le texte atténué des tiddlers n’y demande que 4,5:1 ;
 - Lc 45 pour le texte très atténué et les icônes ;
@@ -224,6 +224,8 @@ Une exception date du 21 décembre 2026 : en mode sombre, le lien interne desc
 Le même jour, les 3 liens du mode sombre sont descendus plus bas encore, à Lc 65 au lieu de 75, pour être plus colorés : `#65CFC4`, `#82C4FF` et `#C0B5FF`, aux clartés 0,788, 0,798 et 0,808. À Lc 75, l’écran ne pouvait presque plus saturer le bleu ni le violet, qui restaient des pastels. Leur chroma reste celui de Flexoki, là où l’écran le permet. Quelques heures plus tôt, le lien interne montait à 0,125 (`#38D2C5`) : il brillait comme un écran et ne s’accordait plus à la gouache mate des tags. Le contraste WCAG reste au niveau AAA, à 9,2:1 environ sur les tiddlers.
 
 Toujours le 22 décembre 2026, les liens du mode clair sont devenus plus vifs. Le lien externe et le lien visité reprennent la nuance 600 de Flexoki sans retouche. Le lien interne descend de son cyan 600 jusqu’à la clarté 0,49 (`#007169`), où il atteint Lc 75 même sous le papier glacé. Tous gardent Lc 75 sur les tiddlers, mais plus 7:1 : le minimum passe à 4,5:1, celui du niveau AA. Sur la page et sur du texte sélectionné, ils descendent vers Lc 70. La clarté de 0,42 ne sert donc plus qu’à la coloration du code.
+
+Le 25 décembre 2026, tous les liens reviennent à 7:1 et Lc 75, dans les 2 modes, pour ne plus passer sous le niveau Bronze d’APCA. En sombre, une seule couleur par lien vaut sur tous les fonds : `#7DE6DB`, `#B2DAFF` et `#D6D0FF`. En clair, le lien interne est `#00625B` et le lien externe `#18579E` sur le papier ; sur un fond teinté (surlignage, encadré, en-tête de tableau), ils prennent un ton plus foncé, `#004E49` et `#004489`. Les fonds des encadrés n’ont pas changé.
 
 La coloration syntaxique suit une autre règle depuis le 19 décembre 2026 au soir. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, et le vert tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
 

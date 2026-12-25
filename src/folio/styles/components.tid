@@ -19,6 +19,17 @@ html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table 
 html:root body.tc-body :is(.nk-callout, .nk-card, .nk-badge, .nk-code) {
 	border-radius: 2px;
 }
+/* Links on a tinted ground (callouts, header cells, messages, notices): the tones the palette made for highlighted
+   text, deeper in light mode so that they stay at 7:1 (choice of the user, 2026-12-25) */
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+	color: var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground));
+}
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:is(:link, :hover) {
+	color: var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground));
+}
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:visited {
+	color: var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited));
+}
 html:root body.tc-body .nk-callout-head {
 	border-start-end-radius: 2px;
 }

@@ -134,12 +134,18 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 }
 /* Muted text a little smaller than the text around it, 15px in the body (choice of the user,
    2026-12-24: at 16px its colour alone hardly set it apart; 14px judged too small). Its colours stay,
-   at 4.5:1 and Lc 60 at least; no thinner weight, which would ask for more contrast. */
-.tc-muted {
+   at 4.5:1 and Lc 60 at least; no thinner weight, which would ask for more contrast. The help text of
+   the core too (2026-12-25), which is the same muted text. */
+.tc-muted, .tc-tiddler-help {
 	font-size: 0.9375em;
 }
-.tc-muted .tc-muted {
+:is(.tc-muted, .tc-tiddler-help) :is(.tc-muted, .tc-tiddler-help) {
 	font-size: inherit;
+}
+/* Hint in an empty field: the muted text, whole. The browsers fade it, under 4.5:1 (2026-12-25) */
+html :is(input, textarea)::placeholder {
+	color: var(--tpc-muted-foreground);
+	opacity: 1;
 }
 /* the same number of characters per line for a whole paragraph of it */
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > .tc-muted {

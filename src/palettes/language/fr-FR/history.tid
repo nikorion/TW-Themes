@@ -23,3 +23,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-24) -- Folio et Kern : le cadre du contenu des onglets et le bord des onglets redeviennent d’un gris neutre, sans la couleur d’accent.
 * (2026-12-24) -- Folio et Kern : dans les listes de plugins, le statut (stable, expérimental…) devient une pastille pleine et plus vive au lieu d’un simple contour, au texte clair dans les palettes claires et noir dans les palettes sombres.
 * (2026-12-24) -- Folio : le code dans le texte reprend la couleur du texte, avec son fin contour. Dans la palette sombre, son fond est translucide et prend la couleur de ce qui est derrière, un callout par exemple. Folio et Kern : traits plus discrets autour des onglets.
+* (2026-12-25) -- Folio : 7:1 pour tout le texte sauf le texte atténué, et pour les icônes et les bordures des champs et des boutons ; liens à Lc 75 au moins dans les deux modes, plus foncés sur un fond teinté en mode clair. Un seul texte atténué, à Lc 60 au moins sur tous les fonds.

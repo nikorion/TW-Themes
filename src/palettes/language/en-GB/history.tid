@@ -23,3 +23,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-24) -- Folio and Kern: the frame around the content of tabs and the edges of the tabs are a neutral grey again, without the accent colour.
 * (2026-12-24) -- Folio and Kern: in the lists of plugins, the status (stable, experimental…) is a solid, livelier badge instead of an outline, with a light text in the light palettes and a black one in the dark palettes.
 * (2026-12-24) -- Folio: code within the text takes the colour of the text again, with its thin edge. In the dark palette its ground is translucent and takes the colour of what is behind, a callout for instance. Folio and Kern: fainter lines around the tabs.
+* (2026-12-25) -- Folio: 7:1 for all the text but the muted one, and for the icons and the borders of the fields and buttons; links at Lc 75 at least in both modes, deeper on a tinted ground in light mode. One muted text only, Lc 60 at least on every ground.

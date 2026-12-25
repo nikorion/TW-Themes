@@ -6,7 +6,7 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
-nk-flexoki-button-l33: #283835
+nk-flexoki-button-l34: #2C3B39
 nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-200: #CECDC3
@@ -19,8 +19,11 @@ nk-flexoki-base-900: #282726
 nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
 nk-flexoki-base-l24: #20201F
+nk-flexoki-base-l73f: #AAA9A6
 nk-flexoki-base-l90: #DEDDD2
-nk-flexoki-base-l77: #B7B5B0
+nk-flexoki-base-l78: #B9B7B1
+nk-flexoki-base-l79: #BCBAB5
+nk-flexoki-base-l73i: #ABA9A4
 nk-flexoki-base-l42: #4F4D4A
 nk-flexoki-red-150: #FDB2A2
 nk-flexoki-red-200: #F89A8A
@@ -51,7 +54,7 @@ nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-900: #122F2C
 nk-flexoki-cyan-l74: #53BFB4
 nk-flexoki-cyan-l24: #002626
-nk-flexoki-cyan-l79x: #65CFC4
+nk-flexoki-cyan-l86x: #7DE6DB
 nk-flexoki-cyan-l83c: #73DDD2
 nk-flexoki-blue-200: #92BFDB
 nk-flexoki-blue-300: #66A0C8
@@ -60,12 +63,12 @@ nk-flexoki-blue-850: #133051
 nk-flexoki-blue-950: #101A24
 nk-flexoki-blue-l27: #15283E
 nk-flexoki-blue-l26: #13253B
-nk-flexoki-blue-l80x: #82C4FF
+nk-flexoki-blue-l87x: #B2DAFF
 nk-flexoki-blue-l84c: #9FD1FF
 nk-flexoki-blue-l75: #71B4F0
 nk-flexoki-purple-300: #A699D0
 nk-flexoki-purple-l28: #2C223F
-nk-flexoki-purple-l81x: #C0B5FF
+nk-flexoki-purple-l88x: #D6D0FF
 nk-flexoki-purple-l85c: #CDC5FF
 nk-flexoki-magenta-300: #E47DA8
 nk-flexoki-magenta-900: #39172B
@@ -85,7 +88,7 @@ nk-ui: <<colour nk-flexoki-base-850>>
 nk-ui-2: <<colour nk-flexoki-base-800>>
 nk-ui-3: <<colour nk-flexoki-base-600>>
 nk-quote-bar: <<colour nk-flexoki-yellow-400>>
-nk-ui-field: <<colour nk-flexoki-base-600>>
+nk-ui-field: <<colour nk-flexoki-base-l73f>>
 nk-alert-bg: <<colour nk-flexoki-red-l31>>
 nk-panel-bg: <<colour nk-flexoki-base-850>>
 nk-info-bg: <<colour nk-flexoki-blue-l27>>
@@ -123,17 +126,15 @@ nk-tx: <<colour nk-flexoki-base-100>>
 nk-tx-edit: <<colour nk-flexoki-base-l90>>
 nk-tx-term: <<colour nk-flexoki-base-100>>
 nk-title: <<colour nk-flexoki-base-100>>
-nk-tx-2: <<colour nk-flexoki-base-l77>>
-nk-tx-muted: <<colour nk-flexoki-base-l77>>
-nk-tx-3: <<colour nk-flexoki-base-400>>
-nk-tx-3-page: <<colour nk-flexoki-base-400>>
-nk-icon: <<colour nk-flexoki-base-400>>
-nk-link: <<colour nk-flexoki-cyan-l79x>>
-nk-link-ext: <<colour nk-flexoki-blue-l80x>>
-nk-link-visited: <<colour nk-flexoki-purple-l81x>>
-nk-highlight-link: <<colour nk-flexoki-cyan-l79x>>
-nk-highlight-link-ext: <<colour nk-flexoki-blue-l80x>>
-nk-highlight-link-visited: <<colour nk-flexoki-purple-l81x>>
+nk-tx-2: <<colour nk-flexoki-base-l78>>
+nk-tx-muted: <<colour nk-flexoki-base-l79>>
+nk-icon: <<colour nk-flexoki-base-l73i>>
+nk-link: <<colour nk-flexoki-cyan-l86x>>
+nk-link-ext: <<colour nk-flexoki-blue-l87x>>
+nk-link-visited: <<colour nk-flexoki-purple-l88x>>
+nk-highlight-link: <<colour nk-flexoki-cyan-l86x>>
+nk-highlight-link-ext: <<colour nk-flexoki-blue-l87x>>
+nk-highlight-link-visited: <<colour nk-flexoki-purple-l88x>>
 nk-site-title: <<colour nk-flexoki-magenta-l70>>
 nk-hl-comment: <<colour nk-flexoki-base-300>>
 nk-hl-punct: <<colour nk-flexoki-base-200>>
@@ -155,7 +156,7 @@ nk-success-tx: <<colour nk-flexoki-green-300>>
 nk-download-bg: <<colour nk-flexoki-green-200>>
 nk-tab-line: <<colour nk-flexoki-base-l42>>
 nk-tab-edge: <<colour nk-flexoki-base-l42>>
-nk-button-bg: <<colour nk-flexoki-button-l33>>
+nk-button-bg: <<colour nk-flexoki-button-l34>>
 nk-info-badge: <<colour nk-flexoki-blue-l75>>
 nk-warning-badge: <<colour nk-flexoki-yellow-l75>>
 nk-danger-badge: <<colour nk-flexoki-red-l77>>
@@ -332,12 +333,12 @@ nk-tag-ink: #100F0F
 alert-background: <<colour nk-alert-bg>>
 alert-border: <<colour nk-flexoki-red-400>>
 alert-highlight: <<colour nk-alert-tx>>
-alert-muted-foreground: <<colour nk-tx-2>>
+alert-muted-foreground: <<colour nk-tx-muted>>
 background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
 button-background: <<colour nk-button-bg>>
 button-foreground: <<colour nk-tx>>
-button-border: <<colour nk-link>>
+button-border: <<colour nk-highlight-link>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-code-bg>>
 code-foreground: <<colour nk-tx>>
@@ -396,7 +397,7 @@ sidebar-controls-foreground: <<colour nk-icon>>
 sidebar-foreground-shadow: transparent
 sidebar-foreground: <<colour nk-tx-2>>
 sidebar-muted-foreground-hover: <<colour nk-tx>>
-sidebar-muted-foreground: <<colour nk-tx-3-page>>
+sidebar-muted-foreground: <<colour nk-tx-muted>>
 sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: <<colour nk-surface>>
 sidebar-tab-border-selected: <<colour tab-border-selected>>
@@ -404,14 +405,14 @@ sidebar-tab-border: <<colour tab-border>>
 sidebar-tab-divider: <<colour nk-tab-line>>
 sidebar-tab-foreground-selected: 
 sidebar-tab-foreground: <<colour tab-foreground>>
-sidebar-tiddler-link-foreground-hover: <<colour nk-link>>
+sidebar-tiddler-link-foreground-hover: <<colour nk-highlight-link>>
 sidebar-tiddler-link-foreground: <<colour nk-tx-2>>
 site-title-foreground: <<colour nk-site-title>>
 stability-stable: <<colour nk-success-tx>>
 stability-experimental: <<colour nk-warning-tx>>
 stability-deprecated: <<colour nk-danger>>
 stability-legacy: <<colour nk-info>>
-static-alert-foreground: <<colour nk-tx-3>>
+static-alert-foreground: <<colour nk-tx-muted>>
 tab-background-selected: <<colour nk-bg>>
 tab-background: <<colour nk-surface>>
 tab-border-selected: <<colour nk-tab-edge>>
@@ -454,13 +455,13 @@ toolbar-delete-button:
 toolbar-cancel-button: 
 toolbar-done-button: 
 untagged-background: <<colour nk-icon>>
-very-muted-foreground: <<colour nk-tx-3>>
+very-muted-foreground: <<colour nk-tx-muted>>
 wikilist-background: <<colour nk-surface>>
 wikilist-item: <<colour background>>
 wikilist-info: <<colour foreground>>
 wikilist-title: <<colour nk-tx-2>>
 wikilist-title-svg: <<colour wikilist-title>>
-wikilist-url: <<colour nk-tx-3>>
+wikilist-url: <<colour nk-tx-muted>>
 wikilist-button-open: <<colour nk-success>>
 wikilist-button-open-hover: <<colour nk-tx>>
 wikilist-button-reveal: <<colour nk-link>>

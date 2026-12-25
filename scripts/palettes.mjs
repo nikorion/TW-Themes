@@ -120,31 +120,42 @@ const FAMILIES = {
 		pick: "$:/plugins/nikorion/palettes/pick/folio",
 		name: "Folio (Auto)",
 		description: "Light or dark, following your system.",
-		apca: APCA,
-		// Secondary backgrounds (page, tabs, notices): muted text 4.5:1 there instead of 7:1, to keep
-		// the hierarchy of the text (choice of the user, 2026-12-08); its Lc is 45 above.
+		// Everything at 7:1 but the muted text (4.5:1) and the two large titles, and never under the bronze level of
+		// APCA (choice of the user, 2026-12-25): links Lc 75 in both modes, small text Lc 60 on every ground
+		apca: {
+			...APCA,
+			...Object.fromEntries(["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
+				.flatMap((l) => [[`${l}|background`, 75], [`${l}|page-background`, [60, 75]]])),
+			"sidebar-tiddler-link-foreground-hover|page-background": 75,
+			...Object.fromEntries(["muted-foreground|page-background", "muted-foreground|tab-background", "very-muted-foreground|background",
+				"static-alert-foreground|background", "sidebar-muted-foreground|page-background", "sidebar-foreground|page-background",
+				"sidebar-tiddler-link-foreground|page-background", "tab-foreground|tab-background",
+				"sidebar-tab-foreground|sidebar-tab-background", "alert-muted-foreground|alert-background"].map((k) => [k, 60])),
+		},
 		ratios: {
-			"muted-foreground|page-background": 4.5, "sidebar-foreground|page-background": 4.5,
-			"sidebar-tiddler-link-foreground|page-background": 4.5, "tab-foreground|tab-background": 4.5,
-			"sidebar-tab-foreground|sidebar-tab-background": 4.5, "alert-muted-foreground|alert-background": 4.5,
+			"alert-muted-foreground|alert-background": 4.5,
+			"tiddler-link-foreground|background": 7, "external-link-foreground|background": 7, "external-link-foreground-visited|background": 7,
+			"sidebar-tiddler-link-foreground-hover|page-background": 7,
+			"tiddler-controls-foreground|background": 7, "sidebar-controls-foreground|page-background": 7,
+			"tiddler-editor-border|background": 7,
 		},
 		pairs: [
 			["tiddler-border", "background", 0, [15, 0]],
 			["table-border", "background", 0, [15, 0]],
 			["blockquote-bar", "background", 0, 15],
 			// Controls (styles/controls.tid): label of a button 7:1 and Lc 60; border of the buttons,
-			// fields and menus 3:1 on every surface they stand on (WCAG 1.4.11); text of a list box
+			// fields and menus 7:1 on every surface they stand on (3:1 in WCAG 1.4.11); text of a list box
 			["button-foreground", "button-background", 7, 60],
-			["button-border", "background", 3, 0], ["button-border", "page-background", 3, 0],
-			["button-border", "modal-footer-background", 3, 0],
-			["tiddler-editor-border", "page-background", 3, 0], ["tiddler-editor-border", "modal-footer-background", 3, 0],
-			["dropdown-border", "dropdown-background", 3, 0],
+			["button-border", "background", 7, 0], ["button-border", "page-background", 7, 0],
+			["button-border", "modal-footer-background", 7, 0],
+			["tiddler-editor-border", "page-background", 7, 0], ["tiddler-editor-border", "modal-footer-background", 7, 0],
+			["dropdown-border", "dropdown-background", 7, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
 			// Text selected with the mouse (Vanilla), and in the editor (styles/codemirror.tid)
 			// The selected text and links keep their colours (currentColor), at the levels they have on the tiddler
 			["selection-foreground", "selection-background", 7, 85],
 			...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
-				.map((k) => [k, "selection-background", [4.5, 7], [60, 65]]),
+				.map((k) => [k, "selection-background", [4.5, 7], [60, 75]]),
 			["foreground", "nk-editor-selection-bg", 7, 60],
 			// Code selected there: 60% of the colour of the token, the rest of nk-editor-selection-tx
 			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [
@@ -152,14 +163,17 @@ const FAMILIES = {
 					.map((k) => [`nk-hl-${k}~nk-editor-selection-tx`, b, 7, 75]),
 				["nk-tx-edit~nk-editor-selection-tx", b, 7, 75], ["nk-hl-comment~nk-editor-selection-tx", b, 7, 60],
 			]),
-			// Links on highlighted text (styles/links.tid)
-			...["link", "link-ext", "link-visited"].map((k) => [`nk-highlight-${k}`, "highlight-background", 7, [75, 60]]),
+			// Links on tinted grounds (styles/links.tid, styles/components.tid): highlighted text, notices, callouts, header cells
+			...["link", "link-ext", "link-visited"].flatMap((k) => ["highlight-background", "notification-background", "alert-background",
+				"message-background", "footnote-target-background", "table-header-background",
+				...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`),
+				...CODE_HUES.map((h) => `nk-thead-${h}`)].map((b) => [`nk-highlight-${k}`, b, 7, 75])),
 			// Panels out of the flow (styles/notices.tid) and badges (plugin TW-Components), by kind: text,
-			// links (Lc 62 in dark mode, choice of the user, 2026-12-23), strip and icon
+			// links, strip and icon
 			...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].flatMap((k) => [
 				["foreground", `nk-${k}-bg`, 7, 85],
 				...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
-					.map((l) => [l, `nk-${k}-bg`, [4.5, 7], [75, 62]]),
+					.map((l) => [l, `nk-${k}-bg`, 7, 75]),
 				[`nk-${k}-line`, `nk-${k}-bg`, 3, 45],
 			]),
 			// Callouts and tinted header cells of the tables (plugin TW-Components, scripts/kinds.mjs)

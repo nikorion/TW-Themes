@@ -63,7 +63,7 @@ const FLEXOKI = {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["site-title", "tx-2", "tx-muted", "tx-edit", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
+const OKLCH = new Set(["site-title", "icon", "ui-field", "tx-2", "tx-muted", "tx-edit", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Accents used as text (links, syntax highlighting): one fixed OKLCH lightness per mode, as Flexoki
 // fixes its steps 600 and 400 (choice of the user, 2026-12-19, board plan6/liens.html, variant F).
@@ -92,8 +92,18 @@ const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // tiddlers but no longer 7:1 (4.5:1 at least, WCAG AA): a knowledge base is read by its links. External
 // and visited links are the 600 of Flexoki, as they are; the internal link, its cyan 600, is darkened
 // until it reaches Lc 75 under the glazed paper too. The other accents (code) keep ACCENT_TEXT_L.
-const LINK_LIGHT = { "link": 0.493, "link-ext": null, "link-visited": null };
-const LINK_DARK = { "link": 0.788, "link-ext": 0.798, "link-visited": 0.808 };
+// Since 2026-12-25 (choice of the user: everything at 7:1 but the muted text, and never under the bronze level of
+// APCA), 7:1 and Lc 75 in both modes. Dark mode: one colour per link for every ground it lies on (callouts, panels,
+// highlighted or selected text), paler than at Lc 65. Light mode: those values on the paper, a deeper tone on the
+// tinted grounds (role highlight-link).
+const LINK_LIGHT = { "link": 0.446, "link-ext": 0.458, "link-visited": null };
+const LINK_DARK = { "link": 0.859, "link-ext": 0.871, "link-visited": 0.877 };
+// The links the grounds were made for (callouts, panels, selection), before that day: the grounds, chosen by the
+// user on boards, keep their colours
+const GROUND_LINKS = {
+	light: ["#007169", "#205EA6", "#5E409D"],
+	dark: ["#65CFC4", "#82C4FF", "#C0B5FF"],
+};
 // tx-2, muted text (2026-12-08): under the glazed paper the next Flexoki step came near the body
 // text (800 in light mode with transparent tiddlers, 200 in dark mode with opaque ones); a grey
 // between two steps, just enough for the thresholds, keeps the hierarchy of the text (user's choice).
@@ -136,10 +146,7 @@ function solid(hue, lc) {
 	throw new Error(`no solid of ${hue} at Lc ${lc}`);
 }
 function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2], { linkLc = 65, from = 0.45, by = 0.002 } = {}) {
-	const tx = parse(FLEXOKI.base["100"]), links = [["link", "cyan"], ["link-ext", "blue"], ["link-visited", "purple"]].map(([k, of]) => {
-		const [, C, H] = toOklch(FLEXOKI[of]["400"]);
-		return parse(inGamut(LINK_DARK[k], C, H));
-	});
+	const tx = parse(FLEXOKI.base["100"]), links = GROUND_LINKS.dark.map(parse);
 	for (let L = from; L > 0.1; L -= by) {
 		const c = inGamut(L, chroma, h), b = parse(c);
 		if (Math.abs(apca(tx, b)) >= 85 && links.every((l) => ratio(l, b) >= 7 && Math.abs(apca(l, b)) >= linkLc)) return [hue, c];
@@ -175,7 +182,7 @@ const KIND_LEVEL = {
 // Tints of the callouts and of the header cells of the tables: scripts/kinds.mjs, from the pigments of Flexoki
 const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 	title: FLEXOKI.base[mode === "dark" ? "paper" : "black"], text: hex("tx"),
-	links: ["link", "link-ext", "link-visited"].map(hex), levels: { body: 85, thead: 85, link: 7 },
+	links: GROUND_LINKS[mode], levels: { body: 85, thead: 85, link: 7 },
 });
 // The rest of the code blocks of TW-Components (their headings: codeTints, scripts/kinds.mjs). Light mode: an edge all
 // around in the tone of the heading, to see the code better (requests of the user, 2026-12-23, for the light mode, then for both). A light
@@ -271,9 +278,9 @@ const TONED = {
 	"warning-badge-tx": { light: tint("yellow", "warning", 0.3, "tx") },
 	"danger-badge-tx": { light: tint("red", "danger", 0.45, "tx") },
 };
-// Links on those panels: Lc 62 in dark mode (choice of the user, 2026-12-23), 65 elsewhere
+// Links on those panels: the levels they have on the tiddlers (2026-12-25; Lc 62 in dark mode before)
 const KINDS = [...Object.keys(KIND_HUES), "note"];
-const ON_KINDS = KINDS.map((k) => [`${k}-bg`, [4.5, 7], [75, 62]]);
+const ON_KINDS = KINDS.map((k) => [`${k}-bg`, 7, 75]);
 const ROLES = [
 	// Backgrounds and borders (fixed)
 	["bg", "base", "paper", "950"], // tiddlers
@@ -304,10 +311,10 @@ const ROLES = [
 	["ui-2", "base", "200", "800"],
 	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // scrollbars, blockquote bar in light mode
 	["quote-bar", "base", "300", "700", [["bg", 0, 15]]],
-	// Border of the edit fields, buttons and drop-down menus: 3:1 (WCAG 1.4.11) on every surface they
+	// Border of the edit fields and drop-down menus: 7:1 (choice of the user, 2026-12-25; WCAG 1.4.11 asks 3:1) on every surface they
 	// stand on (tiddler, page for the sidebar search, inset for the modal footer); the field and the
 	// button have nearly the colour of the tiddler, so their border is what shows where they are.
-	["ui-field", "base", "300", "700", [["bg", 3, 0], ["bg-2", 3, 0], ["inset", 3, 0]]],
+	["ui-field", "base", "300", "700", [["bg", 7, 0], ["bg-2", 7, 0], ["inset", 7, 0]]],
 	// Alerts of the core (errors, lost connection): the soft red of Flexoki (choice of the user,
 	// 2026-12-19, board plan7/alertes.html, variant D; yellow before). Notifications ("saved"…) are
 	// not errors: the blue of the messages (message-bg), yellow until 2026-12-23.
@@ -351,9 +358,8 @@ const ROLES = [
 	// silver level of APCA asked Lc 83.5 for 17px text at weight 400 (choice of the user, 2026-12-11:
 	// 17px kept then, weight and contrast raised instead; muted text stays at Lc 60, 25 points below).
 	// A Lc given as [light, dark] differs by mode.
-	// Secondary backgrounds (page, tabs, notices): muted text needs 4.5:1 and Lc 45 there, not 7:1
-	// and Lc 60 (choice of the user, 2026-12-08): requiring the tiddler-background level on every
-	// surface pushed muted text up to the body text, and the hierarchy of the text was lost.
+	// Since 2026-12-25 (choice of the user) one muted text only, 4.5:1 and Lc 60 on every ground, set apart by its
+	// colour and its size (styles/typography); all the rest at 7:1, the sidebar and the tabs (tx-2) included.
 	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["editor-code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ...KINDS.map((k) => [`${k}-bg`, 7, 85])].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
@@ -362,27 +368,22 @@ const ROLES = [
 	// Dark mode: body text.
 	["tx-term", "base", "600", "100", [["bg", 7, [90, 85]]]],
 	["title", "base", "950", "100", [["bg", 7, 75]]],
-	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
+	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 7, 60], ["surface", 7, 60]]],
 	// Muted text in the tiddlers (muted-foreground, tiddler-subtitle-foreground), further from the body
 	// text than tx-2, which stays that of the sidebar and of the tabs (choice of the user, 2026-12-23,
 	// moderate variant): level AA is enough here, but 5.8:1 in light mode so that it keeps 4.5:1 on the
 	// grey surfaces. Never below Lc 60 (rule of the user): in dark mode this gives the grey of tx-2, Lc 52
 	// was tried and refused the same day.
-	["tx-muted", "base", "600", "500", [["bg", [5.8, 4.5], 60], ["bg-2", 4.5, 45], ["surface", 4.5, 45], ["alert-bg", 4.5, 45], ["panel-bg", 4.5, 45]]],
-	["tx-3", "base", "600", "500", [["bg", 4.5, 45]]], // very muted text, on the tiddlers
-	// Very muted text on the page (sidebar): 4.5:1 is the WCAG AA floor for any text, it cannot be
-	// relaxed; on the page background of the light palette, step 600 misses it (4.47:1), hence a role.
-	["tx-3-page", "base", "600", "500", [["bg-2", 4.5, 45]]],
-	["icon", "base", "500", "600", [["bg", 3, 45], ["bg-2", 3, 45]]],
-	// A ratio given as [light, dark] differs by mode: links in light mode, LINK_LIGHT above
-	["link", "cyan", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", [4.5, 7], 60], ["panel-bg", 4.5, [60, 45]], ...ON_KINDS]],
-	// Text on the page, outside the tiddlers: 4.5:1 at least (rule of the user, 2026-12-19), Lc 45 as
-	// the other text of the page
-	["link-ext", "blue", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45], ...ON_KINDS]],
-	["link-visited", "purple", "600", "400", [["bg", [4.5, 7], [75, 65]], ["bg-2", 4.5, 45], ...ON_KINDS]],
-	["highlight-link", "cyan", "600", "400", [["highlight-bg", 7, [75, 60]]]],
-	["highlight-link-ext", "blue", "600", "400", [["highlight-bg", 7, [75, 60]]]],
-	["highlight-link-visited", "purple", "600", "400", [["highlight-bg", 7, [75, 60]]]],
+	["tx-muted", "base", "600", "500", [["bg", [5.8, 4.5], 60], ["bg-2", 4.5, 60], ["surface", 4.5, 60], ["alert-bg", 4.5, 60]]],
+	["icon", "base", "500", "600", [["bg", 7, 45], ["bg-2", 7, 45]]],
+	// Links: LINK_LIGHT and LINK_DARK above
+	["link", "cyan", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]], ...ON_KINDS]],
+	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]], ...ON_KINDS]],
+	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]], ...ON_KINDS]],
+	// The same links on a tinted ground (highlighted text, callouts, header cells, page, notices; styles/links and
+	// styles/components), deeper in light mode, those of the text in dark mode
+	...[["highlight-link", "cyan"], ["highlight-link-ext", "blue"], ["highlight-link-visited", "purple"]]
+		.map(([k, hue]) => [k, hue, "600", "400", ["highlight-bg", "bg-2", "surface", "alert-bg", "message-bg", "footnote-bg", "selection-bg"].map((b) => [b, 7, 75])]),
 	// Plain site title and tiddler titles (choice of the user, 2026-12-21): the magenta of Flexoki, 600 as it
 	// is in light mode; in dark mode its 400 (#CE5D97, Lc 35) lightened just to Lc 45. Large text only.
 	["site-title", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
@@ -433,11 +434,11 @@ const ROLES = [
 // same day: as they were, 4.9:1 on the blue 150). Checked in scripts/palettes.mjs
 const EDITOR_SELECTION_TX = { light: "base-black", dark: "base-paper" };
 const KEYS = {
-	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-2",
+	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-muted",
 	"background": "bg", "blockquote-bar": "quote-bar",
 	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
 	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
-	"button-background": "button-bg", "button-foreground": "tx", "button-border": "link",
+	"button-background": "button-bg", "button-foreground": "tx", "button-border": "highlight-link",
 	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "tx",
 	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
@@ -457,12 +458,12 @@ const KEYS = {
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
 	"selection-background": "selection-bg", "selection-foreground": "currentColor", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
-	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-3-page",
+	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-muted",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
 	"sidebar-tab-divider": "tab-line", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",
-	"sidebar-tiddler-link-foreground-hover": "link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
+	"sidebar-tiddler-link-foreground-hover": "highlight-link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
 	"stability-stable": "success-tx", "stability-experimental": "warning-tx", "stability-deprecated": "danger", "stability-legacy": "info",
-	"static-alert-foreground": "tx-3",
+	"static-alert-foreground": "tx-muted",
 	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "tab-edge", "tab-border": "tab-edge", "tab-divider": "tab-line",
 	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",
 	"table-border": "ui-2", "table-footer-background": "surface-2", "table-header-background": "surface",
@@ -477,9 +478,9 @@ const KEYS = {
 	"tiddler-subtitle-foreground": "tx-muted", "tiddler-title-foreground": "site-title",
 	"toolbar-new-button": "", "toolbar-options-button": "", "toolbar-save-button": "", "toolbar-info-button": "", "toolbar-edit-button": "",
 	"toolbar-close-button": "", "toolbar-delete-button": "", "toolbar-cancel-button": "", "toolbar-done-button": "",
-	"untagged-background": "icon", "very-muted-foreground": "tx-3",
+	"untagged-background": "icon", "very-muted-foreground": "tx-muted",
 	"wikilist-background": "surface", "wikilist-item": "=background", "wikilist-info": "=foreground", "wikilist-title": "tx-2",
-	"wikilist-title-svg": "=wikilist-title", "wikilist-url": "tx-3",
+	"wikilist-title-svg": "=wikilist-title", "wikilist-url": "tx-muted",
 	"wikilist-button-open": "success", "wikilist-button-open-hover": "tx", "wikilist-button-reveal": "link", "wikilist-button-reveal-hover": "tx",
 	"wikilist-button-remove": "danger", "wikilist-button-remove-hover": "tx",
 	"wikilist-toolbar-background": "surface", "wikilist-toolbar-foreground": "tx-2", "wikilist-droplink-dragover": "delete-bg",
@@ -557,7 +558,7 @@ function build(mode) {
 				L += dark ? 0.002 : -0.002;
 				if (L <= 0 || L >= 1) throw new Error(`${mode}: no OKLCH lightness of ${hue} passes for role ${name}`);
 			}
-			const step = `l${Math.round(toOklch(c)[0] * 100)}${name.startsWith("highlight-") ? "h" : ""}`; // h: on the highlight
+			const step = `l${Math.round(toOklch(c)[0] * 100)}${name.startsWith("highlight-") ? "h" : { "icon": "i", "ui-field": "f" }[name] ?? ""}`; // h: on the highlight; i, f: icons, fields
 			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
 			tones.set(`${hue}-${step}`, c);
 			roles.set(name, { hue, step });
