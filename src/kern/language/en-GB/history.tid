@@ -40,4 +40,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-24) -- With the mouse: larger titles for the wiki and the tiddlers, icon buttons 44 pixels wide, twice as much margin in the tiddlers, fainter thin lines, softer main scrollbars. In edit mode, the title has the font and the size it has when shown, and the cross of a tag has the colour of its text.
 * (2026-12-24) -- A title too long to fit on one line beside the buttons of its tiddler goes under them and takes the whole width, as in edit mode.
 * (2026-12-25) -- The help text of TiddlyWiki is a little smaller too, like the other muted text, and the hint of an empty field is no longer faded.
-* (2026-12-25) -- The contents of a plugin, in the control panel, are shown as a tree: its own tiddlers first, then the others, among them the tiddlers of TiddlyWiki that it replaces. The Plugin Info Tree plugin is no longer needed: remove it if your wiki has it.
+* (2026-12-25) -- The contents of a plugin, in the control panel, are shown as a tree: its own tiddlers first, then the others, among them the tiddlers of TiddlyWiki that it replaces.
