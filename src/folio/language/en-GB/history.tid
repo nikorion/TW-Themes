@@ -44,3 +44,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-24) -- Callouts without a title: the bright colour goes from a line at the edge to the band of the icon. Corners nearly square on the callouts, cards, badges, code blocks and tables, and a texture of gouache on the tags.
 * (2026-12-24) -- A title too long to fit on one line beside the buttons of its tiddler goes under them and takes the whole width, as in edit mode.
 * (2026-12-25) -- The help text of TiddlyWiki is a little smaller too, like the other muted text, and the hint of an empty field is no longer faded.
+* (2026-12-25) -- The contents of a plugin, in the control panel, are shown as a tree: its own tiddlers first, then the others, among them the tiddlers of TiddlyWiki that it replaces. The Plugin Info Tree plugin is no longer needed: remove it if your wiki has it.

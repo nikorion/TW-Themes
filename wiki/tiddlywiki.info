@@ -8,7 +8,6 @@
         "nikorion/scroll-layout",
         "tiddlywiki/highlight",
         "tiddlywiki/katex",
-        "nikorion/plugin-info-tree",
         "nikorion/math",
         "nikorion/detect-language",
         "nikorion/dev-lingo"

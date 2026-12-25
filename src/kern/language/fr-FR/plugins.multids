@@ -83,9 +83,7 @@ plugins/nikorion/hover-tilt: Widget $HoverTilt, qui applique à tout contenu l�
 plugins/nikorion/math: Widget de calcul fondé sur Math.js
 plugins/nikorion/palette: Palette de couleurs conçue pour le thème PKM
 plugins/nikorion/pkm: Les champs d’un wiki de gestion des connaissances personnelles : définitions, vocabulaires, icônes, libellés et traductions, une API de lecture, et leurs commandes dans l’éditeur de tiddlers et les colonnes de Dynamic Table
-plugins/nikorion/plugin-info-tree: Affiche en arbre l’onglet du contenu d’un plugin
 plugins/nikorion/scroll-layout: Zones de défilement indépendantes : tiddlers, onglets de la barre latérale et contenu des onglets
-plugins/nikorion/tiny-bootstrap: Classes CSS d’utilitaires et de composants de Bootstrap 5, extraites de Shiraz, sans effet si Shiraz est installé
 themes/nikorion/pkm: Thème conçu pour le plugin PKM
 plugins/kookma/commander: Gestion des tiddlers en lot : titres, tags et champs
 plugins/oeyoews/tiddlywiki-codemirror-6: Éditeur CodeMirror 6 (version dérivée de nikorion)

@@ -1,0 +1,99 @@
+created: 20261225120000000
+creator: nikorion
+modified: 20261225120000000
+modifier: nikorion
+title: $:/core/ui/PluginInfo/Default/contents
+type: text/vnd.tiddlywiki
+
+<!-- Replaces the flat list of the core (Contents tab of a plugin, in the control panel) with a tree: the
+tiddlers under the title of the plugin, then the others (overrides of the core or of other plugins, global
+tiddlers). A folder that holds only one folder is joined to it. The procedures come from the "tree" macro
+of the core, for a list of titles. Compare on each TiddlyWiki upgrade. -->
+\whitespace trim
+
+\procedure nk-plugin-tree-leaf(prefix,chunk)
+\whitespace trim
+<$let full-title={{{ [<prefix>addsuffix<chunk>] }}}>
+<li>
+<span>{{$:/core/images/file}}</span>&#32;<$link to=<<full-title>>><$text text=<<chunk>>/></$link>
+</li>
+</$let>
+\end
+
+\procedure nk-plugin-tree-branch(source,prefix,chunk)
+\whitespace trim
+<$let full={{{ [<prefix>addsuffix<chunk>] }}}
+	files={{{ [enlist<source>removeprefix<full>splitbefore[/]!suffix[/]] +[count[]] }}}
+	folders={{{ [enlist<source>removeprefix<full>splitbefore[/]suffix[/]] +[count[]] }}}
+	folder={{{ [enlist<source>removeprefix<full>splitbefore[/]suffix[/]] }}}
+	state={{{ [[$:/state/tree/plugin-info/]addsuffix<full>] }}}>
+<%if [<files>match[0]then<folders>match[1]] %>
+<$transclude $variable="nk-plugin-tree-branch" source=<<source>> prefix=<<prefix>> chunk={{{ [<chunk>addsuffix<folder>] }}}/>
+<%else%>
+<li>
+<$reveal type="nomatch" stateTitle=<<state>> text="show">
+<$button setTitle=<<state>> setTo="show" class="tc-btn-invisible" aria-expanded="false">
+{{$:/core/images/folder}}&#32;<$text text=<<chunk>>/>
+</$button>
+</$reveal>
+<$reveal type="match" stateTitle=<<state>> text="show">
+<$button setTitle=<<state>> setTo="hide" class="tc-btn-invisible" aria-expanded="true">
+{{$:/core/images/folder}}&#32;<$text text=<<chunk>>/>
+</$button>
+</$reveal>
+&#32;<span>(<$count filter="[enlist<source>prefix<full>] -[<full>]"/>)</span>
+<$reveal type="match" stateTitle=<<state>> text="show">
+<$transclude $variable="nk-plugin-tree-node" source=<<source>> prefix=<<full>>/>
+</$reveal>
+</li>
+<%endif%>
+</$let>
+\end
+
+\procedure nk-plugin-tree-node(source,prefix)
+\whitespace trim
+<ol>
+<$list filter="[enlist<source>removeprefix<prefix>splitbefore[/]sort[]!suffix[/]]" variable="chunk">
+<$transclude $variable="nk-plugin-tree-leaf" prefix=<<prefix>> chunk=<<chunk>>/>
+</$list>
+<$list filter="[enlist<source>removeprefix<prefix>splitbefore[/]sort[]suffix[/]]" variable="chunk">
+<$transclude $variable="nk-plugin-tree-branch" source=<<source>> prefix=<<prefix>> chunk=<<chunk>>/>
+</$list>
+</ol>
+\end
+
+<!-- An attribute keeps only the first result of a filter: format:titlelist and join make one string of the
+list. The others start at "$:/", unless one of them is not a system tiddler. -->
+<$let own-prefix={{{ [<currentTiddler>addsuffix[/]] }}}
+	own={{{ [<currentTiddler>plugintiddlers[]prefix<own-prefix>] +[format:titlelist[]join[ ]] }}}
+	others={{{ [<currentTiddler>plugintiddlers[]!prefix<own-prefix>] +[format:titlelist[]join[ ]] }}}
+	others-prefix={{{ [enlist<others>!prefix[$:/]limit[1]then[]] ~[[$:/]] }}}>
+
+<%if [<own>!is[blank]] [<others>!is[blank]] %>
+
+! <<kern-lingo PluginContents/Heading>>
+
+<%endif%>
+
+<%if [<own>!is[blank]] %>
+
+!! <<kern-lingo PluginContents/Own>>
+
+<div class="tc-tree">
+<span><$text text=<<own-prefix>>/></span>
+<$transclude $variable="nk-plugin-tree-node" source=<<own>> prefix=<<own-prefix>>/>
+</div>
+
+<%endif%>
+
+<%if [<others>!is[blank]] %>
+
+!! <<kern-lingo PluginContents/Others>>
+
+<div class="tc-tree">
+<$transclude $variable="nk-plugin-tree-node" source=<<others>> prefix=<<others-prefix>>/>
+</div>
+
+<%endif%>
+
+</$let>
