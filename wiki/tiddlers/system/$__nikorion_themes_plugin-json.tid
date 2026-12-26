@@ -7,7 +7,7 @@ type: text/vnd.tiddlywiki
 
 <!--
 Build template: the JSON file of one plugin, rendered once per theme and for the other plugins of src/ by
-`--render [plugin-type[theme]prefix[$:/themes/nikorion/]] [[$:/plugins/nikorion/palettes]] [[$:/plugins/nikorion/fonts]] [[$:/plugins/nikorion/scroll-layout]] … $:/nikorion/themes/plugin-json`.
+`--render [plugin-type[theme]prefix[$:/themes/nikorion/]] [[$:/plugins/nikorion/palettes]] [[$:/plugins/nikorion/fonts]] [[$:/plugins/nikorion/layout]] … $:/nikorion/themes/plugin-json`.
 The core exporter cannot do it: its exportFilter is evaluated without the current tiddler.
 -->
 <$macrocall $name="jsontiddlers" filter={{{ [<currentTiddler>format:titlelist[]] }}} $output="text/raw"/>

@@ -1,0 +1,85 @@
+/* The scrollbars of the story river and of the tabs of the sidebar (modules/scrollbar.js), in place of
+   those of the browser: the same in all of them. That of the river stands 3px before the line
+   (--nk-layout-bar-end, its right edge, set in styles.tid), that of the tabs
+   beside their frame, in the middle of the margin of the sidebar (10px, base.css), so that it reads as
+   the scrollbar of the whole panel (request of the user, 2026-12-24). The zone to grab is 10px wider than
+   the bar drawn in it, and goes to the edge of the window for the tabs. */
+html :is(.tc-story-river, .tc-tab-content.tc-sidebar-tabs-main) {
+	scrollbar-width: none !important;
+	scrollbar-gutter: auto !important;
+}
+html :is(.tc-story-river, .tc-tab-content.tc-sidebar-tabs-main)::-webkit-scrollbar {
+	display: none;
+}
+.nk-layout-bar.nk-layout-bar {
+	display: flex; /* hidden on a narrow window: narrow.css */
+	flex-direction: column;
+	position: fixed;
+	width: calc(var(--nk-scrollbar-width) + 10px);
+	z-index: 9;
+	touch-action: none;
+	user-select: none;
+}
+.nk-layout-bar.nk-layout-bar-river {
+	top: var(--tp-story-top, 0px);
+	bottom: 0;
+	left: calc(var(--nk-layout-bar-end) - var(--nk-scrollbar-width) - 10px);
+}
+.nk-layout-bar.nk-layout-bar-tabs {
+	--nk-layout-bar-margin: max(0px, (10px - var(--nk-scrollbar-width)) / 2);
+	box-sizing: border-box;
+	width: calc(var(--nk-scrollbar-width) + 10px + var(--nk-layout-bar-margin));
+	padding-inline-end: var(--nk-layout-bar-margin);
+}
+.nk-layout-bar.nk-layout-bar-idle {
+	visibility: hidden;
+}
+.nk-layout-bar-track {
+	flex: 1;
+	min-height: 0;
+	margin-inline-start: 10px;
+	border-radius: var(--nk-scrollbar-radius);
+	background: var(--nk-scrollbar-track-color);
+}
+.nk-layout-bar-thumb {
+	border-radius: var(--nk-scrollbar-radius);
+	background: var(--nk-scrollbar-thumb-color);
+	transition: background-color 0.15s ease-in;
+}
+/* barely lighter under the pointer (request of the user, 2026-12-24) */
+.nk-layout-bar:is(:hover, .nk-layout-bar-dragging) .nk-layout-bar-thumb {
+	background: var(--nk-scrollbar-thumb-hover-color);
+	transition: background-color 0.2s ease-out;
+}
+/* The arrows: the ends of the zone the bar moves in. Always as bright (request of the user, 2026-12-24). */
+.nk-layout-bar-arrow {
+	flex: none;
+	height: 18px;
+	color: var(--nk-scrollbar-thumb-color);
+	transition: color 0.15s ease-in;
+}
+.nk-layout-bar-arrow svg {
+	display: block;
+	width: 10px;
+	height: 18px;
+	margin-inline-start: calc(5px + var(--nk-scrollbar-width) / 2); /* centred on the bar */
+	fill: currentColor;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+.nk-layout-bar-arrow:hover {
+	color: var(--nk-scrollbar-thumb-hover-color);
+}
+@media (forced-colors: active) {
+	.nk-layout-bar-thumb {
+		forced-color-adjust: none;
+		background: CanvasText !important;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.nk-layout-bar-thumb,
+	.nk-layout-bar-arrow {
+		transition: none;
+	}
+}

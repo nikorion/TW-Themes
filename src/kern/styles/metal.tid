@@ -59,7 +59,7 @@ type: text/vnd.tiddlywiki
    mode until 2026-12-12, then at the thresholds with the highest chroma (request of the user). No
    light at rest (choice of the user, 2026-12-12): a bright band (nk-site-iris-flash), off to
    the left of the title, crosses it only while its own scroller scrolls (the sidebar of Vanilla, or of
-   scroll-layout later; scroll(nearest), not the page), over the first 2em of scroll, about the height
+   nikorion Layout later; scroll(nearest), not the page), over the first 2em of scroll, about the height
    of the title above the top of the sidebar: gone to the right when the title leaves, back to the
    left when the sidebar returns to the top. Off, so nothing to see, when the scroller does not
    overflow (inactive timeline), with less motion, or without scroll timelines.

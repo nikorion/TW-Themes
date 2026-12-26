@@ -1716,7 +1716,7 @@ html:root body.tc-body .tc-sidebar-search .tc-search:has(input:focus-visible) {
 	outline-offset: -2px;
 }
 /* The scrollbars drawn by the browser, horizontal or vertical (long code, wide table, lists, editors): the
-   shape of those that scroll-layout draws for the story river and the tabs of the sidebar, 6px thick and
+   shape of those that nikorion Layout draws for the story river and the tabs of the sidebar, 6px thick and
    rounded, but in the grey of the palette, so that these two stand out (choice of the user, 2026-12-24;
    refused: their full colour, and the same softened). In the standard layout, the page and the sidebar scroll
    in their place, in their colour. Chromium and Safari: ::-webkit-scrollbar, which any scrollbar-width or

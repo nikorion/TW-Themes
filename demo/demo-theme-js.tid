@@ -8,9 +8,9 @@ type: text/vnd.tiddlywiki
 \rules only html macrocallinline transcludeinline codeinline commentblock
 <!--
 Build template: docs/demo-theme.js, the look of the online demos of every nikorion plugin (Folio, its palettes
-and fonts, Scroll Layout). Each demo loads it before TiddlyWiki starts, instead of holding a copy: publishing
+and fonts, nikorion Layout). Each demo loads it before TiddlyWiki starts, instead of holding a copy: publishing
 TW-Themes is enough to update them all. $tw.preloadTiddlers is the entry point of boot.js for this.
 -->
 `/* Theme of the nikorion demos, built from https://github.com/nikorion/TW-Themes (MIT License; fonts: see their licences) */
 window.$tw = window.$tw || Object.create(null);
-$tw.preloadTiddlers = ($tw.preloadTiddlers || []).concat(`<$macrocall $name="jsontiddlers" filter="[[$:/themes/nikorion/folio]] [[$:/plugins/nikorion/palettes]] [[$:/plugins/nikorion/fonts]] [[$:/plugins/nikorion/scroll-layout]]" $output="text/raw"/>`);`
+$tw.preloadTiddlers = ($tw.preloadTiddlers || []).concat(`<$macrocall $name="jsontiddlers" filter="[[$:/themes/nikorion/folio]] [[$:/plugins/nikorion/palettes]] [[$:/plugins/nikorion/fonts]] [[$:/plugins/nikorion/layout]]" $output="text/raw"/>`);`

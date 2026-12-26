@@ -1,0 +1,31 @@
+/* Narrow window, under the breakpoint of the sidebar in the theme: the sidebar stands above the tiddlers
+   and the page scrolls as a whole, as in the standard layout. What follows is undone above the
+   breakpoint by base.css and splitter.css, or by the last rule of this file.
+
+   Its tabs are folded under a button (sidebar-tabs-button.tid): a list of a hundred links stood
+   between the top of the page and the first tiddler. Unfolded, a long tab scrolls by itself, so the
+   tiddlers always stay near. A browser without :has() shows them unfolded. */
+.nk-layout-bar,
+.nk-layout-splitter,
+html button.nk-layout-splitter-reset {
+	display: none;
+}
+.tc-sidebar-header:has(.nk-layout-tabs-button[aria-expanded="false"]) .tc-sidebar-lists.tc-sidebar-tabs {
+	display: none;
+}
+.tc-tab-content.tc-sidebar-tabs-main {
+	max-height: 50vh;
+	overflow-y: auto;
+}
+html button.nk-layout-tabs-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	min-height: 44px;
+	margin-block: 4px;
+}
+html button.nk-layout-tabs-button svg {
+	width: 0.8em;
+	height: 0.8em;
+	fill: currentColor;
+}

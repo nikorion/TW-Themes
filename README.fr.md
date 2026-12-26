@@ -7,7 +7,7 @@
 
 TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans `src/<thème>/`. Un seul wiki de dev les montre tous : vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Demo et modifiez le thème depuis le navigateur.
 
-Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre : Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (`src/palettes/`), pour que chaque palette soit présente quel que soit le thème actif. Scroll Layout (`src/scroll-layout/`), une mise en page où les tiddlers et la barre latérale défilent séparément, est conçu ici aussi, car il doit aller avec chaque thème.
+Le dépôt contient 2 thèmes, tous deux expérimentaux et indépendants l’un de l’autre : Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Leurs palettes sont dans un plugin à part, nikorion Palettes (`src/palettes/`), pour que chaque palette soit présente quel que soit le thème actif. nikorion Layout (`src/layout/`), une mise en page où les tiddlers et la barre latérale défilent séparément, est conçu ici aussi, car il doit aller avec chaque thème.
 
 Le travail se range en trois couches. Un socle commun, le même dans chaque thème, rend l’interface accessible, lisible, ergonomique et élégante. Chaque thème y ajoute son propre caractère (apparence, esthétique, agencement) et fonctionne avec n’importe quelle palette. Les palettes de nikorion suivent les mêmes buts et vont bien dans chaque thème ; elles donnent toutes les clés de la palette Vanilla, pour servir aussi à d’autres thèmes.
 
@@ -18,10 +18,10 @@ Le travail se range en trois couches. Un socle commun, le même dans chaque thè
 **Depuis la bibliothèque de plugins nikorion** (TiddlyWiki propose ensuite chaque nouvelle version en mise à jour) :
 
 1. Sur [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), glissez le bouton **Bibliothèque de plugins nikorion** sur votre wiki (une fois par wiki).
-2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Folio** ou **Kern**, parmi les thèmes. Vérifiez que **nikorion Palettes** et **nikorion Fonts** viennent avec. **Scroll Layout** est facultatif.
+2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Folio** ou **Kern**, parmi les thèmes. Vérifiez que **nikorion Palettes** et **nikorion Fonts** viennent avec. **nikorion Layout** est facultatif.
 3. Enregistrez et rechargez le wiki, puis choisissez le thème dans *Panneau de configuration → Apparence → Thème*. Un thème ne peut pas se choisir lui-même : TiddlyWiki lit `$:/theme` avant de charger les plugins de thème.
 
-**À la main** : téléchargez le thème, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) ou [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), avec [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) et [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), et glissez-les sur votre wiki. [`TW-Scroll-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Scroll-Layout-Plugin.json) est facultatif.
+**À la main** : téléchargez le thème, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) ou [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), avec [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) et [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), et glissez-les sur votre wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) est facultatif.
 
 **Avec Node.js, depuis les sources** : liez `src/<thème>`, `src/palettes` et `src/fonts` sous les noms `nikorion/<thème>`, `nikorion/palettes` et `nikorion/fonts` dans le dossier désigné par `TIDDLYWIKI_PLUGIN_PATH`, puis ajoutez-les aux `plugins` du `tiddlywiki.info` du wiki. Gardez `tiddlywiki/vanilla` dans ses `themes` : les deux thèmes en ont besoin.
 
@@ -38,7 +38,7 @@ pnpm palettes # régénère les tons des effets de Kern et les palettes Auto, co
 pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern
 pnpm grain    # régénère le grain du papier des tiddlers de Folio
 pnpm socle    # contrôle que chaque thème porte le même socle commun
-pnpm lint     # contrôle les modules JavaScript de Scroll Layout
+pnpm lint     # contrôle les modules JavaScript de nikorion Layout
 ```
 
 Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le serveur de dev. `pnpm folio` et `pnpm palettes` importent aussi leurs mesures de contraste d’un projet voisin, situé quatre dossiers plus haut : `documents/documentation-numerique`. Sans lui, ces 2 commandes s’arrêtent sur une erreur ; les thèmes se construisent quand même, car les palettes qu’elles écrivent sont commitées.
@@ -62,11 +62,11 @@ Pendant que `pnpm dev` tourne, tout ce que vous créez ou modifiez dans le navig
 
 - un tiddler qu’un thème livre déjà met à jour son fichier source ;
 - un nouveau tiddler va au thème auquel son titre appartient (`$:/themes/nikorion/<thème>/…`), sinon au thème actif (Folio quand Vanilla est actif) ;
-- un tiddler de Scroll Layout met aussi à jour sa source, feuilles de style et modules compris (un module modifié redémarre le wiki) ;
+- un tiddler de nikorion Layout met aussi à jour sa source, feuilles de style et modules compris (un module modifié redémarre le wiki) ;
 - dans ce thème, le genre du tiddler choisit le dossier : `overrides/` pour un titre que le cœur, Vanilla ou un autre plugin livre déjà, puis `images/`, `styles/`, `palettes/`, `procedures/`, `ui/`, `config/`, et `content/` pour tout le reste ;
 - un tiddler supprimé dans le navigateur supprime son fichier source ou sa ligne de `.multids`, après une confirmation qui le nomme et dit ce que git peut restaurer.
 
-Les fichiers présents dans `wiki/tiddlers/` au démarrage du serveur restent dans le wiki, de même que `$:/theme`, `$:/palette`, `$:/layout` et la place de la ligne de Scroll Layout, que git ignore : chaque ordinateur garde son propre choix. Les règles sont dans le champ `twDev.writeBack` de `package.json` et appliquées par `tw-dev` ; le tiddler *Edits here become the theme* les donne en entier.
+Les fichiers présents dans `wiki/tiddlers/` au démarrage du serveur restent dans le wiki, de même que `$:/theme`, `$:/palette`, `$:/layout` et la place de la ligne de nikorion Layout, que git ignore : chaque ordinateur garde son propre choix. Les règles sont dans le champ `twDev.writeBack` de `package.json` et appliquées par `tw-dev` ; le tiddler *Edits here become the theme* les donne en entier.
 
 ## Ajouter un thème
 
@@ -86,7 +86,7 @@ Le build produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème à la 
 
 `pnpm build` écrit dans `docs/` une démo en lecture seule : le wiki de dev sans les outils d’édition, ouvert sur le Dashboard et la page Demo avec Folio. Les fichiers de `demo/` règlent le thème et la page d’accueil, et masquent les boutons qui créent ou modifient des tiddlers.
 
-**Le thème des autres démos.** La construction écrit aussi `docs/demo-theme.js` : Folio, nikorion Palettes, nikorion Fonts et Scroll Layout en un seul script. La démo d’un plugin de nikorion le charge depuis ce site avant le démarrage de TiddlyWiki : publier TW-Themes met donc à jour l’apparence de ces démos, sans les reconstruire. Si le script ne se charge pas, la démo s’ouvre avec Vanilla. `pnpm check`, lancé à la fin de la construction, ouvre un wiki avec ce script dans Chrome, en clair et en sombre, et bloque la publication si Folio n’apparaît pas ou si une erreur se produit.
+**Le thème des autres démos.** La construction écrit aussi `docs/demo-theme.js` : Folio, nikorion Palettes, nikorion Fonts et nikorion Layout en un seul script. La démo d’un plugin de nikorion le charge depuis ce site avant le démarrage de TiddlyWiki : publier TW-Themes met donc à jour l’apparence de ces démos, sans les reconstruire. Si le script ne se charge pas, la démo s’ouvre avec Vanilla. `pnpm check`, lancé à la fin de la construction, ouvre un wiki avec ce script dans Chrome, en clair et en sombre, et bloque la publication si Folio n’apparaît pas ou si une erreur se produit.
 
 ## Les règles communes aux thèmes
 
@@ -137,7 +137,7 @@ Kern emploie les mêmes polices que Folio, sauf Rochester.
 | `src/<thème>/` | Sources d’un plugin de thème |
 | `src/<thème>/styles/` | Feuilles de style |
 | `src/<thème>/palettes/` | Palette par défaut du thème |
-| `src/scroll-layout/` | Plugin Scroll Layout : mise en page à zones de défilement séparées, avec une ligne pour partager la largeur |
+| `src/layout/` | Plugin nikorion Layout : mise en page à zones de défilement séparées, avec une ligne pour partager la largeur |
 | `src/palettes/` | Plugin nikorion Palettes : les palettes, leur bascule Auto et son réglage |
 | `src/<thème>/overrides/` | Réglages de Vanilla et copies de tiddlers du cœur |
 | `src/<thème>/language/` | Readme, licence, historique et réglages en anglais et en français |

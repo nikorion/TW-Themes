@@ -1,0 +1,113 @@
+/* The line between the story river and the sidebar (modules/splitter.js). Its place,
+   --nk-layout-line, is set in styles.tid, for each sidebar layout of Vanilla. The zone to grab
+   is 24px wide (WCAG 2.5.8), 32px on a touch screen (no wider: it would cover the first tab), almost all on the side of the sidebar, so as not
+   to cover the scrollbar of the river; the line drawn in it is thin. Neutral at rest, tinted with the
+   accent colour of the palette under the pointer and during a move. */
+.nk-layout-splitter.nk-layout-splitter {
+	display: block; /* hidden on a narrow window: narrow.css */
+	--nk-splitter-colour: color-mix(in srgb, var(--tpc-sidebar-foreground) 30%, transparent);
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: calc(var(--nk-layout-line) - 3px);
+	width: 24px;
+	z-index: 10;
+	cursor: ew-resize;
+	touch-action: none;
+	outline: none;
+}
+/* the line */
+.nk-layout-splitter::before {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	left: 3px; /* the place of the line in the zone */
+	width: 1px;
+	background: var(--nk-splitter-colour);
+	transition: background-color 0.15s ease-in;
+}
+/* Discreet (request of the user, 2026-12-24): no thicker, half of the accent colour, no grip; the pointer
+   says that the line can be moved */
+.nk-layout-splitter:hover,
+.nk-layout-resizing .nk-layout-splitter {
+	--nk-splitter-colour: color-mix(in srgb, var(--tpc-primary) 50%, transparent);
+}
+.nk-layout-splitter:hover::before,
+.nk-layout-resizing .nk-layout-splitter::before {
+	transition: background-color 0.2s ease-out;
+}
+/* with the keyboard, the focus has to be plain to see (WCAG 2.4.7, 1.4.11) */
+.nk-layout-splitter:focus-visible {
+	--nk-splitter-colour: var(--tpc-primary);
+}
+.nk-layout-splitter:focus-visible::before {
+	width: 3px;
+}
+
+/* Back to the rest position: a round button against the line, at its top, only when the line has moved.
+   The room above the title of the wiki is always free, whatever the width of the sidebar. */
+html button.nk-layout-splitter-reset {
+	position: fixed;
+	top: calc(var(--tp-story-top, 0px) + 10px);
+	left: calc(var(--nk-layout-line) + 6px);
+	z-index: 11;
+	display: none;
+	place-items: center;
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--tpc-sidebar-controls-foreground, var(--tpc-muted-foreground));
+	border-radius: 50%;
+	background: var(--tpc-page-background);
+	color: var(--tpc-sidebar-controls-foreground, var(--tpc-muted-foreground));
+	cursor: pointer;
+	transition: color 0.15s ease-in, border-color 0.15s ease-in;
+}
+html.nk-layout-shifted button.nk-layout-splitter-reset {
+	display: grid;
+}
+html button.nk-layout-splitter-reset svg {
+	width: 16px;
+	height: 16px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+html button.nk-layout-splitter-reset:is(:hover, :focus-visible) {
+	border-color: var(--tpc-primary);
+	color: var(--tpc-primary);
+}
+html button.nk-layout-splitter-reset:focus-visible {
+	outline: 2px solid var(--tpc-primary);
+	outline-offset: 2px;
+}
+@media (any-pointer: coarse) {
+	.nk-layout-splitter {
+		width: 32px;
+	}
+	html button.nk-layout-splitter-reset {
+		top: calc(var(--tp-story-top, 0px) + 2px);
+		width: 44px;
+		height: 44px;
+	}
+}
+
+/* During a move: the same pointer everywhere, no text selected, and the frames of the page (editor)
+   do not catch the pointer */
+.nk-layout-resizing,
+.nk-layout-resizing * {
+	cursor: ew-resize !important;
+	user-select: none !important;
+}
+.nk-layout-resizing iframe {
+	pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.nk-layout-splitter::before {
+		transition: none;
+	}
+}

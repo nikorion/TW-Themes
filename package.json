@@ -33,10 +33,10 @@
         "$:/theme",
         "$:/palette",
         "$:/layout",
-        "$:/config/nikorion/scroll-layout/splitter-shift"
+        "$:/config/nikorion/layout/splitter-shift"
       ],
       "plugins": [
-        "src/scroll-layout"
+        "src/layout"
       ]
     }
   }

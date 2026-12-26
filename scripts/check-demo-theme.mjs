@@ -45,7 +45,7 @@ const probe = `(async () => {
 		errors: window.__errors,
 		red: (document.querySelector(".tc-error-form") || {}).textContent || "",
 		tiddlers: document.querySelectorAll(".tc-tiddler-frame").length,
-		plugins: ["themes/nikorion/folio", "plugins/nikorion/palettes", "plugins/nikorion/fonts", "plugins/nikorion/scroll-layout"]
+		plugins: ["themes/nikorion/folio", "plugins/nikorion/palettes", "plugins/nikorion/fonts", "plugins/nikorion/layout"]
 			.filter((name) => !wiki || !wiki.getTiddler("$:/" + name)),
 		palette: wiki ? wiki.getTiddlerText("$:/palette") : "",
 		layout: wiki ? wiki.getTiddlerText("$:/layout") : "",
@@ -97,7 +97,7 @@ async function look(send, scheme) {
 	if (!page.tiddlers) faults.push("no tiddler shown");
 	if (page.plugins.length) faults.push("not loaded: " + page.plugins.join(", "));
 	if (page.palette !== "$:/palettes/nikorion/folio-auto") faults.push("palette: " + page.palette);
-	if (page.layout !== "$:/plugins/nikorion/scroll-layout/layout") faults.push("layout: " + page.layout);
+	if (page.layout !== "$:/plugins/nikorion/layout/layout") faults.push("layout: " + page.layout);
 	if (!page.fonts.includes("Noto Sans")) faults.push("fonts loaded: " + (page.fonts.join(", ") || "none"));
 	if (faults.length) fail(`${scheme}: ${faults.join("\n   ")}`);
 	return page.background;

@@ -7,7 +7,7 @@
 
 TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in `src/<theme>/`. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Demo page, and edit the theme from the browser.
 
-The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (`src/palettes/`), so that every palette is there whatever the active theme. Scroll Layout (`src/scroll-layout/`), a page layout where the tiddlers and the sidebar scroll separately, is designed here too, since it has to look right with each theme.
+The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (`src/palettes/`), so that every palette is there whatever the active theme. nikorion Layout (`src/layout/`), a page layout where the tiddlers and the sidebar scroll separately, is designed here too, since it has to look right with each theme.
 
 The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.
 
@@ -18,10 +18,10 @@ The work stands in three layers. A common base, the same in every theme, makes t
 **From the nikorion plugin library** (TiddlyWiki then offers each new version as an update):
 
 1. On [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), drag the **nikorion plugin library** button onto your wiki (once per wiki).
-2. Open *Control Panel → Plugins → Get more plugins → Open plugin library*, pick the nikorion tab and install **Folio** or **Kern**, in the themes. Check that **nikorion Palettes** and **nikorion Fonts** come with it. **Scroll Layout** is optional.
+2. Open *Control Panel → Plugins → Get more plugins → Open plugin library*, pick the nikorion tab and install **Folio** or **Kern**, in the themes. Check that **nikorion Palettes** and **nikorion Fonts** come with it. **nikorion Layout** is optional.
 3. Save and reload the wiki, then select the theme in *Control Panel → Appearance → Theme*. A theme cannot select itself, because TiddlyWiki reads `$:/theme` before it loads the theme plugins.
 
-**By hand**: download the theme, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) or [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), with [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) and [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), and drag them onto your wiki. [`TW-Scroll-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Scroll-Layout-Plugin.json) is optional.
+**By hand**: download the theme, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) or [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), with [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) and [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), and drag them onto your wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) is optional.
 
 **On Node.js, from the sources**: link `src/<theme>`, `src/palettes` and `src/fonts` as `nikorion/<theme>`, `nikorion/palettes` and `nikorion/fonts` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list them in the `plugins` of the wiki’s `tiddlywiki.info`. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
 
@@ -38,7 +38,7 @@ pnpm palettes # regenerate the effect tones of Kern and the Auto palettes, check
 pnpm backdrop # regenerate the page backdrops: wood in Folio, steel in Kern
 pnpm grain    # regenerate the paper grain of the tiddlers of Folio
 pnpm socle    # check that every theme carries the same common base
-pnpm lint     # check the JavaScript modules of Scroll Layout
+pnpm lint     # check the JavaScript modules of nikorion Layout
 ```
 
 The commands rely on the sibling repository `tw-dev`, which runs the dev server. `pnpm folio` and `pnpm palettes` also import their contrast measures from a sibling project found four folders up, `documents/documentation-numerique`. Without it, these 2 commands stop with an error; the themes still build, since the palettes they write are committed.
@@ -62,11 +62,11 @@ While `pnpm dev` runs, whatever you create or edit in the browser is written int
 
 - a tiddler that a theme already ships updates its source file;
 - a new tiddler goes to the theme its title belongs to (`$:/themes/nikorion/<theme>/…`), otherwise to the active theme (Folio when Vanilla is active);
-- a tiddler of Scroll Layout updates its source too, its stylesheets and modules included (a changed module restarts the wiki);
+- a tiddler of nikorion Layout updates its source too, its stylesheets and modules included (a changed module restarts the wiki);
 - inside that theme, the type of the tiddler picks the folder: `overrides/` for a title that the core, Vanilla or another plugin already ships, then `images/`, `styles/`, `palettes/`, `procedures/`, `ui/`, `config/`, and `content/` for anything else;
 - a tiddler deleted in the browser deletes its source file or its line of a `.multids`, after a confirmation that names it and says what git can restore.
 
-The files of `wiki/tiddlers/` present when the server started stay in the wiki, and so do `$:/theme`, `$:/palette`, `$:/layout` and the place of the line of Scroll Layout, which git ignores: each computer keeps its own choice. The rules live in the `twDev.writeBack` field of `package.json` and are applied by `tw-dev`; the tiddler *Edits here become the theme* gives them in full.
+The files of `wiki/tiddlers/` present when the server started stay in the wiki, and so do `$:/theme`, `$:/palette`, `$:/layout` and the place of the line of nikorion Layout, which git ignores: each computer keeps its own choice. The rules live in the `twDev.writeBack` field of `package.json` and are applied by `tw-dev`; the tiddler *Edits here become the theme* gives them in full.
 
 ## Add a theme
 
@@ -86,7 +86,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 
 `pnpm build` writes a read-only demo into `docs/`: the dev wiki without the editing tools, opening on the Dashboard and the Demo page with Folio. The files of `demo/` set the theme and the opening page and hide the buttons that create or change tiddlers.
 
-**Theme of the other demos.** The build also writes `docs/demo-theme.js`: Folio, nikorion Palettes, nikorion Fonts and Scroll Layout in one script. The demo of a nikorion plugin loads it from this site before TiddlyWiki starts, so publishing TW-Themes updates the look of these demos without building them again. If the script does not load, the demo opens with Vanilla. `pnpm check`, run at the end of the build, opens a wiki with this script in Chrome, light and dark, and stops the publication if Folio does not appear or if an error does.
+**Theme of the other demos.** The build also writes `docs/demo-theme.js`: Folio, nikorion Palettes, nikorion Fonts and nikorion Layout in one script. The demo of a nikorion plugin loads it from this site before TiddlyWiki starts, so publishing TW-Themes updates the look of these demos without building them again. If the script does not load, the demo opens with Vanilla. `pnpm check`, run at the end of the build, opens a wiki with this script in Chrome, light and dark, and stops the publication if Folio does not appear or if an error does.
 
 ## Rules shared by the themes
 
@@ -138,7 +138,7 @@ Kern uses the same fonts as Folio, except Rochester.
 | `src/<theme>/styles/` | Stylesheets |
 | `src/<theme>/palettes/` | Default palette of the theme |
 | `src/palettes/` | nikorion Palettes plugin: the palettes, their Auto switch and its settings |
-| `src/scroll-layout/` | Scroll Layout plugin: page layout with separate scroll areas and a line to share the width |
+| `src/layout/` | nikorion Layout plugin: page layout with separate scroll areas and a line to share the width |
 | `src/<theme>/overrides/` | Vanilla settings and copies of core tiddlers |
 | `src/<theme>/language/` | Readme, licence, history and settings in English and French |
 | `src/fonts/` | nikorion Fonts plugin: Domitian, Noto Sans, JetBrains Mono and Rochester, with their licences and their `@font-face` rules |

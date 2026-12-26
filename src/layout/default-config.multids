@@ -1,0 +1,7 @@
+title: $:/config/nikorion/layout/scrollbar-
+
+width: 6px
+radius: 3px
+thumb-color: color-mix(in oklab, var(--tpc-nk-scrollbar, var(--tpc-tiddler-title-foreground)) 75%, var(--tpc-page-background))
+thumb-hover-color: color-mix(in oklab, var(--nk-scrollbar-thumb-color), white 14%)
+track-color: transparent

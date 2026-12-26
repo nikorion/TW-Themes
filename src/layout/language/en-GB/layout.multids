@@ -1,0 +1,10 @@
+title: $:/plugins/nikorion/layout/language/en-GB/
+type: text/vnd.tiddlywiki
+
+Layout/Name: nikorion Layout
+Layout/Description: Story river with independent scrollbar
+Splitter/Label: Width of the sidebar
+Splitter/Hint: Drag to share the width between the story and the sidebar. Double-click: back to the usual widths.
+Splitter/Reset: Back to the usual widths
+Tabs/Show: Show the tabs
+Tabs/Hide: Hide the tabs
