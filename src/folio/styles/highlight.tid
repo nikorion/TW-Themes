@@ -123,8 +123,9 @@ type: text/vnd.tiddlywiki
 /* WikiText (Highlight Languages plugin), in the forms of the editor in code mode, styles/codemirror
    (request of the user, 2026-12-24): bold for headings and bold text only, comments slanted,
    superscript and subscript smaller and shifted, inline code on the ground it has in the editor;
-   a palette whose code has a ground of its own (nk-hl-background) keeps the colour of strings */
-.hljs.language-tiddlywiki [class*="hljs-"] {
+   a palette whose code has a ground of its own (nk-hl-background) keeps the colour of strings.
+   A filter on its own (tw-filter) is without bold too, as in WikiText */
+.hljs:is(.language-tiddlywiki, .language-tw-filter) [class*="hljs-"] {
 	font-weight: inherit;
 }
 .hljs.language-tiddlywiki .hljs-section {
