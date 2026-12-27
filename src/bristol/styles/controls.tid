@@ -1387,6 +1387,44 @@ html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk .tc-plugin-inf
 	background-color: var(--nk-status-ground, transparent);
 	color: var(--tpc-nk-tint-tx, var(--nk-status));
 }
+/* Its box, for plugins, themes and languages: the corners of the cards of the palettes (request of the user,
+   2026-12-27). Unfolded, the box and what it holds are one: the corners between them stay square. */
+html a.tc-tiddlylink.tc-plugin-info,
+html .tc-plugin-info-dropdown {
+	border-radius: var(--nk-radius-l);
+}
+html .tc-plugin-info-dropdown {
+	border-start-start-radius: 0;
+	border-start-end-radius: 0;
+}
+html .tc-plugin-info-dropdown-body {
+	border-end-start-radius: calc(var(--nk-radius-l) - 1px);
+	border-end-end-radius: calc(var(--nk-radius-l) - 1px);
+}
+html .tc-reveal:has(~ .tc-reveal > .tc-plugin-info-dropdown) > a.tc-tiddlylink.tc-plugin-info {
+	border-end-start-radius: 0;
+	border-end-end-radius: 0;
+}
+/* The lists of choices of the control panel (themes, languages, layouts, story views): the frame of the tables of
+   settings, one line between two items (same request); Vanilla draws two, in the tone of the table headings */
+html .tc-control-panel .tc-chooser {
+	border: 1px solid var(--tpc-table-border);
+	border-radius: var(--nk-radius-l);
+}
+html .tc-control-panel .tc-chooser > .tc-chooser-item {
+	border-block: 0;
+}
+html .tc-control-panel .tc-chooser > .tc-chooser-item + .tc-chooser-item {
+	border-block-start: 1px solid var(--tpc-table-border);
+}
+html .tc-control-panel .tc-chooser > .tc-chooser-item:first-child {
+	border-start-start-radius: calc(var(--nk-radius-l) - 1px);
+	border-start-end-radius: calc(var(--nk-radius-l) - 1px);
+}
+html .tc-control-panel .tc-chooser > .tc-chooser-item:last-child {
+	border-end-start-radius: calc(var(--nk-radius-l) - 1px);
+	border-end-end-radius: calc(var(--nk-radius-l) - 1px);
+}
 /* A plugin of the lists of plugins, hovered: a solid primary in Vanilla, too garish (request of the
    user, 2026-12-20): the same surface and bar as an item chosen with the arrow keys. */
 html a.tc-tiddlylink.tc-plugin-info:hover {

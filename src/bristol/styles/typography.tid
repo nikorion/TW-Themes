@@ -81,6 +81,16 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 	border: 0;
 	border-top: 1px solid var(--tpc-table-border);
 }
+/* The settings of the control panel are set apart by the same rule (request of the user, 2026-12-27): the border
+   Vanilla gives them has the colour of the bar of the quotes, which stood out as an accent. */
+html .tc-control-panel-setting {
+	margin-block-start: 2.2em;
+	padding-block-start: 2.2em;
+	border-top: 1px solid var(--tpc-table-border);
+}
+html .tc-tiddler-frame .tc-control-panel-setting > :is(h1, h2, h3, p):first-child {
+	margin-block-start: 0;
+}
 
 
 /* Headings of the tiddler text follow the TiddlyWiki convention (! = h1, !! = h2…), so that
@@ -221,7 +231,7 @@ html :not(pre) > code {
 }
 
 /* Images of the text: rounded corners and a light relief (request of the user, 2026-12-20) */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) img:not(.tc-control-panel *, .tc-plugin-info *) {
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) img:not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *) {
 	border-radius: var(--nk-radius-xl);
 	box-shadow: 0 3px 10px var(--tpc-nk-control-shade, transparent);
 }

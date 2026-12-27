@@ -16,6 +16,21 @@ html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table 
 	--nk-radius-l: 2px;
 	--nk-radius-m: 2px;
 }
+/* but the tables of settings, which are part of the interface: the corners of the cards of the palettes and of the
+   boxes of the plugins beside them (request of the user, 2026-12-27) */
+html:root body.tc-body .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), .tc-control-panel table):not(.tc-plugin-info-dropdown *) {
+	--nk-radius-l: 6px;
+	--nk-radius-m: 4px;
+}
+/* The links of the control panel are those of the text, icon and weight (request of the user, 2026-12-27): see
+   styles/links of the common base. Its headings have the weight of the headings. */
+html:root body.tc-body .tc-control-panel {
+	--nk-panel-link-icon: "\00a0";
+	--nk-panel-link-weight: 500;
+}
+html:root body.tc-body .tc-control-panel :is(h1, h2, h3) {
+	--nk-panel-link-weight: 400;
+}
 html:root body.tc-body :is(.nk-callout, .nk-card, .nk-badge, .nk-code) {
 	border-radius: 2px;
 }

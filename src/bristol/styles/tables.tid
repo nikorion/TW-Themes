@@ -34,8 +34,9 @@ type: text/css
    Not for the tables that ask for a width (tc-max-width, tc-max-width-80 of Vanilla, w-100 of
    Bootstrap, a style attribute): an anonymous box cannot be stretched to 100%, they keep the layout of
    Vanilla. Nor for the tables of the interface (classes ending in -table, the diff and field tables,
-   the control panel, the plugin information, Dynamic Table, which scrolls its own wrapper). */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+   the control panel, the plugin information, Dynamic Table, which scrolls its own wrapper). The documentation of
+   a plugin, unfolded in the control panel, is a text like another (request of the user, 2026-12-27). */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *) {
 	display: block;
 	inline-size: max-content;
 	max-inline-size: 100%;
@@ -45,7 +46,7 @@ type: text/css
 /* The classes of Bootstrap that ask for a part of the width (w-75 of Shiraz) only held the table back:
    its cells wrapped with room left beside it. The rows never filled that width anyway. !important, as
    in their own rule. */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.w-25, .w-50, .w-75):not([class*="-table"], .tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.w-25, .w-50, .w-75):not([class*="-table"], .tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *) {
 	inline-size: max-content !important;
 }
 /* The caption above the table, as wide as the visible part of it and held there while the rows
@@ -54,7 +55,7 @@ type: text/css
    (TiddlyWiki writes it first) and no longer the caption-side: bottom of Vanilla; above is also
    where HTML puts it and where a screen reader announces it. contain: inline-size keeps a long
    caption from widening a narrow table: it wraps to the width of the rows. */
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) > caption {
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *) > caption {
 	display: block;
 	contain: inline-size;
 	position: sticky;
@@ -73,41 +74,41 @@ type: text/css
    elements), so that the table classes of the plugins still win: TW-Components has table-bordered,
    table-lines, table-borderless and table-ground for the other looks. The tables that ask for a width
    have it too: only their layout is that of Vanilla. */
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) {
 	--nk-table-rows: var(--nk-table-tint, color-mix(in srgb, var(--tpc-foreground) 4%, var(--tpc-tiddler-background)));
 }
-:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *) {
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *) {
 	border: 0;
 	border-collapse: separate;
 	border-spacing: 0;
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
 	border: solid transparent;
 	border-width: 0 2px 2px 0;
 	background-clip: padding-box;
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(tbody, tfoot) > tr > td {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(tbody, tfoot) > tr > td {
 	background-color: var(--nk-table-rows);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > tfoot > tr > td {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > tfoot > tr > td {
 	background-color: var(--tpc-table-footer-background);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th) {
 	border-bottom-width: 0;
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:last-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:last-child) {
 	border-right-width: 0;
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:first-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:first-child) {
 	border-top-left-radius: var(--nk-radius-l);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:last-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:nth-child(1 of :not(caption, colgroup))) > tr:where(:first-child) > :is(td, th):where(:last-child) {
 	border-top-right-radius: var(--nk-radius-l);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:first-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:first-child) {
 	border-bottom-left-radius: var(--nk-radius-l);
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:last-child) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot):where(:last-child) > tr:where(:last-child) > :is(td, th):where(:last-child) {
 	border-bottom-right-radius: var(--nk-radius-l);
 }
 
@@ -119,11 +120,15 @@ type: text/css
    thead > td counts as a heading: Vanilla gives it the colour of the headings.
    Specificity of three elements (no class, :where): above "table td" of Vanilla, which sorts after
    this sheet, below the classes of other plugins (table-tight, table-lines…). */
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
 	padding: 0.25em 0.6em;
 }
-:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel *, .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(th, :where(thead > tr) > td) {
+:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, [style*="width"]):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(th, :where(thead > tr) > td) {
 	padding: 0.45em 0.75em;
+}
+/* The same side room in the documentation of a plugin, where Vanilla has 4px for the cells of the control panel */
+html .tc-control-panel .tc-plugin-info-dropdown td {
+	padding-inline: 0.6em;
 }
 
 /* Tables of settings: a table of a system tiddler that holds form controls (the control panel and
