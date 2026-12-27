@@ -103,6 +103,7 @@ const EFFECT_PAIRS = [
 	]),
 ];
 
+const CODE_TOKENS = ["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"];
 const LINK_KEYS = ["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"];
 
 // minLc of a family: raises to it every Lc of 45 or more, but those of the site title and of the titles of the tiddlers
@@ -119,7 +120,25 @@ const FAMILIES = {
 		ratios: Object.fromEntries(LINK_KEYS.map((l) => [`${l}|background`, 7])),
 		minLc: 60,
 		// Dark mode: the text of Kern is a little softer than that of Folio
-		pairs: [...EFFECT_PAIRS, ...kindPairs({ body: [85, 80], thead: [85, 80], link: 6, title: "nk-tint-tx" })],
+		pairs: [...EFFECT_PAIRS, ...kindPairs({ body: [85, 80], thead: [85, 80], link: 6, title: "nk-tint-tx" }),
+			// Buttons, modals, selected text: scripts/kern-palettes.mjs
+			["button-foreground", "button-background", 7, 85], ["button-border", "button-background", 3, 60],
+			["foreground", "nk-panel-bg", 7, 85], ["muted-foreground", "nk-panel-bg", 4.5, 60],
+			["foreground", "selection-background", 7, 85],
+			...LINK_KEYS.flatMap((l) => [[l, "nk-panel-bg", 7, 75], [l, "selection-background", 7, 75]]),
+			// Links on tinted grounds
+			...["link", "link-ext", "link-visited"].flatMap((k) => ["highlight-background", "alert-background", "message-background", "footnote-target-background",
+				...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`),
+				...CODE_HUES.map((h) => `nk-thead-${h}`)].map((b) => [`nk-highlight-${k}`, b, 7, 75])),
+			// Code blocks, and code selected in the editor (60% of the colour of the token)
+			...["head", ...CODE_HUES].map((h) => ["nk-code-head-tx", `nk-code-${h}`, 7, 75]),
+			...CODE_HUES.map((h) => [`nk-code-${h}-bar`, "nk-code-mark", 3, 0]),
+			...["nk-code-ground", "nk-code-mark"].flatMap((ground) => [["nk-hl-foreground", ground, 7, 75], ["nk-hl-comment", ground, 7, 60],
+				...CODE_TOKENS.map((k) => [`nk-hl-${k}`, ground, 7, 75])]),
+			["foreground", "nk-editor-code-bg", 7, 75],
+			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [["foreground~nk-editor-selection-tx", b, 7, 75], ["nk-editor-hl-comment~nk-editor-selection-tx", b, 7, 60],
+				...CODE_TOKENS.map((k) => [`nk-editor-hl-${k}~nk-editor-selection-tx`, b, 7, 75])]),
+		],
 	},
 	"folio": {
 		variants: ["folio-light", "folio-dark"],

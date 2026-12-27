@@ -54,7 +54,8 @@ const SCALES = {
 // role: [light, dark], or one value for both: a step of a range, or a tone of its own where no step does:
 //   the links of the dark mode (#9DDBFF, #D6CDFF), the most vivid sky blue and violet at 7:1 and Lc 75 on the tiddlers
 //   and in the callouts (choice of the user, 2026-12-27, on boards; refused as dull: #B4D8FF, #BAD6F3, #C1D5EA);
-//   the muted text and the icons of the dark mode (#B2B8CB), at Lc 60; the highlighter of the light mode (#FCE489).
+//   the muted text and the icons of the dark mode (#B2B8CB), at Lc 60; the highlighter of the light mode (#FCE489);
+//   the selected text of the page (#E1F0FF, #0D2F4F).
 // "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Bristol where the use is the
 // same; Kern has more of them, as its tones are finer.
 // nk-hl-*: the colours of the code, one hue for each kind of token after Obsidian, on a dark block of their own in both
@@ -159,6 +160,63 @@ const ROLES = {
 	"nk-editor-hl-invalid": ["red-700", "red-150"],
 	"nk-editor-hl-feature": ["magenta-700", "magenta-150"],
 	"nk-editor-bold": [null, "500"],
+	// The code blocks of TW-Components (choice of the user, 2026-12-27, on a board, as all that follows): the dark ground of
+	// the coloured code for all of them, a heading one tone up, or in the hue chosen by the writer of a note, and the bar of
+	// the marked lines
+	"nk-code-ground": ["base-900", "base-950"],
+	"nk-code-head": ["base-700", "base-800"],
+	"nk-code-head-tx": "base-paper",
+	"nk-code-blue": ["blue-700", "blue-800"],
+	"nk-code-blue-bar": "blue-300",
+	"nk-code-cyan": ["cyan-700", "cyan-800"],
+	"nk-code-cyan-bar": "cyan-300",
+	"nk-code-green": ["green-700", "green-800"],
+	"nk-code-green-bar": "green-300",
+	"nk-code-yellow": ["yellow-700", "yellow-800"],
+	"nk-code-yellow-bar": "yellow-300",
+	"nk-code-red": ["red-700", "red-800"],
+	"nk-code-red-bar": "red-300",
+	"nk-code-orange": ["orange-700", "orange-800"],
+	"nk-code-orange-bar": "orange-300",
+	"nk-code-purple": ["purple-700", "purple-800"],
+	"nk-code-purple-bar": "purple-300",
+	"nk-code-magenta": ["magenta-700", "magenta-800"],
+	"nk-code-magenta-bar": "magenta-300",
+	"nk-code-edge": "100%",
+	"nk-code-line": ["base-700", "base-800"],
+	"nk-code-mark-ink": "10%",
+	"nk-code-mark-tone": "#FFFFFF",
+	"nk-code-tab": "#FFFFFF2E",
+	"nk-code-hover": "#FFFFFF1A",
+	"nk-code-sheen": "#FFFFFF1F",
+	// Selected text, in the editor (nk-editor-selection-tx: the colour mixed with that of each token) and in the page, where
+	// text and links keep their colours: the strongest blue on which they hold 7:1 and Lc 75
+	"nk-editor-selection-bg": ["blue-100", "blue-800"],
+	"nk-editor-selection-tx": ["base-black", "base-paper"],
+	"nk-editor-match-bg": ["blue-50", "blue-850"],
+	"nk-editor-code-bg": ["base-150", "base-800"],
+	"nk-selection-bg": ["#E1F0FF", "#0D2F4F"],
+	// Links on highlighted text and on tinted grounds
+	"nk-highlight-link": ["blue-800", "blue-50"],
+	"nk-highlight-link-ext": ["blue-800", "blue-50"],
+	"nk-highlight-link-visited": ["purple-800", "purple-50"],
+	"nk-inline-code-edge": ["base-200", "base-700"],
+	"nk-button-bg": ["blue-50", "blue-850"],
+	"nk-panel-bg": ["base-paper", "base-850"],
+	// Relief: shadows in the indigo of the greys in light mode. nk-tiddler-shade-… and -edge: read by Folio, for its
+	// tiddlers to keep their shadow with this palette
+	"nk-button-shade": ["#272B3933", "#000000B3"],
+	"nk-lift": ["#272B3929", "transparent"],
+	"nk-field-shade": ["#272B3929", "#00000099"],
+	"nk-field-lip": ["transparent", "#FFFFFF1A"],
+	"nk-tab-shade": ["#272B391F", "#00000052"],
+	"nk-tiddler-shade": ["#272B3929", "#00000099"],
+	"nk-tiddler-shade-near": ["#272B393D", "#0000005C"],
+	"nk-tiddler-shade-far": ["#272B3924", "#0000004D"],
+	"nk-tiddler-shade-deep": ["transparent", "#000000D9"],
+	"nk-tiddler-edge": "transparent",
+	// Left out on purpose, the stylesheets fall back on the same colour or on none: nk-danger, -info, -warning, -glow,
+	// -tab-glow, -tx-edit, -tx-term, -tag-ink, -title-rule, -inline-code-bg, -site-title-shadow
 };
 
 // Colours of the tags (scripts/tag-colours.mjs)
@@ -192,9 +250,9 @@ const KEYS = {
 	"alert-muted-foreground": "alert-muted",
 	"background": "bg",
 	"blockquote-bar": "quote-bar",
-	"button-background": "",
-	"button-foreground": "",
-	"button-border": "",
+	"button-background": "button-bg",
+	"button-foreground": "tx",
+	"button-border": "link",
 	"code-background": "code-bg",
 	"code-border": "pre-line",
 	"code-foreground": "code-tx",
@@ -243,8 +301,8 @@ const KEYS = {
 	"pre-background": "pre-bg",
 	"pre-border": "pre-line",
 	"primary": "link",
-	"selection-background": "",
-	"selection-foreground": "",
+	"selection-background": "selection-bg",
+	"selection-foreground": "currentColor",
 	"select-tag-background": "",
 	"select-tag-foreground": "",
 	"sidebar-button-foreground": "=foreground",
