@@ -167,9 +167,6 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	html:root body.tc-body .tc-tiddler-frame {
 		margin-bottom: 14px;
 	}
-	html:root body.tc-body .tc-titlebar .tc-title {
-		line-height: 1.15; /* a larger title (request of the user, 2026-12-24), in the same height */
-	}
 	html:root body.tc-body .tc-tiddler-view-frame .tc-tags-wrapper {
 		margin-block: 2px 4px;
 	}
@@ -191,9 +188,12 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	   44px wide, side by side, with a larger icon (request of the user, 2026-12-24) */
 	html:root body.tc-body :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible,
 	html:root body.tc-body button.tc-btn-invisible.tc-hide-sidebar-btn,
-	html:root body.tc-body .tc-search :is(button.tc-btn-invisible, a) {
+	html:root body.tc-body .tc-search :is(button.tc-btn-invisible, a):where(:not(.tc-block-dropdown *)) {
 		min-width: 32px;
 		min-height: 32px;
+	}
+	html:root body.tc-body .tc-sidebar-search .tc-search > .tc-reveal {
+		min-inline-size: 96px;
 	}
 	html:root body.tc-body :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible:not(.tc-drop-down *),
 	html:root body.tc-body button.tc-btn-invisible.tc-hide-sidebar-btn {
@@ -285,10 +285,14 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		scrollbar-gutter: stable;
 	}
 	/* The search field: nearly the whole width of the narrowest sidebar, half of the widest one (half of the
-	   window, less its margins), and less and less in between, centred (request of the user, 2026-12-24) */
-	html:root body.tc-body .tc-sidebar-search .tc-search {
+	   window, less its margins), and less and less in between, centred (request of the user, 2026-12-24); the
+	   list of results under it has the same width */
+	html:root body.tc-body .tc-sidebar-search :is(.tc-search, .tc-block-dropdown-wrapper) {
 		inline-size: min(100% - 8px, max(276px, 50% + 0.37 * (50vw - 20px - 100%)));
 		margin-inline: auto;
+	}
+	html:root body.tc-body .tc-sidebar-search .tc-block-dropdown.tc-search-drop-down {
+		inline-size: 100%;
 	}
 }
 /* Room around the tiddlers, where the sidebar stands beside them (breakpoint of Vanilla); on a narrow

@@ -178,10 +178,11 @@ html .tc-btn-big-green {
 }
 
 /* Icon buttons of the page and the tiddlers: 24 x 30px and 38 x 45px in Vanilla. 44 x 44px, the
-   icon unchanged; a soft surface on hover, as in the toolbar of the editor (styles/editor). */
+   icon unchanged; a soft surface on hover, as in the toolbar of the editor (styles/editor). Not the
+   links of a menu opened from the search (the filters of $:/AdvancedSearch stood side by side). */
 html :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible,
 html button.tc-btn-invisible.tc-hide-sidebar-btn,
-html .tc-search :is(button.tc-btn-invisible, a) {
+html .tc-search :is(button.tc-btn-invisible, a):where(:not(.tc-block-dropdown *)) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -196,42 +197,49 @@ html .tc-page-controls button.tc-btn-invisible {
 }
 html :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible:hover,
 html button.tc-btn-invisible.tc-hide-sidebar-btn:hover,
-html .tc-search :is(button.tc-btn-invisible, a):hover {
+html .tc-search :is(button.tc-btn-invisible, a):where(:not(.tc-block-dropdown *)):hover {
 	background-color: var(--tpc-tab-background);
 	transition-duration: 0.2s;
 }
 html :is(.tc-page-controls, .tc-tiddler-controls) button.tc-btn-invisible:focus-visible,
 html button.tc-btn-invisible.tc-hide-sidebar-btn:focus-visible,
-html .tc-search :is(button.tc-btn-invisible, a):focus-visible {
+html .tc-search :is(button.tc-btn-invisible, a):where(:not(.tc-block-dropdown *)):focus-visible {
 	border-radius: var(--nk-radius-m);
 }
 
-/* Title bar of a tiddler: the buttons float at the end of the line, the title flows beside them.
-   On a narrow window, where a word of the title does not fit beside the buttons, Chromium broke
-   the word ("Specime" / "n" at 360px, seen 2026-12-12) while Firefox put the title under the
-   buttons; a bar without break-word let a long unspaced title (a system title) run out of the
-   tiddler. Here the bar is a flexible row that wraps upwards: the title first, as wide as its
-   whole text, then the buttons at the end of the line. When the title does not fit on one line
-   beside the buttons, they go up to a line of their own and the title takes the whole width below
-   (request of the user, 2026-12-24; before, it wrapped in the narrow room beside them), as in edit
-   mode; only a word longer than the whole bar is broken. The bar of the edit template has no
-   buttons inside: unchanged (the title of the draft has its own rules below). */
-html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) {
+/* Title bar of a tiddler: the icon at the start of the line, the buttons at its end, both floating, and
+   the title between them, a box as wide as its whole text. When it does not fit there on one line, it
+   goes down under the two and takes the whole width (request of the user, 2026-12-24; before, it wrapped in
+   the narrow room beside the buttons); the icon stays on the line of the buttons (request of the user,
+   2026-12-27: more compact). A box that finds no room beside floats goes under them: no width to know
+   beforehand. Only a word longer than the whole bar is broken (Chromium broke "Specime" / "n" at 360px, seen
+   2026-12-12, when the title was running text). The bar of the edit template has no buttons inside:
+   unchanged (the title of the draft has its own rules below). */
+html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) .tc-tiddler-title-icon {
+	float: left;
+	float: inline-start;
 	display: flex;
-	flex-wrap: wrap-reverse;
-	align-items: flex-end;
+	align-items: center;
+	block-size: 1.35em; /* the line of the title */
 }
 html .tc-tiddler-frame .tc-titlebar > .tc-tiddler-controls {
-	float: none;
-	order: 2;
-	flex: none;
-	margin-inline-start: auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center; /* on the middle of the icon and of the title, as in edit mode */
+	justify-content: flex-end;
+	min-block-size: 1.35em;
 }
-html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddler-controls) {
-	order: 1;
-	flex: 1 1 auto;
-	width: max-content;
-	min-width: 0;
+/* a button in a box of its own (fold), not the menu of the first one */
+html .tc-tiddler-frame .tc-titlebar > .tc-tiddler-controls > .tc-reveal:not(.tc-popup, [hidden]) {
+	display: flex;
+}
+html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) .tc-title {
+	display: inline-block;
+	max-inline-size: 100%;
+	margin: 0;
+	vertical-align: top;
+	line-height: inherit;
+	overflow-wrap: anywhere;
 }
 /* What precedes the title of a tiddler (icon, "$:/" prefix) takes the colour of the title (request
    of the user, 2026-12-22), over the "color" field of the tiddler too, which the core gives to the icon by an
@@ -428,6 +436,12 @@ html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisib
 html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:hover {
 	background-color: var(--tpc-tab-background);
 }
+/* One ring round both, whichever is focused or clicked (request of the user, 2026-12-27) */
+html .tc-advanced-search:has(> .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:is(:focus, :focus-visible, [aria-expanded="true"])) > .tc-keyboard input {
+	outline: 2px solid var(--tpc-primary);
+	outline-offset: 0;
+	filter: drop-shadow(0 0 3px var(--tpc-nk-glow, transparent)) drop-shadow(0 1px 1.5px var(--tpc-nk-lift, transparent)) drop-shadow(0 3px 6px var(--tpc-nk-lift, transparent));
+}
 html:root .tc-advanced-search:has(> .tc-keyboard input:focus-visible) > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible,
 html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:is(:focus, :focus-visible, [aria-expanded="true"]) {
 	outline-color: transparent;
@@ -450,9 +464,34 @@ html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisib
 		border-start-end-radius: 0;
 		border-end-end-radius: 0;
 	}
-	html:root .tc-advanced-search > .tc-keyboard input:focus-visible {
+	html:root .tc-advanced-search:has(> .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:is(:focus, :focus-visible, [aria-expanded="true"])) > .tc-keyboard input {
+		outline-offset: -4px;
+		box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border);
+	}
+	html:root .tc-advanced-search > .tc-keyboard input:focus-visible,
+	html:root .tc-advanced-search:has(> .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:is(:focus, :focus-visible, [aria-expanded="true"])) > .tc-keyboard input {
 		clip-path: inset(-16px 4px -16px -16px);
 	}
+}
+/* Its list of filters: under the field, their starts lined up, never wider than the tiddler. TiddlyWiki
+   places it from the end of the arrow (a style on the element, hence !important), where it ran out of
+   the tiddler; it is placed from the box of the search here. */
+html .tc-advanced-search {
+	position: relative;
+}
+html .tc-advanced-search > .tc-keyboard + .tc-popup-keep + .tc-reveal {
+	position: static !important;
+}
+html .tc-advanced-search > .tc-keyboard + .tc-popup-keep + .tc-reveal > .tc-block-dropdown-wrapper {
+	position: static;
+}
+html .tc-advanced-search > .tc-keyboard + .tc-popup-keep + .tc-reveal .tc-block-dropdown {
+	inset-block-start: 100%;
+	inset-inline-start: 0;
+	box-sizing: border-box;
+	inline-size: max-content;
+	max-inline-size: 100%;
+	white-space: normal;
 }
 /* A light relief on what unfolds a list (request of the user, 2026-12-20): list boxes, and the
    fields with their arrow. A filter, not a box shadow: it follows the frame drawn inside the box. */
@@ -1684,6 +1723,8 @@ html:root body.tc-body .tc-sidebar-search .tc-search > .tc-keyboard {
 html:root body.tc-body .tc-sidebar-search .tc-search > .tc-reveal {
 	display: flex;
 	flex: none;
+	justify-content: flex-end;
+	min-inline-size: 132px; /* the room of its three buttons, kept while the field is empty: the text typed never loses any */
 }
 html:root body.tc-body .tc-sidebar-search .tc-search > .tc-reveal[hidden] {
 	display: none;
@@ -1707,13 +1748,34 @@ html:root body.tc-body .tc-sidebar-search .tc-search :is(button, a) {
 	margin: 0;
 	white-space: nowrap;
 }
-html:root body.tc-body .tc-sidebar-search .tc-search button.tc-btn-invisible:has(> svg.tc-image-down-arrow) {
-	padding-inline-end: 8px; /* the number of results, at the end */
+/* The number of results stands in the list, before the name of each group (procedures/search-matches; choice
+   of the user, 2026-12-27): in the field, it left 68px to type in. Always on one line. */
+html .nk-search-matches {
+	white-space: nowrap;
+}
+html .tc-search button .nk-search-name {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 /* The ring inside the box: the sidebar cuts what sticks out of it */
 html:root body.tc-body .tc-sidebar-search .tc-search:has(input:focus-visible) {
 	outline: 2px solid var(--tpc-primary);
 	outline-offset: -2px;
+}
+/* The list of results: under the field, as wide as it. Vanilla moves it 12px to the left, where the
+   sidebar cuts it, and lets a long title run out on the right: it wraps here. On a narrow window, the list is
+   placed in the page (Vanilla, so that the sidebar does not cut it), whose margins are 14px; beside the
+   tiddlers, in the box around it: styles/density. */
+html:root body.tc-body .tc-sidebar-search .tc-block-dropdown.tc-search-drop-down {
+	box-sizing: border-box;
+	inline-size: calc(100% - 28px);
+	margin-inline: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 /* The scrollbars drawn by the browser, horizontal or vertical (long code, wide table, lists, editors): the
    shape of those that nikorion Layout draws for the story river and the tabs of the sidebar, 6px thick and

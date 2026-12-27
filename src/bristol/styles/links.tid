@@ -91,9 +91,9 @@ html :is(mark, .tc-inline-style) a.tc-tiddlylink-external:is(:link, :hover) {
 html :is(mark, .tc-inline-style) a.tc-tiddlylink-external:visited {
 	color: var(--tpc-nk-highlight-link-visited, inherit);
 }
-/* Navigation inside a tiddler: table of contents, tabs, lists of links built by the list widget in
-   a menu */
-:is(.tc-table-of-contents, .tc-tab-buttons, .tc-menu-list, .tc-tag-list-item) a::after {
+/* Navigation inside a tiddler: table of contents, tabs, menus (the filters of $:/AdvancedSearch are links
+   to tiddlers that do not exist), lists of links built by the list widget in a menu */
+:is(.tc-table-of-contents, .tc-tab-buttons, .tc-menu-list, .tc-tag-list-item, .tc-drop-down, .tc-block-dropdown) a::after {
 	content: none !important;
 }
 /* The labels of the settings in the control panel lead to system tiddlers: no icon (request of the

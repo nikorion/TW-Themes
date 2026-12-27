@@ -7,6 +7,14 @@ type: text/vnd.tiddlywiki
 <$reveal state="$:/layout" type="match" text="$:/plugins/nikorion/layout/layout" default="">
 {{$:/plugins/nikorion/layout/styles/narrow.css}}
 @media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
+	/* The results of the search: a long list scrolls by itself (height: modules/scrollbar.js). On a narrow
+	   window, the page scrolls it. */
+	html .tc-sidebar-search .tc-search-drop-down {
+		box-sizing: border-box;
+		max-height: var(--nk-layout-results-room, none);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
 
 	{{$:/plugins/nikorion/layout/styles/base.css}}
 	{{$:/plugins/nikorion/layout/styles/splitter.css}}

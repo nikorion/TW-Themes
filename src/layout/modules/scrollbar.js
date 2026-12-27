@@ -21,6 +21,9 @@ exports.synchronous = true;
  */
 const ZONES = {river: ".tc-story-river", tabs: ".tc-tab-content.tc-sidebar-tabs-main"},
 	PANEL = ".tc-sidebar-scrollable",
+	SEARCH = ".tc-sidebar-search .tc-search",
+	RESULTS_ROOM = "--nk-layout-results-room", // read by styles.tid
+	RESULTS_GAP = 8, // px, above and under the list of results
 	BAR = "nk-layout-bar", // class, and prefix of the others
 	THUMB_MIN = 40, // px
 	ARROW_STEP = 90, // px, one press on an arrow
@@ -78,6 +81,17 @@ function drawBar(bar) {
 	thumb.style.transform = "translateY(" + (g.max < 1 ? 0 : g.travel * Math.min(1, zone.scrollTop / g.max)).toFixed(1) + "px)";
 }
 
+/* The sidebar does not scroll as a whole: the list of results, laid over the tabs, would be cut at the bottom.
+   Its height at most is the room left under the search field, which depends on what stands above. */
+function fitResults() {
+	const search = document.querySelector(SEARCH),
+		head = search && search.closest(".tc-sidebar-header");
+	if(head) {
+		const room = Math.floor(head.getBoundingClientRect().bottom - search.getBoundingClientRect().bottom - RESULTS_GAP);
+		document.documentElement.style.setProperty(RESULTS_ROOM, Math.max(0, room) + "px");
+	}
+}
+
 /* At most one drawing per frame */
 function redraw() {
 	if(!pending) {
@@ -85,6 +99,7 @@ function redraw() {
 		requestAnimationFrame(function() {
 			pending = false;
 			document.querySelectorAll("." + BAR).forEach(drawBar);
+			fitResults();
 		});
 	}
 }
