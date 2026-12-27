@@ -43,3 +43,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-25) -- The contents of a plugin, in the control panel, are shown as a tree: its own tiddlers first, then the others, among them the tiddlers of TiddlyWiki that it replaces.
 * (2026-12-27) -- With a mouse, the title of the wiki stands on the line of the title of the first tiddler again, as in Vanilla: it was up to 37 pixels too high.
 * (2026-12-27) -- Now stands on the theme //Bristol//, which must be installed too: the plugin library adds it by itself. The look does not change. The style of the tabs of the sidebar, in the settings, is now the same for all the nikorion themes.
+* (2026-12-27) -- Notifications, alerts, the reload warning, drafts and modal windows show their sign alone, larger, without a disc behind it. They take the colours of the callouts, and so does the status of a plugin.

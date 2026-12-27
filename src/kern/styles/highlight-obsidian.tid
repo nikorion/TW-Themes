@@ -13,7 +13,7 @@ type: text/css
  * (highlight.js theme, see the licence note of the plugin)
  *
  * Only the bold tokens of Obsidian: the colours are the nk-hl-* keys of the palette, applied by the
- * common base (styles/highlight); Kern Light and Kern Dark give the Obsidian colours.
+ * common base (styles/highlight); Kern Light and Kern Dark give hues after Obsidian.
  */
 
 .hljs-keyword,

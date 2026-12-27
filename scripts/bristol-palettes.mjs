@@ -22,9 +22,9 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
-import { effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { CODE_HUES, KIND_HUES } from "./kinds.mjs";
-import { KEYS } from "./palette-keys.mjs";
+import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
+import { CODE_HUES, KIND_HUES, kindIcons } from "./kinds.mjs";
+import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
@@ -43,11 +43,6 @@ const HUES = {
 	red: [degrees("#DD1144"), 0.165], orange: [degrees("#C07C00"), 0.13], yellow: [degrees("#EECC66"), 0.125], green: [degrees("#34C734"), 0.14],
 	cyan: [205, 0.1], blue: [degrees("#5778D8"), 0.145], purple: [300, 0.13], magenta: [345, 0.145],
 };
-// Steps of Flexoki: OKLCH lightness, and share of the chroma of the hue
-const STEPS = {
-	50: [0.955, 0.18], 100: [0.905, 0.36], 150: [0.865, 0.52], 200: [0.82, 0.68], 300: [0.72, 0.95], 400: [0.64, 1], 500: [0.57, 0.98],
-	600: [0.49, 0.92], 700: [0.42, 0.78], 800: [0.33, 0.55], 850: [0.295, 0.45], 900: [0.26, 0.36], 950: [0.21, 0.22],
-};
 const SCALES = {
 	base: GREY,
 	...Object.fromEntries(Object.entries(HUES).map(([hue, [h, c]]) => [hue,
@@ -58,17 +53,17 @@ const NAVY = degrees("#182955"); // the titles of Vanilla
 
 // Near duplicates: the script finds each tone on its own, and some land a hair apart. The first one gives way to the
 // second, which keeps every threshold (the deeper of two texts, the paler of two grounds in light mode; choice of the
-// user, 2026-12-27, on a board). Not merged: the ground of the danger badge (red-106, light), the greys of the
+// user, 2026-12-27, on a board). Not merged: the greys of the
 // surfaces, the raspberry of the code in light mode.
 const MERGED = {
 	light: {
-		"red-50": "red-44", "base-119": "base-100", "blue-69": "blue-60", "blue-117": "blue-106",
+		"blue-69": "blue-60",
 		"blue-675": "blue-689", "blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
 		"green-429": "green-456", "yellow-428": "yellow-459",
 	},
 	dark: {
-		"blue-887": "blue-886", "base-908": "base-900", "red-885": "red-909", "green-850": "green-828", "yellow-219": "yellow-221",
-		"red-229": "red-227", "base-337": "base-321", "blue-164": "blue-154", "purple-157": "purple-146", "red-157": "red-145",
+		"green-850": "green-828", "red-232": "red-227",
+		"base-337": "base-321", "blue-164": "blue-154", "purple-157": "purple-146", "red-157": "red-145",
 		"yellow-349": "yellow-336",
 	},
 };
@@ -131,8 +126,11 @@ function build(mode) {
 	set("tx-2", "base", text(0.6, 0, "base", ["bg", "bg-2", "surface", "panel-bg"].map((b) => [hex(b), 7, 60])));
 	const states = Object.fromEntries(["red", "blue"].map((h) => [h, tone(by(0.955, 0.25), by(0.026, 0.03), h)]));
 	set("tx-muted", "base", text(0.6, 0, "base", [...["bg", "bg-2", "surface", "panel-bg"].map(hex), states.red].map((b) => [b, 4.5, 60])));
-	set("icon", "base", text(by(0.6, 0.55), 0, "base", ["bg", "bg-2"].map((b) => [hex(b), 7, 45])));
-	set("ui-field", "base", hex("icon"));
+	// Borders of the fields and buttons at 7:1; icons at Lc 60 too, in dark mode the tone of the muted text (choice of the
+	// user, 2026-12-27, on a board; Lc 52 before)
+	const LINE = text(by(0.6, 0.55), 0, "base", ["bg", "bg-2"].map((b) => [hex(b), 7, by(60, 45)]));
+	set("icon", "base", by(LINE, hex("tx-muted")));
+	set("ui-field", "base", LINE);
 	// Titles: the midnight blue of Vanilla as it is, the same hue lit in dark mode
 	set("site-title", "blue", by("#182955", text(0.78, 0.075, NAVY, ["bg", "bg-2"].map((b) => [hex(b), 7, 60]))));
 
@@ -161,8 +159,8 @@ function build(mode) {
 	const tint = (hue, L, C, lc) => ground(L, C, hue, carries(lc));
 	const KINDS = { ...KIND_HUES, note: "base" };
 	for (const [kind, hue] of Object.entries(KINDS)) {
-		set(`${kind}-bg`, hue, tint(hue, by(0.95, 0.27), by(0.022, 0.032)));
-		set(`${kind}-line`, hue, text(by(0.62, 0.66), by(0.15, 0.11), hue, [[hex(`${kind}-bg`), 3, 45], [hex("bg"), 3, 45], [hex("panel-bg"), 3, 45]]));
+		// the strip, 3:1 on a ground a little deeper than the text of a callout too
+		set(`${kind}-line`, hue, text(by(0.62, 0.66), by(0.15, 0.11), hue, [[tint(hue, by(0.95, 0.27), by(0.022, 0.032)), 3, 45], [hex("bg"), 3, 45], [hex("panel-bg"), 3, 45]]));
 	}
 	set("alert-bg", "red", states.red);
 	set("message-bg", "blue", tint("blue", by(0.95, 0.27), by(0.022, 0.03)));
@@ -191,6 +189,12 @@ function build(mode) {
 			const [L, C, h] = toOklch(cell);
 			return [`nk-thead-${hue}: ${cell}`, `nk-thead-${hue}-line: ${inGamut(L - by(0.13, -0.1), C, h)}`];
 		})];
+	// The badges of Bristol keep a bright edge on a discreet ground, that of the text of a callout (choice of the user,
+	// 2026-12-27: brighter than the solid ones of the other themes; styles/look): their icon, as vivid as the strip, at Lc 60
+	const badges = ["info", "success", "warning", "danger"].map((kind) => {
+		const ground = tints.find((l) => l.startsWith(`nk-${kind}-body:`)).split(": ")[1];
+		return `nk-${kind}-badge-icon: ${text(by(0.62, 0.66), by(0.15, 0.11), KINDS[kind], [[ground, 3, 60]])}`;
+	});
 	const grounds = tints.filter((l) => /-(body|thead-\w+):|^nk-thead-\w+:/.test(l)).map((l) => l.split(": ")[1]);
 	// The same links on a tinted ground, a little deeper in light mode where it needs it
 	for (const [role, tone] of Object.entries(LINKS)) {
@@ -222,17 +226,14 @@ function build(mode) {
 	// States
 	const small = (hue, on, r, lc) => text(by(0.6, 0.66), HUES[hue][1], hue, on.map((b) => [hex(b), r, lc]));
 	set("danger", "red", small("red", ["bg", "panel-bg", "alert-bg"], 7, 60));
-	set("alert-tx", "red", small("red", ["alert-bg", "danger-bg"], 7, 60));
+	set("alert-tx", "red", small("red", ["alert-bg"], 7, 60));
 	set("info", "blue", small("blue", ["bg", "message-bg"], 7, 60));
 	set("warning", "yellow", small("yellow", ["bg"], 3, 45));
 	set("success", "green", small("green", ["bg"], 3, 45));
 	set("warning-tx", "yellow", small("yellow", ["bg"], 4.5, 60));
 	set("success-tx", "green", small("green", ["bg"], 4.5, 60));
 	set("download-bg", "green", small("green", ["on-accent"].map(() => "bg"), 4.5, 60));
-	for (const [kind, hue] of [["info", "blue"], ["warning", "yellow"], ["danger", "red"]]) {
-		set(`${kind}-badge`, hue, by(tone(0.9, 0.06, hue), tone(0.8, 0.1, hue)));
-		set(`${kind}-badge-tx`, "base", by("900", "black"));
-	}
+	for (const [role, [hue, light, night]] of Object.entries(PLAIN_ROLES)) set(role, hue, by(light, night));
 
 	// Heading of the code blocks of TW-Components: pale in light mode, unlike Folio, to stay light on the page
 	const bar = (hue) => text(0.6, HUES[hue][1], hue, [[hex("code-mark"), 3, 0]]);
@@ -241,7 +242,7 @@ function build(mode) {
 		// mode, a lighter grey in dark mode. In both: a key of one mode only is empty in the Auto palette in the
 		// other mode, and an empty variable switches off the fallback of the stylesheets.
 		...by(["nk-sidebar-tab-on: <<colour nk-bg>>"], ["nk-sidebar-tab-on: #474747"]),
-		`nk-inline-code-edge: ${SCALES.base[by("200", "800")]}`, `nk-callout-band: ${by("100%", "70%")}`,
+		`nk-inline-code-edge: ${SCALES.base[by("200", "800")]}`,
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${by(SCALES.base[900], SCALES.base.white)}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
@@ -265,15 +266,6 @@ function build(mode) {
 		"nk-tiddler-edge: transparent", `nk-field-shade: ${by("#0000001F", "#000000")}`, `nk-field-lip: ${by("transparent", "#FFFFFF1A")}`,
 		`nk-tab-shade: ${by("#0000001A", "#00000052")}`, `nk-title-rule: ${hex("ui-2")}`,
 	];
-	const status = [
-		`nk-stability-tx: ${SCALES.base[by("white", "black")]}`,
-		...Object.entries({ stable: "green", experimental: "orange", deprecated: "red", legacy: "blue" }).map(([key, hue]) => {
-			let L = by(0.6, 0.74); // darker until the white text passes, lighter until the black one does
-			const passed = () => passes(SCALES.base[by("white", "black")], [[tone(L, HUES[hue][1], hue), by(4.5, 7), by(75, 50)]]);
-			while (!passed()) L += away;
-			return `nk-stability-${key}: ${tone(L, HUES[hue][1], hue)}`;
-		}),
-	];
 	// Colours of the tags: those of Folio, with the ink of this palette, and a greener yellow: the default tag
 	// is yellow here, and the two must be told apart (MIN_GAP, scripts/tag-colours.mjs)
 	const tags = Object.entries({ ...FOLIO_TAGS[mode], "nk-tag-yellow": by(tone(0.76, 0.09, 104), tone(0.82, 0.14, 113)), "nk-tag-ink": hex("tag-tx") }).map(([k, v]) => `${k}: ${v}`);
@@ -282,8 +274,7 @@ function build(mode) {
 	const value = (v) => {
 		if (v.startsWith("=")) return `<<colour ${v.slice(1)}>>`;
 		if (roles.has(v)) return `<<colour nk-${v}>>`;
-		const step = /^(\w+)-L(\w+)-D(\w+)$/.exec(v);
-		return step ? `<<colour nk-vanilla-${name(step[1], SCALES[step[1]][by(step[2], step[3])])}>>` : v;
+		return v;
 	};
 	const keys = Object.entries({ ...KEYS, "code-border": "ui-2", "code-foreground": "code-tx" }).map(([k, v]) => `${k}: ${value(v)}`);
 	const selectionTx = name("base", SCALES.base[by("black", "white")]);
@@ -310,9 +301,9 @@ function build(mode) {
 		...[...base.keys()].sort((a, b) => order(a) - order(b)).map((k) => `nk-vanilla-${k}: ${base.get(k)}`),
 		"",
 		...[...roles].map(([role, k]) => `nk-${role}: <<colour nk-vanilla-${k}>>`),
-		...tints, ...blocks, ...effects.gloss, ...holo,
+		...tints, ...kindIcons(mode, tints, (kind) => { const k = roles.get(`${kind}-line`); return base.get(merged[k] ?? k); }), ...badges, ...blocks, ...effects.gloss, ...holo,
 		`nk-editor-bold: ${by(700, 500)}`, `nk-editor-selection-tx: <<colour nk-vanilla-${selectionTx}>>`,
-		...effects.chrome, ...shades, ...status, ...effects.headings, ...effects.frame, ...effects.siteTitle, ...tags,
+		...effects.chrome, ...shades, ...effects.headings, ...effects.frame, ...effects.siteTitle, ...tags,
 		"",
 		...keys,
 	].map(follow).join("\n");

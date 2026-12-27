@@ -1,6 +1,6 @@
 // Tones of the visual effects of the themes (settings "Visual effects": chrome, titanium, glazed paper,
 // sparkles), computed from the tiddler and page backgrounds of a palette and held to the contrast
-// thresholds. Shared by scripts/folio-palettes.mjs (Folio) and scripts/kern-effects.mjs (Kern).
+// thresholds. Shared by the scripts of the 3 families (folio-, bristol- and kern-palettes.mjs).
 
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 
@@ -248,7 +248,13 @@ export function effectTones(mode, { bg, page, opacity = 1 }) {
 	};
 }
 
-// ---------- Names of the base colours (Folio and Bristol) ----------
+// ---------- Names of the base colours ----------
+
+// Steps of Flexoki: OKLCH lightness, and share of the chroma of the hue
+export const STEPS = {
+	50: [0.955, 0.18], 100: [0.905, 0.36], 150: [0.865, 0.52], 200: [0.82, 0.68], 300: [0.72, 0.95], 400: [0.64, 1], 500: [0.57, 0.98],
+	600: [0.49, 0.92], 700: [0.42, 0.78], 800: [0.33, 0.55], 850: [0.295, 0.45], 900: [0.26, 0.36], 950: [0.21, 0.22],
+};
 
 // The number of a lightness between the steps of its scale, entries [step, OKLCH lightness]: 0 for white, 1000 for black.
 // "paper" and "white" stand at 0, the "black" of the scales, not quite black, at 975

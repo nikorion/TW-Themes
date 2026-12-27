@@ -7,9 +7,10 @@ title: $:/themes/nikorion/bristol/styles/notices
 type: text/css
 
 /* What shows out of the flow of the tiddlers (alerts, notifications, drafts, reload warning, modals)
-   is drawn as a small tiddler: paper, rounded, shaded, a strip of the colour of its kind on the left
-   and a round badge (variant D of the board plan9/planche.html, choice of the user, 2026-12-20). The
-   core gives no type to a notification: they all share one colour. */
+   is drawn as a small tiddler: rounded, shaded, a strip of the colour of its kind on the left and a sign
+   (variant D of the board plan9/planche.html, choice of the user, 2026-12-20; since 2026-12-27, the ground
+   of a callout and no disc under the sign). The core gives no type to a notification: they all share one
+   colour. */
 html :is(.tc-alert, .tc-notification, .tc-drafts-list, .tc-plugin-reload-warning, .tc-modal) {
 	--nk-kind: var(--tpc-primary);
 	--nk-kind-bg: var(--tpc-nk-panel-bg, var(--tpc-tiddler-background));
@@ -22,20 +23,18 @@ html :is(.tc-alert, .tc-notification, .tc-drafts-list, .tc-plugin-reload-warning
 	box-shadow: 0 1px 3px var(--tpc-nk-tiddler-shade, transparent),
 		0 6px 18px var(--tpc-nk-tiddler-shade, transparent);
 }
-/* A palette may give each kind its own background, strip and badge (nk-info-*, nk-warning-*,
-   nk-danger-*: 2026-12-22); without them, the common panel and tints of the kind */
+/* The roles of the callouts of TW-Components, if the palette gives them: nk-<kind>-body, the ground, -line, the
+   strip, and -icon, the sign; without them, the common panel and tints of the kind */
 html .tc-alert {
 	--nk-kind: var(--tpc-alert-highlight);
-	--nk-kind-bg: var(--tpc-nk-danger-bg, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
+	--nk-kind-bg: var(--tpc-nk-danger-body, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
 	--nk-kind-line: var(--tpc-nk-danger-line, var(--nk-kind));
-	--nk-kind-badge: var(--tpc-nk-danger-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
-	--nk-kind-badge-tx: var(--tpc-nk-danger-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
+	--nk-kind-icon: var(--tpc-nk-danger-icon, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
 }
 html :is(.tc-notification, .tc-drafts-list) {
-	--nk-kind-bg: var(--tpc-nk-info-bg, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
+	--nk-kind-bg: var(--tpc-nk-info-body, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
 	--nk-kind-line: var(--tpc-nk-info-line, var(--nk-kind));
-	--nk-kind-badge: var(--tpc-nk-info-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
-	--nk-kind-badge-tx: var(--tpc-nk-info-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
+	--nk-kind-icon: var(--tpc-nk-info-icon, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
 }
 html .tc-notification {
 	--nk-kind: var(--tpc-nk-info, var(--tpc-primary));
@@ -46,13 +45,19 @@ html .tc-drafts-list {
 }
 html .tc-plugin-reload-warning {
 	--nk-kind: var(--tpc-nk-warning, var(--tpc-notification-border));
-	--nk-kind-bg: var(--tpc-nk-warning-bg, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
+	--nk-kind-bg: var(--tpc-nk-warning-body, var(--tpc-nk-panel-bg, var(--tpc-tiddler-background)));
 	--nk-kind-line: var(--tpc-nk-warning-line, var(--nk-kind));
-	--nk-kind-badge: var(--tpc-nk-warning-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
-	--nk-kind-badge-tx: var(--tpc-nk-warning-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
+	--nk-kind-icon: var(--tpc-nk-warning-icon, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
 }
 
-/* The badges */
+/* A modal is a question, on the neutral panel: it holds fields, buttons and lists */
+html .tc-modal {
+	--nk-kind-line: var(--tpc-nk-question-line, var(--nk-kind));
+	--nk-kind-icon: var(--tpc-nk-question-icon, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
+}
+
+/* The signs: the sign alone, in the tone of the icon of a callout (choice of the user, 2026-12-27; on a disc before,
+   where it was small and, in dark mode, faint) */
 html :is(.tc-alert, .tc-notification, .tc-drafts-list, .tc-plugin-reload-warning)::before,
 html .tc-modal-header h3::before {
 	display: grid;
@@ -60,21 +65,24 @@ html .tc-modal-header h3::before {
 	flex: none;
 	width: 28px;
 	height: 28px;
-	border-radius: 50%;
-	background: var(--nk-kind-badge, color-mix(in srgb, var(--nk-kind) 20%, transparent));
-	color: var(--nk-kind-badge-tx, color-mix(in srgb, var(--nk-kind) 45%, var(--tpc-foreground)));
-	font: 700 16px/1 system-ui, sans-serif;
+	color: var(--nk-kind-icon);
+	font: 700 24px/1 system-ui, sans-serif;
 }
 html :is(.tc-alert, .tc-notification, .tc-drafts-list)::before {
 	position: absolute;
 	top: 10px;
 	inset-inline-start: 12px;
 }
+/* level with the first line, the date */
 html .tc-alert::before {
 	content: "!";
+	top: 6px;
 }
+/* in the middle of the panel, like its text */
 html .tc-notification::before {
 	content: "i";
+	inset-block: 0;
+	height: auto;
 }
 html .tc-alert {
 	padding-inline-start: 52px;
@@ -172,8 +180,11 @@ html .tc-plugin-reload-warning {
 html .tc-plugin-reload-warning p {
 	margin: 0;
 }
+/* this sign is drawn low in its line */
 html .tc-plugin-reload-warning::before {
 	content: "↻";
+	box-sizing: border-box;
+	padding-block-end: 4px;
 }
 html .tc-plugin-reload-warning button {
 	display: inline-flex;
@@ -207,7 +218,7 @@ html .tc-modal-footer {
 html .tc-modal-footer > span {
 	float: none;
 }
-/* The title is centred with its badge just before it; less room around the content (request of the
+/* The title is centred with its sign just before it; less room around the content (request of the
    user, 2026-12-20). "safe" keeps the start of a long title in view */
 html .tc-modal-header {
 	padding: 14px 16px 0;

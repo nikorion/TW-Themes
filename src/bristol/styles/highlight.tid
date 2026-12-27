@@ -11,7 +11,7 @@ type: text/vnd.tiddlywiki
 /* Syntax highlighting of the highlight.js plugin: one colour per kind of token, after the Mappings
    table of stephango.com/flexoki (kinds it does not list: the VS Code theme of the author). The
    colours are the nk-hl-* keys of the palette: Folio (scripts/folio-palettes.mjs: 7:1, APCA
-   Lc 75, comments Lc 60, on pre-background), Kern Light and Dark (Obsidian colours on a dark block of
+   Lc 75, comments Lc 60, on pre-background), Kern Light and Dark (hues after Obsidian, on a dark block of
    their own, nk-hl-background and nk-hl-foreground, 7:1). With a palette that lacks nk-hl-keyword the
    rules are not emitted at all, and the plugin keeps its own colours.
    Every selector starts with .hljs, the class of the code element, so that it wins over the rules

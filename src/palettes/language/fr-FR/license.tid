@@ -18,4 +18,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ! Composants tiers
 
 * Les palettes Folio reprennent les couleurs de [[Flexoki|https://stephango.com/flexoki]], de Steph Ango (MIT, Copyright (©) 2023 Steph Ango), avec d’autres paliers de ses gammes choisis pour le contraste.
-* Les couleurs du code des palettes Kern viennent du style Obsidian de highlight.js, porté par Alexander Marenin (licence BSD à 3 clauses).
+* Les teintes du code des palettes Kern s’inspirent du style Obsidian de highlight.js, porté par Alexander Marenin (licence BSD à 3 clauses).

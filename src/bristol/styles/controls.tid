@@ -1354,30 +1354,30 @@ html .tc-plugin-info-chunk .tc-plugin-info-stability {
 	display: inline-block;
 	margin-block-start: 4px;
 }
-/* The badge itself: solid, text and ground given by the palette (nk-stability-*, choice of the
-   user, 2026-12-24); with a palette without these keys, the outline of Vanilla. The same when the plugin
-   is hovered, where Vanilla paints the badge in the colour of the background. */
+/* The badge itself: solid, text and ground of the title of a callout (nk-<kind>-head, nk-tint-tx, choice of the
+   user, 2026-12-27; colours of its own before); with a palette without these keys, the outline of Vanilla. The
+   same when the plugin is hovered, where Vanilla paints the badge in the colour of the background. */
 html .tc-plugin-info-chunk .tc-plugin-info-stability-stable {
 	--nk-status: var(--tpc-stability-stable);
-	--nk-status-ground: var(--tpc-nk-stability-stable);
+	--nk-status-ground: var(--tpc-nk-success-head);
 }
 html .tc-plugin-info-chunk .tc-plugin-info-stability-experimental {
 	--nk-status: var(--tpc-stability-experimental);
-	--nk-status-ground: var(--tpc-nk-stability-experimental);
+	--nk-status-ground: var(--tpc-nk-warning-head);
 }
 html .tc-plugin-info-chunk .tc-plugin-info-stability-deprecated {
 	--nk-status: var(--tpc-stability-deprecated);
-	--nk-status-ground: var(--tpc-nk-stability-deprecated);
+	--nk-status-ground: var(--tpc-nk-danger-head);
 }
 html .tc-plugin-info-chunk .tc-plugin-info-stability-legacy {
 	--nk-status: var(--tpc-stability-legacy);
-	--nk-status-ground: var(--tpc-nk-stability-legacy);
+	--nk-status-ground: var(--tpc-nk-info-head);
 }
 html .tc-plugin-info-chunk .tc-plugin-info-stability,
 html a.tc-tiddlylink.tc-plugin-info:hover > .tc-plugin-info-chunk .tc-plugin-info-stability {
 	border-color: var(--nk-status-ground, var(--nk-status));
 	background-color: var(--nk-status-ground, transparent);
-	color: var(--tpc-nk-stability-tx, var(--nk-status));
+	color: var(--tpc-nk-tint-tx, var(--nk-status));
 }
 /* A plugin of the lists of plugins, hovered: a solid primary in Vanilla, too garish (request of the
    user, 2026-12-20): the same surface and bar as an item chosen with the arrow keys. */

@@ -10,9 +10,10 @@
     "dev": "node ../tw-dev/dev.cjs",
     "build": "tiddlywiki wiki --build plugin-json demo && pnpm check",
     "check": "tiddlywiki wiki --build check && node scripts/check-demo-theme.mjs",
-    "palettes": "node scripts/kern-effects.mjs && node scripts/palettes.mjs",
+    "palettes": "node scripts/palettes.mjs",
     "folio": "node scripts/folio-palettes.mjs",
     "bristol": "node scripts/bristol-palettes.mjs",
+    "kern": "node scripts/kern-palettes.mjs",
     "backdrop": "node scripts/backdrop.mjs",
     "grain": "node scripts/grain.mjs && node scripts/gouache.mjs"
   },

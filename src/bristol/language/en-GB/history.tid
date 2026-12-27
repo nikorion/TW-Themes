@@ -2,3 +2,4 @@ title: $:/themes/nikorion/bristol/language/en-GB/history
 type: text/vnd.tiddlywiki
 
 * ''0.1.0'' (2026-12-27) -- Hello! A plain theme, close to Vanilla: flat tiddlers with a thin border, no backdrop and no shadow, Vanilla's colours made easier to read, and a dark mode.
+* (2026-12-27) -- Notifications, alerts, the reload warning, drafts and modal windows show their sign alone, larger, without a disc behind it. They take the colours of the callouts, and so does the status of a plugin. Badges keep their bright edge.

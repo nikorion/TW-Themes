@@ -1,9 +1,17 @@
 // The keys of the Vanilla palette, and the role each one takes, for the generated families (Folio:
 // scripts/folio-palettes.mjs; Bristol: scripts/bristol-palettes.mjs).
-// "role" → <<colour nk-role>>; "hue-L<step>-D<step>" → a base colour of the family, by mode; "=key" →
-// <<colour key>>; anything else is written as it is ("", inherit, transparent).
+
+// Roles of the borders and grounds that no theme reads, the same steps in both families: [hue, light, dark]
+export const PLAIN_ROLES = {
+	"alert-line": ["red", "600", "400"], "message-line": ["blue", "150", "800"], "notification-line": ["blue", "150", "800"],
+	"dropzone-bg": ["green", "150", "850"],
+	"testcase-1": ["blue", "150", "800"], "testcase-2": ["yellow", "200", "700"], "testcase-3": ["green", "200", "700"],
+};
+
+// "role" → <<colour nk-role>>, never a base colour directly (choice of the user, 2026-12-27); "=key" → <<colour key>>;
+// anything else is written as it is ("", inherit, transparent).
 export const KEYS = {
-	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-muted",
+	"alert-background": "alert-bg", "alert-border": "alert-line", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-muted",
 	"background": "bg", "blockquote-bar": "quote-bar",
 	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
 	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
@@ -15,15 +23,15 @@ export const KEYS = {
 	"dragger-background": "=foreground", "dragger-foreground": "=background",
 	// dropdown-border 3:1: a menu has the colour of the tiddler it covers
 	"dropdown-background": "bg", "dropdown-border": "ui-field", "dropdown-tab-background-selected": "bg", "dropdown-tab-background": "surface",
-	"dropzone-background": "green-L150-D850",
+	"dropzone-background": "dropzone-bg",
 	"external-link-background-hover": "inherit", "external-link-background-visited": "inherit", "external-link-background": "inherit",
 	"external-link-foreground-hover": "link-ext", "external-link-foreground-visited": "link-visited", "external-link-foreground": "link-ext",
 	"footnote-target-background": "footnote-bg", "foreground": "tx",
 	"highlight-background": "highlight-bg", "highlight-foreground": "highlight-tx",
-	"message-background": "message-bg", "message-border": "blue-L150-D800", "message-foreground": "info",
+	"message-background": "message-bg", "message-border": "message-line", "message-foreground": "info",
 	"modal-backdrop": "backdrop", "modal-background": "bg", "modal-border": "ui-2", "modal-footer-background": "inset", "modal-footer-border": "ui", "modal-header-border": "ui",
 	"muted-foreground": "tx-muted", "network-activity-foreground": "success",
-	"notification-background": "message-bg", "notification-border": "blue-L150-D800",
+	"notification-background": "message-bg", "notification-border": "notification-line",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
 	"selection-background": "selection-bg", "selection-foreground": "currentColor", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
@@ -37,7 +45,7 @@ export const KEYS = {
 	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",
 	"table-border": "ui-2", "table-footer-background": "surface-2", "table-header-background": "surface",
 	"tag-background": "tag-bg", "tag-foreground": "tag-tx",
-	"testcase-accent-level-1": "blue-L150-D800", "testcase-accent-level-2": "yellow-L200-D700", "testcase-accent-level-3": "green-L200-D700",
+	"testcase-accent-level-1": "testcase-1", "testcase-accent-level-2": "testcase-2", "testcase-accent-level-3": "testcase-3",
 	"tiddler-background": "=background", "tiddler-border": "ui-2",
 	"tiddler-controls-foreground-hover": "tx", "tiddler-controls-foreground": "icon", "tiddler-controls-foreground-selected": "title",
 	"tiddler-editor-background": "inset", "tiddler-editor-border-image": "=background", "tiddler-editor-border": "ui-field",

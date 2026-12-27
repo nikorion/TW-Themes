@@ -7,8 +7,7 @@
 // Three layers, each one referring to the previous one with <<colour …>>:
 //   1. base colours: the Flexoki scales (nk-flexoki-<hue>-<step>), only the steps in use;
 //   2. roles (nk-<role>): text, muted text, link, page and tiddler backgrounds…;
-//   3. the keys of the Vanilla palette, read by the theme, pointing to a role (or to a base colour
-//      for purely decorative keys).
+//   3. the keys of the Vanilla palette, read by the theme, pointing to a role.
 // Each text role starts from the Flexoki step and moves towards more contrast, one step at a time,
 // until every pair it belongs to reaches its threshold (WCAG 2 ratio and APCA Lc). Accent roles of
 // text (links, code) do not jump to a darker or lighter step: they keep the hue and chroma of their
@@ -22,8 +21,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KIND_HUES, codeTints, gouacheTints } from "./kinds.mjs";
-import { KEYS } from "./palette-keys.mjs";
+import { KIND_HUES, codeTints, gouacheTints, kindIcons } from "./kinds.mjs";
+import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -153,31 +152,20 @@ function ground(hue, chroma = 0.06, h = toOklch(FLEXOKI[hue]["400"])[2], { linkL
 	}
 	throw new Error(`no ground of ${hue}`);
 }
-// Badges of the panels in light mode: the kind at 20% over the panel, its text at 45% over the body text
+// A colour laid over another
 const tint = (hue, top, a, under) => (hex) => [hue, toHex(over({ ...parse(hex(top)), a }, parse(hex(under))))];
-// Their ground in dark mode: the hue of Flexoki, as strong as the kind matters (choice of the user,
-// 2026-12-23, board C:\transit\TW-Components\trois-niveaux.html). Before, the same day: the 900 for all, where
-// danger was one of the faintest. Links are at Lc 62 or more on them, still 7:1.
-// - STRONG: the chroma of the 850, as light as the text (Lc 85) and the links (7:1) allow;
-// - EVEN: the chroma of the 900, at 1.15:1 with the tiddler, the same for every hue;
-// - FAINT: 70% of that chroma, at 1.05:1;
-// - PLAIN: the 900 as it is, asked by the user for abstract, example and warning (matt, nothing electric);
-//   the yellow 900 is already as light as the thresholds allow, STRONG only made it more saturated.
-const STRONG = (hue) => { const [, C, h] = toOklch(FLEXOKI[hue]["850"]); return ground(hue, C, h, { linkLc: 60, from: 0.5, by: 0.001 }); };
-const apart = (target, share) => (hue) => {
+// Grounds of the alerts and of the messages of the core in dark mode: the hue of Flexoki, as strong as the kind matters
+// (choice of the user, 2026-12-23, board C:\transit\TW-Components\trois-niveaux.html).
+// - strong: the chroma of the 850, as light as the text (Lc 85) and the links (7:1) allow;
+// - even: the chroma of the 900, at 1.15:1 with the tiddler.
+const strong = (hue) => { const [, C, h] = toOklch(FLEXOKI[hue]["850"]); return ground(hue, C, h, { linkLc: 60, from: 0.5, by: 0.001 }); };
+const even = (hue) => {
 	const [, C, h] = toOklch(FLEXOKI[hue]["900"]), tiddler = parse(FLEXOKI.base["950"]), black = parse("#000000");
 	for (let L = 0.15; L < 0.5; L += 0.001) {
-		const c = inGamut(L, C * share, h), b = parse(c);
-		if (ratio(b, tiddler) >= target && ratio(b, black) > ratio(tiddler, black)) return [hue, c];
+		const c = inGamut(L, C, h), b = parse(c);
+		if (ratio(b, tiddler) >= 1.15 && ratio(b, black) > ratio(tiddler, black)) return [hue, c];
 	}
-	throw new Error(`no ground of ${hue} at ${target}:1`);
-};
-const EVEN = apart(1.15, 1), FAINT = apart(1.05, 0.7), PLAIN = (hue) => [hue, FLEXOKI[hue]["900"]];
-const KIND_LEVEL = {
-	danger: STRONG,
-	info: EVEN, success: EVEN, question: EVEN, tip: EVEN,
-	warning: PLAIN, abstract: PLAIN, example: PLAIN,
-	note: FAINT,
+	throw new Error(`no ground of ${hue}`);
 };
 // Tints of the callouts and of the header cells of the tables: scripts/kinds.mjs, from the pigments of Flexoki
 const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
@@ -194,9 +182,6 @@ const codeTones = (mode) => [
 	// they lie on (request of the user, 2026-12-24: a nearly black ground was ugly in a coloured callout); on the
 	// tiddler, the edge comes out as the base 850
 	...(mode === "dark" ? ["nk-inline-code-edge: #E6E4D91F", "nk-inline-code-bg: #E6E4D908"] : [`nk-inline-code-edge: ${FLEXOKI.base["100"]}`]),
-	// The band of a callout without a title: the share of its bright colour (choice of the user, 2026-12-24, variants 1 in
-	// light mode, where the softened one left an icon at 2.6:1, and 2 in dark mode)
-	`nk-callout-band: ${mode === "dark" ? "70%" : "100%"}`,
 	// The main tab of the sidebar that is shown: the paper in light mode, brighter than the others; the theme mixes one in dark mode
 	...(mode === "dark" ? [] : ["nk-sidebar-tab-on: <<colour nk-bg>>"]),
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
@@ -225,6 +210,8 @@ const TONED = {
 	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
 	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
 		["button", toHex(over({ ...parse(hex("link")), a: 0.16 }, parse(hex("bg"))))]])),
+	// Icons, dark mode: the tone of the muted text, Lc 60 at least (choice of the user, 2026-12-27, on a board; Lc 54 before)
+	"icon": { dark: (hex) => ["base", hex("tx-muted")] },
 	// Tag pills, dark mode: solid cyan, black ink (gouache, 2026-12-22). Before, from 2026-12-19: the cyan
 	// 150 on the most vivid deep teal. Light mode unchanged.
 	"tag-bg": { dark: () => solid("cyan", 60) },
@@ -265,22 +252,11 @@ const TONED = {
 	},
 	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
 	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
-	// Panels out of the flow and badges, by kind (KIND_LEVEL)
-	...Object.fromEntries(Object.entries(KIND_LEVEL).map(([kind, level]) => [`${kind}-bg`, { dark: () => level(KIND_HUES[kind] ?? "base") }])),
-	// The same grounds for what the core draws with its own keys (alert-*, message-*, notification-*), in a
-	// tiddler or with another theme (request of the user, 2026-12-23)
-	"alert-bg": { dark: () => KIND_LEVEL.danger("red") },
-	"message-bg": { dark: () => KIND_LEVEL.info("blue") },
-	"info-badge": { light: tint("blue", "info", 0.2, "info-bg"), dark: () => solid("blue", 60) },
-	"warning-badge": { light: tint("yellow", "warning", 0.2, "warning-bg"), dark: () => solid("yellow", 60) },
-	"danger-badge": { light: tint("red", "danger", 0.2, "danger-bg"), dark: () => solid("red", 60) },
-	"info-badge-tx": { light: tint("blue", "info", 0.45, "tx") },
-	"warning-badge-tx": { light: tint("yellow", "warning", 0.3, "tx") },
-	"danger-badge-tx": { light: tint("red", "danger", 0.45, "tx") },
+	// Grounds of what the core draws with its own keys (alert-*, message-*, notification-*), in a tiddler or with another
+	// theme (request of the user, 2026-12-23)
+	"alert-bg": { dark: () => strong("red") },
+	"message-bg": { dark: () => even("blue") },
 };
-// Links on those panels: the levels they have on the tiddlers (2026-12-25; Lc 62 in dark mode before)
-const KINDS = [...Object.keys(KIND_HUES), "note"];
-const ON_KINDS = KINDS.map((k) => [`${k}-bg`, 7, 75]);
 const ROLES = [
 	// Backgrounds and borders (fixed)
 	["bg", "base", "paper", "950"], // tiddlers
@@ -314,7 +290,7 @@ const ROLES = [
 	// Border of the edit fields and drop-down menus: 7:1 (choice of the user, 2026-12-25; WCAG 1.4.11 asks 3:1) on every surface they
 	// stand on (tiddler, page for the sidebar search, inset for the modal footer); the field and the
 	// button have nearly the colour of the tiddler, so their border is what shows where they are.
-	["ui-field", "base", "300", "700", [["bg", 7, 0], ["bg-2", 7, 0], ["inset", 7, 0]]],
+	["ui-field", "base", "300", "600", [["bg", 7, 0], ["bg-2", 7, 0], ["inset", 7, 0]]],
 	// Alerts of the core (errors, lost connection): the soft red of Flexoki (choice of the user,
 	// 2026-12-19, board plan7/alertes.html, variant D; yellow before). Notifications ("saved"…) are
 	// not errors: the blue of the messages (message-bg), yellow until 2026-12-23.
@@ -322,15 +298,9 @@ const ROLES = [
 	// The panels out of the flow (styles/notices): the paper in light mode, two steps lighter than the
 	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
 	["panel-bg", "base", "paper", "850"],
-	// Those panels by kind (styles/notices), and the badges of the plugin TW-Components: paper in light mode, a
-	// ground of the hue in dark mode (KIND_LEVEL); the callouts have their own grounds (scripts/kinds.mjs); -line, the
-	// strip on their side and the icon of a callout, hence Lc 45; -badge and -badge-tx, the round badge (end of this list)
-	...Object.entries(KIND_HUES).flatMap(([kind, hue]) => [
-		[`${kind}-bg`, "base", "paper", "900"],
-		[`${kind}-line`, hue, "600", "400", [[`${kind}-bg`, 3, 45]]],
-	]),
-	["note-bg", "base", "paper", "900"],
-	["note-line", "base", "600", "400", [["note-bg", 3, 45]]],
+	// The strip of each kind, on the callouts and on the panels out of the flow; the grounds and the icons: scripts/kinds.mjs
+	...Object.entries(KIND_HUES).map(([kind, hue]) => [`${kind}-line`, hue, "600", { info: "200", abstract: "300" }[kind] ?? "400", [["bg", 3, 45]]]),
+	["note-line", "base", "600", "400", [["bg", 3, 45]]],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "blue", "50", "850"],
 	["highlight-tx", "base", "950", "100", [["highlight-bg", 7, 75]]],
@@ -351,7 +321,7 @@ const ROLES = [
 	// whole screen (request of the user, 2026-12-20)
 	["backdrop", "base", "black", "black"],
 	// Text. APCA levels by role (APCA readability criterion, bronze level): body text Lc 90
-	// preferred, 75 minimum; other content text 60; very muted text and icons 45; borders 15.
+	// preferred, 75 minimum; other content text and icons 60; borders 15.
 	// The user's rule (2026-12-08): body text, links, titles and code >= Lc 75 in both modes,
 	// links never underlined; links in dark mode Lc 65 (2026-12-22, LINK_DARK above). Body text reaches Lc 90 in light mode, where it costs nothing; in
 	// dark mode Lc 90 would need near-white text, against the "soft dark mode" rule, so 85: the
@@ -360,7 +330,7 @@ const ROLES = [
 	// A Lc given as [light, dark] differs by mode.
 	// Since 2026-12-25 (choice of the user) one muted text only, 4.5:1 and Lc 60 on every ground, set apart by its
 	// colour and its size (styles/typography); all the rest at 7:1, the sidebar and the tabs (tx-2) included.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["editor-code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75], ...KINDS.map((k) => [`${k}-bg`, 7, 85])].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["editor-code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75]].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -375,11 +345,11 @@ const ROLES = [
 	// grey surfaces. Never below Lc 60 (rule of the user): in dark mode this gives the grey of tx-2, Lc 52
 	// was tried and refused the same day.
 	["tx-muted", "base", "600", "500", [["bg", [5.8, 4.5], 60], ["bg-2", 4.5, 60], ["surface", 4.5, 60], ["alert-bg", 4.5, 60]]],
-	["icon", "base", "500", "600", [["bg", 7, 45], ["bg-2", 7, 45]]],
+	["icon", "base", "500", "600", [["bg", 7, 60], ["bg-2", 7, 60]]], // dark mode: TONED
 	// Links: LINK_LIGHT and LINK_DARK above
-	["link", "cyan", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]], ...ON_KINDS]],
-	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]], ...ON_KINDS]],
-	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]], ...ON_KINDS]],
+	["link", "cyan", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
+	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
+	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
 	// The same links on a tinted ground (highlighted text, callouts, header cells, page, notices; styles/links and
 	// styles/components), deeper in light mode, those of the text in dark mode
 	...[["highlight-link", "cyan"], ["highlight-link-ext", "blue"], ["highlight-link-visited", "purple"]]
@@ -404,7 +374,7 @@ const ROLES = [
 	["hl-feature", "magenta", "600", "400", [["inset", 7, 75]]], // language features, meta, built-ins
 	["danger", "red", "600", "400", [["alert-bg", [7, 4.5], [60, 45]], ["bg", [3, 7], [45, 58]], ["panel-bg", 4.5, 45]]],
 	// Titles and count of an alert, on its ground
-	["alert-tx", "red", "600", "400", [["alert-bg", 7, 60], ["danger-bg", 7, 60]]],
+	["alert-tx", "red", "600", "400", [["alert-bg", 7, 60]]],
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
 	["warning", "yellow", "600", "400", [["bg", 3, 45]]],
 	["success", "green", "600", "400", [["bg", 3, 45]]],
@@ -415,12 +385,6 @@ const ROLES = [
 	["tab-line", "base", "300", "700"], // frame of the tabs (TONED)
 	["tab-edge", "base", "200", "800"], // edges of the tabs (TONED)
 	["button-bg", "cyan", "100", "850"], // tint of the plain buttons (TONED)
-	["info-badge", "blue", "100", "400"],
-	["warning-badge", "yellow", "100", "400"],
-	["danger-badge", "red", "100", "400"],
-	["info-badge-tx", "base", "900", "black"],
-	["warning-badge-tx", "base", "900", "black"],
-	["danger-badge-tx", "base", "900", "black"],
 ];
 
 // ---------- Keys read by the theme: KEYS, scripts/palette-keys.mjs ----------
@@ -431,6 +395,14 @@ const ROLES = [
 // mode they are mixed with the black ink in the same way, all at 7:1 and Lc 75 (request of the user, the
 // same day: as they were, 4.9:1 on the blue 150). Checked in scripts/palettes.mjs
 const EDITOR_SELECTION_TX = { light: "base-black", dark: "base-paper" };
+
+// Near duplicates: two tones found apart that land a hair from each other. The first gives way to the second, which
+// keeps every threshold (choice of the user, 2026-12-27, on a board). Not merged: the ground of the code blocks in
+// light mode (base-34), on which the marked lines would stand out less.
+const MERGED = {
+	light: { "base-304": "base-300", "cyan-100": "cyan-86" },
+	dark: { "base-290": "base-277", "blue-899": "blue-887" },
+};
 
 // ---------- Building one variant ----------
 
@@ -515,13 +487,9 @@ function build(mode) {
 		}
 		roles.set(name, { hue, step: steps[i] });
 	}
-	// Base colours in use: those of the roles, plus those named directly by keys
+	for (const [role, [hue, light, night]] of Object.entries(PLAIN_ROLES)) roles.set(role, { hue, step: dark ? night : light });
+	// Base colours in use
 	const used = new Set([...roles.values()].map(({ hue, step }) => `${hue}-${step}`));
-	const direct = (v) => {
-		const m = /^(\w+)-L(\w+)-D(\w+)$/.exec(v);
-		return m ? `${m[1]}-${dark ? m[3] : m[2]}` : null;
-	};
-	for (const v of Object.values(KEYS)) if (direct(v)) used.add(direct(v));
 	used.add(EDITOR_SELECTION_TX[mode]);
 	if (dark) for (const h of HOLO) used.add(`${h}-${HOLO_STEP.dark}`);
 	const holo = (h) => {
@@ -532,7 +500,6 @@ function build(mode) {
 	const value = (v) => {
 		if (v.startsWith("=")) return `<<colour ${v.slice(1)}>>`;
 		if (roles.has(v)) return `<<colour nk-${v}>>`;
-		if (direct(v)) return `<<colour nk-flexoki-${direct(v)}>>`;
 		return v;
 	};
 	// Tones of the visual effects, for the tiddler (alone, and mixed with the page) and the page
@@ -577,20 +544,14 @@ function build(mode) {
 		// The line under a tiddler title (styles/typography), the same grey as the other lines
 		`nk-title-rule: ${hex("ui-2")}`,
 	];
-	// Badges of the status of a plugin (styles/controls): solid and vivid (choice of the user, 2026-12-24, variant 3 of the
-	// boards C:\transit\TW-Themes\pastilles-plugins in both modes). Light mode, under the paper: a leaf green, a burnt
-	// ochre (a yellow deep enough for a light text is a dull brown), and the red and blue 600 of Flexoki. Dark mode,
-	// under the black ink, like the tags: the same four hues, light. The keys stability-* stay the colours of the
-	// outlines drawn by the other themes.
-	const statusLines = [
-		`nk-stability-tx: ${FLEXOKI.base[dark ? "black" : "paper"]}`,
-		...Object.entries({
-			stable: [inGamut(0.51, 0.15, rad(138)), inGamut(0.76, 0.15, rad(138))],
-			experimental: [inGamut(0.54, 0.14, rad(58)), inGamut(0.79, 0.155, rad(84))],
-			deprecated: [FLEXOKI.red["600"], inGamut(0.72, 0.165, rad(28))],
-			legacy: [FLEXOKI.blue["600"], inGamut(0.75, 0.125, rad(247))],
-		}).map(([status, tones]) => `nk-stability-${status}: ${tones[dark ? 1 : 0]}`),
-	];
+	const kindTints = tints(mode, hex);
+	// The near duplicates, once every colour has its name; a name that changed is an error, not a merge silently lost
+	const merged = MERGED[mode];
+	for (const [gone, kept] of Object.entries(merged)) {
+		if (!used.has(gone) || !used.has(kept)) throw new Error(`${mode}: no ${used.has(gone) ? kept : gone} to merge (MERGED)`);
+		used.delete(gone);
+	}
+	const follow = (line) => line.replace(/<<colour nk-flexoki-([\w-]+)>>/, (all, k) => (merged[k] ? `<<colour nk-flexoki-${merged[k]}>>` : all));
 	const order = (k) => { const [h, s] = k.split("-"); return Object.keys(FLEXOKI).indexOf(h) * 2000 + ({ paper: 0, black: 975 }[s] ?? Number(s)); };
 	const name = dark ? "Folio (Dark)" : "Folio (Light)";
 	return [
@@ -606,7 +567,7 @@ function build(mode) {
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
-		...tints(mode, hex),
+		...kindTints, ...kindIcons(mode, kindTints, (kind) => hex(`${kind}-line`)),
 		...codeTones(mode),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
@@ -614,7 +575,6 @@ function build(mode) {
 		`nk-editor-selection-tx: <<colour nk-flexoki-${EDITOR_SELECTION_TX[mode]}>>`,
 		...effects.chrome,
 		...stateLines,
-		...statusLines,
 		...effects.headings,
 		...effects.frame,
 		...effects.siteTitle,
@@ -622,7 +582,7 @@ function build(mode) {
 		...Object.entries(FOLIO_TAGS[mode]).map(([k, v]) => `${k}: ${v}`),
 		"",
 		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
-	].join("\n");
+	].map(follow).join("\n");
 }
 
 for (const mode of ["light", "dark"]) {

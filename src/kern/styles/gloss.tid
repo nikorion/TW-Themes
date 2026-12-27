@@ -52,7 +52,7 @@ html body.tc-body .tc-tiddler-frame :is(th, thead > tr > td):not(table[class*="t
 /* On the callouts of TW-Components too (request of the user, 2026-12-23): their ground hides that of the tiddler.
    The same reflection, fixed to the window. Fainter keys, for the white of the light mode would wipe their colour
    out: nk-tint-gloss under the text and, over the title and its icon, nk-tint-glare, the sheen of a glass laid on
-   them, weak enough for the contrast of the title (scripts/kern-effects.mjs). ::before: the ::after of a title
+   them, weak enough for the contrast of the title (scripts/kern-palettes.mjs). ::before: the ::after of a title
    that folds is its chevron. */
 :root {
 	--nk-tint-gloss: linear-gradient(118deg,

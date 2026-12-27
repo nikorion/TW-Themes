@@ -71,4 +71,24 @@ html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-n
 html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:visited {
 	color: var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited));
 }
+
+/* The badges of TW-Components with a bright edge and icon on a discreet ground (choice of the user, 2026-12-27: they
+   stand out better here than the solid ones of the other themes) */
+html:root body.tc-body .nk-badge:not([data-nk-kind="none"]) {
+	border-color: var(--nk-components-line);
+	background: var(--nk-components-body, var(--tpc-tiddler-background));
+	color: var(--tpc-foreground);
+}
+html:root body.tc-body .nk-badge[data-nk-kind="info"] > svg {
+	color: var(--tpc-nk-info-badge-icon, var(--nk-components-line));
+}
+html:root body.tc-body .nk-badge[data-nk-kind="success"] > svg {
+	color: var(--tpc-nk-success-badge-icon, var(--nk-components-line));
+}
+html:root body.tc-body .nk-badge[data-nk-kind="warning"] > svg {
+	color: var(--tpc-nk-warning-badge-icon, var(--nk-components-line));
+}
+html:root body.tc-body .nk-badge[data-nk-kind="danger"] > svg {
+	color: var(--tpc-nk-danger-badge-icon, var(--nk-components-line));
+}
 <%endif%>

@@ -16,7 +16,6 @@ nk-flexoki-base-150: #DAD8CE
 nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-279: #BCBAB1
 nk-flexoki-base-300: #B7B5AC
-nk-flexoki-base-304: #B6B4AB
 nk-flexoki-base-600: #6F6E69
 nk-flexoki-base-646: #64635E
 nk-flexoki-base-724: #52504C
@@ -29,19 +28,15 @@ nk-flexoki-base-950: #1C1B1A
 nk-flexoki-base-black: #100F0F
 nk-flexoki-red-50: #FFE1D5
 nk-flexoki-red-100: #FFCABB
-nk-flexoki-red-112: #E2D0C6
 nk-flexoki-red-600: #AF3029
 nk-flexoki-red-733: #920B0E
 nk-flexoki-red-800: #6C201C
-nk-flexoki-red-856: #472422
 nk-flexoki-orange-600: #BC5215
 nk-flexoki-orange-777: #803100
-nk-flexoki-yellow-93: #EFE4C0
 nk-flexoki-yellow-200: #ECCB60
 nk-flexoki-yellow-600: #AD8301
 nk-flexoki-yellow-700: #8E6B01
 nk-flexoki-yellow-811: #624900
-nk-flexoki-yellow-837: #50431B
 nk-flexoki-green-100: #DDE2B2
 nk-flexoki-green-150: #CDD597
 nk-flexoki-green-200: #BEC97E
@@ -49,7 +44,6 @@ nk-flexoki-green-600: #66800B
 nk-flexoki-green-700: #536907
 nk-flexoki-green-771: #105D09
 nk-flexoki-cyan-86: #C3ECDD
-nk-flexoki-cyan-100: #BFE8D9
 nk-flexoki-cyan-600: #24837B
 nk-flexoki-cyan-739: #00625B
 nk-flexoki-cyan-767: #005A54
@@ -58,14 +52,12 @@ nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-63: #CCEAFC
 nk-flexoki-blue-65: #D5E8F1
 nk-flexoki-blue-101: #B2DFFF
-nk-flexoki-blue-115: #D0D5D4
 nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-600: #205EA6
 nk-flexoki-blue-644: #18579E
 nk-flexoki-blue-709: #084C92
 nk-flexoki-blue-744: #004489
 nk-flexoki-blue-800: #163B66
-nk-flexoki-blue-851: #203043
 nk-flexoki-purple-600: #5E409D
 nk-flexoki-purple-668: #553692
 nk-flexoki-purple-693: #52328E
@@ -89,28 +81,19 @@ nk-quote-bar: <<colour nk-flexoki-base-300>>
 nk-ui-field: <<colour nk-flexoki-base-725>>
 nk-alert-bg: <<colour nk-flexoki-red-50>>
 nk-panel-bg: <<colour nk-flexoki-base-paper>>
-nk-info-bg: <<colour nk-flexoki-base-paper>>
 nk-info-line: <<colour nk-flexoki-blue-600>>
-nk-success-bg: <<colour nk-flexoki-base-paper>>
 nk-success-line: <<colour nk-flexoki-green-600>>
-nk-warning-bg: <<colour nk-flexoki-base-paper>>
 nk-warning-line: <<colour nk-flexoki-yellow-600>>
-nk-danger-bg: <<colour nk-flexoki-base-paper>>
 nk-danger-line: <<colour nk-flexoki-red-600>>
-nk-abstract-bg: <<colour nk-flexoki-base-paper>>
 nk-abstract-line: <<colour nk-flexoki-cyan-600>>
-nk-tip-bg: <<colour nk-flexoki-base-paper>>
 nk-tip-line: <<colour nk-flexoki-orange-600>>
-nk-question-bg: <<colour nk-flexoki-base-paper>>
 nk-question-line: <<colour nk-flexoki-purple-600>>
-nk-example-bg: <<colour nk-flexoki-base-paper>>
 nk-example-line: <<colour nk-flexoki-magenta-448>>
-nk-note-bg: <<colour nk-flexoki-base-paper>>
 nk-note-line: <<colour nk-flexoki-base-600>>
 nk-message-bg: <<colour nk-flexoki-blue-50>>
 nk-highlight-bg: <<colour nk-flexoki-blue-63>>
 nk-highlight-tx: <<colour nk-flexoki-base-950>>
-nk-tag-bg: <<colour nk-flexoki-cyan-100>>
+nk-tag-bg: <<colour nk-flexoki-cyan-86>>
 nk-tag-tx: <<colour nk-flexoki-base-900>>
 nk-insert-bg: <<colour nk-flexoki-green-100>>
 nk-delete-bg: <<colour nk-flexoki-red-100>>
@@ -152,15 +135,16 @@ nk-success: <<colour nk-flexoki-green-600>>
 nk-warning-tx: <<colour nk-flexoki-yellow-700>>
 nk-success-tx: <<colour nk-flexoki-green-700>>
 nk-download-bg: <<colour nk-flexoki-green-700>>
-nk-tab-line: <<colour nk-flexoki-base-304>>
+nk-tab-line: <<colour nk-flexoki-base-300>>
 nk-tab-edge: <<colour nk-flexoki-base-279>>
 nk-button-bg: <<colour nk-flexoki-button-94>>
-nk-info-badge: <<colour nk-flexoki-blue-115>>
-nk-warning-badge: <<colour nk-flexoki-yellow-93>>
-nk-danger-badge: <<colour nk-flexoki-red-112>>
-nk-info-badge-tx: <<colour nk-flexoki-blue-851>>
-nk-warning-badge-tx: <<colour nk-flexoki-yellow-837>>
-nk-danger-badge-tx: <<colour nk-flexoki-red-856>>
+nk-alert-line: <<colour nk-flexoki-red-600>>
+nk-message-line: <<colour nk-flexoki-blue-150>>
+nk-notification-line: <<colour nk-flexoki-blue-150>>
+nk-dropzone-bg: <<colour nk-flexoki-green-150>>
+nk-testcase-1: <<colour nk-flexoki-blue-150>>
+nk-testcase-2: <<colour nk-flexoki-yellow-200>>
+nk-testcase-3: <<colour nk-flexoki-green-200>>
 nk-tint-tx: #100F0F
 nk-info-head: #7DCCFF
 nk-info-body: #CAEAFF
@@ -196,8 +180,16 @@ nk-thead-purple: #E9E0FD
 nk-thead-purple-line: #BEB7D0
 nk-thead-magenta: #FFDBE7
 nk-thead-magenta-line: #D2B2BD
+nk-info-icon: #1A3E6A
+nk-success-icon: #374500
+nk-warning-icon: #604900
+nk-danger-icon: #6F231F
+nk-abstract-icon: #1C5550
+nk-tip-icon: #773713
+nk-question-icon: #3F2C64
+nk-example-icon: #723B56
+nk-note-icon: #494845
 nk-inline-code-edge: #E6E4D9
-nk-callout-band: 100%
 nk-sidebar-tab-on: <<colour nk-bg>>
 nk-code-head: #555451
 nk-code-head-tx: #FFFCF0
@@ -270,11 +262,6 @@ nk-field-lip: transparent
 nk-tab-shade: #100F0F1F
 nk-tab-edge: transparent
 nk-title-rule: #CECDC3
-nk-stability-tx: #FFFCF0
-nk-stability-stable: #33790F
-nk-stability-experimental: #A55800
-nk-stability-deprecated: #AF3029
-nk-stability-legacy: #205EA6
 nk-head-iris-1: #4D3DA4
 nk-head-iris-2: #7F257B
 nk-head-iris-3: #961B10
@@ -323,7 +310,7 @@ nk-tag-c: 0.07
 nk-tag-ink: #282726
 
 alert-background: <<colour nk-alert-bg>>
-alert-border: <<colour nk-flexoki-red-600>>
+alert-border: <<colour nk-alert-line>>
 alert-highlight: <<colour nk-alert-tx>>
 alert-muted-foreground: <<colour nk-tx-muted>>
 background: <<colour nk-bg>>
@@ -351,7 +338,7 @@ dropdown-background: <<colour nk-bg>>
 dropdown-border: <<colour nk-ui-field>>
 dropdown-tab-background-selected: <<colour nk-bg>>
 dropdown-tab-background: <<colour nk-surface>>
-dropzone-background: <<colour nk-flexoki-green-150>>
+dropzone-background: <<colour nk-dropzone-bg>>
 external-link-background-hover: inherit
 external-link-background-visited: inherit
 external-link-background: inherit
@@ -363,7 +350,7 @@ foreground: <<colour nk-tx>>
 highlight-background: <<colour nk-highlight-bg>>
 highlight-foreground: <<colour nk-highlight-tx>>
 message-background: <<colour nk-message-bg>>
-message-border: <<colour nk-flexoki-blue-150>>
+message-border: <<colour nk-message-line>>
 message-foreground: <<colour nk-info>>
 modal-backdrop: <<colour nk-backdrop>>
 modal-background: <<colour nk-bg>>
@@ -374,7 +361,7 @@ modal-header-border: <<colour nk-ui>>
 muted-foreground: <<colour nk-tx-muted>>
 network-activity-foreground: <<colour nk-success>>
 notification-background: <<colour nk-message-bg>>
-notification-border: <<colour nk-flexoki-blue-150>>
+notification-border: <<colour nk-notification-line>>
 page-background: <<colour nk-bg-2>>
 pre-background: <<colour nk-inset>>
 pre-border: <<colour nk-ui>>
@@ -417,9 +404,9 @@ table-footer-background: <<colour nk-surface-2>>
 table-header-background: <<colour nk-surface>>
 tag-background: <<colour nk-tag-bg>>
 tag-foreground: <<colour nk-tag-tx>>
-testcase-accent-level-1: <<colour nk-flexoki-blue-150>>
-testcase-accent-level-2: <<colour nk-flexoki-yellow-200>>
-testcase-accent-level-3: <<colour nk-flexoki-green-200>>
+testcase-accent-level-1: <<colour nk-testcase-1>>
+testcase-accent-level-2: <<colour nk-testcase-2>>
+testcase-accent-level-3: <<colour nk-testcase-3>>
 tiddler-background: <<colour background>>
 tiddler-border: <<colour nk-ui-2>>
 tiddler-controls-foreground-hover: <<colour nk-tx>>

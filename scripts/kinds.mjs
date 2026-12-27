@@ -15,14 +15,15 @@
 // instead of the grey of the other lines (request of the user, the same day).
 //
 // Callouts (choice of the user among 4 versions, 2026-12-23, boards C:\transit\unification-tw\callouts-*.png):
-// always a full ground, in light and dark mode and in both themes, the title deeper than the rest. The panels
-// out of the flow and the badges keep nk-<kind>-bg. Refused: the paper as ground in light mode (the version
-// before), one tone for all, the title alone, a title of solid ink.
+// always a full ground, in light and dark mode and in both themes, the title deeper than the rest. Since
+// 2026-12-27 (choice of the user, on boards) the badges, the status of a plugin and the panels out of the flow take the
+// same roles: head (with nk-tint-tx and icon) for the small ones, body for the panels. Refused: the paper as ground in
+// light mode (the version before), one tone for all, the title alone, a title of solid ink.
 // Header cells (same day, boards entetes-et-callouts-*.png): livelier than the first ones (OKLCH 0.968 0.018 and
 // 0.278 0.026, "too faint"), but behind the callouts: one step up in light mode, two in dark mode.
 
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
-import { inGamut, rad, toOklch } from "./effects.mjs";
+import { inGamut, rad, toHex, toOklch } from "./effects.mjs";
 import { VEIL } from "./gouache.mjs";
 
 export const KIND_HUES = { info: "blue", success: "green", warning: "yellow", danger: "red", abstract: "cyan", tip: "orange", question: "purple", example: "magenta" };
@@ -119,12 +120,30 @@ export function kindTints(mode, hues, lift, env) {
 		?? t(part, hue, part === "thead" ? 1 : kind === "note" ? 0.2 : kind === "danger" ? 1.3 : 1), Object.keys(hues))];
 }
 
-// The hues of Kern, and the line of each kind (strip and icon of the callouts, border of the badges), which Folio
+// The icon of each kind (nk-<kind>-icon), on its title, its text and its panels: 60% of its line and 40% of the text of
+// the titles, then pushed away from the title, its hue kept, until Lc 60 (choice of the user, 2026-12-27; Lc 45 before).
+// tints: the lines made above; lineOf: the colour of the line of a kind
+export function kindIcons(mode, tints, lineOf) {
+	const tone = new Map(tints.map((l) => l.split(": "))), away = mode === "dark" ? 0.002 : -0.002;
+	return [...Object.keys(KIND_HUES), "note"].map((kind) => {
+		const head = parse(tone.get(`nk-${kind}-head`));
+		let colour = toHex(over({ ...parse(lineOf(kind)), a: 0.6 }, parse(tone.get("nk-tint-tx"))));
+		const [L, C, h] = toOklch(colour);
+		for (let l = L + away; Math.abs(apca(parse(colour), head)) < 60; l += away) {
+			if (l <= 0 || l >= 1) throw new Error(`${mode}: no icon of ${kind} passes on its title`);
+			colour = inGamut(l, C, h);
+		}
+		return `nk-${kind}-icon: ${colour}`;
+	});
+}
+
+// The hues of Kern, and the line of each kind (strip of the callouts and of the panels), which Folio
 // has among its roles
 export const KERN_HUES = Object.fromEntries(Object.entries({ red: 15, orange: 45, yellow: 80, green: 155, cyan: 200, blue: 245, purple: 295, magenta: 345, grey: 270 }).map(([k, d]) => [k, rad(d)]));
 export const kernLines = (mode) => Object.entries({ ...KIND_HUES, note: "grey" }).map(([kind, hue]) => {
-	// the yellow of the light mode lighter: at 0.5 it is a brown, too strong beside its ground (user, 2026-12-23)
-	const [L, C] = mode === "dark" ? [0.79, 0.1] : [hue === "yellow" ? 0.62 : 0.5, 0.13];
+	// the yellow of the light mode lighter: at 0.5 it is a brown, too strong beside its ground (user, 2026-12-23). Both a
+	// little deeper since 2026-12-27, for the icon to reach Lc 60 on the title
+	const [L, C] = mode === "dark" ? [0.79, 0.1] : [hue === "yellow" ? 0.55 : 0.46, 0.13];
 	return `nk-${kind}-line: ${inGamut(L, kind === "note" ? C * 0.2 : C, KERN_HUES[hue])}`;
 });
 
@@ -135,11 +154,14 @@ export const kindPairs = ({ body, thead, link, title = "foreground" }) => {
 	return [
 		...[...Object.keys(KIND_HUES), "note"].flatMap((k) => [
 			[title, `nk-${k}-head`, 7, [STRONG.title, 75]],
-			// the icon: 60% of the line, 40% of the text (callout.css of TW-Components)
-			[`nk-${k}-line~${title}`, `nk-${k}-head`, 3, 45],
+			// the icon, on a title, a badge or a panel; the strip, a border
+			[`nk-${k}-icon`, `nk-${k}-head`, 3, 60], [`nk-${k}-icon`, `nk-${k}-body`, 3, 60],
+			[`nk-${k}-line`, "background", 3, 15],
 			["foreground", `nk-${k}-body`, 7, body],
 			...LINKS.map((l) => [l, `nk-${k}-body`, [4.5, link], [STRONG.links, 60]]),
 		]),
+		// the sign of the modals, on their neutral ground
+		["nk-question-icon", "nk-panel-bg", 3, 60], ["nk-question-icon", "background", 3, 60],
 		...Object.keys(KERN_HUES).filter((h) => h !== "grey").flatMap((h) => [
 			[title, `nk-thead-${h}`, 7, thead],
 			...LINKS.map((l) => [l, `nk-thead-${h}`, [4.5, link], 60]),
