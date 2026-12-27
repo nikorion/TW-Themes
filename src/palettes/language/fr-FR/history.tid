@@ -25,3 +25,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-24) -- Folio : le code dans le texte reprend la couleur du texte, avec son fin contour. Dans la palette sombre, son fond est translucide et prend la couleur de ce qui est derrière, un callout par exemple. Folio et Kern : traits plus discrets autour des onglets.
 * (2026-12-25) -- Folio : 7:1 pour tout le texte sauf le texte atténué, et pour les icônes et les bordures des champs et des boutons ; liens à Lc 75 au moins dans les deux modes, plus foncés sur un fond teinté en mode clair. Un seul texte atténué, à Lc 60 au moins sur tous les fonds.
 * (2026-12-27) -- Nouvelles palettes : //Bristol (Light)//, //Bristol (Dark)// et //Bristol (Auto)//, les couleurs de Vanilla, plus lisibles, et leur jumelle sombre.
+* (2026-12-27) -- Les palettes Auto donnent exactement les couleurs de la palette suivie : en mode sombre, l’onglet actif de la barre latérale avait perdu son fond avec Folio (Auto) et Kern (Auto).

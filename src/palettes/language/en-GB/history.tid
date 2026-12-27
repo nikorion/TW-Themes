@@ -25,3 +25,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-24) -- Folio: code within the text takes the colour of the text again, with its thin edge. In the dark palette its ground is translucent and takes the colour of what is behind, a callout for instance. Folio and Kern: fainter lines around the tabs.
 * (2026-12-25) -- Folio: 7:1 for all the text but the muted one, and for the icons and the borders of the fields and buttons; links at Lc 75 at least in both modes, deeper on a tinted ground in light mode. One muted text only, Lc 60 at least on every ground.
 * (2026-12-27) -- New palettes: //Bristol (Light)//, //Bristol (Dark)// and //Bristol (Auto)//, the colours of Vanilla, easier to read, and their dark twin.
+* (2026-12-27) -- The Auto palettes give exactly the colours of the palette they follow: in dark mode, the current tab of the sidebar had lost its background with Folio (Auto) and Kern (Auto).

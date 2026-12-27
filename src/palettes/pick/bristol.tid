@@ -3,4 +3,4 @@ type: text/vnd.tiddlywiki
 
 \parameters (key)
 \whitespace trim
-<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/bristol-dark]else[$:/palettes/nikorion/bristol-light]] }}} index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>/></$transclude>
+<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/bristol-dark]else[$:/palettes/nikorion/bristol-light]] }}} index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>>initial</$transclude></$transclude>

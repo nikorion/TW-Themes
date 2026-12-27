@@ -429,7 +429,10 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 		"type: application/x-tiddler-dictionary",
 		"color-scheme: light dark",
 		"",
-		...autoKeys.map((k) => `${k}: <$transclude $tiddler="${autoInfo.pick}" key="${k}"/>`),
+		// A key left empty in every variant stays empty: the sheets test it (button-background). A key that only the other
+		// variant has: the pick tiddler gives the CSS word "initial", which undefines the variable, so that the fallback
+		// of var() works; an empty value would cut it (tab without a ground in Folio (Auto) in dark mode, 2026-12-27).
+		...autoKeys.map((k) => variants.every((v) => !(pals[v].entries.get(k) ?? "").trim() && pals[v].entries.has(k)) ? `${k}:` : `${k}: <$transclude $tiddler="${autoInfo.pick}" key="${k}"/>`),
 	].join("\n");
 	const rel = `src/palettes/palettes/${autoBase}.tid`;
 	if (!checkOnly) {
