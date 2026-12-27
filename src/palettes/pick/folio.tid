@@ -2,5 +2,8 @@ title: $:/plugins/nikorion/palettes/pick/folio
 type: text/vnd.tiddlywiki
 
 \parameters (key)
+<!-- The links of the chosen palette (to another of its keys) are followed within it, not through the active palette:
+the Auto palette needs none of its base colours. -->
+\procedure colour(name) <$transclude $tiddler=<<nk-pick-palette>> $index=<<name>>><$transclude $tiddler="$:/palettes/Vanilla" $index=<<name>>/></$transclude>
 \whitespace trim
-<$transclude tiddler={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/folio-dark]else[$:/palettes/nikorion/folio-light]] }}} index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>>initial</$transclude></$transclude>
+<$let nk-pick-palette={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/folio-dark]else[$:/palettes/nikorion/folio-light]] }}}><$transclude tiddler=<<nk-pick-palette>> index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>>initial</$transclude></$transclude></$let>
