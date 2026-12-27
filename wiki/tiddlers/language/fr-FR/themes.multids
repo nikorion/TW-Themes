@@ -6,6 +6,7 @@ Themes/NoPalette: Le thème n’a pas de palette propre.
 Site/Subtitle: Atelier des thèmes TiddlyWiki de nikorion : les choisir, les vérifier et les modifier dans le navigateur
 Site/SubtitleDemo: Les thèmes TiddlyWiki de nikorion : choisissez-en un et vérifiez son rendu
 Dashboard/Intro: Choisissez le thème actif et sa palette.
+Dashboard/Install: Pour installer, choisissez vos thèmes et plugins et recevez-les en un seul fichier : [[Folio|https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins]] ou [[Kern|https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins]], déjà cochés.
 Dashboard/IntroDev: Le choix reste sur cet ordinateur.
 Dashboard/Theme: Thème
 Dashboard/Version: Version

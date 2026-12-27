@@ -7,6 +7,8 @@ type: text/vnd.tiddlywiki
 
 <<dev-lingo "Dashboard/Intro" mode="block">>
 
+<<dev-lingo "Dashboard/Install" mode="block">>
+
 <%if [[Edits here become the theme]is[tiddler]] %>
 <<dev-lingo "Dashboard/IntroDev" mode="block">>
 <%endif%>
