@@ -19,11 +19,11 @@ code-border: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" k
 code-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="code-foreground"/>
 diff-delete-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-delete-background"/>
 diff-delete-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-delete-foreground"/>
-diff-equal-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-equal-background"/>
+diff-equal-background:
 diff-equal-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-equal-foreground"/>
 diff-insert-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-insert-background"/>
 diff-insert-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-insert-foreground"/>
-diff-invisible-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-invisible-background"/>
+diff-invisible-background:
 diff-invisible-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="diff-invisible-foreground"/>
 dirty-indicator: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="dirty-indicator"/>
 download-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="download-background"/>
@@ -78,7 +78,7 @@ sidebar-tab-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick
 sidebar-tab-border-selected: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="sidebar-tab-border-selected"/>
 sidebar-tab-border: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="sidebar-tab-border"/>
 sidebar-tab-divider: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="sidebar-tab-divider"/>
-sidebar-tab-foreground-selected: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="sidebar-tab-foreground-selected"/>
+sidebar-tab-foreground-selected:
 sidebar-tab-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="sidebar-tab-foreground"/>
 sidebar-tiddler-link-foreground-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="sidebar-tiddler-link-foreground-hover"/>
 sidebar-tiddler-link-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="sidebar-tiddler-link-foreground"/>
@@ -120,15 +120,15 @@ tiddler-link-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pic
 tiddler-link-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="tiddler-link-foreground"/>
 tiddler-subtitle-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="tiddler-subtitle-foreground"/>
 tiddler-title-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="tiddler-title-foreground"/>
-toolbar-new-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-new-button"/>
-toolbar-options-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-options-button"/>
-toolbar-save-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-save-button"/>
-toolbar-info-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-info-button"/>
-toolbar-edit-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-edit-button"/>
-toolbar-close-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-close-button"/>
-toolbar-delete-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-delete-button"/>
-toolbar-cancel-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-cancel-button"/>
-toolbar-done-button: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="toolbar-done-button"/>
+toolbar-new-button:
+toolbar-options-button:
+toolbar-save-button:
+toolbar-info-button:
+toolbar-edit-button:
+toolbar-close-button:
+toolbar-delete-button:
+toolbar-cancel-button:
+toolbar-done-button:
 untagged-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="untagged-background"/>
 very-muted-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="very-muted-foreground"/>
 wikilist-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="wikilist-background"/>
@@ -197,9 +197,7 @@ nk-vanilla-green-l55: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/b
 nk-vanilla-green-l41: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-green-l41"/>
 nk-vanilla-cyan-l96: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-cyan-l96"/>
 nk-vanilla-cyan-l62: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-cyan-l62"/>
-nk-vanilla-cyan-l43: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-cyan-l43"/>
 nk-vanilla-cyan-l42: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-cyan-l42"/>
-nk-vanilla-cyan-l42b: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-cyan-l42b"/>
 nk-vanilla-blue-150: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-150"/>
 nk-vanilla-blue-l96: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l96"/>
 nk-vanilla-blue-l95: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l95"/>
@@ -207,16 +205,16 @@ nk-vanilla-blue-l94: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/br
 nk-vanilla-blue-l90: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l90"/>
 nk-vanilla-blue-l89: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l89"/>
 nk-vanilla-blue-l62: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l62"/>
-nk-vanilla-blue-l45: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l45"/>
+nk-vanilla-blue-l44b: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l44b"/>
 nk-vanilla-blue-l44: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l44"/>
-nk-vanilla-blue-l43: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l43"/>
+nk-vanilla-blue-l43c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l43c"/>
 nk-vanilla-blue-l43b: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l43b"/>
+nk-vanilla-blue-l43: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l43"/>
+nk-vanilla-blue-l36: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l36"/>
 nk-vanilla-blue-l29: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-blue-l29"/>
 nk-vanilla-purple-l96: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-purple-l96"/>
 nk-vanilla-purple-l62: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-purple-l62"/>
-nk-vanilla-purple-l45: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-purple-l45"/>
 nk-vanilla-purple-l44: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-purple-l44"/>
-nk-vanilla-purple-l44b: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-purple-l44b"/>
 nk-vanilla-magenta-l96: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-magenta-l96"/>
 nk-vanilla-magenta-l62: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-magenta-l62"/>
 nk-vanilla-magenta-l44: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-vanilla-magenta-l44"/>

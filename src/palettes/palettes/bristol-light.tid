@@ -18,7 +18,7 @@ nk-vanilla-base-900: #282828
 nk-vanilla-base-950: #1C1C1C
 nk-vanilla-base-white: #FFFFFF
 nk-vanilla-base-black: #0F0F0F
-nk-vanilla-base-l96: #F2F2F2
+nk-vanilla-base-l96: #F1F1F1
 nk-vanilla-base-l62: #868686
 nk-vanilla-base-l53: #6B6B6B
 nk-vanilla-base-l45: #555555
@@ -26,7 +26,7 @@ nk-vanilla-base-l42: #4E4E4E
 nk-vanilla-base-l0: #000000
 nk-vanilla-red-50: #FFEBEB
 nk-vanilla-red-600: #A5303F
-nk-vanilla-red-l96: #FFEEEE
+nk-vanilla-red-l96: #FFEDED
 nk-vanilla-red-l92: #FFDADA
 nk-vanilla-red-l90: #FFD1D1
 nk-vanilla-red-l62: #D15A64
@@ -37,7 +37,7 @@ nk-vanilla-orange-l96: #FCF0E2
 nk-vanilla-orange-l62: #B77600
 nk-vanilla-orange-l43: #6E4500
 nk-vanilla-yellow-200: #D8C384
-nk-vanilla-yellow-l96: #F7F2E2
+nk-vanilla-yellow-l96: #F6F1E1
 nk-vanilla-yellow-l96b: #FFF3A6
 nk-vanilla-yellow-l90: #EDDDB1
 nk-vanilla-yellow-l85: #EECC66
@@ -53,28 +53,26 @@ nk-vanilla-green-l62: #479C44
 nk-vanilla-green-l60: #479543
 nk-vanilla-green-l55: #378635
 nk-vanilla-green-l41: #075B0A
-nk-vanilla-cyan-l96: #E1F6F8
+nk-vanilla-cyan-l96: #E0F5F7
 nk-vanilla-cyan-l62: #0098A4
-nk-vanilla-cyan-l43: #005777
-nk-vanilla-cyan-l42: #005473
-nk-vanilla-cyan-l42b: #00575F
+nk-vanilla-cyan-l42: #00575F
 nk-vanilla-blue-150: #C0D2FF
-nk-vanilla-blue-l96: #ECF2FF
+nk-vanilla-blue-l96: #EBF1FF
 nk-vanilla-blue-l95: #E6EDFC
 nk-vanilla-blue-l94: #E2EAFC
 nk-vanilla-blue-l90: #D0DEFF
 nk-vanilla-blue-l89: #CCDBFF
 nk-vanilla-blue-l62: #5E80E0
-nk-vanilla-blue-l45: #2E49AB
-nk-vanilla-blue-l44: #304BA3
-nk-vanilla-blue-l43: #2B46A7
-nk-vanilla-blue-l43b: #2F489A
+nk-vanilla-blue-l44b: #304AA1
+nk-vanilla-blue-l44: #125197
+nk-vanilla-blue-l43c: #2F489A
+nk-vanilla-blue-l43b: #0E4E94
+nk-vanilla-blue-l43: #1A2BD0
+nk-vanilla-blue-l36: #37189B
 nk-vanilla-blue-l29: #182955
 nk-vanilla-purple-l96: #F4EFFF
 nk-vanilla-purple-l62: #956ED2
-nk-vanilla-purple-l45: #614092
-nk-vanilla-purple-l44: #5E3D8E
-nk-vanilla-purple-l44b: #5D3E8B
+nk-vanilla-purple-l44: #5D3E8B
 nk-vanilla-magenta-l96: #FEEDF6
 nk-vanilla-magenta-l62: #C35C9B
 nk-vanilla-magenta-l44: #842B64
@@ -106,9 +104,9 @@ nk-tx-muted: <<colour nk-vanilla-base-l53>>
 nk-icon: <<colour nk-vanilla-base-700>>
 nk-ui-field: <<colour nk-vanilla-base-700>>
 nk-site-title: <<colour nk-vanilla-blue-l29>>
-nk-link: <<colour nk-vanilla-blue-l45>>
-nk-link-ext: <<colour nk-vanilla-cyan-l43>>
-nk-link-visited: <<colour nk-vanilla-purple-l45>>
+nk-link: <<colour nk-vanilla-blue-l44>>
+nk-link-ext: <<colour nk-vanilla-blue-l43>>
+nk-link-visited: <<colour nk-vanilla-blue-l36>>
 nk-info-bg: <<colour nk-vanilla-blue-l96>>
 nk-info-line: <<colour nk-vanilla-blue-l62>>
 nk-success-bg: <<colour nk-vanilla-green-l96>>
@@ -136,27 +134,27 @@ nk-selection-bg: <<colour nk-vanilla-blue-l96>>
 nk-insert-bg: <<colour nk-vanilla-green-l93>>
 nk-delete-bg: <<colour nk-vanilla-red-l92>>
 nk-button-bg: <<colour nk-vanilla-blue-l95>>
-nk-highlight-link: <<colour nk-vanilla-blue-l43>>
-nk-highlight-link-ext: <<colour nk-vanilla-cyan-l42>>
-nk-highlight-link-visited: <<colour nk-vanilla-purple-l44>>
+nk-highlight-link: <<colour nk-vanilla-blue-l43b>>
+nk-highlight-link-ext: <<colour nk-vanilla-blue-l43>>
+nk-highlight-link-visited: <<colour nk-vanilla-blue-l36>>
 nk-code-tx: <<colour nk-vanilla-red-l45>>
 nk-tag-bg: <<colour nk-vanilla-yellow-l85>>
 nk-tag-tx: <<colour nk-vanilla-base-950>>
 nk-hl-comment: <<colour nk-vanilla-base-l42>>
 nk-hl-punct: <<colour nk-vanilla-base-l45>>
-nk-hl-keyword: <<colour nk-vanilla-purple-l44b>>
+nk-hl-keyword: <<colour nk-vanilla-purple-l44>>
 nk-hl-string: <<colour nk-vanilla-green-l41>>
 nk-hl-number: <<colour nk-vanilla-orange-l43>>
-nk-hl-function: <<colour nk-vanilla-blue-l43b>>
+nk-hl-function: <<colour nk-vanilla-blue-l43c>>
 nk-hl-constant: <<colour nk-vanilla-yellow-l43>>
-nk-hl-variable: <<colour nk-vanilla-cyan-l42b>>
+nk-hl-variable: <<colour nk-vanilla-cyan-l42>>
 nk-hl-invalid: <<colour nk-vanilla-red-l44>>
 nk-hl-feature: <<colour nk-vanilla-magenta-l44>>
 nk-editor-selection-bg: <<colour nk-vanilla-blue-l89>>
 nk-editor-match-bg: <<colour nk-vanilla-blue-l94>>
 nk-danger: <<colour nk-vanilla-red-l45b>>
 nk-alert-tx: <<colour nk-vanilla-red-l45b>>
-nk-info: <<colour nk-vanilla-blue-l44>>
+nk-info: <<colour nk-vanilla-blue-l44b>>
 nk-warning: <<colour nk-vanilla-yellow-l60>>
 nk-success: <<colour nk-vanilla-green-l60>>
 nk-warning-tx: <<colour nk-vanilla-yellow-l57>>
@@ -187,22 +185,22 @@ nk-example-head: #FFCDE8
 nk-example-body: #FEEEF6
 nk-note-head: #DEDEDE
 nk-note-body: #F3F3F3
-nk-thead-blue: #ECF2FF
-nk-thead-blue-line: #C2C7D4
-nk-thead-cyan: #D6F8FC
-nk-thead-cyan-line: #ACCDD1
+nk-thead-blue: #EBF1FF
+nk-thead-blue-line: #C1C6D4
+nk-thead-cyan: #D6F7FB
+nk-thead-cyan-line: #ACCCD0
 nk-thead-green: #E3F7E2
 nk-thead-green-line: #B9CCB8
 nk-thead-yellow: #FAF1D7
 nk-thead-yellow-line: #CFC6AD
-nk-thead-red: #FFEEEE
-nk-thead-red-line: #D4C4C4
+nk-thead-red: #FFEDED
+nk-thead-red-line: #D4C3C3
 nk-thead-orange: #FFEFDD
 nk-thead-orange-line: #D4C5B3
 nk-thead-purple: #F4EFFF
 nk-thead-purple-line: #C9C5D4
-nk-thead-magenta: #FFEDF6
-nk-thead-magenta-line: #D4C3CB
+nk-thead-magenta: #FFECF6
+nk-thead-magenta-line: #D4C2CB
 nk-sidebar-tab-on: <<colour nk-bg>>
 nk-inline-code-edge: #DDDDDD
 nk-callout-band: 100%
