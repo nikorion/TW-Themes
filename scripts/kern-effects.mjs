@@ -13,7 +13,7 @@ import { effectTones, toHex } from "./effects.mjs";
 import { KERN_HUES, kernLines, kindTints } from "./kinds.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
-const KEYS = /^nk-(gloss|holo|sparkle|silver|chrome|head-iris|head-lit|frame|site-iris|thead|tint|\w+(?=-(?:line|head|body):))(-[\w-]+)?:/;
+const KEYS = /^nk-(gloss|holo|chrome|head-iris|head-lit|frame|site-iris|thead|tint|\w+(?=-(?:line|head|body):))(-[\w-]+)?:/;
 // Hues of the sparkles: the accents of Flexoki, steps 600 (light mode) and 300 (dark mode), as in
 // Folio. The stylesheet blends them in mode difference: the complement to the paper in light mode.
 const HOLO = {
@@ -36,7 +36,7 @@ for (const mode of ["light", "dark"]) {
 		return mode === "dark" ? h : toHex(Object.fromEntries(["r", "g", "b"].map((k) => [k, Math.max(0, paper[k] - a[k])])));
 	});
 	const tones = effectTones(mode, { bg, page: hex("page-background") });
-	lines.push(...tones.gloss, ...holo.map((h, i) => `nk-holo-${i + 1}: ${h}`), ...tones.sparkles,
+	lines.push(...tones.gloss, ...holo.map((h, i) => `nk-holo-${i + 1}: ${h}`),
 		...tones.chrome, ...tones.headings, ...tones.frame, ...tones.siteTitle,
 		// The glazed paper on the callouts (styles/gloss): under the text, and a fainter sheen over the titles and icons
 		...Object.entries({ "tint-gloss": mode === "dark" ? 0.018 : 0.4, "tint-glare": mode === "dark" ? 0.012 : 0.07 }).flatMap(([k, a]) =>

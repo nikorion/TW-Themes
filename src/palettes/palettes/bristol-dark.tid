@@ -244,11 +244,6 @@ nk-holo-7: #B192E6
 nk-holo-8: #E17FB8
 nk-editor-bold: 500
 nk-editor-selection-tx: <<colour nk-vanilla-base-white>>
-nk-sparkle-size: 240px
-nk-sparkle-extra: 240px
-nk-silver-dark: 240px
-nk-silver-light: 0px
-nk-silver-blend: screen
 nk-chrome-mid: #A4B7CB
 nk-chrome-sky: #ACCDEF
 nk-chrome-lo: #BDB4AC
@@ -265,7 +260,6 @@ nk-chrome-small-lo: #D7CDC6
 nk-chrome-small-ground: #F9C59C
 nk-chrome-small-hi: #DADFE3
 nk-chrome-ink: #FFFFFF
-nk-chrome-blend: darken
 nk-glow: transparent
 nk-tab-glow: transparent
 nk-lift: transparent

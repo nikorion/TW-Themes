@@ -153,7 +153,7 @@ type: text/vnd.tiddlywiki
 			border-radius: inherit;
 			pointer-events: none;
 			background-image: var(--nk-metal-chrome);
-			mix-blend-mode: var(--tpc-nk-chrome-blend, normal);
+			mix-blend-mode: var(--nk-chrome-blend);
 		}
 		/* The icon before the title of a tiddler (the cog of $:/ControlPanel; request of the user,
 		   2026-12-19): the same chrome as the buttons, inked and seen through the same layer. Only an
@@ -190,7 +190,7 @@ type: text/vnd.tiddlywiki
 			inset: 0;
 			pointer-events: none;
 			background-image: var(--nk-metal-chrome);
-			mix-blend-mode: var(--tpc-nk-chrome-blend, normal);
+			mix-blend-mode: var(--nk-chrome-blend);
 		}
 	}
 }

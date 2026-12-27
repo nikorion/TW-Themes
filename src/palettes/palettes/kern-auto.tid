@@ -210,11 +210,6 @@ nk-holo-5: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="n
 nk-holo-6: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-holo-6"/>
 nk-holo-7: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-holo-7"/>
 nk-holo-8: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-holo-8"/>
-nk-sparkle-size: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-sparkle-size"/>
-nk-sparkle-extra: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-sparkle-extra"/>
-nk-silver-dark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-silver-dark"/>
-nk-silver-light: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-silver-light"/>
-nk-silver-blend: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-silver-blend"/>
 nk-chrome-mid: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-chrome-mid"/>
 nk-chrome-sky: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-chrome-sky"/>
 nk-chrome-lo: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-chrome-lo"/>
@@ -231,7 +226,6 @@ nk-chrome-small-lo: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/ker
 nk-chrome-small-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-chrome-small-ground"/>
 nk-chrome-small-hi: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-chrome-small-hi"/>
 nk-chrome-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-chrome-ink"/>
-nk-chrome-blend: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-chrome-blend"/>
 nk-head-iris-1: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-head-iris-1"/>
 nk-head-iris-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-head-iris-2"/>
 nk-head-iris-3: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-head-iris-3"/>

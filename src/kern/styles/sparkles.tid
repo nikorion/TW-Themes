@@ -21,9 +21,9 @@ type: text/vnd.tiddlywiki
    bands multiplied over the whole. Black wherever there is no dot or no spot, which the blend mode difference leaves unchanged, so the tiddler keeps its colour. The
    dots were a CSS mask until 2026-12-10: Gecko painted it too slowly, tearing on fast scroll. Difference shows |paper - band|: the dark palette
    gives the accents themselves, the light one their complements to the paper, so a glint shows the
-   accent in both modes. On the light paper, one-pixel glints showed no colour: the light palette makes
-   the dots 1.7 times larger (key nk-sparkle-size, choice of the user, 2026-12-09). A second,
-   denser layer of the same dots (key nk-sparkle-extra, 0px = none) is on in dark mode only:
+   accent in both modes. On the light paper, one-pixel glints showed no colour: in light mode,
+   the dots are 1.7 times larger (nk-sparkle-size in styles/effects-mode, choice of the user, 2026-12-09). A second,
+   denser layer of the same dots (nk-sparkle-extra, 0px = none) is on in dark mode only:
    fewer glints in light mode, more in dark mode (request of the user, 2026-12-12). With another palette, the bands fall back to white: silver glints. */
 :root {
 	--nk-sparkle-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 24 0 0 0 -17.85'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3C/svg%3E");
@@ -63,15 +63,15 @@ html body.tc-body .tc-tiddler-frame::before {
 			var(--tpc-nk-holo-8, white) 490px,
 			var(--tpc-nk-holo-1, white) 560px) fixed,
 		var(--nk-sparkle-spots) 0 0 / 400px 400px repeat fixed,
-		var(--nk-sparkle-dots) 0 0 / var(--tpc-nk-sparkle-size, 240px) var(--tpc-nk-sparkle-size, 240px) repeat,
-		var(--nk-sparkle-dots-more) 0 0 / var(--tpc-nk-sparkle-extra, 0px) var(--tpc-nk-sparkle-extra, 0px) repeat,
+		var(--nk-sparkle-dots) 0 0 / var(--nk-sparkle-size) var(--nk-sparkle-size) repeat,
+		var(--nk-sparkle-dots-more) 0 0 / var(--nk-sparkle-extra) var(--nk-sparkle-extra) repeat,
 		linear-gradient(black, black);
 	background-blend-mode: multiply, normal, normal, normal, normal;
 }
 <%else%>
 /* Silver: the dots of a very light, cold silver, like a thin layer of ice, lit by the same spots. About 1 in 10 shines more, with a small halo, and
    1 in 20 keeps a colour, that of the bands (requests of the user, 2026-12-23). Closer together than the holographic
-   ones, and each mode has its own dots. Dark mode: the blend mode screen (key nk-silver-blend), which only lightens;
+   ones, and each mode has its own dots. Dark mode: the blend mode screen (nk-silver-blend in styles/effects-mode), which only lightens;
    with difference, the faint dots came out black. Light mode, where nothing can be lighter than the paper: a silver
    grey, bluish too, written here as the paper of Kern minus the tone seen, for the difference. */
 :root {
@@ -83,8 +83,8 @@ html body.tc-body .tc-tiddler-frame::before {
 html body.tc-body .tc-tiddler-frame::before {
 	background:
 		var(--nk-sparkle-spots) 0 0 / 400px 400px repeat fixed,
-		var(--nk-silver-dots-dark) 0 0 / var(--tpc-nk-silver-dark, 240px) var(--tpc-nk-silver-dark, 240px) repeat,
-		var(--nk-silver-dots-light) 0 0 / var(--tpc-nk-silver-light, 0px) var(--tpc-nk-silver-light, 0px) repeat,
+		var(--nk-silver-dots-dark) 0 0 / var(--nk-silver-dark) var(--nk-silver-dark) repeat,
+		var(--nk-silver-dots-light) 0 0 / var(--nk-silver-light) var(--nk-silver-light) repeat,
 		repeating-linear-gradient(115deg,
 			var(--tpc-nk-holo-1, white) 0,
 			var(--tpc-nk-holo-2, white) 70px,
@@ -95,11 +95,11 @@ html body.tc-body .tc-tiddler-frame::before {
 			var(--tpc-nk-holo-7, white) 420px,
 			var(--tpc-nk-holo-8, white) 490px,
 			var(--tpc-nk-holo-1, white) 560px) fixed,
-		var(--nk-silver-hues-dark) 0 0 / var(--tpc-nk-silver-dark, 240px) var(--tpc-nk-silver-dark, 240px) repeat,
-		var(--nk-silver-hues-light) 0 0 / var(--tpc-nk-silver-light, 0px) var(--tpc-nk-silver-light, 0px) repeat,
+		var(--nk-silver-hues-dark) 0 0 / var(--nk-silver-dark) var(--nk-silver-dark) repeat,
+		var(--nk-silver-hues-light) 0 0 / var(--nk-silver-light) var(--nk-silver-light) repeat,
 		linear-gradient(black, black);
 	background-blend-mode: normal, normal, normal, multiply, normal, normal, normal;
-	mix-blend-mode: var(--tpc-nk-silver-blend, screen);
+	mix-blend-mode: var(--nk-silver-blend);
 }
 <%endif%>
 <%endif%>

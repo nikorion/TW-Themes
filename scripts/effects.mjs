@@ -50,17 +50,6 @@ export function inGamut(L, C, h) {
 export const rad = (d) => (d * Math.PI) / 180;
 export const toHex = (o) => "#" + ["r", "g", "b"].map((k) => Math.round(o[k]).toString(16).padStart(2, "0")).join("").toUpperCase();
 
-// Size of the sparkles, written as nk-sparkle-size (tile of the dots) and -extra (tile of a
-// second, denser layer, about 2.5 times as many dots, the first ones included; 0px = none).
-// One-pixel glints showed no colour on the light paper: there, dots 1.7 times larger (choice of the
-// user, 2026-12-09: 2.5 times larger was a bit too visible). Fewer in light mode, more in dark mode
-// (request of the user, 2026-12-12; board C:\transit\TW-Themes\plan2\paillettes.html): the denser
-// layer moved from the light mode (about 2.4 times fewer glints) to the dark one (about 2.9 times more).
-const SPARKLE = { light: { size: "400px", extra: "0px" }, dark: { size: "240px", extra: "240px" } };
-// The silver sparkles of Kern (its styles/sparkles) have dots drawn for each mode: tile of those of the dark mode
-// (nk-silver-dark) and of the light one (nk-silver-light); 0px = the other mode. blend: how they lie on the paper.
-const SILVER = { light: { dark: "0px", light: "400px", blend: "difference" }, dark: { dark: "240px", light: "0px", blend: "screen" } };
-
 // ---------- Chrome of the headings (set aside) ----------
 // Set aside on 2026-12-12 (request of the user: titanium on the headings, see below), kept for later:
 // the tones are still generated and checked, and styles/metal.tid keeps the paint in --nk-metal-chrome,
@@ -214,7 +203,7 @@ export function effectTones(mode, { bg, page, opacity = 1 }) {
 	// The buttons of the title bar take the chrome of the title through their icon (styles/metal.tid):
 	// an ink, black or white, blended with lighten or darken; their tones are checked by pnpm palettes
 	// on the hover surface too (3:1, WCAG 1.4.11).
-	chromeLines.push(`nk-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`, `nk-chrome-blend: ${dark ? "darken" : "lighten"}`);
+	chromeLines.push(`nk-chrome-ink: ${dark ? "#FFFFFF" : "#000000"}`);
 	// The frame stands between the page and the tiddler: checked on both, and under the glazed paper
 	const frameBgs = [parse(page), ...bgs];
 	const frameIris = iris(mode, frameBgs, FRAME_IRIS).bands;
@@ -252,8 +241,6 @@ export function effectTones(mode, { bg, page, opacity = 1 }) {
 			// at the one-pixel edges of a gradient whose stops were color-mix() of the key (2026-12-12)
 			...[55, 85].map((p) => `nk-gloss-${p}: rgba(255, 255, 255, ${+(GLOSS[mode] * p / 100).toFixed(4)})`),
 		],
-		sparkles: [`nk-sparkle-size: ${SPARKLE[mode].size}`, `nk-sparkle-extra: ${SPARKLE[mode].extra}`,
-			`nk-silver-dark: ${SILVER[mode].dark}`, `nk-silver-light: ${SILVER[mode].light}`, `nk-silver-blend: ${SILVER[mode].blend}`],
 		chrome: chromeLines,
 		headings: headLines,
 		frame: frameLines,

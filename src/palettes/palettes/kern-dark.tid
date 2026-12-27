@@ -210,11 +210,6 @@ nk-holo-5: #5ABDAC
 nk-holo-6: #66A0C8
 nk-holo-7: #A699D0
 nk-holo-8: #E47DA8
-nk-sparkle-size: 240px
-nk-sparkle-extra: 240px
-nk-silver-dark: 240px
-nk-silver-light: 0px
-nk-silver-blend: screen
 nk-chrome-mid: #A5B8CC
 nk-chrome-sky: #ADCEF1
 nk-chrome-lo: #BDB4AC
@@ -231,7 +226,6 @@ nk-chrome-small-lo: #D8CEC6
 nk-chrome-small-ground: #F9C69D
 nk-chrome-small-hi: #DBDFE4
 nk-chrome-ink: #FFFFFF
-nk-chrome-blend: darken
 nk-head-iris-1: #B0ADFF
 nk-head-iris-2: #E69EE0
 nk-head-iris-3: #FD9C8C

@@ -286,7 +286,7 @@ function build(mode) {
 		...[...roles].map(([role, k]) => `nk-${role}: <<colour nk-vanilla-${k}>>`),
 		...tints, ...blocks, ...effects.gloss, ...holo,
 		`nk-editor-bold: ${by(700, 500)}`, `nk-editor-selection-tx: <<colour nk-vanilla-${selectionTx}>>`,
-		...effects.sparkles, ...effects.chrome, ...shades, ...status, ...effects.headings, ...effects.frame, ...effects.siteTitle, ...tags,
+		...effects.chrome, ...shades, ...status, ...effects.headings, ...effects.frame, ...effects.siteTitle, ...tags,
 		"",
 		...keys,
 	].join("\n");

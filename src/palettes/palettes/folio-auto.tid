@@ -378,11 +378,6 @@ nk-holo-7: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="
 nk-holo-8: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-holo-8"/>
 nk-editor-bold: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-editor-bold"/>
 nk-editor-selection-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-editor-selection-tx"/>
-nk-sparkle-size: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-sparkle-size"/>
-nk-sparkle-extra: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-sparkle-extra"/>
-nk-silver-dark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-silver-dark"/>
-nk-silver-light: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-silver-light"/>
-nk-silver-blend: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-silver-blend"/>
 nk-chrome-mid: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-chrome-mid"/>
 nk-chrome-sky: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-chrome-sky"/>
 nk-chrome-lo: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-chrome-lo"/>
@@ -399,7 +394,6 @@ nk-chrome-small-lo: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/fol
 nk-chrome-small-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-chrome-small-ground"/>
 nk-chrome-small-hi: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-chrome-small-hi"/>
 nk-chrome-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-chrome-ink"/>
-nk-chrome-blend: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-chrome-blend"/>
 nk-glow: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-glow"/>
 nk-tab-glow: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-glow"/>
 nk-lift: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-lift"/>
