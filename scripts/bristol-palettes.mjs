@@ -118,10 +118,12 @@ function build(mode) {
 	// Titles: the midnight blue of Vanilla as it is, the same hue lit in dark mode
 	set("site-title", "blue", by("#182955", text(0.78, 0.075, NAVY, ["bg", "bg-2"].map((b) => [hex(b), 7, 60]))));
 
-	// Links: the blue of Vanilla; external ones towards cyan, visited ones purple
+	// Links: the blue of Vanilla; external ones towards cyan, visited ones purple. In light mode, they pass on
+	// highlighted text too: a theme that does not read nk-highlight-link (Vanilla) leaves them as they are there
+	const HIGHLIGHT = by("#FFF3A6", tone(0.355, 0.14, 98));
 	const LINKS = { "link": ["blue", by(0.16, 0.115), HUES.blue[0]], "link-ext": ["cyan", by(0.11, 0.095), 232], "link-visited": ["purple", by(0.13, 0.1), HUES.purple[0]] };
 	for (const [role, [hue, C, h]] of Object.entries(LINKS)) {
-		set(role, hue, text(by(0.6, 0.66), C, h, [TINT, ...["bg", "bg-2", "inset", "panel-bg"].map(hex)].map((b) => [b, 7, 75])));
+		set(role, hue, text(by(0.6, 0.66), C, h, [TINT, ...by([HIGHLIGHT], []), ...["bg", "bg-2", "inset", "panel-bg"].map(hex)].map((b) => [b, 7, 75])));
 	}
 	const links = Object.keys(LINKS).map(hex);
 	const carries = (lc = 85) => [[TX, 7, lc], ...links.map((l) => [l, 7, 75])];
@@ -136,9 +138,9 @@ function build(mode) {
 	set("alert-bg", "red", states.red);
 	set("message-bg", "blue", tint("blue", by(0.95, 0.27), by(0.022, 0.03)));
 	set("footnote-bg", "blue", hex("message-bg"));
-	// Highlighted text: the very yellow of Vanilla, under its black (choice of the user, 2026-12-27: as close as can
-	// be). In dark mode, white on the deepest yellow that still reads as one; the links on it are lightened below
-	set("highlight-bg", "yellow", by("#FFFF00", tone(0.355, 0.14, 98)));
+	// Highlighted text: a soft yellow under the black of Vanilla (choice of the user, 2026-12-27, on a board: the
+	// #FFFF00 of Vanilla was too strong, #FFF3CF too pale). In dark mode, white on the deepest yellow that still reads as one; the links on it are lightened below
+	set("highlight-bg", "yellow", HIGHLIGHT);
 	set("highlight-tx", "base", by("#000000", "white"));
 	set("selection-bg", "blue", tint("blue", by(0.9, 0.27), by(0.05, 0.07)));
 	set("insert-bg", "green", by(tone(0.93, 0.07, "green"), tone(0.31, 0.06, "green")));
