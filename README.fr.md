@@ -25,6 +25,8 @@ Le travail se range en trois couches. Un socle commun, le même dans chaque thè
 
 **À la main** : téléchargez le thème, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) ou [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), avec [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) et [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), et glissez-les sur votre wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) est facultatif.
 
+**Recommandé avec tous les thèmes** : [Lucide Core](https://pmario.github.io/lucide-tiddlywiki-plugin/), un plugin de pmario qui remplace les icônes de TiddlyWiki par celles de Lucide. La démo l’utilise. Il n’est pas dans la bibliothèque nikorion : récupérez-le sur sa propre page. Les thèmes fonctionnent sans lui.
+
 **Avec Node.js, depuis les sources** : liez `src/<thème>`, `src/palettes` et `src/fonts` sous les noms `nikorion/<thème>`, `nikorion/palettes` et `nikorion/fonts` dans le dossier désigné par `TIDDLYWIKI_PLUGIN_PATH`, puis ajoutez-les aux `plugins` du `tiddlywiki.info` du wiki. Gardez `tiddlywiki/vanilla` dans ses `themes` : tous les thèmes en ont besoin.
 
 Sans nikorion Palettes, un thème fonctionne quand même, avec la palette Vanilla ; sans nikorion Fonts, il prend des polices installées proches. Les thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou sombre en direct demande la version 5.4.

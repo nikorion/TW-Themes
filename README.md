@@ -25,6 +25,8 @@ The work stands in three layers. A common base, the same in every theme, makes t
 
 **By hand**: download the theme, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) or [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), with [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) and [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), and drag them onto your wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) is optional.
 
+**Recommended with every theme**: [Lucide Core](https://pmario.github.io/lucide-tiddlywiki-plugin/), a plugin by pmario that replaces the icons of TiddlyWiki with those of Lucide. The demo uses it. It is not in the nikorion library: get it from its own page. The themes work without it.
+
 **On Node.js, from the sources**: link `src/<theme>`, `src/palettes` and `src/fonts` as `nikorion/<theme>`, `nikorion/palettes` and `nikorion/fonts` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list them in the `plugins` of the wiki’s `tiddlywiki.info`. Keep `tiddlywiki/vanilla` in its `themes`: every theme needs it.
 
 Without nikorion Palettes a theme still works, with the Vanilla palette; without nikorion Fonts, it takes similar installed fonts. Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs 5.4.
