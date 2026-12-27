@@ -1,0 +1,23 @@
+created: 20261227120000000
+creator: nikorion
+modified: 20261227120000000
+modifier: nikorion
+list-after: 
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/bristol/styles/headings
+type: text/css
+
+/* Tabs and headings of the tables in the font of the text: at the size of the text. The common base sets
+   0.488 there, meant for a serif, which would make Noto Sans smaller than the text around it. */
+html body.tc-body .tc-tab-buttons > button,
+html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead > tr > td) {
+	font-size-adjust: 0.536;
+}
+/* h3 in semibold: hardly larger than the text, it would pass for a line of it without a font of its own. h4 to
+   h6, already in semibold in the common base, are smaller. */
+html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h3 {
+	font-weight: 600;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading.cm-tw-heading3 {
+	font-weight: 600;
+}

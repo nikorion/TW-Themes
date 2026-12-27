@@ -7,7 +7,7 @@
 
 TW-Themes holds the TiddlyWiki themes of nikorion and the tools to design them. Each theme is a plugin with its sources in `src/<theme>/`. One dev wiki shows them all: you pick the active theme and its palette there, check the result on a Demo page, and edit the theme from the browser.
 
-The repository has 2 themes, both experimental and independent of each other: Folio, the default of the dev wiki and the demo, and Kern, with the look of the first nikorion theme. Their palettes live in a plugin of their own, nikorion Palettes (`src/palettes/`), so that every palette is there whatever the active theme. nikorion Layout (`src/layout/`), a page layout where the tiddlers and the sidebar scroll separately, is designed here too, since it has to look right with each theme.
+The repository has 3 themes, all experimental and independent of each other: Folio, the default of the dev wiki and the demo, Kern, with the look of the first nikorion theme, and Bristol, plain and close to Vanilla. Their palettes live in a plugin of their own, nikorion Palettes (`src/palettes/`), so that every palette is there whatever the active theme. nikorion Layout (`src/layout/`), a page layout where the tiddlers and the sidebar scroll separately, is designed here too, since it has to look right with each theme.
 
 The work stands in three layers. A common base, the same in every theme, makes the interface accessible, readable, easy to use and elegant. Each theme adds its own character on top of it (look, style, layout) and works with any palette. The palettes of nikorion follow the same aims and work well in every theme, and they give all the keys of the Vanilla palette, so other themes can use them too.
 
@@ -25,7 +25,7 @@ The work stands in three layers. A common base, the same in every theme, makes t
 
 **By hand**: download the theme, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) or [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), with [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) and [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), and drag them onto your wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) is optional.
 
-**On Node.js, from the sources**: link `src/<theme>`, `src/palettes` and `src/fonts` as `nikorion/<theme>`, `nikorion/palettes` and `nikorion/fonts` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list them in the `plugins` of the wiki’s `tiddlywiki.info`. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
+**On Node.js, from the sources**: link `src/<theme>`, `src/palettes` and `src/fonts` as `nikorion/<theme>`, `nikorion/palettes` and `nikorion/fonts` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list them in the `plugins` of the wiki’s `tiddlywiki.info`. Keep `tiddlywiki/vanilla` in its `themes`: every theme needs it.
 
 Without nikorion Palettes a theme still works, with the Vanilla palette; without nikorion Fonts, it takes similar installed fonts. Both themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs 5.4.
 
@@ -35,7 +35,8 @@ Without nikorion Palettes a theme still works, with the Vanilla palette; without
 pnpm install
 pnpm dev      # dev wiki with hot reload; the URL (random free port) is printed on start
 pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, one for each other plugin, and the demo in docs/
-pnpm folio  # regenerate the Folio palettes
+pnpm folio    # regenerate the Folio palettes
+pnpm bristol  # regenerate the Bristol palettes
 pnpm palettes # regenerate the effect tones of Kern and the Auto palettes, check the keys and the contrasts
 pnpm backdrop # regenerate the page backdrops: wood in Folio, steel in Kern
 pnpm grain    # regenerate the paper grain of the tiddlers of Folio
@@ -43,7 +44,7 @@ pnpm socle    # check that every theme carries the same common base
 pnpm lint     # check the JavaScript modules of nikorion Layout
 ```
 
-The commands rely on the sibling repository `tw-dev`, which runs the dev server. `pnpm folio` and `pnpm palettes` also import their contrast measures from a sibling project found four folders up, `documents/documentation-numerique`. Without it, these 2 commands stop with an error; the themes still build, since the palettes they write are committed.
+The commands rely on the sibling repository `tw-dev`, which runs the dev server. `pnpm folio`, `pnpm bristol` and `pnpm palettes` also import their contrast measures from a sibling project found four folders up, `documents/documentation-numerique`. Without it, these 3 commands stop with an error; the themes still build, since the palettes they write are committed.
 
 ## The dev wiki
 
@@ -98,7 +99,7 @@ The build then makes `dist/TW-<Theme>-Plugin.json` and adds the theme to the dem
 - **Links carry an icon.** Links in the text are not underlined, so a small icon follows each one: a chain for a tiddler, a broken chain for a missing tiddler, an arrow leaving a box for another site. Text and links are both highly contrasted, so colour alone cannot tell them apart (WCAG 1.4.1).
 - **A common base, copied in every theme**, for an interface that is accessible, readable, easy to use and elegant: typography, link icons, keyboard focus of fields, controls, tables, notices, editor, and a palette chooser that replaces the one of the core with cards showing each palette’s text, paper and accents. All the palettes are on one page, by theme or plugin, then those of TiddlyWiki, and last those of TiddlyWiki without a light or dark twin. Light and dark palettes stand in 2 columns, and the light and dark versions of a palette always share a row. These files are the same in every theme, apart from the theme’s name: a change to one goes into all of them, and `pnpm socle` reports a copy that differs or is missing. What makes a theme’s own look lives in files of its own, whose stylesheets carry an empty `list-after` field so that they come after the common base and win over it. The look of Folio (page backdrop, paper of the tiddlers, font of the site title) is its own, outside the common base.
 - **Copies of core tiddlers** (palette chooser, theme chooser, plugin lists, date under the title, tag list, tag manager) sit in `overrides/`. Compare them with the core at each TiddlyWiki upgrade.
-- **Descriptions of the palettes**: English in the `description` field, French in `src/palettes/language/fr-FR/descriptions.multids`, one line per palette, those of TiddlyWiki included. The palette chooser of both themes reads the line of the current language, else the field. A change to one goes into the other.
+- **Descriptions of the palettes**: English in the `description` field, French in `src/palettes/language/fr-FR/descriptions.multids`, one line per palette, those of TiddlyWiki included. The palette chooser of the themes reads the line of the current language, else the field. A change to one goes into the other.
 - **Descriptions of the themes and plugins**: English in `description`, French in `description-fr-FR`, both in the `plugin.info`; those of TiddlyWiki and of other repositories are in `language/fr-FR/plugins.multids` of each theme. The `nk-plugin-description` function finds the right one.
 - **AAA contrast of body text and code is guaranteed for a palette with the theme of the same name.** With any other theme, the palette works in compatibility mode: it has every colour, but the theme decides where they go.
 
@@ -110,7 +111,7 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 **Typography.** Body text at 16px, weight 400, in Noto Sans; headings in Domitian, a free Palatino clone, never bold; code in JetBrains Mono, brought to the x-height of the text. Domitian, Noto Sans (Latin script), JetBrains Mono (Latin and Greek scripts, box drawing, arrows and maths signs, no ligatures) and Rochester, the script font offered for the site title in the settings of Folio (serif by default), are in a plugin of their own, nikorion Fonts (`src/fonts/`): a wiki with both themes holds them only once. Only the active theme includes their `@font-face` rules (`styles/fonts.tid`); without the plugin, it takes similar installed fonts. Text blocks are at most 36.9em wide, so lines keep under 90 characters (80 is the limit of WCAG 1.4.8, level AAA; level AA sets none); tables, code and forms keep the whole width.
 
-**Density.** No setting: the display follows the device, in both themes. The other stylesheets describe the touch display, with targets of 44 × 44 px (WCAG 2.5.5). `styles/density.tid` completes it, then reduces margins, line heights and controls when no touch screen is present: 32px for most controls, never under the 24px of level AA (WCAG 2.5.8). The variable `--nk-target` holds the size of a target in each case; a new control needs both sizes.
+**Density.** No setting: the display follows the device, in every theme. The other stylesheets describe the touch display, with targets of 44 × 44 px (WCAG 2.5.5). `styles/density.tid` completes it, then reduces margins, line heights and controls when no touch screen is present: 32px for most controls, never under the 24px of level AA (WCAG 2.5.8). The variable `--nk-target` holds the size of a target in each case; a new control needs both sizes.
 
 **Components.** Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows look like small tiddlers with a coloured edge. A button can take one of 4 classes: `nk-btn-primary` (main action), `nk-btn-quiet` (cancel), `nk-btn-danger` (permanent deletion) and `nk-btn-neutral`.
 
@@ -121,6 +122,14 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 **Paper grain.** In Folio only, the tiddlers have the faint honeycomb emboss of a drawing paper. It is on by default and can be turned off in the settings tab. `styles/tiddlers-grain.tid` picks one of 2 small tiles, for a light or a dark paper, from the background colour of the tiddlers, so it works with any palette. The tabs and the headings of the tables have it too; on their grey, a light paper takes a third, softer tile, so that the grain looks as strong there as around them. `scripts/grain.mjs` draws the tiles into `src/folio/images/` and sets their strength.
 
 **Gouache.** In Folio only, the callouts, the code blocks and the coloured headings of tables of the TW-Components plugin have a light texture instead, that of paint laid by hand. It follows the setting of the paper grain. `scripts/gouache.mjs` draws its 2 tiles; `scripts/kinds.mjs` picks the colours, as deep as the contrast of the text allows.
+
+## Bristol
+
+Bristol is the plain theme, close to Vanilla. Beyond the common base, it has only a few small stylesheets: `tiddlers-flat` (a thin border, no shadow), `site-title` (the only text in a serif, Domitian), `fonts`, `headings` and `tinted-links`. It has no backdrop, texture or effect, and no setting of its own but the style of the sidebar tabs. It is meant to become the base on which Folio and Kern stand, in place of the files copied in each: nothing decorative goes into it.
+
+**Bristol palettes.** Its default palette is *Bristol (Auto)*, which follows the system with *Bristol (Light)* and *Bristol (Dark)*: the colours of the Vanilla palette held to the thresholds of Folio, and their dark twin. `scripts/bristol-palettes.mjs` generates them in the same 3 layers as those of Folio. The base colours are 8 hues, those of Vanilla first, in the numbered steps of Flexoki. Change the script, then run `pnpm bristol` and `pnpm palettes`.
+
+The table that gives a role to each key of Vanilla (`scripts/palette-keys.mjs`) is shared with Folio: a change there touches both families, so run `pnpm folio` too.
 
 ## Kern
 

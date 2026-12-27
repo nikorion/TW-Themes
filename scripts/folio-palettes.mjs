@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, toHex, toOklch } from "./effects.mjs";
 import { KIND_HUES, codeTints, gouacheTints } from "./kinds.mjs";
+import { KEYS } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -423,9 +424,7 @@ const ROLES = [
 	["danger-badge-tx", "base", "900", "black"],
 ];
 
-// ---------- Keys read by the theme ----------
-// "role" → <<colour nk-role>>; "hue-step" → <<colour nk-flexoki-hue-step>>; "=key" → <<colour key>>;
-// anything else is written as it is ("", inherit, transparent).
+// ---------- Keys read by the theme: KEYS, scripts/palette-keys.mjs ----------
 
 // Text selected in the CodeMirror editor: in dark mode the colours of the code are mixed with the paper,
 // 60 / 40 (styles/codemirror.tid): pastels, on which the blue behind is seen better, all at 7:1 and Lc 75
@@ -433,59 +432,6 @@ const ROLES = [
 // mode they are mixed with the black ink in the same way, all at 7:1 and Lc 75 (request of the user, the
 // same day: as they were, 4.9:1 on the blue 150). Checked in scripts/palettes.mjs
 const EDITOR_SELECTION_TX = { light: "base-black", dark: "base-paper" };
-const KEYS = {
-	"alert-background": "alert-bg", "alert-border": "red-L600-D400", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-muted",
-	"background": "bg", "blockquote-bar": "quote-bar",
-	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
-	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
-	"button-background": "button-bg", "button-foreground": "tx", "button-border": "highlight-link",
-	"code-background": "code-bg", "code-border": "code-bg", "code-foreground": "tx",
-	"diff-delete-background": "delete-bg", "diff-delete-foreground": "=foreground", "diff-equal-background": "", "diff-equal-foreground": "=foreground",
-	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
-	"dirty-indicator": "danger", "download-background": "download-bg", "download-foreground": "on-accent",
-	"dragger-background": "=foreground", "dragger-foreground": "=background",
-	// dropdown-border 3:1: a menu has the colour of the tiddler it covers
-	"dropdown-background": "bg", "dropdown-border": "ui-field", "dropdown-tab-background-selected": "bg", "dropdown-tab-background": "surface",
-	"dropzone-background": "green-L150-D850",
-	"external-link-background-hover": "inherit", "external-link-background-visited": "inherit", "external-link-background": "inherit",
-	"external-link-foreground-hover": "link-ext", "external-link-foreground-visited": "link-visited", "external-link-foreground": "link-ext",
-	"footnote-target-background": "footnote-bg", "foreground": "tx",
-	"highlight-background": "highlight-bg", "highlight-foreground": "highlight-tx",
-	"message-background": "message-bg", "message-border": "blue-L150-D800", "message-foreground": "info",
-	"modal-backdrop": "backdrop", "modal-background": "bg", "modal-border": "ui-2", "modal-footer-background": "inset", "modal-footer-border": "ui", "modal-header-border": "ui",
-	"muted-foreground": "tx-muted", "network-activity-foreground": "success",
-	"notification-background": "message-bg", "notification-border": "blue-L150-D800",
-	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
-	"selection-background": "selection-bg", "selection-foreground": "currentColor", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
-	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
-	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-muted",
-	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
-	"sidebar-tab-divider": "tab-line", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",
-	"sidebar-tiddler-link-foreground-hover": "highlight-link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
-	"stability-stable": "success-tx", "stability-experimental": "warning-tx", "stability-deprecated": "danger", "stability-legacy": "info",
-	"static-alert-foreground": "tx-muted",
-	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "tab-edge", "tab-border": "tab-edge", "tab-divider": "tab-line",
-	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",
-	"table-border": "ui-2", "table-footer-background": "surface-2", "table-header-background": "surface",
-	"tag-background": "tag-bg", "tag-foreground": "tag-tx",
-	"testcase-accent-level-1": "blue-L150-D800", "testcase-accent-level-2": "yellow-L200-D700", "testcase-accent-level-3": "green-L200-D700",
-	"tiddler-background": "=background", "tiddler-border": "ui-2",
-	"tiddler-controls-foreground-hover": "tx", "tiddler-controls-foreground": "icon", "tiddler-controls-foreground-selected": "title",
-	"tiddler-editor-background": "inset", "tiddler-editor-border-image": "=background", "tiddler-editor-border": "ui-field",
-	"tiddler-editor-fields-even": "inset", "tiddler-editor-fields-odd": "bg",
-	"tiddler-info-background": "inset", "tiddler-info-border": "ui", "tiddler-info-tab-background": "inset",
-	"tiddler-link-background": "=background", "tiddler-link-foreground": "=primary",
-	"tiddler-subtitle-foreground": "tx-muted", "tiddler-title-foreground": "site-title",
-	"toolbar-new-button": "", "toolbar-options-button": "", "toolbar-save-button": "", "toolbar-info-button": "", "toolbar-edit-button": "",
-	"toolbar-close-button": "", "toolbar-delete-button": "", "toolbar-cancel-button": "", "toolbar-done-button": "",
-	"untagged-background": "icon", "very-muted-foreground": "tx-muted",
-	"wikilist-background": "surface", "wikilist-item": "=background", "wikilist-info": "=foreground", "wikilist-title": "tx-2",
-	"wikilist-title-svg": "=wikilist-title", "wikilist-url": "tx-muted",
-	"wikilist-button-open": "success", "wikilist-button-open-hover": "tx", "wikilist-button-reveal": "link", "wikilist-button-reveal-hover": "tx",
-	"wikilist-button-remove": "danger", "wikilist-button-remove-hover": "tx",
-	"wikilist-toolbar-background": "surface", "wikilist-toolbar-foreground": "tx-2", "wikilist-droplink-dragover": "delete-bg",
-	"wikilist-button-background": "surface-2", "wikilist-button-foreground": "tx",
-};
 
 // ---------- Building one variant ----------
 

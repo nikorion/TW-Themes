@@ -3,6 +3,7 @@
     "plugins": [
         "nikorion/folio",
         "nikorion/kern",
+        "nikorion/bristol",
         "nikorion/palettes",
         "nikorion/fonts",
         "nikorion/layout",

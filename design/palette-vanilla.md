@@ -27,9 +27,9 @@ Un thème de TW-Themes doit fonctionner avec n’importe quelle palette, et tout
 2. Une nuance de plus se calcule à partir de ces clés, avec `color-mix()`, plutôt que d’ajouter une clé.
 3. Une clé en plus (`nk-…`) n’est créée que si aucune clé de Vanilla ne convient. Elle désigne un rôle, sous un nom commun à tous les thèmes et à toutes les palettes du dépôt (`nk-hl-keyword`, `nk-tiddler-shade`), sans nom de thème ni de palette. Le cœur ne crée pas sa variable `--tpc-nk-…` : le socle commun des thèmes la crée quand la palette active a la clé. Chaque feuille qui la lit prévoit un repli, pour une palette qui ne l’a pas.
 4. Ce repli vise de préférence une clé de Vanilla (`var(--tpc-primary)`, ou un mélange par `color-mix()`) plutôt qu’une couleur fixe : la couleur suit alors la palette active, claire ou sombre.
-5. Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des rôles `nk-…`, que les thèmes lisent, et des couleurs de base internes (`nk-flexoki-…`), que seule la palette lit : aucun thème ne les lit.
+5. Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des rôles `nk-…`, que les thèmes lisent, et des couleurs de base internes (`nk-flexoki-…`, `nk-vanilla-…`), que seule la palette lit : aucun thème ne les lit.
 
-Les 2 thèmes du dépôt, Folio et Kern, appliquent les 5 points. Les palettes de Kern n’ont pas de couleurs de base internes ; elles donnent les couleurs de coloration du code d’Obsidian (`nk-hl-…`). Les palettes Folio ont des couleurs de base internes : voir [Flexoki et ses palettes TiddlyWiki](flexoki.md).
+Les 3 thèmes du dépôt, Folio, Kern et Bristol, appliquent les 5 points. Les palettes de Kern n’ont pas de couleurs de base internes ; elles donnent les couleurs de coloration du code d’Obsidian (`nk-hl-…`). Les palettes Folio ont des couleurs de base internes : voir [Flexoki et ses palettes TiddlyWiki](flexoki.md).
 
 ## Les clés, zone par zone
 

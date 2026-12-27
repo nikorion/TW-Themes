@@ -7,6 +7,9 @@ nikorion/folio-auto: Claire ou sombre, selon votre système.
 nikorion/kern-light: Verre givré, bleu profond. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-dark: Nuit d’hiver, verre fumé, bleu profond. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-auto: Claire ou sombre, selon votre système.
+nikorion/bristol-light: Carton blanc et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/bristol-dark: Carton noir et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/bristol-auto: Claire ou sombre, selon votre système.
 Blanca: Blanche et épurée, pour se concentrer
 Blue: Une palette bleue
 ContrastDark: Contraste élevé, sans équivoque (version sombre)

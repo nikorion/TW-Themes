@@ -1,0 +1,9 @@
+title: $:/themes/nikorion/bristol/settings
+tags: $:/tags/ControlPanel/SettingsTab
+caption: <<bristol-lingo Configs/Caption>>
+type: text/vnd.tiddlywiki
+
+<!-- Sections of this theme alone, if any: $:/themes/nikorion/<theme>/settings/… -->
+<$list filter="[all[shadows+tiddlers]prefix[$:/themes/nikorion/bristol/settings/]sort[]]" emptyMessage="<<bristol-lingo Configs/None>>">
+<$transclude $tiddler=<<currentTiddler>> $mode="block"/>
+</$list>

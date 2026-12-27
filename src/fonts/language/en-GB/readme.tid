@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/fonts/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-The fonts of the nikorion themes, Folio and Kern, once for both. The text then looks the same on every device, with no font to install and no network request.
+The fonts of the nikorion themes, Folio, Kern and Bristol, once for all of them. The text then looks the same on every device, with no font to install and no network request.
 
 |!Font |!Use |
 |Noto Sans |the text |
@@ -11,7 +11,7 @@ The fonts of the nikorion themes, Folio and Kern, once for both. The text then l
 
 Noto Sans covers the Latin script, JetBrains Mono the Latin and Greek ones. The other scripts take a font of your device.
 
-There is nothing to set: the active theme takes the fonts it needs. Without this plugin, the themes still work, with similar fonts of your device. With a theme other than Folio or Kern, this plugin does nothing.
+There is nothing to set: the active theme takes the fonts it needs. Without this plugin, the themes still work, with similar fonts of your device. With any other theme, this plugin does nothing.
 
 To use one of these fonts in a stylesheet of your own, include its rules, then name the font:
 
