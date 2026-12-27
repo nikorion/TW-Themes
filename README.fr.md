@@ -112,7 +112,7 @@ Folio est un thème complet construit sur Vanilla, nommé Flexoki-APCA jusqu’a
 
 **Composants.** Les tableaux défilent de côté au lieu de déborder. Alertes, notifications, brouillons, bandeau de rechargement et fenêtres modales ressemblent à de petits tiddlers bordés de couleur. Un bouton peut prendre l’une de 4 classes : `nk-btn-primary` (action principale), `nk-btn-quiet` (annuler), `nk-btn-danger` (suppression définitive) et `nk-btn-neutral`.
 
-**Éditeur.** Avec une version dérivée du plugin CodeMirror 6 d’oeyoews, qui donne à la syntaxe des noms de classes stables (`tok-*`), l’éditeur prend les couleurs du thème et la coloration du code de la lecture. Le thème ne livre aucun réglage de ce plugin : la version dérivée reconnait seule une palette Folio et garde ses propres couleurs sinon.
+**Éditeur.** Avec [TW-Editor](https://github.com/nikorion/TW-Editor), éditeur CodeMirror 6 qui donne à la syntaxe des noms de classes stables (`tok-*`), l’éditeur prend les couleurs du thème et la coloration du code de la lecture. Le thème ne livre aucun réglage de ce plugin : l’éditeur reconnait seul une palette Folio et garde ses propres couleurs sinon.
 
 **Ombre.** Folio a l’aspect du papier d’imprimerie et de l’encre : ni reflet, ni métal, ni paillettes. L’ombre sous les tiddlers, légère en mode clair, profonde en mode sombre, est activée par défaut et se désactive dans l’onglet de réglages ; la palette en donne les couleurs et la force (`nk-tiddler-shade-near`, `nk-tiddler-shade-far`, `nk-tiddler-shade-deep`), `styles/tiddlers-paper.tid` la taille. Avec les palettes de Folio, les tiddlers n’ont pas de bordure (`nk-tiddler-edge` est transparente) : l’ombre seule les détache de la page.
 

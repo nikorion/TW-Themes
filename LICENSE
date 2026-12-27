@@ -44,7 +44,6 @@ Themes and plugins (src/):
 Plugins used by the development wiki only (wiki/tiddlers/system/plugins/), under
 their own licences:
 - Commander (https://github.com/kookma/TW-Commander, MIT License).
-- TW-CodeMirror6, fork of the plugin of oeyoews (MIT License).
 - Link to Tabs, by wikilabs (Creative Commons
   Attribution-NonCommercial-ShareAlike).
 - Lucide icons, TiddlyWiki plugin (ISC License).

@@ -8,11 +8,11 @@ type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
 
-/* The CodeMirror 6 editor (plugin of oeyoews, nikorion fork) in the colours of Flexoki, like the
-   highlight.js code of styles/highlight. The fork puts stable classes on the tokens (tok-keyword,
+/* The CodeMirror 6 editor (plugin nikorion Editor) in the colours of Flexoki, like the
+   highlight.js code of styles/highlight. It puts stable classes on the tokens (tok-keyword,
    tok-heading…, the classHighlighter of @lezer/highlight). The custom property
    --codemirror-6-tok-colours below tells it that this sheet colours them: with its option "Follow
-   the TiddlyWiki theme" ($:/config/codemirror-6/followTWTheme) on "auto", the default, it then
+   the TiddlyWiki theme" ($:/config/nikorion/editor/followTheme) on "auto", the default, it then
    loads neither One Dark nor GitHub Light, and these rules alone colour the editor; with another
    palette the property is gone and the editor goes back to the colours of the plugin. Forced to
    "no", these rules still win (more specific), the generated classes of those themes underneath.

@@ -112,7 +112,7 @@ Folio is a complete theme on top of Vanilla, named Flexoki-APCA until 2026-12-21
 
 **Components.** Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows look like small tiddlers with a coloured edge. A button can take one of 4 classes: `nk-btn-primary` (main action), `nk-btn-quiet` (cancel), `nk-btn-danger` (permanent deletion) and `nk-btn-neutral`.
 
-**Editor.** With a fork of the CodeMirror 6 plugin by oeyoews, which gives the syntax stable class names (`tok-*`), the editor takes the colours of the theme and the code highlighting of the reading view. The theme ships no setting of that plugin: the fork detects a Folio palette by itself and keeps its own colours otherwise.
+**Editor.** With [TW-Editor](https://github.com/nikorion/TW-Editor), a CodeMirror 6 editor which gives the syntax stable class names (`tok-*`), the editor takes the colours of the theme and the code highlighting of the reading view. The theme ships no setting of that plugin: the editor detects a Folio palette by itself and keeps its own colours otherwise.
 
 **Shadow.** Folio looks like printing paper and ink: no reflection, no metal, no sparkles. The shadow under the tiddlers, light in light mode, deep in dark mode, is on by default and can be turned off in the settings tab; the palette gives its colours and strength (`nk-tiddler-shade-near`, `nk-tiddler-shade-far`, `nk-tiddler-shade-deep`), `styles/tiddlers-paper.tid` its size. With the palettes of Folio, the tiddlers have no border (`nk-tiddler-edge` is transparent): the shadow alone sets them off from the page.
 
