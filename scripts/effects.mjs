@@ -247,3 +247,15 @@ export function effectTones(mode, { bg, page, opacity = 1 }) {
 		siteTitle: irisLines,
 	};
 }
+
+// ---------- Names of the base colours (Folio and Bristol) ----------
+
+// The number of a lightness between the steps of its scale, entries [step, OKLCH lightness]: 0 for white, 1000 for black.
+// "paper" and "white" stand at 0, the "black" of the scales, not quite black, at 975
+export function stepNumber(entries, L) {
+	const ruler = entries.map(([s, l]) => [{ white: 0, paper: 0, black: 975 }[s] ?? Number(s), l]).concat([[1000, 0]]).sort((a, b) => a[0] - b[0]);
+	if (ruler[0][0] > 0) ruler.unshift([0, 1]);
+	const i = Math.max(1, ruler.findIndex(([, l]) => l <= L));
+	const [[from, light], [to, deep]] = [ruler[i - 1], ruler[i]];
+	return Math.max(0, Math.round(from + (to - from) * (light - L) / (light - deep)));
+}

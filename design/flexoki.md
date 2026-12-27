@@ -189,7 +189,7 @@ Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de b
 
 Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Folio (Light), Folio (Dark) et Folio (Auto), qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :
 
-- les couleurs de base, internes à la palette{I}: les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-l42` ;
+- les couleurs de base, internes à la palette{I}: les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-739` ;
 - les rôles : `nk-tx` (texte), `nk-tx-2` (texte atténué), `nk-link`, `nk-bg` (fond des tiddlers), `nk-bg-2` (fond de la page)… ; les thèmes en lisent certains (`nk-hl-keyword`, `nk-tiddler-shade`…), sous des noms communs à toutes les palettes du dépôt ;
 - les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
 
@@ -229,7 +229,7 @@ Le 25 décembre 2026, tous les liens reviennent à 7:1 et Lc 75, dans les 2 mode
 
 La coloration syntaxique suit une autre règle depuis le 19 décembre 2026 au soir. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, et le vert tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
 
-Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte la clarté en pourcentage : `nk-flexoki-cyan-l49x` est le cyan de Flexoki à la clarté 0,49. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
+Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte un numéro calculé d’après sa clarté : `nk-flexoki-cyan-739` se place entre les nuances 700 et 800 du cyan de Flexoki. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
 
 Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plus fort que l’écran peut afficher, et le lien externe et le lien visité tournaient vers d’autres teintes en mode sombre. Ces liens étaient trop marqués, surtout en sombre. En contrepartie, le lien externe et le lien visité se distinguent moins en mode sombre : ce sont deux tons clairs voisins, bleu et violet.
 

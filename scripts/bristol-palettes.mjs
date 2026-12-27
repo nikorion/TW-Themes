@@ -11,7 +11,7 @@
 //
 // Organised after Flexoki (Steph Ango), in the same three layers as Folio:
 //   1. base colours: 8 hues and a grey, in numbered steps (nk-vanilla-<hue>-<step>), only those in use;
-//      a tone found by the script takes its OKLCH lightness as step (nk-vanilla-blue-l43);
+//      a tone found by the script takes the number its lightness has between two steps (nk-vanilla-blue-689);
 //   2. roles (nk-<role>), under the same names as in every palette;
 //   3. the keys of the Vanilla palette (scripts/palette-keys.mjs, shared with Folio).
 // Each text role starts from the colour of Vanilla and only its OKLCH lightness moves, until every pair it
@@ -22,7 +22,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
-import { effectTones, inGamut, rad, toHex, toOklch } from "./effects.mjs";
+import { effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
 import { CODE_HUES, KIND_HUES } from "./kinds.mjs";
 import { KEYS } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
@@ -53,7 +53,25 @@ const SCALES = {
 	...Object.fromEntries(Object.entries(HUES).map(([hue, [h, c]]) => [hue,
 		Object.fromEntries(Object.entries(STEPS).map(([step, [L, share]]) => [step, inGamut(L, c * share, rad(h))]))])),
 };
+const LIGHTNESS = { base: Object.entries(GREY).map(([s, c]) => [s, toOklch(c)[0]]), hue: Object.entries(STEPS).map(([s, [L]]) => [s, L]) };
 const NAVY = degrees("#182955"); // the titles of Vanilla
+
+// Near duplicates: the script finds each tone on its own, and some land a hair apart. The first one gives way to the
+// second, which keeps every threshold (the deeper of two texts, the paler of two grounds in light mode; choice of the
+// user, 2026-12-27, on a board). Not merged: the ground of the danger badge (red-106, light), the greys of the
+// surfaces, the raspberry of the code in light mode.
+const MERGED = {
+	light: {
+		"red-50": "red-44", "base-119": "base-100", "blue-69": "blue-60", "blue-117": "blue-106",
+		"blue-675": "blue-689", "blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
+		"green-429": "green-456", "yellow-428": "yellow-459",
+	},
+	dark: {
+		"blue-887": "blue-886", "base-908": "base-900", "red-885": "red-909", "green-850": "green-828", "yellow-219": "yellow-221",
+		"red-229": "red-227", "base-337": "base-321", "blue-164": "blue-154", "purple-157": "purple-146", "red-157": "red-145",
+		"yellow-349": "yellow-336",
+	},
+};
 
 // ---------- One variant ----------
 
@@ -80,15 +98,15 @@ function build(mode) {
 		}
 		throw new Error(`${mode}: no ground of ${hue} carries its texts`);
 	};
-	// Names a colour: its step in the scale, else its lightness (a letter tells two tones of one lightness apart)
+	// Names a colour: its step in the scale, else the number of its lightness between two steps, the next free one when
+	// another tone has it or when it is that of a step
 	const name = (hue, colour) => {
 		const step = Object.keys(SCALES[hue]).find((s) => SCALES[hue][s] === colour);
 		if (step) { base.set(`${hue}-${step}`, colour); return `${hue}-${step}`; }
-		const l = `${hue}-l${Math.round(toOklch(colour)[0] * 100)}`;
-		for (const suffix of ["", "b", "c", "d", "e", "f"]) {
-			if (!base.has(l + suffix) || base.get(l + suffix) === colour) { base.set(l + suffix, colour); return l + suffix; }
-		}
-		throw new Error(`${mode}: too many tones named ${l}`);
+		let n = stepNumber(LIGHTNESS[hue === "base" ? "base" : "hue"], toOklch(colour)[0]);
+		while (SCALES[hue][n] || (base.has(`${hue}-${n}`) && base.get(`${hue}-${n}`) !== colour)) n++;
+		base.set(`${hue}-${n}`, colour);
+		return `${hue}-${n}`;
 	};
 	const set = (role, hue, colour) => roles.set(role, name(hue, SCALES[hue][colour] ?? colour));
 
@@ -270,7 +288,15 @@ function build(mode) {
 	const keys = Object.entries({ ...KEYS, "code-border": "ui-2", "code-foreground": "code-tx" }).map(([k, v]) => `${k}: ${value(v)}`);
 	const selectionTx = name("base", SCALES.base[by("black", "white")]);
 
-	const order = (k) => { const [h, s] = k.split("-"), i = Object.keys(SCALES[h]).indexOf(s); return Object.keys(SCALES).indexOf(h) * 1000 + (i < 0 ? 500 - 100 * toOklch(base.get(k))[0] : i); };
+	// The near duplicates, once every colour has its name; a name that changed is an error, not a merge silently lost
+	const merged = MERGED[mode];
+	for (const [gone, kept] of Object.entries(merged)) {
+		if (!base.has(gone) || !base.has(kept)) throw new Error(`${mode}: no ${base.has(gone) ? kept : gone} to merge (MERGED)`);
+		base.delete(gone);
+	}
+	const follow = (line) => line.replace(/<<colour nk-vanilla-([\w-]+)>>/, (all, k) => (merged[k] ? `<<colour nk-vanilla-${merged[k]}>>` : all));
+
+	const order = (k) => { const [h, s] = k.split("-"); return Object.keys(SCALES).indexOf(h) * 2000 + ({ white: 0, black: 975 }[s] ?? Number(s)); };
 	return [
 		`title: $:/palettes/nikorion/bristol-${mode}`,
 		`name: ${by("Bristol (Light)", "Bristol (Dark)")}`,
@@ -289,7 +315,7 @@ function build(mode) {
 		...effects.chrome, ...shades, ...status, ...effects.headings, ...effects.frame, ...effects.siteTitle, ...tags,
 		"",
 		...keys,
-	].join("\n");
+	].map(follow).join("\n");
 }
 
 for (const mode of ["light", "dark"]) {

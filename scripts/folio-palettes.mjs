@@ -12,9 +12,8 @@
 // Each text role starts from the Flexoki step and moves towards more contrast, one step at a time,
 // until every pair it belongs to reaches its threshold (WCAG 2 ratio and APCA Lc). Accent roles of
 // text (links, code) do not jump to a darker or lighter step: they keep the hue and chroma of their
-// Flexoki accent and only their OKLCH lightness moves, which keeps them vivid (base colour
-// nk-flexoki-<hue>-l<lightness in %>; links take the highest chroma the sRGB gamut holds,
-// nk-flexoki-<hue>-l<lightness in %>c). The checks of
+// Flexoki accent and only their OKLCH lightness moves, which keeps them vivid. Such a colour takes the
+// number its lightness has between two steps of its hue (nk-flexoki-cyan-689: between 600 and 700). The checks of
 // node scripts/palettes.mjs then confirm the result. Do not edit the generated files by hand:
 // change this script and run it again.
 
@@ -22,7 +21,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
-import { GLOSS, effectTones, inGamut, rad, toHex, toOklch } from "./effects.mjs";
+import { GLOSS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
 import { KIND_HUES, codeTints, gouacheTints } from "./kinds.mjs";
 import { KEYS } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
@@ -437,19 +436,25 @@ const EDITOR_SELECTION_TX = { light: "base-black", dark: "base-paper" };
 
 function build(mode) {
 	const dark = mode === "dark";
-	const roles = new Map(); // role → { hue, step }; step "l<n>" = OKLCH tone, colour in tones
-	const tones = new Map(); // "hue-l<n>" → hex
+	const roles = new Map(); // role → { hue, step }; step: of Flexoki, or the number of a tone, colour in tones
+	const tones = new Map(); // "hue-number" → hex
+	// Name of a tone: the step of Flexoki or the tone already made that has this colour, else the number of its lightness
+	// between two steps, the next free one when another tone has it or when it is that of a step
+	const toneStep = (hue, c) => {
+		const scale = FLEXOKI[hue] ?? FLEXOKI.cyan; // "button", a tint between two hues: numbered like cyan
+		const known = Object.keys(FLEXOKI[hue] ?? {}).find((s) => FLEXOKI[hue][s] === c) ?? [...tones].find(([k, v]) => k.startsWith(`${hue}-`) && v === c)?.[0].slice(hue.length + 1);
+		if (known) return known;
+		let n = stepNumber(Object.entries(scale).map(([s, v]) => [s, toOklch(v)[0]]), toOklch(c)[0]);
+		while (scale[n] || tones.has(`${hue}-${n}`)) n++;
+		tones.set(`${hue}-${n}`, c);
+		return String(n);
+	};
 	const colour = (hue, step) => tones.get(`${hue}-${step}`) ?? FLEXOKI[hue][step];
 	const hex = (r) => colour(roles.get(r).hue, roles.get(r).step);
 	for (const [name, hue, lightStep, darkStep, checks = []] of ROLES) {
 		if (TONED[name]?.[mode]) {
 			const [h, c] = TONED[name][mode](hex);
-			// a step of Flexoki, or a tone already made, keeps its name
-			const known = Object.keys(FLEXOKI[h] ?? {}).find((s) => FLEXOKI[h][s] === c)
-				?? [...tones].find(([k, v]) => k.startsWith(`${h}-`) && v === c)?.[0].slice(h.length + 1);
-			const step = known ?? `l${Math.round(toOklch(c)[0] * 100)}${name.startsWith("highlight-") ? "h" : ""}`; // h: of the highlight
-			if (tones.has(`${h}-${step}`) && tones.get(`${h}-${step}`) !== c) throw new Error(`${mode}: two tones named ${h}-${step}`);
-			tones.set(`${h}-${step}`, c);
+			const step = toneStep(h, c);
 			roles.set(name, { hue: h, step });
 			continue;
 		}
@@ -475,9 +480,7 @@ function build(mode) {
 			if (!dark) while (L > 0.38 && !passes(c)) c = inGamut(L -= 0.002, C, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} no longer passes its thresholds`);
 			if (dark) while (passes(inGamut(L - 0.002, C, h))) c = inGamut(L -= 0.002, C, h);
-			const step = `l${Math.round(L * 100)}c`;
-			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
-			tones.set(`${hue}-${step}`, c);
+			const step = toneStep(hue, c);
 			roles.set(name, { hue, step });
 			continue;
 		}
@@ -491,9 +494,7 @@ function build(mode) {
 			}
 			const L = own ? links[name] : ACCENT_TEXT_L[mode], c = inGamut(L, C0, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} (${hue} at OKLCH lightness ${L}) no longer passes its thresholds`);
-			const step = `l${Math.round(L * 100)}${own ? "x" : ""}`; // x: its own chroma
-			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
-			tones.set(`${hue}-${step}`, c);
+			const step = toneStep(hue, c);
 			roles.set(name, { hue, step });
 			continue;
 		}
@@ -504,9 +505,7 @@ function build(mode) {
 				L += dark ? 0.002 : -0.002;
 				if (L <= 0 || L >= 1) throw new Error(`${mode}: no OKLCH lightness of ${hue} passes for role ${name}`);
 			}
-			const step = `l${Math.round(toOklch(c)[0] * 100)}${name.startsWith("highlight-") ? "h" : { "icon": "i", "ui-field": "f" }[name] ?? ""}`; // h: on the highlight; i, f: icons, fields
-			if (tones.has(`${hue}-${step}`) && tones.get(`${hue}-${step}`) !== c) throw new Error(`${mode}: two tones named ${hue}-${step}`);
-			tones.set(`${hue}-${step}`, c);
+			const step = toneStep(hue, c);
 			roles.set(name, { hue, step });
 			continue;
 		}
@@ -592,7 +591,7 @@ function build(mode) {
 			legacy: [FLEXOKI.blue["600"], inGamut(0.75, 0.125, rad(247))],
 		}).map(([status, tones]) => `nk-stability-${status}: ${tones[dark ? 1 : 0]}`),
 	];
-	const order = (k) => { const [h, s] = k.split("-"); const i = (h === "base" ? BASE_STEPS : STEPS).indexOf(s); return Object.keys(FLEXOKI).indexOf(h) * 100 + (i < 0 ? 50 : i); };
+	const order = (k) => { const [h, s] = k.split("-"); return Object.keys(FLEXOKI).indexOf(h) * 2000 + ({ paper: 0, black: 975 }[s] ?? Number(s)); };
 	const name = dark ? "Folio (Dark)" : "Folio (Light)";
 	return [
 		`title: ${prefix}folio-${mode}`,
