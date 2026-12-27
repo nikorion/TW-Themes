@@ -1,11 +1,11 @@
 title: $:/themes/nikorion/bristol/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Bristol is a plain theme, close to Vanilla, the default look of TiddlyWiki. The tiddlers are white and flat, with a thin border, like the smooth cards that give the theme its name: no backdrop, no shadow, no texture. The colours are those of Vanilla, darker where they were too pale to read, and a dark mode takes them up.
+Bristol is a plain theme, close to Vanilla, the default look of TiddlyWiki. The tiddlers are white and flat, with a thin border, like the smooth cards that give the theme its name: no backdrop, no shadow, no texture. The colours are those of Vanilla, darker where they were too pale to read, and a dark mode takes them up. The themes //Folio// and //Kern// stand on Bristol: keep it installed if you use one of them.
 
 ! What it adds to Vanilla
 
-* ''Fonts'': the text and all its headings are in Noto Sans, at 16 pixels, on lines of 90 characters at most. Code is in JetBrains Mono. Only the title of the wiki is in a serif, Domitian. These fonts come with the plugin //nikorion Fonts//, so the theme looks the same on every device.
+* ''Fonts'': the text, its headings and the title of the wiki are in Noto Sans, at 16 pixels, on lines of 90 characters at most. Code is in JetBrains Mono. These fonts come with the plugin //nikorion Fonts//, so the theme looks the same on every device.
 * ''Link icons'': a small icon follows each link in the text of a tiddler. A chain stands for a link to a tiddler, a broken chain for a tiddler that does not exist yet, an arrow leaving a box for another site. Links can be told apart without colour.
 * ''Keyboard'': the borders of the fields and the control in focus are clearly visible.
 * ''Palettes'': a chooser shows every palette as a card, light and dark side by side.

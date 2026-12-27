@@ -7,16 +7,13 @@ title: $:/themes/nikorion/folio/styles/fonts
 type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
-/* Font of the headings, a look of this theme (not in the common base): Domitian, so that headings look
+/* Font of the headings, a look of this theme: Domitian, so that headings look
    the same everywhere (request of the user, 2026-12-23; Palatino Linotype came first before). The next
    fonts, of the same design, serve the characters it does not have, or replace it without the fonts plugin. */
 :root {
 	--nk-heading-font: Domitian, "Palatino Linotype", Palatino, "TeX Gyre Pagella", P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
 }
 
-/* The @font-face rules and the files are in the nikorion Fonts plugin, once for all the themes (request of
-   the user, 2026-12-23): only the active theme includes them, so another theme pays nothing for them.
-   Without the plugin, nothing is included: the text takes the next installed font of each stack. */
+/* Its @font-face rules and files are in the nikorion Fonts plugin; the fonts of the text and of the code come
+   with Bristol. */
 {{$:/plugins/nikorion/fonts/faces/domitian}}
-{{$:/plugins/nikorion/fonts/faces/noto-sans}}
-{{$:/plugins/nikorion/fonts/faces/jetbrains-mono}}

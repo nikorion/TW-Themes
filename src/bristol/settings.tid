@@ -1,9 +1,12 @@
 title: $:/themes/nikorion/bristol/settings
 tags: $:/tags/ControlPanel/SettingsTab
-caption: <<bristol-lingo Configs/Caption>>
+caption: <$text text={{{ [{$:/theme}get[name]else[Bristol]] }}}/>
 type: text/vnd.tiddlywiki
 
-<!-- Sections of this theme alone, if any: $:/themes/nikorion/<theme>/settings/… -->
-<$list filter="[all[shadows+tiddlers]prefix[$:/themes/nikorion/bristol/settings/]sort[]]" emptyMessage="<<bristol-lingo Configs/None>>">
+<!-- One tab, named after the theme chosen: the sections of this theme, common to those that stand on it, then
+those of the theme chosen, $:/themes/nikorion/<theme>/settings/… -->
+<$let own={{{ [{$:/theme}addsuffix[/settings/]] }}}>
+<$list filter="[all[shadows+tiddlers]prefix[$:/themes/nikorion/bristol/settings/]sort[]] [all[shadows+tiddlers]prefix<own>sort[]]">
 <$transclude $tiddler=<<currentTiddler>> $mode="block"/>
 </$list>
+</$let>

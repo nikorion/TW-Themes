@@ -14,8 +14,7 @@
     "folio": "node scripts/folio-palettes.mjs",
     "bristol": "node scripts/bristol-palettes.mjs",
     "backdrop": "node scripts/backdrop.mjs",
-    "grain": "node scripts/grain.mjs && node scripts/gouache.mjs",
-    "socle": "node scripts/socle.mjs"
+    "grain": "node scripts/grain.mjs && node scripts/gouache.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

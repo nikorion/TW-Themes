@@ -1,7 +1,7 @@
 title: $:/themes/nikorion/kern/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Kern est le premier thème de nikorion, refait sur le socle commun des thèmes de nikorion : accessibilité (règles WCAG, niveau AA et souvent plus), lisibilité, affichage compact, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
+Kern est le premier thème de nikorion, refait sur //Bristol//, le thème simple de nikorion, à installer aussi : accessibilité (règles WCAG, niveau AA et souvent plus), lisibilité, affichage compact, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
 
 ! Ce que c’est
 

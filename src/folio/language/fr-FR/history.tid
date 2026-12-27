@@ -46,3 +46,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-25) -- Le texte d’aide de TiddlyWiki est lui aussi un peu plus petit, comme le reste du texte atténué, et le texte indicatif d’un champ vide n’est plus pâli.
 * (2026-12-25) -- Le contenu d’un plugin, dans le panneau de contrôle, s’affiche en arbre : d’abord ses propres tiddlers, puis les autres, dont ceux de TiddlyWiki qu’il remplace.
 * (2026-12-27) -- Avec une souris, le titre du wiki est de nouveau aligné sur celui du premier tiddler, comme dans Vanilla : il était jusqu’à 37 pixels trop haut.
+* (2026-12-27) -- Repose maintenant sur le thème //Bristol//, à installer aussi : la bibliothèque de plugins l’ajoute d’elle-même. L’apparence ne change pas. Le style des onglets de la barre latérale, dans les réglages, est désormais commun à tous les thèmes de nikorion.

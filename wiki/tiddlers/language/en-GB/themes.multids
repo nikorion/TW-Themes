@@ -6,7 +6,7 @@ Themes/NoPalette: The theme has no palette of its own.
 Site/Subtitle: Workshop for the nikorion TiddlyWiki themes: choose, check and edit them in the browser
 Site/SubtitleDemo: The nikorion TiddlyWiki themes: choose one and check its rendering
 Dashboard/Intro: Choose the active theme and its palette.
-Dashboard/Install: To install, choose your themes and plugins and get them in one file: [[Folio|https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins]] or [[Kern|https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins]], already ticked. Recommended with every theme: [[Lucide Core|https://pmario.github.io/lucide-tiddlywiki-plugin/]], a plugin by pmario that replaces the icons of TiddlyWiki, to get from its own page.
+Dashboard/Install: To install, choose your themes and plugins and get them in one file: [[Folio|https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins]], [[Kern|https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins]] or [[Bristol|https://nikorion.github.io/TW-Plugin-Library/?select=bristol#plugins]], already ticked. Recommended with every theme: [[Lucide Core|https://pmario.github.io/lucide-tiddlywiki-plugin/]], a plugin by pmario that replaces the icons of TiddlyWiki, to get from its own page.
 Dashboard/IntroDev: The choice stays on this computer.
 Dashboard/Theme: Theme
 Dashboard/Version: Version

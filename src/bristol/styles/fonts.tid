@@ -1,19 +1,17 @@
 created: 20261227120000000
 creator: nikorion
-modified: 20261227120000000
+modified: 20261227180000000
 modifier: nikorion
-list-after: 
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/bristol/styles/fonts
 type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
-/* The @font-face rules and the files are in the nikorion Fonts plugin, once for all the themes: only the
-   active theme includes them. Without the plugin, nothing is included: the text takes the next installed
-   font of each stack.
-   --nk-heading-font is not set: the titles of the tiddlers and of the text, the tabs and the headings of
-   the tables are in the font of the text. The serif is for the title of the wiki alone (choice of the user,
-   2026-12-27): styles/site-title. */
-{{$:/plugins/nikorion/fonts/faces/domitian}}
+/* The fonts of the text and of the code. The @font-face rules and the files are in the nikorion Fonts plugin,
+   once for all the themes. Without the plugin, nothing is included: the text takes the next installed font of
+   each stack.
+   --nk-heading-font is not set here: a theme that stands on this one may set it (Folio and Kern: Domitian).
+   Without it, all the titles are in the font of the text, that of the wiki included (choice of the user,
+   2026-12-27: no serif in Bristol). */
 {{$:/plugins/nikorion/fonts/faces/noto-sans}}
 {{$:/plugins/nikorion/fonts/faces/jetbrains-mono}}
