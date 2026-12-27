@@ -31,6 +31,13 @@ html .tc-site-title {
 	padding-inline: 0.15em;
 	margin-inline-start: -0.15em;
 }
+/* Its letters stand 5px lower in the line than those of the serif: back on the line of the title of the first
+   tiddler, in the compact display (styles/density) */
+@media not all and (any-pointer: coarse) {
+	html .tc-site-title {
+		margin-block-start: -5px;
+	}
+}
 <%else%>
 /* Font and ligatures: those of the headings (styles/typography). The size gives lowercase letters
    as tall as those of Rochester at 3.2em. */

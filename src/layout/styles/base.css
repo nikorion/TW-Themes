@@ -38,8 +38,12 @@ html, body.tc-body {
     unlike a scroll container's own top padding (which stays pinned above the
     content). So the gap shows at rest and disappears as soon as the title
     scrolls up and sticks — exactly the behaviour padding-top:0 above was for. */
+:root {
+    /* Read by the nikorion themes too, to set the title of the wiki on the line of that of the first tiddler */
+    --nk-layout-story-gap: 42px;
+}
 .tc-story-river .story-backdrop {
-    margin-top: 42px;
+    margin-top: var(--nk-layout-story-gap);
 }
 
 /* Same restoration for the zeroed bottom padding: a child's margin provides the

@@ -301,8 +301,11 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		html:root body.tc-body .tc-story-river {
 			padding-top: 22px;
 		}
+		/* The title of the wiki on the line of the title of the first tiddler, as in Vanilla (request of the user,
+		   2026-12-27): the room above the tiddlers, that of nikorion Layout where it is in use, else the padding
+		   of the story river above, then 40px, which follow the top padding of the tiddlers */
 		html:root body.tc-body .tc-sidebar-scrollable {
-			padding-top: 46px;
+			padding-top: calc(var(--nk-layout-story-gap, 22px) + 40px);
 		}
 	}
 }
