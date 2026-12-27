@@ -66,6 +66,7 @@ nk-flexoki-magenta-320: #E471AB
 nk-bg: <<colour nk-flexoki-base-950>>
 nk-bg-2: <<colour nk-flexoki-base-black>>
 nk-inset: <<colour nk-flexoki-base-black>>
+nk-menu-bg: <<colour nk-flexoki-base-black>>
 nk-code-mark: <<colour nk-flexoki-base-930>>
 nk-code-ground: <<colour nk-flexoki-base-black>>
 nk-code-bg: <<colour nk-flexoki-base-950>>
@@ -332,9 +333,9 @@ download-background: <<colour nk-download-bg>>
 download-foreground: <<colour nk-on-accent>>
 dragger-background: <<colour foreground>>
 dragger-foreground: <<colour background>>
-dropdown-background: <<colour nk-bg>>
+dropdown-background: <<colour nk-menu-bg>>
 dropdown-border: <<colour nk-ui-field>>
-dropdown-tab-background-selected: <<colour nk-bg>>
+dropdown-tab-background-selected: <<colour nk-menu-bg>>
 dropdown-tab-background: <<colour nk-surface>>
 dropzone-background: <<colour nk-dropzone-bg>>
 external-link-background-hover: inherit

@@ -60,6 +60,7 @@ nk-vanilla-magenta-670: #842B64
 nk-bg: <<colour nk-vanilla-base-white>>
 nk-bg-2: <<colour nk-vanilla-base-100>>
 nk-inset: <<colour nk-vanilla-base-50>>
+nk-menu-bg: <<colour nk-vanilla-base-white>>
 nk-code-bg: <<colour nk-vanilla-base-50>>
 nk-editor-code-bg: <<colour nk-vanilla-base-150>>
 nk-surface: <<colour nk-vanilla-base-150>>
@@ -330,9 +331,9 @@ download-background: <<colour nk-download-bg>>
 download-foreground: <<colour nk-on-accent>>
 dragger-background: <<colour foreground>>
 dragger-foreground: <<colour background>>
-dropdown-background: <<colour nk-bg>>
+dropdown-background: <<colour nk-menu-bg>>
 dropdown-border: <<colour nk-ui-field>>
-dropdown-tab-background-selected: <<colour nk-bg>>
+dropdown-tab-background-selected: <<colour nk-menu-bg>>
 dropdown-tab-background: <<colour nk-surface>>
 dropzone-background: <<colour nk-dropzone-bg>>
 external-link-background-hover: inherit

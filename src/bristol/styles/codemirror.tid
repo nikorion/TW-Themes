@@ -189,8 +189,8 @@ html .cm-editor .cm-button {
 
 /* ---------- Completion and other pop-ups ----------
    The drop-down menus of the wiki: their background and border, a rounded corner and a soft shadow
-   so that the list stands out from the editor it covers. The chosen item takes the primary colour,
-   like a button that is on (styles/editor). The plugin mounts these pop-ups next to the editor,
+   so that the list stands out from the editor it covers. The chosen item takes the neutral surface
+   and the bar of the other lists (styles/controls; request of the user, 2026-12-27). The plugin mounts these pop-ups next to the editor,
    not inside it (in a sibling with the theme classes of CodeMirror, within .tc-edit-texteditor):
    hence the second scope. The fork removes their border with !important: the hairline is drawn as
    an outline instead, inside the box (it follows the rounded corners). */
@@ -224,8 +224,9 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-tooltip-autocomplete > 
 	opacity: 1;
 }
 html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-autocomplete ul li[aria-selected] {
-	background: var(--tpc-primary);
-	color: var(--tpc-background);
+	background: var(--tpc-tab-background);
+	color: var(--tpc-foreground);
+	box-shadow: inset 3px 0 0 var(--tpc-primary);
 }
 html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-autocomplete-disabled ul li[aria-selected] {
 	background: var(--tpc-tab-background);

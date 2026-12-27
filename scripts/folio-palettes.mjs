@@ -262,6 +262,9 @@ const ROLES = [
 	["bg", "base", "paper", "950"], // tiddlers
 	["bg-2", "base", "50", "black"], // page, behind the tiddlers
 	["inset", "base", "50", "black"], // code blocks, editor, info panel
+	// Drop-down menus and lists: the paper in light mode, the ground of the fields in dark mode (request of the user,
+	// 2026-12-27: the same everywhere, the lists that the browser draws included)
+	["menu-bg", "base", "paper", "black"],
 	// Marked lines of a code block of TW-Components: a grey of the family of the ground (requests of the user, 2026-12-23).
 	// Both modes in TONED. Light mode: not the paper, too close to the ground, nor a highlighter yellow, nor the base 150,
 	// a little too strong. Dark mode: the base 950 was too faint, the base 900 too strong. The colours of the code are stronger on it, for 7:1 and

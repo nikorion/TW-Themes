@@ -563,6 +563,10 @@ html :is(input:is([type=text], [type=search], [type=number], [type=password], [t
 html select {
 	padding: 0 6px 0 10px;
 }
+/* The list that the browser opens takes the ground of the other menus, not that of its field. */
+html select :is(option, optgroup) {
+	background-color: var(--tpc-dropdown-background);
+}
 /* Text areas other than the text editor. */
 html textarea:not(.tc-edit-texteditor) {
 	border: 1px solid var(--tpc-tiddler-editor-border);
@@ -1319,7 +1323,11 @@ html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button) svg {
    which also matched the items of a menu opened from the tiddler or page controls, replaced that
    primary by the surface and left the text in the background colour: invisible item. One selector
    heavier than that rule and than Vanilla's (text, links, icons). The text holds 7:1 and Lc 60 on
-   the surface (pnpm palettes). */
+   the surface (pnpm palettes). The same for every list of the wiki (request of the user, 2026-12-27:
+   the tags, the fields and the search kept the solid primary of Vanilla, too garish). */
+html .tc-block-dropdown a:is(a, .tc-tiddlylink):hover,
+html :is(.tc-image-chooser, .tc-colour-chooser) a:hover,
+html .tc-drop-down .tc-file-input-wrapper:hover button:is(button, .tc-btn-invisible),
 html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button):hover {
 	color: var(--tpc-foreground);
 	background-color: var(--tpc-tab-background);

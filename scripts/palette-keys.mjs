@@ -21,8 +21,8 @@ export const KEYS = {
 	"diff-insert-background": "insert-bg", "diff-insert-foreground": "=foreground", "diff-invisible-background": "", "diff-invisible-foreground": "=muted-foreground",
 	"dirty-indicator": "danger", "download-background": "download-bg", "download-foreground": "on-accent",
 	"dragger-background": "=foreground", "dragger-foreground": "=background",
-	// dropdown-border 3:1: a menu has the colour of the tiddler it covers
-	"dropdown-background": "bg", "dropdown-border": "ui-field", "dropdown-tab-background-selected": "bg", "dropdown-tab-background": "surface",
+	// dropdown-border 3:1: in light mode, a menu has the colour of the tiddler it covers
+	"dropdown-background": "menu-bg", "dropdown-border": "ui-field", "dropdown-tab-background-selected": "menu-bg", "dropdown-tab-background": "surface",
 	"dropzone-background": "dropzone-bg",
 	"external-link-background-hover": "inherit", "external-link-background-visited": "inherit", "external-link-background": "inherit",
 	"external-link-foreground-hover": "link-ext", "external-link-foreground-visited": "link-visited", "external-link-foreground": "link-ext",

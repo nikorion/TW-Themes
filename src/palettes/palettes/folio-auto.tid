@@ -151,6 +151,7 @@ wikilist-button-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/
 nk-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-bg"/>
 nk-bg-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-bg-2"/>
 nk-inset: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-inset"/>
+nk-menu-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-menu-bg"/>
 nk-code-mark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-mark"/>
 nk-code-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-ground"/>
 nk-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-bg"/>

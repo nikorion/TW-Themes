@@ -107,7 +107,7 @@ function build(mode) {
 
 	// Grounds and lines
 	for (const [role, light, night] of [
-		["bg", "white", "950"], ["bg-2", "100", "black"], ["inset", "50", "black"],
+		["bg", "white", "950"], ["bg-2", "100", "black"], ["inset", "50", "black"], ["menu-bg", "white", "black"],
 		["code-bg", "50", "black"], ["editor-code-bg", "150", "900"], ["surface", "150", "900"], ["surface-2", "200", "850"],
 		["ui", "200", "850"], ["ui-2", "200", "800"], ["ui-3", "400", "600"], ["quote-bar", "400", "600"],
 		["panel-bg", "white", "900"], ["code-ground", "50", "black"], ["code-mark", "150", "950"],

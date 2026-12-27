@@ -34,6 +34,14 @@ html:root {
 html .tc-tag-label[style*="--nk-tag-"] {
 	color: var(--tpc-nk-tag-ink) !important; /* over the inline style of the core */
 }
+<%else%>
+/* The core picks the text of a tag, dark or light, by the contrast with its background; it reads the raw text
+   of the palette, here a link to another colour, and falls back to the text of the page: cream on turquoise
+   in dark mode, in the list of tags and in the editor (2026-12-27). The default tag and the tones above are
+   made for tag-foreground (7:1, pnpm palettes). A tag with a colour of its own keeps what it was given. */
+html .tc-tag-label:is([style*="background-color:;"], [style*="background-color: ;"], [style*="--nk-tag-"]) {
+	color: var(--tpc-tag-foreground) !important; /* over the inline style of the core */
+}
 <%endif%>
 html:root {
 	--nk-tag-l: var(--tpc-nk-tag-l);
