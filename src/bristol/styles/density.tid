@@ -156,7 +156,7 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h4, h5, h6):where(:not(.tc-plugin-info *)) {
 		margin: 0.7em 0 0.2em;
 	}
-	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
+	html:root :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 		margin-block: 1.4em;
 	}
 	html:root .tc-control-panel-setting {
