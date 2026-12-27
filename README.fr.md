@@ -21,6 +21,8 @@ Le travail se range en trois couches. Un socle commun, le même dans chaque thè
 2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Folio** ou **Kern**, parmi les thèmes. Vérifiez que **nikorion Palettes** et **nikorion Fonts** viennent avec. **nikorion Layout** est facultatif.
 3. Enregistrez et rechargez le wiki, puis choisissez le thème dans *Panneau de configuration → Apparence → Thème*. Un thème ne peut pas se choisir lui-même : TiddlyWiki lit `$:/theme` avant de charger les plugins de thème.
 
+**Folio en un seul fichier** : glissez [`TW-Folio-Bundle.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Bundle.json) sur votre wiki. Il contient 4 plugins distincts : Folio, nikorion Palettes, nikorion Fonts et [Components](https://github.com/nikorion/TW-Components) (callouts, badges, fiches, blocs de code pour vos notes). Importez-les, puis enregistrez, rechargez et choisissez le thème comme à l’étape 3 ci-dessus. Components est recommandé, pas obligatoire : décochez-le à l’import si vous n’en voulez pas. Il demande TiddlyWiki 5.4 ou plus.
+
 **À la main** : téléchargez le thème, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) ou [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), avec [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) et [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), et glissez-les sur votre wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) est facultatif.
 
 **Avec Node.js, depuis les sources** : liez `src/<thème>`, `src/palettes` et `src/fonts` sous les noms `nikorion/<thème>`, `nikorion/palettes` et `nikorion/fonts` dans le dossier désigné par `TIDDLYWIKI_PLUGIN_PATH`, puis ajoutez-les aux `plugins` du `tiddlywiki.info` du wiki. Gardez `tiddlywiki/vanilla` dans ses `themes` : les deux thèmes en ont besoin.
@@ -32,7 +34,7 @@ Sans nikorion Palettes, un thème fonctionne quand même, avec la palette Vanill
 ```bash
 pnpm install
 pnpm dev      # wiki de dev avec rechargement à chaud ; l’adresse (port libre au hasard) s’affiche au démarrage
-pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, un pour chaque autre plugin, et la démo dans docs/
+pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, un pour chaque autre plugin, dist/TW-Folio-Bundle.json, et la démo dans docs/
 pnpm folio    # régénère les palettes Folio
 pnpm palettes # régénère les tons des effets de Kern et les palettes Auto, contrôle les clés et les contrastes
 pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern

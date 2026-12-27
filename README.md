@@ -21,6 +21,8 @@ The work stands in three layers. A common base, the same in every theme, makes t
 2. Open *Control Panel → Plugins → Get more plugins → Open plugin library*, pick the nikorion tab and install **Folio** or **Kern**, in the themes. Check that **nikorion Palettes** and **nikorion Fonts** come with it. **nikorion Layout** is optional.
 3. Save and reload the wiki, then select the theme in *Control Panel → Appearance → Theme*. A theme cannot select itself, because TiddlyWiki reads `$:/theme` before it loads the theme plugins.
 
+**Folio in one file**: drag [`TW-Folio-Bundle.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Bundle.json) onto your wiki. It holds 4 separate plugins: Folio, nikorion Palettes, nikorion Fonts and [Components](https://github.com/nikorion/TW-Components) (callouts, badges, cards, code blocks for your notes). Import them, then save, reload and select the theme as in step 3 above. Components is recommended, not required: untick it in the import if you do not want it. It needs TiddlyWiki 5.4 or later.
+
 **By hand**: download the theme, [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json) or [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), with [`TW-Palettes-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Palettes-Plugin.json) and [`TW-Fonts-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Fonts-Plugin.json), and drag them onto your wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) is optional.
 
 **On Node.js, from the sources**: link `src/<theme>`, `src/palettes` and `src/fonts` as `nikorion/<theme>`, `nikorion/palettes` and `nikorion/fonts` in the folder named by `TIDDLYWIKI_PLUGIN_PATH`, then list them in the `plugins` of the wiki’s `tiddlywiki.info`. Keep `tiddlywiki/vanilla` in its `themes`: both themes need it.
@@ -32,7 +34,7 @@ Without nikorion Palettes a theme still works, with the Vanilla palette; without
 ```bash
 pnpm install
 pnpm dev      # dev wiki with hot reload; the URL (random free port) is printed on start
-pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, one for each other plugin, and the demo in docs/
+pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, one for each other plugin, dist/TW-Folio-Bundle.json, and the demo in docs/
 pnpm folio  # regenerate the Folio palettes
 pnpm palettes # regenerate the effect tones of Kern and the Auto palettes, check the keys and the contrasts
 pnpm backdrop # regenerate the page backdrops: wood in Folio, steel in Kern
