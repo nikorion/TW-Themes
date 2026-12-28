@@ -9,8 +9,8 @@ type: text/vnd.tiddlywiki
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
 
 <%if [{$:/config/nikorion/kern/effects/sparkles}match[yes]] [{$:/config/nikorion/kern/effects/sparkles}match[silver]] %>
-/* Two looks, in the setting effects/sparkles: "silver", the default since 2026-12-23 (request of the user), and
-   "yes", the holographic one that came first; "no" for none. Both work in the same way, told here. */
+/* Two looks, in the setting effects/sparkles: "silver" (request of the user, 2026-12-23) and
+   "yes", the holographic one that came first; "no" for none, the default since 2026-12-28. Both work in the same way, told here. */
 /* Holographic sparkles: tiny glints on the tiddlers that twinkle and change colour while the story
    scrolls (silver on 2026-12-08, holographic the same day, choices of the user). A pseudo-element
    behind the text paints soft spots fixed to the window, tinted by bands of the Flexoki accents

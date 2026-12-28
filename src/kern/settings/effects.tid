@@ -17,7 +17,7 @@ type: text/vnd.tiddlywiki
 <li><$checkbox tiddler="$:/config/nikorion/kern/effects/gloss" field="text" checked="yes" unchecked="no" default="no"> <<kern-lingo Effects/Gloss>></$checkbox></li>
 </ul>
 
-<label><<kern-lingo Effects/Sparkles>> <$select tiddler="$:/config/nikorion/kern/effects/sparkles" default="silver">
+<label><<kern-lingo Effects/Sparkles>> <$select tiddler="$:/config/nikorion/kern/effects/sparkles" default="no">
 <option value="silver"><<kern-lingo Effects/Sparkles/Silver>></option>
 <option value="yes"><<kern-lingo Effects/Sparkles/Holographic>></option>
 <option value="no"><<kern-lingo Effects/Sparkles/None>></option>

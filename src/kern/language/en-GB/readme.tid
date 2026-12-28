@@ -30,7 +30,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Body text |Noto Sans font (Vanilla setting), no ligatures in code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Page backdrop |`$:/themes/nikorion/kern/styles/backdrop`: a light grain of worn steel, over the page colour of the palette |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
-|Visual effects |six effects, in //Control Panel → Settings → Kern//; glazed paper and sparkles are on by default; their colours come with the nikorion palettes |
+|Visual effects |six effects, in //Control Panel → Settings → Kern//; glazed paper alone is on by default; their colours come with the nikorion palettes |
 |Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
 |Vanilla settings |text font, sticky titles |
 |Footnotes |colour of the counter of the Kookma Refnotes plugin (`$:/themes/nikorion/kern/styles/body-text`) |

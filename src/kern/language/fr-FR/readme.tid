@@ -30,7 +30,7 @@ Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La co
 |Texte |police Noto Sans (réglage de Vanilla), pas de ligatures dans le code (`$:/themes/nikorion/kern/styles/body-text`) |
 |Fond de page |`$:/themes/nikorion/kern/styles/backdrop` : un léger grain d’acier usé, sur la couleur de page de la palette |
 |Cadres |`$:/themes/nikorion/kern/styles/frames` : une double bordure autour des tiddlers |
-|Effets visuels |six effets, dans //Panneau de contrôle → Paramétrage → Kern// ; papier glacé et paillettes activés par défaut ; leurs couleurs viennent des palettes de nikorion |
+|Effets visuels |six effets, dans //Panneau de contrôle → Paramétrage → Kern// ; seul le papier glacé est activé par défaut ; leurs couleurs viennent des palettes de nikorion |
 |Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana |
 |Réglages de Vanilla |police du texte, titres collants |
 |Notes de bas de page |couleur du compteur du plugin Kookma Refnotes (`$:/themes/nikorion/kern/styles/body-text`) |
