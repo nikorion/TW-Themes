@@ -48,3 +48,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-28) -- The sparkles are off by default. They are still in the settings, silver or multicoloured.
 * (2026-12-28) -- Menus: the line between two groups of items, in the menu of a tag for instance, is thin and close to them, instead of the thick line of the browser or, inside a note, of the goat.
 * (2026-12-28) -- With the Editor plugin, the headings in prose mode have the size they have in the note, with a mouse too, and those of the third level the bold font of the text.
+* (2026-12-29) -- The page no longer moves by the width of its scrollbar when a modal window opens or closes.

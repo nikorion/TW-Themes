@@ -1,6 +1,9 @@
 html, body.tc-body {
 	overflow: hidden;
 }
+html {
+	scrollbar-gutter: auto !important; /* a theme may keep the place of a scrollbar, which the page never has here */
+}
 
 /* Vanilla pushes tc-page-container-wrapper down by storytop to clear the fixed topbar.
     In this layout the river is positioned independently, so this offset creates a dead gap. */

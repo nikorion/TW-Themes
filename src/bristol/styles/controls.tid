@@ -1762,6 +1762,15 @@ html pre.hljs > code.hljs {
    The page behind is slightly blurred, under a lighter veil (request of the user, 2026-12-20). The
    blur is on a layer of the wrapper: on the veil itself it would be faded by its opacity. That
    opacity, set and animated by the core (0.7), is kept; the veil is half transparent, 0.35 in all. */
+html .tc-modal-wrapper {
+	overflow-y: auto; /* a scrollbar for nothing in Vanilla: the window does not scroll with it */
+}
+/* While a modal is open, the core stops the page from scrolling, and its scrollbar goes: the page moved by the
+   width of the bar, then back (request of the user, 2026-12-29). The place of the bar is always kept, for CSS
+   cannot tell whether the page scrolls. */
+html:root {
+	scrollbar-gutter: stable;
+}
 html .tc-modal-wrapper::before {
 	content: "";
 	position: fixed;
