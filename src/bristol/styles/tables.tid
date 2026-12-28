@@ -221,13 +221,14 @@ html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, t
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(input, select, textarea) > :is(td, th):first-child {
 	padding-block-end: 0.85em;
 }
-/* A row with a text editor (CodeMirror): the baseline of the editor does not count the label in the
-   height of the row. Aligned at the top instead, the label level with the first line of the text, or of
+/* A row with a text editor (CodeMirror, or a plain text box): the baseline of the editor does not count the
+   label in the height of the row, and that of a text box is its last line in Firefox, where a label of two
+   lines ran over the next row (2026-12-28). Aligned at the top instead, the label level with the first line of the text, or of
    the hint above the editor (a line break in the cell: the default tiddlers). */
-html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor) > :is(td, th) {
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor, textarea) > :is(td, th) {
 	vertical-align: top;
 }
-html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor):not(:has(> td > br)) > :is(td, th):first-child {
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) > :is(thead, tbody, tfoot) > tr:has(.cm-editor, textarea):not(:has(> td > br)) > :is(td, th):first-child {
 	padding-block-start: 0.85em;
 }
 
@@ -266,6 +267,64 @@ html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.t
 }
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) > tbody > tr > td:has(+ td .tc-drop-down-wrapper) > input:not([type="checkbox"], [type="radio"]) {
 	max-inline-size: none;
+}
+
+/* Text alone, no field to line up with: at the top. On the baseline, a name that went to a second line under its
+   button pushed the text beside it over the next row in Firefox (fields of the tiddlers, 2026-12-28). */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):not(:has(td :is(input, select, textarea, .cm-editor))) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	vertical-align: top;
+}
+
+/* No table wider than its page (WCAG 1.4.10, 2026-12-28). A list box kept the width of its longest choice, and a
+   path stayed in one piece: the box gives way, the path breaks (the types of the editor), never the name of a field. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) td select {
+	inline-size: 100%;
+	max-inline-size: max-content;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) > :is(thead, tbody, tfoot) > tr > td:last-child:nth-child(2):has(> select) {
+	min-inline-size: min(22em, 20vw); /* a long hint under the name took its room */
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) td code,
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):not(:has(td :is(input, select, textarea, .cm-editor))) td a[href^="#%24%3A%2F"] {
+	overflow-wrap: anywhere;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) {
+	--nk-combo-width: 17rem;
+}
+/* A long hint under the name of a setting (the sticky titles) takes the whole width, under the field, instead of
+   being squeezed in the column of the names (request of the user, 2026-12-28). The rows of that table share the
+   same two columns, or one where the page is narrow (styles/tables-narrow). */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) {
+	display: block;
+	border: 1px solid var(--tpc-table-border);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody {
+	display: block;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	align-items: baseline;
+	gap: 0.35em 1.2em;
+	padding: 0.35em 0.6em;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr:not(:last-child) {
+	border-block-end: 1px solid var(--tpc-table-border);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:nth-child(n) {
+	min-inline-size: 0;
+	border: 0;
+	padding: 0;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child:has(> br + em) {
+	display: contents;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child > br:has(+ em) {
+	display: none;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child > br + em {
+	grid-row: 2;
+	grid-column: 1 / -1;
 }
 
 /* But no frame in a setting of the TiddlyWiki tab (the limit of the Recent tab): the lines between the settings
