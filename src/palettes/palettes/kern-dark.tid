@@ -136,7 +136,7 @@ nk-info-strong: <<colour nk-kern-blue-100>>
 nk-danger-strong: <<colour nk-kern-red-150>>
 nk-toolbar-bg: <<colour nk-kern-base-850>>
 nk-surface-2: <<colour nk-kern-base-800>>
-nk-scrollbar: <<colour nk-code-tx>>
+nk-scrollbar: <<colour nk-kern-cyan-300>>
 nk-control-shade: #00000080
 nk-tab-content-shade: transparent
 nk-tab-content-shade-wide: #00000080
@@ -361,7 +361,7 @@ button-foreground: <<colour nk-tx-strong>>
 button-border: <<colour nk-link>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-pre-line>>
-code-foreground: <<colour nk-code-tx>>
+code-foreground: <<colour nk-tx>>
 diff-delete-background: <<colour nk-delete-bg>>
 diff-delete-foreground: <<colour foreground>>
 diff-equal-background:

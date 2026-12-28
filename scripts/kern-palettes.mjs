@@ -131,7 +131,7 @@ const ROLES = {
 	"nk-danger-strong": ["red-800", "red-150"],
 	"nk-toolbar-bg": ["base-150", "base-850"],
 	"nk-surface-2": ["base-200", "base-800"],
-	"nk-scrollbar": "=nk-code-tx",
+	"nk-scrollbar": ["cyan-700", "cyan-300"], // frost cyan, no orange in a winter theme (user, 2026-12-28)
 	"nk-sidebar-tab-on": ["=nk-bg", null],
 	"nk-control-shade": ["#272B3929", "#00000080"],
 	"nk-tab-content-shade": ["#272B3929", "transparent"],
@@ -265,7 +265,7 @@ const KEYS = {
 	"button-border": "link",
 	"code-background": "code-bg",
 	"code-border": "pre-line",
-	"code-foreground": "code-tx",
+	"code-foreground": "tx", // code in the text is neutral: colour is kept for what guides the eye (user, 2026-12-28)
 	"diff-delete-background": "delete-bg",
 	"diff-delete-foreground": "=foreground",
 	"diff-equal-background": "",
