@@ -50,4 +50,4 @@ Plugins: Other plugins
 PluginsNote: Nothing below comes from TiddlyWiki alone or from the themes: a wiki needs the plugin named in the heading. The themes only give these elements their colours.
 Untitled: A callout without its title.
 Inline: Badges: <<badge info "New">> <<badge success "Tested">> <<badge warning "Fragile">> <<badge danger "Broken">> <<badge src:"Draft">>. A text under study: <<ex "She @@goes@@ ~~go~~ home.">> A link to Wikipedia: [[https://en.wikipedia.org/wiki/Typography]].
-Formula: A formula, $$e^{i\pi} + 1 = 0$$, a result computed in the text, 12 × 3.5 = <$math>12 * 3.5</$math>, and icons: <<fas flag 1>> <<far eye 1>> <<fab github 1>>.
+Editor: The same text in the note, then in the editor of TW-Editor. Outside a code block, the note lays the WikiText out and the editor, in prose mode, comes close to it; in a block, both show the code, in the same colours. Each nested language keeps its own: filter, HTML, CSS, JavaScript. Change the text in the editor and the note follows.

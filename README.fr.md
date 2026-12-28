@@ -53,7 +53,7 @@ Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le s
 Le wiki de dev (`wiki/`) s’ouvre sur le Dashboard :
 
 - *Dashboard* choisit le thème actif et sa palette, et liste les thèmes avec leur version, leur dossier source et leur palette par défaut. Les palettes Flexoki d’origine de TiddlyWiki (*Flexoki Light* et *Flexoki Dark*) sont proposées aussi, pour comparer.
-- *Demo* montre une seule fois chaque élément qu’un thème met en forme, en deux parties : ce qu’apportent TiddlyWiki et les thèmes (texte, liens, listes, tableau, image, commandes, onglets, fenêtre modale, notification), puis ce qu’ajoutent d’autres plugins (callouts, badges, fiches, variantes de tableaux et de blocs de code de TW-Components, code coloré, formules, icônes, tableau dynamique).
+- *Demo* montre une seule fois chaque élément qu’un thème met en forme, en deux parties : ce qu’apportent TiddlyWiki et les thèmes (texte, liens, listes, tableau, image, commandes, onglets, fenêtre modale, notification), puis ce qu’ajoutent d’autres plugins (callouts, badges, fiches, variantes de tableaux et de blocs de code de TW-Components, le même WikiText et le même code dans une note et dans TW-Editor, tableau dynamique).
 - *Edits here become the theme* explique où vont les modifications faites dans le navigateur (section suivante).
 - *Inventory* liste les tiddlers enregistrés dans le wiki lui-même, hors plugins et thèmes, et compte les textes de chaque page dans les deux langues.
 

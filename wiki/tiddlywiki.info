@@ -7,13 +7,10 @@
         "nikorion/palettes",
         "nikorion/fonts",
         "nikorion/layout",
-        "nikorion/font-awesome",
         "nikorion/highlight-languages",
         "nikorion/dyntable",
         "nikorion/components",
         "tiddlywiki/highlight",
-        "tiddlywiki/katex",
-        "nikorion/math",
         "nikorion/detect-language",
         "nikorion/editor",
         "nikorion/dev-lingo"

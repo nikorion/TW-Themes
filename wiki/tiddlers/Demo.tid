@@ -5,6 +5,31 @@ modifier: nikorion
 title: Demo
 type: text/vnd.tiddlywiki
 
+\procedure demo-wikitext()
+!!! WikiText
+
+''Bold'', //italic//, @@marked@@, `code`, [[a link|Dashboard]], a filter: {{{ [!is[system]sort[title]limit[2]] }}}
+
+<style>
+.demo-nested { font-style: italic; } /* CSS */
+</style>
+<div class="demo-nested" style="font-weight: 600;">HTML, <$text text={{{ [[a widget]uppercase[]] }}}/></div>
+\end demo-wikitext
+
+\procedure demo-source()
+$(demo-wikitext)$
+
+```tiddlywiki
+\procedure greet(name:"you") Hello ''<<name>>''
+$(demo-wikitext)$
+```
+
+```js
+// JavaScript
+const dense = notes.filter((note) => /^PKM/.test(note.title) && note.words >= 42).map(({ title }) => `${title}!`);
+```
+\end demo-source
+
 <!--
 Two parts, never mixed: first what TiddlyWiki and the themes provide, then what other plugins add. Each element is
 shown once; its headings are the samples of h1, h2 and h3. The words are in language/<lang>/demo.multids: the second
@@ -163,18 +188,22 @@ winget install OpenJS.NodeJS
 npm install -g tiddlywiki
 ```
 
-!! Highlight, KaTeX, Math, Font Awesome, Dynamic Table
+!! Highlight, Editor
 
-```js
-// a comment
-const dense = notes.filter((note) => /^PKM/.test(note.title) && note.words >= 42).map(({ title }) => `${title}!`);
-```
+<<dev-lingo "Demo/Editor" mode="block">>
 
-```tiddlywiki
-\procedure greet(name:"you") Hello ''<<name>>''
-<$list filter="[tag[Task]!has[draft.of]sort[title]limit[5]]"><<greet "Ada">> {{!!title}}</$list>
-```
+<$let demo-code={{{ [<demo-source>substitute[]] }}}>
 
-<<dev-lingo "Demo/Formula" mode="block">>
+<$transclude $tiddler="$:/state/demo/code" $mode="block">
+
+<<demo-code>>
+
+</$transclude>
+
+<$edit tiddler="$:/state/demo/code" mode="prose" default=<<demo-code>> class="tc-edit-texteditor"/>
+
+</$let>
+
+!! Dynamic Table
 
 <<dyntable filter:"Dashboard Demo Inventory" fields:"title creator modified" stateTiddler:"Demo/pages" editButton:"no">>
