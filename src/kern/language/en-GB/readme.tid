@@ -5,7 +5,7 @@ Kern is the first nikorion theme, rebuilt on //Bristol//, the plain theme of nik
 
 ! What it is
 
-A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It only needs Vanilla, which it builds on, and no other nikorion theme.
+A complete theme (plugin type //theme//): select it in //Control Panel → Appearance → Theme//. It needs Bristol and Vanilla, on which it stands, but not Folio.
 
 ! Mouse or touch screen
 
@@ -31,7 +31,7 @@ The stylesheets hard-code no colour: they read the palette. Code highlighting us
 |Page backdrop |`$:/themes/nikorion/kern/styles/backdrop`: a light grain of worn steel, over the page colour of the palette |
 |Frames |`$:/themes/nikorion/kern/styles/frames`: a double border around the tiddlers |
 |Visual effects |six effects, in //Control Panel → Settings → Kern//; glazed paper alone is on by default; their colours come with the nikorion palettes |
-|Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana |
+|Coloured blocks |`$:/themes/nikorion/kern/styles/infobox`: `info0`, `interro0`, `alert0` classes, in Verdana, kept for older notes; for new ones, prefer the callouts of the Components plugin |
 |Vanilla settings |text font, sticky titles |
 |Footnotes |colour of the counter of the Kookma Refnotes plugin (`$:/themes/nikorion/kern/styles/body-text`) |
 
@@ -39,6 +39,6 @@ These stylesheets come after the others of the theme (field `list-after` left em
 
 ! Requirements
 
-* The Vanilla theme must be installed (it ships with TiddlyWiki).
+* The themes Bristol and Vanilla (Vanilla ships with TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
 * No font to install: the plugin //nikorion Fonts//, used by Kern, brings //Noto Sans// for the text, //Domitian// for the headings and //JetBrains Mono// for the code.

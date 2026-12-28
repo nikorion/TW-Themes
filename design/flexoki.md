@@ -189,49 +189,39 @@ Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de b
 
 Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Folio (Light), Folio (Dark) et Folio (Auto), qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :
 
-- les couleurs de base, internes à la palette{I}: les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-739` ;
+- les couleurs de base, internes à la palette : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-739` ;
 - les rôles : `nk-tx` (texte), `nk-tx-2` (texte atténué), `nk-link`, `nk-bg` (fond des tiddlers), `nk-bg-2` (fond de la page)… ; les thèmes en lisent certains (`nk-hl-keyword`, `nk-tiddler-shade`…), sous des noms communs à toutes les palettes du dépôt ;
 - les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
 
 ### Comment le script choisit les couleurs
 
-Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour le texte, 4,5:1 pour le texte très atténué et pour les liens du mode clair, 3:1 pour les icônes. Le second est un niveau APCA, propre à chaque rôle :
+Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour tout le texte et les icônes, sauf le texte atténué, le titre du wiki et les titres de tiddlers, à 4,5:1. Le second est un niveau APCA, propre à chaque rôle :
 
-- Lc 90 pour le texte courant en mode clair, Lc 85 en mode sombre ;
-- Lc 75 au moins pour le code, dans les 2 modes, et pour les liens ;
-- Lc 45 et 4,5:1 pour le titre du wiki et les titres de tiddlers, du grand texte ;
-- Lc 60 pour le reste du texte de contenu ; le texte atténué des tiddlers n’y demande que 4,5:1 ;
-- Lc 45 pour le texte très atténué et les icônes ;
-- Lc 15 pour les bordures, en mode clair seulement : en sombre, les lignes d’interface restent discrètes (environ 1,6:1), comme en clair.
+- Lc 85 au moins pour le texte courant (Lc 90 en mode clair) ;
+- Lc 75 pour les liens, le code et les titres dans le texte ;
+- Lc 60 pour le reste, texte atténué et icônes compris ;
+- Lc 45 pour le titre du wiki et les titres de tiddlers, du grand texte ;
+- Lc 15 pour les bordures décoratives, en mode clair seulement : en sombre, ces lignes restent discrètes (environ 1,6:1), comme en clair.
 
-Les liens ne sont jamais soulignés pour gagner du contraste. La commande `pnpm palettes` vérifie les mêmes niveaux.
+Un seul texte atténué existe depuis le 25 décembre 2026. Il tient 4,5:1 et Lc 60 sur tous les fonds, et se distingue du texte courant par sa couleur et sa taille. Les liens ne sont jamais soulignés pour gagner du contraste. La commande `pnpm palettes` vérifie les mêmes niveaux.
 
-Sur les fonds secondaires (page, onglets, encadrés), le texte atténué n’a besoin que de 4,5:1 et Lc 45. Exiger partout le niveau du fond des tiddlers le poussait jusqu’au texte courant et effaçait la hiérarchie du texte. Le texte très atténué de la barre latérale a son propre rôle, `nk-tx-3-page`, qui tient au moins 4,5:1 sur le fond de la page. Plus généralement, tout texte posé sur la page, hors du fond des tiddlers, atteint au moins 4,5:1, le minimum du niveau AA : barre latérale, ses liens, titre du wiki. La commande `pnpm palettes` le vérifie dans toutes les palettes.
+### Des clartés figées pour les liens
 
-### Des clartés figées pour les accents de texte
+Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Folio garde leur teinte et leur chroma, et fige sa propre clarté pour chaque lien, calculée en OKLCH, une forme d’OKLab. Le chroma n’est réduit que là où l’écran ne peut pas l’afficher à cette clarté, dans l’espace sRGB.
 
-Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Folio fige donc ses propres clartés, une par mode, pour les liens.
+| Lien | Clair, sur le papier | Clair, sur un fond teinté | Sombre, sur tous les fonds |
+|---|---|---|---|
+| interne | `#00625B` | `#004E49` | `#7DE6DB` |
+| externe | `#18579E` | `#004489` | `#B2DAFF` |
+| visité | `#5E409D` | `#52328E` | `#D6D0FF` |
 
-| Mode | Clarté OKLCH | Accent qui fixe la limite |
-|---|---|---|
-| clair | 0,42 | le cyan, à 7,09:1 sur la page |
-| sombre | 0,87 | le magenta, à Lc 75,2 sur le papier à 0,865 |
+Tous les liens tiennent 7:1 et Lc 75 sur les tiddlers depuis le 25 décembre 2026, pour ne pas passer sous le niveau Bronze d’APCA. Les fonds teintés du mode clair sont le surlignage, les encadrés et les en-têtes de tableau.
 
-Chaque accent garde la teinte et le chroma de sa nuance Flexoki, 600 en clair et 400 en sombre. Seule la clarté change, calculée en OKLCH, une forme d’OKLab. 0,42 est la clarté la plus haute où les 8 accents tiennent 7:1 et Lc 75 sur le papier et sur la page. 0,87 est la plus basse, arrondie, où ils tiennent ces seuils sur le papier, sous le papier glacé et sur la page. Le chroma n’est réduit que là où l’écran ne peut pas l’afficher à cette clarté, dans l’espace sRGB. C’est le cas en clair pour l’orange, le jaune, le vert et le cyan ; en sombre pour le rouge, l’orange, le bleu, le violet et le magenta. Le bleu et le violet tombent à 0,068 et 0,069 au lieu de 0,110.
+Trois essais ont précédé ce choix. Le chroma le plus fort que l’écran peut afficher donnait des liens trop marqués, surtout en sombre. Une clarté commune à tous les accents, fixée par le plus difficile, éclaircissait les autres sans raison. Des liens plus colorés, à Lc 65 en sombre et à 4,5:1 en clair, sont restés trois jours. En contrepartie du choix final, le lien externe et le lien visité se distinguent moins en mode sombre : ce sont deux tons clairs voisins, bleu et violet.
 
-Une exception date du 21 décembre 2026 : en mode sombre, le lien interne descend à la clarté 0,84 (`#76E0D4`), pour se rapprocher du cyan de Flexoki. C’est le plus profond qui garde 7:1 et Lc 75. Depuis le 22 décembre 2026, le lien externe (0,851) et le lien visité (0,859) suivent la même règle : la clarté commune de 0,87 ne sert plus à aucun lien.
+Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom d’une couleur de base porte un numéro calculé d’après sa clarté : un nom comme `nk-flexoki-cyan-739` se place entre les nuances 700 et 800 du cyan de Flexoki.
 
-Le même jour, les 3 liens du mode sombre sont descendus plus bas encore, à Lc 65 au lieu de 75, pour être plus colorés : `#65CFC4`, `#82C4FF` et `#C0B5FF`, aux clartés 0,788, 0,798 et 0,808. À Lc 75, l’écran ne pouvait presque plus saturer le bleu ni le violet, qui restaient des pastels. Leur chroma reste celui de Flexoki, là où l’écran le permet. Quelques heures plus tôt, le lien interne montait à 0,125 (`#38D2C5`) : il brillait comme un écran et ne s’accordait plus à la gouache mate des tags. Le contraste WCAG reste au niveau AAA, à 9,2:1 environ sur les tiddlers.
-
-Toujours le 22 décembre 2026, les liens du mode clair sont devenus plus vifs. Le lien externe et le lien visité reprennent la nuance 600 de Flexoki sans retouche. Le lien interne descend de son cyan 600 jusqu’à la clarté 0,49 (`#007169`), où il atteint Lc 75 même sous le papier glacé. Tous gardent Lc 75 sur les tiddlers, mais plus 7:1 : le minimum passe à 4,5:1, celui du niveau AA. Sur la page et sur du texte sélectionné, ils descendent vers Lc 70. La clarté de 0,42 ne sert donc plus qu’à la coloration du code.
-
-Le 25 décembre 2026, tous les liens reviennent à 7:1 et Lc 75, dans les 2 modes, pour ne plus passer sous le niveau Bronze d’APCA. En sombre, une seule couleur par lien vaut sur tous les fonds : `#7DE6DB`, `#B2DAFF` et `#D6D0FF`. En clair, le lien interne est `#00625B` et le lien externe `#18579E` sur le papier ; sur un fond teinté (surlignage, encadré, en-tête de tableau), ils prennent un ton plus foncé, `#004E49` et `#004489`. Les fonds des encadrés n’ont pas changé.
-
-La coloration syntaxique suit une autre règle depuis le 19 décembre 2026 au soir. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, et le vert tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
-
-Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom de la couleur de base porte un numéro calculé d’après sa clarté : `nk-flexoki-cyan-739` se place entre les nuances 700 et 800 du cyan de Flexoki. Avec une clarté commune, c’est l’accent le plus difficile qui fixe le niveau : les autres dépassent un peu les seuils.
-
-Ce choix date du 19 décembre 2026. Avant, chaque lien prenait le chroma le plus fort que l’écran peut afficher, et le lien externe et le lien visité tournaient vers d’autres teintes en mode sombre. Ces liens étaient trop marqués, surtout en sombre. En contrepartie, le lien externe et le lien visité se distinguent moins en mode sombre : ce sont deux tons clairs voisins, bleu et violet.
+La coloration syntaxique suit une autre règle. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, la clarté la plus haute où les 8 accents tiennent 7:1 et Lc 75 sur le papier et sur la page. Le vert y tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
 
 ### L’encre le jour, la gouache la nuit
 
@@ -255,25 +245,22 @@ Depuis le 23 décembre 2026, l’intensité de ces fonds suit leur importance :
 - **nuance 900 telle quelle** (avertissement, résumé, exemple) : retouchés par le calcul, ces trois fonds perdaient leur aspect mat, et le jaune 900 est déjà presque aussi clair que les seuils le permettent ;
 - **léger** (note, tâche) : un gris à peine plus clair que le tiddler, 1,05:1.
 
-Le texte y garde Lc 85, et les liens au moins Lc 62 et 7:1. Le texte surligné suit le même principe : le bleu 850 de Flexoki (`#133051`), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent Lc 62 et 7:1. Il remplace un bleu très saturé (`#021B52`), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, pâle (`#C3ECDD`) ou profond (`#002626`) selon le mode. Le pâle est le cyan 100 de Flexoki, à peine éclairci : un lavis de l’encre des tags et des boutons. Il remplace un turquoise vif (`#A6FFFE`) qui faisait plus feutre fluo qu’encre. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 65 au moins (en clair, 4,5:1 et Lc 60). Les liens sont déjà près de cette limite, et un bleu qui la respecte se voit trop peu ou ressemble au surlignage.
+Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le même principe : le bleu 850 de Flexoki (`#133051`), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent les mêmes seuils. Il remplace un bleu très saturé (`#021B52`), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, pâle (`#C3ECDD`) ou profond (`#002626`) selon le mode. Le pâle est le cyan 100 de Flexoki, à peine éclairci : un lavis de l’encre des tags et des boutons. Il remplace un turquoise vif (`#A6FFFE`) qui faisait plus feutre fluo qu’encre. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 75 (en clair, 4,5:1 et Lc 60). Un bleu qui respecte ces limites se verrait trop peu ou ressemblerait au surlignage.
 
 ### Les valeurs retenues
 
 | Rôle | Flexoki | Light | Dark |
 |---|---|---|---|
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
-| texte atténué | 600 / 500 | gris, `#64635E` | gris, `#B7B5B0` |
-| lien interne | cyan 600 / 400 | `#007169` | `#65CFC4` |
-| lien externe | bleu 600 / 400 | `#205EA6` | `#82C4FF` |
-| lien visité | violet 600 / 400 | `#5E409D` | `#C0B5FF` |
+| texte atténué | 600 / 500 | gris, `#64635E` | gris, `#BCBAB5` |
 | fond du code en ligne | base 100 / 850 | papier, `#FFFCF0` | voile du texte à 3 % |
 | texte du code en ligne | magenta 600 / 400 | base 900, `#282726` | base 100, `#E6E4D9` |
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
-| titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E572AC` |
+| titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E471AB` |
 
 Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, dans un fin contour, sur le fond du tiddler en clair et sur un voile translucide en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
 
-Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (`#CE5D97`) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45. Le titre du wiki garde cette couleur unie tant que ses effets sont coupés, ce qui est le réglage par défaut. Activé dans les réglages du thème, l’effet le peint en titane irisé, comme le cadre des tiddlers.
+Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (`#CE5D97`) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45.
 
 ## Sources consultées
 

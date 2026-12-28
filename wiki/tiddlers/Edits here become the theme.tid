@@ -1,10 +1,8 @@
 created: 20261011190500000
 creator: nikorion
-modified: 20261208170000000
+modified: 20261228190000000
 modifier: nikorion
 title: Edits here become the theme
 type: text/vnd.tiddlywiki
-
-<<dev-lingo "ThemeNotice/Title" mode="block">>
 
 {{$:/nikorion/themes/writeback-notice}}

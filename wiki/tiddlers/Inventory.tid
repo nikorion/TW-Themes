@@ -1,55 +1,49 @@
 created: 20261209120000000
 creator: nikorion
-modified: 20261209120000000
+modified: 20261228190000000
 modifier: nikorion
 title: Inventory
 type: text/vnd.tiddlywiki
 
 \function nk-inv.base() [all[tiddlers]!is[draft]!has[plugin-type]] -[prefix[$:/boot/]] -[prefix[$:/library/]] -[prefix[$:/state/]] -[prefix[$:/status/]] -[prefix[$:/temp/]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/HistoryList]] -[[$:/StoryList]] -[[$:/isEncrypted]] -[[$:/Import]]
-\function nk-inv.content() [function[nk-inv.base]!is[system]!is[shadow]]
-\function nk-inv.overrides() [function[nk-inv.base]is[shadow]]
+\function nk-inv.content() [function[nk-inv.base]!is[system]!is[shadow]sort[]]
+\function nk-inv.sources() [function[nk-inv.base]is[shadow]shadowsource[]] +[unique[]sort[]]
+\function nk-inv.overrides() [function[nk-inv.base]is[shadow]sort[]] :filter[shadowsource[]match<source>]
 \function nk-inv.lingo() [function[nk-inv.base]!is[shadow]prefix[$:/nikorion/language/]]
-\function nk-inv.interface() [function[nk-inv.base]is[system]!is[shadow]] -[function[nk-inv.lingo]] :filter[<currentTiddler>tags[]prefix[$:/tags/]]
-\function nk-inv.other() [function[nk-inv.base]is[system]!is[shadow]] -[function[nk-inv.lingo]] -[function[nk-inv.interface]]
-\function nk-inv.type() [<currentTiddler>get[type]else[text/vnd.tiddlywiki]]
+\function nk-inv.system() [function[nk-inv.base]is[system]!is[shadow]] -[function[nk-inv.lingo]] +[sort[]]
+<!-- The pages that have texts: the first part of a title, after the language -->
+\function nk-inv.pages() [function[nk-inv.lingo]prefix<prefix>removeprefix<prefix>] :map[split[/]first[]] +[unique[]sort[]]
+\function nk-inv.page-texts() [function[nk-inv.lingo]prefix<prefix>removeprefix<prefix>] :filter[split[/]first[]match<page>]
 
-\procedure nk-inv-group(key, fn, source:"no", fold:"no")
+<!-- One row: a kind, how many, their links -->
+\procedure nk-inv-row(fn)
 \whitespace trim
-<h2><<dev-lingo title=<<key>> >><$text text={{{ [function<fn>count[]addprefix[ (]addsuffix[)]] }}}/></h2>
-<$transclude $variable="dev-lingo" title={{{ [<key>addsuffix[Note]] }}} mode="block"/>
-<%if [function<fn>count[]match[0]] %>
-<p><<dev-lingo "Inventory/None">></p>
-<%else%>
-<$genesis $type={{{ [<fold>match[yes]then[details]else[div]] }}}>
-<%if [<fold>match[yes]] %><summary><<dev-lingo "Inventory/Show">></summary><%endif%>
-<table class="nk-inventory">
-<thead>
-<tr><th><<dev-lingo "Inventory/Title">></th><%if [<source>match[yes]] %><th><<dev-lingo "Inventory/Source">></th><%endif%></tr>
-</thead>
-<tbody>
-<$list filter="[function<fn>] :map[function[nk-inv.type]] +[each:value[]sort[]]" variable="type">
-<tr><th colspan={{{ [<source>match[yes]then[2]else[1]] }}}><code><<type>></code></th></tr>
-<$list filter="[function<fn>] :filter[function[nk-inv.type]match<type>] +[sort[]]" variable="item">
-<tr>
-<td><$link to=<<item>>><$text text=<<item>>/></$link></td>
-<%if [<source>match[yes]] %><td><$text text={{{ [<item>shadowsource[]] :map[get[name]else<currentTiddler>] }}}/></td><%endif%>
-</tr>
-</$list>
-</$list>
-</tbody>
-</table>
-</$genesis>
-<%endif%>
+<td><$text text={{{ [function<fn>count[]] }}}/></td>
+<td><$list filter="[function<fn>]" variable="item" counter="n"><%if [<n-first>!match[yes]] %>,&#32;<%endif%><$link to=<<item>>><$text text=<<item>>/></$link></$list></td>
 \end
 
 <<dev-lingo "Inventory/Intro" mode="block">>
 
-<<nk-inv-group "Inventory/Content" "nk-inv.content">>
+<table>
+<thead>
+<tr><th><<dev-lingo "Inventory/Kind">></th><th><<dev-lingo "Inventory/Count">></th><th><<dev-lingo "Inventory/Tiddlers">></th></tr>
+</thead>
+<tbody>
+<tr><td><<dev-lingo "Inventory/Content">></td><<nk-inv-row "nk-inv.content">></tr>
+<$list filter="[function[nk-inv.sources]]" variable="source">
+<tr><td><<dev-lingo "Inventory/Overrides">> <$text text={{{ [<source>get[name]else<source>] }}}/></td><<nk-inv-row "nk-inv.overrides">></tr>
+</$list>
+<tr><td><<dev-lingo "Inventory/System">></td><<nk-inv-row "nk-inv.system">></tr>
+<$list filter="en-GB fr-FR" variable="lang">
+<$let prefix=`$:/nikorion/language/$(lang)$/`>
+<tr>
+<td><<dev-lingo "Inventory/Lingo">> <<lang>></td>
+<td><$text text={{{ [function[nk-inv.lingo]prefix<prefix>count[]] }}}/></td>
+<td><$list filter="[function[nk-inv.pages]]" variable="page" counter="n"><%if [<n-first>!match[yes]] %>, <%endif%><$text text=<<page>>/> <$text text={{{ [function[nk-inv.page-texts]count[]] }}}/></$list></td>
+</tr>
+</$let>
+</$list>
+</tbody>
+</table>
 
-<<nk-inv-group "Inventory/Overrides" "nk-inv.overrides" "yes">>
-
-<<nk-inv-group "Inventory/Interface" "nk-inv.interface">>
-
-<<nk-inv-group "Inventory/Other" "nk-inv.other">>
-
-<<nk-inv-group "Inventory/Lingo" "nk-inv.lingo" fold="yes">>
+<<dev-lingo "Inventory/Notes" mode="block">>

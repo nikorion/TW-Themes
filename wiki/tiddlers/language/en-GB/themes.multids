@@ -5,18 +5,13 @@ Themes/Palette: Palette
 Themes/NoPalette: The theme has no palette of its own.
 Site/Subtitle: Workshop for the nikorion TiddlyWiki themes: choose, check and edit them in the browser
 Site/SubtitleDemo: The nikorion TiddlyWiki themes: choose one and check its rendering
-Dashboard/Intro: Choose the active theme and its palette.
+Dashboard/Intro: Choose the active theme and its palette. The choice stays on this computer.
+Dashboard/Pages: [[Demo]] shows every element that a theme styles, [[Inventory]] the tiddlers of this wiki.
 Dashboard/Install: To install, choose your themes and plugins and get them in one file: [[Folio|https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins]], [[Kern|https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins]] or [[Bristol|https://nikorion.github.io/TW-Plugin-Library/?select=bristol#plugins]], already ticked. Recommended with every theme: [[Lucide Core|https://pmario.github.io/lucide-tiddlywiki-plugin/]], a plugin by pmario that replaces the icons of TiddlyWiki, to get from its own page.
-Dashboard/IntroDev: The choice stays on this computer.
 Dashboard/Theme: Theme
 Dashboard/Version: Version
 Dashboard/Sources: Sources
 Dashboard/Palettes: Default palette
 Dashboard/Active: active
 Dashboard/Core: TiddlyWiki core, for reference
-Dashboard/Edit: !! Where your edits go
-Dashboard/EditWhere: While `pnpm dev` runs, what you create or modify here goes into the sources of a theme (`src/<theme>/`), not into the wiki; what you delete here is deleted from the sources.
-Dashboard/EditNever: Never taken: drafts, the active theme and palette, and the tiddlers of this wiki (Dashboard, Demo…).
-Dashboard/EditCare: Do not create files by hand in `wiki/tiddlers/` meanwhile. Nothing is committed on its own.
-Dashboard/EditMore: Where each tiddler goes: [[Edits here become the theme]].
-Dashboard/Demo: The [[Demo]] page shows the common elements of a tiddler and of the interface.
+Dashboard/Edit: ''Your edits go into the themes'': while `pnpm dev` runs, what you create, modify or delete here changes the sources of a theme (`src/<theme>/`), not this wiki. [[Edits here become the theme]] says where each tiddler goes and what to avoid.

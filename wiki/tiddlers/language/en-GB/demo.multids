@@ -1,70 +1,53 @@
 title: $:/nikorion/language/en-GB/Demo/
 
-Intro: Common elements of a tiddler and of the interface, to check a theme on the same text.
-H1: First-level heading
-Body: Running text with ''bold'', //italic//, `inline code`, a [[link to the control panel|$:/ControlPanel]] and a [[missing link|Nowhere]]. A paragraph long enough to wrap over several lines shows the measure, the line height and the colour of the text against its background, which decide most of the reading comfort.
-Styles: Other inline styles: __underlined__, ~~struck through~~, @@highlighted@@, E = mc^^2^^, H,,2,,O, the shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd> and an external link to the [[TiddlyWiki website|https://tiddlywiki.com]].
-HighlightedLinks: Links in highlighted text: @@a passage with a [[link to a tiddler|Demo]], a [[missing link|A tiddler that does not exist]] and an [[external link|https://tiddlywiki.com]]@@.
-ExternalLinks: External link, colours fixed for the example: <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground);">not visited</a>, <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground-visited);">already visited</a>.
-ButtonKinds: <$button class="nk-btn-primary">Confirm</$button><$button class="nk-btn-quiet">Cancel</$button><$button class="nk-btn-danger">Delete</$button><$button class="nk-btn-neutral">Neutral</$button><$button>No class</$button>
-H2: Second-level heading
-Item1: A first item
-Item2: A second item
-Item3: A nested item
+Intro: Everything a theme styles, each element once. The first part holds what TiddlyWiki and the themes provide, the second what other plugins add.
+Native: TiddlyWiki and the themes
+Text: Text and links
+Body: Running text with ''bold'', //italic//, __underlined__, ~~struck through~~ and @@highlighted@@ words, `inline code`, E = mc^^2^^, H,,2,,O and the shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. A paragraph of several lines shows the measure, the line height and the colour of the text against its background, which decide most of the reading comfort.
+Links: Links to [[a tiddler|Inventory]], to [[a missing tiddler|Nowhere]], to <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground);">another site</a> and to <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground-visited);">a site already visited</a>; @@the same in highlighted text: [[tiddler|Inventory]], [[missing tiddler|Nowhere]], [[other site|https://tiddlywiki.com]]@@.
+Lists: Lists and quotation
+Item: An item of a list
+Nested: A nested item
 Step1: A first step
 Step2: A second step
 Term: Theme
 Definition: A plugin that sets the look of the whole wiki: layout, fonts, colours and spacing.
-H3: Third-level heading
-Quote: A block quote, set apart from the running text.
-Caption: A table with its caption
-Col1: Row
-Col2: Note
-Col3: Number
-Row1Name: First
-Row1: Text aligned on the left
-Row2Name: Second
-Row2: Numbers aligned on the right
-Row3Name: Third
-Row3: A last row before the footer
+Quote: A block quotation, set apart from the running text.
+Blocks: Table, code and picture
+Caption: A wide table: it may leave the measure of the text, then wraps between words, then scrolls
+Note: Note
+Kind: Kind
+Created: Created
+Modified: Modified
+Words: Words
+Summary: Summary
+Row1Note: Reading measure
+Row1Kind: Concept
+Row1Summary: About 80 characters per line at most, for the running text only.
+Row2Note: Contrast thresholds
+Row2Kind: Reference
+Row2Summary: WCAG ratios and APCA levels checked for every role of the palette.
 Total: Total
-WideCaption: A wide table: it may leave the measure of the text, then wraps between words, then scrolls
-WideNote: Note
-WideKind: Kind
-WideStatus: Status
-WideTags: Tags
-WideCreated: Created
-WideModified: Modified
-WideWords: Words
-WideSummary: Summary
-Wide1Note: Reading measure
-Wide1Kind: Concept
-Wide1Status: Settled
-Wide1Summary: About 80 characters per line at most, for the running text only.
-Wide2Note: Contrast thresholds
-Wide2Kind: Reference
-Wide2Status: In progress
-Wide2Summary: WCAG ratios and APCA levels checked for every role of the palette.
-Wide3Note: Internationalisation
-Wide3Kind: Project
-Wide3Status: To do
-Wide3Summary: Translate the interface strings of every plugin.
 Figure: A picture with its caption.
-H2Blocks: Coloured blocks
-Blocks: Classes `info0`, `interro0` and `alert0` of Kern; other themes show them as plain text.
-H2Controls: Interface controls
+Controls: Controls
 Notify: Show a notification
 Notice: A notification, to check its colours and its position.
 OpenModal: Open a modal
 ModalTitle: A modal
 ModalText: A modal window, to check its frame, its shadow and its buttons.
+ButtonKinds: <$button class="nk-btn-primary">Confirm</$button> <$button class="nk-btn-quiet">Cancel</$button> <$button class="nk-btn-danger">Delete</$button> <$button class="nk-btn-neutral">Neutral</$button>
 Placeholder: Type some text
 Check: A checkbox
 Option1: A first choice
 Option2: A second choice
-Summary: Click to show more
-Details: Hidden content, shown on demand.
+Fold: Click to show more
+Hidden: Hidden content, shown on demand.
 Tab1: First tab
 Tab2: Second tab
 Tab1Text: Content of the first tab.
 Tab2Text: Content of the second tab.
+Plugins: Other plugins
+PluginsNote: Nothing below comes from TiddlyWiki alone or from the themes: a wiki needs the plugin named in the heading. The themes only give these elements their colours.
+Untitled: A callout without its title.
+Inline: Badges: <<badge info "New">> <<badge success "Tested">> <<badge warning "Fragile">> <<badge danger "Broken">> <<badge src:"Draft">>. A text under study: <<ex "She @@goes@@ ~~go~~ home.">> A link to Wikipedia: [[https://en.wikipedia.org/wiki/Typography]].
+Formula: A formula, $$e^{i\pi} + 1 = 0$$, a result computed in the text, 12 × 3.5 = <$math>12 * 3.5</$math>, and icons: <<fas flag 1>> <<far eye 1>> <<fab github 1>>.

@@ -5,7 +5,7 @@ Kern est le premier thème de nikorion, refait sur //Bristol//, le thème simple
 
 ! Ce que c’est
 
-Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il n’a besoin que de Vanilla, sur lequel il s’appuie, et d’aucun autre thème de nikorion.
+Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il a besoin de Bristol et de Vanilla, sur lesquels il repose, mais pas de Folio.
 
 ! Souris ou écran tactile
 
@@ -31,7 +31,7 @@ Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La co
 |Fond de page |`$:/themes/nikorion/kern/styles/backdrop` : un léger grain d’acier usé, sur la couleur de page de la palette |
 |Cadres |`$:/themes/nikorion/kern/styles/frames` : une double bordure autour des tiddlers |
 |Effets visuels |six effets, dans //Panneau de contrôle → Paramétrage → Kern// ; seul le papier glacé est activé par défaut ; leurs couleurs viennent des palettes de nikorion |
-|Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana |
+|Encadrés |`$:/themes/nikorion/kern/styles/infobox` : classes `info0`, `interro0`, `alert0`, en Verdana, gardées pour les anciennes notes ; pour les nouvelles, préférez les callouts du plugin Components |
 |Réglages de Vanilla |police du texte, titres collants |
 |Notes de bas de page |couleur du compteur du plugin Kookma Refnotes (`$:/themes/nikorion/kern/styles/body-text`) |
 
@@ -39,6 +39,6 @@ Ces feuilles passent après les autres feuilles du thème (champ `list-after` la
 
 ! Prérequis
 
-* Le thème Vanilla doit être installé (il est livré avec TiddlyWiki).
+* Les thèmes Bristol et Vanilla (Vanilla est livré avec TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
 * Aucune police à installer : le plugin //nikorion Fonts//, dont Kern se sert, apporte //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.

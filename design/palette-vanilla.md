@@ -368,7 +368,7 @@ Le dossier `themes` du clone n’en contient aucune occurrence : tous les thèm
 
 Elles servent à écrire une feuille de style de type `text/css`, en CSS pur, au lieu d’une feuille en wikitext. Une feuille en wikitext mélange 2 syntaxes : elle a besoin d’une ligne `\rules` pour que TiddlyWiki ne transforme pas `--` en tiret, elle ne passe pas dans les outils de vérification du CSS et une erreur y casse une règle sans message. Une feuille en CSS pur n’a aucun de ces pièges : `var(--tpc-tag-background)` et `var(--tp-font-size)` y remplacent `<<colour tag-background>>` et la transclusion du réglage.
 
-Les feuilles de Folio et de Kern suivent déjà cette voie pour les couleurs, avec `var(--tpc-…)`. Elles n’utilisent pas encore les variables `--tp-…`. Ces variables lisent toujours les réglages de Vanilla, quel que soit le thème actif.
+Les feuilles des thèmes de ce dépôt suivent cette voie pour les couleurs, avec `var(--tpc-…)`, et pour la taille et l’interligne du texte, avec `--tp-body-font-size` et `--tp-body-line-height`. Ces variables lisent toujours les réglages de Vanilla, quel que soit le thème actif.
 
 Contrairement aux couleurs, ces réglages n’ont ni liste partagée entre thèmes, ni repli, ni documentation des unités : ce sont les réglages propres à Vanilla. Un thème qui ne repose pas sur Vanilla n’a pas ces réglages, et les variables restent vides.
 
@@ -385,7 +385,7 @@ Une variable CSS ne peut pas servir dans une requête média (`@media`) : `@med
 }
 ```
 
-Cette méthode fonctionne dans tous les navigateurs, même anciens. En revanche, chaque feuille qui en a besoin passe en wikitext, avec sa ligne `\rules`. La feuille `styles/frame.tid` de Folio suit cette voie.
+Cette méthode fonctionne dans tous les navigateurs, même anciens. En revanche, chaque feuille qui en a besoin passe en wikitext, avec sa ligne `\rules`. La feuille `styles/frame.tid` de Kern suit cette voie.
 
 ## Glossaire
 

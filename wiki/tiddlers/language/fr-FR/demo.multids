@@ -1,70 +1,53 @@
 title: $:/nikorion/language/fr-FR/Demo/
 
-Intro: Les éléments courants d’un tiddler et de l’interface, pour vérifier un thème sur un même texte.
-H1: Titre de premier niveau
-Body: Texte courant avec du ''gras'', de l'//italique//, du `code en ligne`, un [[lien vers le panneau de contrôle|$:/ControlPanel]] et un [[lien manquant|Nulle part]]. Un paragraphe assez long pour tenir sur plusieurs lignes montre la mesure, l’interligne et la couleur du texte sur son fond, qui font l’essentiel du confort de lecture.
-Styles: Autres styles en ligne : __souligné__, ~~barré~~, @@surligné@@, E = mc^^2^^, H,,2,,O, le raccourci <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> et un lien externe vers le [[site de TiddlyWiki|https://tiddlywiki.com]].
-HighlightedLinks: Liens dans un texte surligné : @@un passage avec un [[lien vers un tiddler|Demo]], un [[lien manquant|Un tiddler qui n'existe pas]] et un [[lien externe|https://tiddlywiki.com]]@@.
-ExternalLinks: Lien externe, couleurs figées pour l'exemple : <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground);">non visité</a>, <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground-visited);">déjà visité</a>.
-ButtonKinds: <$button class="nk-btn-primary">Valider</$button><$button class="nk-btn-quiet">Annuler</$button><$button class="nk-btn-danger">Supprimer</$button><$button class="nk-btn-neutral">Neutre</$button><$button>Sans classe</$button>
-H2: Titre de deuxième niveau
-Item1: Un premier élément
-Item2: Un deuxième élément
-Item3: Un élément imbriqué
+Intro: Tout ce qu’un thème met en forme, chaque élément une seule fois. La première partie contient ce qu’apportent TiddlyWiki et les thèmes, la seconde ce qu’ajoutent d’autres plugins.
+Native: TiddlyWiki et les thèmes
+Text: Texte et liens
+Body: Texte courant avec des mots en ''gras'', en //italique//, __soulignés__, ~~barrés~~ et @@surlignés@@, du `code en ligne`, E = mc^^2^^, H,,2,,O et le raccourci <kbd>Ctrl</kbd>+<kbd>Entrée</kbd>. Un paragraphe de plusieurs lignes montre la mesure, l’interligne et la couleur du texte sur son fond, qui font l’essentiel du confort de lecture.
+Links: Liens vers [[un tiddler|Inventory]], vers [[un tiddler manquant|Nulle part]], vers <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground);">un autre site</a> et vers <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" target="_blank" rel="noopener noreferrer" style="color: var(--tpc-external-link-foreground-visited);">un site déjà visité</a> ; @@les mêmes dans un texte surligné : [[tiddler|Inventory]], [[tiddler manquant|Nulle part]], [[autre site|https://tiddlywiki.com]]@@.
+Lists: Listes et citation
+Item: Un élément de liste
+Nested: Un élément imbriqué
 Step1: Une première étape
 Step2: Une deuxième étape
 Term: Thème
 Definition: Un plugin qui fixe l’apparence de tout le wiki : mise en page, polices, couleurs et espacements.
-H3: Titre de troisième niveau
 Quote: Une citation en bloc, détachée du texte courant.
-Caption: Un tableau et sa légende
-Col1: Ligne
-Col2: Remarque
-Col3: Nombre
-Row1Name: Première
-Row1: Texte aligné à gauche
-Row2Name: Deuxième
-Row2: Nombres alignés à droite
-Row3Name: Troisième
-Row3: Une dernière ligne avant le pied
+Blocks: Tableau, code et image
+Caption: Un tableau large : il peut sortir de la mesure du texte, puis passe à la ligne entre les mots, puis défile
+Note: Note
+Kind: Genre
+Created: Créée
+Modified: Modifiée
+Words: Mots
+Summary: Résumé
+Row1Note: Mesure de lecture
+Row1Kind: Concept
+Row1Summary: Environ 80 caractères par ligne au plus, pour le texte courant seulement.
+Row2Note: Seuils de contraste
+Row2Kind: Référence
+Row2Summary: Rapports WCAG et niveaux APCA contrôlés pour chaque rôle de la palette.
 Total: Total
-WideCaption: Un tableau large : il peut sortir de la mesure du texte, puis passe à la ligne entre les mots, puis défile
-WideNote: Note
-WideKind: Genre
-WideStatus: État
-WideTags: Tags
-WideCreated: Créée
-WideModified: Modifiée
-WideWords: Mots
-WideSummary: Résumé
-Wide1Note: Mesure de lecture
-Wide1Kind: Concept
-Wide1Status: Tranché
-Wide1Summary: Environ 80 caractères par ligne au plus, pour le texte courant seulement.
-Wide2Note: Seuils de contraste
-Wide2Kind: Référence
-Wide2Status: En cours
-Wide2Summary: Rapports WCAG et niveaux APCA contrôlés pour chaque rôle de la palette.
-Wide3Note: Internationalisation
-Wide3Kind: Projet
-Wide3Status: À faire
-Wide3Summary: Traduire les chaînes d’interface de chaque plugin.
 Figure: Une image et sa légende.
-H2Blocks: Blocs colorés
-Blocks: Classes `info0`, `interro0` et `alert0` de Kern ; les autres thèmes les affichent en texte simple.
-H2Controls: Commandes de l’interface
+Controls: Commandes
 Notify: Afficher une notification
 Notice: Une notification, pour vérifier ses couleurs et sa position.
 OpenModal: Ouvrir une fenêtre modale
 ModalTitle: Une fenêtre modale
 ModalText: Une fenêtre modale, pour vérifier son cadre, son ombre et ses boutons.
+ButtonKinds: <$button class="nk-btn-primary">Valider</$button> <$button class="nk-btn-quiet">Annuler</$button> <$button class="nk-btn-danger">Supprimer</$button> <$button class="nk-btn-neutral">Neutre</$button>
 Placeholder: Saisissez du texte
 Check: Une case à cocher
 Option1: Un premier choix
 Option2: Un deuxième choix
-Summary: Cliquez pour en voir plus
-Details: Un contenu masqué, affiché à la demande.
+Fold: Cliquez pour en voir plus
+Hidden: Un contenu masqué, affiché à la demande.
 Tab1: Premier onglet
 Tab2: Deuxième onglet
 Tab1Text: Contenu du premier onglet.
 Tab2Text: Contenu du deuxième onglet.
+Plugins: Autres plugins
+PluginsNote: Rien de ce qui suit ne vient de TiddlyWiki seul ni des thèmes : il faut le plugin nommé dans le titre. Les thèmes donnent seulement leurs couleurs à ces éléments.
+Untitled: Un callout sans son titre.
+Inline: Badges : <<badge info "Nouveau">> <<badge success "Testé">> <<badge warning "Fragile">> <<badge danger "Cassé">> <<badge src:"Brouillon">>. Un texte étudié : <<ex "Elle @@est@@ ~~a~~ rentrée.">> Un lien vers Wikipédia : [[https://fr.wikipedia.org/wiki/Typographie]].
+Formula: Une formule, $$e^{i\pi} + 1 = 0$$, un résultat calculé dans le texte, 12 × 3,5 = <$math>12 * 3.5</$math>, et des icônes : <<fas flag 1>> <<far eye 1>> <<fab github 1>>.
