@@ -62,7 +62,7 @@ const FLEXOKI = {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["site-title", "icon", "ui-field", "tx-2", "tx-muted", "tx-edit", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
+const OKLCH = new Set(["site-title", "icon", "ui-field", "tx-2", "tx-muted", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Accents used as text (links, syntax highlighting): one fixed OKLCH lightness per mode, as Flexoki
 // fixes its steps 600 and 400 (choice of the user, 2026-12-19, board plan6/liens.html, variant F).
@@ -121,9 +121,9 @@ const HOLO_STEP = { light: "600", dark: "300" };
 // black of the editor, Lc 89.8 against Lc 88.7 for the body text on the tiddler, nearly the same; what
 // made it glare is the weight: JetBrains Mono has thicker stems than Segoe UI at 400, and its bold
 // tokens (strong, headings, links and transclusions of WikiText) came out in Bold 700 (600 too: only
-// the Regular, Medium and Bold faces exist). So the editor text (role tx-edit) is held at Lc 85 on the
-// editor background, the level of the dark body text, and the bold tokens take Medium, 500 (key
-// nk-editor-bold, read by styles/codemirror.tid). Light mode unchanged: body text, 700.
+// the Regular, Medium and Bold faces exist). So the bold tokens take Medium, 500 (key nk-editor-bold,
+// read by styles/codemirror.tid); 700 in light mode. The text itself had a softer tone too, at Lc 85, until
+// 2026-12-28: the user saw no difference on a board, even at Lc 80.
 const EDITOR_BOLD = { light: 700, dark: 500 };
 // Backgrounds computed instead of taken from a Flexoki step, by mode:
 // role → (hex of a role already built) → [hue name, colour].
@@ -339,7 +339,6 @@ const ROLES = [
 	// Since 2026-12-25 (choice of the user) one muted text only, 4.5:1 and Lc 60 on every ground, set apart by its
 	// colour and its size (styles/typography); all the rest at 7:1, the sidebar and the tabs (tx-2) included.
 	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75]].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
-	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
 	// where base 900 gives Lc 100; 7:1 alone would reach the muted text (tx-2) and lose the hierarchy.

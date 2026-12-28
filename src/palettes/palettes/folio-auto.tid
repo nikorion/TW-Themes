@@ -187,7 +187,6 @@ nk-footnote-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" 
 nk-on-accent: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-on-accent"/>
 nk-backdrop: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-backdrop"/>
 nk-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx"/>
-nk-tx-edit: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-edit"/>
 nk-tx-term: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-term"/>
 nk-title: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-title"/>
 nk-tx-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-2"/>

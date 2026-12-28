@@ -107,7 +107,6 @@ nk-footnote-bg: <<colour nk-flexoki-blue-50>>
 nk-on-accent: <<colour nk-flexoki-base-paper>>
 nk-backdrop: <<colour nk-flexoki-base-black>>
 nk-tx: <<colour nk-flexoki-base-900>>
-nk-tx-edit: <<colour nk-flexoki-base-900>>
 nk-tx-term: <<colour nk-flexoki-base-772>>
 nk-title: <<colour nk-flexoki-base-950>>
 nk-tx-2: <<colour nk-flexoki-base-755>>

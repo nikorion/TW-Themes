@@ -8,7 +8,6 @@ color-scheme: dark
 
 nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
-nk-flexoki-base-130: #DEDDD2
 nk-flexoki-base-200: #CECDC3
 nk-flexoki-base-277: #BCBAB5
 nk-flexoki-base-300: #B7B5AC
@@ -105,7 +104,6 @@ nk-footnote-bg: <<colour nk-flexoki-blue-950>>
 nk-on-accent: <<colour nk-flexoki-base-black>>
 nk-backdrop: <<colour nk-flexoki-base-black>>
 nk-tx: <<colour nk-flexoki-base-100>>
-nk-tx-edit: <<colour nk-flexoki-base-130>>
 nk-tx-term: <<colour nk-flexoki-base-100>>
 nk-title: <<colour nk-flexoki-base-100>>
 nk-tx-2: <<colour nk-flexoki-base-277>>

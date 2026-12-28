@@ -217,7 +217,7 @@ const ROLES = {
 	"nk-tiddler-shade-deep": ["transparent", "#000000D9"],
 	"nk-tiddler-edge": "transparent",
 	// Left out on purpose, the stylesheets fall back on the same colour or on none: nk-danger, -info, -warning, -glow,
-	// -tab-glow, -tx-edit, -tx-term, -tag-ink, -title-rule, -inline-code-bg, -site-title-shadow
+	// -tab-glow, -tx-term, -tag-ink, -title-rule, -inline-code-bg, -site-title-shadow
 };
 
 // Colours of the tags (scripts/tag-colours.mjs)

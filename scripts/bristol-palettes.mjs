@@ -119,7 +119,6 @@ function build(mode) {
 	const plain = ["bg", "bg-2", "inset", "panel-bg", "surface", "code-mark"].map(hex);
 	const TX = by(SCALES.base[850], text(0.86, 0, "base", [[hex("bg"), 7, 85], [TINT, 7, 85.5], ...plain.map((b) => [b, 7, 85])]));
 	set("tx", "base", TX);
-	set("tx-edit", "base", TX);
 	set("tx-term", "base", TX);
 	set("title", "base", TX);
 	set("tx-2", "base", text(0.6, 0, "base", ["bg", "bg-2", "surface", "panel-bg"].map((b) => [hex(b), 7, 60])));

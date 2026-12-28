@@ -30,9 +30,7 @@ html:root {
 /* ---------- Surfaces ---------- */
 html .cm-editor {
 	background-color: var(--tpc-tiddler-editor-background);
-	/* Text of the editors: Lc 85 on the editor in dark mode, the level of the body text (the body text
-	   itself made the monospace glare on the black of the editor); the body text in light mode */
-	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-foreground);
 	border: 1px solid var(--tpc-tiddler-editor-border);
 	border-radius: var(--nk-radius-l);
 	--indent-marker-bg-color: color-mix(in srgb, var(--tpc-foreground) 12%, var(--tpc-tiddler-editor-background));
@@ -75,7 +73,7 @@ html .cm-editor .cm-scroller {
 	line-height: 1.6;
 }
 html .cm-editor .cm-content {
-	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground)); /* colour of the text, then of each token */
+	--nk-tok: var(--tpc-foreground); /* colour of the text, then of each token */
 	padding: 8px 0;
 }
 html .cm-editor .cm-line {
@@ -93,7 +91,7 @@ html .cm-editor .cm-lineNumbers .cm-gutterElement {
 }
 html .cm-editor .cm-activeLineGutter {
 	background-color: transparent;
-	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-foreground);
 }
 html .cm-editor .cm-foldGutter .cm-gutterElement {
 	color: var(--tpc-muted-foreground);
@@ -398,7 +396,7 @@ html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator,
 html .cm-editor [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > span {
-	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-foreground);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-json.tok-punctuation,
@@ -419,7 +417,7 @@ html .cm-editor .tok-lang-json.tok-null {
 /* JavaScript: variables plain (properties keep the variable colour, like .hljs-property), "this" as a
    variable, functions as functions, null as a constant */
 html .cm-editor .tok-lang-javascript.tok-variableName {
-	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-foreground);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-javascript.tok-self {
@@ -438,7 +436,7 @@ html .cm-editor .tok-lang-javascript.tok-null {
 /* CSS */
 html .cm-editor .tok-lang-css.tok-variableName,
 html .cm-editor .tok-lang-css.tok-atom {
-	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-foreground);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-tagname {
@@ -474,7 +472,7 @@ html .cm-editor .tok-lang-html.tok-punctuation {
 html:root body .cm-editor .cm-line.hljs[class] {
 	padding: 0 10px;
 	background: none;
-	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	color: var(--tpc-foreground);
 	font-weight: 400;
 	font-style: normal;
 }
@@ -518,14 +516,14 @@ html .cm-editor .tok-lang-tiddlywiki.tok-monospace:not(.tok-mark) {
 }
 /* Prose mode (class cm-tw-prose of the fork, request of the user, 2026-12-20): the colours of the
    reading view, the code in the text (cm-tw-code) keeping those of the editor. Text and headings in
-   the colour of the text of the view (the dimmer tx-edit only tamed the monospace in dark mode),
+   the colour of the text of the view,
    bold in the weight of the view, links in the colour and weight of the links of the text. */
 html .cm-editor.cm-tw-prose .cm-line {
 	--nk-tok: var(--tpc-foreground);
 	color: var(--nk-tok);
 }
 html .cm-editor.cm-tw-prose .cm-tw-code {
-	--nk-tok: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	--nk-tok: var(--tpc-foreground);
 	color: var(--nk-tok);
 }
 /* Inline code of the text as in the view, styles/typography (request of the user, 2026-12-24); its

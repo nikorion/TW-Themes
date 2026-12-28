@@ -186,7 +186,7 @@ const FAMILIES = {
 			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [
 				...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 					.map((k) => [`nk-hl-${k}~nk-editor-selection-tx`, b, 7, 75]),
-				["nk-tx-edit~nk-editor-selection-tx", b, 7, 75], ["nk-hl-comment~nk-editor-selection-tx", b, 7, 60],
+				["foreground~nk-editor-selection-tx", b, 7, 75], ["nk-hl-comment~nk-editor-selection-tx", b, 7, 60],
 			]),
 			// Links on tinted grounds (styles/links.tid, styles/components.tid): highlighted text, notices, callouts, header cells
 			...["link", "link-ext", "link-visited"].flatMap((k) => ["highlight-background", "notification-background", "alert-background",
@@ -197,7 +197,7 @@ const FAMILIES = {
 			...kindPairs({ body: 85, thead: 85, link: 7, title: "nk-tint-tx" }),
 			// Syntax highlighting (styles/highlight.tid): code 7:1 and Lc 75, comments 7:1 and Lc 60
 			// Text of the editors (styles/codemirror.tid, editor.tid): Lc 85 in dark mode, as the body text
-			["nk-tx-edit", "tiddler-editor-background", 7, 75],
+			["foreground", "tiddler-editor-background", 7, 75],
 			["nk-hl-comment", "pre-background", 7, 60],
 			...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
 				.map((k) => [`nk-hl-${k}`, "pre-background", 7, 75]),

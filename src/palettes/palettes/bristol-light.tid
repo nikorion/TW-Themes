@@ -76,7 +76,6 @@ nk-backdrop: <<colour nk-vanilla-base-black>>
 nk-tab-line: <<colour nk-vanilla-base-300>>
 nk-tab-edge: <<colour nk-vanilla-base-300>>
 nk-tx: <<colour nk-vanilla-base-850>>
-nk-tx-edit: <<colour nk-vanilla-base-850>>
 nk-tx-term: <<colour nk-vanilla-base-850>>
 nk-title: <<colour nk-vanilla-base-850>>
 nk-tx-2: <<colour nk-vanilla-base-719>>

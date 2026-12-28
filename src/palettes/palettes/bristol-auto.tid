@@ -167,7 +167,6 @@ nk-backdrop: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" k
 nk-tab-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tab-line"/>
 nk-tab-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tab-edge"/>
 nk-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx"/>
-nk-tx-edit: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx-edit"/>
 nk-tx-term: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx-term"/>
 nk-title: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-title"/>
 nk-tx-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx-2"/>
