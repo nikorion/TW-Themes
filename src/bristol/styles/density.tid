@@ -220,7 +220,8 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	}
 
 	/* Buttons, fields and lists: drawn 32px (a field has 4px of transparent border on each side) */
-	html:root body.tc-body button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-big-green, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button),
+	html:root body.tc-body button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button),
+	html:root body.tc-body input:is([type=button], [type=submit], [type=reset]),
 	html:root body.tc-body .tc-btn-big-green {
 		min-height: 32px;
 	}

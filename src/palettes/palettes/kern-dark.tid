@@ -23,6 +23,7 @@ nk-kern-base-black: #090B12
 nk-kern-red-150: #FFC2C5
 nk-kern-red-200: #FFA6AD
 nk-kern-red-300: #FF7585
+nk-kern-red-733: #7D1E31
 nk-kern-red-800: #601925
 nk-kern-orange-150: #FFC6A5
 nk-kern-orange-200: #FCAE7F
@@ -51,6 +52,8 @@ nk-kern-blue-157: #9DDBFF
 nk-kern-blue-200: #92C8FF
 nk-kern-blue-300: #59ADFF
 nk-kern-blue-700: #00518E
+nk-kern-blue-744: #0E4677
+nk-kern-blue-768: #044070
 nk-kern-blue-800: #083861
 nk-kern-blue-845: #0D2F4F
 nk-kern-blue-850: #0F2E4C
@@ -196,7 +199,14 @@ nk-highlight-link: <<colour nk-kern-blue-50>>
 nk-highlight-link-ext: <<colour nk-kern-blue-50>>
 nk-highlight-link-visited: <<colour nk-kern-purple-50>>
 nk-inline-code-edge: <<colour nk-kern-base-700>>
-nk-button-bg: <<colour nk-kern-blue-850>>
+nk-button-bg: <<colour nk-kern-blue-800>>
+nk-button-bg-hover: <<colour nk-kern-blue-768>>
+nk-button-bg-active: <<colour nk-kern-blue-744>>
+nk-button-danger: <<colour nk-kern-red-733>>
+nk-button-danger-hover: <<colour nk-kern-red-800>>
+nk-button-danger-active: <<colour nk-kern-red-800>>
+nk-button-danger-tx: <<colour nk-kern-base-150>>
+nk-button-danger-edge: <<colour nk-kern-red-200>>
 nk-panel-bg: <<colour nk-kern-base-850>>
 nk-button-shade: #000000B3
 nk-lift: transparent
@@ -347,7 +357,7 @@ alert-muted-foreground: <<colour nk-alert-muted>>
 background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
 button-background: <<colour nk-button-bg>>
-button-foreground: <<colour nk-tx>>
+button-foreground: <<colour nk-tx-strong>>
 button-border: <<colour nk-link>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-pre-line>>

@@ -57,7 +57,6 @@ const NAVY = degrees("#182955"); // the titles of Vanilla
 // surfaces, the raspberry of the code in light mode.
 const MERGED = {
 	light: {
-		"blue-69": "blue-60",
 		"blue-675": "blue-689", "blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
 		"green-429": "green-456", "yellow-428": "yellow-459",
 	},
@@ -173,7 +172,10 @@ function build(mode) {
 	set("selection-bg", "blue", tint("blue", by(0.9, 0.27), by(0.05, 0.07)));
 	set("insert-bg", "green", by(tone(0.93, 0.07, "green"), tone(0.31, 0.06, "green")));
 	set("delete-bg", "red", by(tone(0.92, 0.05, "red"), tone(0.31, 0.07, "red")));
-	set("button-bg", "blue", by(tone(0.945, 0.022, "blue"), tone(0.31, 0.03, "blue")));
+	// Plain buttons, at rest, hovered and pressed: a blue that stands out (choice of the user, 2026-12-28, on a board)
+	set("button-bg", "blue", by("#C0D2FF", "#2B3C6F"));
+	set("button-bg-hover", "blue", by("#ADC2F5", "#2F437F"));
+	set("button-bg-active", "blue", by("#ADC2F5", "#314481"));
 
 	// Callouts (their title, then the rest) and tinted header cells of the tables, plugin TW-Components
 	const TITLE = by(SCALES.base.black, SCALES.base.white);
@@ -221,7 +223,7 @@ function build(mode) {
 	const mixed = (c) => toHex(over({ ...parse(c), a: 0.6 }, parse(TITLE)));
 	const tokens = [...roles.keys()].filter((r) => r.startsWith("hl-") && r !== "hl-comment").map((r) => [mixed(hex(r)), 7, 75]);
 	set("editor-selection-bg", "blue", ground(by(0.87, 0.4), by(0.07, 0.09), "blue", [...tokens, [mixed(hex("hl-comment")), 7, 60], [TX, 7, 60]]));
-	set("editor-match-bg", "blue", toHex(over({ ...parse(hex("editor-selection-bg")), a: 0.5 }, parse(hex("inset")))));
+	set("editor-match-bg", "blue", dark ? toHex(over({ ...parse(hex("editor-selection-bg")), a: 0.5 }, parse(hex("inset")))) : "#E6EDFC");
 
 	// States
 	const small = (hue, on, r, lc) => text(by(0.6, 0.66), HUES[hue][1], hue, on.map((b) => [hex(b), r, lc]));
@@ -230,6 +232,13 @@ function build(mode) {
 	set("info", "blue", small("blue", ["bg", "message-bg"], 7, 60));
 	set("warning", "yellow", small("yellow", ["bg"], 3, 45));
 	set("success", "green", small("green", ["bg"], 3, 45));
+	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a board; a red frame
+	// alone before)
+	set("button-danger", "red", by("#971C32", "#7A1F2D"));
+	set("button-danger-hover", "red", by("#7A1F2D", "#66202A"));
+	set("button-danger-active", "red", "#66202A");
+	set("button-danger-tx", "base", by("white", TX));
+	set("button-danger-edge", "red", by("#971C32", hex("danger")));
 	set("warning-tx", "yellow", small("yellow", ["bg"], 4.5, 60));
 	set("success-tx", "green", small("green", ["bg"], 4.5, 60));
 	set("download-bg", "green", small("green", ["on-accent"].map(() => "bg"), 4.5, 60));

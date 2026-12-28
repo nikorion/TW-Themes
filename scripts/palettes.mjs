@@ -125,6 +125,9 @@ const FAMILIES = {
 		pairs: [...EFFECT_PAIRS, ...kindPairs({ body: [85, 80], thead: [85, 80], link: 6, title: "nk-tint-tx" }),
 			// Buttons, modals, selected text: scripts/kern-palettes.mjs
 			["button-foreground", "button-background", 7, 85], ["button-border", "button-background", 3, 60],
+			["button-foreground", "nk-button-bg-hover", 7, [60, 85]], ["button-foreground", "nk-button-bg-active", 7, [60, 85]],
+			["nk-button-danger-tx", "nk-button-danger", 7, 60], ["nk-button-danger-tx", "nk-button-danger-hover", 7, 60],
+			["nk-button-danger-tx", "nk-button-danger-active", 7, 60], ["nk-button-danger-edge", "background", 7, 0],
 			["foreground", "nk-panel-bg", 7, 85], ["muted-foreground", "nk-panel-bg", 4.5, 60],
 			["foreground", "selection-background", 7, 85],
 			...LINK_KEYS.flatMap((l) => [[l, "nk-panel-bg", 7, 75], [l, "selection-background", 7, 75]]),
@@ -174,6 +177,9 @@ const FAMILIES = {
 			// Controls (styles/controls.tid): label of a button 7:1 and Lc 60; border of the buttons,
 			// fields and menus 7:1 on every surface they stand on (3:1 in WCAG 1.4.11); text of a list box
 			["button-foreground", "button-background", 7, 60],
+			["button-foreground", "nk-button-bg-hover", 7, 60], ["button-foreground", "nk-button-bg-active", 7, 60],
+			["nk-button-danger-tx", "nk-button-danger", 7, 60], ["nk-button-danger-tx", "nk-button-danger-hover", 7, 60],
+			["nk-button-danger-tx", "nk-button-danger-active", 7, 60], ["nk-button-danger-edge", "background", 7, 0],
 			["button-border", "background", 7, 0], ["button-border", "page-background", 7, 0],
 			["button-border", "modal-footer-background", 7, 0],
 			["tiddler-editor-border", "page-background", 7, 0], ["tiddler-editor-border", "modal-footer-background", 7, 0],

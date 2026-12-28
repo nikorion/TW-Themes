@@ -282,6 +282,13 @@ nk-highlight-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/
 nk-highlight-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-highlight-link-visited"/>
 nk-inline-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-inline-code-edge"/>
 nk-button-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-bg"/>
+nk-button-bg-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-bg-hover"/>
+nk-button-bg-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-bg-active"/>
+nk-button-danger: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger"/>
+nk-button-danger-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger-hover"/>
+nk-button-danger-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger-active"/>
+nk-button-danger-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger-tx"/>
+nk-button-danger-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger-edge"/>
 nk-panel-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-panel-bg"/>
 nk-button-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-shade"/>
 nk-lift: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-lift"/>

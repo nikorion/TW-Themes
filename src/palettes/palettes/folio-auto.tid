@@ -222,6 +222,13 @@ nk-download-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" 
 nk-tab-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-line"/>
 nk-tab-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-edge"/>
 nk-button-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-bg"/>
+nk-button-bg-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-bg-hover"/>
+nk-button-bg-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-bg-active"/>
+nk-button-danger: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-danger"/>
+nk-button-danger-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-danger-hover"/>
+nk-button-danger-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-danger-active"/>
+nk-button-danger-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-danger-tx"/>
+nk-button-danger-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-danger-edge"/>
 nk-alert-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-alert-line"/>
 nk-message-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-message-line"/>
 nk-notification-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-notification-line"/>

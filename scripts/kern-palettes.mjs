@@ -201,7 +201,17 @@ const ROLES = {
 	"nk-highlight-link-ext": ["blue-800", "blue-50"],
 	"nk-highlight-link-visited": ["purple-800", "purple-50"],
 	"nk-inline-code-edge": ["base-200", "base-700"],
-	"nk-button-bg": ["blue-50", "blue-850"],
+	// Plain buttons, at rest, hovered and pressed: a blue that stands out (choice of the user, 2026-12-28, on a board)
+	"nk-button-bg": ["blue-100", "blue-800"],
+	"nk-button-bg-hover": ["#BBD6F2", "#044070"],
+	"nk-button-bg-active": ["#AEC9E5", "#0E4677"],
+	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a board; a red frame
+	// alone before)
+	"nk-button-danger": ["red-700", "#7D1E31"],
+	"nk-button-danger-hover": ["#771C2D", "red-800"],
+	"nk-button-danger-active": "red-800",
+	"nk-button-danger-tx": ["base-paper", "base-150"],
+	"nk-button-danger-edge": ["red-700", "red-200"],
 	"nk-panel-bg": ["base-paper", "base-850"],
 	// Relief: shadows in the indigo of the greys in light mode. nk-tiddler-shade-… and -edge: read by Folio, for its
 	// tiddlers to keep their shadow with this palette
@@ -251,7 +261,7 @@ const KEYS = {
 	"background": "bg",
 	"blockquote-bar": "quote-bar",
 	"button-background": "button-bg",
-	"button-foreground": "tx",
+	"button-foreground": "tx-strong", // Lc 85 at rest in both modes, hovered and pressed too in dark mode (user, 2026-12-28)
 	"button-border": "link",
 	"code-background": "code-bg",
 	"code-border": "pre-line",

@@ -26,6 +26,8 @@ nk-vanilla-red-428: #D15A64
 nk-vanilla-red-600: #A5303F
 nk-vanilla-red-664: #9F002D
 nk-vanilla-red-666: #971C32
+nk-vanilla-red-732: #7A1F2D
+nk-vanilla-red-772: #66202A
 nk-vanilla-orange-429: #B77600
 nk-vanilla-orange-689: #6E4500
 nk-vanilla-yellow-49: #FFF3A6
@@ -46,6 +48,7 @@ nk-vanilla-blue-47: #EBF1FF
 nk-vanilla-blue-60: #E6EDFC
 nk-vanilla-blue-117: #CCDBFF
 nk-vanilla-blue-150: #C0D2FF
+nk-vanilla-blue-204: #ADC2F5
 nk-vanilla-blue-428: #5E80E0
 nk-vanilla-blue-686: #2F489A
 nk-vanilla-blue-689: #0E4E94
@@ -105,7 +108,9 @@ nk-highlight-tx: <<colour nk-vanilla-base-1000>>
 nk-selection-bg: <<colour nk-vanilla-blue-47>>
 nk-insert-bg: <<colour nk-vanilla-green-74>>
 nk-delete-bg: <<colour nk-vanilla-red-86>>
-nk-button-bg: <<colour nk-vanilla-blue-60>>
+nk-button-bg: <<colour nk-vanilla-blue-150>>
+nk-button-bg-hover: <<colour nk-vanilla-blue-204>>
+nk-button-bg-active: <<colour nk-vanilla-blue-204>>
 nk-highlight-link: <<colour nk-vanilla-blue-689>>
 nk-highlight-link-ext: <<colour nk-vanilla-blue-693>>
 nk-highlight-link-visited: <<colour nk-vanilla-blue-767>>
@@ -129,6 +134,11 @@ nk-alert-tx: <<colour nk-vanilla-red-666>>
 nk-info: <<colour nk-vanilla-blue-686>>
 nk-warning: <<colour nk-vanilla-yellow-459>>
 nk-success: <<colour nk-vanilla-green-456>>
+nk-button-danger: <<colour nk-vanilla-red-666>>
+nk-button-danger-hover: <<colour nk-vanilla-red-732>>
+nk-button-danger-active: <<colour nk-vanilla-red-772>>
+nk-button-danger-tx: <<colour nk-vanilla-base-white>>
+nk-button-danger-edge: <<colour nk-vanilla-red-666>>
 nk-warning-tx: <<colour nk-vanilla-yellow-503>>
 nk-success-tx: <<colour nk-vanilla-green-522>>
 nk-download-bg: <<colour nk-vanilla-green-522>>

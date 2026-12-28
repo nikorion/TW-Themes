@@ -207,9 +207,12 @@ const TONED = {
 	// the base 950 and 900, 1.16:1
 	"code-mark": { light: () => ["base", "#E0DED3"], dark: () => ["base", "#20201F"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
-	// Plain buttons: 16% of the accent (the internal link colour) over the tiddler
-	"button-bg": Object.fromEntries(["light", "dark"].map((m) => [m, (hex) =>
-		["button", toHex(over({ ...parse(hex("link")), a: 0.16 }, parse(hex("bg"))))]])),
+	// Plain buttons hovered and pressed, light mode: a wash of cyan, paler than its steps
+	"button-bg-hover": { light: () => ["cyan", "#D2F3EF"] },
+	"button-bg-active": { light: () => ["cyan", "#C5E6E2"] },
+	// The red between the 700 and the 800 of Flexoki, at 7:1 under the text in dark mode, where the 700 is at 6.4:1
+	"button-danger": { dark: () => ["red", "#80241F"] },
+	"button-danger-hover": { light: () => ["red", "#80241F"] },
 	// Icons, dark mode: the tone of the muted text, Lc 60 at least (choice of the user, 2026-12-27, on a board; Lc 54 before)
 	"icon": { dark: (hex) => ["base", hex("tx-muted")] },
 	// Tag pills, dark mode: solid cyan, black ink (gouache, 2026-12-22). Before, from 2026-12-19: the cyan
@@ -387,7 +390,18 @@ const ROLES = [
 	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
 	["tab-line", "base", "300", "700"], // frame of the tabs (TONED)
 	["tab-edge", "base", "200", "800"], // edges of the tabs (TONED)
-	["button-bg", "cyan", "100", "850"], // tint of the plain buttons (TONED)
+	// Plain buttons: a frame in the accent on the ground of the tiddler, washed with cyan when hovered and pressed (choice of
+	// the user, 2026-12-28, on a board: the main button is already a solid green, a second one is not needed)
+	["button-bg", "base", "paper", "950"],
+	["button-bg-hover", "cyan", "50", "900"], // light mode: TONED
+	["button-bg-active", "cyan", "100", "850"], // light mode: TONED
+	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a
+	// board; a red frame alone before)
+	["button-danger", "red", "700", "700"], // dark mode: TONED
+	["button-danger-hover", "red", "700", "800"], // light mode: TONED
+	["button-danger-active", "red", "800", "800"],
+	["button-danger-tx", "base", "paper", "100"],
+	["button-danger-edge", "red", "700", "200"],
 ];
 
 // ---------- Keys read by the theme: KEYS, scripts/palette-keys.mjs ----------
@@ -416,8 +430,8 @@ function build(mode) {
 	// Name of a tone: the step of Flexoki or the tone already made that has this colour, else the number of its lightness
 	// between two steps, the next free one when another tone has it or when it is that of a step
 	const toneStep = (hue, c) => {
-		const scale = FLEXOKI[hue] ?? FLEXOKI.cyan; // "button", a tint between two hues: numbered like cyan
-		const known = Object.keys(FLEXOKI[hue] ?? {}).find((s) => FLEXOKI[hue][s] === c) ?? [...tones].find(([k, v]) => k.startsWith(`${hue}-`) && v === c)?.[0].slice(hue.length + 1);
+		const scale = FLEXOKI[hue];
+		const known = Object.keys(scale).find((s) => scale[s] === c) ?? [...tones].find(([k, v]) => k.startsWith(`${hue}-`) && v === c)?.[0].slice(hue.length + 1);
 		if (known) return known;
 		let n = stepNumber(Object.entries(scale).map(([s, v]) => [s, toOklch(v)[0]]), toOklch(c)[0]);
 		while (scale[n] || tones.has(`${hue}-${n}`)) n++;

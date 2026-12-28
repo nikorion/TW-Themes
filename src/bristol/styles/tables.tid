@@ -240,3 +240,43 @@ html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, t
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), :where(.tc-control-panel table:not(.tc-plugin-info-dropdown *))):not(.tc-edit-fields, .nk-dyntable-container *) > tbody > tr > td {
 	background-color: transparent;
 }
+
+/* In the control panel, every frame reaches the end of the page, and the fields keep a width that tells what they
+   expect (choice of the user on a board, 2026-12-28): a text, no wider than the lines of the notes
+   (styles/typography), or a number, a date, a colour. The frames stopped at the end of their cells, each at a place of its own. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table, .tc-control-panel-setting .tc-table-no-border):has(td, th) {
+	inline-size: 100%;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) td :is(input:not([type="checkbox"], [type="radio"]), textarea, div.tc-edit-texteditor) {
+	max-inline-size: min(100%, 36.9em);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) td input:is([type="number"], [type="color"]):not([type="checkbox"], [type="radio"]) {
+	max-inline-size: min(100%, 8em);
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) td input[type="date"]:not([type="checkbox"], [type="radio"]) {
+	max-inline-size: min(100%, 10em); /* 8em cut the year in Firefox */
+}
+/* A field with its arrow in the next cell: the cell has the width of the field, the name takes the rest, so that
+   the arrow stays against the field */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) > tbody > tr > td:has(+ td .tc-drop-down-wrapper) {
+	inline-size: 36.9em;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) > tbody > tr > td:has(+ td + td .tc-drop-down-wrapper) {
+	min-inline-size: min(13em, 27vw); /* room for the names in a narrow window */
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) > tbody > tr > td:has(+ td .tc-drop-down-wrapper) > input:not([type="checkbox"], [type="radio"]) {
+	max-inline-size: none;
+}
+
+/* But no frame in a setting of the TiddlyWiki tab (the limit of the Recent tab): the lines between the settings
+   already set it apart, and the core asks for a table without border (request of the user, 2026-12-28). The
+   label starts on the line of the text above. */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel-setting table.tc-table-no-border:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) {
+	box-shadow: none;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel-setting table.tc-table-no-border:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > tbody > tr > td {
+	border-style: none;
+}
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel-setting table.tc-table-no-border:has(input, select, textarea):not(.tc-edit-fields, .nk-dyntable-container *) > tbody > tr > td:first-child {
+	padding-inline-start: 0;
+}

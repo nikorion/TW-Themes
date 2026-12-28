@@ -197,6 +197,8 @@ nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristo
 nk-insert-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-insert-bg"/>
 nk-delete-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-delete-bg"/>
 nk-button-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-bg"/>
+nk-button-bg-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-bg-hover"/>
+nk-button-bg-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-bg-active"/>
 nk-highlight-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-highlight-link"/>
 nk-highlight-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-highlight-link-ext"/>
 nk-highlight-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-highlight-link-visited"/>
@@ -220,6 +222,11 @@ nk-alert-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" k
 nk-info: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-info"/>
 nk-warning: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-warning"/>
 nk-success: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-success"/>
+nk-button-danger: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-danger"/>
+nk-button-danger-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-danger-hover"/>
+nk-button-danger-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-danger-active"/>
+nk-button-danger-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-danger-tx"/>
+nk-button-danger-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-danger-edge"/>
 nk-warning-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-warning-tx"/>
 nk-success-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-success-tx"/>
 nk-download-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-download-bg"/>

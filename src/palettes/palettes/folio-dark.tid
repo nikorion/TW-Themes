@@ -6,7 +6,6 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: dark
 
-nk-flexoki-button-849: #2C3B39
 nk-flexoki-base-paper: #FFFCF0
 nk-flexoki-base-100: #E6E4D9
 nk-flexoki-base-130: #DEDDD2
@@ -28,6 +27,8 @@ nk-flexoki-red-150: #FDB2A2
 nk-flexoki-red-200: #F89A8A
 nk-flexoki-red-300: #E8705F
 nk-flexoki-red-400: #D14D41
+nk-flexoki-red-750: #80241F
+nk-flexoki-red-800: #6C201C
 nk-flexoki-red-854: #541A17
 nk-flexoki-red-900: #3E1715
 nk-flexoki-orange-153: #FFBD99
@@ -47,6 +48,8 @@ nk-flexoki-cyan-146: #7DE6DB
 nk-flexoki-cyan-178: #73DDD2
 nk-flexoki-cyan-294: #53BFB4
 nk-flexoki-cyan-300: #5ABDAC
+nk-flexoki-cyan-850: #143F3C
+nk-flexoki-cyan-900: #122F2C
 nk-flexoki-cyan-934: #002626
 nk-flexoki-blue-112: #B2DAFF
 nk-flexoki-blue-142: #9FD1FF
@@ -136,7 +139,14 @@ nk-success-tx: <<colour nk-flexoki-green-300>>
 nk-download-bg: <<colour nk-flexoki-green-200>>
 nk-tab-line: <<colour nk-flexoki-base-736>>
 nk-tab-edge: <<colour nk-flexoki-base-736>>
-nk-button-bg: <<colour nk-flexoki-button-849>>
+nk-button-bg: <<colour nk-flexoki-base-950>>
+nk-button-bg-hover: <<colour nk-flexoki-cyan-900>>
+nk-button-bg-active: <<colour nk-flexoki-cyan-850>>
+nk-button-danger: <<colour nk-flexoki-red-750>>
+nk-button-danger-hover: <<colour nk-flexoki-red-800>>
+nk-button-danger-active: <<colour nk-flexoki-red-800>>
+nk-button-danger-tx: <<colour nk-flexoki-base-100>>
+nk-button-danger-edge: <<colour nk-flexoki-red-200>>
 nk-alert-line: <<colour nk-flexoki-red-400>>
 nk-message-line: <<colour nk-flexoki-blue-800>>
 nk-notification-line: <<colour nk-flexoki-blue-800>>
