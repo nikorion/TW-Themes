@@ -10,28 +10,15 @@ type: text/vnd.tiddlywiki
 
 /* Syntax highlighting of the highlight.js plugin: one colour per kind of token, after the Mappings
    table of stephango.com/flexoki (kinds it does not list: the VS Code theme of the author). The
-   colours are the nk-hl-* keys of the palette: Folio (scripts/folio-palettes.mjs: 7:1, APCA
-   Lc 75, comments Lc 60, on pre-background), Kern Light and Dark (hues after Obsidian, on a dark block of
-   their own, nk-hl-background and nk-hl-foreground, 7:1). With a palette that lacks nk-hl-keyword the
+   colours are the nk-hl-* keys of the palette: 7:1 and APCA Lc 75, comments Lc 60, on the grounds of the code and of
+   the editor (scripts/palettes.mjs), whose code blocks are coloured by these rules too. With a palette that lacks nk-hl-keyword the
    rules are not emitted at all, and the plugin keeps its own colours.
    Every selector starts with .hljs, the class of the code element, so that it wins over the rules
    of the plugin, some of which have two classes. */
-<%if [{$:/palette}indexes[]match[nk-hl-background]] %>
-/* The code has a background of its own: the token colours are measured on it */
-.hljs {
-	color: var(--tpc-nk-hl-foreground, var(--tpc-foreground));
-	background: var(--tpc-nk-hl-background);
-}
-<%endif%>
 /* The code blocks of TW-Components have a ground of their own in some palettes: that of the tab shown, too */
 <%if [{$:/palette}indexes[]match[nk-code-ground]] %>
 .nk-code.hljs {
 	background-color: var(--tpc-nk-code-ground);
-}
-/* A block without a language stands on that ground too: where it is made for the colours of the code (Kern), the text of
-   the block is that of the code, or it would be dark on dark in light mode */
-.nk-code {
-	color: var(--tpc-nk-hl-foreground, inherit);
 }
 <%endif%>
 /* On the marked lines of these blocks, whose ground is nearer to the text, the colours are stronger by the share of
@@ -122,24 +109,23 @@ type: text/vnd.tiddlywiki
 /* Plain code inside a token: a substitution in a template string, the parameters */
 .hljs .hljs-subst,
 .hljs .hljs-params {
-	color: var(--tpc-nk-hl-foreground, var(--tpc-foreground));
+	color: var(--tpc-foreground);
 }
 
 /* WikiText (Highlight Languages plugin), in the forms of the editor in code mode, styles/codemirror
    (request of the user, 2026-12-24): bold for headings and bold text only, comments slanted,
-   superscript and subscript smaller and shifted, inline code on the ground it has in the editor;
-   a palette whose code has a ground of its own (nk-hl-background) keeps the colour of strings.
+   inline code in the colour it has in the text; no ground, no change of size nor of place.
    A filter on its own (tw-filter) is without bold too, as in WikiText */
-.hljs:is(.language-tiddlywiki, .language-tw-filter) [class*="hljs-"] {
+.hljs.hljs [class*="hljs-"] {
 	font-weight: inherit;
 }
-.hljs.language-tiddlywiki .hljs-section {
+.hljs.hljs:is(.language-tiddlywiki, .language-markdown, .language-md) .hljs-section {
 	font-weight: var(--tpc-nk-editor-bold, 600);
 }
-.hljs.language-tiddlywiki .hljs-strong {
+.hljs.hljs .hljs-strong {
 	font-weight: var(--tpc-nk-editor-bold, 700);
 }
-.hljs.language-tiddlywiki .hljs-comment {
+.hljs .hljs-comment {
 	font-style: italic;
 }
 .hljs.language-tiddlywiki .hljs-underline {
@@ -148,20 +134,7 @@ type: text/vnd.tiddlywiki
 .hljs.language-tiddlywiki .hljs-strikethrough {
 	text-decoration: line-through;
 }
-.hljs.language-tiddlywiki :is(.hljs-superscript, .hljs-subscript) {
-	position: relative;
-	font-size: 0.85em;
-}
-.hljs.language-tiddlywiki .hljs-superscript {
-	top: -0.35em;
-}
-.hljs.language-tiddlywiki .hljs-subscript {
-	top: 0.25em;
-}
-<%if [{$:/palette}indexes[]match[nk-editor-code-bg]] %>
 .hljs.language-tiddlywiki .hljs-code {
-	color: inherit;
-	background-color: var(--tpc-nk-editor-code-bg);
+	color: var(--tpc-code-foreground);
 }
-<%endif%>
 <%endif%>

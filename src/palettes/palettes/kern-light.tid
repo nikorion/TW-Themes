@@ -6,69 +6,56 @@ type: application/x-tiddler-dictionary
 color-scheme: light
 
 nk-kern-base-paper: #FAFBFD
-nk-kern-base-0: #FFFFFF
 nk-kern-base-50: #F4F5F9
 nk-kern-base-100: #ECEEF4
 nk-kern-base-101: #E1F0FF
 nk-kern-base-150: #E0E4F0
 nk-kern-base-200: #D6DAE7
+nk-kern-base-252: #CBCDD2
 nk-kern-base-300: #BBC0D1
-nk-kern-base-322: #B2B8CB
 nk-kern-base-400: #959BAF
 nk-kern-base-500: #757B8F
 nk-kern-base-600: #5C6277
 nk-kern-base-700: #44495E
 nk-kern-base-850: #24293B
 nk-kern-base-900: #1A1E2D
-nk-kern-base-950: #121520
 nk-kern-base-black: #090B12
+nk-kern-base-1000: #000000
 nk-kern-red-100: #FFD8D9
-nk-kern-red-150: #FFC2C5
-nk-kern-red-300: #FF7585
 nk-kern-red-600: #AB2D45
 nk-kern-red-700: #8D1F35
 nk-kern-red-749: #771C2D
 nk-kern-red-800: #601925
-nk-kern-orange-150: #FFC6A5
-nk-kern-orange-300: #E78F56
 nk-kern-orange-600: #984B0B
 nk-kern-orange-700: #7C3A00
 nk-kern-yellow-50: #F8F1E1
 nk-kern-yellow-95: #FCE489
 nk-kern-yellow-100: #F0E2C0
-nk-kern-yellow-150: #EFD188
 nk-kern-yellow-200: #E0BF6A
-nk-kern-yellow-300: #CAA236
 nk-kern-yellow-400: #AD8604
+nk-kern-yellow-600: #7B5F00
 nk-kern-yellow-700: #634C00
 nk-kern-yellow-800: #453400
 nk-kern-green-100: #CDECD7
-nk-kern-green-150: #A4E6BB
 nk-kern-green-200: #8BD6A6
-nk-kern-green-300: #63BE86
 nk-kern-green-600: #187645
 nk-kern-green-700: #095F35
 nk-kern-green-800: #0F4126
-nk-kern-cyan-150: #98E3EC
-nk-kern-cyan-300: #4CBAC6
+nk-kern-cyan-600: #00717A
 nk-kern-cyan-700: #005A62
 nk-kern-blue-50: #E8F3FF
 nk-kern-blue-100: #CEE6FF
-nk-kern-blue-150: #B4D8FF
 nk-kern-blue-154: #BBD6F2
 nk-kern-blue-191: #AEC9E5
 nk-kern-blue-200: #92C8FF
-nk-kern-blue-300: #59ADFF
 nk-kern-blue-600: #0965AE
 nk-kern-blue-700: #00518E
 nk-kern-blue-800: #083861
 nk-kern-blue-850: #0F2E4C
-nk-kern-purple-150: #D5CCFF
-nk-kern-purple-300: #AC95F7
+nk-kern-purple-600: #6851A7
 nk-kern-purple-700: #533F8A
 nk-kern-purple-800: #392D5D
-nk-kern-magenta-150: #FFBEE1
-nk-kern-magenta-300: #E780BC
+nk-kern-magenta-600: #973D75
 nk-kern-magenta-700: #7C2D5E
 
 nk-alert-bg: <<colour nk-kern-yellow-100>>
@@ -146,59 +133,48 @@ nk-sidebar-tab-on: <<colour nk-bg>>
 nk-control-shade: #272B3929
 nk-tab-content-shade: #272B3929
 nk-tab-content-shade-wide: transparent
-nk-hl-background: <<colour nk-kern-base-900>>
-nk-code-mark: <<colour nk-kern-base-950>>
-nk-hl-foreground: <<colour nk-kern-base-150>>
-nk-hl-comment: <<colour nk-kern-base-322>>
-nk-hl-punct: <<colour nk-kern-base-200>>
-nk-hl-keyword: <<colour nk-kern-green-150>>
-nk-hl-string: <<colour nk-kern-orange-150>>
-nk-hl-number: <<colour nk-kern-yellow-150>>
-nk-hl-function: <<colour nk-kern-blue-150>>
-nk-hl-constant: <<colour nk-kern-purple-150>>
-nk-hl-variable: <<colour nk-kern-cyan-150>>
-nk-hl-invalid: <<colour nk-kern-red-150>>
-nk-hl-feature: <<colour nk-kern-magenta-150>>
-nk-editor-hl-comment: <<colour nk-kern-base-700>>
-nk-editor-hl-punct: <<colour nk-kern-base-700>>
-nk-editor-hl-keyword: <<colour nk-kern-green-700>>
-nk-editor-hl-string: <<colour nk-kern-orange-700>>
-nk-editor-hl-number: <<colour nk-kern-yellow-700>>
-nk-editor-hl-function: <<colour nk-kern-blue-700>>
-nk-editor-hl-constant: <<colour nk-kern-purple-700>>
-nk-editor-hl-variable: <<colour nk-kern-cyan-700>>
-nk-editor-hl-invalid: <<colour nk-kern-red-700>>
-nk-editor-hl-feature: <<colour nk-kern-magenta-700>>
-nk-code-ground: <<colour nk-kern-base-900>>
+nk-code-mark: <<colour nk-kern-base-150>>
+nk-hl-comment: <<colour nk-kern-base-700>>
+nk-hl-punct: <<colour nk-kern-base-700>>
+nk-hl-keyword: <<colour nk-kern-blue-700>>
+nk-hl-string: <<colour nk-kern-green-700>>
+nk-hl-number: <<colour nk-kern-purple-700>>
+nk-hl-function: <<colour nk-kern-magenta-700>>
+nk-hl-constant: <<colour nk-kern-purple-700>>
+nk-hl-variable: <<colour nk-kern-cyan-700>>
+nk-hl-invalid: <<colour nk-kern-red-700>>
+nk-hl-feature: <<colour nk-kern-magenta-700>>
+nk-code-ground: <<colour nk-kern-base-50>>
 nk-code-head: <<colour nk-kern-base-700>>
 nk-code-head-tx: <<colour nk-kern-base-paper>>
 nk-code-blue: <<colour nk-kern-blue-700>>
-nk-code-blue-bar: <<colour nk-kern-blue-300>>
+nk-code-blue-bar: <<colour nk-kern-blue-600>>
 nk-code-cyan: <<colour nk-kern-cyan-700>>
-nk-code-cyan-bar: <<colour nk-kern-cyan-300>>
+nk-code-cyan-bar: <<colour nk-kern-cyan-600>>
 nk-code-green: <<colour nk-kern-green-700>>
-nk-code-green-bar: <<colour nk-kern-green-300>>
+nk-code-green-bar: <<colour nk-kern-green-600>>
 nk-code-yellow: <<colour nk-kern-yellow-700>>
-nk-code-yellow-bar: <<colour nk-kern-yellow-300>>
+nk-code-yellow-bar: <<colour nk-kern-yellow-600>>
 nk-code-red: <<colour nk-kern-red-700>>
-nk-code-red-bar: <<colour nk-kern-red-300>>
+nk-code-red-bar: <<colour nk-kern-red-600>>
 nk-code-orange: <<colour nk-kern-orange-700>>
-nk-code-orange-bar: <<colour nk-kern-orange-300>>
+nk-code-orange-bar: <<colour nk-kern-orange-600>>
 nk-code-purple: <<colour nk-kern-purple-700>>
-nk-code-purple-bar: <<colour nk-kern-purple-300>>
+nk-code-purple-bar: <<colour nk-kern-purple-600>>
 nk-code-magenta: <<colour nk-kern-magenta-700>>
-nk-code-magenta-bar: <<colour nk-kern-magenta-300>>
+nk-code-magenta-bar: <<colour nk-kern-magenta-600>>
 nk-code-edge: 100%
+nk-thead-dark: <<colour nk-kern-base-252>>
+nk-thead-light: transparent
 nk-code-line: <<colour nk-kern-base-700>>
-nk-code-mark-ink: 10%
-nk-code-mark-tone: <<colour nk-kern-base-0>>
+nk-code-mark-ink: 25%
+nk-code-mark-tone: <<colour nk-kern-base-1000>>
 nk-code-tab: #FFFFFF2E
 nk-code-hover: #FFFFFF1A
 nk-code-sheen: #FFFFFF1F
 nk-editor-selection-bg: <<colour nk-kern-blue-100>>
 nk-editor-selection-tx: <<colour nk-kern-base-black>>
 nk-editor-match-bg: <<colour nk-kern-blue-50>>
-nk-editor-code-bg: <<colour nk-kern-base-150>>
 nk-selection-bg: <<colour nk-kern-base-101>>
 nk-highlight-link: <<colour nk-kern-blue-800>>
 nk-highlight-link-ext: <<colour nk-kern-blue-800>>

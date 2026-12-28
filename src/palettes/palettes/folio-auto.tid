@@ -155,7 +155,6 @@ nk-menu-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key=
 nk-code-mark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-mark"/>
 nk-code-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-ground"/>
 nk-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-bg"/>
-nk-editor-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-editor-code-bg"/>
 nk-surface: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-surface"/>
 nk-surface-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-surface-2"/>
 nk-ui: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-ui"/>
@@ -280,6 +279,8 @@ nk-tip-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key
 nk-question-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-question-icon"/>
 nk-example-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-example-icon"/>
 nk-note-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-note-icon"/>
+nk-thead-dark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-dark"/>
+nk-thead-light: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-light"/>
 nk-inline-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-inline-code-edge"/>
 nk-sidebar-tab-on: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-sidebar-tab-on"/>
 nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-head"/>

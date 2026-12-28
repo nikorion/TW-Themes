@@ -223,9 +223,7 @@ nk-sidebar-tab-on: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern
 nk-control-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-control-shade"/>
 nk-tab-content-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tab-content-shade"/>
 nk-tab-content-shade-wide: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tab-content-shade-wide"/>
-nk-hl-background: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-background"/>
 nk-code-mark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-mark"/>
-nk-hl-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-foreground"/>
 nk-hl-comment: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-comment"/>
 nk-hl-punct: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-punct"/>
 nk-hl-keyword: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-keyword"/>
@@ -236,16 +234,6 @@ nk-hl-constant: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" k
 nk-hl-variable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-variable"/>
 nk-hl-invalid: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-invalid"/>
 nk-hl-feature: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-hl-feature"/>
-nk-editor-hl-comment: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-comment"/>
-nk-editor-hl-punct: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-punct"/>
-nk-editor-hl-keyword: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-keyword"/>
-nk-editor-hl-string: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-string"/>
-nk-editor-hl-number: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-number"/>
-nk-editor-hl-function: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-function"/>
-nk-editor-hl-constant: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-constant"/>
-nk-editor-hl-variable: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-variable"/>
-nk-editor-hl-invalid: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-invalid"/>
-nk-editor-hl-feature: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-hl-feature"/>
 nk-code-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-ground"/>
 nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-head"/>
 nk-code-head-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-head-tx"/>
@@ -266,6 +254,8 @@ nk-code-purple-bar: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/ker
 nk-code-magenta: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-magenta"/>
 nk-code-magenta-bar: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-magenta-bar"/>
 nk-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-edge"/>
+nk-thead-dark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-thead-dark"/>
+nk-thead-light: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-thead-light"/>
 nk-code-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-line"/>
 nk-code-mark-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-mark-ink"/>
 nk-code-mark-tone: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-code-mark-tone"/>
@@ -275,7 +265,6 @@ nk-code-sheen: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" ke
 nk-editor-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-selection-bg"/>
 nk-editor-selection-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-selection-tx"/>
 nk-editor-match-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-match-bg"/>
-nk-editor-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-editor-code-bg"/>
 nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-selection-bg"/>
 nk-highlight-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-highlight-link"/>
 nk-highlight-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-highlight-link-ext"/>

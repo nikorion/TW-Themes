@@ -62,7 +62,7 @@ const MERGED = {
 	},
 	dark: {
 		"green-850": "green-828", "red-232": "red-227",
-		"base-337": "base-321", "blue-164": "blue-154", "purple-157": "purple-146", "red-157": "red-145",
+		"base-337": "base-321", "blue-164": "blue-154", "red-157": "red-145",
 		"yellow-349": "yellow-336",
 	},
 };
@@ -107,7 +107,7 @@ function build(mode) {
 	// Grounds and lines
 	for (const [role, light, night] of [
 		["bg", "white", "950"], ["bg-2", "100", "black"], ["inset", "50", "black"], ["menu-bg", "white", "black"],
-		["code-bg", "50", "black"], ["editor-code-bg", "150", "900"], ["surface", "150", "900"], ["surface-2", "200", "850"],
+		["code-bg", "50", "black"], ["surface", "150", "900"], ["surface-2", "200", "850"],
 		["ui", "200", "850"], ["ui-2", "200", "800"], ["ui-3", "400", "600"], ["quote-bar", "400", "600"],
 		["panel-bg", "white", "900"], ["code-ground", "50", "black"], ["code-mark", "150", "950"],
 		["on-accent", "white", "black"], ["backdrop", "black", "black"], ["tab-line", "300", "700"], ["tab-edge", "300", "700"],
@@ -116,7 +116,7 @@ function build(mode) {
 	// Text. In dark mode, text and links are found on a tinted ground a little lighter than the tiddler: the
 	// callouts, panels and selected text then keep them as they are, at the same levels
 	const TINT = tone(by(0.966, 0.262), by(0.018, 0.028), "blue");
-	const plain = ["bg", "bg-2", "inset", "panel-bg", "editor-code-bg", "code-mark"].map(hex);
+	const plain = ["bg", "bg-2", "inset", "panel-bg", "surface", "code-mark"].map(hex);
 	const TX = by(SCALES.base[850], text(0.86, 0, "base", [[hex("bg"), 7, 85], [TINT, 7, 85.5], ...plain.map((b) => [b, 7, 85])]));
 	set("tx", "base", TX);
 	set("tx-edit", "base", TX);
@@ -212,13 +212,15 @@ function build(mode) {
 	set("tag-bg", "yellow", by("#EECC66", tone(0.8, 0.105, "yellow")));
 	set("tag-tx", "base", by("950", "black"));
 
-	// Syntax highlighting: one hue for each kind of token, as in Flexoki
+	// Syntax highlighting, in the colours of Vanilla (choice of the user, 2026-12-28, on a board): keywords in its raspberry,
+	// commands and functions in its blue; numbers and constants share a tone, they were a hair apart
 	const code = ["inset", "code-ground"].map((b) => [hex(b), 7, 75]);
 	set("hl-comment", "base", text(0.6, 0, "base", ["inset", "code-mark"].map((b) => [hex(b), 7, 60])));
 	set("hl-punct", "base", text(0.6, 0, "base", code));
-	for (const [token, hue] of Object.entries({ keyword: "purple", string: "green", number: "orange", function: "blue", constant: "yellow", variable: "cyan", invalid: "red", feature: "magenta" })) {
+	for (const [token, hue] of Object.entries({ string: "green", number: "orange", function: "blue", constant: "orange", variable: "cyan", invalid: "red", feature: "blue" })) {
 		set(`hl-${token}`, hue, text(by(0.58, 0.66), HUES[hue][1] * by(0.95, 0.72), hue, code.concat([[hex("code-mark"), 7, 75]])));
 	}
+	set("hl-keyword", "red", text(by(0.56, 0.7), by(0.18, 0.105), "red", code.concat([[hex("code-mark"), 7, 75]])));
 	// Selection in the CodeMirror editor, behind the colours of the code, themselves mixed with black or white
 	const mixed = (c) => toHex(over({ ...parse(c), a: 0.6 }, parse(TITLE)));
 	const tokens = [...roles.keys()].filter((r) => r.startsWith("hl-") && r !== "hl-comment").map((r) => [mixed(hex(r)), 7, 75]);
@@ -246,6 +248,7 @@ function build(mode) {
 
 	// Heading of the code blocks of TW-Components: pale in light mode, unlike Folio, to stay light on the page
 	const bar = (hue) => text(0.6, HUES[hue][1], hue, [[hex("code-mark"), 3, 0]]);
+	const grey = toHex(over({ ...parse(TX), a: 0.22 }, parse(hex("bg"))));
 	const blocks = [
 		// The main tab of the sidebar that is shown, brighter than the others: the ground of the tiddlers in light
 		// mode, a lighter grey in dark mode. In both: a key of one mode only is empty in the Auto palette in the
@@ -254,6 +257,9 @@ function build(mode) {
 		`nk-inline-code-edge: ${SCALES.base[by("200", "800")]}`,
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${by(SCALES.base[900], SCALES.base.white)}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
+		// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark
+		// mode, the darkest ground, and that grey (choice of the user, 2026-12-28, on a board)
+		...by([`nk-thead-dark: ${grey}`, "nk-thead-light: transparent"], [`nk-thead-dark: ${SCALES.base.black}`, `nk-thead-light: ${grey}`]),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
 		`nk-code-mark-ink: ${by("25%", "10%")}`, `nk-code-mark-tone: ${by("#000000", "#FFFFFF")}`,
 		`nk-code-tab: ${by("#0000001F", "#FFFFFF1C")}`, `nk-code-hover: ${by("#00000012", "#FFFFFF0F")}`, `nk-code-sheen: ${by("#FFFFFF80", "#FFFFFF1F")}`,

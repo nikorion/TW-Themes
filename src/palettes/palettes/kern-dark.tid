@@ -14,6 +14,7 @@ nk-kern-base-300: #BBC0D1
 nk-kern-base-322: #B2B8CB
 nk-kern-base-500: #757B8F
 nk-kern-base-600: #5C6277
+nk-kern-base-699: #464A58
 nk-kern-base-700: #44495E
 nk-kern-base-800: #30364A
 nk-kern-base-850: #24293B
@@ -140,29 +141,17 @@ nk-scrollbar: <<colour nk-kern-cyan-300>>
 nk-control-shade: #00000080
 nk-tab-content-shade: transparent
 nk-tab-content-shade-wide: #00000080
-nk-hl-background: <<colour nk-kern-base-950>>
 nk-code-mark: <<colour nk-kern-base-850>>
-nk-hl-foreground: <<colour nk-kern-base-150>>
 nk-hl-comment: <<colour nk-kern-base-322>>
 nk-hl-punct: <<colour nk-kern-base-200>>
-nk-hl-keyword: <<colour nk-kern-green-150>>
-nk-hl-string: <<colour nk-kern-orange-150>>
-nk-hl-number: <<colour nk-kern-yellow-150>>
-nk-hl-function: <<colour nk-kern-blue-150>>
+nk-hl-keyword: <<colour nk-kern-blue-150>>
+nk-hl-string: <<colour nk-kern-green-150>>
+nk-hl-number: <<colour nk-kern-purple-150>>
+nk-hl-function: <<colour nk-kern-magenta-150>>
 nk-hl-constant: <<colour nk-kern-purple-150>>
 nk-hl-variable: <<colour nk-kern-cyan-150>>
 nk-hl-invalid: <<colour nk-kern-red-150>>
 nk-hl-feature: <<colour nk-kern-magenta-150>>
-nk-editor-hl-comment: <<colour nk-kern-base-322>>
-nk-editor-hl-punct: <<colour nk-kern-base-200>>
-nk-editor-hl-keyword: <<colour nk-kern-green-150>>
-nk-editor-hl-string: <<colour nk-kern-orange-150>>
-nk-editor-hl-number: <<colour nk-kern-yellow-150>>
-nk-editor-hl-function: <<colour nk-kern-blue-150>>
-nk-editor-hl-constant: <<colour nk-kern-purple-150>>
-nk-editor-hl-variable: <<colour nk-kern-cyan-150>>
-nk-editor-hl-invalid: <<colour nk-kern-red-150>>
-nk-editor-hl-feature: <<colour nk-kern-magenta-150>>
 nk-editor-bold: 500
 nk-code-ground: <<colour nk-kern-base-950>>
 nk-code-head: <<colour nk-kern-base-800>>
@@ -184,6 +173,8 @@ nk-code-purple-bar: <<colour nk-kern-purple-300>>
 nk-code-magenta: <<colour nk-kern-magenta-800>>
 nk-code-magenta-bar: <<colour nk-kern-magenta-300>>
 nk-code-edge: 100%
+nk-thead-dark: <<colour nk-kern-base-950>>
+nk-thead-light: <<colour nk-kern-base-699>>
 nk-code-line: <<colour nk-kern-base-800>>
 nk-code-mark-ink: 10%
 nk-code-mark-tone: <<colour nk-kern-base-0>>
@@ -193,7 +184,6 @@ nk-code-sheen: #FFFFFF1F
 nk-editor-selection-bg: <<colour nk-kern-blue-800>>
 nk-editor-selection-tx: <<colour nk-kern-base-paper>>
 nk-editor-match-bg: <<colour nk-kern-blue-850>>
-nk-editor-code-bg: <<colour nk-kern-base-800>>
 nk-selection-bg: <<colour nk-kern-blue-845>>
 nk-highlight-link: <<colour nk-kern-blue-50>>
 nk-highlight-link-ext: <<colour nk-kern-blue-50>>

@@ -177,7 +177,10 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 // line above, for a little relief. The system shown, and the one under the pointer: a wash, dark where the heading is as
 // light as its text allows, light on the deeper headings of the dark mode. nk-code-line: the edge of a block with a grey
 // heading; in dark mode that heading is too close to the paper to draw an edge, so the base 800
-const codeTones = (mode) => [
+const codeTones = (mode, grey) => [
+	// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark mode,
+	// the darkest ground, and that grey (choice of the user, 2026-12-28, on a board)
+	...(mode === "dark" ? [`nk-thead-dark: ${FLEXOKI.base.black}`, `nk-thead-light: ${grey}`] : [`nk-thead-dark: ${grey}`, "nk-thead-light: transparent"]),
 	// Edge of the inline code. In dark mode, edge and ground are washes of the text colour, which take the colour of what
 	// they lie on (request of the user, 2026-12-24: a nearly black ground was ugly in a coloured callout); on the
 	// tiddler, the edge comes out as the base 850
@@ -282,7 +285,6 @@ const ROLES = [
 	// tried for a day drew the eye before the links; before it, the text colour on the base 100 / 850, no edge
 	["code-bg", "base", "paper", "950"],
 	// Inline code in the CodeMirror editor, whose own ground is close to code-bg: the former grey, or it would not be seen
-	["editor-code-bg", "base", "100", "850"],
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
 	["surface-2", "base", "150", "850"], // table footer, selected list items
 	["ui", "base", "150", "850"], // subtle borders and dividers
@@ -336,7 +338,7 @@ const ROLES = [
 	// A Lc given as [light, dark] differs by mode.
 	// Since 2026-12-25 (choice of the user) one muted text only, 4.5:1 and Lc 60 on every ground, set apart by its
 	// colour and its size (styles/typography); all the rest at 7:1, the sidebar and the tabs (tx-2) included.
-	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["editor-code-bg", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75]].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
+	["tx", "base", "900", "200", [["bg", 7, [90, 85]], ["bg-2", 7, 75], ["inset", 7, 75], ["surface", 7, 60], ["surface-2", 7, 60], ["panel-bg", 7, 75]].concat(["alert-bg", "message-bg", "insert-bg", "delete-bg", "editor-selection-bg", "footnote-bg"].map((b) => [b, 7, 60]))],
 	["tx-edit", "base", "900", "200", [["inset", 7, [75, 85]]]], // text of the editors (EDITOR_BOLD)
 	// Terms of the definition lists (dt, bold; styles/typography.tid), a little lighter than the body
 	// text in light mode (request of the user, 2026-12-12): at Lc 90, the level of the body text rule,
@@ -585,7 +587,7 @@ function build(mode) {
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
 		...kindTints, ...kindIcons(mode, kindTints, (kind) => hex(`${kind}-line`)),
-		...codeTones(mode),
+		...codeTones(mode, toHex(over({ ...parse(hex("tx")), a: 0.22 }, parse(hex("bg"))))),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,

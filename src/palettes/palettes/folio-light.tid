@@ -75,7 +75,6 @@ nk-menu-bg: <<colour nk-flexoki-base-paper>>
 nk-code-mark: <<colour nk-flexoki-base-125>>
 nk-code-ground: <<colour nk-flexoki-base-34>>
 nk-code-bg: <<colour nk-flexoki-base-paper>>
-nk-editor-code-bg: <<colour nk-flexoki-base-100>>
 nk-surface: <<colour nk-flexoki-base-100>>
 nk-surface-2: <<colour nk-flexoki-base-150>>
 nk-ui: <<colour nk-flexoki-base-150>>
@@ -200,6 +199,8 @@ nk-tip-icon: #773713
 nk-question-icon: #3F2C64
 nk-example-icon: #723B56
 nk-note-icon: #494845
+nk-thead-dark: #D0CDC4
+nk-thead-light: transparent
 nk-inline-code-edge: #E6E4D9
 nk-sidebar-tab-on: <<colour nk-bg>>
 nk-code-head: #555451

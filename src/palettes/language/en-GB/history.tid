@@ -33,3 +33,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-27) -- The three Auto palettes are lighter, with the same colours: the page takes about 20% less time to compute its styles. //Kern (Auto)// now shows all the colours of the palettes you choose for it in the settings; many were missing with Folio or Flexoki.
 * (2026-12-27) -- Folio (Dark) and Bristol (Dark): the menus and lists take the darker background of the fields.
 * (2026-12-28) -- Folio: the plain buttons have a frame only, and a light wash of cyan under the pointer. Kern and Bristol: their blue stands out more. Folio, Kern and Bristol: the button of a permanent deletion is a solid, deep red.
+* (2026-12-28) -- Kern: code has cold hues, without orange nor yellow, on a light ground in light mode. Bristol: keywords in raspberry, commands and functions in blue, the colours of Vanilla. All: a dark and a light grey for the table classes `thead-dark` and `thead-light`.

@@ -21,11 +21,8 @@ type: text/vnd.tiddlywiki
    keys, as in styles/editor. With a palette without the hl keys nothing is emitted, and
    the editor keeps the colours of the plugin.
    Selectors start with "html .cm-editor": the base theme of CodeMirror scopes its rules with a
-   generated class (.ͼ1 .cm-gutters…), one class and an element outweigh it.
-   A palette whose code has a background of its own (nk-hl-background: Kern Light and Dark) has
-   token colours for that background, not for the editor: it gives those of the editor in the
-   nk-editor-hl-* keys, which win over nk-hl-*; without them nothing is emitted either. */
-<%if [{$:/palette}indexes[]match[nk-hl-keyword]] -[{$:/palette}indexes[]match[nk-hl-background]then[nk-hl-keyword]] [{$:/palette}indexes[]match[nk-editor-hl-keyword]then[nk-hl-keyword]] %>
+   generated class (.ͼ1 .cm-gutters…), one class and an element outweigh it. */
+<%if [{$:/palette}indexes[]match[nk-hl-keyword]] %>
 html:root {
 	--codemirror-6-tok-colours: nikorion;
 }
@@ -166,25 +163,97 @@ html .cm-editor .cm-matchingBracket {
 }
 html .cm-editor .cm-nonmatchingBracket,
 html .cm-editor .cm-specialChar {
-	color: var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid));
+	color: var(--tpc-nk-hl-invalid);
 }
 html .cm-editor .cm-placeholder {
 	color: var(--tpc-muted-foreground);
 }
 html .cm-editor .cm-trailingSpace {
-	background-color: color-mix(in srgb, var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid)) 25%, transparent);
+	background-color: color-mix(in srgb, var(--tpc-nk-hl-invalid) 25%, transparent);
 }
 
-/* Search panel: the fork gives it the background and text of the tiddler (!important) and takes
-   the borders of its buttons; only the field is drawn like the other edit fields. */
-html .cm-editor .cm-textfield {
-	background-color: var(--tpc-tiddler-editor-background);
-	border: 1px solid var(--tpc-tiddler-editor-border);
-	border-radius: var(--nk-radius-m);
+/* Search panel and the other panels: part of the editor, on its ground, a hairline between them and the text; the
+   fields, buttons and check boxes of the theme (styles/controls), in their compact size. */
+html .cm-editor .cm-panels {
+	background-color: transparent;
+	color: var(--tpc-foreground);
+	font-family: {{$:/themes/tiddlywiki/vanilla/settings/fontfamily}};
 }
-html .cm-editor .cm-button {
-	background-color: var(--tpc-tab-background);
+html .cm-editor .cm-panels-top {
+	border-bottom: 1px solid var(--tpc-nk-ui, var(--tpc-table-border));
+}
+html .cm-editor .cm-panels-bottom {
+	border-top: 1px solid var(--tpc-nk-ui, var(--tpc-table-border));
+}
+/* the frame of the fields: styles/controls, 4px inside the box with a mouse, hence the margin */
+html .cm-editor .cm-panels .cm-textfield {
+	box-sizing: border-box;
+	padding-block: 2px;
+	background-color: var(--tpc-background);
+	color: var(--tpc-foreground);
+	font-family: inherit;
+}
+@media not all and (any-pointer: coarse) {
+	html .cm-editor .cm-panel.cm-search {
+		row-gap: 0;
+	}
+	html .cm-editor .cm-panel.cm-search > .cm-textfield {
+		height: 40px;
+		min-height: 40px;
+		margin: 0 -4px;
+	}
+}
+html .cm-editor .cm-panels label {
+	display: inline-flex;
+	align-items: center;
+}
+html .cm-editor .cm-panels label input[type="checkbox"] {
+	margin: 0 0.35em 0 0;
+}
+html .cm-editor .cm-panels .cm-button {
+	min-width: 0;
+	min-height: 32px;
+	padding: 2px 12px;
+	background: var(--nk-button-background);
+	color: var(--nk-button-foreground);
+	border: 1px solid var(--nk-button-border);
+	border-radius: var(--nk-radius-button);
+	font-family: inherit;
+	font-weight: 600;
+}
+html .cm-editor .cm-panels .cm-button:hover {
+	background: var(--nk-button-hover);
+}
+html .cm-editor .cm-panels .cm-button:active {
+	background: var(--nk-button-active);
+}
+html .cm-editor .cm-panels button[name="close"][name] {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	min-height: 32px;
+	padding: 0;
+	background: none;
+	color: var(--tpc-tiddler-controls-foreground);
+	border: none;
 	border-radius: var(--nk-radius-m);
+	box-shadow: none;
+	font: 400 22px/1 {{$:/themes/tiddlywiki/vanilla/settings/fontfamily}};
+}
+html .cm-editor .cm-panels button[name="close"][name]:hover {
+	background-color: var(--tpc-tab-background);
+}
+@media (any-pointer: coarse) {
+	html .cm-editor .cm-panels :is(.cm-textfield, .cm-button, button[name="close"][name]) {
+		min-width: 44px;
+		min-height: 44px;
+	}
+	html .cm-editor .cm-panels label {
+		padding-block: 10px;
+	}
 }
 
 /* ---------- Completion and other pop-ups ----------
@@ -251,7 +320,7 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-completionInfo {
 /* Bold tokens: Medium (500) in dark mode, where the Bold of JetBrains Mono glared (key
    nk-editor-bold of the palette, 2026-12-12); Bold in light mode. */
 html .cm-editor .tok-heading {
-	--nk-tok: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	--nk-tok: var(--tpc-nk-hl-constant);
 	color: var(--nk-tok);
 	font-weight: var(--tpc-nk-editor-bold, 600);
 }
@@ -263,60 +332,60 @@ html .cm-editor .tok-emphasis {
 }
 html .cm-editor .tok-link,
 html .cm-editor .tok-url {
-	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-hl-variable);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-comment {
-	--nk-tok: var(--tpc-nk-editor-hl-comment, var(--tpc-nk-hl-comment));
+	--nk-tok: var(--tpc-nk-hl-comment);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-punctuation,
 html .cm-editor .tok-operator {
-	--nk-tok: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	--nk-tok: var(--tpc-nk-hl-punct);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-keyword,
 html .cm-editor .tok-inserted {
-	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-hl-keyword);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-string,
 html .cm-editor .tok-string2 {
-	--nk-tok: var(--tpc-nk-editor-hl-string, var(--tpc-nk-hl-string));
+	--nk-tok: var(--tpc-nk-hl-string);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-number {
-	--nk-tok: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
+	--nk-tok: var(--tpc-nk-hl-number);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-className,
 html .cm-editor .tok-macroName,
 html .cm-editor .tok-variableName.tok-definition {
-	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-hl-function);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-atom,
 html .cm-editor .tok-bool,
 html .cm-editor .tok-literal,
 html .cm-editor .tok-typeName {
-	--nk-tok: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	--nk-tok: var(--tpc-nk-hl-constant);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-variableName,
 html .cm-editor .tok-variableName2,
 html .cm-editor .tok-propertyName,
 html .cm-editor .tok-labelName {
-	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-hl-variable);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-invalid,
 html .cm-editor .tok-deleted {
-	--nk-tok: var(--tpc-nk-editor-hl-invalid, var(--tpc-nk-hl-invalid));
+	--nk-tok: var(--tpc-nk-hl-invalid);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-meta,
 html .cm-editor .tok-namespace {
-	--nk-tok: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
+	--nk-tok: var(--tpc-nk-hl-feature);
 	color: var(--nk-tok);
 }
 
@@ -338,12 +407,12 @@ html .cm-editor .tok-lang-json > [class*="rainbow-bracket-"],
 html .cm-editor [class*="rainbow-bracket-"] > .tok-lang-json.tok-punctuation,
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"],
 html .cm-editor [data-language="json"] [class*="rainbow-bracket-"] > span {
-	--nk-tok: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	--nk-tok: var(--tpc-nk-hl-punct);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-json.tok-bool,
 html .cm-editor .tok-lang-json.tok-null {
-	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-hl-keyword);
 	color: var(--nk-tok);
 }
 
@@ -354,15 +423,15 @@ html .cm-editor .tok-lang-javascript.tok-variableName {
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-javascript.tok-self {
-	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-hl-variable);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-javascript.tok-function {
-	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-hl-function);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-javascript.tok-null {
-	--nk-tok: var(--tpc-nk-editor-hl-constant, var(--tpc-nk-hl-constant));
+	--nk-tok: var(--tpc-nk-hl-constant);
 	color: var(--nk-tok);
 }
 
@@ -373,31 +442,47 @@ html .cm-editor .tok-lang-css.tok-atom {
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-tagname {
-	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-hl-keyword);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-labelName {
-	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-hl-function);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-unit,
 html .cm-editor .tok-lang-css.tok-color {
-	--nk-tok: var(--tpc-nk-editor-hl-number, var(--tpc-nk-hl-number));
+	--nk-tok: var(--tpc-nk-hl-number);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-css.tok-pseudo,
 html .cm-editor .tok-lang-css.tok-attribute,
 html .cm-editor .tok-lang-css.tok-modifier,
 html .cm-editor .tok-lang-css.tok-opkeyword {
-	--nk-tok: var(--tpc-nk-editor-hl-feature, var(--tpc-nk-hl-feature));
+	--nk-tok: var(--tpc-nk-hl-feature);
 	color: var(--nk-tok);
 }
 
 /* HTML: element names like the attributes (.hljs-name), brackets of the tags too (.hljs-tag) */
 html .cm-editor .tok-lang-html.tok-tagname,
 html .cm-editor .tok-lang-html.tok-punctuation {
-	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-hl-variable);
 	color: var(--nk-tok);
+}
+
+/* Code blocks: analysed by highlight.js, as in the notes, and coloured by styles/highlight. The marks of highlight.js
+   stand around those of CodeMirror, colourless there: what highlight.js leaves plain is plain. */
+html:root body .cm-editor .cm-line.hljs[class] {
+	padding: 0 10px;
+	background: none;
+	color: var(--tpc-nk-tx-edit, var(--tpc-foreground));
+	font-weight: 400;
+	font-style: normal;
+}
+html:root body .cm-editor .hljs[class] :is([class*="tok-"], [class*="rainbow-bracket-"], .cm-tw-code)[class][class] {
+	color: inherit;
+	font-weight: inherit;
+	font-style: inherit;
+	background: none;
 }
 
 /* WikiText (the fork analyses it with the parser of TiddlyWiki): elements and widgets like HTML,
@@ -406,42 +491,30 @@ html .cm-editor .tok-lang-html.tok-punctuation {
 html .cm-editor .tok-lang-tiddlywiki.tok-tagname,
 html .cm-editor .tok-lang-tiddlywiki.tok-widget,
 html .cm-editor .tok-lang-tiddlywiki.tok-attribute {
-	--nk-tok: var(--tpc-nk-editor-hl-variable, var(--tpc-nk-hl-variable));
+	--nk-tok: var(--tpc-nk-hl-variable);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-function {
-	--nk-tok: var(--tpc-nk-editor-hl-function, var(--tpc-nk-hl-function));
+	--nk-tok: var(--tpc-nk-hl-function);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-opkeyword {
-	--nk-tok: var(--tpc-nk-editor-hl-keyword, var(--tpc-nk-hl-keyword));
+	--nk-tok: var(--tpc-nk-hl-keyword);
 	color: var(--nk-tok);
 }
 html .cm-editor .tok-lang-tiddlywiki.tok-mark {
-	--nk-tok: var(--tpc-nk-editor-hl-punct, var(--tpc-nk-hl-punct));
+	--nk-tok: var(--tpc-nk-hl-punct);
 	color: var(--nk-tok);
 }
-/* Three kinds whose colour alone hardly stood out from the text (request of the user, 2026-12-20):
-   7:1 on the editor leaves the light comments next to the text (#403E3C on #282726). Comments
-   slanted; inline code on a tinted background, that of the inline code of the view (code-background)
-   unless the palette has one for the editor (nk-editor-code-bg), without its radius, split between
-   the spans of the marks and of the code; superscript and subscript smaller and moved up or down,
-   by a relative shift that leaves the line height alone. */
+/* Code mode shows the syntax by colour, weight, slant and stroke only (choice of the user, 2026-12-28): no ground behind
+   inline code, no smaller nor shifted superscript and subscript, which belong to the layout, so to the prose mode. Inline
+   code has the colour it has in the notes. The WikiText blocks of the notes do the same (styles/highlight). */
 html .cm-editor .tok-comment {
 	font-style: italic;
 }
-html .cm-editor .tok-lang-tiddlywiki.tok-monospace {
-	background-color: var(--tpc-nk-editor-code-bg, var(--tpc-code-background));
-}
-html .cm-editor .tok-lang-tiddlywiki:is(.tok-superscript, .tok-subscript) {
-	position: relative;
-	font-size: 0.85em;
-}
-html .cm-editor .tok-lang-tiddlywiki.tok-superscript {
-	top: -0.35em;
-}
-html .cm-editor .tok-lang-tiddlywiki.tok-subscript {
-	top: 0.25em;
+html .cm-editor .tok-lang-tiddlywiki.tok-monospace:not(.tok-mark) {
+	--nk-tok: var(--tpc-code-foreground);
+	color: var(--nk-tok);
 }
 /* Prose mode (class cm-tw-prose of the fork, request of the user, 2026-12-20): the colours of the
    reading view, the code in the text (cm-tw-code) keeping those of the editor. Text and headings in
@@ -465,9 +538,6 @@ html .cm-editor.cm-tw-prose .cm-tw-inline-code {
 	border-radius: var(--nk-radius-s, 2px);
 	padding: calc(0.1em - 1px) calc(0.3em - 1px);
 }
-html .cm-editor.cm-tw-prose .cm-tw-inline-code .tok-monospace {
-	background-color: transparent;
-}
 html .cm-editor.cm-tw-prose .cm-tw-inline-code .tok-monospace:not(.tok-mark) {
 	color: inherit;
 }
@@ -479,6 +549,18 @@ html .cm-editor.cm-tw-prose .tok-link:not(.tok-mark, .cm-tw-code *) {
 	--nk-tok: var(--tpc-tiddler-link-foreground);
 	color: var(--nk-tok);
 	font-weight: 500;
+}
+/* @@…@@: the highlighted text of the view (its ground and colour come from the editor plugin), its links too */
+html .cm-editor.cm-tw-prose .cm-tw-highlight {
+	--nk-tok: var(--tpc-highlight-foreground);
+}
+html .cm-editor.cm-tw-prose .cm-tw-highlight .tok-link:not(.tok-mark, .cm-tw-code *) {
+	--nk-tok: var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground));
+	color: var(--nk-tok);
+}
+html .cm-editor.cm-tw-prose .cm-content .cm-tw-highlight::selection,
+html .cm-editor.cm-tw-prose .cm-content .cm-tw-highlight ::selection {
+	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) !important;
 }
 <%endif%>
 /* Prose mode, the forms of the reading view (styles/typography), whatever the palette: text at the
@@ -499,7 +581,7 @@ html .cm-editor.cm-tw-prose .tok-heading {
 	font-weight: inherit;
 }
 html .cm-editor.cm-tw-prose .cm-tw-heading:is(.cm-tw-heading1, .cm-tw-heading2, .cm-tw-heading3) {
-	font-family: var(--nk-heading-font, inherit);
+	font-family: var(--nk-heading-font, {{$:/themes/tiddlywiki/vanilla/settings/fontfamily}});
 	font-size-adjust: none;
 	font-weight: 400;
 	font-variant-ligatures: common-ligatures discretionary-ligatures;

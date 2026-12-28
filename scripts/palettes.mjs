@@ -62,16 +62,6 @@ const APCA = {
 	"highlight-foreground|highlight-background": 75, "tag-foreground|tag-background": 60, "download-foreground|download-background": 60,
 	"diff-delete-foreground|diff-delete-background": 60, "diff-insert-foreground|diff-insert-background": 60,
 	"stability-stable|background": 45, "stability-experimental|background": 45, "stability-deprecated|background": 45, "stability-legacy|background": 45,
-	"nk-hl-foreground|nk-hl-background": 75, "nk-hl-comment|nk-hl-background": 60,
-	"nk-hl-punct|nk-hl-background": 75,
-	"nk-hl-keyword|nk-hl-background": 75,
-	"nk-hl-string|nk-hl-background": 75,
-	"nk-hl-number|nk-hl-background": 75,
-	"nk-hl-function|nk-hl-background": 75,
-	"nk-hl-constant|nk-hl-background": 75,
-	"nk-hl-variable|nk-hl-background": 75,
-	"nk-hl-invalid|nk-hl-background": 75,
-	"nk-hl-feature|nk-hl-background": 75,
 };
 
 // Tones of the visual effects (scripts/effects.mjs), the same rules in every family that has them
@@ -139,11 +129,11 @@ const FAMILIES = {
 			// Code blocks, and code selected in the editor (60% of the colour of the token)
 			...["head", ...CODE_HUES].map((h) => ["nk-code-head-tx", `nk-code-${h}`, 7, 75]),
 			...CODE_HUES.map((h) => [`nk-code-${h}-bar`, "nk-code-mark", 3, 0]),
-			...["nk-code-ground", "nk-code-mark"].flatMap((ground) => [["nk-hl-foreground", ground, 7, 75], ["nk-hl-comment", ground, 7, 60],
+			...["nk-code-ground", "nk-code-mark", "pre-background"].flatMap((ground) => [["foreground", ground, 7, 75], ["nk-hl-comment", ground, 7, 60],
 				...CODE_TOKENS.map((k) => [`nk-hl-${k}`, ground, 7, 75])]),
-			["foreground", "nk-editor-code-bg", 7, 75],
-			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [["foreground~nk-editor-selection-tx", b, 7, 75], ["nk-editor-hl-comment~nk-editor-selection-tx", b, 7, 60],
-				...CODE_TOKENS.map((k) => [`nk-editor-hl-${k}~nk-editor-selection-tx`, b, 7, 75])]),
+			["code-foreground", "tiddler-editor-background", 7, 75],
+			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [["foreground~nk-editor-selection-tx", b, 7, 75], ["nk-hl-comment~nk-editor-selection-tx", b, 7, 60],
+				...CODE_TOKENS.map((k) => [`nk-hl-${k}~nk-editor-selection-tx`, b, 7, 75])]),
 		],
 	},
 	"folio": {
@@ -339,15 +329,12 @@ const pairs = [
 	["primary", "tiddler-editor-background", 3, 0],
 	["primary", "background", 3, 0],
 	["primary", "page-background", 3, 0],
-	// Code on a background of its own (nk-hl-background: Kern Light and Dark, Obsidian colours)
-	["nk-hl-foreground", "nk-hl-background", 7, 74],
+	// Header cells of TW-Components, the darkest and the lightest
+	["foreground", "nk-thead-dark", 7, 70], ["nk-tint-tx", "nk-thead-light", 7, 75],
+	// The colours of the code, on the ground of the editor
+	["nk-hl-comment", "tiddler-editor-background", 7, 60],
 	...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
-		.map((k) => [`nk-hl-${k}`, "nk-hl-background", 7, 0]),
-	["nk-hl-comment", "nk-hl-background", 7, 0],
-	// The same tokens in the editor, for a palette whose nk-hl-* are made for a block of their own
-	["nk-editor-hl-comment", "tiddler-editor-background", 7, 60],
-	...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]
-		.map((k) => [`nk-editor-hl-${k}`, "tiddler-editor-background", 7, 75]),
+		.map((k) => [`nk-hl-${k}`, "tiddler-editor-background", 7, 75]),
 ];
 
 // ---------- Main ----------
@@ -410,10 +397,10 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			// "a~b": 60% of a, 40% of b
 			const [own, other] = t.split("~").map((k) => resolve(pal, k));
 			const tv = other ? toHex(over({ ...parse(own), a: 0.6 }, parse(other))) : own === "currentColor" ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
-			// An optional key the palette does not have (nk-hl-background of Folio): nothing to check here
+			// An optional key the palette does not have (nk-inline-code-bg of Bristol): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check
-			if (tv === "transparent") continue;
+			if (tv === "transparent" || (b.startsWith("nk-") && bv === "transparent")) continue;
 			const bgRaw = parse(bv);
 			// The colours of the code on a marked line have a share of black or white (styles/highlight.tid)
 			const ink = b === "nk-code-mark" && t.startsWith("nk-hl-") ? parseFloat(resolve(pal, "nk-code-mark-ink") ?? "0") / 100 : 0;
