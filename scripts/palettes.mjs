@@ -27,6 +27,7 @@ import { parse, over, ratio, apca } from "../../../../documents/documentation-nu
 import { toHex } from "./effects.mjs";
 import { CODE_HUES, kindPairs } from "./kinds.mjs";
 import { MIN_GAP, TAG_NAMES, gap, softened } from "./tag-colours.mjs";
+import { comfort } from "./comfort.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -354,7 +355,7 @@ const pairs = [
 // The Vanilla palette of the installed core (the keys every palette is expected to have)
 const vanilla = readPalette(join(root, "node_modules", "tiddlywiki", "core", "palettes", "Vanilla.tid"));
 const vanillaKeys = [...vanilla.entries.keys()];
-let failures = 0;
+let failures = 0, warnings = 0;
 
 // The APCA levels assume this typography of the body text, at weight 400: a smaller size or a thinner
 // font asks for a higher Lc, which the ratios computed here cannot show
@@ -403,6 +404,7 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 		const themePairs = autoInfo.apca
 			? pairs.map(([t, b, r, lc]) => [t, b, level((autoInfo.ratios || {})[`${t}|${b}`] ?? r), level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
 			: pairs.map(([t, b, r, lc]) => [t, b, level(r), level(lc)]);
+		const discomfort = new Map(); // message -> first pair it was seen on
 		for (const [t, b, minRatio, lcOfPair] of themePairs) {
 			const minLc = autoInfo.minLc && lcOfPair >= 45 && !/title/.test(t) ? Math.max(lcOfPair, autoInfo.minLc) : lcOfPair;
 			// "a~b": 60% of a, 40% of b
@@ -427,7 +429,22 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			if (!ok) failures++;
 			const need = `>= ${minRatio}` + (minLc ? `, Lc >= ${minLc}` : "");
 			console.log(`  ${ok ? "✅" : "❌"} ${t} on ${b}: ${r.toFixed(2)}:1, Lc ${lc.toFixed(1)} (${need})`);
+			// Comfort (scripts/comfort.mjs), the visual effects left out: they are meant to shine
+			if (!/^nk-(head|chrome|site|frame)-/.test(t))
+				for (const m of comfort(fg, bg, {
+					body: t === "foreground" && b === "background",
+					text: minLc >= 60 && !/-(line|bar|icon|border|edge)$/.test(t),
+					surface: !/button|-head$|^nk-code-(?!mark)/.test(b),
+				})) if (!discomfort.has(m)) discomfort.set(m, `${t} on ${b}`);
 		}
+
+		// A link that could be taken for the text around it
+		for (const k of LINK_KEYS) {
+			const d = gap(parse(resolve(pal, k)), parse(resolve(pal, "foreground")));
+			if (d < MIN_GAP) discomfort.set(`link close to the text: CIEDE2000 ${d.toFixed(1)}`, `${k} and foreground`);
+		}
+		for (const [m, where] of discomfort) console.log(`  ⚠️ ${m}, ${where}`);
+		warnings += discomfort.size;
 
 		// Colours of the tags (scripts/tag-colours.mjs): each tone, then any other colour once softened,
 		// under the text of the tags; then the two closest tones, the default tag included
@@ -486,5 +503,6 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 	}
 }
 
+if (warnings) console.log(`\n⚠️ ${warnings} comfort warning(s): not a failure, to be judged by eye.`);
 console.log(failures ? `\n${failures} problem(s).` : "\nAll checks passed.");
 process.exitCode = failures ? 1 : 0;
