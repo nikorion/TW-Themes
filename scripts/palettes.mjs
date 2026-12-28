@@ -356,6 +356,22 @@ const vanilla = readPalette(join(root, "node_modules", "tiddlywiki", "core", "pa
 const vanillaKeys = [...vanilla.entries.keys()];
 let failures = 0;
 
+// The APCA levels assume this typography of the body text, at weight 400: a smaller size or a thinner
+// font asks for a higher Lc, which the ratios computed here cannot show
+const TYPOGRAPHY = { "metrics/bodyfontsize": "16px", "metrics/fontsize": "16px", "settings/fontfamily": '"Noto Sans"' };
+for (const theme of ["bristol", "folio", "kern"]) {
+	const file = join(root, "src", theme, "overrides", "vanilla-settings.multids");
+	const text = existsSync(file) ? readFileSync(file, "utf8") : "";
+	for (const [key, expected] of Object.entries(TYPOGRAPHY)) {
+		// the first font of the stack only; folio and kern inherit the settings of bristol unless they set them
+		const found = text.match(new RegExp(`^${key}:[ \\t]*([^,\\r\\n]*)`, "m"))?.[1].trim();
+		if (found === undefined ? theme === "bristol" : found !== expected) {
+			failures++;
+			console.log(`❌ src/${theme}: ${key} is ${found ?? "not set"}, the APCA levels assume ${expected}. Check them against the APCA font lookup table, then update TYPOGRAPHY (scripts/palettes.mjs).`);
+		}
+	}
+}
+
 // Every palette of the folder belongs to a family (a new one is added to FAMILIES)
 const known = Object.values(FAMILIES).flatMap((f) => [...f.variants, f.auto]);
 for (const f of readdirSync(DIR).filter((f) => f.endsWith(".tid") && !known.includes(f.slice(0, -4)))) {
