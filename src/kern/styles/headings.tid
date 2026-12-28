@@ -98,6 +98,12 @@ html body.tc-body h3:not(.tc-control-panel *, .tc-plugin-info *, .tc-site-title,
 	color: inherit;
 	font-weight: bold;
 }
+/* The same in the prose mode of the editor (nikorion Editor plugin) */
+html body.tc-body .cm-editor.cm-tw-prose .cm-tw-heading.cm-tw-heading3 {
+	font-family: var(--tp-font-family, inherit);
+	font-variant-ligatures: normal;
+	font-weight: bold;
+}
 
 /* Plugin info item opened as a tiddler: keep its text in the normal text colour instead of the
    link colour. */

@@ -127,6 +127,10 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		<%if [{$:/themes/tiddlywiki/vanilla/metrics/bodylineheight}match[27px]] %>--tp-body-line-height: 25px;<%endif%>
 		<%if [{$:/themes/tiddlywiki/vanilla/metrics/lineheight}match[24px]] %>--tp-line-height: 22px;<%endif%>
 		--nk-site-title-scale: 0.82; /* read by the sheet of the site title of each theme */
+		/* headings of the notes and of the prose mode of the editor (styles/typography, styles/codemirror) */
+		--nk-h1-size: 1.65;
+		--nk-h2-size: 1.35;
+		--nk-h3-size: 1.15;
 	}
 	html:root body.tc-body {
 		line-height: var(--tp-line-height);
@@ -142,15 +146,12 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		margin-block: 0.6em;
 	}
 	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) h1:where(:not(.tc-plugin-info *)) {
-		font-size: 1.65em;
 		margin: 0.75em 0 0.3em;
 	}
 	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) h2:where(:not(.tc-plugin-info *)) {
-		font-size: 1.35em;
 		margin: 0.8em 0 0.3em;
 	}
 	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) h3:where(:not(.tc-plugin-info *)) {
-		font-size: 1.15em;
 		margin: 0.8em 0 0.25em;
 	}
 	html:root :where(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h4, h5, h6):where(:not(.tc-plugin-info *)) {

@@ -1404,6 +1404,16 @@ html .tc-drop-down :is(a, button):not(.tc-tab-buttons > button) svg {
 	width: 1.1em;
 	height: 1.1em;
 }
+/* Separator between two groups of items (tag menu, tag picker): the quiet rule of the text, close to the items
+   (request of the user, 2026-12-28). Before: the thick inset line of the browser or, from a tag inside a text, the
+   rule of the text with its wide margins, the goat of Kern included; hence "html:root", heavier than it. */
+html:root body.tc-body :is(.tc-drop-down, .tc-block-dropdown) hr {
+	height: 0;
+	margin: 4px 0;
+	border: 0;
+	border-top: 1px solid var(--tpc-table-border);
+	background: none;
+}
 /* Hovered item: the surface of the icon buttons with the text of the interface (2026-12-12). Vanilla
    inverts the item (text in the background colour on primary); the hover of the icon buttons above,
    which also matched the items of a menu opened from the tiddler or page controls, replaced that

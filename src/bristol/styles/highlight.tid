@@ -119,7 +119,8 @@ type: text/vnd.tiddlywiki
 .hljs.hljs [class*="hljs-"] {
 	font-weight: inherit;
 }
-.hljs.hljs:is(.language-tiddlywiki, .language-markdown, .language-md) .hljs-section {
+/* nk-hl-in-section: the marks of a heading in the editor (engine/extensions/readingColours.js of TW-Editor) */
+.hljs.hljs:is(.language-tiddlywiki, .language-markdown, .language-md) :is(.hljs-section, .nk-hl-in-section) {
 	font-weight: var(--tpc-nk-editor-bold, 600);
 }
 .hljs.hljs .hljs-strong {
