@@ -115,7 +115,7 @@ Bristol est le thème simple, proche de Vanilla, et la base sur laquelle reposen
 
 **Densité.** Aucun réglage : l’affichage suit l’appareil. Les autres feuilles de style décrivent l’affichage tactile, avec des cibles de 44 × 44 px (WCAG 2.5.5). `styles/density.tid` le complète, puis réduit les marges, les interlignes et les commandes quand aucun écran tactile n’est présent : 32 px pour la plupart des commandes, jamais sous les 24 px du niveau AA (WCAG 2.5.8). La variable `--nk-target` porte la taille d’une cible dans chaque cas ; une nouvelle commande demande ses deux tailles.
 
-**Commandes.** Les tableaux défilent de côté au lieu de déborder. Alertes, notifications, brouillons, bandeau de rechargement et fenêtres modales prennent les couleurs des callouts. Un bouton peut prendre l’une de 4 classes : `nk-btn-primary` (action principale), `nk-btn-quiet` (annuler), `nk-btn-danger` (suppression définitive) et `nk-btn-neutral`.
+**Commandes.** Les tableaux défilent de côté au lieu de déborder. Alertes, notifications, brouillons, bandeau de rechargement et fenêtres modales prennent les couleurs des callouts. Un bouton peut prendre l’une de 3 classes : `nk-btn-primary` (action principale), `nk-btn-quiet` (annuler) et `nk-btn-danger` (suppression définitive).
 
 **Sélecteur de palettes.** Il remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette, toutes sur une seule page : par thème ou plugin, puis celles de TiddlyWiki, et enfin celles de TiddlyWiki sans jumelle claire ou sombre. Palettes claires et sombres sont rangées en 2 colonnes, les jumelles sur la même ligne.
 

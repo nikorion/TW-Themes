@@ -1762,9 +1762,9 @@ html .tc-modal-backdrop {
 
 /* ---------- Kinds of buttons ----------
    Asked for by the user on 2026-12-20 (set C of the board plan10/boutons.html): the main action filled
-   with the accent, "cancel" as text alone, a permanent deletion filled with the red of the errors, and
-   a neutral one. CSS cannot read a label: the class is set on the button (class="nk-btn-primary").
-   Without one, the tinted look above. Only the colour keys of the button change, so hover and press
+   with the accent, "cancel" as text alone, a permanent deletion filled with the red of the errors. CSS cannot
+   read a label: the class is set on the button (class="nk-btn-primary"). Without one, the tinted look above; a
+   neutral kind had the same use, dropped (choice of the user, 2026-12-29). Only the colour keys of the button change, so hover and press
    follow.
    The buttons of the core cannot take a class without copying its tiddlers: they are reached by their
    place instead (import: cancel then import; a modal whose footer holds one button, such as Close). */
@@ -1784,7 +1784,7 @@ html body button.nk-btn-danger {
 	--nk-button-hover: var(--tpc-nk-button-danger-hover, color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 8%));
 	--nk-button-active: var(--tpc-nk-button-danger-active, color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%));
 }
-html body button.nk-btn-neutral,
+/* Close, alone at the foot of a modal: a grey one */
 html body .tc-modal-footer > span:last-child button:only-child {
 	--nk-button-background: var(--tpc-tab-background);
 	--nk-button-foreground: var(--tpc-foreground);

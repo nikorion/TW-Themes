@@ -58,6 +58,8 @@ const NAVY = degrees("#182955"); // the titles of Vanilla
 // Veil of the fields over what holds them (nk-relief-ground), so that they take the tint of a callout. Light mode: over a
 // tiddler, it gives the ground of the editor; dark mode: between the tiddler and the page (user, 2026-12-29)
 const VEIL = { light: "#00000007", dark: "#00000040" };
+// Ground of the code within the text, dark mode
+const CODE_WASH = "#FFFFFF0A";
 const MERGED = {
 	light: {
 		"blue-675": "blue-689", "blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
@@ -65,7 +67,7 @@ const MERGED = {
 	},
 	dark: {
 		"green-850": "green-828", "red-232": "red-227",
-		"base-337": "base-321", "blue-164": "blue-154", "red-157": "red-145",
+		"base-337": "base-321", "blue-164": "blue-154", "red-157": "red-135",
 		"yellow-349": "yellow-336",
 	},
 };
@@ -208,8 +210,11 @@ function build(mode) {
 	}
 
 	// Code within the text: the raspberry of Vanilla, on its own ground and on the tinted ones (not on highlighted
-	// text: the code keeps its own opaque ground there)
-	set("code-tx", "red", text(by(0.56, 0.7), by(0.18, 0.105), "red", [...grounds, ...["code-bg", "bg", "surface"].map(hex)].map((b) => [b, 7, 75])));
+	// text: the code has its own opaque ground there, styles/look of Bristol). Dark mode (choices of the user, 2026-12-29,
+	// on a board): a wash of white instead of a black ground, foreign to the callouts, and a hue a little nearer to a true
+	// red, for a red this light looks pink; as vivid as the gamut allows at Lc 75 on that wash
+	const wash = (g) => (dark ? toHex(over(parse(CODE_WASH), parse(g))) : g);
+	set("code-tx", "red", text(by(0.56, 0.7), by(0.18, 0.2), dark ? 28 : "red", [...grounds, ...["code-bg", "bg", "surface"].map(hex)].map((b) => [wash(b), 7, 75])));
 
 	// Tags: the yellow of Vanilla, under a dark ink in both modes (white on it, in Vanilla, is at 1.6:1)
 	set("tag-bg", "yellow", by("#EECC66", tone(0.8, 0.105, "yellow")));
@@ -257,7 +262,7 @@ function build(mode) {
 		// mode, a lighter grey in dark mode. In both: a key of one mode only is empty in the Auto palette in the
 		// other mode, and an empty variable switches off the fallback of the stylesheets.
 		...by(["nk-sidebar-tab-on: <<colour nk-bg>>"], ["nk-sidebar-tab-on: #474747"]),
-		`nk-inline-code-edge: ${SCALES.base[by("200", "800")]}`,
+		...by([`nk-inline-code-edge: ${SCALES.base[200]}`], ["nk-inline-code-edge: #FFFFFF29", `nk-inline-code-bg: ${CODE_WASH}`]),
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${by(SCALES.base[900], SCALES.base.white)}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
 		// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark

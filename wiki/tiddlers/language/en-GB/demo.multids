@@ -37,7 +37,7 @@ Notice: A notification, to check its colours and its position.
 OpenModal: Open a modal
 ModalTitle: A modal
 ModalText: A modal window, to check its frame, its shadow and its buttons.
-ButtonKinds: <$button class="nk-btn-primary">Confirm</$button> <$button class="nk-btn-quiet">Cancel</$button> <$button class="nk-btn-danger">Delete</$button> <$button class="nk-btn-neutral">Neutral</$button>
+ButtonKinds: <$button class="nk-btn-primary">Confirm</$button> <$button class="nk-btn-quiet">Cancel</$button> <$button class="nk-btn-danger">Delete</$button>
 Placeholder: Type some text
 Check: A checkbox
 Option1: A first choice

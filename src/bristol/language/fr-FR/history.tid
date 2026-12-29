@@ -18,3 +18,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Les fenêtres modales sont moins hautes à la souris : moins d’espace entre le titre, le message et les boutons. Rien ne change sur un écran tactile.
 * (2026-12-29) -- Formulaires : les champs où l’on écrit sont en creux, les boutons ressortent comme des touches et descendent quand on appuie. Les listes restent plates. Champs, listes et cases laissent voir le fond qui les porte, celui d’un callout par exemple. Dans Chrome, la liste ouverte prend l’apparence des menus. La partie du curseur déjà parcourue est teintée.
 * (2026-12-29) -- L’avertissement qui demande de recharger la page est moins large : une phrase sans icônes, deux boutons pour enregistrer et recharger, et la croix des autres alertes.
+* (2026-12-29) -- La classe `nk-btn-neutral` disparaît : un bouton sans classe a le même usage.

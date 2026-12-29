@@ -397,7 +397,7 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			// "a~b": 60% of a, 40% of b
 			const [own, other] = t.split("~").map((k) => resolve(pal, k));
 			const tv = other ? toHex(over({ ...parse(own), a: 0.6 }, parse(other))) : own === "currentColor" ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
-			// An optional key the palette does not have (nk-inline-code-bg of Bristol): nothing to check here
+			// An optional key the palette does not have (nk-inline-code-bg of Kern): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check
 			if (tv === "transparent" || (b.startsWith("nk-") && bv === "transparent")) continue;

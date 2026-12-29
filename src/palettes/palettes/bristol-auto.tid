@@ -412,3 +412,4 @@ nk-tag-light-grey: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bris
 nk-tag-l: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-l"/>
 nk-tag-c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-c"/>
 nk-tag-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-ink"/>
+nk-inline-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-inline-code-bg"/>

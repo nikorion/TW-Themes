@@ -115,7 +115,7 @@ Bristol is the plain theme, close to Vanilla, and the base on which Folio and Ke
 
 **Density.** No setting: the display follows the device. The other stylesheets describe the touch display, with targets of 44 × 44 px (WCAG 2.5.5). `styles/density.tid` completes it, then reduces margins, line heights and controls when no touch screen is present: 32px for most controls, never under the 24px of level AA (WCAG 2.5.8). The variable `--nk-target` holds the size of a target in each case; a new control needs both sizes.
 
-**Controls.** Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows take the colours of the callouts. A button can take one of 4 classes: `nk-btn-primary` (main action), `nk-btn-quiet` (cancel), `nk-btn-danger` (permanent deletion) and `nk-btn-neutral`.
+**Controls.** Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows take the colours of the callouts. A button can take one of 3 classes: `nk-btn-primary` (main action), `nk-btn-quiet` (cancel) and `nk-btn-danger` (permanent deletion).
 
 **Palette chooser.** It replaces the one of the core with cards showing each palette’s text, paper and accents, all on one page: by theme or plugin, then those of TiddlyWiki, and last those of TiddlyWiki without a light or dark twin. Light and dark palettes stand in 2 columns, twins on the same row.
 
