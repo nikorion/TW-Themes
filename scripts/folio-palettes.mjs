@@ -262,6 +262,12 @@ const TONED = {
 	// theme (request of the user, 2026-12-23)
 	"alert-bg": { dark: () => strong("red") },
 	"message-bg": { dark: () => even("blue") },
+	// Differences between two texts, dark mode (choice of the user, 2026-12-29, board
+	// C:\transit\TW-Themes\folio\differences-sombre, variant 2): the 900 of Flexoki hardly showed on the tiddler.
+	// A leaf green, like the callout "success", further from the red than the olive; the red of the alerts. As light
+	// as the signs of the line breaks (muted text) allow, at Lc 60: no margin left
+	"insert-bg": { dark: () => ["green", "#19360D"] },
+	"delete-bg": { dark: () => ["red", "#541A17"] },
 };
 const ROLES = [
 	// Backgrounds and borders (fixed)
