@@ -258,6 +258,7 @@ html:root body.tc-body input:is([type=checkbox], [type=radio]):not(:disabled) {
 	/* A slider: its rail sunk, a light tint of the main colour on the side of the values taken, its knob standing out */
 	html:root body.tc-body input[type=range]:not(:disabled) {
 		--nk-rail-fill: color-mix(in oklab, var(--tpc-primary) 45%, transparent);
+		--nk-knob-edge: var(--tpc-nk-knob-edge, var(--nk-button-border)); /* no label: its edge must be seen, even if that of the buttons is discreet */
 		-webkit-appearance: none;
 		appearance: none;
 		block-size: max(26px, var(--nk-target));
@@ -281,7 +282,7 @@ html:root body.tc-body input:is([type=checkbox], [type=radio]):not(:disabled) {
 		margin-block-start: -7px;
 		border-radius: 50%;
 		background: var(--nk-button-background);
-		box-shadow: inset 0 0 0 1px var(--nk-button-border), 0 2px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 2px 0 0 var(--nk-button-border), 0 3px 3px var(--nk-cast);
+		box-shadow: inset 0 0 0 1px var(--nk-knob-edge), 0 2px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 2px 0 0 var(--nk-knob-edge), 0 3px 3px var(--nk-cast);
 		/* Chrome has no part of its own for the values taken: a border image drawn before the knob, on its left alone */
 		border: 0 solid transparent;
 		border-image: linear-gradient(var(--nk-rail-fill), var(--nk-rail-fill)) 0 0 0 1 / 7px 0 5px 100vw / 0 0 0 100vw;
@@ -304,9 +305,9 @@ html:root body.tc-body input:is([type=checkbox], [type=radio]):not(:disabled) {
 		box-sizing: border-box;
 		inline-size: 18px;
 		block-size: 18px;
-		border: 1px solid var(--nk-button-border);
+		border: 1px solid var(--nk-knob-edge);
 		border-radius: 50%;
 		background: var(--nk-button-background);
-		box-shadow: 0 2px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 2px 0 0 var(--nk-button-border), 0 3px 3px var(--nk-cast);
+		box-shadow: 0 2px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 2px 0 0 var(--nk-knob-edge), 0 3px 3px var(--nk-cast);
 	}
 }

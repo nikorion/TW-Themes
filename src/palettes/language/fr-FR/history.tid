@@ -39,3 +39,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Folio et Kern : les boutons ordinaires ont une couleur pleine, vert d’eau soutenu dans Folio, bleu plus franc dans Kern. Palettes sombres : les champs et l’éditeur ont un fond entre celui de la page et celui du tiddler. Nouveaux tons pour le relief des formulaires dans les trois familles.
 * (2026-12-29) -- Folio : la barre des citations prend le magenta des titres. //Folio (Light)// : le code dans le texte est presque transparent, comme dans la palette sombre, et prend la teinte du callout qui le contient.
 * (2026-12-29) -- //Bristol (Dark)// : le code dans le texte n’a plus de fond noir, il prend la teinte du callout qui le contient, et sa couleur tire un peu plus vers le rouge.
+* (2026-12-29) -- //Folio (Dark)// : les boutons ordinaires n’ont plus de liseré clair, seulement leur fond vert d’eau et leur relief.

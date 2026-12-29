@@ -149,6 +149,7 @@ nk-button-danger-hover: <<colour nk-flexoki-red-750>>
 nk-button-danger-active: <<colour nk-flexoki-red-800>>
 nk-button-danger-tx: <<colour nk-flexoki-base-paper>>
 nk-button-danger-edge: <<colour nk-flexoki-red-700>>
+nk-button-edge: <<colour nk-flexoki-cyan-808>>
 nk-alert-line: <<colour nk-flexoki-red-600>>
 nk-message-line: <<colour nk-flexoki-blue-150>>
 nk-notification-line: <<colour nk-flexoki-blue-150>>
@@ -241,6 +242,7 @@ nk-holo-5: #DB7975
 nk-holo-6: #DF9E4A
 nk-holo-7: #A1BC53
 nk-holo-8: #5FCD81
+nk-knob-edge: <<colour nk-highlight-link>>
 nk-editor-bold: 700
 nk-editor-selection-tx: <<colour nk-flexoki-base-black>>
 nk-chrome-mid: #38485A
@@ -339,7 +341,7 @@ background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
 button-background: <<colour nk-button-bg>>
 button-foreground: <<colour nk-tx>>
-button-border: <<colour nk-highlight-link>>
+button-border: <<colour nk-button-edge>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-code-bg>>
 code-foreground: <<colour nk-tx>>

@@ -219,6 +219,7 @@ const TONED = {
 	"button-bg-hover": { light: () => ["cyan", "#7FCCBC"], dark: () => ["cyan", "#144640"] },
 	"button-bg-active": { light: () => ["cyan", "#77C5B5"], dark: () => ["cyan", "#113D38"] },
 	// The red between the 700 and the 800 of Flexoki, at 7:1 under the text in dark mode, where the 700 is at 6.4:1
+	"button-edge": { light: (hex) => ["cyan", hex("highlight-link")], dark: () => ["cyan", "#0D2F2C"] },
 	"button-danger": { dark: () => ["red", "#80241F"] },
 	"button-danger-hover": { light: () => ["red", "#80241F"] },
 	// Icons, dark mode: the tone of the muted text, Lc 60 at least (choice of the user, 2026-12-27, on a board; Lc 54 before)
@@ -415,6 +416,10 @@ const ROLES = [
 	["button-danger-active", "red", "800", "800"],
 	["button-danger-tx", "base", "paper", "100"],
 	["button-danger-edge", "red", "700", "200"],
+	// Edge of the plain buttons (TONED): the accent in light mode; in dark mode, the tone of the side of the button. A bright
+	// edge caught the eye more than the label, which tells the button by itself (choice of the user, 2026-12-29, on a
+	// board). The knob of the sliders, without a label, keeps the bright one: nk-knob-edge
+	["button-edge", "cyan", "600", "900"],
 ];
 
 // ---------- Keys read by the theme: KEYS, scripts/palette-keys.mjs ----------
@@ -607,6 +612,7 @@ function build(mode) {
 		...codeTones(mode, toHex(over({ ...parse(hex("tx")), a: 0.22 }, parse(hex("bg"))))),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
+		"nk-knob-edge: <<colour nk-highlight-link>>",
 		`nk-editor-bold: ${EDITOR_BOLD[mode]}`,
 		`nk-editor-selection-tx: <<colour nk-flexoki-${EDITOR_SELECTION_TX[mode]}>>`,
 		...effects.chrome,
@@ -617,7 +623,7 @@ function build(mode) {
 		// Colours of the tags (scripts/tag-colours.mjs)
 		...Object.entries(FOLIO_TAGS[mode]).map(([k, v]) => `${k}: ${v}`),
 		"",
-		...Object.entries(KEYS).map(([k, v]) => `${k}: ${value(v)}`),
+		...Object.entries({ ...KEYS, "button-border": "button-edge" }).map(([k, v]) => `${k}: ${value(v)}`),
 	].map(follow).join("\n");
 }
 

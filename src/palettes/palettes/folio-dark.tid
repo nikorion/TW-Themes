@@ -50,6 +50,7 @@ nk-flexoki-cyan-300: #5ABDAC
 nk-flexoki-cyan-792: #18514C
 nk-flexoki-cyan-829: #144640
 nk-flexoki-cyan-858: #113D38
+nk-flexoki-cyan-902: #0D2F2C
 nk-flexoki-cyan-934: #002626
 nk-flexoki-blue-112: #B2DAFF
 nk-flexoki-blue-139: #A1D2FF
@@ -146,6 +147,7 @@ nk-button-danger-hover: <<colour nk-flexoki-red-800>>
 nk-button-danger-active: <<colour nk-flexoki-red-800>>
 nk-button-danger-tx: <<colour nk-flexoki-base-100>>
 nk-button-danger-edge: <<colour nk-flexoki-red-200>>
+nk-button-edge: <<colour nk-flexoki-cyan-902>>
 nk-alert-line: <<colour nk-flexoki-red-400>>
 nk-message-line: <<colour nk-flexoki-blue-800>>
 nk-notification-line: <<colour nk-flexoki-blue-800>>
@@ -237,6 +239,7 @@ nk-holo-5: <<colour nk-flexoki-cyan-300>>
 nk-holo-6: <<colour nk-flexoki-blue-300>>
 nk-holo-7: <<colour nk-flexoki-purple-300>>
 nk-holo-8: <<colour nk-flexoki-magenta-300>>
+nk-knob-edge: <<colour nk-highlight-link>>
 nk-editor-bold: 500
 nk-editor-selection-tx: <<colour nk-flexoki-base-paper>>
 nk-chrome-mid: #A4B7CB
@@ -335,7 +338,7 @@ background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
 button-background: <<colour nk-button-bg>>
 button-foreground: <<colour nk-tx>>
-button-border: <<colour nk-highlight-link>>
+button-border: <<colour nk-button-edge>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-code-bg>>
 code-foreground: <<colour nk-tx>>
