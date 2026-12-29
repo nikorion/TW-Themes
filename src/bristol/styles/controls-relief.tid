@@ -43,15 +43,24 @@ html:root body.tc-body <<nk-typed>> {
 	box-shadow: var(--nk-well);
 	filter: none;
 }
-/* Text level with that of the sentence around (request of the user, 2026-12-29; lower, on the floor of the well, was tried
-   and dropped): a box centred on the line sets it a little more than 1px under */
-html:root body.tc-body :is(<<nk-typed>>, <<nk-list>>):not(textarea, .tc-titlebar) {
+/* Text on the line of the label or of the sentence around, whatever its font and the height of the field (choice of the user
+   on a board, 2026-12-29): set on the baseline, not on the middle of the line. The cells of a dynamic table keep the middle. */
+html:root body.tc-body :is(<<nk-typed>>, <<nk-list>>):not(textarea, .tc-titlebar, .nk-dyntable-container *) {
 	padding-block: 0 2px;
+	vertical-align: baseline;
 }
-/* The fields of the editor, in the code font, which stands higher in its line: 2px lower, their letters are as well centred
-   (measured, 2026-12-29). The same room at both ends as the other fields: the value of a field had 3px. */
+html:root body.tc-body :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-fields :is(.tc-edit-field-name, .tc-edit-field-value)) {
+	vertical-align: baseline;
+}
+/* The name of a tag shares its line with its arrow, set on the middle: the same for both, else they are 0.3px apart, a whole
+   pixel in Firefox */
+html:root body.tc-body .tc-edit-add-tag-ui > .tc-add-tag-name input.tc-popup-handle<<nk-typed>> {
+	vertical-align: middle;
+}
+/* The fields of the editor: the code font stands higher in its line, no correction. The same room at both ends as the other
+   fields: the value of a field had 3px. */
 html:root body.tc-body input.tc-edit-texteditor<<nk-typed>>:not(.tc-titlebar, .nk-dyntable-container *) {
-	padding-block: 2px 0;
+	padding-block: 0;
 	padding-inline: 12px;
 }
 @media not all and (any-pointer: coarse) {
