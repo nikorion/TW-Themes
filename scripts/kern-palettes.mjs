@@ -54,6 +54,9 @@ const SCALES = {
 //   and in the callouts (choice of the user, 2026-12-27, on boards; refused as dull: #B4D8FF, #BAD6F3, #C1D5EA);
 //   the muted text and the icons of the dark mode (#AABCC9), at Lc 60; the highlighter of the light mode (#FCE489);
 //   the selected text of the page (#E4F2FF and its dark twin); the links of the light mode (#00538C).
+//   the surfaces of the dark mode, each with a lightness of its own (choice of the user, 2026-12-29, on a board; page,
+//   code and fields were one colour before): code sunk under the tiddler (#111A25), fields and editor a little above it
+//   (#1B2634), the foot of a table above its head (#263345).
 // "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Bristol where the use is the
 // same; Kern has more of them, as its tones are finer.
 // nk-hl-*: the colours of the code, in the notes and in the editor: cold hues, one for each kind of token (choice of the
@@ -93,7 +96,7 @@ const ROLES = {
 	"nk-notification-bg": ["yellow-50", "yellow-900"],
 	"nk-notification-line": ["yellow-400", "yellow-600"],
 	"nk-bg-2": ["base-100", "base-950"],
-	"nk-pre-bg": ["base-50", "base-950"],
+	"nk-pre-bg": ["base-50", "#111A25"],
 	"nk-link": ["#00538C", "#9DDBFF"],
 	"nk-tx-strong": ["base-900", "base-100"],
 	"nk-sidebar-icon": ["base-600", "#AABCC9"],
@@ -109,7 +112,7 @@ const ROLES = {
 	"nk-surface": ["base-150", "base-950"],
 	"nk-tab-edge": ["base-300", "base-700"],
 	"nk-table-line": ["base-200", "base-800"],
-	"nk-table-foot": ["base-150", "base-850"],
+	"nk-table-foot": ["base-150", "#263345"],
 	"nk-table-head": ["base-100", "base-850"],
 	"nk-tag-bg": ["base-150", "base-800"],
 	"nk-tag-tx": ["base-850", "base-150"],
@@ -118,7 +121,7 @@ const ROLES = {
 	"nk-testcase-3": ["green-200", "green-700"],
 	"nk-tiddler-line": ["base-300", "base-800"],
 	"nk-icon": ["base-600", "#AABCC9"],
-	"nk-field-bg": ["base-50", "base-950"],
+	"nk-field-bg": ["base-50", "#1B2634"],
 	"nk-ui-field": "base-500",
 	"nk-field-row-2": ["base-100", "base-850"],
 	"nk-field-row": ["base-50", "base-900"],
@@ -149,7 +152,7 @@ const ROLES = {
 	// The code blocks of TW-Components (choice of the user, 2026-12-27, on a board, as all that follows): a deep
 	// heading, or in the hue chosen by the writer of a note, and the bar of the marked lines. Their ground is light in light
 	// mode since 2026-12-28 (request of the user; night blue in both modes before)
-	"nk-code-ground": ["base-50", "base-950"],
+	"nk-code-ground": ["base-50", "#111A25"],
 	"nk-code-head": ["base-700", "base-800"],
 	"nk-code-head-tx": "base-paper",
 	"nk-code-blue": ["blue-700", "blue-800"],

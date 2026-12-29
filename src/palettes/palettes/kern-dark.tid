@@ -17,8 +17,11 @@ nk-kern-base-600: #526674
 nk-kern-base-678: #444E5B
 nk-kern-base-700: #3A485B
 nk-kern-base-800: #2B394C
+nk-kern-base-821: #263345
 nk-kern-base-850: #202C3C
+nk-kern-base-874: #1B2634
 nk-kern-base-900: #16202D
+nk-kern-base-925: #111A25
 nk-kern-base-950: #0D141E
 nk-kern-base-black: #070B11
 nk-kern-red-150: #FFC2C6
@@ -102,7 +105,7 @@ nk-tx-muted: <<colour nk-kern-base-313>>
 nk-notification-bg: <<colour nk-kern-yellow-900>>
 nk-notification-line: <<colour nk-kern-yellow-600>>
 nk-bg-2: <<colour nk-kern-base-950>>
-nk-pre-bg: <<colour nk-kern-base-950>>
+nk-pre-bg: <<colour nk-kern-base-925>>
 nk-link: <<colour nk-kern-blue-157>>
 nk-tx-strong: <<colour nk-kern-base-100>>
 nk-sidebar-icon: <<colour nk-kern-base-313>>
@@ -118,7 +121,7 @@ nk-info-tx: <<colour nk-kern-blue-200>>
 nk-surface: <<colour nk-kern-base-950>>
 nk-tab-edge: <<colour nk-kern-base-700>>
 nk-table-line: <<colour nk-kern-base-800>>
-nk-table-foot: <<colour nk-kern-base-850>>
+nk-table-foot: <<colour nk-kern-base-821>>
 nk-table-head: <<colour nk-kern-base-850>>
 nk-tag-bg: <<colour nk-kern-base-800>>
 nk-tag-tx: <<colour nk-kern-base-150>>
@@ -127,7 +130,7 @@ nk-testcase-2: <<colour nk-kern-yellow-700>>
 nk-testcase-3: <<colour nk-kern-green-700>>
 nk-tiddler-line: <<colour nk-kern-base-800>>
 nk-icon: <<colour nk-kern-base-313>>
-nk-field-bg: <<colour nk-kern-base-950>>
+nk-field-bg: <<colour nk-kern-base-874>>
 nk-ui-field: <<colour nk-kern-base-500>>
 nk-field-row-2: <<colour nk-kern-base-850>>
 nk-field-row: <<colour nk-kern-base-900>>
@@ -154,7 +157,7 @@ nk-hl-variable: <<colour nk-kern-cyan-150>>
 nk-hl-invalid: <<colour nk-kern-red-150>>
 nk-hl-feature: <<colour nk-kern-magenta-150>>
 nk-editor-bold: 500
-nk-code-ground: <<colour nk-kern-base-950>>
+nk-code-ground: <<colour nk-kern-base-925>>
 nk-code-head: <<colour nk-kern-base-800>>
 nk-code-head-tx: <<colour nk-kern-base-paper>>
 nk-code-blue: <<colour nk-kern-blue-800>>
