@@ -20,15 +20,15 @@ html:root body.tc-body .tc-control-panel {
 html:root body.tc-body .tc-control-panel :is(h1, h2, h3) {
 	--nk-panel-link-weight: 400;
 }
-/* Links on a tinted ground (callouts, header cells, messages, notices): the tones the palette made for highlighted
+/* Links on a tinted ground (callouts, header cells, the table thead-strong, messages, notices): the tones the palette made for highlighted
    text, deeper in light mode so that they stay at 7:1 (choice of the user, 2026-12-25) */
-html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .thead-strong, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
 }
-html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:is(:link, :hover) {
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .thead-strong, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:is(:link, :hover) {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground)));
 }
-html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:visited {
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .thead-strong, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:visited {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
 }
 /* Callouts without the bright line at their start: the ground of the title, which also holds the icon when there is

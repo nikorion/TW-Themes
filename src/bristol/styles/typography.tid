@@ -268,23 +268,56 @@ html .tc-inline-style {
 	background: linear-gradient(var(--nk-mark-bg, var(--tpc-highlight-background)), var(--nk-mark-bg, var(--tpc-highlight-background))) 50% 0 / calc(100% - 2px) 100% no-repeat;
 }
 /* A tight frame, as tall as the letters (21px for lines of 26px), so that the frames of two lines never touch. Its four
-   lines are painted inside, with no border and no padding: the browsers leave both out of the selection, where they
-   stood like brackets around the code (refused by the user, 2026-12-29). A whole border is also 2px taller, and Firefox
+   lines are painted inside, with no border, and 3px of room at each end (request of the user, 2026-12-29). The browsers leave
+   borders and room out of the selection, where they stood like brackets around the code (refused by the user, the same
+   day): the room is coloured by the rules below. A whole border is also 2px taller, and Firefox
    draws an inner shadow wrong where a code is cut at the end of a line. It stays open there, so that its parts read as one code (choice of the user, 2026-12-23).
    line-height: at that of the text, a line with code came out 1px taller than the others in Chrome.
    Also the inline code of the editor in prose mode (its colour: styles/codemirror). */
 html :not(pre) > code,
 html .cm-editor.cm-tw-prose .cm-tw-inline-code {
 	--nk-inline-edge: color-mix(in srgb, var(--nk-inline-tone) 45%, transparent);
-	padding: 0;
+	--nk-inline-paint: var(--nk-inline-ground, color-mix(in srgb, var(--nk-inline-tone) 6%, transparent));
+	--nk-inline-top: 0px;
+	--nk-inline-bottom: 0px;
+	padding: var(--nk-inline-top) 3px var(--nk-inline-bottom);
 	border: 0;
 	border-radius: var(--nk-radius-s, 2px);
-	background: linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 0 / 100% 1px no-repeat,
-		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 100% / 100% 1px no-repeat,
-		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 0 / 1px 100% no-repeat,
-		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 100% 0 / 1px 100% no-repeat,
-		var(--nk-inline-ground, color-mix(in srgb, var(--nk-inline-tone) 6%, transparent));
+	background: linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / 4px 100% no-repeat,
+		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 4px 100% no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
 	line-height: 1;
+}
+/* The room at the ends of a selected code: TW-Components marks the ends that are in the selection (modules/selected-links.js),
+   and they take its colour. Chrome selects the whole height of the line, Firefox that of the letters: the strip is as tall
+   (half a pixel: the letters sit a little low in the line). */
+@property --nk-line {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, div, blockquote, figcaption, summary, h1, h2, h3, h4, h5, h6) {
+	--nk-line: 1lh;
+}
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
+	--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 0.56px);
+	--nk-inline-bottom: max(0px, (var(--nk-line) - 1.32em) / 2 - 0.44px);
+}
+html :not(pre) > code.nk-code-selected-start {
+	--nk-inline-start: var(--nk-sel-code);
+}
+html :not(pre) > code.nk-code-selected-end {
+	--nk-inline-end: var(--nk-sel-code);
+}
+@supports (-moz-appearance: none) {
+	html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
+		--nk-inline-top: 0px;
+		--nk-inline-bottom: 0px;
+	}
 }
 html :not(pre) > code {
 	color: color-mix(in srgb, var(--nk-inline-tone) var(--nk-inline-tint, 30%), currentColor);
@@ -337,6 +370,11 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, t
 /* After the icon of a link */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) a:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, :has(img, svg)) {
 	margin-inline-end: -1px;
+}
+/* Not at the end of a cell: the browsers take this margin off the width of the column, then break the line before the last
+   word, or before the icon of a link */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(td, th) :is(a.tc-tiddlylink, a.tc-tiddlylink-external, code, mark, .tc-inline-style, strong, em, u, s):last-child {
+	margin-inline-end: 0;
 }
 
 /* Images of the text: rounded corners and a light relief (request of the user, 2026-12-20) */

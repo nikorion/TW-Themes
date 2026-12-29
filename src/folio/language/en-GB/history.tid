@@ -64,3 +64,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Square corners, like cut paper, for the tiddlers, tables, callouts, code, pictures, menus and windows; buttons, fields and tabs barely rounded. The tables of settings have no shadow any more.
 * (2026-12-29) -- The row of a table is marked under the mouse, with nothing to add to the table.
 * (2026-12-29) -- A thinner line of paper between the cells of a table: 1px instead of 2.
+* (2026-12-29) -- A little room between inline code and the sides of its frame. With Components, the selection covers this room too.
+* (2026-12-29) -- With Components, the links of a `thead-strong` table keep their colour, except in its headings.
+* (2026-12-29) -- In a table, the icon of a link no longer goes to a line of its own when there is room.
