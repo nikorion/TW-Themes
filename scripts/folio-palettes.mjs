@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KIND_HUES, blackAndWhiteLines, codeTints, gouacheTints, kindIcons, selectionLines } from "./kinds.mjs";
+import { KIND_HUES, codeTints, gouacheTints, kindIcons, selectionLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -178,7 +178,7 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 // light as its text allows, light on the deeper headings of the dark mode. nk-code-line: the edge of a block with a grey
 // heading; in dark mode that heading is too close to the paper to draw an edge, so the base 800
 const codeTones = (mode) => [
-	...blackAndWhiteLines(mode, "#282726", FLEXOKI.base.paper),
+	...strongTableLines(mode, FLEXOKI.base, FLEXOKI.base[mode === "dark" ? "paper" : "black"]),
 	...selectionLines(mode, { deep: "#164F4A", paper: FLEXOKI.base.paper, pale: "#A2DECE", ink: FLEXOKI.base.black }),
 	// The main tab of the sidebar that is shown: the paper in light mode, brighter than the others; the theme mixes one in dark mode
 	...(mode === "dark" ? [] : ["nk-sidebar-tab-on: <<colour nk-bg>>"]),

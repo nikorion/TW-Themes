@@ -23,7 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { CODE_HUES, KIND_HUES, blackAndWhiteLines, kindIcons, selectionLines } from "./kinds.mjs";
+import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -258,7 +258,7 @@ function build(mode) {
 		...by(["nk-sidebar-tab-on: <<colour nk-bg>>"], ["nk-sidebar-tab-on: #474747"]),
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${by(SCALES.base[900], SCALES.base.white)}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
-		...blackAndWhiteLines(mode, "#262626", "#FFFFFF"),
+		...strongTableLines(mode, SCALES.base, by(SCALES.base.black, SCALES.base.white)),
 		...selectionLines(mode, { deep: "#0E4E94", paper: "#FFFFFF", pale: "#B9CFFF", ink: "#0F0F0F" }),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
 		`nk-code-mark-ink: ${by("25%", "10%")}`, `nk-code-mark-tone: ${by("#000000", "#FFFFFF")}`,

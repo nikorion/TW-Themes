@@ -297,24 +297,14 @@ nk-tint-gloss-85: rgba(255, 255, 255, 0.0153)
 nk-tint-glare: rgba(255, 255, 255, 0.012)
 nk-tint-glare-55: rgba(255, 255, 255, 0.0066)
 nk-tint-glare-85: rgba(255, 255, 255, 0.0102)
-nk-thead-dark: #2B2B2B
-nk-thead-dark-row: #000000
-nk-thead-dark-foot: #141414
-nk-thead-dark-tx: #FCFCFF
-nk-thead-light: #F8F8FB
-nk-thead-light-row: #DDDFE4
-nk-thead-light-foot: #EAEBEF
-nk-thead-light-tx: #000000
-nk-selection-on-light: #00538C
-nk-selection-on-light-tx: #FCFCFF
-nk-selection-on-light-code: #04416D
-nk-selection-on-dark: #9DDBFF
-nk-selection-on-dark-tx: #0D141E
-nk-selection-on-dark-code: #B8E4FF
+nk-thead-strong: #3E4D5F
+nk-thead-strong-row: #2A384A
+nk-thead-strong-foot: #334154
+nk-thead-strong-tx: #FAFCFE
 nk-selection-tone: 68%
-nk-selection-bg: <<colour nk-selection-on-dark>>
-nk-selection-tx: <<colour nk-selection-on-dark-tx>>
-nk-selection-code: <<colour nk-selection-on-dark-code>>
+nk-selection-bg: #9DDBFF
+nk-selection-tx: #0D141E
+nk-selection-code: #B8E4FF
 nk-info-line: #82C2F7
 nk-success-line: #79CFAB
 nk-warning-line: #D1B96D

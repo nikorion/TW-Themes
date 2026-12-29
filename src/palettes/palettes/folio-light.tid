@@ -201,24 +201,14 @@ nk-tip-icon: #773713
 nk-question-icon: #3F2C64
 nk-example-icon: #723B56
 nk-note-icon: #494845
-nk-thead-dark: #161515
-nk-thead-dark-row: #282726
-nk-thead-dark-foot: #3B3A38
-nk-thead-dark-tx: #FFFCF0
-nk-thead-light: #E7E7E7
-nk-thead-light-row: #FFFFFF
-nk-thead-light-foot: #F4F4F4
-nk-thead-light-tx: #282726
-nk-selection-on-light: #164F4A
-nk-selection-on-light-tx: #FFFCF0
-nk-selection-on-light-code: #143D39
-nk-selection-on-dark: #A2DECE
-nk-selection-on-dark-tx: #100F0F
-nk-selection-on-dark-code: #BCE6D8
+nk-thead-strong: #CECDC3
+nk-thead-strong-row: #E2E0D5
+nk-thead-strong-foot: #D8D6CC
+nk-thead-strong-tx: #100F0F
 nk-selection-tone: 92%
-nk-selection-bg: <<colour nk-selection-on-light>>
-nk-selection-tx: <<colour nk-selection-on-light-tx>>
-nk-selection-code: <<colour nk-selection-on-light-code>>
+nk-selection-bg: #164F4A
+nk-selection-tx: #FFFCF0
+nk-selection-code: #143D39
 nk-sidebar-tab-on: <<colour nk-bg>>
 nk-code-head: #555451
 nk-code-head-tx: #FFFCF0

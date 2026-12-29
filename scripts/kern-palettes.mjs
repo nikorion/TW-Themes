@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KERN_COLOURS, KERN_GREY, blackAndWhiteLines, kernLines, kindIcons, kindTints, selectionLines } from "./kinds.mjs";
+import { KERN_COLOURS, KERN_GREY, kernLines, kindIcons, kindTints, selectionLines, strongTableLines } from "./kinds.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
 
@@ -460,7 +460,7 @@ function build(mode) {
 		// The glazed paper on the callouts (styles/gloss): under the text, and a fainter sheen over the titles and icons
 		...Object.entries({ "tint-gloss": mode === "dark" ? 0.018 : 0.4, "tint-glare": mode === "dark" ? 0.012 : 0.07 }).flatMap(([k, a]) =>
 			[["", 1], ["-55", 0.55], ["-85", 0.85]].map(([s, part]) => `nk-${k}${s}: rgba(255, 255, 255, ${+(a * part).toFixed(4)})`)),
-		...blackAndWhiteLines(mode, "#202C3C", "#FCFCFF"),
+		...strongTableLines(mode, SCALES.base, SCALES.base[mode === "dark" ? "paper" : "black"]),
 		...selectionLines(mode, { deep: "#00538C", paper: "#FCFCFF", pale: "#9DDBFF", ink: "#0D141E" }),
 		...lines, ...tints, ...kindIcons(mode, tints, (kind) => lines.find((l) => l.startsWith(`nk-${kind}-line:`)).split(": ")[1])];
 

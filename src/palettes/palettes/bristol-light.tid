@@ -212,24 +212,14 @@ nk-code-purple: #E7DCFF
 nk-code-purple-bar: #8D6CC2
 nk-code-magenta: #FDD6EB
 nk-code-magenta-bar: #BB5894
-nk-thead-dark: #151515
-nk-thead-dark-row: #262626
-nk-thead-dark-foot: #3A3A3A
-nk-thead-dark-tx: #FFFFFF
-nk-thead-light: #E7E7E7
-nk-thead-light-row: #FFFFFF
-nk-thead-light-foot: #F4F4F4
-nk-thead-light-tx: #262626
-nk-selection-on-light: #0E4E94
-nk-selection-on-light-tx: #FFFFFF
-nk-selection-on-light-code: #0E3C6F
-nk-selection-on-dark: #B9CFFF
-nk-selection-on-dark-tx: #0F0F0F
-nk-selection-on-dark-code: #CDDCFF
+nk-thead-strong: #CCCCCC
+nk-thead-strong-row: #DFDFDF
+nk-thead-strong-foot: #D6D6D6
+nk-thead-strong-tx: #0F0F0F
 nk-selection-tone: 92%
-nk-selection-bg: <<colour nk-selection-on-light>>
-nk-selection-tx: <<colour nk-selection-on-light-tx>>
-nk-selection-code: <<colour nk-selection-on-light-code>>
+nk-selection-bg: #0E4E94
+nk-selection-tx: #FFFFFF
+nk-selection-code: #0E3C6F
 nk-code-edge: 100%
 nk-code-line: #DDDDDD
 nk-code-mark-ink: 25%

@@ -109,38 +109,37 @@ export function codeTints(mode, flexoki, title) {
 }
 // Text selected with the mouse, inverted (choice of the user, 2026-12-29, on a board; pale grounds under the colours of
 // the text before, lost on the callouts): on a light ground, a deep colour of the family under light text, on a dark
-// ground, a light one under dark text. Both in every palette: a black table in light mode takes the second one.
+// ground, a light one under dark text.
 // Inline code, a step further from the text (-code). In a callout: its own colour (styles/typography of Bristol).
 export function selectionLines(mode, { deep, paper, pale, ink }) {
 	const step = (colour, pole) => toHex(over({ ...parse(colour), a: 0.72 }, parse(pole)));
-	const own = mode === "dark" ? "on-dark" : "on-light";
+	const [ground, text, pole] = mode === "dark" ? [pale, ink, paper] : [deep, paper, ink];
 	return [
-		`nk-selection-on-light: ${deep}`, `nk-selection-on-light-tx: ${paper}`, `nk-selection-on-light-code: ${step(deep, ink)}`,
-		`nk-selection-on-dark: ${pale}`, `nk-selection-on-dark-tx: ${ink}`, `nk-selection-on-dark-code: ${step(pale, paper)}`,
 		// Share of the colour of a callout in its selection, the rest from the text: as much as Lc 75 allows
 		`nk-selection-tone: ${mode === "dark" ? 68 : 92}%`,
-		`nk-selection-bg: <<colour nk-selection-${own}>>`, `nk-selection-tx: <<colour nk-selection-${own}-tx>>`, `nk-selection-code: <<colour nk-selection-${own}-code>>`,
+		`nk-selection-bg: ${ground}`, `nk-selection-tx: ${text}`, `nk-selection-code: ${step(ground, pole)}`,
 	];
 }
 
-// Black table and white table, thead-dark and thead-light, whole and in both modes (choice of the user, 2026-12-29, on a
-// board; only their header before): header, rows (-row), total (-foot), text (-tx), from the ink and the paper of the
-// family. The header stands out most, then the total. White softened in dark mode, not to dazzle. [light mode, dark mode]
-export function blackAndWhite(ink, paper) {
-	const mix = (a, share, b) => toHex(over({ ...parse(a), a: share / 100 }, parse(b)));
-	return {
-		"nk-thead-dark": [mix("#000000", 45, ink), mix("#FFFFFF", 17, "#000000")],
-		"nk-thead-dark-row": [ink, "#000000"],
-		"nk-thead-dark-foot": [mix(paper, 9, ink), mix("#FFFFFF", 8, "#000000")],
-		"nk-thead-dark-tx": paper,
-		"nk-thead-light": [mix(ink, 11, "#FFFFFF"), mix(ink, 2, paper)],
-		"nk-thead-light-row": ["#FFFFFF", mix(ink, 14, paper)],
-		"nk-thead-light-foot": [mix(ink, 5, "#FFFFFF"), mix(ink, 8, paper)],
-		"nk-thead-light-tx": [ink, "#000000"],
-	};
+// thead-strong: the ordinary table, with no tint, but stronger, in the greys of the palette: darker in light mode, lighter in
+// dark mode (choice of the user, 2026-12-29; it replaces thead-dark and thead-light, one of which always faded).
+// OKLCH lightness of the header, the rows (-row) and the total (-foot); the ordinary table is at about 0.90, 0.975 and 0.945
+// in light mode, 0.32, 0.25 and 0.28 in dark mode. The header stands out most, then the total, as there.
+const TABLE_GREYS = { light: [0.845, 0.905, 0.875], dark: [0.415, 0.335, 0.37] };
+// A grey of the scale at this lightness, between its two nearest steps
+function greyAt(greys, L) {
+	const steps = Object.values(greys).map((colour) => [toOklch(colour)[0], colour]).sort((a, b) => a[0] - b[0]);
+	const above = steps.findIndex(([l]) => l >= L);
+	if (above < 0) return steps.at(-1)[1];
+	if (above === 0) return steps[0][1];
+	const [[l0, c0], [l1, c1]] = [steps[above - 1], steps[above]];
+	return toHex(over({ ...parse(c1), a: (L - l0) / (l1 - l0) }, parse(c0)));
 }
-export const blackAndWhiteLines = (mode, ink, paper) => Object.entries(blackAndWhite(ink, paper))
-	.map(([k, v]) => `${k}: ${Array.isArray(v) ? v[mode === "dark" ? 1 : 0] : v}`);
+// greys: the scale of the family; ink: the text, its darkest or lightest one, for the ordinary text is short of Lc 75
+export const strongTableLines = (mode, greys, ink) => [
+	...["", "-row", "-foot"].map((part, i) => `nk-thead-strong${part}: ${greyAt(greys, TABLE_GREYS[mode][i])}`),
+	`nk-thead-strong-tx: ${ink}`,
+];
 
 export const CODE_HUES = ["blue", "cyan", "green", "yellow", "red", "orange", "purple", "magenta"];
 

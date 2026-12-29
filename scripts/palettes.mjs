@@ -328,11 +328,11 @@ const pairs = [
 	["primary", "tiddler-editor-background", 3, 0],
 	["primary", "background", 3, 0],
 	["primary", "page-background", 3, 0],
-	// Text selected with the mouse, on a light and on a dark ground, inline code included
+	// Text selected with the mouse, inline code included
 	["selection-foreground", "selection-background", 7, 75],
-	...["on-light", "on-dark"].flatMap((k) => ["", "-code"].map((part) => [`nk-selection-${k}-tx`, `nk-selection-${k}${part}`, 7, 75])),
-	// Black table and white table of TW-Components
-	...["dark", "light"].flatMap((k) => ["", "-row", "-foot"].map((part) => [`nk-thead-${k}-tx`, `nk-thead-${k}${part}`, 7, 75])),
+	["nk-selection-tx", "nk-selection-code", 7, 75],
+	// Stronger table of TW-Components
+	...["", "-row", "-foot"].map((part) => ["nk-thead-strong-tx", `nk-thead-strong${part}`, 7, 75]),
 	// What is typed in the search of the sidebar
 	["nk-search-tx", "nk-search-bg", 7, 75],
 	// The colours of the code, on the ground of the editor

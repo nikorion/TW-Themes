@@ -247,10 +247,6 @@ html :is(th, thead td, tfoot td, mark, .tc-inline-style, .cm-tw-highlight) {
 	--nk-inline-ground: color-mix(in srgb, var(--tpc-tiddler-background) 30%, transparent);
 	--nk-inline-tint: 0%;
 }
-/* A black or a white table (thead-dark, thead-light) has nothing of the paper: a veil of its own text */
-html table:is(.thead-dark, .thead-light) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
-	--nk-inline-ground: color-mix(in srgb, var(--nk-table-ink) 8%, transparent);
-}
 html :is(mark, .tc-inline-style, .cm-tw-highlight) {
 	--nk-inline-tone: color-mix(in srgb, var(--tpc-highlight-background) 35%, var(--tpc-highlight-foreground));
 }
@@ -302,8 +298,7 @@ html .cm-editor.cm-tw-prose .cm-tw-heading .cm-tw-inline-code {
 }
 
 /* Text selected with the mouse, inverted: light text on a deep colour in light mode, the reverse in dark mode (choice of
-   the user, 2026-12-29, on a board). In a callout, the colour of the callout; on a black or a white table, what stands
-   out there. No frame around the code: the grounds alone set things apart, that of the code a step further from the text.
+   the user, 2026-12-29, on a board). In a callout, the colour of the callout. No frame around the code: the grounds alone set things apart, that of the code a step further from the text.
    The colours are set on the containers: ::selection reads them on the element whose text is selected. */
 html {
 	--nk-sel: var(--tpc-selection-background);
@@ -314,16 +309,6 @@ html .nk-callout {
 	--nk-sel: color-mix(in srgb, var(--nk-components-icon, var(--nk-components-line)) var(--tpc-nk-selection-tone, 68%), var(--tpc-foreground));
 	--nk-sel-tx: var(--tpc-nk-selection-tx, var(--tpc-tiddler-background));
 	--nk-sel-code: color-mix(in srgb, var(--nk-sel) 72%, var(--tpc-foreground));
-}
-html table.thead-dark {
-	--nk-sel: var(--tpc-nk-selection-on-dark, #d0d0d0);
-	--nk-sel-tx: var(--tpc-nk-selection-on-dark-tx, #151515);
-	--nk-sel-code: var(--tpc-nk-selection-on-dark-code, #e4e4e4);
-}
-html table.thead-light {
-	--nk-sel: var(--tpc-nk-selection-on-light, #3a3a3a);
-	--nk-sel-tx: var(--tpc-nk-selection-on-light-tx, #fff);
-	--nk-sel-code: var(--tpc-nk-selection-on-light-code, #262626);
 }
 html ::selection {
 	background-color: var(--nk-sel);

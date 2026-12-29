@@ -168,12 +168,8 @@ https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/to
 |!thead-magenta |
 |table-tight |
 
-|thead-dark|k
-|!thead-dark |
-|[[Demo]] |
-
-|thead-light|k
-|!thead-light |
+|thead-strong|k
+|!thead-strong |
 |[[Demo]] |
 
 </div>

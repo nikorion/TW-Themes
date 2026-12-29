@@ -101,7 +101,7 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) a.nk-link-selected:is(.t
 /* On highlighted text (2026-12-22) a link takes the colours the palette made for that background
    (nk-highlight-link, -link-ext, -link-visited) or, without them, the colour of the highlighted text,
    the only one sure to be read there; its icon and its weight still tell it apart. A ground that asks for the colour
-   of the text sets --nk-thead-link: a callout (styles/typography), thead-dark and thead-light (TW-Components). */
+   of the text sets --nk-thead-link: a callout (styles/typography), thead-strong (TW-Components). */
 /* In the headings of a table, the colour of the text too: their ground is deep enough to bring a link under 7:1 and
    Lc 75 (2026-12-29) */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead td) {

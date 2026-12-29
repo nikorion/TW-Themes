@@ -42,5 +42,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- //Folio (Dark)//: the buttons have no bright edge any more, only their ground and their relief.
 * (2026-12-29) -- Bristol: code within the text has the colour of the text instead of the raspberry of Vanilla.
 * (2026-12-29) -- Tables: the headings stand out more than the total, deeper in light palettes, lighter in dark ones. It was the other way round.
-* (2026-12-29) -- Colours for a whole black table and a whole white one (`thead-dark` and `thead-light` of Components), in light and dark palettes.
+* (2026-12-29) -- Greys for a table with no tint but stronger than the others (`thead-strong` of Components): deeper in light palettes, lighter in dark ones.
 * (2026-12-29) -- Selected text: a deep colour under light text, or a light one under dark text in dark palettes. The pale grounds used before were lost on the callouts.

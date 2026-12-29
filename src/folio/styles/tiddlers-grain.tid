@@ -56,7 +56,7 @@ html .nk-code {
 	background-image: var(--nk-surface-grain, none);
 }
 html .nk-callout-head,
-.tc-tiddler-frame table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) :is(thead td, th) {
+.tc-tiddler-frame table[class*="thead-"]:not(.thead-secondary, .thead-strong) :is(thead td, th) {
 	background-image: var(--nk-surface-grain, none), var(--nk-gouache, none);
 }
 /* On the tags too, the gouache of a light paper in both modes, for their tones are light in both (choice of the
