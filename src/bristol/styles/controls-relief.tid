@@ -43,11 +43,10 @@ html:root body.tc-body <<nk-typed>> {
 	box-shadow: var(--nk-well);
 	filter: none;
 }
-/* On the floor of the well, the text lies 1px lower than that of the lists and of the sentence around, which are at the level
-   of the note (request of the user, 2026-12-29) */
-html:root body.tc-body <<nk-typed>>:not(textarea, .tc-titlebar) {
-	--nk-sink: 1px;
-	padding-block: calc(2 * var(--nk-sink)) 0;
+/* Text level with that of the sentence around (request of the user, 2026-12-29; lower, on the floor of the well, was tried
+   and dropped): a box centred on the line sets it a little more than 1px under */
+html:root body.tc-body :is(<<nk-typed>>, <<nk-list>>):not(textarea, .tc-titlebar) {
+	padding-block: 0 2px;
 }
 html:root body.tc-body <<nk-typed>>:focus-visible {
 	box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border), var(--nk-well);
@@ -127,7 +126,6 @@ html:root body.tc-body <<nk-list>> {
 		min-height: 32px;
 		margin: 4px 4px 4px 0;
 		margin-inline: 0 4px;
-		padding-block: 1px 0;
 		padding-inline-start: 10px;
 		border: 1px solid var(--tpc-tiddler-editor-border);
 		border-radius: var(--nk-radius-button);
