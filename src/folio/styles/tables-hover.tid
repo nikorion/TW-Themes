@@ -1,0 +1,20 @@
+created: 20261229230000000
+creator: nikorion
+modified: 20261229230000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/folio/styles/tables-hover
+type: text/css
+
+/* The row under the mouse is marked in the tables that have the look of the theme (request of the user, 2026-12-29), as
+   table-hover of TW-Components does, but under the grain of the paper instead of in its place. Not in those that ask for
+   another look by a class: they have table-hover. The tint is that of the text, so it follows any palette, and it is laid
+   over the ground of the row, whatever its hue. With a mouse only: on a touch screen, the last row touched
+   would stay marked. 7%, not the 10% of table-hover: the most that keeps the text at Lc 85 in both modes (the links at
+   Lc 68 in light mode). The classes table-hover* still win. */
+@media (hover: hover) {
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], [class*="table-striped"], .table-bordered, .table-lines, .table-borderless, .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > tbody > tr:hover > td {
+		--nk-row-tint: color-mix(in srgb, var(--nk-table-ink, var(--tpc-foreground)) 7%, transparent);
+		background-image: var(--nk-surface-grain, none), linear-gradient(var(--nk-row-tint), var(--nk-row-tint));
+	}
+}

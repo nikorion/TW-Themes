@@ -62,3 +62,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Le code en ligne d’un titre est un peu plus petit que le titre : ses cadres ne se touchent plus d’une ligne à l’autre.
 * (2026-12-29) -- Le texte sélectionné est inversé : clair sur une couleur profonde, ou foncé sur une couleur claire en mode sombre. Il ressort ainsi partout. Dans un callout, il prend la couleur du callout. Le code en ligne y garde une teinte à lui, sans son cadre. Avec Components, l’icône d’un lien est aussi prise dans la sélection.
 * (2026-12-29) -- Angles droits, comme du papier coupé, pour les tiddlers, les tableaux, les callouts, le code, les images, les menus et les fenêtres ; boutons, champs et onglets à peine arrondis. Les tableaux de réglages n’ont plus d’ombre.
+* (2026-12-29) -- La ligne d’un tableau est marquée au passage de la souris, sans rien ajouter au tableau.
+* (2026-12-29) -- Un filet de papier plus fin sépare les cases d’un tableau : 1 px au lieu de 2.

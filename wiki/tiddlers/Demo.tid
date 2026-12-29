@@ -35,6 +35,7 @@ Two parts, never mixed: first what TiddlyWiki and the themes provide, then what 
 shown once; its headings are the samples of h1, h2 and h3. The words are in language/<lang>/demo.multids: the second
 part takes up those of the first wherever it can. The frame of the code blocks comes from TW-Components, so the
 first part only has a block without a language.
+The tables have the look of the theme: only the tints of their headings are shown (thead-*), not the grids (table-*).
 -->
 <<dev-lingo "Demo/Intro" mode="block">>
 
@@ -136,41 +137,50 @@ https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/to
 
 <div class="side-by-side">
 
-|thead-red table-bordered|k
-|!thead-red |
-|table-bordered |
+|thead-red|k
+|!thead-red |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
-|thead-orange table-lines|k
-|!thead-orange |
-|table-lines |
+|thead-orange|k
+|!thead-orange |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
-|thead-yellow table-borderless|k
-|!thead-yellow |
-|table-borderless |
+|thead-yellow|k
+|!thead-yellow |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
-|thead-green table-ground table-lines|k
-|!thead-green |
-|table-ground |
+|thead-green|k
+|!thead-green |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
-|thead-cyan table-hover|k
-|!thead-cyan |
-|table-hover |
+|thead-cyan|k
+|!thead-cyan |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
-|thead-blue table-striped-row|k
-|!thead-blue |
-|table-striped-row |
+|thead-blue|k
+|!thead-blue |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
-|thead-purple table-rounded-3|k
-|!thead-purple |
-|table-rounded-3 |
+|thead-purple|k
+|!thead-purple |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
-|thead-magenta table-tight|k
-|!thead-magenta |
-|table-tight |
+|thead-magenta|k
+|!thead-magenta |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
 |thead-strong|k
-|!thead-strong |
+|!thead-strong |h
 |[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
 </div>
 
@@ -180,7 +190,7 @@ Emma,1815,**,-
 Ulysses,1922,*,x
 @@
 
-<<table class:"table-hover" header:"no" sortType:"alphanumeric number" format:"text text rate checkbox">>
+<<table header:"no" sortType:"alphanumeric number" format:"text text rate checkbox">>
 
 ```sh Linux title="install.sh" {1}
 sudo apt install nodejs
