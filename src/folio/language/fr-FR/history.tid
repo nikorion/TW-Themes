@@ -52,3 +52,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-28) -- Menus : le trait entre deux groupes d’éléments, dans le menu d’un tag par exemple, est fin et proche d’eux, à la place du trait épais du navigateur.
 * (2026-12-28) -- Avec le plugin Editor, les titres en mode prose ont la taille qu’ils ont dans la note, à la souris aussi.
 * (2026-12-29) -- La page ne se décale plus de la largeur de son ascenseur à l’ouverture et à la fermeture d’une fenêtre modale.
+* (2026-12-29) -- Les fenêtres modales sont moins hautes à la souris : moins d’espace entre le titre, le message et les boutons. Rien ne change sur un écran tactile.

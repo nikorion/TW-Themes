@@ -1,6 +1,6 @@
 created: 20261222180000000
 creator: nikorion
-modified: 20261224210000000
+modified: 20261229120000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/bristol/styles/density
@@ -299,6 +299,19 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	}
 	html:root body.tc-body .tc-sidebar-search .tc-block-dropdown.tc-search-drop-down {
 		inline-size: 100%;
+	}
+}
+/* Modal windows: less room between the title, the message and the buttons (request of the user, 2026-12-29;
+   variant "Serré" of a board). On a touch screen, the room set in styles/notices. */
+@media not all and (any-pointer: coarse) {
+	html:root body.tc-body .tc-modal-header {
+		padding-top: 10px;
+	}
+	html:root body.tc-body .tc-modal-body {
+		padding-block: 2px;
+	}
+	html:root body.tc-body .tc-modal-footer {
+		padding: 4px 15px 12px;
 	}
 }
 /* Room around the tiddlers, where the sidebar stands beside them (breakpoint of Vanilla); on a narrow

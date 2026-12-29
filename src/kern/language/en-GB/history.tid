@@ -49,3 +49,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-28) -- Menus: the line between two groups of items, in the menu of a tag for instance, is thin and close to them, instead of the thick line of the browser or, inside a note, of the goat.
 * (2026-12-28) -- With the Editor plugin, the headings in prose mode have the size they have in the note, with a mouse too, and those of the third level the bold font of the text.
 * (2026-12-29) -- The page no longer moves by the width of its scrollbar when a modal window opens or closes.
+* (2026-12-29) -- Modal windows are less tall with a mouse: less room between the title, the message and the buttons. Nothing changes on a touch screen.
