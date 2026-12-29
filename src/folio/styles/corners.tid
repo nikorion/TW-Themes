@@ -1,0 +1,55 @@
+created: 20261229120000000
+creator: nikorion
+modified: 20261229120000000
+modifier: nikorion
+list-after:
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/folio/styles/corners
+type: text/vnd.tiddlywiki
+
+\rules only html
+
+/* Square corners, as cut paper, for everything that frames a content: tiddlers, panels, menus, notices, modals,
+   code, tables, pictures and the components of TW-Components (request of the user, 2026-12-29; barely
+   rounded before). Buttons, fields and tabs keep 2px, hardly visible, which tells what is clicked from what is read
+   (choice of the user, same day, on a board; refused: 7px as before, and square). The scale is that of the common
+   base (styles/controls). */
+html:root {
+	--nk-radius-s: 0px;
+	--nk-radius-l: 0px;
+	--nk-radius-xl: 0px;
+	--nk-radius-tiddler: 0px;
+	--nk-radius-m: 2px;
+	--nk-radius-button: 2px;
+	--nk-radius-tab: 2px;
+}
+/* The text of a tiddler being written is a field too, in CodeMirror and in the editor of TiddlyWiki, which copies
+   this textarea into its frame (request of the user, 2026-12-29) */
+html:root body.tc-body :is(.cm-editor, .tc-tiddler-frame textarea.tc-edit-texteditor) {
+	border-radius: var(--nk-radius-button);
+}
+/* The colour in its field: 2px less the gap */
+html:root body.tc-body input[type=color]::-webkit-color-swatch {
+	border-radius: 0;
+}
+html:root body.tc-body input[type=color]::-moz-color-swatch {
+	border-radius: 0;
+}
+/* m also rounds a few parts that are not controls */
+html:root body.tc-body :is(.tc-tiddler-body table, .tc-tiddler-preview-preview table, .nk-palette-card) {
+	--nk-radius-m: 0px;
+}
+html:root body.tc-body .nk-callout {
+	--nk-callout-radius: 0px;
+}
+html:root body.tc-body :is(.nk-card, .nk-badge, kbd, .tc-plugin-info-stability) {
+	border-radius: 0;
+}
+/* No relief under the tables of settings either, the last tables to have one (request of the user, 2026-12-29) */
+html:root body.tc-body .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), .tc-control-panel table) {
+	box-shadow: none;
+}
+/* The arrow beside a button of the editor toolbar: 8px in Vanilla, seen when hovered */
+html:root body.tc-body .tc-editor-toolbar button.tc-text-editor-toolbar-item-adjunct {
+	border-radius: var(--nk-radius-m);
+}

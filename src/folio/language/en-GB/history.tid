@@ -61,3 +61,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Highlighted text in a callout takes the tone of its title, so it can be told from the ground of every callout. Links in the headings of a table, and in this highlighted text, have the colour of the text; their icon still tells them apart.
 * (2026-12-29) -- Inline code in a heading is a little smaller than the heading: its frames no longer touch from one line to the next.
 * (2026-12-29) -- Selected text is inverted: light on a deep colour, or dark on a light one in dark mode, so it stands out everywhere. In a callout, it takes the colour of the callout. Inline code keeps a tone of its own there, without its frame. With Components, the icon of a link is in the selection too.
+* (2026-12-29) -- Square corners, like cut paper, for the tiddlers, tables, callouts, code, pictures, menus and windows; buttons, fields and tabs barely rounded. The tables of settings have no shadow any more.

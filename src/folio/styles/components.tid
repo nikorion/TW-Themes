@@ -10,18 +10,7 @@ type: text/vnd.tiddlywiki
 \rules only html
 
 /* What is laid in the text, the look of Folio (not in the common base of the themes; requests of the user,
-   2026-12-24): sheets with nearly square corners, as cut paper, for the tables and the components of
-   TW-Components. */
-html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) table {
-	--nk-radius-l: 2px;
-	--nk-radius-m: 2px;
-}
-/* but the tables of settings, which are part of the interface: the corners of the cards of the palettes and of the
-   boxes of the plugins beside them (request of the user, 2026-12-27) */
-html:root body.tc-body .tc-tiddler-frame[data-tiddler-title^="$:/"] table:is(:has(input, select, textarea), .tc-control-panel table):not(.tc-plugin-info-dropdown *) {
-	--nk-radius-l: 6px;
-	--nk-radius-m: 4px;
-}
+   2026-12-24). Their square corners: styles/corners. */
 /* The links of the control panel are those of the text, icon and weight (request of the user, 2026-12-27): see
    styles/links of the common base. Its headings have the weight of the headings. */
 html:root body.tc-body .tc-control-panel {
@@ -30,9 +19,6 @@ html:root body.tc-body .tc-control-panel {
 }
 html:root body.tc-body .tc-control-panel :is(h1, h2, h3) {
 	--nk-panel-link-weight: 400;
-}
-html:root body.tc-body :is(.nk-callout, .nk-card, .nk-badge, .nk-code) {
-	border-radius: 2px;
 }
 /* Links on a tinted ground (callouts, header cells, messages, notices): the tones the palette made for highlighted
    text, deeper in light mode so that they stay at 7:1 (choice of the user, 2026-12-25) */
@@ -45,16 +31,10 @@ html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-n
 html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:visited {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
 }
-html:root body.tc-body .nk-callout-head {
-	border-start-end-radius: 2px;
-}
 /* Callouts without the bright line at their start: the ground of the title, which also holds the icon when there is
    no title, tells the kind (the same tone in both cases, request of the user, 2026-12-27) */
 html:root body.tc-body .nk-callout {
-	border-inline-start: 0;
-}
-html:root body.tc-body .nk-callout-untitled > .nk-callout-head {
-	border-radius: 2px 0 0 2px;
+	--nk-callout-line: 0px;
 }
 /* Bullets in the magenta of the titles and of the bar of the quotes, softer at each level (choice of the user,
    2026-12-29, on a board; refused: cyan, that of the links, and a hue for each level). Transparent rather than mixed
