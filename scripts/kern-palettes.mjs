@@ -21,41 +21,39 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KERN_HUES, kernLines, kindIcons, kindTints } from "./kinds.mjs";
+import { KERN_COLOURS, KERN_GREY, kernLines, kindIcons, kindTints } from "./kinds.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
 
 // ---------- The colours ----------
 
-// Hue (OKLCH, degrees) and chroma of each colour: the character of Kern, frosted glass and deep blue. No fluorescent
-// colour, but colours that stand out (user, 2026-12-27)
-const HUES = {
-	red: [15, 0.17], orange: [52, 0.13], yellow: [88, 0.13], green: [155, 0.12],
-	cyan: [205, 0.1], blue: [250, 0.145], purple: [293, 0.14], magenta: [345, 0.145],
-};
+// Hue and chroma of each colour: KERN_COLOURS (scripts/kinds.mjs), shared with the callouts and the tables. Direction
+// "Givre" (choice of the user, 2026-12-29, on a board): ice by day, polar night. The greys join the blues, where they were
+// violet beside them; no fluorescent colour, but colours that stand out (user, 2026-12-27)
 // Steps, after the extended palette of Flexoki: OKLCH lightness, and share of the chroma, lower at both ends. The step
 // 150 carries a text in dark mode and the step 700 in light mode (7:1 and Lc 75), hence their stronger share
 const STEPS = {
 	50: [0.96, 0.17], 100: [0.915, 0.36], 150: [0.87, 0.75], 200: [0.815, 0.85], 300: [0.73, 1], 400: [0.64, 1], 500: [0.57, 0.98],
 	600: [0.5, 0.95], 700: [0.428, 0.85], 800: [0.335, 0.6], 850: [0.295, 0.45], 900: [0.26, 0.36], 950: [0.21, 0.22],
 };
-// The greys, tinted with the indigo of the night: OKLCH lightness and chroma
-const GREY_HUE = 272;
+// The greys: OKLCH lightness and chroma, in an icy blue, and in a night blue under GREY_NIGHT (at 240, a dark grey looks
+// green)
 const GREY = {
-	paper: [0.988, 0.003], 50: [0.97, 0.006], 100: [0.949, 0.009], 150: [0.92, 0.017], 200: [0.89, 0.018], 300: [0.81, 0.024], 400: [0.69, 0.03], 500: [0.585, 0.032],
-	600: [0.5, 0.033], 700: [0.41, 0.035], 800: [0.335, 0.036], 850: [0.285, 0.033], 900: [0.24, 0.028], 950: [0.2, 0.022], black: [0.15, 0.015],
+	paper: [0.99, 0.003], 50: [0.974, 0.007], 100: [0.945, 0.014], 150: [0.915, 0.021], 200: [0.882, 0.024], 300: [0.8, 0.03], 400: [0.69, 0.03], 500: [0.585, 0.032],
+	600: [0.5, 0.033], 700: [0.398, 0.036], 800: [0.34, 0.038], 850: [0.288, 0.034], 900: [0.24, 0.03], 950: [0.19, 0.024], black: [0.15, 0.015],
 };
+const GREY_NIGHT = 0.45;
 const scale = (steps, tone) => Object.fromEntries(Object.entries(steps).map(([step, v]) => [step, tone(v)]));
 const SCALES = {
-	base: scale(GREY, ([L, C]) => inGamut(L, C, rad(GREY_HUE))),
-	...Object.fromEntries(Object.entries(HUES).map(([hue, [h, c]]) => [hue, scale(STEPS, ([L, share]) => inGamut(L, c * share, rad(h)))])),
+	base: scale(GREY, ([L, C]) => inGamut(L, C, rad(KERN_GREY[L < GREY_NIGHT ? "dark" : "light"]))),
+	...Object.fromEntries(Object.entries(KERN_COLOURS).map(([hue, [h, c]]) => [hue, scale(STEPS, ([L, share]) => inGamut(L, c * share, rad(h)))])),
 };
 
 // role: [light, dark], or one value for both: a step of a range, or a tone of its own where no step does:
 //   the links of the dark mode (#9DDBFF, #D6CDFF), the most vivid sky blue and violet at 7:1 and Lc 75 on the tiddlers
 //   and in the callouts (choice of the user, 2026-12-27, on boards; refused as dull: #B4D8FF, #BAD6F3, #C1D5EA);
-//   the muted text and the icons of the dark mode (#B2B8CB), at Lc 60; the highlighter of the light mode (#FCE489);
-//   the selected text of the page (#E1F0FF, #0D2F4F).
+//   the muted text and the icons of the dark mode (#AABCC9), at Lc 60; the highlighter of the light mode (#FCE489);
+//   the selected text of the page (#E4F2FF and its dark twin); the links of the light mode (#00538C).
 // "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Bristol where the use is the
 // same; Kern has more of them, as its tones are finer.
 // nk-hl-*: the colours of the code, in the notes and in the editor: cold hues, one for each kind of token (choice of the
@@ -79,10 +77,10 @@ const ROLES = {
 	"nk-menu-line": ["base-300", "base-700"],
 	"nk-menu-tab-bg": ["base-150", "base-900"],
 	"nk-link-visited": ["purple-700", "#D6CDFF"],
-	"nk-link-ext": ["blue-700", "#9DDBFF"],
+	"nk-link-ext": ["#00538C", "#9DDBFF"],
 	"nk-footnote-bg": ["blue-50", "blue-800"],
 	"nk-tx": ["base-850", "base-150"],
-	"nk-highlight-bg": ["#FCE489", "yellow-700"],
+	"nk-highlight-bg": ["#FCE489", "#5D4B1A"],
 	"nk-highlight-tx": ["base-900", "base-100"],
 	"nk-message-bg": ["blue-50", "blue-850"],
 	"nk-message-line": ["blue-200", "blue-700"],
@@ -91,16 +89,16 @@ const ROLES = {
 	"nk-modal-line": ["base-300", "base-800"],
 	"nk-inset": ["base-50", "base-850"],
 	"nk-ui": ["base-200", "base-800"],
-	"nk-tx-muted": ["base-600", "#B2B8CB"],
+	"nk-tx-muted": ["base-600", "#AABCC9"],
 	"nk-notification-bg": ["yellow-50", "yellow-900"],
 	"nk-notification-line": ["yellow-400", "yellow-600"],
 	"nk-bg-2": ["base-100", "base-950"],
 	"nk-pre-bg": ["base-50", "base-950"],
-	"nk-link": ["blue-700", "#9DDBFF"],
+	"nk-link": ["#00538C", "#9DDBFF"],
 	"nk-tx-strong": ["base-900", "base-100"],
-	"nk-sidebar-icon": ["base-600", "#B2B8CB"],
+	"nk-sidebar-icon": ["base-600", "#AABCC9"],
 	"nk-sidebar-tx": ["base-700", "base-300"],
-	"nk-tx-muted-2": ["base-600", "#B2B8CB"],
+	"nk-tx-muted-2": ["base-600", "#AABCC9"],
 	"nk-sidebar-tab-bg": ["base-150", "base-900"],
 	"nk-tab-line": ["base-300", "base-700"],
 	"nk-tx-2": ["base-700", "base-300"],
@@ -119,13 +117,13 @@ const ROLES = {
 	"nk-testcase-2": ["yellow-200", "yellow-700"],
 	"nk-testcase-3": ["green-200", "green-700"],
 	"nk-tiddler-line": ["base-300", "base-800"],
-	"nk-icon": ["base-600", "#B2B8CB"],
+	"nk-icon": ["base-600", "#AABCC9"],
 	"nk-field-bg": ["base-50", "base-950"],
 	"nk-ui-field": "base-500",
 	"nk-field-row-2": ["base-100", "base-850"],
 	"nk-field-row": ["base-50", "base-900"],
 	"nk-untagged": ["base-400", "base-600"],
-	"nk-tx-faint": ["base-600", "#B2B8CB"],
+	"nk-tx-faint": ["base-600", "#AABCC9"],
 	"nk-success-strong": ["green-800", "green-100"],
 	"nk-info-strong": ["blue-800", "blue-100"],
 	"nk-danger-strong": ["red-800", "red-150"],
@@ -133,11 +131,11 @@ const ROLES = {
 	"nk-surface-2": ["base-200", "base-800"],
 	"nk-scrollbar": ["cyan-700", "cyan-300"], // frost cyan, no orange in a winter theme (user, 2026-12-28)
 	"nk-sidebar-tab-on": ["=nk-bg", null],
-	"nk-control-shade": ["#272B3929", "#00000080"],
-	"nk-tab-content-shade": ["#272B3929", "transparent"],
+	"nk-control-shade": ["#222C3929", "#00000080"],
+	"nk-tab-content-shade": ["#222C3929", "transparent"],
 	"nk-tab-content-shade-wide": ["transparent", "#00000080"],
 	"nk-code-mark": ["base-150", "base-850"],
-	"nk-hl-comment": ["base-700", "#B2B8CB"],
+	"nk-hl-comment": ["base-700", "#AABCC9"],
 	"nk-hl-punct": ["base-700", "base-200"],
 	"nk-hl-keyword": ["blue-700", "blue-150"],
 	"nk-hl-string": ["green-700", "green-150"],
@@ -173,8 +171,8 @@ const ROLES = {
 	"nk-code-edge": "100%",
 	// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark mode,
 	// the darkest ground, and that grey (choice of the user, 2026-12-28, on a board)
-	"nk-thead-dark": ["#CBCDD2", "base-950"],
-	"nk-thead-light": ["transparent", "#464A58"],
+	"nk-thead-dark": ["#C2CED7", "base-950"],
+	"nk-thead-light": ["transparent", "#444E5B"],
 	"nk-code-line": ["base-700", "base-800"],
 	"nk-code-mark-ink": ["25%", "10%"],
 	"nk-code-mark-tone": ["#000000", "#FFFFFF"],
@@ -186,7 +184,7 @@ const ROLES = {
 	"nk-editor-selection-bg": ["blue-100", "blue-800"],
 	"nk-editor-selection-tx": ["base-black", "base-paper"],
 	"nk-editor-match-bg": ["blue-50", "blue-850"],
-	"nk-selection-bg": ["#E1F0FF", "#0D2F4F"],
+	"nk-selection-bg": ["#E4F2FF", "#062E4B"],
 	// Links on highlighted text and on tinted grounds
 	"nk-highlight-link": ["blue-800", "blue-50"],
 	"nk-highlight-link-ext": ["blue-800", "blue-50"],
@@ -194,26 +192,26 @@ const ROLES = {
 	"nk-inline-code-edge": ["base-200", "base-700"],
 	// Plain buttons, at rest, hovered and pressed: a blue that stands out (choice of the user, 2026-12-28, on a board)
 	"nk-button-bg": ["blue-100", "blue-800"],
-	"nk-button-bg-hover": ["#BBD6F2", "#044070"],
-	"nk-button-bg-active": ["#AEC9E5", "#0E4677"],
+	"nk-button-bg-hover": ["#B6D8F7", "#003E65"],
+	"nk-button-bg-active": ["#A8CCEC", "#00416A"],
 	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a board; a red frame
 	// alone before)
-	"nk-button-danger": ["red-700", "#7D1E31"],
-	"nk-button-danger-hover": ["#771C2D", "red-800"],
+	"nk-button-danger": ["red-700", "#7E2032"],
+	"nk-button-danger-hover": ["#791B2E", "red-800"],
 	"nk-button-danger-active": "red-800",
 	"nk-button-danger-tx": ["base-paper", "base-150"],
 	"nk-button-danger-edge": ["red-700", "red-200"],
 	"nk-panel-bg": ["base-paper", "base-850"],
-	// Relief: shadows in the indigo of the greys in light mode. nk-tiddler-shade-… and -edge: read by Folio, for its
+	// Relief: shadows in the night blue of the greys in light mode. nk-tiddler-shade-… and -edge: read by Folio, for its
 	// tiddlers to keep their shadow with this palette
-	"nk-button-shade": ["#272B3933", "#000000B3"],
-	"nk-lift": ["#272B3929", "transparent"],
-	"nk-field-shade": ["#272B3929", "#00000099"],
+	"nk-button-shade": ["#222C3933", "#000000B3"],
+	"nk-lift": ["#222C3929", "transparent"],
+	"nk-field-shade": ["#222C3929", "#00000099"],
 	"nk-field-lip": ["transparent", "#FFFFFF1A"],
-	"nk-tab-shade": ["#272B391F", "#00000052"],
-	"nk-tiddler-shade": ["#272B3929", "#00000099"],
-	"nk-tiddler-shade-near": ["#272B393D", "#0000005C"],
-	"nk-tiddler-shade-far": ["#272B3924", "#0000004D"],
+	"nk-tab-shade": ["#222C391F", "#00000052"],
+	"nk-tiddler-shade": ["#222C3929", "#00000099"],
+	"nk-tiddler-shade-near": ["#222C393D", "#0000005C"],
+	"nk-tiddler-shade-far": ["#222C3924", "#0000004D"],
 	"nk-tiddler-shade-deep": ["transparent", "#000000D9"],
 	"nk-tiddler-edge": "transparent",
 	// Left out on purpose, the stylesheets fall back on the same colour or on none: nk-danger, -info, -warning, -glow,
@@ -232,8 +230,8 @@ const TAGS = {
 	"nk-tag-light-yellow": ["#F4E9B0", "#524600"],
 	"nk-tag-green": ["#9EC37A", "#003600"],
 	"nk-tag-light-green": ["#CEF4D2", "#324D36"],
-	"nk-tag-blue": ["#A3B9E2", "#032F47"],
-	"nk-tag-light-blue": ["#B9E2FF", "#204585"],
+	"nk-tag-blue": ["#9ABAF2","#00264F"],
+	"nk-tag-light-blue": ["#A6DBFF","#204585"],
 	"nk-tag-purple": ["#D0A8EE", "#35155D"],
 	"nk-tag-light-purple": ["#E3D7FF", "#533E65"],
 	"nk-tag-grey": ["#BBB7B3", "#2D2B27"],
@@ -412,7 +410,7 @@ function baseColours(colours) {
 		if (STEP_OF.has(colour)) { names.set(colour, STEP_OF.get(colour)); continue; }
 		const [L, C, h] = toOklch(colour), degrees = (h * 180 / Math.PI + 360) % 360;
 		const far = (angle) => Math.min(Math.abs(angle - degrees), 360 - Math.abs(angle - degrees));
-		const hue = C < 0.04 ? "base" : Object.keys(HUES).sort((x, y) => far(HUES[x][0]) - far(HUES[y][0]))[0];
+		const hue = C < 0.04 ? "base" : Object.keys(KERN_COLOURS).sort((x, y) => far(KERN_COLOURS[x][0]) - far(KERN_COLOURS[y][0]))[0];
 		const ruler = Object.entries(hue === "base" ? GREY : STEPS).map(([step, [l]]) => [step === "black" ? "975" : step, l]);
 		const name = `${hue}-${stepNumber(ruler, L)}`;
 		if ([...names.values()].includes(name)) throw new Error(`two colours are named ${name}`);
@@ -442,10 +440,7 @@ function build(mode) {
 		return dark ? h : toHex(Object.fromEntries(["r", "g", "b"].map((k) => [k, Math.max(0, paper[k] - a[k])])));
 	});
 	const tones = effectTones(mode, { bg, page: colourOf("page-background") });
-	const lines = kernLines(mode), tints = kindTints(mode, KERN_HUES, mode === "dark" ? { head: 0.015, body: 0.015, thead: 0.015 } : { thead: -0.01 }, {
-		title: mode === "dark" ? "#FCFCFF" : colourOf("foreground"), veil: mode === "dark" ? 0.03 : 0, text: colourOf("foreground"), levels: { body: mode === "dark" ? 80 : 85, thead: mode === "dark" ? 80 : 85, link: 6 },
-		links: ["primary", "external-link-foreground", "external-link-foreground-visited"].map(colourOf),
-	});
+	const lines = kernLines(mode), tints = kindTints(mode, mode === "dark" ? "#FCFCFF" : colourOf("foreground"));
 	const computed = [...tones.gloss, ...holo.map((h, i) => `nk-holo-${i + 1}: ${h}`),
 		...tones.chrome, ...tones.headings, ...tones.frame, ...tones.siteTitle,
 		// The glazed paper on the callouts (styles/gloss): under the text, and a fainter sheen over the titles and icons

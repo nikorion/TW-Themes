@@ -5,8 +5,9 @@
 // Folio (choice of the user, 2026-12-23, boards fonds-folio-*.png, "gouache"): the pigments of Flexoki, dense and
 // opaque, each as deep as the text on it allows (deepest), under the texture of scripts/gouache.mjs; the titles and
 // the headings in the black of the ink, or in the white of the paper (nk-tint-tx). Kern: one lightness and one
-// chroma for all the hues (TINTS).
-// Yellow and green apart, in both themes (LIVELY; "washed out", request of the user, the same day): at the lightness
+// chroma for all the hues (TINTS), but the yellow and one green (TINTS_APART): since 2026-12-29 (choice of the user, on a
+// board), no kind stands out from the others by accident; before, yellow and green as in Folio, below.
+// Yellow and green apart, in Folio, and in Kern until 2026-12-29 (LIVELY; "washed out", request of the user, the same day): at the lightness
 // of the other hues, a yellow is beige and an olive green is grey. A true yellow and a leaf green, or an emerald
 // in Kern, as deep as the text allows. The brown of the dark mode is the only yellow that a light text can stand on
 // (kept as it is, choice of the user: no solid yellow with a dark text). Then, still the same day, blue and red
@@ -29,26 +30,25 @@ import { VEIL } from "./gouache.mjs";
 export const KIND_HUES = { info: "blue", success: "green", warning: "yellow", danger: "red", abstract: "cyan", tip: "orange", question: "purple", example: "magenta" };
 
 const TINTS = {
-	light: { head: [0.885, 0.08], body: [0.955, 0.026], thead: [0.945, 0.036] },
-	dark: { head: [0.36, 0.085], body: [0.262, 0.03], thead: [0.297, 0.065] },
+	light: { head: [0.872, 0.075], body: [0.95, 0.028], thead: [0.93, 0.04] },
+	dark: { head: [0.385, 0.08], body: [0.28, 0.032], thead: [0.312, 0.055] },
+};
+// At the lightness of the others, a yellow is beige, and the title of the green sinks in the dark mode
+const TINTS_APART = {
+	light: { yellow: { head: [0.9, 0.105], body: [0.957, 0.045], thead: [0.938, 0.066] } },
+	dark: { yellow: { head: [0.42, 0.08], body: [0.288, 0.036], thead: [0.325, 0.056] }, green: { head: [0.4, 0.076] } },
 };
 
-// [OKLCH hue in degrees, chroma of the title, of the text, of a header cell]
+// Folio: [OKLCH hue in degrees, chroma of the title, of the text, of a header cell]
 const LIVELY = {
-	folio: {
-		light: { yellow: [90, 0.155, 0.085, 0.1], green: [134, 0.155, 0.085, 0.08], blue: [238, 0.12, 0.07], red: [26, 0.14, 0.08] },
-		dark: { yellow: [80, 0.13, 0.07, 0.075], green: [140, 0.13, 0.06, 0.07] },
-	},
-	kern: {
-		light: { yellow: [88, 0.15, 0.08, 0.075], green: [155, 0.13, 0.06, 0.06], blue: [248, 0.12, 0.07], red: [17, 0.14, 0.08] },
-		dark: { yellow: [80, 0.13, 0.06, 0.075], green: [155, 0.12, 0.045, 0.065] },
-	},
+	light: { yellow: [90, 0.155, 0.085, 0.1], green: [134, 0.155, 0.085, 0.08], blue: [238, 0.12, 0.07], red: [26, 0.14, 0.08] },
+	dark: { yellow: [80, 0.13, 0.07, 0.075], green: [140, 0.13, 0.06, 0.07] },
 };
 const PARTS = ["head", "body", "thead"];
 // Lc of the title (bold, 7:1 kept) and of the links in the text (4.5:1 kept; 62 as in the panels of the dark mode)
 // on the grounds made stronger in light mode; 75 and 65 on the others
 const STRONG = { title: 70, links: 62 };
-const isStrong = (theme, mode, hue) => mode === "light" && (hue === "blue" || hue === "red" || (hue === "green" && theme === "folio"));
+const isStrong = (mode, hue) => mode === "light" && (hue === "blue" || hue === "red" || hue === "green");
 // The grain of the paper that shows through the gouache (styles/tiddlers-grain): its strongest shade in light mode,
 // its strongest light in dark mode (scripts/grain.mjs)
 const PAPER = { light: 0.0118, dark: 0.014 };
@@ -71,11 +71,11 @@ function deepest(mode, part, [L, C, h], env) {
 	}
 	throw new Error(`${mode}: no ${part} of hue ${h} carries its text`);
 }
-const lively = (theme, mode, hue, part, env) => {
-	const spec = LIVELY[theme][mode][hue];
+const lively = (mode, hue, part, env) => {
+	const spec = LIVELY[mode][hue];
 	if (!spec?.[1 + PARTS.indexOf(part)]) return undefined;
 	// in dark mode, the text stays well under its title, although it could be as light
-	return deepest(mode, part, [mode === "dark" ? { head: 0.55, body: 0.29, thead: 0.33 }[part] : 0.6, spec[1 + PARTS.indexOf(part)], rad(spec[0])], { ...env, strong: isStrong(theme, mode, hue) });
+	return deepest(mode, part, [mode === "dark" ? { head: 0.55, body: 0.29, thead: 0.33 }[part] : 0.6, spec[1 + PARTS.indexOf(part)], rad(spec[0])], { ...env, strong: isStrong(mode, hue) });
 };
 const keys = (tone, hues) => [
 	...Object.entries({ ...KIND_HUES, note: "grey" }).flatMap(([kind, hue]) => ["head", "body"].map((part) => `nk-${kind}-${part}: ${tone(part, hue, kind)}`)),
@@ -88,7 +88,7 @@ const keys = (tone, hues) => [
 // Folio. flexoki: its colours; env: see deepest
 export function gouacheTints(mode, flexoki, env) {
 	env = { ...env, veil: PAPER[mode] + (mode === "dark" ? VEIL : 0) };
-	return [`nk-tint-tx: ${env.title}`, ...keys((part, hue) => lively("folio", mode, hue, part, env)
+	return [`nk-tint-tx: ${env.title}`, ...keys((part, hue) => lively(mode, hue, part, env)
 		?? deepest(mode, part, toOklch(flexoki[hue === "grey" ? "base" : hue][PIGMENTS[mode][part]]), env), Object.keys(KERN_HUES))];
 }
 
@@ -102,22 +102,19 @@ export function gouacheTints(mode, flexoki, env) {
 export function codeTints(mode, flexoki, title) {
 	const dark = mode === "dark";
 	const tone = (hue) => {
-		const spec = LIVELY.folio.dark[hue];
+		const spec = LIVELY.dark[hue];
 		return deepest("dark", "head", spec ? [dark ? 0.33 : 0.5, spec[dark ? 3 : 1], rad(spec[0])] : toOklch(flexoki[hue][!dark ? "700" : hue === "base" ? "900" : "800"]), { title, levels: {}, links: [], veil: PAPER.dark });
 	};
 	return [`nk-code-head: ${tone("base")}`, `nk-code-head-tx: ${title}`, ...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${tone(hue)}`, `nk-code-${hue}-bar: ${dark ? flexoki[hue]["400"] : tone(hue)}`])];
 }
 export const CODE_HUES = ["blue", "cyan", "green", "yellow", "red", "orange", "purple", "magenta"];
 
-// Kern. hues: the OKLCH hue, in radians, of each colour name, and of "grey" for the kind note; lift: added to
-// the lightness, for its tiddlers are lighter (or darker) than those of Folio; env: see deepest
-export function kindTints(mode, hues, lift, env) {
-	const t = (part, hue, share = 1) => {
-		const [L, C] = TINTS[mode][part];
-		return inGamut(L + (lift[part] ?? 0), C * share, hues[hue]);
-	};
-	return [`nk-tint-tx: ${env.title}`, ...keys((part, hue, kind) => lively("kern", mode, hue, part, env)
-		?? t(part, hue, part === "thead" ? 1 : kind === "note" ? 0.2 : kind === "danger" ? 1.3 : 1), Object.keys(hues))];
+// Kern. title: the colour of the text of the titles and of the header cells
+export function kindTints(mode, title) {
+	return [`nk-tint-tx: ${title}`, ...keys((part, hue) => {
+		const [L, C] = TINTS_APART[mode][hue]?.[part] ?? TINTS[mode][part];
+		return hue === "grey" ? inGamut(L, C * (mode === "dark" ? 0.38 : 0.3), rad(KERN_GREY[mode])) : inGamut(L, C, KERN_HUES[hue]);
+	}, Object.keys(KERN_HUES))];
 }
 
 // The icon of each kind (nk-<kind>-icon), on its title, its text and its panels: 60% of its line and 40% of the text of
@@ -137,9 +134,16 @@ export function kindIcons(mode, tints, lineOf) {
 	});
 }
 
-// The hues of Kern, and the line of each kind (strip of the callouts and of the panels), which Folio
+// The colours of Kern: OKLCH hue (degrees) and chroma, the only place of them; the hue of its greys, icy blue by day and
+// night blue in the dark tones (scripts/kern-palettes.mjs)
+export const KERN_COLOURS = {
+	red: [14, 0.16], orange: [52, 0.12], yellow: [92, 0.12], green: [165, 0.11],
+	cyan: [215, 0.1], blue: [245, 0.14], purple: [288, 0.135], magenta: [340, 0.135],
+};
+export const KERN_GREY = { light: 240, dark: 256 };
+// Their hues in radians, and the line of each kind (strip of the callouts and of the panels), which Folio
 // has among its roles
-export const KERN_HUES = Object.fromEntries(Object.entries({ red: 15, orange: 45, yellow: 80, green: 155, cyan: 200, blue: 245, purple: 295, magenta: 345, grey: 270 }).map(([k, d]) => [k, rad(d)]));
+export const KERN_HUES = Object.fromEntries([...Object.entries(KERN_COLOURS).map(([k, [h]]) => [k, rad(h)]), ["grey", rad(KERN_GREY.light)]]);
 export const kernLines = (mode) => Object.entries({ ...KIND_HUES, note: "grey" }).map(([kind, hue]) => {
 	// the yellow of the light mode lighter: at 0.5 it is a brown, too strong beside its ground (user, 2026-12-23). Both a
 	// little deeper since 2026-12-27, for the icon to reach Lc 60 on the title

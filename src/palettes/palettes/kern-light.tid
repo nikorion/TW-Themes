@@ -5,58 +5,59 @@ tags: $:/tags/Palette
 type: application/x-tiddler-dictionary
 color-scheme: light
 
-nk-kern-base-paper: #FAFBFD
-nk-kern-base-50: #F4F5F9
-nk-kern-base-100: #ECEEF4
-nk-kern-base-101: #E1F0FF
-nk-kern-base-150: #E0E4F0
-nk-kern-base-200: #D6DAE7
-nk-kern-base-252: #CBCDD2
-nk-kern-base-300: #BBC0D1
-nk-kern-base-400: #959BAF
-nk-kern-base-500: #757B8F
-nk-kern-base-600: #5C6277
-nk-kern-base-700: #44495E
-nk-kern-base-850: #24293B
-nk-kern-base-900: #1A1E2D
-nk-kern-base-black: #090B12
+nk-kern-base-paper: #FAFCFE
+nk-kern-base-50: #F2F7FB
+nk-kern-base-83: #E4F2FF
+nk-kern-base-100: #E5EEF5
+nk-kern-base-150: #D7E5F0
+nk-kern-base-200: #CBDBE7
+nk-kern-base-245: #C2CED7
+nk-kern-base-300: #ADC1CF
+nk-kern-base-400: #8B9EAC
+nk-kern-base-500: #6B7F8D
+nk-kern-base-600: #526674
+nk-kern-base-700: #3A485B
+nk-kern-base-850: #202C3C
+nk-kern-base-900: #16202D
+nk-kern-base-black: #070B11
 nk-kern-base-1000: #000000
-nk-kern-red-100: #FFD8D9
-nk-kern-red-600: #AB2D45
-nk-kern-red-700: #8D1F35
-nk-kern-red-749: #771C2D
-nk-kern-red-800: #601925
-nk-kern-orange-600: #984B0B
-nk-kern-orange-700: #7C3A00
-nk-kern-yellow-50: #F8F1E1
+nk-kern-red-100: #FFD8DA
+nk-kern-red-600: #A83348
+nk-kern-red-700: #8A2438
+nk-kern-red-745: #791B2E
+nk-kern-red-800: #5E1C27
+nk-kern-orange-600: #954D1A
+nk-kern-orange-700: #793C0D
+nk-kern-yellow-50: #F7F2E3
 nk-kern-yellow-95: #FCE489
-nk-kern-yellow-100: #F0E2C0
-nk-kern-yellow-200: #E0BF6A
-nk-kern-yellow-400: #AD8604
-nk-kern-yellow-600: #7B5F00
-nk-kern-yellow-700: #634C00
-nk-kern-yellow-800: #453400
-nk-kern-green-100: #CDECD7
-nk-kern-green-200: #8BD6A6
-nk-kern-green-600: #187645
-nk-kern-green-700: #095F35
-nk-kern-green-800: #0F4126
-nk-kern-cyan-600: #00717A
-nk-kern-cyan-700: #005A62
-nk-kern-blue-50: #E8F3FF
-nk-kern-blue-100: #CEE6FF
-nk-kern-blue-154: #BBD6F2
-nk-kern-blue-191: #AEC9E5
-nk-kern-blue-200: #92C8FF
-nk-kern-blue-600: #0965AE
-nk-kern-blue-700: #00518E
-nk-kern-blue-800: #083861
-nk-kern-blue-850: #0F2E4C
-nk-kern-purple-600: #6851A7
-nk-kern-purple-700: #533F8A
-nk-kern-purple-800: #392D5D
-nk-kern-magenta-600: #973D75
-nk-kern-magenta-700: #7C2D5E
+nk-kern-yellow-100: #EDE3C3
+nk-kern-yellow-200: #DAC173
+nk-kern-yellow-400: #A68922
+nk-kern-yellow-600: #786000
+nk-kern-yellow-700: #614D00
+nk-kern-yellow-800: #433500
+nk-kern-green-100: #CCECDC
+nk-kern-green-200: #86D6B4
+nk-kern-green-600: #027554
+nk-kern-green-700: #005E43
+nk-kern-green-800: #07412E
+nk-kern-cyan-600: #006F83
+nk-kern-cyan-700: #005969
+nk-kern-blue-50: #E7F4FF
+nk-kern-blue-100: #CBE7FF
+nk-kern-blue-152: #B6D8F7
+nk-kern-blue-186: #A8CCEC
+nk-kern-blue-200: #8BCAFF
+nk-kern-blue-600: #0068A5
+nk-kern-blue-695: #00538C
+nk-kern-blue-700: #005386
+nk-kern-blue-800: #003A5F
+nk-kern-blue-850: #0B2F4A
+nk-kern-purple-600: #6154A7
+nk-kern-purple-700: #4E428A
+nk-kern-purple-800: #352E5E
+nk-kern-magenta-600: #91427A
+nk-kern-magenta-700: #773263
 
 nk-alert-bg: <<colour nk-kern-yellow-100>>
 nk-alert-line: <<colour nk-kern-yellow-400>>
@@ -76,7 +77,7 @@ nk-menu-bg: <<colour nk-kern-base-paper>>
 nk-menu-line: <<colour nk-kern-base-300>>
 nk-menu-tab-bg: <<colour nk-kern-base-150>>
 nk-link-visited: <<colour nk-kern-purple-700>>
-nk-link-ext: <<colour nk-kern-blue-700>>
+nk-link-ext: <<colour nk-kern-blue-695>>
 nk-footnote-bg: <<colour nk-kern-blue-50>>
 nk-tx: <<colour nk-kern-base-850>>
 nk-highlight-bg: <<colour nk-kern-yellow-95>>
@@ -93,7 +94,7 @@ nk-notification-bg: <<colour nk-kern-yellow-50>>
 nk-notification-line: <<colour nk-kern-yellow-400>>
 nk-bg-2: <<colour nk-kern-base-100>>
 nk-pre-bg: <<colour nk-kern-base-50>>
-nk-link: <<colour nk-kern-blue-700>>
+nk-link: <<colour nk-kern-blue-695>>
 nk-tx-strong: <<colour nk-kern-base-900>>
 nk-sidebar-icon: <<colour nk-kern-base-600>>
 nk-sidebar-tx: <<colour nk-kern-base-700>>
@@ -130,8 +131,8 @@ nk-toolbar-bg: <<colour nk-kern-base-150>>
 nk-surface-2: <<colour nk-kern-base-200>>
 nk-scrollbar: <<colour nk-kern-cyan-700>>
 nk-sidebar-tab-on: <<colour nk-bg>>
-nk-control-shade: #272B3929
-nk-tab-content-shade: #272B3929
+nk-control-shade: #222C3929
+nk-tab-content-shade: #222C3929
 nk-tab-content-shade-wide: transparent
 nk-code-mark: <<colour nk-kern-base-150>>
 nk-hl-comment: <<colour nk-kern-base-700>>
@@ -164,7 +165,7 @@ nk-code-purple-bar: <<colour nk-kern-purple-600>>
 nk-code-magenta: <<colour nk-kern-magenta-700>>
 nk-code-magenta-bar: <<colour nk-kern-magenta-600>>
 nk-code-edge: 100%
-nk-thead-dark: <<colour nk-kern-base-252>>
+nk-thead-dark: <<colour nk-kern-base-245>>
 nk-thead-light: transparent
 nk-code-line: <<colour nk-kern-base-700>>
 nk-code-mark-ink: 25%
@@ -175,28 +176,28 @@ nk-code-sheen: #FFFFFF1F
 nk-editor-selection-bg: <<colour nk-kern-blue-100>>
 nk-editor-selection-tx: <<colour nk-kern-base-black>>
 nk-editor-match-bg: <<colour nk-kern-blue-50>>
-nk-selection-bg: <<colour nk-kern-base-101>>
+nk-selection-bg: <<colour nk-kern-base-83>>
 nk-highlight-link: <<colour nk-kern-blue-800>>
 nk-highlight-link-ext: <<colour nk-kern-blue-800>>
 nk-highlight-link-visited: <<colour nk-kern-purple-800>>
 nk-inline-code-edge: <<colour nk-kern-base-200>>
 nk-button-bg: <<colour nk-kern-blue-100>>
-nk-button-bg-hover: <<colour nk-kern-blue-154>>
-nk-button-bg-active: <<colour nk-kern-blue-191>>
+nk-button-bg-hover: <<colour nk-kern-blue-152>>
+nk-button-bg-active: <<colour nk-kern-blue-186>>
 nk-button-danger: <<colour nk-kern-red-700>>
-nk-button-danger-hover: <<colour nk-kern-red-749>>
+nk-button-danger-hover: <<colour nk-kern-red-745>>
 nk-button-danger-active: <<colour nk-kern-red-800>>
 nk-button-danger-tx: <<colour nk-kern-base-paper>>
 nk-button-danger-edge: <<colour nk-kern-red-700>>
 nk-panel-bg: <<colour nk-kern-base-paper>>
-nk-button-shade: #272B3933
-nk-lift: #272B3929
-nk-field-shade: #272B3929
+nk-button-shade: #222C3933
+nk-lift: #222C3929
+nk-field-shade: #222C3929
 nk-field-lip: transparent
-nk-tab-shade: #272B391F
-nk-tiddler-shade: #272B3929
-nk-tiddler-shade-near: #272B393D
-nk-tiddler-shade-far: #272B3924
+nk-tab-shade: #222C391F
+nk-tiddler-shade: #222C3929
+nk-tiddler-shade-near: #222C393D
+nk-tiddler-shade-far: #222C3924
 nk-tiddler-shade-deep: transparent
 nk-tiddler-edge: transparent
 nk-tag-pink: #F59FB4
@@ -209,8 +210,8 @@ nk-tag-yellow: #D1B565
 nk-tag-light-yellow: #F4E9B0
 nk-tag-green: #9EC37A
 nk-tag-light-green: #CEF4D2
-nk-tag-blue: #A3B9E2
-nk-tag-light-blue: #B9E2FF
+nk-tag-blue: #9ABAF2
+nk-tag-light-blue: #A6DBFF
 nk-tag-purple: #D0A8EE
 nk-tag-light-purple: #E3D7FF
 nk-tag-grey: #BBB7B3
@@ -220,29 +221,29 @@ nk-tag-c: 0.07
 nk-gloss: rgba(255, 255, 255, 1)
 nk-gloss-55: rgba(255, 255, 255, 0.55)
 nk-gloss-85: rgba(255, 255, 255, 0.85)
-nk-holo-1: #4BCBD4
-nk-holo-2: #3EA9E8
-nk-holo-3: #4D78FC
-nk-holo-4: #947BF2
-nk-holo-5: #D67882
-nk-holo-6: #DA9D57
-nk-holo-7: #9CBB60
-nk-holo-8: #5ACC8E
+nk-holo-1: #4BCCD5
+nk-holo-2: #3EAAE9
+nk-holo-3: #4D79FD
+nk-holo-4: #947CF3
+nk-holo-5: #D67983
+nk-holo-6: #DA9E58
+nk-holo-7: #9CBC61
+nk-holo-8: #5ACD8F
 nk-chrome-mid: #38485A
 nk-chrome-sky: #516F8E
 nk-chrome-lo: #362E28
 nk-chrome-ground: #784C26
-nk-chrome-hi: #707478
+nk-chrome-hi: #717579
 nk-chrome-title-mid: #38485A
 nk-chrome-title-sky: #516F8E
 nk-chrome-title-lo: #362E28
 nk-chrome-title-ground: #784C26
-nk-chrome-title-hi: #707478
-nk-chrome-small-mid: #293949
-nk-chrome-small-sky: #365270
-nk-chrome-small-lo: #2D2620
-nk-chrome-small-ground: #61370E
-nk-chrome-small-hi: #53565A
+nk-chrome-title-hi: #717579
+nk-chrome-small-mid: #29394A
+nk-chrome-small-sky: #375371
+nk-chrome-small-lo: #2E2621
+nk-chrome-small-ground: #62380F
+nk-chrome-small-hi: #54575B
 nk-chrome-ink: #000000
 nk-head-iris-1: #4D3DA4
 nk-head-iris-2: #7F257B
@@ -264,12 +265,12 @@ nk-frame-iris-5: #009690
 nk-frame-iris-6: #4486C7
 nk-frame-flash: #FFFDF5
 nk-frame-glint: #FFFDF5
-nk-site-iris-1: #615D9D
-nk-site-iris-2: #865081
-nk-site-iris-3: #974E43
-nk-site-iris-4: #7C630D
-nk-site-iris-5: #007671
-nk-site-iris-6: #35699D
+nk-site-iris-1: #605C9C
+nk-site-iris-2: #854E80
+nk-site-iris-3: #964D42
+nk-site-iris-4: #7B620A
+nk-site-iris-5: #007570
+nk-site-iris-6: #33689C
 nk-site-iris-flash: transparent
 nk-tint-gloss: rgba(255, 255, 255, 0.4)
 nk-tint-gloss-55: rgba(255, 255, 255, 0.22)
@@ -278,58 +279,58 @@ nk-tint-glare: rgba(255, 255, 255, 0.07)
 nk-tint-glare-55: rgba(255, 255, 255, 0.0385)
 nk-tint-glare-85: rgba(255, 255, 255, 0.0595)
 nk-info-line: #005C94
-nk-success-line: #006A3A
-nk-warning-line: #946900
-nk-danger-line: #923240
-nk-abstract-line: #006569
-nk-tip-line: #903A03
-nk-question-line: #5F4598
-nk-example-line: #883468
-nk-note-line: #525867
-nk-tint-tx: #24293B
-nk-info-head: #9CCEFF
-nk-info-body: #CEE7FF
-nk-success-head: #83E7A8
-nk-success-body: #C3EED0
-nk-warning-head: #FCCC4D
-nk-warning-body: #FAE2A7
-nk-danger-head: #FFB7BA
-nk-danger-body: #FFDCDD
-nk-abstract-head: #98EAEE
-nk-abstract-body: #DDF6F7
-nk-tip-head: #FFCCB6
-nk-tip-body: #FFECE3
-nk-question-head: #DBD2FF
-nk-question-body: #F1EDFF
-nk-example-head: #FFC5E5
-nk-example-body: #FEEAF4
-nk-note-head: #D5D9E4
-nk-note-body: #EFF0F4
-nk-thead-red: #FFE1E2
-nk-thead-red-line: #D2B8B9
-nk-thead-orange: #FFE3D7
-nk-thead-orange-line: #D2BAAF
-nk-thead-yellow: #F9E2AB
-nk-thead-yellow-line: #CCB888
-nk-thead-green: #C3EED0
-nk-thead-green-line: #9DC2A8
-nk-thead-cyan: #CFF1F3
-nk-thead-cyan-line: #A8C6C7
-nk-thead-blue: #D8EDFF
-nk-thead-blue-line: #B0C2D2
-nk-thead-purple: #EBE5FF
-nk-thead-purple-line: #C1BBD2
-nk-thead-magenta: #FCE0EF
-nk-thead-magenta-line: #CFB7C4
-nk-info-icon: #0E4870
-nk-success-icon: #0E503A
-nk-warning-icon: #674F18
-nk-danger-icon: #662E3E
-nk-abstract-icon: #0E4D57
-nk-tip-icon: #653319
-nk-question-icon: #473A73
-nk-example-icon: #603056
-nk-note-icon: #404555
+nk-success-line: #00694A
+nk-warning-line: #896E00
+nk-danger-line: #923141
+nk-abstract-line: #006374
+nk-tip-line: #8A4100
+nk-question-line: #56489B
+nk-example-line: #85356E
+nk-note-line: #4B5A65
+nk-tint-tx: #202C3C
+nk-info-head: #B0DAFF
+nk-info-body: #E1F1FF
+nk-success-head: #A6E5C9
+nk-success-body: #DEF5EA
+nk-warning-head: #F7DC8B
+nk-warning-body: #FCF1CF
+nk-danger-head: #FFC3C7
+nk-danger-body: #FFE8E9
+nk-abstract-head: #9BE2F4
+nk-abstract-body: #DAF4FA
+nk-tip-head: #FEC8A8
+nk-tip-body: #FFEADE
+nk-question-head: #D2CFFF
+nk-question-body: #EDECFF
+nk-example-head: #F8C2E5
+nk-example-body: #FCE8F4
+nk-note-head: #C8D7E2
+nk-note-body: #EAEFF4
+nk-thead-red: #FFDFE1
+nk-thead-red-line: #D2B6B8
+nk-thead-orange: #FFE1D0
+nk-thead-orange-line: #D2B8A9
+nk-thead-yellow: #FAEAB9
+nk-thead-yellow-line: #CEC095
+nk-thead-green: #D0F1E1
+nk-thead-green-line: #A9C6B8
+nk-thead-cyan: #CBEFF9
+nk-thead-cyan-line: #A5C4CD
+nk-thead-blue: #D5EBFF
+nk-thead-blue-line: #ADC0D2
+nk-thead-purple: #E6E5FF
+nk-thead-purple-line: #BCBBD2
+nk-thead-magenta: #FBDEF0
+nk-thead-magenta-line: #CEB5C5
+nk-info-icon: #0D4971
+nk-success-icon: #0D5144
+nk-warning-icon: #5F5418
+nk-danger-icon: #642F3F
+nk-abstract-icon: #0D4D5E
+nk-tip-icon: #603918
+nk-question-icon: #403D75
+nk-example-icon: #5D315A
+nk-note-icon: #3A4855
 
 alert-background: <<colour nk-alert-bg>>
 alert-border: <<colour nk-alert-line>>
