@@ -291,6 +291,7 @@ nk-relief-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" ke
 nk-relief-cast: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-cast"/>
 nk-relief-side: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-side"/>
 nk-relief-shine: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-shine"/>
+nk-relief-shine-deep: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-shine-deep"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tab-shade"/>
 nk-tiddler-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tiddler-shade"/>
 nk-tiddler-shade-near: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tiddler-shade-near"/>

@@ -285,7 +285,7 @@ function build(mode) {
 		// Relief of the controls (styles/controls-relief; user, 2026-12-29): veil of the fields, sharp wall at their top,
 		// light at their foot; shade cast by what stands out, tone of its side, light on its upper rim
 		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${by("#0000002E", "#000000E6")}`, `nk-relief-lip: ${by("#FFFFFF", "#FFFFFF40")}`,
-		`nk-relief-cast: ${by("#00000038", "#000000CC")}`, "nk-relief-side: #000000", `nk-relief-shine: ${by("#FFFFFFB3", "#FFFFFF38")}`,
+		`nk-relief-cast: ${by("#00000038", "#000000CC")}`, "nk-relief-side: #000000", `nk-relief-shine: ${by("#FFFFFFB3", "#FFFFFF38")}`, `nk-relief-shine-deep: ${by("#FFFFFF33", "#FFFFFF38")}`,
 		"nk-search-bg: <<colour nk-inset>>",
 		`nk-tab-shade: ${by("#0000001A", "#00000052")}`, `nk-title-rule: ${hex("ui-2")}`,
 	];

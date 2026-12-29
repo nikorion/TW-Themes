@@ -215,8 +215,9 @@ const TONED = {
 	"code-mark": { light: () => ["base", "#E0DED3"], dark: () => ["base", "#20201F"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
 	// Plain buttons hovered and pressed, light mode: a wash of cyan, paler than its steps
-	"button-bg-hover": { light: () => ["cyan", "#93D8C8"], dark: () => ["cyan", "#12453F"] },
-	"button-bg-active": { light: () => ["cyan", "#87D3C3"], dark: () => ["cyan", "#0F3B37"] },
+	"button-bg": { dark: () => ["cyan", "#18514C"] },
+	"button-bg-hover": { light: () => ["cyan", "#7FCCBC"], dark: () => ["cyan", "#144640"] },
+	"button-bg-active": { light: () => ["cyan", "#77C5B5"], dark: () => ["cyan", "#113D38"] },
 	// The red between the 700 and the 800 of Flexoki, at 7:1 under the text in dark mode, where the 700 is at 6.4:1
 	"button-danger": { dark: () => ["red", "#80241F"] },
 	"button-danger-hover": { light: () => ["red", "#80241F"] },
@@ -404,7 +405,7 @@ const ROLES = [
 	["tab-edge", "base", "200", "800"], // edges of the tabs (TONED)
 	// Plain buttons: a frame in the accent on the ground of the tiddler, washed with cyan when hovered and pressed (choice of
 	// the user, 2026-12-28, on a board: the main button is already a solid green, a second one is not needed)
-	["button-bg", "cyan", "150", "800"],
+	["button-bg", "cyan", "200", "800"], // dark mode: TONED
 	["button-bg-hover", "cyan", "50", "900"], // light mode: TONED
 	["button-bg-active", "cyan", "100", "850"], // light mode: TONED
 	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a
@@ -568,7 +569,7 @@ function build(mode) {
 		// light at their foot; shade cast by what stands out, tone of its side, light on its upper rim
 		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${dark ? "#000000E6" : "#100F0F2E"}`,
 		`nk-relief-lip: ${dark ? "#FFFCF040" : "#FFFCF0"}`, `nk-relief-cast: ${dark ? "#000000CC" : "#100F0F38"}`,
-		`nk-relief-side: ${dark ? "#000000" : "#100F0F"}`, `nk-relief-shine: ${dark ? "#FFFCF038" : "#FFFCF0B3"}`,
+		`nk-relief-side: ${dark ? "#000000" : "#100F0F"}`, `nk-relief-shine: ${dark ? "#FFFCF038" : "#FFFCF0B3"}`, `nk-relief-shine-deep: ${dark ? "#FFFCF038" : "#FFFCF033"}`,
 		"nk-search-bg: <<colour nk-inset>>",
 		// inner relief of the search of the sidebar: a black shade cannot be seen on the black of a dark field
 		`nk-field-shade: ${dark ? "#000000" : "#100F0F29"}`,

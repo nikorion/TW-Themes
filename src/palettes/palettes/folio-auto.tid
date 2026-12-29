@@ -355,6 +355,7 @@ nk-relief-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" k
 nk-relief-cast: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-cast"/>
 nk-relief-side: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-side"/>
 nk-relief-shine: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-shine"/>
+nk-relief-shine-deep: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-shine-deep"/>
 nk-search-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-search-bg"/>
 nk-field-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-shade"/>
 nk-field-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-lip"/>

@@ -43,6 +43,12 @@ html:root body.tc-body <<nk-typed>> {
 	box-shadow: var(--nk-well);
 	filter: none;
 }
+/* On the floor of the well, the text lies 2px lower than that of the lists and of the sentence around, which are at the level
+   of the note (request of the user, 2026-12-29) */
+html:root body.tc-body <<nk-typed>>:not(textarea, .tc-titlebar) {
+	--nk-sink: 2px;
+	padding-block: calc(2 * var(--nk-sink)) 0;
+}
 html:root body.tc-body <<nk-typed>>:focus-visible {
 	box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border), var(--nk-well);
 }
@@ -76,13 +82,19 @@ html:root body.tc-body <<nk-command>> {
 html:root body.tc-body <<nk-command>>:active {
 	transition-duration: 0s;
 }
+/* The main action and a permanent deletion: on their deep ground, in light mode, the light of the upper rim of the others
+   was a white line (request of the user, 2026-12-29) */
+html:root body.tc-body button:is(.nk-btn-primary, .nk-btn-danger, .tc-btn-big-green),
+html:root body.tc-body .tc-import button:not(.tc-btn-invisible) + button:not(.tc-btn-invisible) {
+	--nk-button-shine: var(--tpc-nk-relief-shine-deep, transparent);
+}
 @media not all and (any-pointer: coarse) {
 	html:root body.tc-body <<nk-command>> {
 		padding-block: 4px;
 	}
 }
 html:root body.tc-body <<nk-command>>:not(:disabled, :active, .nk-btn-quiet, .tc-import button:has(+ button)) {
-	box-shadow: inset 0 1px 0 var(--tpc-nk-relief-shine, transparent), 0 3px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 3px 0 0 var(--nk-button-border), 0 4px 4px var(--nk-cast);
+	box-shadow: inset 0 1px 0 var(--nk-button-shine, var(--tpc-nk-relief-shine, transparent)), 0 3px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 3px 0 0 var(--nk-button-border), 0 4px 4px var(--nk-cast);
 }
 /* Chrome gives this field a fixed width and cut "No file chosen" in its middle */
 html:root body.tc-body <<nk-file>> {
@@ -94,7 +106,7 @@ html:root body.tc-body <<nk-file>>::file-selector-button {
 	margin-inline-start: 1px;
 }
 html:root body.tc-body <<nk-file>>:not(:disabled)::file-selector-button {
-	box-shadow: inset 0 1px 0 var(--tpc-nk-relief-shine, transparent), 0 3px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 3px 0 0 var(--nk-button-border), 0 4px 4px var(--nk-cast);
+	box-shadow: inset 0 1px 0 var(--nk-button-shine, var(--tpc-nk-relief-shine, transparent)), 0 3px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 3px 0 0 var(--nk-button-border), 0 4px 4px var(--nk-cast);
 }
 
 /* ---------- Unfolds a list: flat, without a ground ---------- */

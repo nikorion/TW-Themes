@@ -217,6 +217,7 @@ nk-relief-lip: #C8E1FA47
 nk-relief-cast: #000000CC
 nk-relief-side: <<colour nk-kern-base-978>>
 nk-relief-shine: #E4F2FF40
+nk-relief-shine-deep: #E4F2FF40
 nk-tab-shade: #00000052
 nk-tiddler-shade: #00000099
 nk-tiddler-shade-near: #0000005C

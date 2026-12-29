@@ -226,6 +226,7 @@ const ROLES = {
 	"nk-relief-cast": ["#1E324B47", "#000000CC"],
 	"nk-relief-side": ["#1E324B", "#05080D"],
 	"nk-relief-shine": ["#FFFFFFB3", "#E4F2FF40"],
+	"nk-relief-shine-deep": ["#FFFFFF33", "#E4F2FF40"],
 	"nk-tab-shade": ["#222C391F", "#00000052"],
 	"nk-tiddler-shade": ["#222C3929", "#00000099"],
 	"nk-tiddler-shade-near": ["#222C393D", "#0000005C"],

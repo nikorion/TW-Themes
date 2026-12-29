@@ -45,9 +45,9 @@ nk-flexoki-green-600: #66800B
 nk-flexoki-green-700: #536907
 nk-flexoki-green-771: #105D09
 nk-flexoki-cyan-86: #C3ECDD
-nk-flexoki-cyan-150: #A2DECE
-nk-flexoki-cyan-178: #93D8C8
 nk-flexoki-cyan-200: #87D3C3
+nk-flexoki-cyan-228: #7FCCBC
+nk-flexoki-cyan-256: #77C5B5
 nk-flexoki-cyan-600: #24837B
 nk-flexoki-cyan-739: #00625B
 nk-flexoki-cyan-767: #005A54
@@ -141,9 +141,9 @@ nk-success-tx: <<colour nk-flexoki-green-700>>
 nk-download-bg: <<colour nk-flexoki-green-700>>
 nk-tab-line: <<colour nk-flexoki-base-300>>
 nk-tab-edge: <<colour nk-flexoki-base-279>>
-nk-button-bg: <<colour nk-flexoki-cyan-150>>
-nk-button-bg-hover: <<colour nk-flexoki-cyan-178>>
-nk-button-bg-active: <<colour nk-flexoki-cyan-200>>
+nk-button-bg: <<colour nk-flexoki-cyan-200>>
+nk-button-bg-hover: <<colour nk-flexoki-cyan-228>>
+nk-button-bg-active: <<colour nk-flexoki-cyan-256>>
 nk-button-danger: <<colour nk-flexoki-red-700>>
 nk-button-danger-hover: <<colour nk-flexoki-red-750>>
 nk-button-danger-active: <<colour nk-flexoki-red-800>>
@@ -276,6 +276,7 @@ nk-relief-lip: #FFFCF0
 nk-relief-cast: #100F0F38
 nk-relief-side: #100F0F
 nk-relief-shine: #FFFCF0B3
+nk-relief-shine-deep: #FFFCF033
 nk-search-bg: <<colour nk-inset>>
 nk-field-shade: #100F0F29
 nk-field-lip: transparent

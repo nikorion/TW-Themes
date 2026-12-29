@@ -271,6 +271,7 @@ nk-relief-lip: #FFFFFF
 nk-relief-cast: #00000038
 nk-relief-side: #000000
 nk-relief-shine: #FFFFFFB3
+nk-relief-shine-deep: #FFFFFF33
 nk-search-bg: <<colour nk-inset>>
 nk-tab-shade: #0000001A
 nk-title-rule: #DDDDDD
