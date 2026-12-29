@@ -1,7 +1,7 @@
 title: $:/themes/nikorion/bristol/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Bristol est un thème simple, proche de Vanilla, l’apparence par défaut de TiddlyWiki. Les tiddlers sont blancs et sans relief, avec une fine bordure, comme les fiches bristol qui donnent son nom au thème : ni fond de page, ni ombre, ni texture. Les couleurs sont celles de Vanilla, plus foncées là où elles étaient trop pâles pour bien se lire, et un mode sombre les reprend. Les thèmes //Folio// et //Kern// reposent sur Bristol : gardez-le installé si vous utilisez l’un d’eux.
+Bristol est un thème simple, proche de Vanilla, le thème de base de TiddlyWiki. Les tiddlers sont blancs et sans ombre, avec une fine bordure, comme les fiches bristol qui donnent son nom au thème : ni fond de page, ni texture ; seuls les commandes, les menus et les messages ont un léger relief. Les couleurs sont celles de Vanilla, plus foncées là où elles étaient trop pâles pour bien se lire, et un mode sombre les reprend. Les thèmes //Folio// et //Kern// reposent sur Bristol : gardez-le installé si vous utilisez l’un d’eux.
 
 ! Ce qu’il ajoute à Vanilla
 

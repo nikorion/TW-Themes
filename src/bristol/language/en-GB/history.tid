@@ -1,7 +1,7 @@
 title: $:/themes/nikorion/bristol/language/en-GB/history
 type: text/vnd.tiddlywiki
 
-* ''0.1.0'' (2026-12-27) -- Hello! A plain theme, close to Vanilla: flat tiddlers with a thin border, no backdrop and no shadow, Vanilla's colours made easier to read, and a dark mode.
+* ''0.1.0'' (2026-12-27) -- Hello! A plain theme, close to Vanilla: tiddlers with a thin border and no shadow, no backdrop, a slight relief for controls, menus and messages only, Vanilla's colours made easier to read, and a dark mode.
 * (2026-12-27) -- Notifications, alerts, the reload warning, drafts and modal windows show their sign alone, larger, without a disc behind it. They take the colours of the callouts, and so does the status of a plugin. Badges keep their bright edge.
 * (2026-12-27) -- With a Kern palette, a code block without a language has the same dark ground as the others; its marked lines could not be read in light mode.
 * (2026-12-27) -- Every list has the same background and the same discreet grey under the pointer: tags, fields, search, completion of the editor, lists of the browser. The text of a tag is dark again on a light tag in dark mode, in the list of tags and in the editor.

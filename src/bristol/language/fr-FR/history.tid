@@ -1,7 +1,7 @@
 title: $:/themes/nikorion/bristol/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
-* ''0.1.0'' (2026-12-27) -- Bonjour ! Un thème simple, proche de Vanilla : des tiddlers sans relief à fine bordure, ni fond de page ni ombre, les couleurs de Vanilla rendues plus lisibles, et un mode sombre.
+* ''0.1.0'' (2026-12-27) -- Bonjour ! Un thème simple, proche de Vanilla : des tiddlers sans ombre à fine bordure, pas de fond de page, un léger relief pour les seuls commandes, menus et messages, les couleurs de Vanilla rendues plus lisibles, et un mode sombre.
 * (2026-12-27) -- Notifications, alertes, avertissement de rechargement, brouillons et fenêtres modales montrent leur signe seul, plus grand, sans rond derrière. Ils prennent les couleurs des callouts, comme le statut d’un plugin. Les badges gardent leur contour vif.
 * (2026-12-27) -- Avec une palette Kern, un bloc de code sans langage a le même fond sombre que les autres ; ses lignes marquées étaient illisibles en mode clair.
 * (2026-12-27) -- Toutes les listes ont le même fond et le même gris discret sous le pointeur : tags, champs, recherche, complétion de l’éditeur, listes du navigateur. Le texte d’un tag redevient sombre sur un tag clair en mode sombre, dans la liste des tags et dans l’éditeur.
