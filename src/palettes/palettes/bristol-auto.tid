@@ -192,7 +192,6 @@ nk-message-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol"
 nk-footnote-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-footnote-bg"/>
 nk-highlight-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-highlight-bg"/>
 nk-highlight-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-highlight-tx"/>
-nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-bg"/>
 nk-insert-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-insert-bg"/>
 nk-delete-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-delete-bg"/>
 nk-button-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-button-bg"/>
@@ -202,6 +201,7 @@ nk-highlight-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bris
 nk-highlight-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-highlight-link-ext"/>
 nk-highlight-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-highlight-link-visited"/>
 nk-code-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-tx"/>
+nk-search-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-search-tx"/>
 nk-tag-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-bg"/>
 nk-tag-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-tx"/>
 nk-hl-comment: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-hl-comment"/>
@@ -285,7 +285,6 @@ nk-success-badge-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/
 nk-warning-badge-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-warning-badge-icon"/>
 nk-danger-badge-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-danger-badge-icon"/>
 nk-sidebar-tab-on: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-sidebar-tab-on"/>
-nk-inline-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-inline-code-edge"/>
 nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-head"/>
 nk-code-head-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-head-tx"/>
 nk-code-blue: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-blue"/>
@@ -305,7 +304,23 @@ nk-code-purple-bar: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bri
 nk-code-magenta: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-magenta"/>
 nk-code-magenta-bar: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-magenta-bar"/>
 nk-thead-dark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-dark"/>
+nk-thead-dark-row: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-dark-row"/>
+nk-thead-dark-foot: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-dark-foot"/>
+nk-thead-dark-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-dark-tx"/>
 nk-thead-light: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-light"/>
+nk-thead-light-row: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-light-row"/>
+nk-thead-light-foot: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-light-foot"/>
+nk-thead-light-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-light-tx"/>
+nk-selection-on-light: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-on-light"/>
+nk-selection-on-light-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-on-light-tx"/>
+nk-selection-on-light-code: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-on-light-code"/>
+nk-selection-on-dark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-on-dark"/>
+nk-selection-on-dark-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-on-dark-tx"/>
+nk-selection-on-dark-code: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-on-dark-code"/>
+nk-selection-tone: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-tone"/>
+nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-bg"/>
+nk-selection-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-tx"/>
+nk-selection-code: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-code"/>
 nk-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-edge"/>
 nk-code-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-line"/>
 nk-code-mark-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-mark-ink"/>
@@ -364,7 +379,6 @@ nk-relief-side: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol
 nk-relief-shine: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-relief-shine"/>
 nk-relief-shine-deep: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-relief-shine-deep"/>
 nk-search-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-search-bg"/>
-nk-search-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-search-tx"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tab-shade"/>
 nk-title-rule: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-title-rule"/>
 nk-head-iris-1: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-head-iris-1"/>
@@ -413,4 +427,3 @@ nk-tag-light-grey: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bris
 nk-tag-l: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-l"/>
 nk-tag-c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-c"/>
 nk-tag-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tag-ink"/>
-nk-inline-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-inline-code-bg"/>

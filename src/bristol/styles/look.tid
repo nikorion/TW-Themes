@@ -60,11 +60,6 @@ html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button:is(:hover, 
 	fill: var(--tpc-tiddler-controls-foreground-hover);
 }
 
-/* Code in highlighted text keeps an opaque ground: its colour is made for the grounds of the text and of the callouts */
-html body.tc-body :is(mark, .tc-inline-style) :not(pre) > code,
-html body.tc-body :is(mark, .tc-inline-style) > code {
-	background-color: var(--tpc-code-background);
-}
 /* Links on a tinted ground (callouts, header cells, messages, notices): the tones the palette made for highlighted
    text, deeper in light mode so that they stay at 7:1 (choice of the user, 2026-12-25) */
 html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {

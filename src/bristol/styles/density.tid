@@ -124,7 +124,7 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 	/* Text: 16px as on a touch screen, the lines closer. A line height changed by the user in the
 	   settings of Vanilla wins. */
 	:root:root {
-		<%if [{$:/themes/tiddlywiki/vanilla/metrics/bodylineheight}match[27px]] %>--tp-body-line-height: 25px;<%endif%>
+		<%if [{$:/themes/tiddlywiki/vanilla/metrics/bodylineheight}match[27px]] %>--tp-body-line-height: 26px;<%endif%>
 		<%if [{$:/themes/tiddlywiki/vanilla/metrics/lineheight}match[24px]] %>--tp-line-height: 22px;<%endif%>
 		--nk-site-title-scale: 0.82; /* read by the sheet of the site title of each theme */
 		/* headings of the notes and of the prose mode of the editor (styles/typography, styles/codemirror) */

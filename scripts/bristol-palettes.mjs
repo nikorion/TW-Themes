@@ -5,9 +5,9 @@
 //                                         (then node scripts/palettes.mjs writes bristol-auto.tid)
 //
 // Choice of the user (2026-12-27, board C:\transit\TW-Themes\palettes-vanilla\planche.html, direction A):
-// neutral greys, blue links, midnight blue titles, yellow tags and raspberry code, as in Vanilla. The
-// raspberry is kept because it belongs to the identity of Vanilla (user, the same day), although Folio
-// gave it up. Refused: greys tinted with blue (B), titles and tags without colour (C).
+// neutral greys, blue links, midnight blue titles, yellow tags, as in Vanilla. Bristol no longer follows the identity of
+// Vanilla (user, 2026-12-29): clear, a white ground in light mode, deep and vibrant colours, never flashy; the inline
+// code lost its raspberry first. Refused: greys tinted with blue (B), titles and tags without colour (C).
 //
 // Organised after Flexoki (Steph Ango), in the same three layers as Folio:
 //   1. base colours: 8 hues and a grey, in numbered steps (nk-vanilla-<hue>-<step>), only those in use;
@@ -23,7 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { CODE_HUES, KIND_HUES, kindIcons } from "./kinds.mjs";
+import { CODE_HUES, KIND_HUES, blackAndWhiteLines, kindIcons, selectionLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -54,12 +54,10 @@ const NAVY = degrees("#182955"); // the titles of Vanilla
 // Near duplicates: the script finds each tone on its own, and some land a hair apart. The first one gives way to the
 // second, which keeps every threshold (the deeper of two texts, the paler of two grounds in light mode; choice of the
 // user, 2026-12-27, on a board). Not merged: the greys of the
-// surfaces, the raspberry of the code in light mode.
+// surfaces, the raspberry of the search in light mode.
 // Veil of the fields over what holds them (nk-relief-ground), so that they take the tint of a callout. Light mode: over a
 // tiddler, it gives the ground of the editor; dark mode: between the tiddler and the page (user, 2026-12-29)
 const VEIL = { light: "#00000007", dark: "#00000040" };
-// Ground of the code within the text, dark mode
-const CODE_WASH = "#FFFFFF0A";
 const MERGED = {
 	light: {
 		"blue-675": "blue-689", "blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
@@ -174,7 +172,6 @@ function build(mode) {
 	// the links on it are lightened below
 	set("highlight-bg", "yellow", HIGHLIGHT);
 	set("highlight-tx", "base", by("#000000", "white"));
-	set("selection-bg", "blue", tint("blue", by(0.9, 0.27), by(0.05, 0.07)));
 	set("insert-bg", "green", by(tone(0.93, 0.07, "green"), tone(0.31, 0.06, "green")));
 	set("delete-bg", "red", by(tone(0.92, 0.05, "red"), tone(0.31, 0.07, "red")));
 	// Plain buttons, at rest, hovered and pressed: a blue that stands out (choice of the user, 2026-12-28, on a board)
@@ -205,16 +202,14 @@ function build(mode) {
 	const grounds = tints.filter((l) => /-(body|thead-\w+):|^nk-thead-\w+:/.test(l)).map((l) => l.split(": ")[1]);
 	// The same links on a tinted ground, a little deeper in light mode where it needs it
 	for (const [role, tone] of Object.entries(LINKS)) {
-		const on = [...grounds, ...["bg-2", "surface", "alert-bg", "message-bg", "footnote-bg", "selection-bg", "highlight-bg"].map(hex)];
+		const on = [...grounds, ...["bg-2", "surface", "alert-bg", "message-bg", "footnote-bg", "highlight-bg"].map(hex)];
 		set(`highlight-${role}`, tone[0], link(tone, toOklch(hex(role))[0], on, true));
 	}
 
-	// Code within the text: the raspberry of Vanilla, on its own ground and on the tinted ones (not on highlighted
-	// text: the code has its own opaque ground there, styles/look of Bristol). Dark mode (choices of the user, 2026-12-29,
-	// on a board): a wash of white instead of a black ground, foreign to the callouts, and the hue of the light mode (a
-	// hue nearer to orange, 28°, tried the same day, strayed from it); as vivid as the gamut allows at Lc 75 on that wash
-	const wash = (g) => (dark ? toHex(over(parse(CODE_WASH), parse(g))) : g);
-	set("code-tx", "red", text(by(0.56, 0.7), by(0.18, 0.2), "red", [...grounds, ...["code-bg", "bg", "surface"].map(hex)].map((b) => [wash(b), 7, 75])));
+	// Code within the text: the colour of the text (user, 2026-12-29; the raspberry of Vanilla before). What is typed in the
+	// search of the sidebar keeps that raspberry (user, the same day, on a board)
+	set("code-tx", "base", TX);
+	set("search-tx", "red", by("#9F002D", "#FFC6C7"));
 
 	// Tags: the yellow of Vanilla, under a dark ink in both modes (white on it, in Vanilla, is at 1.6:1)
 	set("tag-bg", "yellow", by("#EECC66", tone(0.8, 0.105, "yellow")));
@@ -256,18 +251,15 @@ function build(mode) {
 
 	// Heading of the code blocks of TW-Components: pale in light mode, unlike Folio, to stay light on the page
 	const bar = (hue) => text(0.6, HUES[hue][1], hue, [[hex("code-mark"), 3, 0]]);
-	const grey = toHex(over({ ...parse(TX), a: 0.22 }, parse(hex("bg"))));
 	const blocks = [
 		// The main tab of the sidebar that is shown, brighter than the others: the ground of the tiddlers in light
 		// mode, a lighter grey in dark mode. In both: a key of one mode only is empty in the Auto palette in the
 		// other mode, and an empty variable switches off the fallback of the stylesheets.
 		...by(["nk-sidebar-tab-on: <<colour nk-bg>>"], ["nk-sidebar-tab-on: #474747"]),
-		...by([`nk-inline-code-edge: ${SCALES.base[200]}`], ["nk-inline-code-edge: #FFFFFF29", `nk-inline-code-bg: ${CODE_WASH}`]),
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${by(SCALES.base[900], SCALES.base.white)}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
-		// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark
-		// mode, the darkest ground, and that grey (choice of the user, 2026-12-28, on a board)
-		...by([`nk-thead-dark: ${grey}`, "nk-thead-light: transparent"], [`nk-thead-dark: ${SCALES.base.black}`, `nk-thead-light: ${grey}`]),
+		...blackAndWhiteLines(mode, "#262626", "#FFFFFF"),
+		...selectionLines(mode, { deep: "#0E4E94", paper: "#FFFFFF", pale: "#B9CFFF", ink: "#0F0F0F" }),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
 		`nk-code-mark-ink: ${by("25%", "10%")}`, `nk-code-mark-tone: ${by("#000000", "#FFFFFF")}`,
 		`nk-code-tab: ${by("#0000001F", "#FFFFFF1C")}`, `nk-code-hover: ${by("#00000012", "#FFFFFF0F")}`, `nk-code-sheen: ${by("#FFFFFF80", "#FFFFFF1F")}`,
@@ -291,7 +283,7 @@ function build(mode) {
 		// light at their foot; shade cast by what stands out, tone of its side, light on its upper rim
 		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${by("#0000002E", "#000000E6")}`, `nk-relief-lip: ${by("#FFFFFF", "#FFFFFF40")}`,
 		`nk-relief-cast: ${by("#00000038", "#000000CC")}`, "nk-relief-side: #000000", `nk-relief-shine: ${by("#FFFFFFB3", "#FFFFFF38")}`, `nk-relief-shine-deep: ${by("#FFFFFF33", "#FFFFFF38")}`,
-		"nk-search-bg: <<colour nk-inset>>", "nk-search-tx: <<colour nk-code-tx>>", // raspberry (user, 2026-12-29, on a board)
+		"nk-search-bg: <<colour nk-inset>>",
 		`nk-tab-shade: ${by("#0000001A", "#00000052")}`, `nk-title-rule: ${hex("ui-2")}`,
 	];
 	// Colours of the tags: those of Folio, with the ink of this palette, and a greener yellow: the default tag

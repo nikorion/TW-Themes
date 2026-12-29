@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KIND_HUES, codeTints, gouacheTints, kindIcons } from "./kinds.mjs";
+import { KIND_HUES, blackAndWhiteLines, codeTints, gouacheTints, kindIcons, selectionLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -177,14 +177,9 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 // line above, for a little relief. The system shown, and the one under the pointer: a wash, dark where the heading is as
 // light as its text allows, light on the deeper headings of the dark mode. nk-code-line: the edge of a block with a grey
 // heading; in dark mode that heading is too close to the paper to draw an edge, so the base 800
-const codeTones = (mode, grey) => [
-	// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark mode,
-	// the darkest ground, and that grey (choice of the user, 2026-12-28, on a board)
-	...(mode === "dark" ? [`nk-thead-dark: ${FLEXOKI.base.black}`, `nk-thead-light: ${grey}`] : [`nk-thead-dark: ${grey}`, "nk-thead-light: transparent"]),
-	// Inline code: edge and ground are washes of the text colour, which take the colour of what they lie on (requests of
-	// the user, 2026-12-24 for the dark mode, where a nearly black ground was ugly in a coloured callout, 2026-12-29 for
-	// the light mode); on the tiddler, the edge comes out as the base 850 in dark mode
-	...(mode === "dark" ? ["nk-inline-code-edge: #E6E4D91F", "nk-inline-code-bg: #E6E4D908"] : ["nk-inline-code-edge: #2827261F", "nk-inline-code-bg: #28272608"]),
+const codeTones = (mode) => [
+	...blackAndWhiteLines(mode, "#282726", FLEXOKI.base.paper),
+	...selectionLines(mode, { deep: "#164F4A", paper: FLEXOKI.base.paper, pale: "#A2DECE", ink: FLEXOKI.base.black }),
 	// The main tab of the sidebar that is shown: the paper in light mode, brighter than the others; the theme mixes one in dark mode
 	...(mode === "dark" ? [] : ["nk-sidebar-tab-on: <<colour nk-bg>>"]),
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
@@ -230,7 +225,7 @@ const TONED = {
 	"icon": { dark: (hex) => ["base", hex("tx-muted")] },
 	// Tag pills, dark mode: solid cyan, black ink (gouache, 2026-12-22). Before, from 2026-12-19: the cyan
 	// 150 on the most vivid deep teal. Light mode unchanged.
-	"tag-bg": { dark: () => solid("cyan", 60) },
+	"tag-bg": { light: () => ["cyan", inGamut(0.91, 0.047, rad(171))], dark: () => solid("cyan", 60) }, // light: a hair from the cyan 100
 	// Highlighted text (mark, @@). Light mode (request of the user, 2026-12-22: the hues of the dark
 	// mode): a pale blue, OKLCH 0.92 0.04 234, as far
 	// from the paper as the yellow it replaces (OKLab 0.087 and 0.084). The blue 50 of Flexoki was too
@@ -249,14 +244,6 @@ const TONED = {
 	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
 	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
 	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
-	// Text selected with the mouse: turquoise in both modes (choice of the user, 2026-12-22). Light mode: the
-	// cyan 100 of Flexoki, lightened just until text and links keep their levels, a wash of the ink of the
-	// tags and buttons (choice of the user, same day; #A6FFFE before, as vivid as a highlighter pen; #B9EEDB
-	// refused). Dark mode: OKLCH hue 195, as vivid as the gamut allows where text and links keep their own
-	// colours at the levels they have on the tiddler (7:1, Lc 65 for the links). The links are near their
-	// limit there: a blue that passes is too faint or looks like the highlight (hues 234 and 262). Refused the same day: the blue 700 under light text
-	// (too strong, it changed the colour of the text), a mid blue (links at 4.6:1)
-	"selection-bg": { light: () => ["cyan", inGamut(0.91, 0.047, rad(171))], dark: () => ground("cyan", 0.1, rad(195)) },
 	// Selection in the editor, light mode: OKLCH 0.882 0.065 240, the blue that stands out most from the
 	// editor where the darkened code reaches Lc 75; on the blue 150 even black hardly does (2026-12-22)
 	"editor-selection-bg": { light: () => ["blue", inGamut(0.882, 0.065, rad(240))] },
@@ -295,9 +282,8 @@ const ROLES = [
 	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the
 	// user, 2026-12-23: too pale before); see codeTones
 	["code-ground", "base", "50", "black"],
-	// Inline code: the text colour on the ground of the tiddler, with a thin edge (nk-inline-code-edge; choice of the
-	// user, 2026-12-24, board C:\transit\TW-Themes\lot-2026-12-24, 6-code-dans-le-texte, variant B). A raspberry
-	// tried for a day drew the eye before the links; before it, the text colour on the base 100 / 850, no edge
+	// Code: the paper (inline code: styles/typography of Bristol, without a key of its own). A raspberry tried for a day
+	// drew the eye before the links
 	["code-bg", "base", "paper", "950"],
 	// Inline code in the CodeMirror editor, whose own ground is close to code-bg: the former grey, or it would not be seen
 	["surface", "base", "100", "900"], // tabs, table header, drop-down tabs
@@ -333,11 +319,7 @@ const ROLES = [
 	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
-	// Text selected with the mouse, apart from highlighted text (request of the user, 2026-12-22: the blue
-	// 150 and 800 looked too much like it): turquoise (TONED), under text and links that keep their colours
 	// The CodeMirror editor has a blue of its own: it draws the selection behind the colours of the code
-	["selection-bg", "cyan", "100", "900"],
-	// (in dark mode the grey 800 and the purple 800 were tried and refused, 2026-12-22)
 	["editor-selection-bg", "blue", "150", "800"],
 	["editor-match-bg", "blue", "50", "900"], // the other occurrences of the selected word (TONED)
 	["footnote-bg", "blue", "50", "950"],
@@ -377,7 +359,7 @@ const ROLES = [
 	// The same links on a tinted ground (highlighted text, callouts, header cells, page, notices; styles/links and
 	// styles/components), deeper in light mode, those of the text in dark mode
 	...[["highlight-link", "cyan"], ["highlight-link-ext", "blue"], ["highlight-link-visited", "purple"]]
-		.map(([k, hue]) => [k, hue, "600", "400", ["highlight-bg", "bg-2", "surface", "alert-bg", "message-bg", "footnote-bg", "selection-bg"].map((b) => [b, 7, 75])]),
+		.map(([k, hue]) => [k, hue, "600", "400", ["highlight-bg", "bg-2", "surface", "alert-bg", "message-bg", "footnote-bg"].map((b) => [b, 7, 75])]),
 	// Plain site title and tiddler titles (choice of the user, 2026-12-21): the magenta of Flexoki, 600 as it
 	// is in light mode; in dark mode its 400 (#CE5D97, Lc 35) lightened just to Lc 45. Large text only.
 	["site-title", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
@@ -440,7 +422,7 @@ const EDITOR_SELECTION_TX = { light: "base-black", dark: "base-paper" };
 // keeps every threshold (choice of the user, 2026-12-27, on a board). Not merged: the ground of the code blocks in
 // light mode (base-34), on which the marked lines would stand out less.
 const MERGED = {
-	light: { "base-304": "base-300", "cyan-100": "cyan-86" },
+	light: { "base-304": "base-300" },
 	dark: { "base-290": "base-277", "blue-899": "blue-887" },
 };
 
@@ -614,7 +596,7 @@ function build(mode) {
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
 		...kindTints, ...kindIcons(mode, kindTints, (kind) => hex(`${kind}-line`)),
-		...codeTones(mode, toHex(over({ ...parse(hex("tx")), a: 0.22 }, parse(hex("bg"))))),
+		...codeTones(mode),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),
 		"nk-knob-edge: <<colour nk-highlight-link>>",

@@ -223,19 +223,135 @@ html :is(input, textarea)::placeholder {
 	font-size-adjust: 0.536;
 }
 
-/* Inline code (choice of the user, 2026-12-19): the monospace font carries the cue, on a lightly
-   tinted background (code-background) with the small radius of the scale; no border of Vanilla,
-   but a thin edge if the palette has one (nk-inline-code-edge). It stays open where a code is cut at
-   the end of a line, so that its parts read as one code (choice of the user, 2026-12-23; closed parts
-   looked like two codes). A real border: Firefox draws an inner shadow wrong there.
-   Its colour (code-foreground) is up to the palette: never a hue of the links, or it looks like one. A
-   palette may give it a ground of its own, translucent, that takes the colour of what it lies on, a
-   callout for instance (nk-inline-code-bg; request of the user, 2026-12-24). */
-html :not(pre) > code {
-	background-color: var(--tpc-nk-inline-code-bg, var(--tpc-code-background));
-	border: 1px solid var(--tpc-nk-inline-code-edge, transparent);
+/* Inline code (choices of the user, 2026-12-29, on boards; the same in every theme): the text around it with a hint
+   of a tone, a thin edge and a light ground of that tone. The tone is a grey of the palette, or that of the nearest
+   callout, table or highlighted passage. Each container sets it (--nk-inline-tone), so a table inside a callout keeps
+   its own colours. Everything is mixed from keys that exist anyway: no key of its own. */
+html {
+	--nk-inline-tone: var(--tpc-nk-note-icon, var(--tpc-foreground));
+}
+html .nk-callout-content {
+	--nk-inline-tone: var(--nk-components-icon, color-mix(in srgb, var(--nk-components-line) 60%, var(--tpc-nk-tint-tx, var(--tpc-foreground))));
+	--nk-inline-ground: initial;
+	--nk-inline-tint: initial;
+}
+/* The hue of a table is that of its thead-* class (TW-Components) */
+html :is(td, th) {
+	--nk-inline-tone: var(--nk-table-ink, color-mix(in srgb, var(--nk-thead-hue, var(--tpc-nk-note-icon, var(--tpc-foreground))) 60%, var(--tpc-nk-tint-tx, var(--tpc-foreground))));
+	--nk-inline-ground: initial;
+	--nk-inline-tint: initial;
+}
+/* On a deeper ground (headings and totals of a table, highlighted text), the code goes towards the paper and keeps the
+   colour of the text: darker, it would fall under 7:1 and Lc 75 */
+html :is(th, thead td, tfoot td, mark, .tc-inline-style, .cm-tw-highlight) {
+	--nk-inline-ground: color-mix(in srgb, var(--tpc-tiddler-background) 30%, transparent);
+	--nk-inline-tint: 0%;
+}
+/* A black or a white table (thead-dark, thead-light) has nothing of the paper: a veil of its own text */
+html table:is(.thead-dark, .thead-light) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	--nk-inline-ground: color-mix(in srgb, var(--nk-table-ink) 8%, transparent);
+}
+html :is(mark, .tc-inline-style, .cm-tw-highlight) {
+	--nk-inline-tone: color-mix(in srgb, var(--tpc-highlight-background) 35%, var(--tpc-highlight-foreground));
+}
+/* Highlighted text in a callout: the tone of its title, a little softened (choice of the user, 2026-12-29, on a board).
+   The highlighter of the palette may have the very colour of a callout: blue on blue in Folio. Its links take the colour
+   of the text, sure to be read there. Not in a table inside the callout, whose colours are its own. */
+html .nk-callout-content mark:not(.nk-code-line, .nk-callout-content :is(td, th) *) {
+	background-color: var(--nk-mark-bg);
+}
+html .nk-callout-content :is(mark:not(.nk-code-line), .tc-inline-style):not(.nk-callout-content :is(td, th) *) {
+	--nk-inline-tone: inherit;
+	--nk-thead-link: currentColor;
+	--nk-mark-bg: color-mix(in srgb, var(--nk-components-head, color-mix(in srgb, var(--nk-components-hue) 15%, var(--tpc-tiddler-background))) 65%, var(--nk-components-body, color-mix(in srgb, var(--nk-components-hue) 5%, var(--tpc-tiddler-background))));
+	color: var(--tpc-nk-tint-tx, var(--tpc-foreground));
+}
+/* The ground of the highlighter stops a pixel before the ends of its text, or its edge would show between two pieces of
+   selected text */
+html .tc-inline-style {
+	background: linear-gradient(var(--nk-mark-bg, var(--tpc-highlight-background)), var(--nk-mark-bg, var(--tpc-highlight-background))) 50% 0 / calc(100% - 2px) 100% no-repeat;
+}
+/* A tight frame, as tall as the letters (21px for lines of 26px), so that the frames of two lines never touch. Its four
+   lines are painted inside, with no border and no padding: the browsers leave both out of the selection, where they
+   stood like brackets around the code (refused by the user, 2026-12-29). A whole border is also 2px taller, and Firefox
+   draws an inner shadow wrong where a code is cut at the end of a line. It stays open there, so that its parts read as one code (choice of the user, 2026-12-23).
+   line-height: at that of the text, a line with code came out 1px taller than the others in Chrome.
+   Also the inline code of the editor in prose mode (its colour: styles/codemirror). */
+html :not(pre) > code,
+html .cm-editor.cm-tw-prose .cm-tw-inline-code {
+	--nk-inline-edge: color-mix(in srgb, var(--nk-inline-tone) 45%, transparent);
+	padding: 0;
+	border: 0;
 	border-radius: var(--nk-radius-s, 2px);
-	padding: calc(0.1em - 1px) calc(0.3em - 1px);
+	background: linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 0 / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 100% / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 0 / 1px 100% no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 100% 0 / 1px 100% no-repeat,
+		var(--nk-inline-ground, color-mix(in srgb, var(--nk-inline-tone) 6%, transparent));
+	line-height: 1;
+}
+html :not(pre) > code {
+	color: color-mix(in srgb, var(--nk-inline-tone) var(--nk-inline-tint, 30%), currentColor);
+}
+/* In a heading, whose lines are closer for their size, a little smaller than the text: at the same size, the frames of
+   two lines overlapped (choice of the user, 2026-12-29, on a board) */
+html :is(h1, h2, h3, h4, h5, h6) :not(pre) > code,
+html :is(h1, h2, h3, h4, h5, h6) > code,
+html .cm-editor.cm-tw-prose .cm-tw-heading .cm-tw-inline-code {
+	font-size: 0.86em;
+}
+
+/* Text selected with the mouse, inverted: light text on a deep colour in light mode, the reverse in dark mode (choice of
+   the user, 2026-12-29, on a board). In a callout, the colour of the callout; on a black or a white table, what stands
+   out there. No frame around the code: the grounds alone set things apart, that of the code a step further from the text.
+   The colours are set on the containers: ::selection reads them on the element whose text is selected. */
+html {
+	--nk-sel: var(--tpc-selection-background);
+	--nk-sel-tx: var(--tpc-selection-foreground);
+	--nk-sel-code: var(--tpc-nk-selection-code, var(--tpc-selection-background));
+}
+html .nk-callout {
+	--nk-sel: color-mix(in srgb, var(--nk-components-icon, var(--nk-components-line)) var(--tpc-nk-selection-tone, 68%), var(--tpc-foreground));
+	--nk-sel-tx: var(--tpc-nk-selection-tx, var(--tpc-tiddler-background));
+	--nk-sel-code: color-mix(in srgb, var(--nk-sel) 72%, var(--tpc-foreground));
+}
+html table.thead-dark {
+	--nk-sel: var(--tpc-nk-selection-on-dark, #d0d0d0);
+	--nk-sel-tx: var(--tpc-nk-selection-on-dark-tx, #151515);
+	--nk-sel-code: var(--tpc-nk-selection-on-dark-code, #e4e4e4);
+}
+html table.thead-light {
+	--nk-sel: var(--tpc-nk-selection-on-light, #3a3a3a);
+	--nk-sel-tx: var(--tpc-nk-selection-on-light-tx, #fff);
+	--nk-sel-code: var(--tpc-nk-selection-on-light-code, #262626);
+}
+html ::selection {
+	background-color: var(--nk-sel);
+	color: var(--nk-sel-tx);
+}
+/* A selected picture stays visible under a veil of it */
+html img::selection {
+	background-color: color-mix(in srgb, var(--nk-sel) 35%, transparent);
+}
+/* Some words of the code blocks have their colour from this property, which wins over color. The editor has its own rules */
+html :not(.cm-editor, .cm-editor *)::selection {
+	-webkit-text-fill-color: var(--nk-sel-tx);
+}
+html :not(pre) > code::selection,
+html :not(pre) > code ::selection {
+	background-color: var(--nk-sel-code);
+}
+/* When the screen is not at 100%, Chrome leaves a hairline of the ground between two pieces of selection: they overlap by
+   a pixel around a code and a highlighted passage, by half of one around links and the styles of the text */
+html :is(:not(pre) > code, mark:not(.nk-code-line), .tc-inline-style) {
+	margin-inline: -1px;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) :is(a.tc-tiddlylink, a.tc-tiddlylink-external, strong, em, u, s):not(.tc-btn-invisible) {
+	margin-inline: -0.5px;
+}
+/* After the icon of a link */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) a:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, :has(img, svg)) {
+	margin-inline-end: -1px;
 }
 
 /* Images of the text: rounded corners and a light relief (request of the user, 2026-12-20) */

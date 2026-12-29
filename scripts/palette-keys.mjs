@@ -33,7 +33,7 @@ export const KEYS = {
 	"muted-foreground": "tx-muted", "network-activity-foreground": "success",
 	"notification-background": "message-bg", "notification-border": "notification-line",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
-	"selection-background": "selection-bg", "selection-foreground": "currentColor", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
+	"selection-background": "=nk-selection-bg", "selection-foreground": "=nk-selection-tx", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
 	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-muted",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
@@ -43,7 +43,7 @@ export const KEYS = {
 	"static-alert-foreground": "tx-muted",
 	"tab-background-selected": "bg", "tab-background": "surface", "tab-border-selected": "tab-edge", "tab-border": "tab-edge", "tab-divider": "tab-line",
 	"tab-foreground-selected": "=tab-foreground", "tab-foreground": "tx-2",
-	"table-border": "ui-2", "table-footer-background": "surface-2", "table-header-background": "surface",
+	"table-border": "ui-2", "table-footer-background": "surface", "table-header-background": "surface-2", // the header stands out more than the total (user, 2026-12-29)
 	"tag-background": "tag-bg", "tag-foreground": "tag-tx",
 	"testcase-accent-level-1": "testcase-1", "testcase-accent-level-2": "testcase-2", "testcase-accent-level-3": "testcase-3",
 	"tiddler-background": "=background", "tiddler-border": "ui-2",

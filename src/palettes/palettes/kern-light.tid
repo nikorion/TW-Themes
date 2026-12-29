@@ -9,11 +9,9 @@ nk-kern-base-paper: #FAFCFE
 nk-kern-base-0: #FFFFFF
 nk-kern-base-50: #F2F7FB
 nk-kern-base-61: #F0F5F9
-nk-kern-base-83: #E4F2FF
 nk-kern-base-100: #E5EEF5
 nk-kern-base-150: #D7E5F0
 nk-kern-base-200: #CBDBE7
-nk-kern-base-245: #C2CED7
 nk-kern-base-300: #ADC1CF
 nk-kern-base-400: #8B9EAC
 nk-kern-base-500: #6B7F8D
@@ -113,8 +111,8 @@ nk-info-tx: <<colour nk-kern-blue-600>>
 nk-surface: <<colour nk-kern-base-150>>
 nk-tab-edge: <<colour nk-kern-base-300>>
 nk-table-line: <<colour nk-kern-base-200>>
-nk-table-foot: <<colour nk-kern-base-150>>
-nk-table-head: <<colour nk-kern-base-100>>
+nk-table-foot: <<colour nk-kern-base-100>>
+nk-table-head: <<colour nk-kern-base-150>>
 nk-tag-bg: <<colour nk-kern-base-150>>
 nk-tag-tx: <<colour nk-kern-base-850>>
 nk-testcase-1: <<colour nk-kern-blue-200>>
@@ -171,8 +169,6 @@ nk-code-purple-bar: <<colour nk-kern-purple-600>>
 nk-code-magenta: <<colour nk-kern-magenta-700>>
 nk-code-magenta-bar: <<colour nk-kern-magenta-600>>
 nk-code-edge: 100%
-nk-thead-dark: <<colour nk-kern-base-245>>
-nk-thead-light: transparent
 nk-code-line: <<colour nk-kern-base-700>>
 nk-code-mark-ink: 25%
 nk-code-mark-tone: <<colour nk-kern-base-1000>>
@@ -182,11 +178,9 @@ nk-code-sheen: #FFFFFF1F
 nk-editor-selection-bg: <<colour nk-kern-blue-100>>
 nk-editor-selection-tx: <<colour nk-kern-base-black>>
 nk-editor-match-bg: <<colour nk-kern-blue-50>>
-nk-selection-bg: <<colour nk-kern-base-83>>
 nk-highlight-link: <<colour nk-kern-blue-800>>
 nk-highlight-link-ext: <<colour nk-kern-blue-800>>
 nk-highlight-link-visited: <<colour nk-kern-purple-800>>
-nk-inline-code-edge: <<colour nk-kern-base-200>>
 nk-button-bg: <<colour nk-kern-blue-180>>
 nk-button-bg-hover: <<colour nk-kern-blue-208>>
 nk-button-bg-active: <<colour nk-kern-blue-242>>
@@ -292,6 +286,24 @@ nk-tint-gloss-85: rgba(255, 255, 255, 0.34)
 nk-tint-glare: rgba(255, 255, 255, 0.07)
 nk-tint-glare-55: rgba(255, 255, 255, 0.0385)
 nk-tint-glare-85: rgba(255, 255, 255, 0.0595)
+nk-thead-dark: #121821
+nk-thead-dark-row: #202C3C
+nk-thead-dark-foot: #343F4E
+nk-thead-dark-tx: #FCFCFF
+nk-thead-light: #E6E8EA
+nk-thead-light-row: #FFFFFF
+nk-thead-light-foot: #F4F4F5
+nk-thead-light-tx: #202C3C
+nk-selection-on-light: #00538C
+nk-selection-on-light-tx: #FCFCFF
+nk-selection-on-light-code: #04416D
+nk-selection-on-dark: #9DDBFF
+nk-selection-on-dark-tx: #0D141E
+nk-selection-on-dark-code: #B8E4FF
+nk-selection-tone: 92%
+nk-selection-bg: <<colour nk-selection-on-light>>
+nk-selection-tx: <<colour nk-selection-on-light-tx>>
+nk-selection-code: <<colour nk-selection-on-light-code>>
 nk-info-line: #005C94
 nk-success-line: #00694A
 nk-warning-line: #896E00
@@ -404,7 +416,7 @@ pre-background: <<colour nk-pre-bg>>
 pre-border: <<colour nk-pre-line>>
 primary: <<colour nk-link>>
 selection-background: <<colour nk-selection-bg>>
-selection-foreground: currentColor
+selection-foreground: <<colour nk-selection-tx>>
 select-tag-background:
 select-tag-foreground:
 sidebar-button-foreground: <<colour foreground>>

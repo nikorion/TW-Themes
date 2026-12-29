@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KERN_COLOURS, KERN_GREY, kernLines, kindIcons, kindTints } from "./kinds.mjs";
+import { KERN_COLOURS, KERN_GREY, blackAndWhiteLines, kernLines, kindIcons, kindTints, selectionLines } from "./kinds.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
 
@@ -113,8 +113,9 @@ const ROLES = {
 	"nk-surface": ["base-150", "base-950"],
 	"nk-tab-edge": ["base-300", "base-700"],
 	"nk-table-line": ["base-200", "base-800"],
-	"nk-table-foot": ["base-150", "#263345"],
-	"nk-table-head": ["base-100", "base-850"],
+	// The header stands out more than the total: deeper in light mode, lighter in dark mode (user, 2026-12-29)
+	"nk-table-foot": ["base-100", "base-850"],
+	"nk-table-head": ["base-150", "#263345"],
 	"nk-tag-bg": ["base-150", "base-800"],
 	"nk-tag-tx": ["base-850", "base-150"],
 	"nk-testcase-1": ["blue-200", "blue-700"],
@@ -176,27 +177,20 @@ const ROLES = {
 	"nk-code-magenta": ["magenta-700", "magenta-800"],
 	"nk-code-magenta-bar": ["magenta-600", "magenta-300"],
 	"nk-code-edge": "100%",
-	// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark mode,
-	// the darkest ground, and that grey (choice of the user, 2026-12-28, on a board)
-	"nk-thead-dark": ["#C2CED7", "base-950"],
-	"nk-thead-light": ["transparent", "#444E5B"],
 	"nk-code-line": ["base-700", "base-800"],
 	"nk-code-mark-ink": ["25%", "10%"],
 	"nk-code-mark-tone": ["#000000", "#FFFFFF"],
 	"nk-code-tab": "#FFFFFF2E",
 	"nk-code-hover": "#FFFFFF1A",
 	"nk-code-sheen": "#FFFFFF1F",
-	// Selected text, in the editor (nk-editor-selection-tx: the colour mixed with that of each token) and in the page, where
-	// text and links keep their colours: the strongest blue on which they hold 7:1 and Lc 75
+	// Selected text in the editor (nk-editor-selection-tx: the colour mixed with that of each token)
 	"nk-editor-selection-bg": ["blue-100", "blue-800"],
 	"nk-editor-selection-tx": ["base-black", "base-paper"],
 	"nk-editor-match-bg": ["blue-50", "blue-850"],
-	"nk-selection-bg": ["#E4F2FF", "#062E4B"],
 	// Links on highlighted text and on tinted grounds
 	"nk-highlight-link": ["blue-800", "blue-50"],
 	"nk-highlight-link-ext": ["blue-800", "blue-50"],
 	"nk-highlight-link-visited": ["purple-800", "purple-50"],
-	"nk-inline-code-edge": ["base-200", "base-700"],
 	// Plain buttons, at rest, hovered and pressed: a blue that stands out (choice of the user, 2026-12-28, on a board)
 	// Plain buttons: a full colour, not a tint with an edge (user, 2026-12-29); Lc 60 is enough for a button, as in the
 	// other families
@@ -235,7 +229,7 @@ const ROLES = {
 	"nk-tiddler-shade-deep": ["transparent", "#000000D9"],
 	"nk-tiddler-edge": "transparent",
 	// Left out on purpose, the stylesheets fall back on the same colour or on none: nk-danger, -info, -warning, -glow,
-	// -tab-glow, -tx-term, -tag-ink, -title-rule, -inline-code-bg, -site-title-shadow
+	// -tab-glow, -tx-term, -tag-ink, -title-rule, -site-title-shadow
 };
 
 // Colours of the tags (scripts/tag-colours.mjs)
@@ -320,8 +314,8 @@ const KEYS = {
 	"pre-background": "pre-bg",
 	"pre-border": "pre-line",
 	"primary": "link",
-	"selection-background": "selection-bg",
-	"selection-foreground": "currentColor",
+	"selection-background": "=nk-selection-bg",
+	"selection-foreground": "=nk-selection-tx",
 	"select-tag-background": "",
 	"select-tag-foreground": "",
 	"sidebar-button-foreground": "=foreground",
@@ -466,6 +460,8 @@ function build(mode) {
 		// The glazed paper on the callouts (styles/gloss): under the text, and a fainter sheen over the titles and icons
 		...Object.entries({ "tint-gloss": mode === "dark" ? 0.018 : 0.4, "tint-glare": mode === "dark" ? 0.012 : 0.07 }).flatMap(([k, a]) =>
 			[["", 1], ["-55", 0.55], ["-85", 0.85]].map(([s, part]) => `nk-${k}${s}: rgba(255, 255, 255, ${+(a * part).toFixed(4)})`)),
+		...blackAndWhiteLines(mode, "#202C3C", "#FCFCFF"),
+		...selectionLines(mode, { deep: "#00538C", paper: "#FCFCFF", pale: "#9DDBFF", ink: "#0D141E" }),
 		...lines, ...tints, ...kindIcons(mode, tints, (kind) => lines.find((l) => l.startsWith(`nk-${kind}-line:`)).split(": ")[1])];
 
 	const order = (name) => { const [h, n] = name.split("-"); return Object.keys(SCALES).indexOf(h) * 2000 + ({ paper: 0, black: 975 }[n] ?? Number(n)); };

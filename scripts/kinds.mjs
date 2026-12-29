@@ -107,6 +107,41 @@ export function codeTints(mode, flexoki, title) {
 	};
 	return [`nk-code-head: ${tone("base")}`, `nk-code-head-tx: ${title}`, ...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${tone(hue)}`, `nk-code-${hue}-bar: ${dark ? flexoki[hue]["400"] : tone(hue)}`])];
 }
+// Text selected with the mouse, inverted (choice of the user, 2026-12-29, on a board; pale grounds under the colours of
+// the text before, lost on the callouts): on a light ground, a deep colour of the family under light text, on a dark
+// ground, a light one under dark text. Both in every palette: a black table in light mode takes the second one.
+// Inline code, a step further from the text (-code). In a callout: its own colour (styles/typography of Bristol).
+export function selectionLines(mode, { deep, paper, pale, ink }) {
+	const step = (colour, pole) => toHex(over({ ...parse(colour), a: 0.72 }, parse(pole)));
+	const own = mode === "dark" ? "on-dark" : "on-light";
+	return [
+		`nk-selection-on-light: ${deep}`, `nk-selection-on-light-tx: ${paper}`, `nk-selection-on-light-code: ${step(deep, ink)}`,
+		`nk-selection-on-dark: ${pale}`, `nk-selection-on-dark-tx: ${ink}`, `nk-selection-on-dark-code: ${step(pale, paper)}`,
+		// Share of the colour of a callout in its selection, the rest from the text: as much as Lc 75 allows
+		`nk-selection-tone: ${mode === "dark" ? 68 : 92}%`,
+		`nk-selection-bg: <<colour nk-selection-${own}>>`, `nk-selection-tx: <<colour nk-selection-${own}-tx>>`, `nk-selection-code: <<colour nk-selection-${own}-code>>`,
+	];
+}
+
+// Black table and white table, thead-dark and thead-light, whole and in both modes (choice of the user, 2026-12-29, on a
+// board; only their header before): header, rows (-row), total (-foot), text (-tx), from the ink and the paper of the
+// family. The header stands out most, then the total. White softened in dark mode, not to dazzle. [light mode, dark mode]
+export function blackAndWhite(ink, paper) {
+	const mix = (a, share, b) => toHex(over({ ...parse(a), a: share / 100 }, parse(b)));
+	return {
+		"nk-thead-dark": [mix("#000000", 45, ink), mix("#FFFFFF", 17, "#000000")],
+		"nk-thead-dark-row": [ink, "#000000"],
+		"nk-thead-dark-foot": [mix(paper, 9, ink), mix("#FFFFFF", 8, "#000000")],
+		"nk-thead-dark-tx": paper,
+		"nk-thead-light": [mix(ink, 11, "#FFFFFF"), mix(ink, 2, paper)],
+		"nk-thead-light-row": ["#FFFFFF", mix(ink, 14, paper)],
+		"nk-thead-light-foot": [mix(ink, 5, "#FFFFFF"), mix(ink, 8, paper)],
+		"nk-thead-light-tx": [ink, "#000000"],
+	};
+}
+export const blackAndWhiteLines = (mode, ink, paper) => Object.entries(blackAndWhite(ink, paper))
+	.map(([k, v]) => `${k}: ${Array.isArray(v) ? v[mode === "dark" ? 1 : 0] : v}`);
+
 export const CODE_HUES = ["blue", "cyan", "green", "yellow", "red", "orange", "purple", "magenta"];
 
 // Kern. title: the colour of the text of the titles and of the header cells

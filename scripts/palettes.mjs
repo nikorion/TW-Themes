@@ -120,8 +120,7 @@ const FAMILIES = {
 			["nk-button-danger-tx", "nk-button-danger", 7, 60], ["nk-button-danger-tx", "nk-button-danger-hover", 7, 60],
 			["nk-button-danger-tx", "nk-button-danger-active", 7, 60], ["nk-button-danger-edge", "background", 7, 0],
 			["foreground", "nk-panel-bg", 7, 85], ["muted-foreground", "nk-panel-bg", 4.5, 60],
-			["foreground", "selection-background", 7, 85],
-			...LINK_KEYS.flatMap((l) => [[l, "nk-panel-bg", 7, 75], [l, "selection-background", 7, 75]]),
+			...LINK_KEYS.map((l) => [l, "nk-panel-bg", 7, 75]),
 			// Links on tinted grounds
 			...["link", "link-ext", "link-visited"].flatMap((k) => ["highlight-background", "alert-background", "message-background", "footnote-target-background",
 				...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`),
@@ -179,10 +178,6 @@ const FAMILIES = {
 			["dropdown-border", "dropdown-background", 7, 0],
 			["select-tag-foreground", "select-tag-background", 7, 75],
 			// Text selected with the mouse (Vanilla), and in the editor (styles/codemirror.tid)
-			// The selected text and links keep their colours (currentColor), at the levels they have on the tiddler
-			["selection-foreground", "selection-background", 7, 85],
-			...["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
-				.map((k) => [k, "selection-background", [4.5, 7], [60, 75]]),
 			["foreground", "nk-editor-selection-bg", 7, 60],
 			// Code selected there: 60% of the colour of the token, the rest of nk-editor-selection-tx
 			...["nk-editor-selection-bg", "nk-editor-match-bg"].flatMap((b) => [
@@ -192,7 +187,7 @@ const FAMILIES = {
 			]),
 			// Links on tinted grounds (styles/links.tid, styles/components.tid): highlighted text, notices, callouts, header cells
 			...["link", "link-ext", "link-visited"].flatMap((k) => ["highlight-background", "notification-background", "alert-background",
-				"message-background", "footnote-target-background", "table-header-background",
+				"message-background", "footnote-target-background",
 				...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`),
 				...CODE_HUES.map((h) => `nk-thead-${h}`)].map((b) => [`nk-highlight-${k}`, b, 7, 75])),
 			// Callouts, badges, status of a plugin, panels out of the flow (styles/notices.tid), by kind: scripts/kinds.mjs
@@ -217,7 +212,7 @@ const FAMILIES = {
 	},
 };
 
-// Bristol, after Vanilla: the thresholds of Folio (user, 2026-12-27), and its raspberry code on the tinted grounds
+// Bristol, after Vanilla: the thresholds of Folio (user, 2026-12-27), and the colour of the code on the tinted grounds
 FAMILIES.bristol = {
 	...FAMILIES.folio,
 	variants: ["bristol-light", "bristol-dark"],
@@ -333,8 +328,11 @@ const pairs = [
 	["primary", "tiddler-editor-background", 3, 0],
 	["primary", "background", 3, 0],
 	["primary", "page-background", 3, 0],
-	// Header cells of TW-Components, the darkest and the lightest
-	["foreground", "nk-thead-dark", 7, 70], ["nk-tint-tx", "nk-thead-light", 7, 75],
+	// Text selected with the mouse, on a light and on a dark ground, inline code included
+	["selection-foreground", "selection-background", 7, 75],
+	...["on-light", "on-dark"].flatMap((k) => ["", "-code"].map((part) => [`nk-selection-${k}-tx`, `nk-selection-${k}${part}`, 7, 75])),
+	// Black table and white table of TW-Components
+	...["dark", "light"].flatMap((k) => ["", "-row", "-foot"].map((part) => [`nk-thead-${k}-tx`, `nk-thead-${k}${part}`, 7, 75])),
 	// What is typed in the search of the sidebar
 	["nk-search-tx", "nk-search-bg", 7, 75],
 	// The colours of the code, on the ground of the editor
@@ -403,7 +401,7 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			// "a~b": 60% of a, 40% of b
 			const [own, other] = t.split("~").map((k) => resolve(pal, k));
 			const tv = other ? toHex(over({ ...parse(own), a: 0.6 }, parse(other))) : own === "currentColor" ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
-			// An optional key the palette does not have (nk-inline-code-bg of Kern): nothing to check here
+			// An optional key the palette does not have (nk-search-bg, for one): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check
 			if (tv === "transparent" || (b.startsWith("nk-") && bv === "transparent")) continue;

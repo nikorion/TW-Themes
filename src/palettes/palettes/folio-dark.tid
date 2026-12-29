@@ -53,7 +53,6 @@ nk-flexoki-cyan-792: #18514C
 nk-flexoki-cyan-829: #144640
 nk-flexoki-cyan-858: #113D38
 nk-flexoki-cyan-902: #0D2F2C
-nk-flexoki-cyan-934: #002626
 nk-flexoki-blue-112: #B2DAFF
 nk-flexoki-blue-139: #A1D2FF
 nk-flexoki-blue-200: #92BFDB
@@ -102,7 +101,6 @@ nk-tag-bg: <<colour nk-flexoki-cyan-294>>
 nk-tag-tx: <<colour nk-flexoki-base-black>>
 nk-insert-bg: <<colour nk-flexoki-green-883>>
 nk-delete-bg: <<colour nk-flexoki-red-854>>
-nk-selection-bg: <<colour nk-flexoki-cyan-934>>
 nk-editor-selection-bg: <<colour nk-flexoki-blue-800>>
 nk-editor-match-bg: <<colour nk-flexoki-blue-887>>
 nk-footnote-bg: <<colour nk-flexoki-blue-950>>
@@ -202,10 +200,24 @@ nk-tip-icon: #FDC094
 nk-question-icon: #CBC2DE
 nk-example-icon: #F9BACF
 nk-note-icon: #CDCBC2
-nk-thead-dark: #100F0F
-nk-thead-light: #484744
-nk-inline-code-edge: #E6E4D91F
-nk-inline-code-bg: #E6E4D908
+nk-thead-dark: #2B2B2B
+nk-thead-dark-row: #000000
+nk-thead-dark-foot: #141414
+nk-thead-dark-tx: #FFFCF0
+nk-thead-light: #FBF8EC
+nk-thead-light-row: #E1DED4
+nk-thead-light-foot: #EEEBE0
+nk-thead-light-tx: #000000
+nk-selection-on-light: #164F4A
+nk-selection-on-light-tx: #FFFCF0
+nk-selection-on-light-code: #143D39
+nk-selection-on-dark: #A2DECE
+nk-selection-on-dark-tx: #100F0F
+nk-selection-on-dark-code: #BCE6D8
+nk-selection-tone: 68%
+nk-selection-bg: <<colour nk-selection-on-dark>>
+nk-selection-tx: <<colour nk-selection-on-dark-tx>>
+nk-selection-code: <<colour nk-selection-on-dark-code>>
 nk-code-head: #282726
 nk-code-head-tx: #FFFCF0
 nk-code-blue: #163B66
@@ -392,7 +404,7 @@ pre-background: <<colour nk-inset>>
 pre-border: <<colour nk-ui>>
 primary: <<colour nk-link>>
 selection-background: <<colour nk-selection-bg>>
-selection-foreground: currentColor
+selection-foreground: <<colour nk-selection-tx>>
 select-tag-background: <<colour background>>
 select-tag-foreground: <<colour foreground>>
 sidebar-button-foreground: <<colour foreground>>
@@ -425,8 +437,8 @@ tab-divider: <<colour nk-tab-line>>
 tab-foreground-selected: <<colour tab-foreground>>
 tab-foreground: <<colour nk-tx-2>>
 table-border: <<colour nk-ui-2>>
-table-footer-background: <<colour nk-surface-2>>
-table-header-background: <<colour nk-surface>>
+table-footer-background: <<colour nk-surface>>
+table-header-background: <<colour nk-surface-2>>
 tag-background: <<colour nk-tag-bg>>
 tag-foreground: <<colour nk-tag-tx>>
 testcase-accent-level-1: <<colour nk-testcase-1>>

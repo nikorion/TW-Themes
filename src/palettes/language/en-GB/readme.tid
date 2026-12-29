@@ -17,7 +17,7 @@ They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWi
 
 ! Bristol
 
-* //Bristol (Light)// and //Bristol (Dark)//: the colours of Vanilla, the default palette of TiddlyWiki (neutral greys, blue links, midnight blue titles, raspberry code, yellow tags), darker where they were too pale to read, and their dark twin. All the text at 7:1 or more, but the muted one (4.5:1); at least Lc 85 for body text, Lc 75 for links and code.
+* //Bristol (Light)// and //Bristol (Dark)//: the colours of Vanilla, the default palette of TiddlyWiki (neutral greys, blue links, midnight blue titles, yellow tags), darker where they were too pale to read, and their dark twin. All the text at 7:1 or more, but the muted one (4.5:1); at least Lc 85 for body text, Lc 75 for links and code.
 * //Bristol (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later).
 
 They are the palettes of the Bristol theme.

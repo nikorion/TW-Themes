@@ -40,3 +40,7 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Folio : la barre des citations prend le magenta des titres. //Folio (Light)// : le code dans le texte est presque transparent, comme dans la palette sombre, et prend la teinte du callout qui le contient.
 * (2026-12-29) -- //Bristol (Dark)// : le code dans le texte n’a plus de fond noir, il prend la teinte du callout qui le contient, et sa couleur tire un peu plus vers le rouge.
 * (2026-12-29) -- //Folio (Dark)// : les boutons n’ont plus de liseré clair, seulement leur fond et leur relief.
+* (2026-12-29) -- Bristol : le code dans le texte a la couleur du texte, au lieu du framboise de Vanilla.
+* (2026-12-29) -- Tableaux : les en-têtes ressortent plus que le total, plus foncés dans les palettes claires, plus clairs dans les sombres. C’était l’inverse.
+* (2026-12-29) -- Couleurs d’un tableau entièrement noir et d’un tableau entièrement blanc (`thead-dark` et `thead-light` de Components), dans les palettes claires et sombres.
+* (2026-12-29) -- Texte sélectionné : une couleur profonde sous un texte clair, ou une couleur claire sous un texte foncé dans les palettes sombres. Les fonds pâles d’avant se perdaient sur les callouts.
