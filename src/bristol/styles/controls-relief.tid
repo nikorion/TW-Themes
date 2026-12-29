@@ -48,6 +48,17 @@ html:root body.tc-body <<nk-typed>> {
 html:root body.tc-body :is(<<nk-typed>>, <<nk-list>>):not(textarea, .tc-titlebar) {
 	padding-block: 0 2px;
 }
+/* The fields of the editor, in the code font, which stands higher in its line: 2px lower, their letters are as well centred
+   (measured, 2026-12-29). The same room at both ends as the other fields: the value of a field had 3px. */
+html:root body.tc-body input.tc-edit-texteditor<<nk-typed>>:not(.tc-titlebar, .nk-dyntable-container *) {
+	padding-block: 2px 0;
+	padding-inline: 12px;
+}
+@media not all and (any-pointer: coarse) {
+	html:root body.tc-body input.tc-edit-texteditor<<nk-typed>>:not(.tc-titlebar, .nk-dyntable-container *) {
+		padding-inline: 10px;
+	}
+}
 html:root body.tc-body <<nk-typed>>:focus-visible {
 	box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border), var(--nk-well);
 }
