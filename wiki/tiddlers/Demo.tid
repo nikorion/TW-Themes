@@ -1,6 +1,6 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261228190000000
+modified: 20261229120000000
 modifier: nikorion
 title: Demo
 type: text/vnd.tiddlywiki
@@ -74,6 +74,14 @@ first part only has a block without a language.
 plain text, no language: a long line and a long token wrap inside the block, which never scrolls sideways
 https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/token/wraps/inside/the/block/and/not/outside
 ```
+
+<$let demo-before=<<dev-lingo-text "Demo/DiffBefore">> demo-after=<<dev-lingo-text "Demo/DiffAfter">> demo-same=<<dev-lingo-text "Demo/Quote">>>
+
+<table class="tc-diff-tiddlers">
+<tr><th>text</th><td><$diff-text source={{{ [<demo-before>] [charcode[10]] [<demo-same>] +[join[]] }}} dest={{{ [<demo-after>] [charcode[10]] [<demo-same>] +[join[]] }}}/></td></tr>
+</table>
+
+</$let>
 
 <figure>
 [img[Demo/Picture]]

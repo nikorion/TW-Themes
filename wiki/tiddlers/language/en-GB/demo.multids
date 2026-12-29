@@ -13,7 +13,7 @@ Step2: A second step
 Term: Theme
 Definition: A plugin that sets the look of the whole wiki: layout, fonts, colours and spacing.
 Quote: A block quotation, set apart from the running text.
-Blocks: Table, code and picture
+Blocks: Table, code, differences and picture
 Caption: A wide table: it may leave the measure of the text, then wraps between words, then scrolls
 Note: Note
 Kind: Kind
@@ -28,6 +28,8 @@ Row2Note: Contrast thresholds
 Row2Kind: Reference
 Row2Summary: WCAG ratios and APCA levels checked for every role of the palette.
 Total: Total
+DiffBefore: The theme sets the colours and the spacing of the wiki.
+DiffAfter: The theme sets the fonts and the colours of the whole wiki.
 Figure: A picture with its caption.
 Controls: Controls
 Notify: Show a notification
