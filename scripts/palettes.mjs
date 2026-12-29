@@ -170,8 +170,9 @@ const FAMILIES = {
 			["button-foreground", "button-background", 7, 60],
 			["button-foreground", "nk-button-bg-hover", 7, 60], ["button-foreground", "nk-button-bg-active", 7, 60],
 			["nk-button-danger-tx", "nk-button-danger", 7, 60], ["nk-button-danger-tx", "nk-button-danger-hover", 7, 60],
-			["nk-button-danger-tx", "nk-button-danger-active", 7, 60], ["nk-button-danger-edge", "background", 7, 0],
+			["nk-button-danger-tx", "nk-button-danger-active", 7, 60],
 			// Not in Folio (Dark), where the ground and the label are enough (user, 2026-12-29)
+			["nk-button-danger-edge", "background", [7, 0], 0],
 			["button-border", "background", [7, 0], 0], ["button-border", "page-background", [7, 0], 0],
 			["button-border", "modal-footer-background", [7, 0], 0], ["nk-knob-edge", "background", 7, 0],
 			["tiddler-editor-border", "page-background", 7, 0], ["tiddler-editor-border", "modal-footer-background", 7, 0],
@@ -227,6 +228,7 @@ FAMILIES.bristol = {
 		...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`)]
 		.map((b) => ["code-foreground", b, 7, 75]))
 		.concat(["background", "page-background", "modal-footer-background"].map((b) => ["button-border", b, 7, 0]))
+		.concat([["nk-button-danger-edge", "background", 7, 0]])
 		// the icon of the badges, on the ground this family gives them (src/bristol/styles/look.tid)
 		.concat(["info", "success", "warning", "danger"].map((kind) => [`nk-${kind}-badge-icon`, `nk-${kind}-body`, 3, 60])),
 };

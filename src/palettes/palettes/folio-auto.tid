@@ -229,6 +229,7 @@ nk-button-danger-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pic
 nk-button-danger-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-danger-tx"/>
 nk-button-danger-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-danger-edge"/>
 nk-button-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-edge"/>
+nk-button-primary-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-button-primary-edge"/>
 nk-alert-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-alert-line"/>
 nk-message-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-message-line"/>
 nk-notification-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-notification-line"/>

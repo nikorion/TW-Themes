@@ -1772,7 +1772,7 @@ html body button:is(.nk-btn-primary, .tc-btn-big-green),
 html body .tc-import button:not(.tc-btn-invisible) + button:not(.tc-btn-invisible) {
 	--nk-button-background: var(--tpc-primary);
 	--nk-button-foreground: var(--tpc-background);
-	--nk-button-border: var(--tpc-primary);
+	--nk-button-border: var(--tpc-nk-button-primary-edge, var(--tpc-primary));
 	--nk-button-hover: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 8%);
 	--nk-button-active: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%);
 }

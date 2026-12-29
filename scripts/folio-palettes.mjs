@@ -195,6 +195,8 @@ const codeTones = (mode, grey) => [
 // Veil of the fields over what holds them (nk-relief-ground), so that they take the tint of a callout. Light mode: over a
 // tiddler, it gives the ground of the editor; dark mode: between the tiddler and the page (user, 2026-12-29)
 const VEIL = { light: "#100F0F0E", dark: "#00000040" };
+// Edge of a button in dark mode: its ground at 58%, near the tone of its side (styles/controls-relief)
+const sideTone = (c) => { const [L, C, h] = toOklch(c); return inGamut(L * 0.58, C * 0.58, h); };
 const TONED = {
 	"field-bg": { dark: (hex) => ["base", toHex(over(parse(VEIL.dark), parse(hex("bg"))))] },
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
@@ -220,6 +222,8 @@ const TONED = {
 	"button-bg-active": { light: () => ["cyan", "#77C5B5"], dark: () => ["cyan", "#113D38"] },
 	// The red between the 700 and the 800 of Flexoki, at 7:1 under the text in dark mode, where the 700 is at 6.4:1
 	"button-edge": { light: (hex) => ["cyan", hex("highlight-link")], dark: () => ["cyan", "#0D2F2C"] },
+	"button-primary-edge": { light: (hex) => ["cyan", hex("link")], dark: (hex) => ["cyan", sideTone(hex("link"))] },
+	"button-danger-edge": { dark: (hex) => ["red", sideTone(hex("button-danger"))] },
 	"button-danger": { dark: () => ["red", "#80241F"] },
 	"button-danger-hover": { light: () => ["red", "#80241F"] },
 	// Icons, dark mode: the tone of the muted text, Lc 60 at least (choice of the user, 2026-12-27, on a board; Lc 54 before)
@@ -415,11 +419,12 @@ const ROLES = [
 	["button-danger-hover", "red", "700", "800"], // light mode: TONED
 	["button-danger-active", "red", "800", "800"],
 	["button-danger-tx", "base", "paper", "100"],
-	["button-danger-edge", "red", "700", "200"],
+	["button-danger-edge", "red", "700", "800"], // dark mode: TONED
 	// Edge of the plain buttons (TONED): the accent in light mode; in dark mode, the tone of the side of the button. A bright
 	// edge caught the eye more than the label, which tells the button by itself (choice of the user, 2026-12-29, on a
 	// board). The knob of the sliders, without a label, keeps the bright one: nk-knob-edge
 	["button-edge", "cyan", "600", "900"],
+	["button-primary-edge", "cyan", "600", "900"], // the main action, the same day
 ];
 
 // ---------- Keys read by the theme: KEYS, scripts/palette-keys.mjs ----------

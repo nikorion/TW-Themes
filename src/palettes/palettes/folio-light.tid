@@ -150,6 +150,7 @@ nk-button-danger-active: <<colour nk-flexoki-red-800>>
 nk-button-danger-tx: <<colour nk-flexoki-base-paper>>
 nk-button-danger-edge: <<colour nk-flexoki-red-700>>
 nk-button-edge: <<colour nk-flexoki-cyan-808>>
+nk-button-primary-edge: <<colour nk-flexoki-cyan-739>>
 nk-alert-line: <<colour nk-flexoki-red-600>>
 nk-message-line: <<colour nk-flexoki-blue-150>>
 nk-notification-line: <<colour nk-flexoki-blue-150>>

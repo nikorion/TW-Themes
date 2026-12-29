@@ -30,6 +30,7 @@ nk-flexoki-red-400: #D14D41
 nk-flexoki-red-750: #80241F
 nk-flexoki-red-800: #6C201C
 nk-flexoki-red-854: #541A17
+nk-flexoki-red-928: #3A0B09
 nk-flexoki-orange-151: #FFBE9B
 nk-flexoki-orange-300: #EC8B49
 nk-flexoki-yellow-205: #FCC400
@@ -47,6 +48,7 @@ nk-flexoki-cyan-146: #7DE6DB
 nk-flexoki-cyan-175: #74DED3
 nk-flexoki-cyan-294: #53BFB4
 nk-flexoki-cyan-300: #5ABDAC
+nk-flexoki-cyan-681: #386D68
 nk-flexoki-cyan-792: #18514C
 nk-flexoki-cyan-829: #144640
 nk-flexoki-cyan-858: #113D38
@@ -146,8 +148,9 @@ nk-button-danger: <<colour nk-flexoki-red-750>>
 nk-button-danger-hover: <<colour nk-flexoki-red-800>>
 nk-button-danger-active: <<colour nk-flexoki-red-800>>
 nk-button-danger-tx: <<colour nk-flexoki-base-100>>
-nk-button-danger-edge: <<colour nk-flexoki-red-200>>
+nk-button-danger-edge: <<colour nk-flexoki-red-928>>
 nk-button-edge: <<colour nk-flexoki-cyan-902>>
+nk-button-primary-edge: <<colour nk-flexoki-cyan-681>>
 nk-alert-line: <<colour nk-flexoki-red-400>>
 nk-message-line: <<colour nk-flexoki-blue-800>>
 nk-notification-line: <<colour nk-flexoki-blue-800>>
