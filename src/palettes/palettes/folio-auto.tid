@@ -282,6 +282,7 @@ nk-note-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" ke
 nk-thead-dark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-dark"/>
 nk-thead-light: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-light"/>
 nk-inline-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-inline-code-edge"/>
+nk-inline-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-inline-code-bg"/>
 nk-sidebar-tab-on: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-sidebar-tab-on"/>
 nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-head"/>
 nk-code-head-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-head-tx"/>
@@ -407,4 +408,3 @@ nk-tag-light-grey: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/foli
 nk-tag-l: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-l"/>
 nk-tag-c: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-c"/>
 nk-tag-ink: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tag-ink"/>
-nk-inline-code-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-inline-code-bg"/>

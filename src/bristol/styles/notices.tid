@@ -146,15 +146,16 @@ html .tc-drafts-list a:hover {
 	}
 }
 
-/* Reload warning. The page makes room for it only while it is shown (a permanent gap would be wasted):
+/* Reload warning: narrow, its two buttons under the sentence (overrides/plugin-reload-warning; choice of the user,
+   2026-12-29, on a board). The page makes room for it only while it is shown (a permanent gap would be wasted):
    the height is fixed here, a theme cannot measure it. */
 html body:has(.tc-plugin-reload-warning) {
-	--nk-banner: 72px;
+	--nk-banner: 128px;
 	padding-top: var(--nk-banner);
 }
-@media (max-width: 960px) {
+@media (max-width: 560px) {
 	html body:has(.tc-plugin-reload-warning) {
-		--nk-banner: 156px;
+		--nk-banner: 152px;
 	}
 }
 html body:has(.tc-plugin-reload-warning) .tc-topbar {
@@ -165,20 +166,16 @@ html body .tc-sidebar-scrollable {
 }
 html .tc-plugin-reload-warning {
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	gap: 12px;
 	top: 8px;
 	left: 8px;
 	right: 8px;
-	width: fit-content;
-	max-width: calc(100% - 16px);
+	width: min(34em, 100% - 16px);
 	margin-inline: auto;
-	padding: 6px 12px;
+	padding: 10px 8px 10px 12px;
+	line-height: 1.5;
 	text-align: start;
-}
-/* the paragraph of the message brought its margins, and the panel stood out of its room */
-html .tc-plugin-reload-warning p {
-	margin: 0;
 }
 /* this sign is drawn low in its line */
 html .tc-plugin-reload-warning::before {
@@ -186,23 +183,81 @@ html .tc-plugin-reload-warning::before {
 	box-sizing: border-box;
 	padding-block-end: 4px;
 }
+html .nk-reload-text {
+	flex: 1;
+	min-width: 0;
+}
+html .nk-reload-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block-start: 8px;
+}
 html .tc-plugin-reload-warning button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 44px;
-	min-height: 44px;
-	padding: 0;
-	vertical-align: middle;
-	border: 0;
-	border-radius: var(--nk-radius-m);
+	gap: 0.45em;
+	min-height: 32px;
+	padding: 2px 10px;
+	border: 1px solid var(--nk-kind-icon);
+	border-radius: var(--nk-radius-button);
 	background: none;
 	color: var(--tpc-foreground);
 	fill: currentColor;
 	cursor: pointer;
 }
+html .tc-plugin-reload-warning button svg {
+	width: 1.15em;
+	height: 1.15em;
+	margin: 0;
+}
+/* the cross of the alerts */
+html .tc-plugin-reload-warning button.nk-reload-close {
+	flex: none;
+	width: 28px;
+	min-height: 28px;
+	padding: 0;
+	border: 0;
+}
+html .tc-plugin-reload-warning button.nk-reload-close svg {
+	width: 16px;
+	height: 16px;
+}
 html .tc-plugin-reload-warning button:hover {
 	background: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
+}
+@media (any-pointer: coarse) {
+	html .tc-plugin-reload-warning button {
+		min-height: 44px;
+	}
+	html .tc-plugin-reload-warning button.nk-reload-close {
+		width: 44px;
+		min-height: 44px;
+		margin-block: -8px; /* its sign level with the first line */
+	}
+	html body:has(.tc-plugin-reload-warning) {
+		--nk-banner: 140px;
+	}
+}
+@media (any-pointer: coarse) and (max-width: 560px) {
+	html body:has(.tc-plugin-reload-warning) {
+		--nk-banner: 188px;
+	}
+}
+/* a narrow phone: the two buttons side by side, over the whole width */
+@media (max-width: 400px) {
+	html .nk-reload-actions {
+		margin-inline: -40px -36px;
+	}
+	html body:has(.tc-plugin-reload-warning) {
+		--nk-banner: 176px;
+	}
+}
+@media (any-pointer: coarse) and (max-width: 400px) {
+	html body:has(.tc-plugin-reload-warning) {
+		--nk-banner: 200px;
+	}
 }
 
 /* Modals: the panel carries the colour, its three parts are transparent, with no line between them,

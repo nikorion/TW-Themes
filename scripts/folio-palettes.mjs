@@ -62,7 +62,7 @@ const FLEXOKI = {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["site-title", "icon", "ui-field", "tx-2", "tx-muted", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
+const OKLCH = new Set(["site-title", "quote-bar", "icon", "ui-field", "tx-2", "tx-muted", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Accents used as text (links, syntax highlighting): one fixed OKLCH lightness per mode, as Flexoki
 // fixes its steps 600 and 400 (choice of the user, 2026-12-19, board plan6/liens.html, variant F).
@@ -181,10 +181,10 @@ const codeTones = (mode, grey) => [
 	// Header cells, thead-dark and thead-light: in light mode, a grey made of 22% of the text, and no ground; in dark mode,
 	// the darkest ground, and that grey (choice of the user, 2026-12-28, on a board)
 	...(mode === "dark" ? [`nk-thead-dark: ${FLEXOKI.base.black}`, `nk-thead-light: ${grey}`] : [`nk-thead-dark: ${grey}`, "nk-thead-light: transparent"]),
-	// Edge of the inline code. In dark mode, edge and ground are washes of the text colour, which take the colour of what
-	// they lie on (request of the user, 2026-12-24: a nearly black ground was ugly in a coloured callout); on the
-	// tiddler, the edge comes out as the base 850
-	...(mode === "dark" ? ["nk-inline-code-edge: #E6E4D91F", "nk-inline-code-bg: #E6E4D908"] : [`nk-inline-code-edge: ${FLEXOKI.base["100"]}`]),
+	// Inline code: edge and ground are washes of the text colour, which take the colour of what they lie on (requests of
+	// the user, 2026-12-24 for the dark mode, where a nearly black ground was ugly in a coloured callout, 2026-12-29 for
+	// the light mode); on the tiddler, the edge comes out as the base 850 in dark mode
+	...(mode === "dark" ? ["nk-inline-code-edge: #E6E4D91F", "nk-inline-code-bg: #E6E4D908"] : ["nk-inline-code-edge: #2827261F", "nk-inline-code-bg: #28272608"]),
 	// The main tab of the sidebar that is shown: the paper in light mode, brighter than the others; the theme mixes one in dark mode
 	...(mode === "dark" ? [] : ["nk-sidebar-tab-on: <<colour nk-bg>>"]),
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
@@ -261,8 +261,6 @@ const TONED = {
 		light: tint("blue", "editor-selection-bg", 0.45, "inset"),
 		dark: tint("blue", "editor-selection-bg", 0.5, "inset"),
 	},
-	// Bar of the quotes, dark mode: the ochre of Flexoki as it is
-	"quote-bar": { dark: () => ["yellow", FLEXOKI.yellow["400"]] },
 	// Grounds of what the core draws with its own keys (alert-*, message-*, notification-*), in a tiddler or with another
 	// theme (request of the user, 2026-12-23)
 	"alert-bg": { dark: () => strong("red") },
@@ -305,8 +303,10 @@ const ROLES = [
 	// Lc 15 the dark mode went up to base 600, much heavier than in light mode. Borders of the fields,
 	// buttons and menus are not concerned (ui-field).
 	["ui-2", "base", "200", "800"],
-	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // scrollbars, blockquote bar in light mode
-	["quote-bar", "base", "300", "700", [["bg", 0, 15]]],
+	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // scrollbars
+	// Bar of the quotes: the magenta of the titles (choice of the user, 2026-12-29, on a board; a grey in light mode and an
+	// ochre in dark mode before). The bullets of the lists take it too: styles/components of Folio
+	["quote-bar", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
 	// Border of the edit fields and drop-down menus: 7:1 (choice of the user, 2026-12-25; WCAG 1.4.11 asks 3:1) on every surface they
 	// stand on (tiddler, page for the sidebar search, inset for the modal footer); the field and the
 	// button have nearly the colour of the tiddler, so their border is what shows where they are.

@@ -17,3 +17,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- The page no longer moves by the width of its scrollbar when a modal window opens or closes.
 * (2026-12-29) -- Modal windows are less tall with a mouse: less room between the title, the message and the buttons. Nothing changes on a touch screen.
 * (2026-12-29) -- Forms: the fields to write in are sunk, the buttons stand out like keys and go down when pressed. Lists stay flat. Fields, lists and boxes let through the ground that holds them, that of a callout for instance. In Chrome, the open list looks like the menus. The part of a slider already covered is tinted.
+* (2026-12-29) -- The warning asking to reload the page is narrower: a sentence without icons, two buttons to save and reload, and the cross of the other alerts.

@@ -79,7 +79,7 @@ nk-surface-2: <<colour nk-flexoki-base-850>>
 nk-ui: <<colour nk-flexoki-base-850>>
 nk-ui-2: <<colour nk-flexoki-base-800>>
 nk-ui-3: <<colour nk-flexoki-base-600>>
-nk-quote-bar: <<colour nk-flexoki-yellow-400>>
+nk-quote-bar: <<colour nk-flexoki-magenta-320>>
 nk-ui-field: <<colour nk-flexoki-base-349>>
 nk-alert-bg: <<colour nk-flexoki-red-854>>
 nk-panel-bg: <<colour nk-flexoki-base-850>>

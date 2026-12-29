@@ -82,7 +82,7 @@ nk-surface-2: <<colour nk-flexoki-base-150>>
 nk-ui: <<colour nk-flexoki-base-150>>
 nk-ui-2: <<colour nk-flexoki-base-200>>
 nk-ui-3: <<colour nk-flexoki-base-300>>
-nk-quote-bar: <<colour nk-flexoki-base-300>>
+nk-quote-bar: <<colour nk-flexoki-magenta-600>>
 nk-ui-field: <<colour nk-flexoki-base-725>>
 nk-alert-bg: <<colour nk-flexoki-red-50>>
 nk-panel-bg: <<colour nk-flexoki-base-paper>>
@@ -202,7 +202,8 @@ nk-example-icon: #723B56
 nk-note-icon: #494845
 nk-thead-dark: #D0CDC4
 nk-thead-light: transparent
-nk-inline-code-edge: #E6E4D9
+nk-inline-code-edge: #2827261F
+nk-inline-code-bg: #28272608
 nk-sidebar-tab-on: <<colour nk-bg>>
 nk-code-head: #555451
 nk-code-head-tx: #FFFCF0
