@@ -88,9 +88,15 @@ html:root body.tc-body button:is(.nk-btn-primary, .nk-btn-danger, .tc-btn-big-gr
 html:root body.tc-body .tc-import button:not(.tc-btn-invisible) + button:not(.tc-btn-invisible) {
 	--nk-button-shine: var(--tpc-nk-relief-shine-deep, transparent);
 }
+html:root body.tc-body <<nk-command>>:not(:disabled, .nk-btn-quiet) {
+	padding-block: calc(0.35em + 1px) calc(0.35em - 1px); /* the label 1px under the middle of the face, closer to the text around (user, 2026-12-29) */
+}
 @media not all and (any-pointer: coarse) {
 	html:root body.tc-body <<nk-command>> {
 		padding-block: 4px;
+	}
+	html:root body.tc-body <<nk-command>>:not(:disabled, .nk-btn-quiet) {
+		padding-block: 5px 3px;
 	}
 }
 html:root body.tc-body <<nk-command>>:not(:disabled, :active, .nk-btn-quiet, .tc-import button:has(+ button)) {
