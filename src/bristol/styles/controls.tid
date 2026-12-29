@@ -82,7 +82,7 @@ html input:is([type=button], [type=submit], [type=reset]) {
 	background: var(--nk-button-background);
 	color: var(--nk-button-foreground);
 	fill: var(--nk-button-foreground);
-	font-weight: 600; /* sets actions apart from fields (request of the user, 2026-12-20) */
+	font-weight: 600; /* sets actions apart from fields (request of the user, 2026-12-20; 700 tried and dropped, 2026-12-29) */
 	line-height: 1.3;
 	vertical-align: middle;
 	transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
@@ -101,15 +101,6 @@ html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active 
    inside, its first words still beside the box. Not white-space: nowrap, which would overflow. */
 html label:has(> input:is([type=checkbox], [type=radio])) {
 	display: inline-block;
-}
-/* A light shadow under form buttons, check boxes and radio buttons (request of the user,
-   2026-12-20). Another palette: no key, no shadow. */
-html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button):not(:disabled),
-html input:is([type=button], [type=submit], [type=reset]):not(:disabled) {
-	box-shadow: 0 1px 2px var(--tpc-nk-button-shade, transparent), 0 2px 5px var(--tpc-nk-button-shade, transparent);
-}
-html input:is([type=checkbox], [type=radio]):not(:disabled) {
-	box-shadow: 0 2px 5px var(--tpc-nk-control-shade, transparent);
 }
 /* Pressed: the whole button, border and label together, sinks away (it shrinks to 95%, its shadow
    closes up; 97%, 95% shrank too much), for as long as the mouse (or the space key) is held; on release it comes back in
@@ -508,25 +499,11 @@ html .tc-advanced-search > .tc-keyboard + .tc-popup-keep + .tc-reveal .tc-block-
 	max-inline-size: 100%;
 	white-space: normal;
 }
-/* A light relief on what unfolds a list (request of the user, 2026-12-20): list boxes, and the
-   fields with their arrow. A filter, not a box shadow: it follows the frame drawn inside the box. */
-html select:not(:disabled, :focus, :focus-visible),
-html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui, .tc-advanced-search) > :is(.tc-keyboard, .tc-add-tag-name) input:not(:focus-visible),
-html :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown:not(:focus, [aria-expanded="true"]),
-html .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible:not(:focus, [aria-expanded="true"]) {
-	filter: drop-shadow(0 2px 3px var(--tpc-nk-control-shade, transparent));
-}
 /* Fields of the editor in the code font (JetBrains Mono): the height of the lower case of the
    text font, as for code (styles/typography), so that "type du contenu" does not look larger than
    the label of the button beside it, at the same size. */
 html input.tc-edit-texteditor {
 	font-size-adjust: 0.536;
-}
-
-/* A light inner shade at the top of text fields, which look hollowed (request of the user,
-   2026-12-20). Low specificity: the inset frames of the compact drawing win on focus. */
-html :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), textarea):not(:disabled) {
-	box-shadow: inset 0 2px 4px var(--tpc-nk-field-shade, transparent), inset 0 -2px 0 var(--tpc-nk-field-lip, transparent);
 }
 
 /* ---------- Edit fields and list boxes ----------

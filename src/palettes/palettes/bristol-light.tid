@@ -75,6 +75,7 @@ nk-on-accent: <<colour nk-vanilla-base-white>>
 nk-backdrop: <<colour nk-vanilla-base-black>>
 nk-tab-line: <<colour nk-vanilla-base-300>>
 nk-tab-edge: <<colour nk-vanilla-base-300>>
+nk-field-bg: <<colour nk-vanilla-base-50>>
 nk-tx: <<colour nk-vanilla-base-850>>
 nk-tx-term: <<colour nk-vanilla-base-850>>
 nk-title: <<colour nk-vanilla-base-850>>
@@ -264,6 +265,13 @@ nk-tiddler-shade-deep: transparent
 nk-tiddler-edge: transparent
 nk-field-shade: #0000001F
 nk-field-lip: transparent
+nk-relief-ground: #00000007
+nk-relief-wall: #0000002E
+nk-relief-lip: #FFFFFF
+nk-relief-cast: #00000038
+nk-relief-side: #000000
+nk-relief-shine: #FFFFFFB3
+nk-search-bg: <<colour nk-inset>>
 nk-tab-shade: #0000001A
 nk-title-rule: #DDDDDD
 nk-head-iris-1: #4F3FA7
@@ -416,7 +424,7 @@ tiddler-border: <<colour nk-ui-2>>
 tiddler-controls-foreground-hover: <<colour nk-tx>>
 tiddler-controls-foreground: <<colour nk-icon>>
 tiddler-controls-foreground-selected: <<colour nk-title>>
-tiddler-editor-background: <<colour nk-inset>>
+tiddler-editor-background: <<colour nk-field-bg>>
 tiddler-editor-border-image: <<colour background>>
 tiddler-editor-border: <<colour nk-ui-field>>
 tiddler-editor-fields-even: <<colour nk-inset>>

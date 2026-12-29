@@ -192,7 +192,11 @@ const codeTones = (mode, grey) => [
 		? ["nk-code-edge: 100%", `nk-code-line: ${FLEXOKI.base["800"]}`, "nk-code-mark-ink: 10%", "nk-code-mark-tone: #FFFFFF", "nk-code-tab: #FFFFFF1C", "nk-code-hover: #FFFFFF0F", "nk-code-sheen: #FFFFFF1F"]
 		: ["nk-code-edge: 100%", `nk-code-line: ${codeTints(mode, FLEXOKI, FLEXOKI.base.paper)[0].split(": ")[1]}`, "nk-code-mark-ink: 25%", "nk-code-mark-tone: #000000", "nk-code-tab: #0000004D", "nk-code-hover: #00000026", "nk-code-sheen: #FFFFFF33"]),
 ];
+// Veil of the fields over what holds them (nk-relief-ground), so that they take the tint of a callout. Light mode: over a
+// tiddler, it gives the ground of the editor; dark mode: between the tiddler and the page (user, 2026-12-29)
+const VEIL = { light: "#100F0F0E", dark: "#00000040" };
 const TONED = {
+	"field-bg": { dark: (hex) => ["base", toHex(over(parse(VEIL.dark), parse(hex("bg"))))] },
 	// The frame round the content of the tabs, and the line under the row: a stroke of ink, darker than the other
 	// lines, so that one can tell it from the edge of a field inside (choice of the user, 2026-12-23, boards
 	// C:\transit\unification-tw\bordures-*.png, F), then with a discreet reminder of the accent, the colour of the
@@ -211,8 +215,8 @@ const TONED = {
 	"code-mark": { light: () => ["base", "#E0DED3"], dark: () => ["base", "#20201F"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
 	// Plain buttons hovered and pressed, light mode: a wash of cyan, paler than its steps
-	"button-bg-hover": { light: () => ["cyan", "#D2F3EF"] },
-	"button-bg-active": { light: () => ["cyan", "#C5E6E2"] },
+	"button-bg-hover": { light: () => ["cyan", "#93D8C8"], dark: () => ["cyan", "#12453F"] },
+	"button-bg-active": { light: () => ["cyan", "#87D3C3"], dark: () => ["cyan", "#0F3B37"] },
 	// The red between the 700 and the 800 of Flexoki, at 7:1 under the text in dark mode, where the 700 is at 6.4:1
 	"button-danger": { dark: () => ["red", "#80241F"] },
 	"button-danger-hover": { light: () => ["red", "#80241F"] },
@@ -274,6 +278,7 @@ const ROLES = [
 	["bg", "base", "paper", "950"], // tiddlers
 	["bg-2", "base", "50", "black"], // page, behind the tiddlers
 	["inset", "base", "50", "black"], // code blocks, editor, info panel
+	["field-bg", "base", "50", "950"], // fields and editor; dark mode: TONED
 	// Drop-down menus and lists: the paper in light mode, the ground of the fields in dark mode (request of the user,
 	// 2026-12-27: the same everywhere, the lists that the browser draws included)
 	["menu-bg", "base", "paper", "black"],
@@ -375,16 +380,16 @@ const ROLES = [
 	// light mode and 400 in dark mode; kinds it does not list follow the VS Code theme of the author
 	// (kepano/flexoki, vscode/). Code is held to the rule of the user, 7:1 and Lc 75 on the code
 	// background; comments, secondary text there, 7:1 and Lc 60 (Flexoki: very muted, tx-3).
-	["hl-comment", "base", "300", "700", [["inset", 7, 60]]],
-	["hl-punct", "base", "600", "500", [["inset", 7, 75]]], // punctuation, operators (tx-2)
-	["hl-keyword", "green", "600", "400", [["inset", 7, 75]]],
-	["hl-string", "cyan", "600", "400", [["inset", 7, 75]]],
-	["hl-number", "purple", "600", "400", [["inset", 7, 75]]],
-	["hl-function", "orange", "600", "400", [["inset", 7, 75]]], // functions, classes
-	["hl-constant", "yellow", "600", "400", [["inset", 7, 75]]], // constants, literals, types
-	["hl-variable", "blue", "600", "400", [["inset", 7, 75]]], // variables, attributes, tags
-	["hl-invalid", "red", "600", "400", [["inset", 7, 75]]], // invalid, imports, deletions
-	["hl-feature", "magenta", "600", "400", [["inset", 7, 75]]], // language features, meta, built-ins
+	["hl-comment", "base", "300", "700", [["inset", 7, 60], ["field-bg", 7, 60]]],
+	["hl-punct", "base", "600", "500", [["inset", 7, 75], ["field-bg", 7, 75]]], // punctuation, operators (tx-2)
+	["hl-keyword", "green", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
+	["hl-string", "cyan", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
+	["hl-number", "purple", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
+	["hl-function", "orange", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // functions, classes
+	["hl-constant", "yellow", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // constants, literals, types
+	["hl-variable", "blue", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // variables, attributes, tags
+	["hl-invalid", "red", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // invalid, imports, deletions
+	["hl-feature", "magenta", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // language features, meta, built-ins
 	["danger", "red", "600", "400", [["alert-bg", [7, 4.5], [60, 45]], ["bg", [3, 7], [45, 58]], ["panel-bg", 4.5, 45]]],
 	// Titles and count of an alert, on its ground
 	["alert-tx", "red", "600", "400", [["alert-bg", 7, 60]]],
@@ -399,7 +404,7 @@ const ROLES = [
 	["tab-edge", "base", "200", "800"], // edges of the tabs (TONED)
 	// Plain buttons: a frame in the accent on the ground of the tiddler, washed with cyan when hovered and pressed (choice of
 	// the user, 2026-12-28, on a board: the main button is already a solid green, a second one is not needed)
-	["button-bg", "base", "paper", "950"],
+	["button-bg", "cyan", "150", "800"],
 	["button-bg-hover", "cyan", "50", "900"], // light mode: TONED
 	["button-bg-active", "cyan", "100", "850"], // light mode: TONED
 	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a
@@ -559,7 +564,13 @@ function build(mode) {
 		// alone sets them off, like a sheet of printing paper (choice of the user, 2026-12-23; in dark
 		// mode, a thin light was there before)
 		`nk-tiddler-edge: transparent`,
-		// inner relief of the text fields: a black shade cannot be seen on the black of a dark field
+		// Relief of the controls (styles/controls-relief; user, 2026-12-29): veil of the fields, sharp wall at their top,
+		// light at their foot; shade cast by what stands out, tone of its side, light on its upper rim
+		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${dark ? "#000000E6" : "#100F0F2E"}`,
+		`nk-relief-lip: ${dark ? "#FFFCF040" : "#FFFCF0"}`, `nk-relief-cast: ${dark ? "#000000CC" : "#100F0F38"}`,
+		`nk-relief-side: ${dark ? "#000000" : "#100F0F"}`, `nk-relief-shine: ${dark ? "#FFFCF038" : "#FFFCF0B3"}`,
+		"nk-search-bg: <<colour nk-inset>>",
+		// inner relief of the search of the sidebar: a black shade cannot be seen on the black of a dark field
 		`nk-field-shade: ${dark ? "#000000" : "#100F0F29"}`,
 		`nk-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,
 		// The shade on the edge of an inactive tab where it goes under its content (styles/controls)

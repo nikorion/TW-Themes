@@ -208,6 +208,7 @@ nk-testcase-3: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" ke
 nk-tiddler-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tiddler-line"/>
 nk-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-icon"/>
 nk-field-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-field-bg"/>
+nk-search-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-search-bg"/>
 nk-ui-field: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-ui-field"/>
 nk-field-row-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-field-row-2"/>
 nk-field-row: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-field-row"/>
@@ -273,6 +274,7 @@ nk-inline-code-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/ke
 nk-button-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-bg"/>
 nk-button-bg-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-bg-hover"/>
 nk-button-bg-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-bg-active"/>
+nk-button-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-line"/>
 nk-button-danger: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger"/>
 nk-button-danger-hover: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger-hover"/>
 nk-button-danger-active: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-button-danger-active"/>
@@ -283,6 +285,12 @@ nk-button-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" 
 nk-lift: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-lift"/>
 nk-field-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-field-shade"/>
 nk-field-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-field-lip"/>
+nk-relief-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-ground"/>
+nk-relief-wall: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-wall"/>
+nk-relief-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-lip"/>
+nk-relief-cast: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-cast"/>
+nk-relief-side: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-side"/>
+nk-relief-shine: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-relief-shine"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tab-shade"/>
 nk-tiddler-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tiddler-shade"/>
 nk-tiddler-shade-near: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tiddler-shade-near"/>

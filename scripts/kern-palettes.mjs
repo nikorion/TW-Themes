@@ -55,8 +55,9 @@ const SCALES = {
 //   the muted text and the icons of the dark mode (#AABCC9), at Lc 60; the highlighter of the light mode (#FCE489);
 //   the selected text of the page (#E4F2FF and its dark twin); the links of the light mode (#00538C).
 //   the surfaces of the dark mode, each with a lightness of its own (choice of the user, 2026-12-29, on a board; page,
-//   code and fields were one colour before): code sunk under the tiddler (#111A25), fields and editor a little above it
-//   (#1B2634), the foot of a table above its head (#263345).
+//   code and fields were one colour before): code sunk under the tiddler (#111A25), fields and editor sunk a little less
+//   (#131C28; #1B2634, above it, for a few hours the same day, now the search of the sidebar alone), the foot of a table
+//   above its head (#263345).
 // "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Bristol where the use is the
 // same; Kern has more of them, as its tones are finer.
 // nk-hl-*: the colours of the code, in the notes and in the editor: cold hues, one for each kind of token (choice of the
@@ -121,7 +122,9 @@ const ROLES = {
 	"nk-testcase-3": ["green-200", "green-700"],
 	"nk-tiddler-line": ["base-300", "base-800"],
 	"nk-icon": ["base-600", "#AABCC9"],
-	"nk-field-bg": ["base-50", "#1B2634"],
+	// Fields and editor: one ground, that of a tiddler under the veil nk-relief-ground. In light mode too (user, 2026-12-29)
+	"nk-field-bg": ["#F0F5F9", "#131C28"],
+	"nk-search-bg": ["base-50", "#1B2634"],
 	"nk-ui-field": "base-500",
 	"nk-field-row-2": ["base-100", "base-850"],
 	"nk-field-row": ["base-50", "base-900"],
@@ -194,9 +197,12 @@ const ROLES = {
 	"nk-highlight-link-visited": ["purple-800", "purple-50"],
 	"nk-inline-code-edge": ["base-200", "base-700"],
 	// Plain buttons, at rest, hovered and pressed: a blue that stands out (choice of the user, 2026-12-28, on a board)
-	"nk-button-bg": ["blue-100", "blue-800"],
-	"nk-button-bg-hover": ["#B6D8F7", "#003E65"],
-	"nk-button-bg-active": ["#A8CCEC", "#00416A"],
+	// Plain buttons: a full colour, not a tint with an edge (user, 2026-12-29); Lc 60 is enough for a button, as in the
+	// other families
+	"nk-button-bg": ["#A2CFF7", "#004470"],
+	"nk-button-bg-hover": ["#96C6F1", "#003E68"],
+	"nk-button-bg-active": ["#8ABDEA", "#00375E"],
+	"nk-button-line": ["blue-800", "#9DDBFF"],
 	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a board; a red frame
 	// alone before)
 	"nk-button-danger": ["red-700", "#7E2032"],
@@ -211,6 +217,15 @@ const ROLES = {
 	"nk-lift": ["#222C3929", "transparent"],
 	"nk-field-shade": ["#222C3929", "#00000099"],
 	"nk-field-lip": ["transparent", "#FFFFFF1A"],
+	// Relief of the controls (styles/controls-relief; choices of the user, 2026-12-29, on boards): veil of the fields,
+	// sharp wall at their top, light at their foot; shade cast by what stands out, tone that darkens its side, light on its
+	// upper rim
+	"nk-relief-ground": ["#0046820A", "#0000001F"],
+	"nk-relief-wall": ["#1E324B33", "#000000CC"],
+	"nk-relief-lip": ["#FFFFFF", "#C8E1FA47"],
+	"nk-relief-cast": ["#1E324B47", "#000000CC"],
+	"nk-relief-side": ["#1E324B", "#05080D"],
+	"nk-relief-shine": ["#FFFFFFB3", "#E4F2FF40"],
 	"nk-tab-shade": ["#222C391F", "#00000052"],
 	"nk-tiddler-shade": ["#222C3929", "#00000099"],
 	"nk-tiddler-shade-near": ["#222C393D", "#0000005C"],
@@ -253,8 +268,8 @@ const KEYS = {
 	"background": "bg",
 	"blockquote-bar": "quote-bar",
 	"button-background": "button-bg",
-	"button-foreground": "tx-strong", // Lc 85 at rest in both modes, hovered and pressed too in dark mode (user, 2026-12-28)
-	"button-border": "link",
+	"button-foreground": "tx-strong",
+	"button-border": "button-line",
 	"code-background": "code-bg",
 	"code-border": "pre-line",
 	"code-foreground": "tx", // code in the text is neutral: colour is kept for what guides the eye (user, 2026-12-28)

@@ -21,9 +21,11 @@ nk-kern-base-821: #263345
 nk-kern-base-850: #202C3C
 nk-kern-base-874: #1B2634
 nk-kern-base-900: #16202D
+nk-kern-base-916: #131C28
 nk-kern-base-925: #111A25
 nk-kern-base-950: #0D141E
 nk-kern-base-black: #070B11
+nk-kern-base-978: #05080D
 nk-kern-red-150: #FFC2C6
 nk-kern-red-200: #FFA6AE
 nk-kern-red-300: #FB7889
@@ -57,9 +59,10 @@ nk-kern-blue-157: #9DDBFF
 nk-kern-blue-200: #8BCAFF
 nk-kern-blue-300: #50AFF9
 nk-kern-blue-700: #005386
-nk-kern-blue-770: #00416A
-nk-kern-blue-783: #003E65
+nk-kern-blue-757: #004470
+nk-kern-blue-780: #003E68
 nk-kern-blue-800: #003A5F
+nk-kern-blue-809: #00375E
 nk-kern-blue-850: #0B2F4A
 nk-kern-blue-855: #062E4B
 nk-kern-purple-50: #F1F0FF
@@ -130,7 +133,8 @@ nk-testcase-2: <<colour nk-kern-yellow-700>>
 nk-testcase-3: <<colour nk-kern-green-700>>
 nk-tiddler-line: <<colour nk-kern-base-800>>
 nk-icon: <<colour nk-kern-base-313>>
-nk-field-bg: <<colour nk-kern-base-874>>
+nk-field-bg: <<colour nk-kern-base-916>>
+nk-search-bg: <<colour nk-kern-base-874>>
 nk-ui-field: <<colour nk-kern-base-500>>
 nk-field-row-2: <<colour nk-kern-base-850>>
 nk-field-row: <<colour nk-kern-base-900>>
@@ -193,9 +197,10 @@ nk-highlight-link: <<colour nk-kern-blue-50>>
 nk-highlight-link-ext: <<colour nk-kern-blue-50>>
 nk-highlight-link-visited: <<colour nk-kern-purple-50>>
 nk-inline-code-edge: <<colour nk-kern-base-700>>
-nk-button-bg: <<colour nk-kern-blue-800>>
-nk-button-bg-hover: <<colour nk-kern-blue-783>>
-nk-button-bg-active: <<colour nk-kern-blue-770>>
+nk-button-bg: <<colour nk-kern-blue-757>>
+nk-button-bg-hover: <<colour nk-kern-blue-780>>
+nk-button-bg-active: <<colour nk-kern-blue-809>>
+nk-button-line: <<colour nk-kern-blue-157>>
 nk-button-danger: <<colour nk-kern-red-729>>
 nk-button-danger-hover: <<colour nk-kern-red-800>>
 nk-button-danger-active: <<colour nk-kern-red-800>>
@@ -206,6 +211,12 @@ nk-button-shade: #000000B3
 nk-lift: transparent
 nk-field-shade: #00000099
 nk-field-lip: #FFFFFF1A
+nk-relief-ground: #0000001F
+nk-relief-wall: #000000CC
+nk-relief-lip: #C8E1FA47
+nk-relief-cast: #000000CC
+nk-relief-side: <<colour nk-kern-base-978>>
+nk-relief-shine: #E4F2FF40
 nk-tab-shade: #00000052
 nk-tiddler-shade: #00000099
 nk-tiddler-shade-near: #0000005C
@@ -352,7 +363,7 @@ background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
 button-background: <<colour nk-button-bg>>
 button-foreground: <<colour nk-tx-strong>>
-button-border: <<colour nk-link>>
+button-border: <<colour nk-button-line>>
 code-background: <<colour nk-code-bg>>
 code-border: <<colour nk-pre-line>>
 code-foreground: <<colour nk-tx>>

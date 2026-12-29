@@ -44,9 +44,10 @@ nk-flexoki-green-200: #BEC97E
 nk-flexoki-green-600: #66800B
 nk-flexoki-green-700: #536907
 nk-flexoki-green-771: #105D09
-nk-flexoki-cyan-51: #D2F3EF
 nk-flexoki-cyan-86: #C3ECDD
-nk-flexoki-cyan-97: #C5E6E2
+nk-flexoki-cyan-150: #A2DECE
+nk-flexoki-cyan-178: #93D8C8
+nk-flexoki-cyan-200: #87D3C3
 nk-flexoki-cyan-600: #24837B
 nk-flexoki-cyan-739: #00625B
 nk-flexoki-cyan-767: #005A54
@@ -71,6 +72,7 @@ nk-flexoki-magenta-724: #87135A
 nk-bg: <<colour nk-flexoki-base-paper>>
 nk-bg-2: <<colour nk-flexoki-base-50>>
 nk-inset: <<colour nk-flexoki-base-50>>
+nk-field-bg: <<colour nk-flexoki-base-50>>
 nk-menu-bg: <<colour nk-flexoki-base-paper>>
 nk-code-mark: <<colour nk-flexoki-base-125>>
 nk-code-ground: <<colour nk-flexoki-base-34>>
@@ -139,9 +141,9 @@ nk-success-tx: <<colour nk-flexoki-green-700>>
 nk-download-bg: <<colour nk-flexoki-green-700>>
 nk-tab-line: <<colour nk-flexoki-base-300>>
 nk-tab-edge: <<colour nk-flexoki-base-279>>
-nk-button-bg: <<colour nk-flexoki-base-paper>>
-nk-button-bg-hover: <<colour nk-flexoki-cyan-51>>
-nk-button-bg-active: <<colour nk-flexoki-cyan-97>>
+nk-button-bg: <<colour nk-flexoki-cyan-150>>
+nk-button-bg-hover: <<colour nk-flexoki-cyan-178>>
+nk-button-bg-active: <<colour nk-flexoki-cyan-200>>
 nk-button-danger: <<colour nk-flexoki-red-700>>
 nk-button-danger-hover: <<colour nk-flexoki-red-750>>
 nk-button-danger-active: <<colour nk-flexoki-red-800>>
@@ -268,6 +270,13 @@ nk-tiddler-shade-near: #100F0F3D
 nk-tiddler-shade-far: #100F0F24
 nk-tiddler-shade-deep: transparent
 nk-tiddler-edge: transparent
+nk-relief-ground: #100F0F0E
+nk-relief-wall: #100F0F2E
+nk-relief-lip: #FFFCF0
+nk-relief-cast: #100F0F38
+nk-relief-side: #100F0F
+nk-relief-shine: #FFFCF0B3
+nk-search-bg: <<colour nk-inset>>
 nk-field-shade: #100F0F29
 nk-field-lip: transparent
 nk-tab-shade: #100F0F1F
@@ -423,7 +432,7 @@ tiddler-border: <<colour nk-ui-2>>
 tiddler-controls-foreground-hover: <<colour nk-tx>>
 tiddler-controls-foreground: <<colour nk-icon>>
 tiddler-controls-foreground-selected: <<colour nk-title>>
-tiddler-editor-background: <<colour nk-inset>>
+tiddler-editor-background: <<colour nk-field-bg>>
 tiddler-editor-border-image: <<colour background>>
 tiddler-editor-border: <<colour nk-ui-field>>
 tiddler-editor-fields-even: <<colour nk-inset>>

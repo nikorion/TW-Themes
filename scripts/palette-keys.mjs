@@ -48,7 +48,7 @@ export const KEYS = {
 	"testcase-accent-level-1": "testcase-1", "testcase-accent-level-2": "testcase-2", "testcase-accent-level-3": "testcase-3",
 	"tiddler-background": "=background", "tiddler-border": "ui-2",
 	"tiddler-controls-foreground-hover": "tx", "tiddler-controls-foreground": "icon", "tiddler-controls-foreground-selected": "title",
-	"tiddler-editor-background": "inset", "tiddler-editor-border-image": "=background", "tiddler-editor-border": "ui-field",
+	"tiddler-editor-background": "field-bg", "tiddler-editor-border-image": "=background", "tiddler-editor-border": "ui-field",
 	"tiddler-editor-fields-even": "inset", "tiddler-editor-fields-odd": "bg",
 	"tiddler-info-background": "inset", "tiddler-info-border": "ui", "tiddler-info-tab-background": "inset",
 	"tiddler-link-background": "=background", "tiddler-link-foreground": "=primary",

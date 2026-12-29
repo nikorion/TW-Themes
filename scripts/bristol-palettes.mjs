@@ -55,6 +55,9 @@ const NAVY = degrees("#182955"); // the titles of Vanilla
 // second, which keeps every threshold (the deeper of two texts, the paler of two grounds in light mode; choice of the
 // user, 2026-12-27, on a board). Not merged: the greys of the
 // surfaces, the raspberry of the code in light mode.
+// Veil of the fields over what holds them (nk-relief-ground), so that they take the tint of a callout. Light mode: over a
+// tiddler, it gives the ground of the editor; dark mode: between the tiddler and the page (user, 2026-12-29)
+const VEIL = { light: "#00000007", dark: "#00000040" };
 const MERGED = {
 	light: {
 		"blue-675": "blue-689", "blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
@@ -116,6 +119,7 @@ function build(mode) {
 	// Text. In dark mode, text and links are found on a tinted ground a little lighter than the tiddler: the
 	// callouts, panels and selected text then keep them as they are, at the same levels
 	const TINT = tone(by(0.966, 0.262), by(0.018, 0.028), "blue");
+	set("field-bg", "base", dark ? toHex(over(parse(VEIL.dark), parse(hex("bg")))) : hex("inset")); // fields and editor
 	const plain = ["bg", "bg-2", "inset", "panel-bg", "surface", "code-mark"].map(hex);
 	const TX = by(SCALES.base[850], text(0.86, 0, "base", [[hex("bg"), 7, 85], [TINT, 7, 85.5], ...plain.map((b) => [b, 7, 85])]));
 	set("tx", "base", TX);
@@ -213,8 +217,8 @@ function build(mode) {
 
 	// Syntax highlighting, in the colours of Vanilla (choice of the user, 2026-12-28, on a board): keywords in its raspberry,
 	// commands and functions in its blue; numbers and constants share a tone, they were a hair apart
-	const code = ["inset", "code-ground"].map((b) => [hex(b), 7, 75]);
-	set("hl-comment", "base", text(0.6, 0, "base", ["inset", "code-mark"].map((b) => [hex(b), 7, 60])));
+	const code = ["inset", "field-bg", "code-ground"].map((b) => [hex(b), 7, 75]);
+	set("hl-comment", "base", text(0.6, 0, "base", ["inset", "field-bg", "code-mark"].map((b) => [hex(b), 7, 60])));
 	set("hl-punct", "base", text(0.6, 0, "base", code));
 	for (const [token, hue] of Object.entries({ string: "green", number: "orange", function: "blue", constant: "orange", variable: "cyan", invalid: "red", feature: "blue" })) {
 		set(`hl-${token}`, hue, text(by(0.58, 0.66), HUES[hue][1] * by(0.95, 0.72), hue, code.concat([[hex("code-mark"), 7, 75]])));
@@ -278,6 +282,11 @@ function build(mode) {
 		`nk-button-shade: ${by("#00000029", "#000000B3")}`, `nk-tiddler-shade: ${by("#0000001F", "#00000099")}`,
 		`nk-tiddler-shade-near: ${by("#00000033", "#0000005C")}`, `nk-tiddler-shade-far: ${by("#0000001A", "#0000004D")}`, `nk-tiddler-shade-deep: ${by("transparent", "#000000D9")}`,
 		"nk-tiddler-edge: transparent", `nk-field-shade: ${by("#0000001F", "#000000")}`, `nk-field-lip: ${by("transparent", "#FFFFFF1A")}`,
+		// Relief of the controls (styles/controls-relief; user, 2026-12-29): veil of the fields, sharp wall at their top,
+		// light at their foot; shade cast by what stands out, tone of its side, light on its upper rim
+		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${by("#0000002E", "#000000E6")}`, `nk-relief-lip: ${by("#FFFFFF", "#FFFFFF40")}`,
+		`nk-relief-cast: ${by("#00000038", "#000000CC")}`, "nk-relief-side: #000000", `nk-relief-shine: ${by("#FFFFFFB3", "#FFFFFF38")}`,
+		"nk-search-bg: <<colour nk-inset>>",
 		`nk-tab-shade: ${by("#0000001A", "#00000052")}`, `nk-title-rule: ${hex("ui-2")}`,
 	];
 	// Colours of the tags: those of Folio, with the ink of this palette, and a greener yellow: the default tag

@@ -151,6 +151,7 @@ wikilist-button-foreground: <$transclude $tiddler="$:/plugins/nikorion/palettes/
 nk-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-bg"/>
 nk-bg-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-bg-2"/>
 nk-inset: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-inset"/>
+nk-field-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-bg"/>
 nk-menu-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-menu-bg"/>
 nk-code-mark: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-mark"/>
 nk-code-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-code-ground"/>
@@ -348,6 +349,13 @@ nk-tiddler-shade-near: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/
 nk-tiddler-shade-far: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade-far"/>
 nk-tiddler-shade-deep: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-shade-deep"/>
 nk-tiddler-edge: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tiddler-edge"/>
+nk-relief-ground: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-ground"/>
+nk-relief-wall: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-wall"/>
+nk-relief-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-lip"/>
+nk-relief-cast: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-cast"/>
+nk-relief-side: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-side"/>
+nk-relief-shine: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-relief-shine"/>
+nk-search-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-search-bg"/>
 nk-field-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-shade"/>
 nk-field-lip: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-field-lip"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tab-shade"/>

@@ -115,8 +115,8 @@ const FAMILIES = {
 		// Dark mode: the text of Kern is a little softer than that of Folio
 		pairs: [...EFFECT_PAIRS, ...kindPairs({ body: [85, 80], thead: [85, 80], link: 6, title: "nk-tint-tx" }),
 			// Buttons, modals, selected text: scripts/kern-palettes.mjs
-			["button-foreground", "button-background", 7, 85], ["button-border", "button-background", 3, 60],
-			["button-foreground", "nk-button-bg-hover", 7, [60, 85]], ["button-foreground", "nk-button-bg-active", 7, [60, 85]],
+			["button-foreground", "button-background", 7, 60], ["button-border", "button-background", 3, 60],
+			["button-foreground", "nk-button-bg-hover", 7, 60], ["button-foreground", "nk-button-bg-active", 7, 60],
 			["nk-button-danger-tx", "nk-button-danger", 7, 60], ["nk-button-danger-tx", "nk-button-danger-hover", 7, 60],
 			["nk-button-danger-tx", "nk-button-danger-active", 7, 60], ["nk-button-danger-edge", "background", 7, 0],
 			["foreground", "nk-panel-bg", 7, 85], ["muted-foreground", "nk-panel-bg", 4.5, 60],
