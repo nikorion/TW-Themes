@@ -124,6 +124,7 @@ nk-tiddler-line: <<colour nk-kern-base-300>>
 nk-icon: <<colour nk-kern-base-600>>
 nk-field-bg: <<colour nk-kern-base-61>>
 nk-search-bg: <<colour nk-kern-base-50>>
+nk-search-tx: <<colour nk-kern-cyan-700>>
 nk-ui-field: <<colour nk-kern-base-500>>
 nk-field-row-2: <<colour nk-kern-base-100>>
 nk-field-row: <<colour nk-kern-base-50>>

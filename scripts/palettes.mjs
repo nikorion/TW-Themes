@@ -335,6 +335,8 @@ const pairs = [
 	["primary", "page-background", 3, 0],
 	// Header cells of TW-Components, the darkest and the lightest
 	["foreground", "nk-thead-dark", 7, 70], ["nk-tint-tx", "nk-thead-light", 7, 75],
+	// What is typed in the search of the sidebar
+	["nk-search-tx", "nk-search-bg", 7, 75],
 	// The colours of the code, on the ground of the editor
 	["nk-hl-comment", "tiddler-editor-background", 7, 60],
 	...["punct", "keyword", "string", "number", "function", "constant", "variable", "invalid", "feature"]

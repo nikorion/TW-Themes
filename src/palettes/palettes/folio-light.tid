@@ -282,6 +282,7 @@ nk-relief-side: #100F0F
 nk-relief-shine: #FFFCF0B3
 nk-relief-shine-deep: #FFFCF033
 nk-search-bg: <<colour nk-inset>>
+nk-search-tx: <<colour nk-hl-string>>
 nk-field-shade: #100F0F29
 nk-field-lip: transparent
 nk-tab-shade: #100F0F1F

@@ -580,7 +580,7 @@ function build(mode) {
 		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${dark ? "#000000E6" : "#100F0F2E"}`,
 		`nk-relief-lip: ${dark ? "#FFFCF040" : "#FFFCF0"}`, `nk-relief-cast: ${dark ? "#000000CC" : "#100F0F38"}`,
 		`nk-relief-side: ${dark ? "#000000" : "#100F0F"}`, `nk-relief-shine: ${dark ? "#FFFCF038" : "#FFFCF0B3"}`, `nk-relief-shine-deep: ${dark ? "#FFFCF038" : "#FFFCF033"}`,
-		"nk-search-bg: <<colour nk-inset>>",
+		"nk-search-bg: <<colour nk-inset>>", "nk-search-tx: <<colour nk-hl-string>>", // cyan (user, 2026-12-29, on a board)
 		// inner relief of the search of the sidebar: a black shade cannot be seen on the black of a dark field
 		`nk-field-shade: ${dark ? "#000000" : "#100F0F29"}`,
 		`nk-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,

@@ -20,7 +20,7 @@ nk-vanilla-base-900: #282828
 nk-vanilla-base-950: #1C1C1C
 nk-vanilla-base-963: #151515
 nk-vanilla-base-black: #0F0F0F
-nk-vanilla-red-135: #FFC7BF
+nk-vanilla-red-134: #FFC6C7
 nk-vanilla-red-227: #FF9B9F
 nk-vanilla-red-322: #DB8286
 nk-vanilla-red-400: #DE5A66
@@ -115,7 +115,7 @@ nk-button-bg-active: <<colour nk-vanilla-blue-718>>
 nk-highlight-link: <<colour nk-vanilla-blue-121>>
 nk-highlight-link-ext: <<colour nk-vanilla-cyan-129>>
 nk-highlight-link-visited: <<colour nk-vanilla-purple-116>>
-nk-code-tx: <<colour nk-vanilla-red-135>>
+nk-code-tx: <<colour nk-vanilla-red-134>>
 nk-tag-bg: <<colour nk-vanilla-yellow-221>>
 nk-tag-tx: <<colour nk-vanilla-base-black>>
 nk-hl-comment: <<colour nk-vanilla-base-321>>
@@ -125,9 +125,9 @@ nk-hl-number: <<colour nk-vanilla-orange-163>>
 nk-hl-function: <<colour nk-vanilla-blue-154>>
 nk-hl-constant: <<colour nk-vanilla-orange-163>>
 nk-hl-variable: <<colour nk-vanilla-cyan-173>>
-nk-hl-invalid: <<colour nk-vanilla-red-135>>
+nk-hl-invalid: <<colour nk-vanilla-red-134>>
 nk-hl-feature: <<colour nk-vanilla-blue-154>>
-nk-hl-keyword: <<colour nk-vanilla-red-135>>
+nk-hl-keyword: <<colour nk-vanilla-red-134>>
 nk-editor-selection-bg: <<colour nk-vanilla-blue-756>>
 nk-editor-match-bg: <<colour nk-vanilla-blue-881>>
 nk-danger: <<colour nk-vanilla-red-227>>
@@ -279,6 +279,7 @@ nk-relief-side: #000000
 nk-relief-shine: #FFFFFF38
 nk-relief-shine-deep: #FFFFFF38
 nk-search-bg: <<colour nk-inset>>
+nk-search-tx: <<colour nk-code-tx>>
 nk-tab-shade: #00000052
 nk-title-rule: #3D3D3D
 nk-head-iris-1: #B0ADFF

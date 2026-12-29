@@ -67,7 +67,7 @@ const MERGED = {
 	},
 	dark: {
 		"green-850": "green-828", "red-232": "red-227",
-		"base-337": "base-321", "blue-164": "blue-154", "red-157": "red-135",
+		"base-337": "base-321", "blue-164": "blue-154", "red-157": "red-134",
 		"yellow-349": "yellow-336",
 	},
 };
@@ -211,10 +211,10 @@ function build(mode) {
 
 	// Code within the text: the raspberry of Vanilla, on its own ground and on the tinted ones (not on highlighted
 	// text: the code has its own opaque ground there, styles/look of Bristol). Dark mode (choices of the user, 2026-12-29,
-	// on a board): a wash of white instead of a black ground, foreign to the callouts, and a hue a little nearer to a true
-	// red, for a red this light looks pink; as vivid as the gamut allows at Lc 75 on that wash
+	// on a board): a wash of white instead of a black ground, foreign to the callouts, and the hue of the light mode (a
+	// hue nearer to orange, 28°, tried the same day, strayed from it); as vivid as the gamut allows at Lc 75 on that wash
 	const wash = (g) => (dark ? toHex(over(parse(CODE_WASH), parse(g))) : g);
-	set("code-tx", "red", text(by(0.56, 0.7), by(0.18, 0.2), dark ? 28 : "red", [...grounds, ...["code-bg", "bg", "surface"].map(hex)].map((b) => [wash(b), 7, 75])));
+	set("code-tx", "red", text(by(0.56, 0.7), by(0.18, 0.2), "red", [...grounds, ...["code-bg", "bg", "surface"].map(hex)].map((b) => [wash(b), 7, 75])));
 
 	// Tags: the yellow of Vanilla, under a dark ink in both modes (white on it, in Vanilla, is at 1.6:1)
 	set("tag-bg", "yellow", by("#EECC66", tone(0.8, 0.105, "yellow")));
@@ -291,7 +291,7 @@ function build(mode) {
 		// light at their foot; shade cast by what stands out, tone of its side, light on its upper rim
 		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${by("#0000002E", "#000000E6")}`, `nk-relief-lip: ${by("#FFFFFF", "#FFFFFF40")}`,
 		`nk-relief-cast: ${by("#00000038", "#000000CC")}`, "nk-relief-side: #000000", `nk-relief-shine: ${by("#FFFFFFB3", "#FFFFFF38")}`, `nk-relief-shine-deep: ${by("#FFFFFF33", "#FFFFFF38")}`,
-		"nk-search-bg: <<colour nk-inset>>",
+		"nk-search-bg: <<colour nk-inset>>", "nk-search-tx: <<colour nk-code-tx>>", // raspberry (user, 2026-12-29, on a board)
 		`nk-tab-shade: ${by("#0000001A", "#00000052")}`, `nk-title-rule: ${hex("ui-2")}`,
 	];
 	// Colours of the tags: those of Folio, with the ink of this palette, and a greener yellow: the default tag

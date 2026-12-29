@@ -364,6 +364,7 @@ nk-relief-side: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol
 nk-relief-shine: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-relief-shine"/>
 nk-relief-shine-deep: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-relief-shine-deep"/>
 nk-search-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-search-bg"/>
+nk-search-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-search-tx"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tab-shade"/>
 nk-title-rule: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-title-rule"/>
 nk-head-iris-1: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-head-iris-1"/>

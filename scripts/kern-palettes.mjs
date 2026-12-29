@@ -125,6 +125,7 @@ const ROLES = {
 	// Fields and editor: one ground, that of a tiddler under the veil nk-relief-ground. In light mode too (user, 2026-12-29)
 	"nk-field-bg": ["#F0F5F9", "#131C28"],
 	"nk-search-bg": ["base-50", "#1B2634"],
+	"nk-search-tx": ["cyan-700", "cyan-150"], // user, 2026-12-29, on a board
 	"nk-ui-field": "base-500",
 	"nk-field-row-2": ["base-100", "base-850"],
 	"nk-field-row": ["base-50", "base-900"],
