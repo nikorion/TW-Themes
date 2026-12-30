@@ -1,6 +1,6 @@
 /* Two tiddlers side by side (request of the user, 2026-12-30): the class is set by modules/pages.js, when the setting asks
    for it and the window has the room. In rows, in the order of the story: a sheet of prose shares its row, and what is
-   wider (a table, tabs, a draft) has one of its own, since both no longer fit in it. A tiddler alone in its row stands in the middle. */
+   wider (a large table, a draft) has one of its own, since both no longer fit in it. A tiddler alone in its row stands in the middle. */
 html:root.nk-layout-two-pages body.tc-body .tc-story-river > div {
 	display: flex;
 	flex-wrap: wrap;
@@ -15,7 +15,7 @@ html:root.nk-layout-two-pages body.tc-body .tc-story-river > div > * {
 html:root.nk-layout-two-pages body.tc-body .tc-story-river > div > .tc-tiddler-frame {
 	margin-inline: 0;
 }
-html:root.nk-layout-two-pages body.tc-body .tc-story-river > div > .tc-tiddler-view-frame:not(:has(.tc-control-panel, .tc-tab-set)) {
+html:root.nk-layout-two-pages body.tc-body .tc-story-river > div > .tc-tiddler-view-frame:not(:has(.tc-control-panel)) {
 	inline-size: fit-content;
 }
 :root {

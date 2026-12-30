@@ -14,7 +14,7 @@ Term: Thème
 Definition: Un plugin qui fixe l’apparence de tout le wiki : mise en page, polices, couleurs et espacements.
 Quote: Une citation en bloc, détachée du texte courant.
 Blocks: Tableau, code, différences et image
-Caption: Un tableau large : il peut sortir de la mesure du texte, puis passe à la ligne entre les mots, puis défile
+Caption: Un tableau large : il prend la colonne du texte, passe à la ligne entre les mots, puis élargit la feuille
 Note: Note
 Kind: Genre
 Created: Créée

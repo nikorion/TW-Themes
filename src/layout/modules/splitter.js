@@ -58,15 +58,15 @@ function around(node) {
 }
 
 /*
- * The widths that the open tiddlers need for each of their tables to keep its rows on one line, as far as it can, and their blocks
- * of code too: the table with all the room it wants, and the margins of what holds it. One layout of the page, so kept until
- * something changes, other tiddlers included (one that closes stays in the page for a moment). Not the control panel nor the tabs, nor a table as wide as its tiddler: they take whatever room there is.
+ * The widths that the open tiddlers need for each of their tables not to scroll, and their blocks
+ * of code too: the table as wide as the theme makes it with all the room it wants, and the margins of what holds it. One layout of the page, so kept until
+ * something changes, other tiddlers included (one that closes stays in the page for a moment). Not the control panel, nor a table as wide as its tiddler: they take whatever room there is.
  */
 function tableWidths(river) {
 	const frames = Array.from(river.querySelectorAll(".tc-tiddler-view-frame"));
 	if(!natural || natural.frames.length !== frames.length || natural.frames.some((frame, index) => frame !== frames[index])) {
 		const tables = Array.from(river.querySelectorAll(".tc-tiddler-view-frame .tc-tiddler-body :is(table:not(.tc-max-width, .tc-max-width-80, .w-100), .nk-code, pre:not(.nk-code pre))"))
-				.filter((table) => !table.parentElement.closest("table, .tc-control-panel, .tc-tab-set")),
+				.filter((table) => !table.parentElement.closest("table, .tc-control-panel")),
 			scrolled = river.scrollTop;
 		river.classList.add("nk-layout-measuring"); // styles/splitter.css
 		natural = {frames: frames, widths: tables.map(function(table) {

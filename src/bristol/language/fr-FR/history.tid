@@ -26,3 +26,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Un peu d’espace entre le code en ligne et les côtés de son cadre. Avec Components, la sélection couvre aussi cet espace.
 * (2026-12-29) -- Avec Components, les liens d’un tableau `thead-strong` gardent leur couleur, sauf dans l’en-tête.
 * (2026-12-29) -- Dans un tableau, l’icône d’un lien ne passe plus seule à la ligne quand la place suffit.
+* (2026-12-30) -- Les tableaux, les onglets et les blocs de code restent dans la colonne du texte. Un tableau qui tient sans retour à la ligne garde sa largeur, au début du texte ; sinon, il prend toute la colonne et gagne en hauteur. La feuille ne s’élargit que pour ce qui ne peut plus se couper, et seulement tant que l’onglet concerné est affiché.
+* (2026-12-30) -- La légende d’un tableau commence avec lui, au lieu d’être au milieu de la colonne.

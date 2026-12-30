@@ -14,7 +14,7 @@ Term: Theme
 Definition: A plugin that sets the look of the whole wiki: layout, fonts, colours and spacing.
 Quote: A block quotation, set apart from the running text.
 Blocks: Table, code, differences and picture
-Caption: A wide table: it may leave the measure of the text, then wraps between words, then scrolls
+Caption: A wide table: it takes the column of the text, wraps between words, then widens the sheet
 Note: Note
 Kind: Kind
 Created: Created

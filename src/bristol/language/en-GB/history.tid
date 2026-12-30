@@ -26,3 +26,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- A little room between inline code and the sides of its frame. With Components, the selection covers this room too.
 * (2026-12-29) -- With Components, the links of a `thead-strong` table keep their colour, except in its headings.
 * (2026-12-29) -- In a table, the icon of a link no longer goes to a line of its own when there is room.
+* (2026-12-30) -- Tables, tabs and code blocks stay in the column of the text. A table that fits without a line break keeps its own width, at the start of the text; else it takes the whole column and gets taller. The sheet gets wider only for what cannot wrap any further, and only while the tab that holds it is shown.
+* (2026-12-30) -- The caption of a table starts with the table, instead of standing in the middle of the column.
