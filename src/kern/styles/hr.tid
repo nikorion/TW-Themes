@@ -1,5 +1,5 @@
 created: 20260718050121463
-modified: 20261221140000000
+modified: 20261230010000000
 modifier: nikorion
 list-after: 
 tags: $:/tags/Stylesheet
@@ -35,4 +35,9 @@ html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 			left center / calc(50% - var(--nk-kern-logo-size) / 2 - var(--nk-kern-logo-gap)) 1px no-repeat,
 		linear-gradient(var(--tpc-foreground), var(--tpc-foreground))
 			right center / calc(50% - var(--nk-kern-logo-size) / 2 - var(--nk-kern-logo-gap)) 1px no-repeat;
+}
+
+/* The rule under a folding passage (styles/typography of the base): the colour of the rules above, without the logo */
+html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) details:not(.nk-callout, .nk-pm-layer) {
+	border-block-end-color: var(--tpc-foreground);
 }

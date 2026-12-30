@@ -1,6 +1,6 @@
 created: 20261209120000000
 creator: nikorion
-modified: 20261224210000000
+modified: 20261230010000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/bristol/styles/typography
@@ -80,6 +80,14 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 	margin-block: 2.2em; /* more room round a rule (request of the user, 2026-12-20) */
 	border: 0;
 	border-top: 1px solid var(--tpc-table-border);
+}
+/* A folding passage ends with the same rule: under its title when closed, under its content when open (request of
+   the user, 2026-12-30). Not the callouts of TW-Components nor the layers of the palette editor, which are details
+   too and have their own frame. */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) details:not(.nk-callout, .nk-pm-layer) {
+	margin-block: 0.5em;
+	padding-block-end: 0.4em;
+	border-block-end: 1px solid var(--tpc-table-border);
 }
 /* The settings of the control panel are set apart by the same rule (request of the user, 2026-12-27): the border
    Vanilla gives them has the colour of the bar of the quotes, which stood out as an accent. */
