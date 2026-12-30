@@ -288,6 +288,7 @@ nk-success-badge-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/
 nk-warning-badge-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-warning-badge-icon"/>
 nk-danger-badge-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-danger-badge-icon"/>
 nk-sidebar-tab-on: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-sidebar-tab-on"/>
+nk-side-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-side-bg"/>
 nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-head"/>
 nk-code-head-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-head-tx"/>
 nk-code-blue: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-code-blue"/>

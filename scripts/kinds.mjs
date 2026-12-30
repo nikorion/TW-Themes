@@ -135,6 +135,11 @@ function greyAt(greys, L) {
 	const [[l0, c0], [l1, c1]] = [steps[above - 1], steps[above]];
 	return toHex(over({ ...parse(c1), a: (L - l0) / (l1 - l0) }, parse(c0)));
 }
+// The panels at the sides of the tiddlers in nikorion Layout (sidebar, overview): a veil over the page, which shows through
+// with its grain, 5% of the text (choice of the user, 2026-12-30, on a board; 9% refused, some text fell under 7:1).
+// With a palette that lacks the key, the same 5% in src/layout/styles/styles.tid
+export const sideShade = (tx, share = 0.05) => { const { r, g, b } = parse(tx); return `rgba(${r}, ${g}, ${b}, ${share})`; };
+
 // greys: the scale of the family; ink: the text, its darkest or lightest one, for the ordinary text is short of Lc 75
 export const strongTableLines = (mode, greys, ink) => [
 	...["", "-row", "-foot"].map((part, i) => `nk-thead-strong${part}: ${greyAt(greys, TABLE_GREYS[mode][i])}`),

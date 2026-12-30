@@ -23,7 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, strongLinkLines, strongTableLines } from "./kinds.mjs";
+import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, sideShade, strongLinkLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -134,8 +134,8 @@ function build(mode) {
 	// 7:1 since 2026-12-30 (level AAA for every text), and no more, so that it stays apart from the body text: one tone for the
 	// paper, one for the page, the fields and the tinted grounds, one for the darker ones (choice of the user, on a board)
 	set("tx-muted", "base", text(0.6, 0, "base", by(["bg"], ["bg", "bg-2"]).map((b) => [hex(b), 7, 60])));
-	// The page under the light grey of the sidebar: 5% of the text (src/layout/styles/styles.tid)
-	const SIDE = toHex(over({ ...parse(TX), a: 0.05 }, parse(hex("bg-2"))));
+	// The page under the light grey of the sidebar (nk-side-bg)
+	const SIDE = toHex(over(parse(sideShade(TX)), parse(hex("bg-2"))));
 	set("tx-muted-2", "base", by(text(0.6, 0, "base", [hex("bg-2"), SIDE, hex("field-bg"), states.red, states.blue].map((b) => [b, 7, 60])), hex("tx-muted")));
 	set("tx-muted-strong", "base", text(0.6, 0, "base", [...["surface", "surface-2", "panel-bg"].map(hex), states.red, states.blue].map((b) => [b, 7, 60])));
 	// Borders of the fields and buttons at 7:1; icons at Lc 60 too, in dark mode the tone of the muted text (choice of the
@@ -267,6 +267,7 @@ function build(mode) {
 		// mode, a lighter grey in dark mode. In both: a key of one mode only is empty in the Auto palette in the
 		// other mode, and an empty variable switches off the fallback of the stylesheets.
 		...by(["nk-sidebar-tab-on: <<colour nk-bg>>"], ["nk-sidebar-tab-on: #474747"]),
+		`nk-side-bg: ${sideShade(TX)}`,
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${by(SCALES.base[900], SCALES.base.white)}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
 		...strongTableLines(mode, SCALES.base, by(SCALES.base.black, SCALES.base.white)),

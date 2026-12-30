@@ -289,6 +289,7 @@ nk-tip-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key
 nk-question-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-question-icon"/>
 nk-example-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-example-icon"/>
 nk-note-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-note-icon"/>
+nk-side-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-side-bg"/>
 nk-thead-strong: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong"/>
 nk-thead-strong-row: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-row"/>
 nk-thead-strong-foot: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-foot"/>

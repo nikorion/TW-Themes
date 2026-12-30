@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KIND_HUES, codeTints, gouacheTints, kindIcons, selectionLines, strongLinkLines, strongTableLines } from "./kinds.mjs";
+import { KIND_HUES, codeTints, gouacheTints, kindIcons, selectionLines, sideShade, strongLinkLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -611,6 +611,7 @@ function build(mode) {
 		...strongLinkLines(mode, codeTones(mode), hex),
 		// 2 more in light mode: the grain of the paper shows in the ink of the titles (styles/brush) and takes 1.5 from them
 		...kindIcons(mode, kindTints, (kind) => hex(`${kind}-line`), mode === "dark" ? 60 : 62),
+		`nk-side-bg: ${sideShade(hex("tx"))}`,
 		...codeTones(mode),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),

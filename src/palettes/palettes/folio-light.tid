@@ -212,6 +212,7 @@ nk-tip-icon: #743410
 nk-question-icon: #3F2C64
 nk-example-icon: #6C3651
 nk-note-icon: #494845
+nk-side-bg: rgba(40, 39, 38, 0.05)
 nk-thead-strong: #CECDC3
 nk-thead-strong-row: #E2E0D5
 nk-thead-strong-foot: #D8D6CC

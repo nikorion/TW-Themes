@@ -102,11 +102,11 @@ type: text/vnd.tiddlywiki
 		transition: none; /* the tiddlers follow the line without delay */
 	}
 	/* A light grey over the page, on both sides of the tiddlers (choice of the user, 2026-12-30, on a board; 9% refused, some
-	   text fell under 7:1): the page and its grain show through. 5% of the text, so darker in a light palette, lighter
-	   in a dark one. The same 5% in scripts/palettes.mjs, which checks the text that stands on it. */
+	   text fell under 7:1): the page and its grain show through. The palettes of nikorion give it (nk-side-bg,
+	   scripts/kinds.mjs); with another palette, 5% of the text, so darker in a light one, lighter in a dark one. */
 	html .tc-sidebar-scrollable,
 	.nk-layout-overview {
-		background: color-mix(in srgb, var(--tpc-foreground) 5%, transparent);
+		background: var(--tpc-nk-side-bg, color-mix(in srgb, var(--tpc-foreground) 5%, transparent));
 	}
 	html .tc-sidebar-scrollable {
 		left: 0;

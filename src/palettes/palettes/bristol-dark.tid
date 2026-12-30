@@ -202,6 +202,7 @@ nk-success-badge-icon: #89C685
 nk-warning-badge-icon: #D1B45F
 nk-danger-badge-icon: #F99DA0
 nk-sidebar-tab-on: #474747
+nk-side-bg: rgba(225, 225, 225, 0.05)
 nk-code-head: #282828
 nk-code-head-tx: #FFFFFF
 nk-code-blue: #29365A

@@ -298,6 +298,7 @@ nk-tint-gloss-85: rgba(255, 255, 255, 0.0153)
 nk-tint-glare: rgba(255, 255, 255, 0.012)
 nk-tint-glare-55: rgba(255, 255, 255, 0.0066)
 nk-tint-glare-85: rgba(255, 255, 255, 0.0102)
+nk-side-bg: rgba(215, 229, 240, 0.05)
 nk-thead-strong: #3E4D5F
 nk-thead-strong-row: #2A384A
 nk-thead-strong-foot: #334154

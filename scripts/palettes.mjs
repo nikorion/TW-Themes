@@ -25,7 +25,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { toHex } from "./effects.mjs";
-import { CODE_HUES, kindPairs } from "./kinds.mjs";
+import { CODE_HUES, kindPairs, sideShade } from "./kinds.mjs";
 import { MIN_GAP, TAG_NAMES, gap, softened } from "./tag-colours.mjs";
 import { comfort } from "./comfort.mjs";
 
@@ -350,9 +350,9 @@ const pairs = [
 		.map((k) => [`nk-hl-${k}`, "tiddler-editor-background", 7, 75]),
 ];
 
-// The sidebar and the overview of nikorion Layout: the page under a light grey, 5% of the text
-// (src/layout/styles/styles.tid). What stands there has the levels it has on the page.
-const SIDE_PANEL = "side panel", SIDE_SHADE = 0.05;
+// The sidebar and the overview of nikorion Layout: the page under a light grey (nk-side-bg; a palette without it gets the
+// fallback of src/layout/styles/styles.tid). What stands there has the levels it has on the page.
+const SIDE_PANEL = "nk-side-bg";
 const onSidePanel = ([t, b]) => b === "page-background" && /^(sidebar-|site-title|nk-tx-muted-2|nk-highlight-link)/.test(t);
 
 // ---------- Main ----------
@@ -410,7 +410,7 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 			? pairs.map(([t, b, r, lc]) => [t, b, level((autoInfo.ratios || {})[`${t}|${b}`] ?? r), level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
 			: pairs.map(([t, b, r, lc]) => [t, b, level(r), level(lc)]);
 		themePairs.push(...themePairs.filter(onSidePanel).map(([t, , r, lc]) => [t, SIDE_PANEL, r, lc]));
-		const sidePanel = toHex(over({ ...parse(resolve(pal, "foreground")), a: SIDE_SHADE }, pageBg));
+		const sidePanel = resolve(pal, SIDE_PANEL) ?? sideShade(resolve(pal, "foreground"));
 		const discomfort = new Map(); // message -> first pair it was seen on
 		for (const [t, b, minRatio, lcOfPair] of themePairs) {
 			const minLc = autoInfo.minLc && lcOfPair >= 45 && !/title/.test(t) ? Math.max(lcOfPair, autoInfo.minLc) : lcOfPair;
