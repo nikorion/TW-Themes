@@ -55,13 +55,19 @@ html:root body.tc-body .nk-callout {
 }
 /* Bullets in the magenta of the titles and of the bar of the quotes, softer at each level (choice of the user,
    2026-12-29, on a board; refused: cyan, that of the links, and a hue for each level). Transparent rather than mixed
-   with the tiddler: they suit a callout too. The numbers of ordered lists keep the colour of the text. */
+   with the tiddler: they suit a callout too. The numbers of ordered lists keep the colour of the text. Variables,
+   for the marks of the lists in the editor are the same (styles/codemirror of Bristol). */
+:root {
+	--nk-bullet: var(--tpc-tiddler-title-foreground);
+	--nk-bullet-2: color-mix(in srgb, var(--tpc-tiddler-title-foreground) 78%, transparent);
+	--nk-bullet-3: color-mix(in srgb, var(--tpc-tiddler-title-foreground) 62%, transparent);
+}
 html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) ul > li::marker {
-	color: var(--tpc-tiddler-title-foreground);
+	color: var(--nk-bullet);
 }
 html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(ul, ol) ul > li::marker {
-	color: color-mix(in srgb, var(--tpc-tiddler-title-foreground) 78%, transparent);
+	color: var(--nk-bullet-2);
 }
 html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(ul, ol) :is(ul, ol) ul > li::marker {
-	color: color-mix(in srgb, var(--tpc-tiddler-title-foreground) 62%, transparent);
+	color: var(--nk-bullet-3);
 }

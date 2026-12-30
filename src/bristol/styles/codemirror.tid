@@ -504,6 +504,21 @@ html .cm-editor .tok-lang-tiddlywiki.tok-mark {
 	--nk-tok: var(--tpc-nk-hl-punct);
 	color: var(--nk-tok);
 }
+/* The marks of the lists look like the bullets and the numbers of the note (request of the user, 2026-12-30): the
+   colour of the text, unless the theme gives the bullets another one, level by level (--nk-bullet, -2, -3) */
+html .cm-editor .tok-lang-tiddlywiki.tok-mark:is(.tok-bullet, .tok-list-number) {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark.tok-bullet {
+	--nk-tok: var(--nk-bullet, var(--tpc-foreground));
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark.tok-bullet2 {
+	--nk-tok: var(--nk-bullet-2, var(--tpc-foreground));
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark.tok-bullet3 {
+	--nk-tok: var(--nk-bullet-3, var(--tpc-foreground));
+}
 /* Code mode shows the syntax by colour, weight, slant and stroke only (choice of the user, 2026-12-28): no ground behind
    inline code, no smaller nor shifted superscript and subscript, which belong to the layout, so to the prose mode. Inline
    code has the colour it has in the notes. The WikiText blocks of the notes do the same (styles/highlight). */
