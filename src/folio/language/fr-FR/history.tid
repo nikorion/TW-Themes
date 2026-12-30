@@ -72,3 +72,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-30) -- Les blocs de code, la barre des citations et le surlignage sont aussi peints au pinceau, avec le même réglage. Les blocs de code n’ont plus de bordure. Les traits sont plus lisses : plus de points blancs aux bouts en mode clair, stries plus discrètes en mode sombre.
 * (2026-12-30) -- Un bloc de code placé dans un tableau n’a plus de rayures.
 * (2026-12-30) -- Le titre du wiki prend par défaut la police cursive, Rochester ; celle à empattements des titres reste un choix dans les réglages du thème. La barre de page est plus courte : les boutons pour enregistrer le wiki, ouvrir Commander, choisir la palette ou le thème et voir plus d’actions sont masqués par défaut ; recochez-les dans l’onglet //Outils// de la barre latérale.
+* (2026-12-30) -- Le titre d’un tiddler reste visible pendant que vous le faites défiler (titres collants), par défaut.
