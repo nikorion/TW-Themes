@@ -1,6 +1,6 @@
 created: 20261212140000000
 creator: nikorion
-modified: 20261219235900000
+modified: 20261230020000000
 modifier: nikorion
 tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/bristol/styles/tables
@@ -251,6 +251,8 @@ html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.t
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) td :is(input:not([type="checkbox"], [type="radio"]), textarea, div.tc-edit-texteditor) {
 	max-inline-size: min(100%, 36.9em);
 }
+/* The sizes of Vanilla (770px) are typed in plain text fields: known by the link of their name */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) tr:has(> td:first-child > a[href*="vanilla%2Fmetrics%2F"]) > td input:not([type="checkbox"], [type="radio"]),
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) td input:is([type="number"], [type="color"]):not([type="checkbox"], [type="radio"]) {
 	max-inline-size: min(100%, 8em);
 }
@@ -319,7 +321,9 @@ html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.t
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child:has(> br + em) {
 	display: contents;
 }
-html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child > br:has(+ em) {
+/* Every line break of the cell: Vanilla has one more after the hint of the tiddler width, which took the place of
+   the field and sent it one row down */
+html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child:has(> br + em) > br {
 	display: none;
 }
 html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child > br + em {
