@@ -28,3 +28,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Dans un tableau, l’icône d’un lien ne passe plus seule à la ligne quand la place suffit.
 * (2026-12-30) -- Les tableaux, les onglets et les blocs de code restent dans la colonne du texte. Un tableau qui tient sans retour à la ligne garde sa largeur, au début du texte ; sinon, il prend toute la colonne et gagne en hauteur. La feuille ne s’élargit que pour ce qui ne peut plus se couper, et seulement tant que l’onglet concerné est affiché.
 * (2026-12-30) -- La légende d’un tableau commence avec lui, au lieu d’être au milieu de la colonne.
+* (2026-12-30) -- Chaque tiddler s’ajuste à son contenu et se place au milieu : les lignes gardent 90 caractères au plus, et un tableau large élargit le tiddler, pas le texte. L’aperçu d’un brouillon montre les mêmes lignes, en plus petit.
+* (2026-12-30) -- Un titre trop long pour tenir à côté de ses boutons commence dessous et reste visible en entier. Avec nikorion Layout, il rétrécit d’abord.
+* (2026-12-30) -- Sur un écran tactile, les longs titres de la barre latérale passent à la ligne au lieu d’être coupés, et une ligne au-dessus des palettes dit ce que sont les trois pastilles d’une carte.

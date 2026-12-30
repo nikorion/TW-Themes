@@ -44,3 +44,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Tables: the headings stand out more than the total, deeper in light palettes, lighter in dark ones. It was the other way round.
 * (2026-12-29) -- Greys for a table with no tint but stronger than the others (`thead-strong` of Components): deeper in light palettes, lighter in dark ones.
 * (2026-12-29) -- Selected text: a deep colour under light text, or a light one under dark text in dark palettes. The pale grounds used before were lost on the callouts.
+* (2026-12-30) -- All the text is at 7:1 or more in the three families, the muted text and the messages included: its grey is a little deeper in the light palettes, and set for each ground in all of them.

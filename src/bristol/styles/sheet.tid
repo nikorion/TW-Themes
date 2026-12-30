@@ -50,7 +50,7 @@ html:root body.tc-body .tc-story-river :is(.tc-tiddler-edit-frame, .tc-tiddler-v
 		--nk-title-raise: 24px;
 	}
 	/* Two tiddlers side by side (nikorion Layout): inner margins of 42px, and down to 28px where the window is too narrow for
-	   that, so that both still fit with their lines whole and the room around them unchanged (request of the user, 2026-12-31).
+	   that, so that both still fit with their lines whole and the room around them unchanged (request of the user, 2026-12-30).
 	   --nk-layout-page-lack: what each margin gives up, 0 to 14px, given by the layout. */
 	html:root.nk-layout-two-pages {
 		--nk-page-margin: calc(42px - var(--nk-layout-page-lack, 0px));

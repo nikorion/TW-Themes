@@ -84,7 +84,7 @@ function draw() {
 			context.fillStyle = colour;
 			context.fillRect(x, y, w, h);
 		},
-		// Sheets told apart from each other and from the page, above all in dark mode (choice of the user, 2026-12-31, on a
+		// Sheets told apart from each other and from the page, above all in dark mode (choice of the user, 2026-12-30, on a
 		// board; 25% too, paler). Inside the sheet, on whole pixels of the screen, or the line would be blurred
 		outline = function(sheet) {
 			const pixel = (value) => Math.round(value * ratio) / ratio,

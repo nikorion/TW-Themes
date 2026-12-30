@@ -28,3 +28,6 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- In a table, the icon of a link no longer goes to a line of its own when there is room.
 * (2026-12-30) -- Tables, tabs and code blocks stay in the column of the text. A table that fits without a line break keeps its own width, at the start of the text; else it takes the whole column and gets taller. The sheet gets wider only for what cannot wrap any further, and only while the tab that holds it is shown.
 * (2026-12-30) -- The caption of a table starts with the table, instead of standing in the middle of the column.
+* (2026-12-30) -- Each tiddler fits what it holds and stands in the middle: the lines keep 90 characters at most, and a wide table widens the tiddler, not the text. The preview of a draft shows the same lines, in smaller text.
+* (2026-12-30) -- A title too long to stand beside its buttons starts under them, and all of it stays in view. With nikorion Layout, it gets smaller first.
+* (2026-12-30) -- On a touch screen, the long titles of the sidebar go on to the next line instead of being cut, and a line above the palettes says what the three dots of a card are.

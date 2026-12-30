@@ -44,3 +44,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Tableaux : les en-têtes ressortent plus que le total, plus foncés dans les palettes claires, plus clairs dans les sombres. C’était l’inverse.
 * (2026-12-29) -- Gris d’un tableau sans teinte mais plus marqué que les autres (`thead-strong` de Components) : plus foncés dans les palettes claires, plus clairs dans les sombres.
 * (2026-12-29) -- Texte sélectionné : une couleur profonde sous un texte clair, ou une couleur claire sous un texte foncé dans les palettes sombres. Les fonds pâles d’avant se perdaient sur les callouts.
+* (2026-12-30) -- Tout le texte est à 7:1 ou plus dans les trois familles, texte atténué et messages compris : son gris est un peu plus foncé dans les palettes claires, et réglé pour chaque fond dans toutes.
