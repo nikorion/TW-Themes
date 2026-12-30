@@ -76,7 +76,7 @@ https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/to
 
 <$edit-text tiddler="$:/state/demo/long-text" tag="textarea" rows="2" placeholder=<<dev-lingo-text "Demo/Placeholder">>/>
 
-<$select tiddler="$:/state/demo/choices" multiple size="2"><option value="one"><<dev-lingo "Demo/Option1">></option><option value="two"><<dev-lingo "Demo/Option2">></option></$select> <$browse message="tm-demo-nothing"/> <$edit-text tiddler="$:/state/demo/colour" tag="input" type="color" default="#1A4F8C"/>
+<$browse message="tm-demo-nothing"/> <$edit-text tiddler="$:/state/demo/colour" tag="input" type="color" default="#1A4F8C"/>
 
 <$checkbox tiddler="$:/state/demo/check" field="text" checked="yes" unchecked="no" default="yes"> <<dev-lingo "Demo/Check">></$checkbox> <$radio tiddler="$:/state/demo/choice" value="one" default="one"> <<dev-lingo "Demo/Option1">></$radio> <$radio tiddler="$:/state/demo/choice" value="two" default="one"> <<dev-lingo "Demo/Option2">></$radio>
 
