@@ -34,7 +34,7 @@ type: text/vnd.tiddlywiki
 \end
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
 
-/* The callouts, the badges, the cards, the tables, the code blocks, the quotes and the highlighted text painted with a brush (choice of the user, 2026-12-30, on boards):
+/* The callouts, the badges, the cards, the tables, the code blocks, the quotes, the rules (hr) and the highlighted text painted with a brush (choice of the user, 2026-12-30, on boards):
    gouache in dark mode, with faint streaks, and printing ink in light mode, flat. The
    grain of the paper shows in the ink, a thin film, with the setting of the grain; not in the gouache, thick enough to
    fill it (choice of the user, the same day). The outline is the same in both modes. A setting of the theme goes back to the flat blocks (styles/tiddlers-grain, with
@@ -57,7 +57,10 @@ type: text/vnd.tiddlywiki
 <%if [<_ink>match[white]] %>
 	--nk-brush-streaks: url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/brush-streaks.png"/>");
 	--nk-brush-streaks-rows: url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/brush-streaks-rows.png"/>");
+	--nk-brush-rule-colour: color-mix(in oklab, var(--tpc-foreground) 42%, var(--tpc-tiddler-background));
 <%else%>
+	--nk-brush-rule-colour: color-mix(in oklab, var(--tpc-foreground) 67%, var(--tpc-tiddler-background));
+	--nk-brush-code-foot: "";
 	--nk-brush-grain: var(--nk-surface-grain, none);
 	--nk-brush-code-cell: var(--tpc-tiddler-background);
 <%if [{$:/config/nikorion/folio/tiddler-grain}!match[no]] %>
@@ -248,8 +251,36 @@ type: text/vnd.tiddlywiki
 		--nk-brush-after: 0px;
 		--nk-brush-code: var(--nk-brush-code-cell, var(--tpc-nk-code-ground, var(--tpc-pre-background)));
 	}
+	/* In light mode, a thin stroke of ink closes the block (choice of the user, 2026-12-30, on a board): the ground of the
+	   code hardly shows on the paper. Not in a cell, whose rows already set it apart */
 	html:root body.tc-body .nk-code::after {
+		content: var(--nk-brush-code-foot, none);
+		position: absolute;
+		inset-block: auto -3px;
+		inset-inline: calc(3px - var(--nk-brush-before)) calc(7px - var(--nk-brush-after));
+		block-size: 6px;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background: var(--nk-brush-rule-colour);
+		clip-path: var(--nk-brush-rule);
+		pointer-events: none;
+	}
+	/* Without a heading, another one opens it (request of the user, the same day) */
+	html:root body.tc-body .nk-code-bare::after {
+		inset-block: -3px;
+		block-size: auto;
+		clip-path: var(--nk-brush-rules);
+	}
+	html:root body.tc-body :is(td, th) .nk-code::after {
 		content: none;
+	}
+	/* The rule between two parts of a text: the same stroke, of ink or of gouache (request of the user, 2026-12-30) */
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
+		block-size: 6px;
+		border: 0;
+		background: var(--nk-brush-rule-colour);
+		clip-path: var(--nk-brush-rule);
 	}
 	html:root body.tc-body .nk-code > .nk-code-head {
 		position: relative;

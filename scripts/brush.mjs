@@ -1,5 +1,5 @@
 // Brushstrokes of Folio (choice of the user, 2026-12-30, boards C:\transit\TW-Themes\folio\coup-de-pinceau): the
-// callouts, the badges, the cards, the tables, the code blocks, the quotes and the highlighted text are painted instead of cut out. styles/brush lays them out.
+// callouts, the badges, the cards, the tables, the code blocks, the quotes, the rules and the highlighted text are painted instead of cut out. styles/brush lays them out.
 //
 //   node scripts/brush.mjs     write src/folio/styles/brush-shapes.tid and src/folio/images/brush-*
 //
@@ -106,6 +106,18 @@ function line() {
 	const n = 8, right = wave(random(54), n, 0.8).map((v) => 6.6 + 0.25 * v);
 	return ["0 0", ...Array.from({ length: n + 1 }, (_, i) => `${round(right[i % n])}px ${round((100 * i) / n)}%`), "0 100%"].join(", ");
 }
+// A thin stroke across the page, about 1.6px thick in a box of 6px: a rule, the foot of a code block. The hand wavers a
+// little, and the tip is lighter at both ends. Across in %, down in px, so that its thickness does not depend on its length
+function rule(seed = 71, down = (y) => `${y}px`) {
+	const n = 48, height = wave(random(seed), n, 3), weight = wave(random(seed + 1), n, 2.4);
+	const side = (sign) => height.map((v, i) => {
+		const u = i / (n - 1), tip = Math.min(1, 0.36 + 5 * Math.min(u, 1 - u));
+		return `${round((1000 * u) / 10)}% ${down(Math.round(100 * (3 + 0.16 * v + sign * tip * (0.82 + 0.14 * weight[i]))) / 100)}`;
+	});
+	return [...side(-1), ...side(1).reverse()].join(", ");
+}
+// Two of them, at the top and at the bottom of a box: one outline, which goes from one to the other along the left edge, without width
+const rules = () => `${rule(81)}, ${rule(71, (y) => `calc(100% - ${round(60 - 10 * y) / 10}px)`)}`;
 // A highlighted passage: two ends and what lies between them, stretched. Images, for a passage goes on from line to line
 // and each line has its own ends (box-decoration-break), which a clip-path cannot follow
 function highlight() {
@@ -195,6 +207,8 @@ type: text/css
 	--nk-brush-content: polygon(${passes(14)});
 	--nk-brush-bar: polygon(${bar()});
 	--nk-brush-line: polygon(${line()});
+	--nk-brush-rule: polygon(${rule()});
+	--nk-brush-rules: polygon(${rules()});
 }
 `;
 writeFileSync("src/folio/styles/brush-shapes.tid", shapes);

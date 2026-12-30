@@ -262,7 +262,10 @@ const TONED = {
 	// C:\transit\TW-Themes\folio\differences-sombre, variant 2): the 900 of Flexoki hardly showed on the tiddler.
 	// A leaf green, like the callout "success", further from the red than the olive; the red of the alerts. As light
 	// as the signs of the line breaks (muted text) allow, at Lc 60: no margin left
-	"insert-bg": { dark: () => ["green", "#19360D"] },
+	// Light mode (choice of the user, 2026-12-30, board C:\transit\TW-Themes\largeur-lecture, variant 2): the 100 of Flexoki
+	// was a washed-out olive. The same leaf green, the furthest from the red of the three shown; a little above the chroma of
+	// Flexoki at this lightness (0.110 against 0.098)
+	"insert-bg": { light: () => ["green", "#BDEBA0"], dark: () => ["green", "#19360D"] },
 	"delete-bg": { dark: () => ["red", "#541A17"] },
 };
 const ROLES = [
