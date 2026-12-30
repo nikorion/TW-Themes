@@ -154,15 +154,22 @@ html .tc-tiddler-frame .tc-control-panel-setting > :is(h1, h2, h3, p):first-chil
 	inherits: true;
 	initial-value: 0px;
 }
+/* The length of a line (styles/sheet) registered too; here, for <length> would be read as an element in a wikitext sheet.
+    nikorion Layout reads it in pixels, to stop the line of the sidebar before the lines of text get shorter */
+@property --nk-line-length {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
 .tc-tiddler-body, .tc-tiddler-preview-preview {
 	--nk-measure: var(--nk-line-length);
 }
-/* Muted text a little smaller than the text around it, 15px in the body (choice of the user,
-   2026-12-24: at 16px its colour alone hardly set it apart; 14px judged too small). Its colours stay,
-   at 4.5:1 and Lc 60 at least; no thinner weight, which would ask for more contrast. The help text of
+/* Muted text smaller than the text around it, 14px in the body (choice of the user, 2026-12-30, on a board; 15px before, with
+   a paler grey, under 7:1): at 7:1 its colour alone hardly sets it apart. Not in italics, which tell a title or a stress; no
+   thinner weight, which would ask for more contrast. The help text of
    the core too (2026-12-25), which is the same muted text. */
 .tc-muted, .tc-tiddler-help {
-	font-size: 0.9375em;
+	font-size: 0.875em;
 }
 :is(.tc-muted, .tc-tiddler-help) :is(.tc-muted, .tc-tiddler-help) {
 	font-size: inherit;
@@ -170,11 +177,23 @@ html .tc-tiddler-frame .tc-control-panel-setting > :is(h1, h2, h3, p):first-chil
 /* Its lines closer by the same share: the line height of the body text is a length, which the smaller size
    alone does not shrink (request of the user, 2026-12-25) */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(.tc-muted, .tc-tiddler-help) {
-	line-height: calc(var(--tp-body-line-height) * 0.9375);
+	line-height: calc(var(--tp-body-line-height) * 0.875);
+}
+/* On a ground darker than the paper, a deeper tone of it, for the same 7:1 (level AAA for every text, user, 2026-12-30): one
+   for the page, the rows of the tables and the tinted grounds, one for the headings and the total of a table. Deeper still (highlighted text, coloured
+   headings, the table thead-strong), the colour of the text: its size alone sets it apart */
+html :is(td, .nk-callout, .nk-card-header, .tc-message-box, .tc-notification, .tc-alert, .tc-drop-down, .tc-sidebar-scrollable) :is(.tc-muted, .tc-tiddler-help) {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+}
+html :is(th, thead, tfoot, .tc-tab-buttons, .tc-chooser-item.tc-chosen) :is(.tc-muted, .tc-tiddler-help) {
+	color: var(--tpc-nk-tx-muted-strong, var(--tpc-muted-foreground));
+}
+html:root :is(mark, .thead-strong, table[class*="thead-"] :is(th, thead)) :is(.tc-muted, .tc-tiddler-help) {
+	color: inherit;
 }
 /* Hint in an empty field: the muted text, whole. The browsers fade it, under 4.5:1 (2026-12-25) */
 html :is(input, textarea)::placeholder {
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 	opacity: 1;
 }
 /* the same number of characters per line for a whole paragraph of it */

@@ -19,7 +19,7 @@ type: text/css
 .nk-palette-group-caption {
 	margin-bottom: 0.45em;
 	font-weight: 600;
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 
 .nk-palette-pairs {
@@ -32,7 +32,7 @@ type: text/css
 .nk-palette-pairs-head {
 	font-size: 0.85em;
 	font-weight: 600;
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 
 .nk-palette-cell {
@@ -106,7 +106,7 @@ html body.tc-body .nk-palette-card a.tc-tiddlylink::after {
 .nk-palette-card-description {
 	font-size: 0.85em;
 	line-height: 1.35;
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 
 /* Preview: the page with a sample of text on the paper, then one dot per distinct accent */

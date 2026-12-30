@@ -5,7 +5,7 @@ The palettes of the nikorion themes, in a plugin of their own so that they are t
 
 ! Folio
 
-* //Folio (Light)// and //Folio (Dark)//: the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, darker or lighter where needed (muted text takes another step of the Flexoki scales; links keep the hue and saturation of their Flexoki accent, at another lightness; code keeps its hue), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: at least Lc 85 for body text, Lc 75 for links, code and headings in the text, Lc 60 for secondary text (4.5:1). Links stay without underline.
+* //Folio (Light)// and //Folio (Dark)//: the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, darker or lighter where needed (muted text takes another step of the Flexoki scales; links keep the hue and saturation of their Flexoki accent, at another lightness; code keeps its hue), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: at least Lc 85 for body text, Lc 75 for links, code and headings in the text, Lc 60 for secondary text. Links stay without underline.
 * //Folio (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later). It is the default palette of the Folio theme.
 
 They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWiki core, which use the original steps of Flexoki.
@@ -17,7 +17,7 @@ They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWi
 
 ! Bristol
 
-* //Bristol (Light)// and //Bristol (Dark)//: the colours of Vanilla, the default palette of TiddlyWiki (neutral greys, blue links, midnight blue titles, yellow tags), darker where they were too pale to read, and their dark twin. All the text at 7:1 or more, but the muted one (4.5:1); at least Lc 85 for body text, Lc 75 for links and code.
+* //Bristol (Light)// and //Bristol (Dark)//: the colours of Vanilla, the default palette of TiddlyWiki (neutral greys, blue links, midnight blue titles, yellow tags), darker where they were too pale to read, and their dark twin. All the text at 7:1 or more; at least Lc 85 for body text, Lc 75 for links and code.
 * //Bristol (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later).
 
 They are the palettes of the Bristol theme.
@@ -31,7 +31,7 @@ Both tell how much text stands out from its background, hence how easy it is to 
 
 ! AAA level: with the theme of the same name
 
-* ''With its own theme'' (Folio palettes with Folio, for example), the AAA contrast of body text and code is guaranteed: it is measured on the backgrounds where the theme puts them. Links reach it too, in both modes. The muted text is at level AA (4.5:1).
+* ''With its own theme'' (Folio palettes with Folio, for example), the contrast of the text is at level AAA (WCAG 1.4.6), in both modes: body text, links, code, muted text and messages at 7:1 or more, large titles at 4.5:1 or more, on the backgrounds where the theme puts them.
 * ''With any other theme'', the palette works in compatibility mode: every colour is there, but the other theme decides where it goes, so the AAA level is no longer guaranteed.
 
 ! Light/dark switch

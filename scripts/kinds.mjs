@@ -144,7 +144,7 @@ export const strongTableLines = (mode, greys, ink) => [
 // The links on the rows (nk-thead-strong-link…) and on the total (nk-thead-strong-foot-link…) of that table: those of the
 // tinted grounds, pushed away from its greys, their hue kept, until 7:1 and Lc 75; 0.3 and 2 more in light mode, which the
 // grain of the paper takes. Nearly black on the total in light mode (choice of the user, 2026-12-30, on a board). In dark
-// mode, one tone for both. linkOf: the colour of a role; Folio alone
+// mode, one tone for both. linkOf: the colour of a role; Folio and Bristol
 export function strongLinkLines(mode, tints, linkOf) {
 	const tone = new Map(tints.map((l) => l.split(": "))), dark = mode === "dark", [min, lc] = dark ? [7, 75] : [7.3, 77];
 	return ["row", "foot"].flatMap((part) => ["link", "link-ext", "link-visited"].map((link) => {

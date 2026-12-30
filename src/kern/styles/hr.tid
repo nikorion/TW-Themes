@@ -40,4 +40,5 @@ html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
 /* The rule under a folding passage (styles/typography of the base): the colour of the rules above, without the logo */
 html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) details:not(.nk-callout, .nk-pm-layer) {
 	border-block-end-color: var(--tpc-foreground);
+	--nk-fold-rule: var(--tpc-foreground); /* the same, as long as the column (styles/sheet of the base) */
 }

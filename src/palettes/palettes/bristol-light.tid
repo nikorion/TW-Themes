@@ -14,8 +14,11 @@ nk-vanilla-base-200: #DDDDDD
 nk-vanilla-base-300: #BBBBBB
 nk-vanilla-base-400: #A8A8A8
 nk-vanilla-base-506: #868686
-nk-vanilla-base-585: #6B6B6B
+nk-vanilla-base-665: #595959
+nk-vanilla-base-709: #505050
 nk-vanilla-base-719: #4E4E4E
+nk-vanilla-base-733: #4B4B4B
+nk-vanilla-base-761: #454545
 nk-vanilla-base-850: #333333
 nk-vanilla-base-950: #1C1C1C
 nk-vanilla-base-black: #0F0F0F
@@ -34,12 +37,12 @@ nk-vanilla-yellow-49: #FFF3A6
 nk-vanilla-yellow-162: #EECC66
 nk-vanilla-yellow-200: #D8C384
 nk-vanilla-yellow-459: #9B7C00
-nk-vanilla-yellow-503: #907300
+nk-vanilla-yellow-638: #6D5600
 nk-vanilla-green-74: #CDF5CA
 nk-vanilla-green-150: #B7E0B4
 nk-vanilla-green-200: #A0D49C
 nk-vanilla-green-456: #479543
-nk-vanilla-green-522: #378635
+nk-vanilla-green-659: #126713
 nk-vanilla-green-711: #075B0A
 nk-vanilla-cyan-429: #0098A4
 nk-vanilla-cyan-703: #00575F
@@ -79,9 +82,12 @@ nk-field-bg: <<colour nk-vanilla-base-50>>
 nk-tx: <<colour nk-vanilla-base-850>>
 nk-tx-term: <<colour nk-vanilla-base-850>>
 nk-title: <<colour nk-vanilla-base-850>>
-nk-tx-2: <<colour nk-vanilla-base-719>>
-nk-tx-muted: <<colour nk-vanilla-base-585>>
+nk-tx-2: <<colour nk-vanilla-base-733>>
+nk-tx-muted: <<colour nk-vanilla-base-665>>
+nk-tx-muted-2: <<colour nk-vanilla-base-709>>
+nk-tx-muted-strong: <<colour nk-vanilla-base-761>>
 nk-icon: <<colour nk-vanilla-base-719>>
+nk-untagged: <<colour nk-vanilla-base-200>>
 nk-ui-field: <<colour nk-vanilla-base-719>>
 nk-site-title: <<colour nk-vanilla-blue-852>>
 nk-link: <<colour nk-vanilla-blue-689>>
@@ -135,9 +141,9 @@ nk-button-danger-hover: <<colour nk-vanilla-red-732>>
 nk-button-danger-active: <<colour nk-vanilla-red-772>>
 nk-button-danger-tx: <<colour nk-vanilla-base-white>>
 nk-button-danger-edge: <<colour nk-vanilla-red-666>>
-nk-warning-tx: <<colour nk-vanilla-yellow-503>>
-nk-success-tx: <<colour nk-vanilla-green-522>>
-nk-download-bg: <<colour nk-vanilla-green-522>>
+nk-warning-tx: <<colour nk-vanilla-yellow-638>>
+nk-success-tx: <<colour nk-vanilla-green-659>>
+nk-download-bg: <<colour nk-vanilla-green-659>>
 nk-alert-line: <<colour nk-vanilla-red-600>>
 nk-message-line: <<colour nk-vanilla-blue-150>>
 nk-notification-line: <<colour nk-vanilla-blue-150>>
@@ -216,6 +222,12 @@ nk-thead-strong: #CCCCCC
 nk-thead-strong-row: #DFDFDF
 nk-thead-strong-foot: #D6D6D6
 nk-thead-strong-tx: #0F0F0F
+nk-thead-strong-link: #003873
+nk-thead-strong-link-ext: #1200B0
+nk-thead-strong-link-visited: #37189B
+nk-thead-strong-foot-link: #002856
+nk-thead-strong-foot-link-ext: #0A007F
+nk-thead-strong-foot-link-visited: #260076
 nk-selection-tone: 92%
 nk-selection-bg: #0E4E94
 nk-selection-tx: #FFFFFF
@@ -330,7 +342,7 @@ nk-tag-ink: #1C1C1C
 alert-background: <<colour nk-alert-bg>>
 alert-border: <<colour nk-alert-line>>
 alert-highlight: <<colour nk-alert-tx>>
-alert-muted-foreground: <<colour nk-tx-muted>>
+alert-muted-foreground: <<colour nk-tx-muted-2>>
 background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
 button-background: <<colour nk-button-bg>>
@@ -394,7 +406,7 @@ sidebar-controls-foreground: <<colour nk-icon>>
 sidebar-foreground-shadow: transparent
 sidebar-foreground: <<colour nk-tx-2>>
 sidebar-muted-foreground-hover: <<colour nk-tx>>
-sidebar-muted-foreground: <<colour nk-tx-muted>>
+sidebar-muted-foreground: <<colour nk-tx-muted-2>>
 sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: <<colour nk-surface>>
 sidebar-tab-border-selected: <<colour tab-border-selected>>
@@ -451,7 +463,7 @@ toolbar-close-button:
 toolbar-delete-button: 
 toolbar-cancel-button: 
 toolbar-done-button: 
-untagged-background: <<colour nk-icon>>
+untagged-background: <<colour nk-untagged>>
 very-muted-foreground: <<colour nk-tx-muted>>
 wikilist-background: <<colour nk-surface>>
 wikilist-item: <<colour background>>

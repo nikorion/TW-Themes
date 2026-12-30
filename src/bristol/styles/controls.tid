@@ -165,6 +165,13 @@ html button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-
 		pointer-events: none;
 	}
 }
+/* Unsaved changes: the red of the core is for its icon alone. On the ground of a button with a label it was hard to read
+   (4:1), so the label keeps its colour (2026-12-30) */
+html body.tc-dirty button:not(.tc-btn-invisible) span.tc-dirty-indicator,
+html body.tc-dirty button:not(.tc-btn-invisible) span.tc-dirty-indicator svg {
+	color: inherit;
+	fill: currentColor;
+}
 /* The big green button of the core (get plugins, open the library, download the wiki) is the main action of its
    screen: drawn like one (request of the user, 2026-12-28), see "Kinds of buttons" below. Its larger text and
    icon in Vanilla go back to those of the other buttons. A link of this class keeps the green. */
@@ -1838,7 +1845,7 @@ html .tc-tiddler-body td .tc-edit-tags {
 /* Tree of tiddlers (explorer, contents of a plugin): fixed pale greys in Vanilla, about 2:1 on a light
    page; the muted text of the palette here (2026-12-22) */
 html .tc-tree :is(button, li span) {
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 html .tc-tree svg {
 	fill: var(--tpc-muted-foreground);

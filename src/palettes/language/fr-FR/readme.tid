@@ -5,7 +5,7 @@ Les palettes des thèmes de nikorion, dans un plugin à part pour être présent
 
 ! Folio
 
-* //Folio (Light)// et //Folio (Dark)// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens gardent la teinte et la saturation de leur accent Flexoki, à une autre clarté ; le code garde sa teinte), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 85 au moins pour le texte courant, Lc 75 pour les liens, le code et les titres dans le texte, Lc 60 pour le texte secondaire (4,5:1). Les liens restent sans soulignement.
+* //Folio (Light)// et //Folio (Dark)// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], un jeu de couleurs « encre sur papier » de Steph Ango, plus foncées ou plus claires là où il le faut (le texte atténué prend un autre palier des gammes de Flexoki ; les liens gardent la teinte et la saturation de leur accent Flexoki, à une autre clarté ; le code garde sa teinte), pour que le texte atteigne un contraste de 7:1 ou plus (niveau AAA des WCAG) et le niveau APCA de son rôle : Lc 85 au moins pour le texte courant, Lc 75 pour les liens, le code et les titres dans le texte, Lc 60 pour le texte secondaire. Les liens restent sans soulignement.
 * //Folio (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent). C’est la palette par défaut du thème Folio.
 
 Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de TiddlyWiki, qui gardent les paliers d’origine de Flexoki.
@@ -17,7 +17,7 @@ Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de Ti
 
 ! Bristol
 
-* //Bristol (Light)// et //Bristol (Dark)// : les couleurs de Vanilla, la palette par défaut de TiddlyWiki (gris neutres, liens bleus, titres bleu nuit, tags jaunes), plus foncées là où elles étaient trop pâles pour bien se lire, et leur jumelle sombre. Tout le texte est à 7:1 ou plus, sauf le texte atténué (4,5:1) ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
+* //Bristol (Light)// et //Bristol (Dark)// : les couleurs de Vanilla, la palette par défaut de TiddlyWiki (gris neutres, liens bleus, titres bleu nuit, tags jaunes), plus foncées là où elles étaient trop pâles pour bien se lire, et leur jumelle sombre. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
 * //Bristol (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
 
 Ce sont les palettes du thème Bristol.
@@ -31,7 +31,7 @@ Les deux disent à quel point le texte se détache de son fond, donc s’il est 
 
 ! Niveau AAA : avec le thème du même nom
 
-* ''Avec son thème'' (palettes Folio avec Folio, par exemple), le contraste AAA du texte courant et du code est garanti : il est mesuré sur les fonds où le thème les pose. Les liens l’atteignent aussi, dans les deux modes. Le texte atténué est au niveau AA (4,5:1).
+* ''Avec son thème'' (palettes Folio avec Folio, par exemple), le contraste du texte est au niveau AAA (WCAG 1.4.6), dans les deux modes : texte courant, liens, code, texte atténué et messages à 7:1 ou plus, grands titres à 4,5:1 ou plus, sur les fonds où le thème les pose.
 * ''Avec tout autre thème'', la palette fonctionne en mode compatibilité : toutes les couleurs sont là, mais c’est l’autre thème qui décide où elles vont, et le niveau AAA n’est donc plus garanti.
 
 ! Bascule clair/sombre

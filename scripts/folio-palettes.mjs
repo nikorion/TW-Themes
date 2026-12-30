@@ -62,7 +62,7 @@ const FLEXOKI = {
 // Roles without checks are fixed: backgrounds, borders and decorative colours.
 // Roles in OKLCH move their OKLCH lightness instead of the step (choice of the user, 2026-12-08):
 // the darker or lighter steps of Flexoki are greyer, the accents lost their vividness.
-const OKLCH = new Set(["site-title", "quote-bar", "icon", "ui-field", "tx-2", "tx-muted", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
+const OKLCH = new Set(["site-title", "quote-bar", "icon", "ui-field", "tx-2", "tx-muted", "tx-muted-2", "tx-muted-strong", "tx-term", "highlight-link", "highlight-link-ext", "highlight-link-visited"]);
 // site-title (2026-12-08): the step 200 it reached in dark mode looked pale.
 // Accents used as text (links, syntax highlighting): one fixed OKLCH lightness per mode, as Flexoki
 // fixes its steps 600 and 400 (choice of the user, 2026-12-19, board plan6/liens.html, variant F).
@@ -223,6 +223,8 @@ const TONED = {
 	"button-danger-hover": { light: () => ["red", "#80241F"] },
 	// Icons, dark mode: the tone of the muted text, Lc 60 at least (choice of the user, 2026-12-27, on a board; Lc 54 before)
 	"icon": { dark: (hex) => ["base", hex("tx-muted")] },
+	"tx-muted-2": { dark: (hex) => ["base", hex("tx-muted")] },
+	"untagged": { light: (hex) => ["base", hex("surface-2")], dark: (hex) => ["base", hex("icon")] },
 	// Tag pills, dark mode: solid cyan, black ink (gouache, 2026-12-22). Before, from 2026-12-19: the cyan
 	// 150 on the most vivid deep teal. Light mode unchanged.
 	"tag-bg": { light: () => ["cyan", inGamut(0.91, 0.047, rad(171))], dark: () => solid("cyan", 60) }, // light: a hair from the cyan 100
@@ -348,14 +350,20 @@ const ROLES = [
 	// Dark mode: body text.
 	["tx-term", "base", "600", "100", [["bg", 7, [90, 85]]]],
 	["title", "base", "950", "100", [["bg", 7, 75]]],
-	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 7, 60], ["surface", 7, 60]]],
+	["tx-2", "base", "600", "500", [["bg", 7, 60], ["bg-2", 7, 60], ["surface", [7.3, 7], 60]]],
 	// Muted text in the tiddlers (muted-foreground, tiddler-subtitle-foreground), further from the body
 	// text than tx-2, which stays that of the sidebar and of the tabs (choice of the user, 2026-12-23,
 	// moderate variant): level AA is enough here, but 5.8:1 in light mode so that it keeps 4.5:1 on the
 	// grey surfaces. Never below Lc 60 (rule of the user): in dark mode this gives the grey of tx-2, Lc 52
-	// was tried and refused the same day.
-	["tx-muted", "base", "600", "500", [["bg", [5.8, 4.5], 60], ["bg-2", 4.5, 60], ["surface", 4.5, 60], ["alert-bg", 4.5, 60]]],
+	// was tried and refused the same day. At 7:1 since 2026-12-30 (level AAA for every text), and no more, so
+	// that it stays apart from the body text: one tone for the paper, two deeper ones for the darker grounds (choice of the user
+	// on a board, with a size of 14px; refused: 8:1 everywhere, too close to the body text, and a blacker body text).
+	["tx-muted", "base", "600", "500", [["bg", 7, 60], ["surface", [1, 4.5], [0, 60]], ["alert-bg", [1, 4.5], [0, 60]]]],
+	// On the page (a little more there, for the grain of its wood and for the callouts), in the fields and on the tinted grounds. Dark mode: the same tone (TONED)
+	["tx-muted-2", "base", "600", "500", [["bg-2", 7.75, 60], ["field-bg", 7, 60], ["alert-bg", 7, 60], ["message-bg", 7, 60]]],
+	["tx-muted-strong", "base", "600", "500", ["surface", "surface-2", "panel-bg", "alert-bg", "message-bg"].map((b) => [b, 7, 60])],
 	["icon", "base", "500", "600", [["bg", 7, 60], ["bg-2", 7, 60]]], // dark mode: TONED
+	["untagged", "base", "200", "600"], // the pill "untagged": pale in light mode, for its text to reach 7:1 (TONED)
 	// Links: LINK_LIGHT and LINK_DARK above
 	["link", "cyan", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
 	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
@@ -388,10 +396,10 @@ const ROLES = [
 	["info", "blue", "600", "400", [["message-bg", 7, 60]]],
 	["warning", "yellow", "600", "400", [["bg", 3, 45]]],
 	["success", "green", "600", "400", [["bg", 3, 45]]],
-	// The same as text: the status of a plugin (2026-12-23), a small text, so 4.5:1
-	["warning-tx", "yellow", "600", "400", [["bg", 4.5, 45]]],
-	["success-tx", "green", "600", "400", [["bg", 4.5, 45]]],
-	["download-bg", "green", "600", "400", [["on-accent", 4.5, 60, "under"]]],
+	// The same as text: the status of a plugin (2026-12-23), a small text, so 7:1
+	["warning-tx", "yellow", "600", "400", [["bg", 7, 60]]],
+	["success-tx", "green", "600", "400", [["bg", 7, 60]]],
+	["download-bg", "green", "600", "400", [["on-accent", 7, 60, "under"]]],
 	["tab-line", "base", "300", "700"], // frame of the tabs (TONED)
 	["tab-edge", "base", "200", "800"], // edges of the tabs (TONED)
 	// Plain buttons: a frame in the accent on the ground of the tiddler, washed with cyan when hovered and pressed (choice of

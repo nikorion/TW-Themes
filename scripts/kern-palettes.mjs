@@ -11,8 +11,8 @@
 //   3. the keys of the Vanilla palette, pointing to the roles.
 // Beside them, written as plain values: the colours of the tags, and the tones computed from the backgrounds, those of
 // the visual effects (scripts/effects.mjs), of the callouts and of the tables (scripts/kinds.mjs).
-// Each role takes the step that holds its thresholds, checked by scripts/palettes.mjs: 7:1 for the text (4.5:1 for the muted
-// one), Lc 85 for the body text, 75 for links and code, 60 for the rest, 45 for the two large titles, borders apart.
+// Each role takes the step that holds its thresholds, checked by scripts/palettes.mjs: 7:1 for every text but the two
+// large titles (4.5:1), Lc 85 for the body text, 75 for links and code, 60 for the rest, 45 for the two large titles, borders apart.
 // To change a colour, change its hue, its step or its role here and run the script again. Do not edit the generated files
 // by hand.
 
@@ -53,7 +53,7 @@ const SCALES = {
 //   the links of the dark mode (#9DDBFF, #D6CDFF), the most vivid sky blue and violet at 7:1 and Lc 75 on the tiddlers
 //   and in the callouts (choice of the user, 2026-12-27, on boards; refused as dull: #B4D8FF, #BAD6F3, #C1D5EA);
 //   the muted text and the icons of the dark mode (#AABCC9), at Lc 60; the highlighter of the light mode (#FCE489);
-//   the selected text of the page (#E4F2FF and its dark twin); the links of the light mode (#00538C).
+//   the selected text of the page (#E4F2FF and its dark twin); the links of the light mode (#004F86, 7:1 on the page and in the callouts too; #00538C until 2026-12-30).
 //   the surfaces of the dark mode, each with a lightness of its own (choice of the user, 2026-12-29, on a board; page,
 //   code and fields were one colour before): code sunk under the tiddler (#111A25), fields and editor sunk a little less
 //   (#131C28; #1B2634, above it, for a few hours the same day, now the search of the sidebar alone), the foot of a table
@@ -75,13 +75,13 @@ const ROLES = {
 	"nk-delete-bg": ["red-100", "red-800"],
 	"nk-insert-bg": ["green-100", "green-800"],
 	"nk-unsaved": ["red-600", "red-300"],
-	"nk-success-tx": ["green-600", "green-200"],
+	"nk-success-tx": ["green-700", "green-200"],
 	"nk-on-accent": ["base-paper", "base-950"],
 	"nk-menu-bg": ["base-paper", "base-850"],
 	"nk-menu-line": ["base-300", "base-700"],
 	"nk-menu-tab-bg": ["base-150", "base-900"],
 	"nk-link-visited": ["purple-700", "#D6CDFF"],
-	"nk-link-ext": ["#00538C", "#9DDBFF"],
+	"nk-link-ext": ["#004F86", "#9DDBFF"],
 	"nk-footnote-bg": ["blue-50", "blue-800"],
 	"nk-tx": ["base-850", "base-150"],
 	"nk-highlight-bg": ["#FCE489", "#5D4B1A"],
@@ -93,23 +93,26 @@ const ROLES = {
 	"nk-modal-line": ["base-300", "base-800"],
 	"nk-inset": ["base-50", "base-850"],
 	"nk-ui": ["base-200", "base-800"],
-	"nk-tx-muted": ["base-600", "#AABCC9"],
+	// 7:1 (level AAA for every text), and no more, so that it stays apart from the body text (choice of the user, 2026-12-30, on
+	// a board): on the paper; -2 on the page, in the fields and on the tinted grounds; -strong on the darker ones
+	"nk-tx-muted": ["#455967", "#AABCC9"],
+	"nk-tx-muted-strong": ["base-700", "#B1C3D0"],
 	"nk-notification-bg": ["yellow-50", "yellow-900"],
 	"nk-notification-line": ["yellow-400", "yellow-600"],
 	"nk-bg-2": ["base-100", "base-950"],
 	"nk-pre-bg": ["base-50", "#111A25"],
-	"nk-link": ["#00538C", "#9DDBFF"],
+	"nk-link": ["#004F86", "#9DDBFF"],
 	"nk-tx-strong": ["base-900", "base-100"],
 	"nk-sidebar-icon": ["base-600", "#AABCC9"],
 	"nk-sidebar-tx": ["base-700", "base-300"],
-	"nk-tx-muted-2": ["base-600", "#AABCC9"],
+	"nk-tx-muted-2": ["#384B58", "#AABCC9"],
 	"nk-sidebar-tab-bg": ["base-150", "base-900"],
 	"nk-tab-line": ["base-300", "base-700"],
 	"nk-tx-2": ["base-700", "base-300"],
 	"nk-site-title": ["blue-850", "blue-50"],
-	"nk-warning-tx": ["orange-600", "orange-200"],
-	"nk-danger-tx": ["red-600", "red-200"],
-	"nk-info-tx": ["blue-600", "blue-200"],
+	"nk-warning-tx": ["orange-700", "orange-200"],
+	"nk-danger-tx": ["red-700", "red-200"],
+	"nk-info-tx": ["blue-700", "blue-200"],
 	"nk-surface": ["base-150", "base-950"],
 	"nk-tab-edge": ["base-300", "base-700"],
 	"nk-table-line": ["base-200", "base-800"],
@@ -118,7 +121,7 @@ const ROLES = {
 	"nk-table-head": ["base-150", "#263345"],
 	"nk-tag-bg": ["base-150", "base-800"],
 	"nk-tag-tx": ["base-850", "base-150"],
-	"nk-testcase-1": ["blue-200", "blue-700"],
+	"nk-testcase-1": ["blue-200", "blue-800"],
 	"nk-testcase-2": ["yellow-200", "yellow-700"],
 	"nk-testcase-3": ["green-200", "green-700"],
 	"nk-tiddler-line": ["base-300", "base-800"],
@@ -130,8 +133,8 @@ const ROLES = {
 	"nk-ui-field": "base-500",
 	"nk-field-row-2": ["base-100", "base-850"],
 	"nk-field-row": ["base-50", "base-900"],
-	"nk-untagged": ["base-400", "base-600"],
-	"nk-tx-faint": ["base-600", "#AABCC9"],
+	"nk-untagged": ["base-300", "base-700"],
+	"nk-tx-faint": ["#455967", "#AABCC9"],
 	"nk-success-strong": ["green-800", "green-100"],
 	"nk-info-strong": ["blue-800", "blue-100"],
 	"nk-danger-strong": ["red-800", "red-150"],
@@ -180,7 +183,7 @@ const ROLES = {
 	"nk-code-line": ["base-700", "base-800"],
 	"nk-code-mark-ink": ["25%", "10%"],
 	"nk-code-mark-tone": ["#000000", "#FFFFFF"],
-	"nk-code-tab": "#FFFFFF2E",
+	"nk-code-tab": ["#00000033", "#FFFFFF1F"], // the system shown, its label at 7:1
 	"nk-code-hover": "#FFFFFF1A",
 	"nk-code-sheen": "#FFFFFF1F",
 	// Selected text in the editor (nk-editor-selection-tx: the colour mixed with that of each token)

@@ -23,7 +23,7 @@ exports.synchronous = true;
  * stylesheets of the wiki.
  */
 const VANILLA = "$:/themes/tiddlywiki/vanilla/", // settings of the widths
-	RIVER_MIN = 460, // px, narrowest story river, its margins included
+	RIVER_MIN = 460, // px, narrowest story river, its margins included, where the theme sets no length of line
 	SIDEBAR_MIN = 260, // px, narrowest sidebar
 	SIDEBAR_SHARE = 0.5, // of the window, widest sidebar
 	TEXT_MIN = 360, // px, narrowest text beside its preview (styles/editor.css has the same two limits)
@@ -34,6 +34,7 @@ const VANILLA = "$:/themes/tiddlywiki/vanilla/", // settings of the widths
 	STEP = 16; // px, one press of an arrow key
 
 let root = null, // set at startup: this module is also read by Node, without a document
+	natural = null, // {frames, widths}, the widths that the tables of the open tiddlers want (tableWidths)
 	drag = null; // {line, pointerId, startX, startShift, raw, samples, range}
 
 function query(selector) {
@@ -42,6 +43,69 @@ function query(selector) {
 
 function widthOf(node) {
 	return node.getBoundingClientRect().width;
+}
+
+/* The value of a length, 0 without one */
+function lengthOf(style, property) {
+	return parseFloat(style.getPropertyValue(property)) || 0;
+}
+
+/* Inner margins and borders of an element, both sides */
+function around(node) {
+	const style = getComputedStyle(node);
+	return ["padding-left", "padding-right", "border-left-width", "border-right-width"].reduce((sum, side) => sum + lengthOf(style, side), 0);
+}
+
+/*
+ * The widths that the open tiddlers need for each of their tables to keep its rows on one line, as far as it can, and their blocks
+ * of code too: the table with all the room it wants, and the margins of what holds it. One layout of the page, so kept until
+ * something changes, other tiddlers included (one that closes stays in the page for a moment). Not the control panel nor the tabs, nor a table as wide as its tiddler: they take whatever room there is.
+ */
+function tableWidths(river) {
+	const frames = Array.from(river.querySelectorAll(".tc-tiddler-view-frame"));
+	if(!natural || natural.frames.length !== frames.length || natural.frames.some((frame, index) => frame !== frames[index])) {
+		const tables = Array.from(river.querySelectorAll(".tc-tiddler-view-frame .tc-tiddler-body :is(table:not(.tc-max-width, .tc-max-width-80, .w-100), .nk-code, pre:not(.nk-code pre))"))
+				.filter((table) => !table.parentElement.closest("table, .tc-control-panel, .tc-tab-set")),
+			scrolled = river.scrollTop;
+		river.classList.add("nk-layout-measuring"); // styles/splitter.css
+		natural = {frames: frames, widths: tables.map(function(table) {
+			let width = widthOf(table);
+			for(let node = table.parentElement; node && node !== river; node = node.parentElement) {
+				width += around(node);
+				if(node.classList.contains("tc-tiddler-frame")) {
+					break;
+				}
+			}
+			return width;
+		})};
+		river.classList.remove("nk-layout-measuring");
+		// The story was shorter for a moment, which may have moved it
+		if(river.scrollTop !== scrolled) {
+			river.scrollTop = scrolled;
+		}
+	}
+	return natural.widths;
+}
+
+/*
+ * The room that the river can give: down to a sheet of prose with its lines whole (--nk-line-length, the nikorion
+ * themes) and to the widest table of the open tiddlers, so that nothing wraps. A table that already lacks room with the
+ * line at rest does not count: it would forbid any move. As when reading: while a draft is open the overview
+ * leaves its room, which it takes back when the draft is closed.
+ */
+function riverRoom(river, shift) {
+	const page = getComputedStyle(root),
+		length = lengthOf(page, "--nk-line-length"),
+		frame = river.querySelector(".tc-tiddler-frame"),
+		end = root.clientWidth - river.getBoundingClientRect().right,
+		room = widthOf(river) - Math.max(0, lengthOf(page, "--nk-layout-overview") - end);
+	if(!length || !frame) {
+		return room - RIVER_MIN;
+	}
+	const margins = around(river),
+		atRest = room + shift - margins,
+		tables = tableWidths(river).filter((width) => width <= atRest);
+	return room - Math.ceil(margins + Math.max(length + around(frame), ...tables));
 }
 
 function reducedMotion() {
@@ -73,7 +137,7 @@ const sidebarLine = {
 			// The rest position always stays within reach, even where the theme itself goes past a limit
 			return {
 				min: Math.min(0, Math.round(line.current - (width - SIDEBAR_MIN))),
-				max: Math.max(0, Math.round(line.current + Math.min(widthOf(river) - RIVER_MIN, root.clientWidth * SIDEBAR_SHARE - width))),
+				max: Math.max(0, Math.round(line.current + Math.min(riverRoom(river, line.current), root.clientWidth * SIDEBAR_SHARE - width))),
 				width: width,
 				grows: 1 // the sidebar widens as the line goes to the right
 			};
@@ -281,8 +345,13 @@ function listen() {
 		event.stopPropagation();
 	}, true);
 	window.addEventListener("resize", fit);
+	// A passage unfolded, a picture that arrives: other widths
+	["toggle", "load"].forEach((type) => document.addEventListener(type, () => { natural = null; }, true));
 	// Shift changed elsewhere (import, another browser on the same server)
 	$tw.wiki.addEventListener("change", function(changes) {
+		if(Object.keys(changes).some((title) => !LINES.some((line) => line.title === title))) {
+			natural = null;
+		}
 		LINES.forEach(function(line) {
 			if(changes[line.title] && !drag && stored(line) !== line.wanted) {
 				line.wanted = Math.round(stored(line));

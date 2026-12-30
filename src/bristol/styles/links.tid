@@ -119,6 +119,30 @@ html :is(mark, .tc-inline-style) a.tc-tiddlylink-external:is(:link, :hover) {
 html :is(mark, .tc-inline-style) a.tc-tiddlylink-external:visited {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, inherit));
 }
+/* The same on the other grounds darker than the paper (2026-12-30, for 7:1 there too) */
+html :is(tfoot td, .tc-message-box, .tc-notification, .tc-alert, .tc-site-subtitle) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+	color: var(--nk-thead-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
+}
+html :is(tfoot td, .tc-message-box, .tc-notification, .tc-alert, .tc-site-subtitle) a.tc-tiddlylink-external:is(:link, :hover) {
+	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground)));
+}
+html :is(tfoot td, .tc-message-box, .tc-notification, .tc-alert, .tc-site-subtitle) a.tc-tiddlylink-external:visited {
+	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
+}
+/* The rows of the table thead-strong, greyer: tones of their own when the palette has them */
+html .thead-strong td a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+	color: var(--nk-thead-link, var(--tpc-nk-thead-strong-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground))));
+}
+html .thead-strong td a.tc-tiddlylink-external:is(:link, :hover) {
+	color: var(--nk-thead-link, var(--tpc-nk-thead-strong-link-ext, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground))));
+}
+html .thead-strong td a.tc-tiddlylink-external:visited {
+	color: var(--nk-thead-link, var(--tpc-nk-thead-strong-link-visited, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited))));
+}
+/* The theme in use, in the list of the themes: the whole card is a link, in the colour of the text on its grey */
+html .tc-chooser-item.tc-chosen a.tc-tiddlylink:is(:link, :visited, :hover) {
+	color: var(--tpc-foreground);
+}
 /* Navigation inside a tiddler: table of contents, tabs, menus (the filters of $:/AdvancedSearch are links
    to tiddlers that do not exist), lists of links built by the list widget in a menu */
 :is(.tc-table-of-contents, .tc-tab-buttons, .tc-menu-list, .tc-tag-list-item, .tc-drop-down, .tc-block-dropdown) a::after {

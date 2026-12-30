@@ -34,7 +34,7 @@ One shares the width between the sidebar and the tiddlers, the other between the
 
 * A double click on a line, or the Enter key, puts it back. That of the sidebar also has a round button for it, at its top, once it has moved.
 * With the keyboard, the left and right arrows move it, in larger steps with Shift.
-* The sidebar keeps at least 260 pixels and at most half the window, the tiddlers at least 460, margins included. The text of a draft keeps at least 360 pixels and its preview 300. In a window too small for the width chosen, the line moves closer, then goes back when the window grows.
+* The sidebar keeps at least 260 pixels and at most half the window, and stops before the open tiddlers lack room: no line of text gets shorter, no table wraps, unless the table is already too wide with the line at its usual place (with another theme than those of nikorion, the tiddlers keep at least 460 pixels, margins included). The text of a draft keeps at least 360 pixels and its preview 300. In a window too small for the width chosen, the line moves closer, then goes back when the window grows.
 
 ! The scrollbars
 

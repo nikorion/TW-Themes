@@ -11,7 +11,7 @@ export const PLAIN_ROLES = {
 // "role" → <<colour nk-role>>, never a base colour directly (choice of the user, 2026-12-27); "=key" → <<colour key>>;
 // anything else is written as it is ("", inherit, transparent).
 export const KEYS = {
-	"alert-background": "alert-bg", "alert-border": "alert-line", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-muted",
+	"alert-background": "alert-bg", "alert-border": "alert-line", "alert-highlight": "alert-tx", "alert-muted-foreground": "tx-muted-2",
 	"background": "bg", "blockquote-bar": "quote-bar",
 	// Buttons (styles/controls.tid): a light tint of the accent, the body text, a border in the accent
 	// (choice of the user, 2026-12-20, against a solid accent fill, too flashy, and the neutral surface)
@@ -35,7 +35,7 @@ export const KEYS = {
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
 	"selection-background": "=nk-selection-bg", "selection-foreground": "=nk-selection-tx", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
 	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
-	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-muted",
+	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-muted-2",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
 	"sidebar-tab-divider": "tab-line", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",
 	"sidebar-tiddler-link-foreground-hover": "highlight-link", "sidebar-tiddler-link-foreground": "tx-2", "site-title-foreground": "site-title",
@@ -55,7 +55,7 @@ export const KEYS = {
 	"tiddler-subtitle-foreground": "tx-muted", "tiddler-title-foreground": "site-title",
 	"toolbar-new-button": "", "toolbar-options-button": "", "toolbar-save-button": "", "toolbar-info-button": "", "toolbar-edit-button": "",
 	"toolbar-close-button": "", "toolbar-delete-button": "", "toolbar-cancel-button": "", "toolbar-done-button": "",
-	"untagged-background": "icon", "very-muted-foreground": "tx-muted",
+	"untagged-background": "untagged", "very-muted-foreground": "tx-muted",
 	"wikilist-background": "surface", "wikilist-item": "=background", "wikilist-info": "=foreground", "wikilist-title": "tx-2",
 	"wikilist-title-svg": "=wikilist-title", "wikilist-url": "tx-muted",
 	"wikilist-button-open": "success", "wikilist-button-open-hover": "tx", "wikilist-button-reveal": "link", "wikilist-button-reveal-hover": "tx",

@@ -172,7 +172,10 @@ nk-tx-term: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" ke
 nk-title: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-title"/>
 nk-tx-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx-2"/>
 nk-tx-muted: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx-muted"/>
+nk-tx-muted-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx-muted-2"/>
+nk-tx-muted-strong: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-tx-muted-strong"/>
 nk-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-icon"/>
+nk-untagged: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-untagged"/>
 nk-ui-field: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-ui-field"/>
 nk-site-title: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-site-title"/>
 nk-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-link"/>
@@ -307,6 +310,12 @@ nk-thead-strong: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristo
 nk-thead-strong-row: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-row"/>
 nk-thead-strong-foot: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-foot"/>
 nk-thead-strong-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-tx"/>
+nk-thead-strong-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-link"/>
+nk-thead-strong-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-link-ext"/>
+nk-thead-strong-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-link-visited"/>
+nk-thead-strong-foot-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-foot-link"/>
+nk-thead-strong-foot-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-foot-link-ext"/>
+nk-thead-strong-foot-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-thead-strong-foot-link-visited"/>
 nk-selection-tone: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-tone"/>
 nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-bg"/>
 nk-selection-tx: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/bristol" key="nk-selection-tx"/>

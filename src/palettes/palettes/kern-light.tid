@@ -13,9 +13,10 @@ nk-kern-base-100: #E5EEF5
 nk-kern-base-150: #D7E5F0
 nk-kern-base-200: #CBDBE7
 nk-kern-base-300: #ADC1CF
-nk-kern-base-400: #8B9EAC
 nk-kern-base-500: #6B7F8D
 nk-kern-base-600: #526674
+nk-kern-base-646: #455967
+nk-kern-base-696: #384B58
 nk-kern-base-700: #3A485B
 nk-kern-base-850: #202C3C
 nk-kern-base-900: #16202D
@@ -50,8 +51,8 @@ nk-kern-blue-200: #8BCAFF
 nk-kern-blue-208: #96C6F1
 nk-kern-blue-242: #8ABDEA
 nk-kern-blue-600: #0068A5
-nk-kern-blue-695: #00538C
 nk-kern-blue-700: #005386
+nk-kern-blue-711: #004F86
 nk-kern-blue-800: #003A5F
 nk-kern-blue-828: #1E324B
 nk-kern-blue-850: #0B2F4A
@@ -73,13 +74,13 @@ nk-code-tx: <<colour nk-kern-orange-700>>
 nk-delete-bg: <<colour nk-kern-red-100>>
 nk-insert-bg: <<colour nk-kern-green-100>>
 nk-unsaved: <<colour nk-kern-red-600>>
-nk-success-tx: <<colour nk-kern-green-600>>
+nk-success-tx: <<colour nk-kern-green-700>>
 nk-on-accent: <<colour nk-kern-base-paper>>
 nk-menu-bg: <<colour nk-kern-base-paper>>
 nk-menu-line: <<colour nk-kern-base-300>>
 nk-menu-tab-bg: <<colour nk-kern-base-150>>
 nk-link-visited: <<colour nk-kern-purple-700>>
-nk-link-ext: <<colour nk-kern-blue-695>>
+nk-link-ext: <<colour nk-kern-blue-711>>
 nk-footnote-bg: <<colour nk-kern-blue-50>>
 nk-tx: <<colour nk-kern-base-850>>
 nk-highlight-bg: <<colour nk-kern-yellow-95>>
@@ -91,23 +92,24 @@ nk-backdrop: <<colour nk-kern-base-850>>
 nk-modal-line: <<colour nk-kern-base-300>>
 nk-inset: <<colour nk-kern-base-50>>
 nk-ui: <<colour nk-kern-base-200>>
-nk-tx-muted: <<colour nk-kern-base-600>>
+nk-tx-muted: <<colour nk-kern-base-646>>
+nk-tx-muted-strong: <<colour nk-kern-base-700>>
 nk-notification-bg: <<colour nk-kern-yellow-50>>
 nk-notification-line: <<colour nk-kern-yellow-400>>
 nk-bg-2: <<colour nk-kern-base-100>>
 nk-pre-bg: <<colour nk-kern-base-50>>
-nk-link: <<colour nk-kern-blue-695>>
+nk-link: <<colour nk-kern-blue-711>>
 nk-tx-strong: <<colour nk-kern-base-900>>
 nk-sidebar-icon: <<colour nk-kern-base-600>>
 nk-sidebar-tx: <<colour nk-kern-base-700>>
-nk-tx-muted-2: <<colour nk-kern-base-600>>
+nk-tx-muted-2: <<colour nk-kern-base-696>>
 nk-sidebar-tab-bg: <<colour nk-kern-base-150>>
 nk-tab-line: <<colour nk-kern-base-300>>
 nk-tx-2: <<colour nk-kern-base-700>>
 nk-site-title: <<colour nk-kern-blue-850>>
-nk-warning-tx: <<colour nk-kern-orange-600>>
-nk-danger-tx: <<colour nk-kern-red-600>>
-nk-info-tx: <<colour nk-kern-blue-600>>
+nk-warning-tx: <<colour nk-kern-orange-700>>
+nk-danger-tx: <<colour nk-kern-red-700>>
+nk-info-tx: <<colour nk-kern-blue-700>>
 nk-surface: <<colour nk-kern-base-150>>
 nk-tab-edge: <<colour nk-kern-base-300>>
 nk-table-line: <<colour nk-kern-base-200>>
@@ -126,8 +128,8 @@ nk-search-tx: <<colour nk-kern-cyan-700>>
 nk-ui-field: <<colour nk-kern-base-500>>
 nk-field-row-2: <<colour nk-kern-base-100>>
 nk-field-row: <<colour nk-kern-base-50>>
-nk-untagged: <<colour nk-kern-base-400>>
-nk-tx-faint: <<colour nk-kern-base-600>>
+nk-untagged: <<colour nk-kern-base-300>>
+nk-tx-faint: <<colour nk-kern-base-646>>
 nk-success-strong: <<colour nk-kern-green-800>>
 nk-info-strong: <<colour nk-kern-blue-800>>
 nk-danger-strong: <<colour nk-kern-red-800>>
@@ -172,7 +174,7 @@ nk-code-edge: 100%
 nk-code-line: <<colour nk-kern-base-700>>
 nk-code-mark-ink: 25%
 nk-code-mark-tone: <<colour nk-kern-base-1000>>
-nk-code-tab: #FFFFFF2E
+nk-code-tab: #00000033
 nk-code-hover: #FFFFFF1A
 nk-code-sheen: #FFFFFF1F
 nk-editor-selection-bg: <<colour nk-kern-blue-100>>

@@ -191,7 +191,10 @@ nk-tx-term: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key=
 nk-title: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-title"/>
 nk-tx-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-2"/>
 nk-tx-muted: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-muted"/>
+nk-tx-muted-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-muted-2"/>
+nk-tx-muted-strong: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-tx-muted-strong"/>
 nk-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-icon"/>
+nk-untagged: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-untagged"/>
 nk-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-link"/>
 nk-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-link-ext"/>
 nk-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-link-visited"/>

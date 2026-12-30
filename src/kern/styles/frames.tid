@@ -16,4 +16,7 @@ type: text/vnd.tiddlywiki
 html:root body.tc-body .tc-tiddler-frame {
 	border: double 4px var(--tpc-tiddler-border);
 }
+:root {
+	--nk-sheet-edge: 6px; /* 4px a side instead of 1 (styles/sheet of the base) */
+}
 <%endif%>

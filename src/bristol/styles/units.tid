@@ -13,5 +13,5 @@ type: text/vnd.tiddlywiki
 html .tc-control-panel tr:has(a[href="#%24%3A%2Fconfig%2FAnimationDuration"]) > td:has(> input)::after {
 	content: "<<bristol-lingo Unit/Milliseconds>>";
 	margin-inline-start: 0.4em;
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }

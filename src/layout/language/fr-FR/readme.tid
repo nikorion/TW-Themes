@@ -34,7 +34,7 @@ L’une partage la largeur entre la barre latérale et les tiddlers, l’autre e
 
 * Un double-clic sur une ligne, ou la touche Entrée, la remet à sa place. Celle de la barre latérale a aussi pour cela un bouton rond, en haut, dès qu’elle a bougé.
 * Au clavier, les flèches gauche et droite la déplacent, par pas plus grands avec Maj.
-* La barre latérale garde au moins 260 pixels et au plus la moitié de la fenêtre, les tiddlers au moins 460, marges comprises. Le texte d’un brouillon garde au moins 360 pixels et son aperçu 300. Dans une fenêtre trop petite pour la largeur choisie, la ligne se rapproche, puis revient quand la fenêtre s’agrandit.
+* La barre latérale garde au moins 260 pixels et au plus la moitié de la fenêtre, et s’arrête avant que les tiddlers ouverts ne manquent de place : aucune ligne de texte ne raccourcit, aucun tableau ne se replie, sauf un tableau déjà trop large quand la ligne est à sa place habituelle (avec un autre thème que ceux de nikorion, les tiddlers gardent au moins 460 pixels, marges comprises). Le texte d’un brouillon garde au moins 360 pixels et son aperçu 300. Dans une fenêtre trop petite pour la largeur choisie, la ligne se rapproche, puis revient quand la fenêtre s’agrandit.
 
 ! Les barres de défilement
 

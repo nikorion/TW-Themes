@@ -9,6 +9,7 @@ color-scheme: dark
 nk-vanilla-base-white: #FFFFFF
 nk-vanilla-base-187: #E1E1E1
 nk-vanilla-base-247: #CDCDCD
+nk-vanilla-base-282: #C1C1C1
 nk-vanilla-base-321: #B7B7B7
 nk-vanilla-base-406: #A6A6A6
 nk-vanilla-base-437: #9C9C9C
@@ -85,7 +86,10 @@ nk-tx-term: <<colour nk-vanilla-base-187>>
 nk-title: <<colour nk-vanilla-base-187>>
 nk-tx-2: <<colour nk-vanilla-base-321>>
 nk-tx-muted: <<colour nk-vanilla-base-321>>
+nk-tx-muted-2: <<colour nk-vanilla-base-321>>
+nk-tx-muted-strong: <<colour nk-vanilla-base-282>>
 nk-icon: <<colour nk-vanilla-base-321>>
+nk-untagged: <<colour nk-vanilla-base-321>>
 nk-ui-field: <<colour nk-vanilla-base-406>>
 nk-site-title: <<colour nk-vanilla-blue-240>>
 nk-link: <<colour nk-vanilla-blue-154>>
@@ -220,6 +224,12 @@ nk-thead-strong: #4C4C4C
 nk-thead-strong-row: #373737
 nk-thead-strong-foot: #404040
 nk-thead-strong-tx: #FFFFFF
+nk-thead-strong-link: #CDDCFF
+nk-thead-strong-link-ext: #AFE3FF
+nk-thead-strong-link-visited: #E2D5FF
+nk-thead-strong-foot-link: #CDDCFF
+nk-thead-strong-foot-link-ext: #AFE3FF
+nk-thead-strong-foot-link-visited: #E2D5FF
 nk-selection-tone: 68%
 nk-selection-bg: #B9CFFF
 nk-selection-tx: #0F0F0F
@@ -334,7 +344,7 @@ nk-tag-ink: #0F0F0F
 alert-background: <<colour nk-alert-bg>>
 alert-border: <<colour nk-alert-line>>
 alert-highlight: <<colour nk-alert-tx>>
-alert-muted-foreground: <<colour nk-tx-muted>>
+alert-muted-foreground: <<colour nk-tx-muted-2>>
 background: <<colour nk-bg>>
 blockquote-bar: <<colour nk-quote-bar>>
 button-background: <<colour nk-button-bg>>
@@ -398,7 +408,7 @@ sidebar-controls-foreground: <<colour nk-icon>>
 sidebar-foreground-shadow: transparent
 sidebar-foreground: <<colour nk-tx-2>>
 sidebar-muted-foreground-hover: <<colour nk-tx>>
-sidebar-muted-foreground: <<colour nk-tx-muted>>
+sidebar-muted-foreground: <<colour nk-tx-muted-2>>
 sidebar-tab-background-selected: <<colour page-background>>
 sidebar-tab-background: <<colour nk-surface>>
 sidebar-tab-border-selected: <<colour tab-border-selected>>
@@ -455,7 +465,7 @@ toolbar-close-button:
 toolbar-delete-button: 
 toolbar-cancel-button: 
 toolbar-done-button: 
-untagged-background: <<colour nk-icon>>
+untagged-background: <<colour nk-untagged>>
 very-muted-foreground: <<colour nk-tx-muted>>
 wikilist-background: <<colour nk-surface>>
 wikilist-item: <<colour background>>

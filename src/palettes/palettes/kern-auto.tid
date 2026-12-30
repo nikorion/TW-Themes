@@ -179,6 +179,7 @@ nk-modal-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" ke
 nk-inset: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-inset"/>
 nk-ui: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-ui"/>
 nk-tx-muted: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tx-muted"/>
+nk-tx-muted-strong: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-tx-muted-strong"/>
 nk-notification-bg: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-notification-bg"/>
 nk-notification-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-notification-line"/>
 nk-bg-2: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/kern" key="nk-bg-2"/>

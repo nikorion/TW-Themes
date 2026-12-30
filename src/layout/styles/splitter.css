@@ -112,3 +112,10 @@ html button.nk-layout-splitter-reset:focus-visible {
 		transition: none;
 	}
 }
+/* For the time of a measure (modules/splitter.js): each tiddler as wide as it wants */
+.tc-story-river.nk-layout-measuring .tc-tiddler-view-frame {
+	inline-size: max-content !important;
+	min-inline-size: 0 !important;
+	max-inline-size: none !important;
+	transition: none !important;
+}

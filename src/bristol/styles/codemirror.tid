@@ -84,7 +84,7 @@ html .cm-editor .cm-line {
    of the editor. Line numbers muted (secondary text: very-muted-foreground fell under 4.5:1 on the
    light editor), the number of the current line in the colour of the text. */
 html .cm-editor .cm-gutters {
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 html .cm-editor .cm-lineNumbers .cm-gutterElement {
 	padding: 0 6px 0 8px;
@@ -94,7 +94,7 @@ html .cm-editor .cm-activeLineGutter {
 	color: var(--tpc-foreground);
 }
 html .cm-editor .cm-foldGutter .cm-gutterElement {
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 
 /* Current line: the background of the tiddler, half-way. In the light palette it is lighter than
@@ -164,7 +164,7 @@ html .cm-editor .cm-specialChar {
 	color: var(--tpc-nk-hl-invalid);
 }
 html .cm-editor .cm-placeholder {
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 html .cm-editor .cm-trailingSpace {
 	background-color: color-mix(in srgb, var(--tpc-nk-hl-invalid) 25%, transparent);
@@ -286,7 +286,7 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-tooltip-autocomplete > 
 	line-height: 1.4;
 }
 html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-tooltip-autocomplete > ul > completion-section {
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 	border-bottom: 1px solid var(--tpc-dropdown-border);
 	opacity: 1;
 }
@@ -300,7 +300,7 @@ html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-autocomplete-disabled ul l
 	color: var(--tpc-foreground);
 }
 html :is(.cm-editor, .tc-edit-texteditor) .cm-completionDetail {
-	color: var(--tpc-muted-foreground);
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
 }
 html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-autocomplete ul li[aria-selected] .cm-completionDetail {
 	color: inherit;

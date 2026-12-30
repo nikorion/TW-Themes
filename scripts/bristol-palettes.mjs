@@ -23,7 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, strongTableLines } from "./kinds.mjs";
+import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, strongLinkLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -125,13 +125,18 @@ function build(mode) {
 	set("tx", "base", TX);
 	set("tx-term", "base", TX);
 	set("title", "base", TX);
-	set("tx-2", "base", text(0.6, 0, "base", ["bg", "bg-2", "surface", "panel-bg"].map((b) => [hex(b), 7, 60])));
+	set("tx-2", "base", text(0.6, 0, "base", ["bg", "bg-2", "surface", "panel-bg"].map((b) => [hex(b), b === "surface" ? 7.3 : 7, 60]))); // the tabs: a little more, for their shade
 	const states = Object.fromEntries(["red", "blue"].map((h) => [h, tone(by(0.955, 0.25), by(0.026, 0.03), h)]));
-	set("tx-muted", "base", text(0.6, 0, "base", [...["bg", "bg-2", "surface", "panel-bg"].map(hex), states.red].map((b) => [b, 4.5, 60])));
+	// 7:1 since 2026-12-30 (level AAA for every text), and no more, so that it stays apart from the body text: one tone for the
+	// paper, one for the page, the fields and the tinted grounds, one for the darker ones (choice of the user, on a board)
+	set("tx-muted", "base", text(0.6, 0, "base", by(["bg"], ["bg", "bg-2"]).map((b) => [hex(b), 7, 60])));
+	set("tx-muted-2", "base", by(text(0.6, 0, "base", [hex("bg-2"), hex("field-bg"), states.red, states.blue].map((b) => [b, 7, 60])), hex("tx-muted")));
+	set("tx-muted-strong", "base", text(0.6, 0, "base", [...["surface", "surface-2", "panel-bg"].map(hex), states.red, states.blue].map((b) => [b, 7, 60])));
 	// Borders of the fields and buttons at 7:1; icons at Lc 60 too, in dark mode the tone of the muted text (choice of the
 	// user, 2026-12-27, on a board; Lc 52 before)
 	const LINE = text(by(0.6, 0.55), 0, "base", ["bg", "bg-2"].map((b) => [hex(b), 7, by(60, 45)]));
 	set("icon", "base", by(LINE, hex("tx-muted")));
+	set("untagged", "base", by(hex("surface-2"), hex("icon"))); // the pill "untagged": pale in light mode, for its text to reach 7:1
 	set("ui-field", "base", LINE);
 	// Titles: the midnight blue of Vanilla as it is, the same hue lit in dark mode
 	set("site-title", "blue", by("#182955", text(0.78, 0.075, NAVY, ["bg", "bg-2"].map((b) => [hex(b), 7, 60]))));
@@ -244,9 +249,9 @@ function build(mode) {
 	set("button-danger-active", "red", "#66202A");
 	set("button-danger-tx", "base", by("white", TX));
 	set("button-danger-edge", "red", by("#971C32", hex("danger")));
-	set("warning-tx", "yellow", small("yellow", ["bg"], 4.5, 60));
-	set("success-tx", "green", small("green", ["bg"], 4.5, 60));
-	set("download-bg", "green", small("green", ["on-accent"].map(() => "bg"), 4.5, 60));
+	set("warning-tx", "yellow", small("yellow", ["bg"], 7, 60));
+	set("success-tx", "green", small("green", ["bg"], 7, 60));
+	set("download-bg", "green", small("green", ["on-accent"].map(() => "bg"), 7, 60));
 	for (const [role, [hue, light, night]] of Object.entries(PLAIN_ROLES)) set(role, hue, by(light, night));
 
 	// Heading of the code blocks of TW-Components: pale in light mode, unlike Folio, to stay light on the page
@@ -259,6 +264,7 @@ function build(mode) {
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${by(SCALES.base[900], SCALES.base.white)}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
 		...strongTableLines(mode, SCALES.base, by(SCALES.base.black, SCALES.base.white)),
+		...strongLinkLines(mode, strongTableLines(mode, SCALES.base, by(SCALES.base.black, SCALES.base.white)), hex),
 		...selectionLines(mode, { deep: "#0E4E94", paper: "#FFFFFF", pale: "#B9CFFF", ink: "#0F0F0F" }),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
 		`nk-code-mark-ink: ${by("25%", "10%")}`, `nk-code-mark-tone: ${by("#000000", "#FFFFFF")}`,

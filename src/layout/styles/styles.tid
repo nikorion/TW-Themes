@@ -64,13 +64,15 @@ type: text/vnd.tiddlywiki
 	   1240px (the sidebar, a sheet of prose and their margins), the overview of the story, except while a draft is open. */
 	:root {
 		--nk-layout-line: calc(<%if [{$:/state/sidebar}!match[no]] %>{{$:/themes/tiddlywiki/vanilla/metrics/sidebarwidth}} + var(--nk-layout-shift, 0px)<%else%>0px<%endif%>);
+		--nk-layout-overview: 0px; /* width of the overview, a draft open or not (modules/splitter.js) */
 		--nk-layout-end: calc(var(--nk-scrollbar-width) + 3px);
 		--nk-layout-bar-end: calc(100vw - 3px);
 	}
 	@media (min-width: 1240px) {
 		{{$:/plugins/nikorion/layout/styles/overview.css}}
 		:root {
-			--nk-layout-end: 116px;
+			--nk-layout-overview: 116px;
+			--nk-layout-end: var(--nk-layout-overview);
 		}
 		.nk-layout-bar.nk-layout-bar-river {
 			display: none;

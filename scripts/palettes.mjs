@@ -119,7 +119,7 @@ const FAMILIES = {
 			["button-foreground", "nk-button-bg-hover", 7, 60], ["button-foreground", "nk-button-bg-active", 7, 60],
 			["nk-button-danger-tx", "nk-button-danger", 7, 60], ["nk-button-danger-tx", "nk-button-danger-hover", 7, 60],
 			["nk-button-danger-tx", "nk-button-danger-active", 7, 60], ["nk-button-danger-edge", "background", 7, 0],
-			["foreground", "nk-panel-bg", 7, 85], ["muted-foreground", "nk-panel-bg", 4.5, 60],
+			["foreground", "nk-panel-bg", 7, 85],
 			...LINK_KEYS.map((l) => [l, "nk-panel-bg", 7, 75]),
 			// Links on tinted grounds
 			...["link", "link-ext", "link-visited"].flatMap((k) => ["highlight-background", "alert-background", "message-background", "footnote-target-background",
@@ -141,20 +141,19 @@ const FAMILIES = {
 		pick: "$:/plugins/nikorion/palettes/pick/folio",
 		name: "Folio (Auto)",
 		description: "Light or dark, following your system.",
-		// Everything at 7:1 but the muted text (4.5:1) and the two large titles, and never under the bronze level of
+		// Everything at 7:1 but the two large titles, and never under the bronze level of
 		// APCA (choice of the user, 2026-12-25): links Lc 75 in both modes, small text Lc 60 on every ground
 		apca: {
 			...APCA,
 			...Object.fromEntries(["tiddler-link-foreground", "external-link-foreground", "external-link-foreground-visited"]
 				.flatMap((l) => [[`${l}|background`, 75], [`${l}|page-background`, [60, 75]]])),
 			"sidebar-tiddler-link-foreground-hover|page-background": 75,
-			...Object.fromEntries(["muted-foreground|page-background", "muted-foreground|tab-background", "very-muted-foreground|background",
+			...Object.fromEntries(["very-muted-foreground|background",
 				"static-alert-foreground|background", "sidebar-muted-foreground|page-background", "sidebar-foreground|page-background",
 				"sidebar-tiddler-link-foreground|page-background", "tab-foreground|tab-background",
 				"sidebar-tab-foreground|sidebar-tab-background", "alert-muted-foreground|alert-background"].map((k) => [k, 60])),
 		},
 		ratios: {
-			"alert-muted-foreground|alert-background": 4.5,
 			"tiddler-link-foreground|background": 7, "external-link-foreground|background": 7, "external-link-foreground-visited|background": 7,
 			"sidebar-tiddler-link-foreground-hover|page-background": 7,
 			"tiddler-controls-foreground|background": 7, "sidebar-controls-foreground|page-background": 7,
@@ -264,10 +263,8 @@ function resolve(pal, key, seen = new Set()) {
 
 // ---------- Pairs to check: [text key, background key, minimum WCAG ratio, minimum |Lc|] ----------
 // Text 7:1 (WCAG 1.4.6, AAA). Body text, links and code also APCA Lc >= 74 (markdown-html rules).
-// A minimum given as [light, dark] differs by mode. Links in light mode: 4.5:1 (AA) with the same Lc 75
-// on the tiddlers, more vivid (choice of the user, 2026-12-22); on selected text, Lc 60. Links in dark
-// mode: 7:1 and Lc 65 everywhere in the tiddlers, Lc 60 on highlighted text (choices of the user,
-// 2026-12-22).
+// A minimum given as [light, dark] differs by mode. Links: Lc 75 in light mode, 65 in dark mode, 60 on
+// selected and highlighted text (choices of the user, 2026-12-22).
 // Icons and UI boundaries 3:1 (1.4.11). Code comments Lc >= 60.
 // Edit fields: the field has nearly the colour of the tiddler, so its border is what shows where it
 // is, 3:1 against the tiddler (1.4.11). Focus: a 2px outline in the primary colour, inside the
@@ -278,27 +275,34 @@ function resolve(pal, key, seen = new Set()) {
 const pairs = [
 	["foreground", "background", 7, 74],
 	["foreground", "page-background", 7, 0],
-	["muted-foreground", "background", 4.5, 0], // level AA, further from the body text (user, 2026-12-23)
-	["muted-foreground", "page-background", 4.5, 0],
-	["muted-foreground", "tab-background", 4.5, 0], // the grey surfaces
-	["very-muted-foreground", "background", 4.5, 0],
+	// Every text at 7:1, the muted text too (level AAA of WCAG 1.4.6, user, 2026-12-30), but the two large titles, at 4.5:1,
+	// which is that level for a text of 24px or more
+	["muted-foreground", "background", 7, 0],
+	// On the other grounds, two deeper tones (styles/typography)
+	["nk-tx-muted-2", "page-background", 7, 60],
+	["nk-tx-muted-2", "tiddler-editor-background", 7, 60],
+	["nk-tx-muted-strong", "tab-background", 7, 60],
+	["nk-tx-muted-strong", "table-header-background", 7, 60],
+	["nk-tx-muted-strong", "table-footer-background", 7, 60],
+	["nk-tx-muted-strong", "nk-panel-bg", 7, 60],
+	...["alert-background", "message-background", "notification-background", ...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`)].map((b) => ["nk-tx-muted-2", b, 7, 60]),
+	["very-muted-foreground", "background", 7, 0],
 	["tiddler-title-foreground", "background", 4.5, 0], // large text (WCAG 1.4.6)
-	["tiddler-subtitle-foreground", "background", 4.5, 0],
-	["tiddler-link-foreground", "background", [4.5, 7], [74, 65]],
-	["external-link-foreground", "background", [4.5, 7], [74, 65]],
-	["external-link-foreground-visited", "background", [4.5, 7], [74, 65]],
+	["tiddler-subtitle-foreground", "background", 7, 0],
+	["tiddler-link-foreground", "background", 7, [74, 65]],
+	["external-link-foreground", "background", 7, [74, 65]],
+	["external-link-foreground-visited", "background", 7, [74, 65]],
 	["tiddler-controls-foreground", "background", 3, 0],
 	["tiddler-controls-foreground-hover", "background", 7, 0],
-	// Any text on the page, outside the tiddlers (sidebar, links there, site title): 4.5:1 at least,
-	// the WCAG AA floor for text, in every palette (rule of the user, 2026-12-19); most keys above and
-	// below ask more. Links can stand on the page too, in the sidebar tabs and lists.
-	["tiddler-link-foreground", "page-background", 4.5, 0],
-	["external-link-foreground", "page-background", 4.5, 0],
-	["external-link-foreground-visited", "page-background", 4.5, 0],
+	// Any text on the page, outside the tiddlers (sidebar, links there): 7:1 (user, 2026-12-30); the site title,
+	// a large text, 4.5:1. Links can stand on the page too, in the sidebar tabs and lists.
+	["nk-highlight-link", "page-background", 7, 0],
+	["nk-highlight-link-ext", "page-background", 7, 0],
+	["nk-highlight-link-visited", "page-background", 7, 0],
 	["sidebar-foreground", "page-background", 7, 0],
 	["sidebar-tiddler-link-foreground", "page-background", 7, 0],
-	["sidebar-tiddler-link-foreground-hover", "page-background", [4.5, 7], 0],
-	["sidebar-muted-foreground", "page-background", 4.5, 0],
+	["sidebar-tiddler-link-foreground-hover", "page-background", 7, 0],
+	["sidebar-muted-foreground", "page-background", 7, 0],
 	["sidebar-controls-foreground", "page-background", 3, 0],
 	["site-title-foreground", "page-background", 4.5, 0],
 	["tab-foreground", "tab-background", 7, 0],
@@ -321,14 +325,14 @@ const pairs = [
 	["foreground", "alert-background", 7, 0],
 	["highlight-foreground", "highlight-background", 7, 0],
 	["tag-foreground", "tag-background", 7, 0],
-	["download-foreground", "download-background", 4.5, 0],
-	["static-alert-foreground", "background", 4.5, 0],
+	["download-foreground", "download-background", 7, 0],
+	["static-alert-foreground", "background", 7, 0],
 	["diff-delete-foreground", "diff-delete-background", 7, 0],
 	["diff-insert-foreground", "diff-insert-background", 7, 0],
-	["stability-stable", "background", 4.5, 0],
-	["stability-experimental", "background", 4.5, 0],
-	["stability-deprecated", "background", 4.5, 0],
-	["stability-legacy", "background", 4.5, 0],
+	["stability-stable", "background", 7, 0],
+	["stability-experimental", "background", 7, 0],
+	["stability-deprecated", "background", 7, 0],
+	["stability-legacy", "background", 7, 0],
 	["tiddler-editor-border", "background", 3, 0],
 	["primary", "tiddler-editor-background", 3, 0],
 	["primary", "background", 3, 0],

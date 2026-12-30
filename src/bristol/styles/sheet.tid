@@ -6,16 +6,20 @@ tags: $:/tags/Stylesheet
 title: $:/themes/nikorion/bristol/styles/sheet
 type: text/vnd.tiddlywiki
 
-\rules only html transcludeinline conditional
-
+\define nk-body() html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview)
+\define nk-wide() table, .tc-control-panel, .tc-tab-set, .nk-dyntable-container, .nk-code, pre
+\define nk-plain() :is(p, section, article, details:not(.nk-callout, .nk-pm-layer), div:not([class], [style])):has(<<nk-wide>>):not(:is(table, li, blockquote, .nk-callout, .nk-card, .nk-dyntable-container, .tc-tab-set, .tc-control-panel, .tc-plugin-info) *)
+\rules only html transcludeinline conditional macrocallinline
 /* Prose in lines of 90 characters, in the middle of a sheet that fits what it holds (choice of the user, 2026-12-30, on
    boards; refused: one width for every sheet, and a fixed column at the left, which left a large void at its right).
    A note of prose is a narrow sheet; a wide table, a dashboard or a set of tabs widens it, up to the whole room of the
    story, and the prose keeps its column. Every sheet stands in the middle of the story river.
-   --nk-sheet-inset: the inner margins and the borders of a tiddler, both sides (Vanilla here, on a narrow window then beside the sidebar; density.tid for a mouse). */
+   --nk-sheet-inset: the inner margins and the borders of a tiddler, both sides (Vanilla here, on a narrow window then beside the sidebar; density.tid for a mouse).
+   --nk-sheet-edge: what a theme adds to a border of 1px, both sides. */
 :root {
 	--nk-line-length: calc(36.9 * var(--tp-body-font-size, 16px)); /* 90 characters */
 	--nk-sheet-inset: 30px;
+	--nk-title-overhang: 0px; /* how far the buttons of the title go into the margin of the sheet */
 }
 html:root body.tc-body .tc-story-river .tc-tiddler-frame {
 	box-sizing: border-box;
@@ -24,7 +28,7 @@ html:root body.tc-body .tc-story-river .tc-tiddler-frame {
 }
 html:root body.tc-body .tc-story-river .tc-tiddler-view-frame {
 	inline-size: fit-content;
-	min-inline-size: min(100%, calc(var(--nk-line-length) + var(--nk-sheet-inset)));
+	min-inline-size: min(100%, calc(var(--nk-line-length) + var(--nk-sheet-inset) + var(--nk-sheet-edge, 0px)));
 }
 /* Only the text widens the sheet: a long title or many tags wrap */
 html:root body.tc-body .tc-tiddler-view-frame > :not(.tc-tiddler-body) {
@@ -36,6 +40,7 @@ html:root body.tc-body .tc-story-river :is(.tc-tiddler-edit-frame, .tc-tiddler-v
 @media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
 	:root {
 		--nk-sheet-inset: 86px;
+		--nk-title-overhang: 30px;
 	}
 	/* Zoomin story view: the tiddlers are absolute, so the margins of the river do not hold them */
 	html:root body.tc-body .tc-page-view-zoomin .tc-story-river .tc-tiddler-frame {
@@ -47,19 +52,62 @@ html:root body.tc-body .tc-story-river :is(.tc-tiddler-edit-frame, .tc-tiddler-v
 	}
 }
 
-/* The column. The blocks that are not prose may use the whole sheet: tables, tabs, control panel */
-html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > * {
+/* The column (rule of the user, 2026-12-30, on a board): everything starts and ends with the lines of text, the title
+   of the tiddler too, and only what is too wide for the column leaves it, on both sides: a table, a block of code,
+   tabs, the control panel. It spreads over the whole room first, then wraps between words, then scrolls. */
+<<nk-body>> > * {
 	max-inline-size: var(--nk-measure);
 	margin-inline: auto;
 }
-html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > :is(table, .tc-control-panel, .tc-tab-set, .nk-dyntable-container, div:has(table, .tc-control-panel, .tc-tab-set), p:has(> :is(table, .tc-control-panel, .tc-tab-set, .nk-dyntable-container))) {
+<<nk-body>> > :is(<<nk-wide>>, :is(p, div, details, section, article, blockquote):has(<<nk-wide>>)) {
 	max-inline-size: 100%;
 }
+/* The same inside a block with no frame of its own (a passage that folds, a section, a page shown in another): it opens
+   for what is wide in it, and the rest keeps the column. Not in a list, where the text of an item, in no paragraph, would get
+   longer lines. */
+<<nk-body>> <<nk-plain>> > :is(p, ul, ol, dl, h1, h2, h3, h4, h5, h6, hr, blockquote, details, summary, figure, section, article, div, pre, table) {
+	max-inline-size: var(--nk-measure);
+	margin-inline: auto;
+}
+<<nk-body>> <<nk-plain>> > :is(<<nk-wide>>, :is(p, div, details, section, article, blockquote):has(<<nk-wide>>)) {
+	max-inline-size: 100%;
+}
+/* A block with a frame (callouts and cards do it in TW-Components) and a block of code: the column, and wider only for
+   what does not fit in it */
+<<nk-body>> :is(blockquote:has(<<nk-wide>>), pre):not(:is(table, li, blockquote, .nk-callout, .nk-card, .nk-code, .tc-tab-set, .tc-control-panel, .tc-plugin-info) *) {
+	box-sizing: border-box;
+	inline-size: fit-content;
+	min-inline-size: min(100%, var(--nk-measure));
+}
+/* A callout, a card or a quotation stays in the column as long as what it holds fits there (request of the user, 2026-12-30): its
+   text never widens it, only a table or a block of code does */
+<<nk-body>> :is(.nk-callout-content, .nk-card-content, blockquote):has(<<nk-wide>>):not(:is(td, th) *) > :is(p, ul, ol, dl, h1, h2, h3, h4, h5, h6, hr, blockquote):not(:has(<<nk-wide>>)),
+<<nk-body>> .nk-callout:not(.nk-callout-untitled):has(<<nk-wide>>):not(:is(td, th) *) > .nk-callout-head {
+	contain: inline-size;
+}
 /* A small table starts and ends with the lines of text */
-html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers),
-html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > p > table.tc-diff-tiddlers {
+<<nk-body>> > table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers),
+<<nk-body>> <<nk-plain>> > table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-edit-fields) {
 	min-inline-size: min(100%, var(--nk-measure));
 	margin-inline: auto;
+}
+/* The header of the tiddler: its title starts with the lines of text, its buttons stay at the edge of the sheet, in its
+   margin, which leaves more room to the title (choice of the user, 2026-12-30, on a board; refused: the buttons at the end of
+   the column, the icon in the left margin, smaller buttons with tighter margins). Not its information panel, a band
+   across the sheet */
+html:root body.tc-body .tc-tiddler-view-frame > .tc-tiddler-title > .tc-titlebar {
+	margin-inline-end: calc(-1 * var(--nk-title-overhang)); /* on the bar, not on the title, whose margins nikorion Layout sets when it is stuck */
+	padding-inline-start: max(0px, (100% - var(--nk-line-length)) / 2);
+}
+html:root body.tc-body .tc-tiddler-view-frame > :not(.tc-tiddler-title, .tc-tiddler-body) {
+	padding-inline: max(0px, (100% - var(--nk-line-length)) / 2);
+}
+/* The line under the header, and the one that ends a folding passage, as long as the column */
+html:root body.tc-body .tc-tiddler-view-frame > .tc-tiddler-body {
+	border-image: linear-gradient(90deg, transparent calc(50% - var(--nk-line-length) / 2), var(--tpc-nk-title-rule, var(--tpc-tiddler-border)) 0 calc(50% + var(--nk-line-length) / 2), transparent 0) 1;
+}
+<<nk-body>> details<<nk-plain>> {
+	border-image: linear-gradient(90deg, transparent calc(50% - var(--nk-line-length) / 2), var(--nk-fold-rule, var(--tpc-table-border)) 0 calc(50% + var(--nk-line-length) / 2), transparent 0) 1;
 }
 /* Narrower than the column, and yet at its start: a paragraph of muted text, whose letters are smaller, a field */
 html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > :is(.tc-muted, textarea) {
@@ -79,6 +127,11 @@ html:root .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview .tc-tiddler-pr
 <%if [{$:/config/TextEditor/EditorHeight/Mode}match[fixed]] %>
 	height: calc({{$:/config/TextEditor/EditorHeight/Height}} / 0.875);
 <%endif%>
+}
+/* Vanilla breaks the words of a preview anywhere, which let the columns of a table get narrower than a word: here too
+   the table scrolls instead */
+html:root .tc-tiddler-preview-preview table {
+	overflow-wrap: break-word;
 }
 html:root body.tc-body .tc-tiddler-preview-preview :is(.tc-muted, .tc-tiddler-help) {
 	font-size: 1em;
