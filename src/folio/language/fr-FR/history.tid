@@ -69,3 +69,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Dans un tableau, l’icône d’un lien ne passe plus seule à la ligne quand la place suffit.
 * (2026-12-30) -- Les callouts, les badges et les fiches de Components, ainsi que les tableaux, sont peints au pinceau : gouache en mode sombre, encre d’imprimerie en mode clair. Les contrastes ne changent pas. Un réglage du thème rend les blocs à bords droits.
 * (2026-12-30) -- Les liens des tableaux, des callouts et des fiches se lisent mieux : 7:1 au moins sur tous les fonds colorés.
+* (2026-12-30) -- Les blocs de code, la barre des citations et le surlignage sont aussi peints au pinceau, avec le même réglage. Les blocs de code n’ont plus de bordure. Les traits sont plus lisses : plus de points blancs aux bouts en mode clair, stries plus discrètes en mode sombre.
+* (2026-12-30) -- Un bloc de code placé dans un tableau n’a plus de rayures.

@@ -1,6 +1,6 @@
 title: $:/nikorion/language/en-GB/Demo/
 
-Intro: Everything a theme styles, each element once. The first part holds what TiddlyWiki and the themes provide, the second what other plugins add.
+Intro: Everything a theme styles in TiddlyWiki, each element once.
 Native: TiddlyWiki and the themes
 Text: Text and links
 Body: Running text with ''bold'', //italic//, __underlined__, ~~struck through~~ and @@highlighted@@ words, `inline code`, E = mc^^2^^, H,,2,,O and the shortcut <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. A paragraph of several lines shows the measure, the line height and the colour of the text against its background, which decide most of the reading comfort.
@@ -38,6 +38,7 @@ OpenModal: Open a modal
 ModalTitle: A modal
 ModalText: A modal window, to check its frame, its shadow and its buttons.
 ButtonKinds: <$button class="nk-btn-primary">Confirm</$button> <$button class="nk-btn-quiet">Cancel</$button> <$button class="nk-btn-danger">Delete</$button>
+Disabled: Unavailable
 Placeholder: Type some text
 Check: A checkbox
 Option1: A first choice
@@ -48,9 +49,11 @@ Tab1: First tab
 Tab2: Second tab
 Tab1Text: Content of the first tab.
 Tab2Text: Content of the second tab.
-Plugins: Other plugins
+Plugins: The elements of other plugins (Components, Dynamic Table, Highlight, Editor) are on another page: [[Plugins demo]].
 PluginsNote: Nothing below comes from TiddlyWiki alone or from the themes: a wiki needs the plugin named in the heading. The themes only give these elements their colours.
 Untitled: A callout without its title.
-Inline: Badges: <<badge info "New">> <<badge success "Tested">> <<badge warning "Fragile">> <<badge danger "Broken">> <<badge src:"Draft">>. A text under study: <<ex "She @@goes@@ ~~go~~ home.">> A link to Wikipedia: [[https://en.wikipedia.org/wiki/Typography]].
+Badges: Badges: <<badge info "New">> <<badge success "Tested">> <<badge warning "Fragile">> <<badge danger "Broken">> <<badge src:"Draft">>.
+Studied: A text under study: <<ex "She @@goes@@ ~~go~~ home.">>
+Wikipedia: A link to Wikipedia: [[https://en.wikipedia.org/wiki/Typography]].
 Editor: The same WikiText and code in a note and in TW-Editor, each nested language with its own colours: filter, HTML, CSS, JavaScript. The page opens in the editor, in prose mode; the preview button of its toolbar shows the note beside it.
 EditorOpen: Open Highlight demo in the editor

@@ -1,0 +1,131 @@
+created: 20261230120000000
+creator: nikorion
+modified: 20261230120000000
+modifier: nikorion
+type: text/vnd.tiddlywiki
+title: Plugins demo
+
+<!--
+What other plugins than the themes add, those of nikorion included; the rest is on Demo. The words are in
+language/<lang>/demo.multids, and are those of Demo wherever they can be.
+One element under another; side by side only elements of one kind that can be narrow: callouts, cards, tints of
+tables. The tables show the tints of their headings (thead-*) beside the default one, not the grids (table-*).
+The sample of Highlight and TW-Editor is a page of its own, Highlight demo, opened from here in the editor.
+-->
+<<dev-lingo "Demo/PluginsNote" mode="block">>
+
+!! Components
+
+<div class="columns">
+
+<$list filter="note abstract info tip success question warning danger example todo" variable="type">
+
+<<callout type=<<type>> src={{{ [[`]addsuffix<type>addsuffix[`]] }}}>>
+
+</$list>
+
+<<callout type="tip" showTitle="no" src=<<dev-lingo-text "Demo/Untitled">> >>
+
+<<callout type="question" fold="closed" title=<<dev-lingo-text "Demo/Fold">> src=<<dev-lingo-text "Demo/Hidden">> >>
+
+<<callout type="info" fold="open" title=<<dev-lingo-text "Demo/Text">> src=<<dev-lingo-text "Demo/Links">> >>
+
+</div>
+
+<<dev-lingo "Demo/Badges" mode="block">>
+
+<<dev-lingo "Demo/Studied" mode="block">>
+
+<<dev-lingo "Demo/Wikipedia" mode="block">>
+
+<div class="card-group">
+<<card header=<<dev-lingo-text "Demo/Term">> text=<<dev-lingo-text "Demo/Definition">> >>
+<<card img="Demo/Picture" alt=<<dev-lingo-text "Demo/Figure">> text=<<dev-lingo-text "Demo/Figure">> >>
+</div>
+
+<div class="side-by-side">
+
+||k
+|!//Default// |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-red|k
+|!thead-red |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-orange|k
+|!thead-orange |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-yellow|k
+|!thead-yellow |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-green|k
+|!thead-green |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-cyan|k
+|!thead-cyan |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-blue|k
+|!thead-blue |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-purple|k
+|!thead-purple |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-magenta|k
+|!thead-magenta |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+|thead-strong|k
+|!thead-strong |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
+
+</div>
+
+@@.nk-table-block
+Dune,1965,***,x
+Emma,1815,**,-
+Ulysses,1922,*,x
+@@
+
+<<table header:"no" sortType:"alphanumeric number" format:"text text rate checkbox">>
+
+```sh Linux title="install.sh" {1}
+sudo apt install nodejs
+npm install -g tiddlywiki
+```
+
+```powershell Windows title="install.ps1" {2}
+winget install OpenJS.NodeJS
+npm install -g tiddlywiki
+```
+
+!! Dynamic Table
+
+<<dyntable filter:"Dashboard Demo Inventory" fields:"title creator modified" stateTiddler:"Demo/pages" editButton:"no">>
+
+!! Highlight, Editor
+
+<<dev-lingo "Demo/Editor" mode="block">>
+
+<!-- Opened first, so that the draft comes below this page and not at the top of the story -->
+<$button class="tc-btn-invisible tc-tiddlylink">
+<$action-navigate $to="Highlight demo"/>
+<$action-sendmessage $message="tm-edit-tiddler" $param="Highlight demo"/>
+<<dev-lingo "Demo/EditorOpen">>
+</$button>

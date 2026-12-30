@@ -1,16 +1,16 @@
 // Brushstrokes of Folio (choice of the user, 2026-12-30, boards C:\transit\TW-Themes\folio\coup-de-pinceau): the
-// callouts, the badges, the cards and the tables are painted instead of cut out. styles/brush lays them out.
+// callouts, the badges, the cards, the tables, the code blocks, the quotes and the highlighted text are painted instead of cut out. styles/brush lays them out.
 //
 //   node scripts/brush.mjs     write src/folio/styles/brush-shapes.tid and src/folio/images/brush-*
 //
 // No colour here: the outlines are clip-path polygons over the grounds that the palette gives, so any palette
 // works and no contrast changes. The same outline in both modes. Dark mode: gouache, whose streaks can only darken
-// the tone, under a light text. Light mode: printing ink, flat, with a few gaps at the very ends, never under the text.
+// the tone, under a light text. Light mode: printing ink, flat (its few gaps at the ends were taken out at the request of the user, the same day).
 
 import { writeFileSync } from "node:fs";
 import { crc32, deflateSync } from "node:zlib";
 
-const STREAK = 0.065; // the strongest usual streak, in part of black (half of the first board, choice of the user)
+const STREAK = 0.032; // the strongest usual streak, in part of black (halved twice at the request of the user)
 const PASS = 44;      // height of one pass of the brush in a content, in px
 const STEP = 4.4;     // height between two points of an end, in px
 const TALL = 1408;    // past this height, the ends of a content are straight
@@ -93,14 +93,33 @@ function paper(seed, side) {
 	const image = svg(width + 1, height, `<path d="M${outer} 0L${x(ends[0])} 0${line}L${x(ends[0])} ${height}L${outer} ${height}z"/>`);
 	return side === "left" ? image.split(`viewBox="0 0`).join(`viewBox="-1 0`) : image;
 }
-// The gaps in the ink of the light mode, thinner and rarer away from the end
-function gaps(seed, side) {
-	const next = random(seed), width = 18, height = 2 * PASS, spots = [];
-	for (let i = 0; i < 26; i++) {
-		const far = 3 + (width - 4) * next() ** 2.2, long = 0.8 + 2.2 * next() * (1 - far / width), high = 0.35 + 0.45 * next();
-		spots.push(`<ellipse cx="${round(side === "left" ? far : width - far)}" cy="${round(2 + (height - 4) * next())}" rx="${round(long)}" ry="${round(high)}"/>`);
-	}
-	return svg(width, height, spots.join(""));
+// The upright bar of a quote: a short stroke, its ends rounded in px, its sides hardly uneven
+function bar() {
+	const n = 9, left = wave(random(51), n, 0.9).map((v) => 0.5 + 0.16 * v), right = wave(random(52), n, 0.9).map((v) => 5.3 + 0.16 * v);
+	const y = (i) => `calc(4px + (100% - 8px) * ${Math.round((1000 * i) / (n - 1)) / 1000})`;
+	return ["1.9px 0.7px", "3.9px 0.2px", "5px 1.6px", ...right.map((v, i) => `${round(v)}px ${y(i)}`),
+		"4.7px calc(100% - 1.4px)", "3.4px 100%", "1.6px calc(100% - 0.6px)", ...left.map((_, i) => `${round(left[n - 1 - i])}px ${y(n - 1 - i)}`)].join(", ");
+}
+// The bar of the marked lines of a code block: only its right side, for the outline of the content cuts the left one. It
+// repeats from line to line, so that the bars of two lines make one
+function line() {
+	const n = 8, right = wave(random(54), n, 0.8).map((v) => 6.6 + 0.25 * v);
+	return ["0 0", ...Array.from({ length: n + 1 }, (_, i) => `${round(right[i % n])}px ${round((100 * i) / n)}%`), "0 100%"].join(", ");
+}
+// A highlighted passage: two ends and what lies between them, stretched. Images, for a passage goes on from line to line
+// and each line has its own ends (box-decoration-break), which a clip-path cannot follow
+function highlight() {
+	const height = 22, n = 8, top = 0.6, bottom = height - 0.6;
+	const y = (i) => round(Math.min(bottom, Math.max(top, (height * i) / (n - 1))));
+	const curve = (i) => (2 * Math.abs(i / (n - 1) - 0.5)) ** 3;
+	const left = wave(random(61), n, 0.8).map((v, i) => 1 + 1.1 * curve(i) + 0.16 * v);
+	const right = wave(random(62), n, 0.8).map((v, i) => 6.9 - 1.5 * curve(i) - 0.3 * v);
+	const side = (seed, at) => wave(random(seed), 9, 1).map((v, i) => (i % 8 ? at + 0.3 * v : at)).map((v, i) => `${i * 10} ${round(v)}`);
+	return {
+		left: svg(6, height, `<path d="M6 ${top}${left.map((v, i) => `L${round(v)} ${y(i)}`).join("")}L6 ${bottom}z"/>`),
+		middle: svg(80, height, `<path d="M${[...side(63, top), ...side(64, bottom).reverse()].join("L")}z"/>`),
+		right: svg(8, height, `<path d="M0 ${top}${right.map((v, i) => `L${round(v)} ${y(i)}`).join("")}L0 ${bottom}z"/>`),
+	};
 }
 const svg = (width, height, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" fill="currentColor">${body}</svg>`;
 
@@ -159,8 +178,8 @@ image("brush-streaks.png", png(streaks(640, 4 * PASS, 14, STREAK), 640, 4 * PASS
 image("brush-streaks-rows.png", png(streaks(8, 66, 21, STREAK * 0.6), 8, 66), "image/png");
 for (const [i, side] of ["left", "right"].entries()) {
 	image(`brush-paper-${side}.svg`, paper(31 + i, side), "image/svg+xml");
-	image(`brush-gaps-${side}.svg`, gaps(41 + i, side), "image/svg+xml");
 }
+for (const [part, data] of Object.entries(highlight())) image(`brush-highlight-${part}.svg`, data, "image/svg+xml");
 const shapes = `created: 20261230120000000
 creator: nikorion
 modified: 20261230120000000
@@ -174,6 +193,8 @@ type: text/css
 	--nk-brush-title: polygon(${stroke(11, 10, 18, 1)});
 	--nk-brush-mark: polygon(${stroke(17, 9, 6, 0.55)});
 	--nk-brush-content: polygon(${passes(14)});
+	--nk-brush-bar: polygon(${bar()});
+	--nk-brush-line: polygon(${line()});
 }
 `;
 writeFileSync("src/folio/styles/brush-shapes.tid", shapes);

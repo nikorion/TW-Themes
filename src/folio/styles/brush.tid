@@ -19,14 +19,27 @@ type: text/vnd.tiddlywiki
 }
 </$let>
 \end
+\procedure nk-brush-highlight(selector, colour)
+\rules only html
+<$let _images="$:/themes/nikorion/folio/images/brush-highlight-">
+<$text text=<<selector>>/> {
+	--nk-brush-highlight-ground: transparent;
+<$list filter="left middle right" variable="_part">
+<$let _image={{{ [<_images>addsuffix<_part>addsuffix[.svg]get[text]search-replace:g[currentColor],<colour>encodeuricomponent[]] }}}>
+	--nk-brush-highlight-<$text text=<<_part>>/>: url("data:image/svg+xml,<$text text=<<_image>>/>");
+</$let>
+</$list>
+}
+</$let>
+\end
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
 
-/* The callouts, the badges, the cards and the tables painted with a brush (choice of the user, 2026-12-30, on boards):
-   gouache in dark mode, with faint streaks, and printing ink in light mode, flat, with a few gaps at its very ends. The
+/* The callouts, the badges, the cards, the tables, the code blocks, the quotes and the highlighted text painted with a brush (choice of the user, 2026-12-30, on boards):
+   gouache in dark mode, with faint streaks, and printing ink in light mode, flat. The
    grain of the paper shows in the ink, a thin film, with the setting of the grain; not in the gouache, thick enough to
    fill it (choice of the user, the same day). The outline is the same in both modes. A setting of the theme goes back to the flat blocks (styles/tiddlers-grain, with
    its gouache). The outlines only cut the grounds that TW-Components and the palette give: no colour of its own, so no
-   contrast is lower than in the flat blocks; the icons of the callouts of Folio Light allow for the grain (kindIcons). The streaks can only darken, in dark mode alone. Outlines, streaks, gaps:
+   contrast is lower than in the flat blocks; the icons of the callouts of Folio Light allow for the grain (kindIcons). The streaks can only darken, in dark mode alone. Outlines and streaks:
    scripts/brush.mjs (pnpm brush). No CSS mask (tearing when scrolling fast in Firefox). Not in the high contrast mode of
    Windows, which removes the grounds. */
 <%if [{$:/config/nikorion/folio/component-paint}!match[flat]] %>
@@ -37,8 +50,6 @@ type: text/vnd.tiddlywiki
 	_images="$:/themes/nikorion/folio/images/brush-"
 	_left={{{ [<_images>addsuffix[paper-left.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
 	_right={{{ [<_images>addsuffix[paper-right.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
-	_gaps-left={{{ [<_images>addsuffix[gaps-left.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
-	_gaps-right={{{ [<_images>addsuffix[gaps-right.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
 >
 :root {
 	--nk-brush-paper-left: url("data:image/svg+xml,<$text text=<<_left>>/>");
@@ -48,20 +59,40 @@ type: text/vnd.tiddlywiki
 	--nk-brush-streaks-rows: url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/brush-streaks-rows.png"/>");
 <%else%>
 	--nk-brush-grain: var(--nk-surface-grain, none);
-	--nk-brush-gaps-left: url("data:image/svg+xml,<$text text=<<_gaps-left>>/>");
-	--nk-brush-gaps-right: url("data:image/svg+xml,<$text text=<<_gaps-right>>/>");
+	--nk-brush-code-cell: var(--tpc-tiddler-background);
+<%if [{$:/config/nikorion/folio/tiddler-grain}!match[no]] %>
+	--nk-brush-code-grain: <%if [{$:/palette}indexes[]match[nk-code-head]] %>url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/grain-dark.png"/>")<%else%>var(--nk-brush-grain)<%endif%>;
+<%endif%>
 <%endif%>
 }
 </$let>
+/* The highlighted text: the colour of the palette or, in a callout, that of styles/typography of Bristol. Without the keys
+   of the callout in the palette, its ground stays flat there */
+<$wikify name="_highlight" text="<<colour highlight-background>>" mode="inline">
+<$transclude $variable="nk-brush-highlight" selector=":root, td, th" colour=<<_highlight>>/>
+</$wikify>
+<$list filter="info tip success warning danger question example abstract note" variable="_kind">
+<$let _head-key=`nk-$(_kind)$-head` _body-key=`nk-$(_kind)$-body`>
+<$wikify name="_head" text="<$macrocall $name='colour' name=<<_head-key>>/>" mode="inline">
+<$wikify name="_body" text="<$macrocall $name='colour' name=<<_body-key>>/>" mode="inline">
+<%if [<_head>!is[blank]] :and[<_body>!is[blank]] %>
+<$transclude $variable="nk-brush-highlight" selector=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content` colour=`color-mix(in srgb, $(_head)$ 65%, $(_body)$)`/>
+<%else%>
+<$text text=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content`/> { --nk-brush-highlight-ground: var(--nk-mark-bg); --nk-brush-highlight-left: none; --nk-brush-highlight-middle: none; --nk-brush-highlight-right: none; }
+<%endif%>
+</$wikify>
+</$wikify>
+</$let>
+</$list>
 /* A table laid on something else than the paper has ends of that colour: in a callout, in a card, in the cell of
    another table (request of the user, 2026-12-30: the brush everywhere). Without the key in the palette, straight ends */
 <$list filter="info tip success warning danger question example abstract note" variable="_kind">
 <$let _key=`nk-$(_kind)$-body`>
 <$wikify name="_ground" text="<$macrocall $name='colour' name=<<_key>>/>" mode="inline">
 <%if [<_ground>!is[blank]] %>
-<$transclude $variable="nk-brush-ends" selector=`.nk-callout[data-nk-kind="$(_kind)$"] .nk-callout-content` colour=<<_ground>>/>
+<$transclude $variable="nk-brush-ends" selector=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content` colour=<<_ground>>/>
 <%else%>
-<$text text=`.nk-callout[data-nk-kind="$(_kind)$"] .nk-callout-content`/> { --nk-brush-paper-left: none; --nk-brush-paper-right: none; }
+<$text text=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content`/> { --nk-brush-paper-left: none; --nk-brush-paper-right: none; }
 <%endif%>
 </$wikify>
 </$let>
@@ -109,10 +140,10 @@ type: text/vnd.tiddlywiki
 		position: absolute;
 		z-index: -1;
 		inset: 0 calc(-1 * var(--nk-brush-after, 0px)) 0 calc(-1 * var(--nk-brush-before, 0px));
-		background-image: var(--nk-brush-grain, none), var(--nk-brush-gaps-left, none), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks, none);
-		background-position: left top, left top, right top, left top;
-		background-repeat: repeat, repeat-y, repeat-y, repeat;
-		background-size: auto, 14px 88px, 14px 88px, 320px 88px;
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks, none);
+		background-position: left top;
+		background-repeat: repeat;
+		background-size: auto, 320px 88px;
 		clip-path: var(--nk-brush-title);
 	}
 	html:root body.tc-body .nk-callout {
@@ -127,10 +158,10 @@ type: text/vnd.tiddlywiki
 		padding-right: calc(0.9em + var(--nk-brush-after));
 		padding-left: calc(0.9em + var(--nk-brush-before));
 		background-color: var(--nk-components-body, color-mix(in srgb, var(--nk-components-hue) 5%, var(--tpc-tiddler-background)));
-		background-image: var(--nk-brush-grain, none), var(--nk-brush-gaps-left, none), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks, none);
-		background-position: left top, left top, right top, left top;
-		background-repeat: repeat, repeat-y, repeat-y, repeat;
-		background-size: auto, 14px 88px, 14px 88px, 320px 88px;
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks, none);
+		background-position: left top;
+		background-repeat: repeat;
+		background-size: auto, 320px 88px;
 		clip-path: var(--nk-brush-content);
 	}
 	/* Without a title: a touch of the brush under the icon, then the text */
@@ -198,6 +229,142 @@ type: text/vnd.tiddlywiki
 		color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
 	}
 
+	/* The code blocks of TW-Components (request of the user, 2026-12-30): the heading and the code are two strokes, without
+	   a frame. The heading is widened, not only its ground: TW-Components measures what goes past it, to know which words
+	   to leave out. Its ground is deep in both modes, so the grain made for a dark paper */
+	html:root body.tc-body .nk-code {
+		--nk-brush-before: 8px;
+		--nk-brush-after: 14px;
+		--nk-brush-code: var(--tpc-nk-code-ground, var(--tpc-pre-background));
+		isolation: isolate;
+		overflow: visible;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	/* In a cell, on the paper in light mode: the grey of the code is that of the rows */
+	html:root body.tc-body :is(td, th) .nk-code {
+		--nk-brush-before: 0px;
+		--nk-brush-after: 0px;
+		--nk-brush-code: var(--nk-brush-code-cell, var(--tpc-nk-code-ground, var(--tpc-pre-background)));
+	}
+	html:root body.tc-body .nk-code::after {
+		content: none;
+	}
+	html:root body.tc-body .nk-code > .nk-code-head {
+		position: relative;
+		isolation: isolate;
+		min-inline-size: calc(100% + var(--nk-brush-before) + var(--nk-brush-after));
+		margin-inline: calc(-1 * var(--nk-brush-before)) calc(-1 * var(--nk-brush-after));
+		padding-inline: calc(0.9em + var(--nk-brush-before)) var(--nk-brush-after);
+		background: none;
+	}
+	html:root body.tc-body .nk-code-tabs > .nk-code-head {
+		padding-inline-start: calc(0.35em + var(--nk-brush-before));
+	}
+	html:root body.tc-body .nk-code > .nk-code-head::before,
+	html:root body.tc-body .nk-code-bare::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: var(--nk-code-head);
+		background-image: var(--nk-brush-code-grain, none), var(--nk-brush-streaks, none);
+		background-size: auto, 320px 88px;
+		clip-path: var(--nk-brush-title);
+	}
+	html:root body.tc-body .nk-code:not(.nk-code-bare) > .nk-code-body {
+		margin: 1px calc(-1 * var(--nk-brush-after)) 0 calc(-1 * var(--nk-brush-before));
+		background-color: var(--nk-brush-code);
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks, none);
+		background-size: auto, 320px 88px;
+		clip-path: var(--nk-brush-content);
+	}
+	html:root body.tc-body .nk-code:not(.nk-code-bare) > .nk-code-body > pre > code {
+		padding-inline: calc(0.9em + var(--nk-brush-before)) calc(0.9em + var(--nk-brush-after));
+	}
+	/* Without a heading, one stroke under the code and its button */
+	html:root body.tc-body .nk-code-bare::before {
+		inset-inline: calc(-1 * var(--nk-brush-before)) calc(-1 * var(--nk-brush-after));
+		background-color: var(--nk-brush-code);
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks, none);
+		clip-path: var(--nk-brush-content);
+	}
+	html:root body.tc-body .nk-code-bare > .nk-code-body {
+		margin-inline-start: calc(-1 * var(--nk-brush-before));
+		clip-path: var(--nk-brush-content);
+	}
+	html:root body.tc-body .nk-code-bare > .nk-code-body > pre > code {
+		padding-inline-start: calc(0.9em + var(--nk-brush-before));
+	}
+	/* The marked lines and their bar go to the left edge (request of the user), that the outline of the content gives them.
+	   The bar starts 1px higher: over the ground of the line before, which would show between the bars of two lines */
+	html:root body.tc-body .nk-code mark.nk-code-line {
+		position: relative;
+		margin-inline: calc(-0.9em - var(--nk-brush-before)) calc(-0.9em - var(--nk-brush-after));
+		border: 0;
+		padding-inline: calc(0.9em + var(--nk-brush-before)) calc(0.9em + var(--nk-brush-after));
+	}
+	html:root body.tc-body .nk-code-bare mark.nk-code-line {
+		margin-inline-end: -0.9em;
+		padding-inline-end: 0.9em;
+	}
+	html:root body.tc-body .nk-code mark.nk-code-line::before {
+		content: "";
+		position: absolute;
+		inset-block: -1px 0;
+		inset-inline-start: 0;
+		inline-size: 7px;
+		background-color: var(--nk-code-bar, currentColor);
+		clip-path: var(--nk-brush-line);
+	}
+	/* A code block without TW-Components */
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) pre:not(.nk-code pre) {
+		border-color: transparent;
+		border-radius: 0;
+		box-shadow: none;
+		clip-path: var(--nk-brush-content);
+	}
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) pre:not(.hljs, .nk-code pre) {
+		padding-inline: 0.9em;
+	}
+
+	/* The bar of a quote (request of the user, 2026-12-30) */
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) blockquote:not(.tc-big-quote) {
+		position: relative;
+		border-color: transparent;
+	}
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) blockquote:not(.tc-big-quote)::before {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: -6px;
+		inline-size: 6px;
+		background: var(--nk-brush-grain, none) var(--tpc-blockquote-bar);
+		clip-path: var(--nk-brush-bar);
+	}
+
+	/* The highlighted text (request of the user, 2026-12-30): two ends for each of its lines. The stroke goes 2px past the
+	   text on the right alone: on the left, it would show in the selection of the text around it. A passage whose author
+	   gave a ground of its own keeps it */
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+		margin-inline-end: -3px;
+		border-radius: 0;
+		padding-inline-end: 3px;
+		background-color: var(--nk-brush-highlight-ground, transparent);
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks-rows, none), var(--nk-brush-highlight-left), var(--nk-brush-highlight-right), var(--nk-brush-highlight-middle);
+		background-position: left top, left top, left top, right top, left 5px top;
+		background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+		background-size: auto, 4px 33px, 6px 100%, 8px 100%, calc(100% - 12px) 100%;
+	}
+
+	/* What a cell holds gets the grain alone back, not the ends and the streaks of the row: they drew stripes on a code
+	   block, on a tag */
+	:is(td, th) > * {
+		--nk-surface-grain: var(--nk-brush-grain, var(--nk-tiddler-grain, none));
+	}
 	/* A table: one stroke for each row, its ends being the paper laid over the first and the last cells. A cell is not cut,
 	   for the menu of a tag in it would be. The layers go through --nk-surface-grain, that styles/tables-hover and the
 	   grounds of styles/tiddlers-grain already lay under their own. Same tables as in styles/tables. In a
@@ -216,11 +383,11 @@ type: text/vnd.tiddlywiki
 	}
 	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, :has([rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:first-child) {
 		border-left: 1px solid transparent;
-		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-left), var(--nk-brush-gaps-left, none), var(--nk-brush-streaks-rows, none);
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-left), none, var(--nk-brush-streaks-rows, none);
 	}
 	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, :has([rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:last-child) {
 		border-right: 1px solid transparent;
-		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-right), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks-rows, none);
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-right), none, var(--nk-brush-streaks-rows, none);
 		background-position: left top, right -2px top, right top, left top, left top;
 		background-size: auto, 11px 33px, 14px 88px, 4px 33px, auto;
 		padding-right: 1.1em;
@@ -285,7 +452,7 @@ type: text/vnd.tiddlywiki
 	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
 	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child) {
 		border-left-width: 0;
-		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-right), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks-rows, none);
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-right), none, var(--nk-brush-streaks-rows, none);
 		background-repeat: repeat, no-repeat round, repeat-y, repeat, repeat;
 		background-position: left top, right -2px top, right top, left top, left top;
 		background-size: auto, 11px 33px, 14px 88px, 4px 33px, auto;
@@ -300,7 +467,7 @@ type: text/vnd.tiddlywiki
 	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
 	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child) {
 		border-right-width: 0;
-		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-left), var(--nk-brush-gaps-left, none), var(--nk-brush-streaks-rows, none);
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-left), none, var(--nk-brush-streaks-rows, none);
 		background-repeat: repeat, no-repeat round, repeat-y, repeat, repeat;
 		background-position: left top, left -2px top, left top, left top, left top;
 		background-size: auto, 7px 33px, 9px 88px, 4px 33px, auto;

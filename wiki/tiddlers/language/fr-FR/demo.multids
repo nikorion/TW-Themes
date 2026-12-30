@@ -1,6 +1,6 @@
 title: $:/nikorion/language/fr-FR/Demo/
 
-Intro: Tout ce qu’un thème met en forme, chaque élément une seule fois. La première partie contient ce qu’apportent TiddlyWiki et les thèmes, la seconde ce qu’ajoutent d’autres plugins.
+Intro: Tout ce qu’un thème met en forme dans TiddlyWiki, chaque élément une seule fois.
 Native: TiddlyWiki et les thèmes
 Text: Texte et liens
 Body: Texte courant avec des mots en ''gras'', en //italique//, __soulignés__, ~~barrés~~ et @@surlignés@@, du `code en ligne`, E = mc^^2^^, H,,2,,O et le raccourci <kbd>Ctrl</kbd>+<kbd>Entrée</kbd>. Un paragraphe de plusieurs lignes montre la mesure, l’interligne et la couleur du texte sur son fond, qui font l’essentiel du confort de lecture.
@@ -38,6 +38,7 @@ OpenModal: Ouvrir une fenêtre modale
 ModalTitle: Une fenêtre modale
 ModalText: Une fenêtre modale, pour vérifier son cadre, son ombre et ses boutons.
 ButtonKinds: <$button class="nk-btn-primary">Valider</$button> <$button class="nk-btn-quiet">Annuler</$button> <$button class="nk-btn-danger">Supprimer</$button>
+Disabled: Indisponible
 Placeholder: Saisissez du texte
 Check: Une case à cocher
 Option1: Un premier choix
@@ -48,9 +49,11 @@ Tab1: Premier onglet
 Tab2: Deuxième onglet
 Tab1Text: Contenu du premier onglet.
 Tab2Text: Contenu du deuxième onglet.
-Plugins: Autres plugins
+Plugins: Les éléments d’autres plugins (Components, Dynamic Table, Highlight, Editor) sont sur une autre page : [[Plugins demo]].
 PluginsNote: Rien de ce qui suit ne vient de TiddlyWiki seul ni des thèmes : il faut le plugin nommé dans le titre. Les thèmes donnent seulement leurs couleurs à ces éléments.
 Untitled: Un callout sans son titre.
-Inline: Badges : <<badge info "Nouveau">> <<badge success "Testé">> <<badge warning "Fragile">> <<badge danger "Cassé">> <<badge src:"Brouillon">>. Un texte étudié : <<ex "Elle @@est@@ ~~a~~ rentrée.">> Un lien vers Wikipédia : [[https://fr.wikipedia.org/wiki/Typographie]].
+Badges: Badges : <<badge info "Nouveau">> <<badge success "Testé">> <<badge warning "Fragile">> <<badge danger "Cassé">> <<badge src:"Brouillon">>.
+Studied: Un texte étudié : <<ex "Elle @@est@@ ~~a~~ rentrée.">>
+Wikipedia: Un lien vers Wikipédia : [[https://fr.wikipedia.org/wiki/Typographie]].
 Editor: Le même WikiText et le même code dans une note et dans TW-Editor, chaque langage imbriqué avec ses couleurs : filtre, HTML, CSS, JavaScript. La page s’ouvre dans l’éditeur, en mode prose ; le bouton d’aperçu de sa barre d’outils montre la note à côté.
 EditorOpen: Ouvrir Highlight demo dans l’éditeur
