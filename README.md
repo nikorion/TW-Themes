@@ -74,7 +74,7 @@ While `pnpm dev` runs, whatever you create or edit in the browser is written int
 - inside that theme, the type of the tiddler picks the folder: `overrides/` for a title that the core, Vanilla or another plugin already ships, then `images/`, `styles/`, `palettes/`, `procedures/`, `ui/`, `config/`, and `content/` for anything else;
 - a tiddler deleted in the browser deletes its source file or its line of a `.multids`, after a confirmation that names it and says what git can restore.
 
-The files of `wiki/tiddlers/` present when the server started stay in the wiki, and so do `$:/theme`, `$:/palette`, `$:/layout` and the place of the line of nikorion Layout, which git ignores: each computer keeps its own choice. The rules live in the `twDev.writeBack` field of `package.json` and are applied by `tw-dev`; the tiddler *Edits here become the theme* gives them in full.
+The files of `wiki/tiddlers/` present when the server started stay in the wiki, and so do `$:/theme`, `$:/palette`, `$:/layout` and the places of the lines of nikorion Layout, which git ignores: each computer keeps its own choice. The rules live in the `twDev.writeBack` field of `package.json` and are applied by `tw-dev`; the tiddler *Edits here become the theme* gives them in full.
 
 ## Add a theme
 
@@ -113,7 +113,7 @@ Bristol is the plain theme, close to Vanilla, and the base on which Folio and Ke
 
 **Own look.** `styles/look.tid`, active only while Bristol is the theme chosen: tiddlers with a thin border and no shadow, buttons and fields a little more angular (4px against 7px), headings and site title in the font of the text, without a serif. No backdrop, texture or effect. Nothing decorative goes into the other files, since the other themes would inherit it; the own look of Folio and Kern lives in their files, whose stylesheets carry an empty `list-after` field to come after the common base.
 
-**Typography.** Body text at 16px, weight 400, in Noto Sans; code in JetBrains Mono, brought to the x-height of the text. Text blocks are at most 36.9em wide, so lines keep under 90 characters (80 is the limit of WCAG 1.4.8, level AAA; level AA sets none); tables, code and forms keep the whole width. The fonts are in nikorion Fonts (`src/fonts/`): Noto Sans (Latin script), JetBrains Mono (Latin and Greek scripts, box drawing, arrows and maths signs, no ligatures), Domitian, a free Palatino clone for the headings of Folio and Kern, and Rochester, a script font. A wiki with several themes holds them only once, and only the active theme includes their `@font-face` rules (`styles/fonts.tid`).
+**Typography.** Body text at 16px, weight 400, in Noto Sans; code in JetBrains Mono, brought to the x-height of the text. Text blocks are at most 36.9em wide, so lines keep under 90 characters (80 is the limit of WCAG 1.4.8, level AAA; level AA sets none); they stand in a column in the middle of a sheet that fits what it holds: a wide table widens the sheet, not the text. The preview of a draft shows the same lines at 14px. The fonts are in nikorion Fonts (`src/fonts/`): Noto Sans (Latin script), JetBrains Mono (Latin and Greek scripts, box drawing, arrows and maths signs, no ligatures), Domitian, a free Palatino clone for the headings of Folio and Kern, and Rochester, a script font. A wiki with several themes holds them only once, and only the active theme includes their `@font-face` rules (`styles/fonts.tid`).
 
 **Density.** No setting: the display follows the device. The other stylesheets describe the touch display, with targets of 44 × 44 px (WCAG 2.5.5). `styles/density.tid` completes it, then reduces margins, line heights and controls when no touch screen is present: 32px for most controls, never under the 24px of level AA (WCAG 2.5.8). The variable `--nk-target` holds the size of a target in each case; a new control needs both sizes.
 
@@ -159,7 +159,7 @@ Kern uses the same fonts as Folio, except Rochester.
 | `src/<theme>/styles/` | Stylesheets |
 | `src/<theme>/palettes/` | Default palette of the theme |
 | `src/palettes/` | nikorion Palettes plugin: the palettes, their Auto switch and its settings |
-| `src/layout/` | nikorion Layout plugin: page layout with separate scroll areas and a line to share the width |
+| `src/layout/` | nikorion Layout plugin: page layout with separate scroll areas, the sidebar at the left, an overview of the story at the right and lines to share the widths |
 | `src/<theme>/overrides/` | Vanilla settings and copies of core tiddlers |
 | `src/<theme>/language/` | Readme, licence, history and settings in English and French |
 | `src/fonts/` | nikorion Fonts plugin: Domitian, Noto Sans, JetBrains Mono and Rochester, with their licences and their `@font-face` rules |

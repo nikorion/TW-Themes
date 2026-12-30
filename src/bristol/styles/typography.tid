@@ -146,17 +146,16 @@ html .tc-tiddler-frame .tc-control-panel-setting > :is(h1, h2, h3, p):first-chil
 }
 
 /* Reading measure: at most 90 characters per line (choice of the user, 2026-12-22: 80, the limit of
-   WCAG 1.4.8, level AAA, before; level AA sets none). The story river may be fluid
-   (fluid-fixed layout), so the measure is set on the text blocks, not on the tiddler; tables, code
-   blocks and pictures keep the whole width. Registered as a length so that the em is resolved
-   once, at the body text size, and headings use the same width as the text under them. */
+   WCAG 1.4.8, level AAA, before; level AA sets none). The measure is set on the text blocks, not on the tiddler, which
+   may be wider (styles/sheet, where --nk-line-length and the column are). Registered as a length so that an em is resolved
+   once, and headings use the same width as the text under them. */
 @property --nk-measure {
 	syntax: "<length>";
 	inherits: true;
 	initial-value: 0px;
 }
 .tc-tiddler-body, .tc-tiddler-preview-preview {
-	--nk-measure: 36.9em;
+	--nk-measure: var(--nk-line-length);
 }
 /* Muted text a little smaller than the text around it, 15px in the body (choice of the user,
    2026-12-24: at 16px its colour alone hardly set it apart; 14px judged too small). Its colours stay,

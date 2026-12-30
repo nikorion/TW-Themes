@@ -22,13 +22,19 @@ Both are patched, but only for the story river instance (checked via `.tc-story-
 ''Sticky titles'' — `.tc-tiddler-title` is `position:sticky` when the vanilla ''stickytitles'' option is on. A capture-phase `scroll` listener on the river (scroll events don't bubble) toggles a `tc-tiddler-stuck` class once a title has detached from its own frame — used to draw the drop-shadow / edge-to-edge bar that signals "this title is pinned, not at its natural position".
 <<<
 
-! The line between the tiddlers and the sidebar
+! Sidebar at the left, overview at the right
 
-Drag it to share the width of the window. The width chosen is kept in the wiki (`$:/config/nikorion/layout/splitter-shift`).
+The sidebar stands at the left, the tiddlers take all the rest, each one in the middle.
 
-* A round button, at the top of the line, puts it back once it has moved; so does a double click on the line, or the Enter key.
+At the right, an overview shows the whole height of the story in small, with the part on display. Click anywhere in it to go there, or drag it; the title of the tiddler under the pointer is shown beside it. It takes the place of the scrollbar, which comes back while a tiddler is being edited, and in a window under 1240 pixels wide.
+
+! The lines to drag
+
+One shares the width between the sidebar and the tiddlers, the other between the text of a draft and its preview. The widths chosen are kept in the wiki (`$:/config/nikorion/layout/sidebar-shift` and `editor-shift`).
+
+* A double click on a line, or the Enter key, puts it back. That of the sidebar also has a round button for it, at its top, once it has moved.
 * With the keyboard, the left and right arrows move it, in larger steps with Shift.
-* The tiddlers keep at least 460 pixels, margins included, and the sidebar at least 324 and at most half the window. In a window too small for the width chosen, the line moves closer, then goes back when the window grows.
+* The sidebar keeps at least 260 pixels and at most half the window, the tiddlers at least 460, margins included. The text of a draft keeps at least 360 pixels and its preview 300. In a window too small for the width chosen, the line moves closer, then goes back when the window grows.
 
 ! The scrollbars
 
@@ -40,9 +46,7 @@ Under the sidebar breakpoint of the theme, the page scrolls as a whole and the s
 
 ! Settings
 
-Scrollbar width/colours are configurable from the ''Layout'' tab in the control panel ([[settings.tid|$:/plugins/nikorion/layout/settings]]). The sidebar layout itself (story/sidebar widths and gaps) stays under the standard theme's control (Theme Tweaks): the plugin only places the river's scrollbar beside the line, so that the content width never depends on the scrollbar width mode.
-
-Note for the ''fixed-fluid'' sidebar layout: the scrollbar follows the ''story width'' metric (Theme Tweaks) — ''tiddler width'' and ''story width'' are independent metrics in the standard theme, so adjust ''tiddler width'' to fit within ''story width'' (at most story width − 84px, the theme's two 42px gutters). Should ''tiddler width'' exceed that, the river widens to fit and the scrollbar follows ''tiddler width'' instead — nothing gets clipped, but the story column no longer matches ''story width''.
+Scrollbar width/colours are configurable from the ''Layout'' tab in the control panel ([[settings.tid|$:/plugins/nikorion/layout/settings]]). The width of the sidebar at rest is the ''sidebar width'' of the theme (Theme Tweaks); the other widths, and the choice between a fixed and a fluid story river, do not change the place of the sidebar.
 
 ! Requirements
 

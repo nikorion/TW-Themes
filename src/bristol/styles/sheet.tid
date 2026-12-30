@@ -1,0 +1,86 @@
+created: 20261230200000000
+creator: nikorion
+modified: 20261230200000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/bristol/styles/sheet
+type: text/vnd.tiddlywiki
+
+\rules only html transcludeinline conditional
+
+/* Prose in lines of 90 characters, in the middle of a sheet that fits what it holds (choice of the user, 2026-12-30, on
+   boards; refused: one width for every sheet, and a fixed column at the left, which left a large void at its right).
+   A note of prose is a narrow sheet; a wide table, a dashboard or a set of tabs widens it, up to the whole room of the
+   story, and the prose keeps its column. Every sheet stands in the middle of the story river.
+   --nk-sheet-inset: the inner margins and the borders of a tiddler, both sides (Vanilla here, on a narrow window then beside the sidebar; density.tid for a mouse). */
+:root {
+	--nk-line-length: calc(36.9 * var(--tp-body-font-size, 16px)); /* 90 characters */
+	--nk-sheet-inset: 30px;
+}
+html:root body.tc-body .tc-story-river .tc-tiddler-frame {
+	box-sizing: border-box;
+	max-inline-size: 100%;
+	margin-inline: auto;
+}
+html:root body.tc-body .tc-story-river .tc-tiddler-view-frame {
+	inline-size: fit-content;
+	min-inline-size: min(100%, calc(var(--nk-line-length) + var(--nk-sheet-inset)));
+}
+/* Only the text widens the sheet: a long title or many tags wrap */
+html:root body.tc-body .tc-tiddler-view-frame > :not(.tc-tiddler-body) {
+	contain: inline-size;
+}
+html:root body.tc-body .tc-story-river :is(.tc-tiddler-edit-frame, .tc-tiddler-view-frame:has(.tc-control-panel, .tc-tab-set)) {
+	inline-size: 100%;
+}
+@media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
+	:root {
+		--nk-sheet-inset: 86px;
+	}
+	/* Zoomin story view: the tiddlers are absolute, so the margins of the river do not hold them */
+	html:root body.tc-body .tc-page-view-zoomin .tc-story-river .tc-tiddler-frame {
+		max-inline-size: calc(100% - 84px);
+	}
+	/* Vanilla leaves no room between a fluid story river and the sidebar */
+	html:root body.tc-body .tc-story-river {
+		padding-right: 42px;
+	}
+}
+
+/* The column. The blocks that are not prose may use the whole sheet: tables, tabs, control panel */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > * {
+	max-inline-size: var(--nk-measure);
+	margin-inline: auto;
+}
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > :is(table, .tc-control-panel, .tc-tab-set, .nk-dyntable-container, div:has(table, .tc-control-panel, .tc-tab-set), p:has(> :is(table, .tc-control-panel, .tc-tab-set, .nk-dyntable-container))) {
+	max-inline-size: 100%;
+}
+/* A small table starts and ends with the lines of text */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > table:not(.tc-max-width, .tc-max-width-80, .w-100, [class*="-table"], .tc-diff-tiddlers),
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > p > table.tc-diff-tiddlers {
+	min-inline-size: min(100%, var(--nk-measure));
+	margin-inline: auto;
+}
+/* Narrower than the column, and yet at its start: a paragraph of muted text, whose letters are smaller, a field */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > :is(.tc-muted, textarea) {
+	display: block;
+	margin-inline-start: max(0px, (100% - var(--nk-line-length)) / 2);
+}
+
+/* The preview of a draft, beside its text: all smaller, 14px for a text of 16px, so that its lines break where they
+   will in the note (choice of the user, 2026-12-30, on a board; 15px refused). The muted text stays at 14px, the
+   size its contrast is meant for. --nk-preview-width: read by nikorion Layout, the column and its margins. */
+:root {
+	--nk-preview-width: calc(0.875 * var(--nk-line-length) + 34px);
+}
+html:root .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview .tc-tiddler-preview-preview {
+	zoom: 0.875;
+	padding: 10px 16px;
+<%if [{$:/config/TextEditor/EditorHeight/Mode}match[fixed]] %>
+	height: calc({{$:/config/TextEditor/EditorHeight/Height}} / 0.875);
+<%endif%>
+}
+html:root body.tc-body .tc-tiddler-preview-preview :is(.tc-muted, .tc-tiddler-help) {
+	font-size: 1em;
+	line-height: var(--tp-body-line-height);
+}

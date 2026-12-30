@@ -4,8 +4,7 @@ Settings/Caption: nikorion Layout
 Settings/Heading: nikorion Layout — Settings
 Settings/Intro: Modified values create a config tiddler that overrides the default. The ↺ button deletes the tiddler and restores the default value.
 Settings/Section/ScrollbarAppearance: Scrollbar appearance
-Settings/Note/StoryWidth: The story content width does not depend on the width mode: the plugin keeps the standard theme layout (Theme Tweaks story/sidebar metrics and the theme's gutters) and only places the river's scrollbar beside the line that separates it from the sidebar. The plugin draws its scrollbars itself, the same in every browser.
-Settings/Note/FixedFluid: In the "fixed-fluid" sidebar layout the scrollbar follows the "story width" metric (Theme Tweaks) — "tiddler width" and "story width" are independent metrics in the standard theme, so keep "tiddler width" within "story width" (at most story width − 84px, the theme's two 42px gutters). Should "tiddler width" exceed that, the river widens to fit and the scrollbar follows "tiddler width" instead — nothing gets clipped, but the story column no longer matches "story width".
+Settings/Note/StoryWidth: The sidebar stands at the left, as wide as the "sidebar width" of the theme (Theme Tweaks) until the line beside it is moved; the tiddlers have all the rest. The other widths of the theme are not used. The scrollbar of the tiddlers shows while a draft is open, and in a window under 1240 pixels; otherwise the overview at the right takes its place. The plugin draws its scrollbars itself, the same in every browser.
 Settings/Label/Width: Width
 Settings/Label/Radius: Thumb radius
 Settings/Label/ThumbColor: Thumb colour

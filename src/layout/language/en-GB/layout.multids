@@ -8,3 +8,5 @@ Splitter/Hint: Drag to share the width between the story and the sidebar. Double
 Splitter/Reset: Back to the usual widths
 Tabs/Show: Show the tabs
 Tabs/Hide: Hide the tabs
+EditorLine/Label: Width of the preview
+EditorLine/Hint: Drag to share the width between the text and its preview. Double-click: back to the usual widths.

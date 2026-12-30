@@ -6,6 +6,7 @@
    between the top of the page and the first tiddler. Unfolded, a long tab scrolls by itself, so the
    tiddlers always stay near. A browser without :has() shows them unfolded. */
 .nk-layout-bar,
+.nk-layout-overview,
 .nk-layout-splitter,
 html button.nk-layout-splitter-reset {
 	display: none;

@@ -8,3 +8,5 @@ Splitter/Hint: Faites glisser pour répartir la largeur entre les tiddlers et la
 Splitter/Reset: Revenir aux largeurs d’origine
 Tabs/Show: Afficher les onglets
 Tabs/Hide: Masquer les onglets
+EditorLine/Label: Largeur de l’aperçu
+EditorLine/Hint: Faites glisser pour répartir la largeur entre le texte et son aperçu. Double-clic : revenir aux largeurs d’origine.

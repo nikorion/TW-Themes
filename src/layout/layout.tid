@@ -51,6 +51,8 @@ code-body: yes
 <div class="nk-layout-bar-arrow nk-layout-bar-down"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 6.5 5 10.5 8 6.5Z"/></svg></div>
 </div>
 
+<div class="nk-layout-overview" aria-hidden="true"><canvas></canvas><div class="nk-layout-overview-view"></div><div class="nk-layout-overview-name" hidden="hidden"></div></div>
+
 <$reveal state="$:/state/sidebar" type="match" text="yes" default="yes" tag="div">
 <div class="nk-layout-bar nk-layout-bar-tabs" aria-hidden="true">
 <div class="nk-layout-bar-arrow nk-layout-bar-up"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M2 11.5 5 7.5 8 11.5Z"/></svg></div>

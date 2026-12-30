@@ -35,7 +35,8 @@
         "$:/theme",
         "$:/palette",
         "$:/layout",
-        "$:/config/nikorion/layout/splitter-shift"
+        "$:/config/nikorion/layout/sidebar-shift",
+        "$:/config/nikorion/layout/editor-shift"
       ],
       "plugins": [
         "src/layout"

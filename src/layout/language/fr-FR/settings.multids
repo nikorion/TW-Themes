@@ -4,8 +4,7 @@ Settings/Caption: nikorion Layout
 Settings/Heading: nikorion Layout — Réglages
 Settings/Intro: Modifier une valeur crée un tiddler de configuration qui surcharge le défaut. Le bouton ↺ supprime ce tiddler et restaure la valeur par défaut.
 Settings/Section/ScrollbarAppearance: Apparence de la barre de défilement
-Settings/Note/StoryWidth: La largeur du contenu ne dépend pas du mode de largeur : le plugin conserve la mise en page du thème standard (métriques story/sidebar de Theme Tweaks et les marges du thème) et ne fait que placer la barre de défilement de la rivière à côté de la ligne qui la sépare de la barre latérale. Le plugin dessine lui-même ses barres de défilement, identiques dans tous les navigateurs.
-Settings/Note/FixedFluid: Dans la disposition "fixed-fluid", la barre de défilement suit la métrique "story width" (Theme Tweaks) — "tiddler width" et "story width" sont des métriques indépendantes dans le thème standard ; gardez donc "tiddler width" dans les limites de "story width" (au plus story width − 84px, les deux gouttières de 42px du thème). Si "tiddler width" dépasse, la rivière s’élargit pour l’accueillir et la barre suit alors "tiddler width" — rien n’est tronqué, mais la colonne de story ne correspond plus à "story width".
+Settings/Note/StoryWidth: La barre latérale est à gauche, à la largeur « sidebar width » du thème (Theme Tweaks) tant que la ligne qui la borde n’a pas bougé ; les tiddlers ont tout le reste. Les autres largeurs du thème ne servent pas. La barre de défilement des tiddlers s’affiche quand un brouillon est ouvert, et dans une fenêtre de moins de 1240 pixels ; sinon, l’aperçu de droite la remplace. Le plugin dessine lui-même ses barres de défilement, identiques dans tous les navigateurs.
 Settings/Label/Width: Largeur
 Settings/Label/Radius: Rayon du curseur
 Settings/Label/ThumbColor: Couleur du curseur

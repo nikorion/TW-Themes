@@ -16,7 +16,8 @@ exports.synchronous = true;
  * styles/scrollbar.css) so that they are the same in every browser: Firefox gives no way to put
  * arrows at the ends of its own, nor to set its place, its width or its colour under the pointer.
  * The two zones are still scrolled by the browser (wheel, keyboard, touch): this module only shows
- * where they are, and moves them from the bar. Hidden from screen readers, like the scrollbar of a
+ * where they are, and moves them from the bar. That of the river gives its place to the overview of the
+ * story where there is one (overview.js). Hidden from screen readers, like the scrollbar of a
  * browser. Nothing runs while nothing moves.
  */
 const ZONES = {river: ".tc-story-river", tabs: ".tc-tab-content.tc-sidebar-tabs-main"},
@@ -230,9 +231,9 @@ function listen() {
 	});
 	document.addEventListener("pointerup", release);
 	document.addEventListener("pointercancel", release);
-	// The wheel over a bar scrolls its zone, as over a scrollbar of the browser; over the head of the sidebar, its tabs
+	// The wheel over a bar or the overview scrolls its zone, as over a scrollbar of the browser; over the head of the sidebar, its tabs
 	document.addEventListener("wheel", function(event) {
-		const bar = barOf(event),
+		const bar = barOf(event) || (event.target.closest && event.target.closest(".nk-layout-overview")),
 			zone = event.ctrlKey ? null : bar ? zoneOf(bar) : zoneUnder(event.target);
 		if(zone) {
 			glide(zone, event.deltaY * (event.deltaMode === 1 ? 30 : event.deltaMode === 2 ? zone.clientHeight : 1));

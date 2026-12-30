@@ -74,7 +74,7 @@ Pendant que `pnpm dev` tourne, tout ce que vous créez ou modifiez dans le navig
 - dans ce thème, le genre du tiddler choisit le dossier : `overrides/` pour un titre que le cœur, Vanilla ou un autre plugin livre déjà, puis `images/`, `styles/`, `palettes/`, `procedures/`, `ui/`, `config/`, et `content/` pour tout le reste ;
 - un tiddler supprimé dans le navigateur supprime son fichier source ou sa ligne de `.multids`, après une confirmation qui le nomme et dit ce que git peut restaurer.
 
-Les fichiers présents dans `wiki/tiddlers/` au démarrage du serveur restent dans le wiki, de même que `$:/theme`, `$:/palette`, `$:/layout` et la place de la ligne de nikorion Layout, que git ignore : chaque ordinateur garde son propre choix. Les règles sont dans le champ `twDev.writeBack` de `package.json` et appliquées par `tw-dev` ; le tiddler *Edits here become the theme* les donne en entier.
+Les fichiers présents dans `wiki/tiddlers/` au démarrage du serveur restent dans le wiki, de même que `$:/theme`, `$:/palette`, `$:/layout` et les places des lignes de nikorion Layout, que git ignore : chaque ordinateur garde son propre choix. Les règles sont dans le champ `twDev.writeBack` de `package.json` et appliquées par `tw-dev` ; le tiddler *Edits here become the theme* les donne en entier.
 
 ## Ajouter un thème
 
@@ -113,7 +113,7 @@ Bristol est le thème simple, proche de Vanilla, et la base sur laquelle reposen
 
 **Apparence propre.** `styles/look.tid`, active seulement quand Bristol est le thème choisi : des tiddlers à fine bordure et sans ombre, des boutons et des champs un peu plus anguleux (4 px au lieu de 7), les titres et le titre du wiki dans la police du texte, sans empattements. Ni fond de page, ni texture, ni effet. Rien de décoratif n’entre dans les autres fichiers, car les autres thèmes en hériteraient ; l’apparence propre de Folio et de Kern vit dans leurs fichiers, dont les feuilles de style portent un champ `list-after` vide pour passer après le socle.
 
-**Typographie.** Texte courant en 16 px, graisse 400, en Noto Sans ; code en JetBrains Mono, ramené à la hauteur des minuscules du texte. Les blocs de texte font 36,9 em de large au plus, pour que les lignes restent sous 90 caractères (80 est la limite du critère WCAG 1.4.8, niveau AAA ; le niveau AA n’en fixe aucune) ; tableaux, code et formulaires gardent toute la largeur. Les polices sont dans nikorion Fonts (`src/fonts/`) : Noto Sans (alphabet latin), JetBrains Mono (alphabets latin et grec, cadres, flèches et signes mathématiques, sans ligatures), Domitian, un clone libre de Palatino pour les titres de Folio et de Kern, et Rochester, une police manuscrite. Un wiki qui a plusieurs thèmes ne les contient qu’une fois, et seul le thème actif inclut leurs règles `@font-face` (`styles/fonts.tid`).
+**Typographie.** Texte courant en 16 px, graisse 400, en Noto Sans ; code en JetBrains Mono, ramené à la hauteur des minuscules du texte. Les blocs de texte font 36,9 em de large au plus, pour que les lignes restent sous 90 caractères (80 est la limite du critère WCAG 1.4.8, niveau AAA ; le niveau AA n’en fixe aucune) ; ils forment une colonne au milieu d’une feuille qui s’ajuste à son contenu : un tableau large élargit la feuille, pas le texte. L’aperçu d’un brouillon montre les mêmes lignes en 14 px. Les polices sont dans nikorion Fonts (`src/fonts/`) : Noto Sans (alphabet latin), JetBrains Mono (alphabets latin et grec, cadres, flèches et signes mathématiques, sans ligatures), Domitian, un clone libre de Palatino pour les titres de Folio et de Kern, et Rochester, une police manuscrite. Un wiki qui a plusieurs thèmes ne les contient qu’une fois, et seul le thème actif inclut leurs règles `@font-face` (`styles/fonts.tid`).
 
 **Densité.** Aucun réglage : l’affichage suit l’appareil. Les autres feuilles de style décrivent l’affichage tactile, avec des cibles de 44 × 44 px (WCAG 2.5.5). `styles/density.tid` le complète, puis réduit les marges, les interlignes et les commandes quand aucun écran tactile n’est présent : 32 px pour la plupart des commandes, jamais sous les 24 px du niveau AA (WCAG 2.5.8). La variable `--nk-target` porte la taille d’une cible dans chaque cas ; une nouvelle commande demande ses deux tailles.
 
@@ -158,7 +158,7 @@ Kern emploie les mêmes polices que Folio, sauf Rochester.
 | `src/<thème>/` | Sources d’un plugin de thème ; `src/bristol/` est aussi le socle commun |
 | `src/<thème>/styles/` | Feuilles de style |
 | `src/<thème>/palettes/` | Palette par défaut du thème |
-| `src/layout/` | Plugin nikorion Layout : mise en page à zones de défilement séparées, avec une ligne pour partager la largeur |
+| `src/layout/` | Plugin nikorion Layout : mise en page à zones de défilement séparées, barre latérale à gauche, aperçu de toute la hauteur à droite et lignes pour partager les largeurs |
 | `src/palettes/` | Plugin nikorion Palettes : les palettes, leur bascule Auto et son réglage |
 | `src/<thème>/overrides/` | Réglages de Vanilla et copies de tiddlers du cœur |
 | `src/<thème>/language/` | Readme, licence, historique et réglages en anglais et en français |

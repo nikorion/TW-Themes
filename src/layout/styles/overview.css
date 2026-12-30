@@ -1,0 +1,62 @@
+/* The overview of the story (modules/overview.js), at the right of the window, in place of the scrollbar of the river:
+   the whole height in small, with the part on display (choice of the user, 2026-12-30, on a board). Not while a draft is
+   open: the editor takes its room, and the scrollbar comes back (request of the user, the same day). Not in a window
+   too narrow for the sidebar, a sheet of prose and the overview (styles.tid). Above the tiddlers, whose z-index goes down from 200
+   or so, for the title that it shows on them. */
+.nk-layout-overview {
+	display: block; /* hidden otherwise: narrow.css */
+	position: fixed;
+	top: var(--tp-story-top, 0px);
+	right: 0;
+	bottom: 0;
+	z-index: 300;
+	width: var(--nk-layout-end);
+	box-sizing: border-box;
+	border-inline-start: 1px solid color-mix(in srgb, var(--tpc-foreground) 14%, transparent);
+	cursor: pointer;
+	touch-action: none;
+	user-select: none;
+}
+.nk-layout-overview canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.nk-layout-overview-view {
+	position: absolute;
+	inset: 0 0 auto;
+	box-sizing: border-box;
+	border-block: 1px solid var(--tpc-primary);
+	background: color-mix(in srgb, var(--tpc-primary) 14%, transparent);
+	transition: background-color 0.15s ease-in;
+}
+.nk-layout-overview:hover .nk-layout-overview-view {
+	background: color-mix(in srgb, var(--tpc-primary) 20%, transparent);
+	transition: background-color 0.2s ease-out;
+}
+.nk-layout-overview-name {
+	position: absolute;
+	right: calc(100% + 6px);
+	box-sizing: border-box;
+	max-width: 280px;
+	padding: 4px 10px;
+	border-radius: 4px;
+	background: var(--tpc-tiddler-background);
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+	color: var(--tpc-foreground);
+	font-size: 14px;
+	line-height: 1.4;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	pointer-events: none;
+}
+.nk-layout-overview-name[hidden] {
+	display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.nk-layout-overview-view {
+		transition: none;
+	}
+}

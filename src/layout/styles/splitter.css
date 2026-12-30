@@ -1,11 +1,10 @@
-/* The line between the story river and the sidebar (modules/splitter.js). Its place,
-   --nk-layout-line, is set in styles.tid, for each sidebar layout of Vanilla. The zone to grab
-   is 24px wide (WCAG 2.5.8), 32px on a touch screen (no wider: it would cover the first tab), almost all on the side of the sidebar, so as not
-   to cover the scrollbar of the river; the line drawn in it is thin. Neutral at rest, tinted with the
-   accent colour of the palette under the pointer and during a move. */
+/* The line between the sidebar and the story river (modules/splitter.js). Its place,
+   --nk-layout-line, is set in styles.tid. The zone to grab
+   is 24px wide (WCAG 2.5.8), 32px on a touch screen (no wider: it would cover the tiddlers), almost all on the side of the river, in its margin, so as not
+   to cover the scrollbar of the tabs; the line drawn in it is thin. Neutral at rest, tinted with the
+   accent colour of the palette under the pointer and during a move. That of the editor (editor.css) has the same look. */
 .nk-layout-splitter.nk-layout-splitter {
 	display: block; /* hidden on a narrow window: narrow.css */
-	--nk-splitter-colour: color-mix(in srgb, var(--tpc-sidebar-foreground) 30%, transparent);
 	position: fixed;
 	top: 0;
 	bottom: 0;
@@ -16,8 +15,12 @@
 	touch-action: none;
 	outline: none;
 }
+.nk-layout-splitter,
+.nk-layout-editor-line {
+	--nk-splitter-colour: color-mix(in srgb, var(--tpc-sidebar-foreground) 30%, transparent);
+}
 /* the line */
-.nk-layout-splitter::before {
+:is(.nk-layout-splitter, .nk-layout-editor-line)::before {
 	content: "";
 	position: absolute;
 	inset-block: 0;
@@ -28,24 +31,22 @@
 }
 /* Discreet (request of the user, 2026-12-24): no thicker, half of the accent colour, no grip; the pointer
    says that the line can be moved */
-.nk-layout-splitter:hover,
-.nk-layout-resizing .nk-layout-splitter {
+:is(.nk-layout-splitter, .nk-layout-editor-line):is(:hover, .nk-layout-dragged) {
 	--nk-splitter-colour: color-mix(in srgb, var(--tpc-primary) 50%, transparent);
 }
-.nk-layout-splitter:hover::before,
-.nk-layout-resizing .nk-layout-splitter::before {
+:is(.nk-layout-splitter, .nk-layout-editor-line):is(:hover, .nk-layout-dragged)::before {
 	transition: background-color 0.2s ease-out;
 }
 /* with the keyboard, the focus has to be plain to see (WCAG 2.4.7, 1.4.11) */
-.nk-layout-splitter:focus-visible {
+:is(.nk-layout-splitter, .nk-layout-editor-line):focus-visible {
 	--nk-splitter-colour: var(--tpc-primary);
 }
-.nk-layout-splitter:focus-visible::before {
+:is(.nk-layout-splitter, .nk-layout-editor-line):focus-visible::before {
 	width: 3px;
 }
 
 /* Back to the rest position: a round button against the line, at its top, only when the line has moved.
-   The room above the title of the wiki is always free, whatever the width of the sidebar. */
+   The margin of the river is always free there, whatever the width of the sidebar. */
 html button.nk-layout-splitter-reset {
 	position: fixed;
 	top: calc(var(--tp-story-top, 0px) + 10px);
@@ -107,7 +108,7 @@ html button.nk-layout-splitter-reset:focus-visible {
 	pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-	.nk-layout-splitter::before {
+	:is(.nk-layout-splitter, .nk-layout-editor-line)::before {
 		transition: none;
 	}
 }

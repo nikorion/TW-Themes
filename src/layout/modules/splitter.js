@@ -12,91 +12,144 @@ exports.after = ["startup"];
 exports.synchronous = true;
 
 /*
- * The line between the story river and the sidebar, dragged to share the width between them.
+ * The two lines dragged to share a width: between the sidebar and the story river, and between the
+ * text and the preview of a draft.
  *
  * All of the geometry is in the stylesheet, relative to the metrics of the theme: this module only
- * sets --nk-layout-shift on the root element, the distance between the line and its rest
- * position (positive to the right, 0px at rest). So the rest position is always that of the theme,
- * and going back to it is setting the shift to 0. The shift is kept in one configuration tiddler,
- * written once at the end of a move and deleted at rest; no stylesheet reads it, so that a move
- * never recomputes the stylesheets of the wiki.
+ * sets a variable on the root element for each line, the distance from its rest position (positive to
+ * the right, 0px at rest). So the rest position is always that of the theme, and going back to it is
+ * setting the shift to 0. The shift is kept in one configuration tiddler, written once at the end of
+ * a move and deleted at rest; no stylesheet reads it, so that a move never recomputes the
+ * stylesheets of the wiki.
  */
-const SHIFT_TITLE = "$:/config/nikorion/layout/splitter-shift",
-	VANILLA = "$:/themes/tiddlywiki/vanilla/", // settings of the widths and of the sidebar layout
-	RIVER_MIN = 460, // px, narrowest story river, its margins and its scrollbar included
-	SIDEBAR_MIN = 324, // px, narrowest sidebar: the "More" tab, in French, is not cut
+const VANILLA = "$:/themes/tiddlywiki/vanilla/", // settings of the widths
+	RIVER_MIN = 460, // px, narrowest story river, its margins included
+	SIDEBAR_MIN = 260, // px, narrowest sidebar
 	SIDEBAR_SHARE = 0.5, // of the window, widest sidebar
+	TEXT_MIN = 360, // px, narrowest text beside its preview (styles/editor.css has the same two limits)
+	PREVIEW_MIN = 300, // px, narrowest preview
 	SAMPLES = 2, // positions of the pointer averaged, one per frame
 	LAG = 25, // ms, time constant of the delay behind the pointer
 	MAGNET = 10, // px, distance at which the rest position catches the line
 	STEP = 16; // px, one press of an arrow key
 
-let wanted = 0, // shift asked for (kept in the wiki)
-	current = 0, // shift displayed
-	frame = null,
-	lastTime = 0,
-	drag = null; // {pointerId, startX, startShift, raw, samples}
-
-let root = null; // set at startup: this module is also read by Node, without a document
+let root = null, // set at startup: this module is also read by Node, without a document
+	drag = null; // {line, pointerId, startX, startShift, raw, samples, range}
 
 function query(selector) {
 	return document.querySelector(selector);
+}
+
+function widthOf(node) {
+	return node.getBoundingClientRect().width;
 }
 
 function reducedMotion() {
 	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/*
- * Limits of the shift, from the widths on display: the same calculation for the two sidebar layouts of Vanilla.
- */
-function limits() {
-	const river = query(".tc-story-river"),
-		sidebar = query(".tc-sidebar-scrollable");
-	if(!river || !sidebar || getComputedStyle(sidebar).position !== "fixed") {
-		return {min: 0, max: 0};
-	}
-	const riverWidth = river.getBoundingClientRect().width,
-		sidebarWidth = sidebar.getBoundingClientRect().width,
-		sidebarMax = root.clientWidth * SIDEBAR_SHARE;
-	// The rest position always stays within reach, even where the theme itself goes past a limit
-	return {
-		min: Math.min(0, Math.round(current - Math.min(riverWidth - RIVER_MIN, sidebarMax - sidebarWidth))),
-		max: Math.max(0, Math.round(current + (sidebarWidth - SIDEBAR_MIN)))
-	};
-}
-
 function clamp(value, range) {
 	return Math.max(range.min, Math.min(range.max, value));
 }
 
-function display(value) {
-	current = value;
-	root.style.setProperty("--nk-layout-shift", value.toFixed(1) + "px");
-	root.classList.toggle("nk-layout-shifted", Math.abs(value) >= 0.5 || wanted !== 0);
+/*
+ * wanted: the shift asked for, kept in the wiki; current: the shift on display.
+ * measure(line, node) gives the limits of the shift and the width shared, from the widths on display;
+ * null where there is nothing to share.
+ */
+const sidebarLine = {
+		selector: ".nk-layout-splitter",
+		variable: "--nk-layout-shift",
+		title: "$:/config/nikorion/layout/sidebar-shift",
+		moved: "nk-layout-shifted", // class on the root element, for the button that puts the line back
+		wanted: 0, current: 0, frame: null, lastTime: 0,
+		measure(line) {
+			const river = query(".tc-story-river"),
+				sidebar = query(".tc-sidebar-scrollable");
+			if(!river || !sidebar || getComputedStyle(sidebar).position !== "fixed") {
+				return null;
+			}
+			const width = widthOf(sidebar);
+			// The rest position always stays within reach, even where the theme itself goes past a limit
+			return {
+				min: Math.min(0, Math.round(line.current - (width - SIDEBAR_MIN))),
+				max: Math.max(0, Math.round(line.current + Math.min(widthOf(river) - RIVER_MIN, root.clientWidth * SIDEBAR_SHARE - width))),
+				width: width,
+				grows: 1 // the sidebar widens as the line goes to the right
+			};
+		}
+	},
+	editorLine = {
+		selector: ".nk-layout-editor-line",
+		variable: "--nk-layout-editor-shift",
+		title: "$:/config/nikorion/layout/editor-shift",
+		wanted: 0, current: 0, frame: null, lastTime: 0,
+		measure(line, node) {
+			const handle = node || query(line.selector),
+				editor = handle && handle.closest(".tc-tiddler-editor"),
+				preview = editor && editor.querySelector(".tc-tiddler-preview-preview");
+			if(!preview) {
+				return null;
+			}
+			// The stylesheet has limits of its own, for a narrower window: the width at rest is read, not deduced
+			const width = widthOf(preview);
+			root.style.setProperty(line.variable, "0px");
+			const rest = widthOf(preview);
+			root.style.setProperty(line.variable, line.current.toFixed(1) + "px");
+			return {
+				min: Math.min(0, Math.round(rest + handle.offsetWidth + TEXT_MIN - editor.clientWidth)),
+				max: Math.max(0, Math.round(rest - PREVIEW_MIN)),
+				width: width,
+				shown: rest - width, // the shift really on display
+				grows: -1
+			};
+		}
+	},
+	LINES = [sidebarLine, editorLine];
+
+/* The line under an event, and its element */
+function lineOf(event) {
+	for(const line of LINES) {
+		const node = event.target.closest && event.target.closest(line.selector);
+		if(node) {
+			return {line: line, node: node};
+		}
+	}
+	return null;
 }
 
-function updateAria() {
-	const splitter = query(".nk-layout-splitter"),
-		sidebar = query(".tc-sidebar-scrollable");
-	if(splitter && sidebar) {
-		const range = limits(),
-			width = sidebar.getBoundingClientRect().width;
-		// Width of the sidebar, in pixels
-		splitter.setAttribute("aria-valuemin", Math.round(width - (range.max - current)));
-		splitter.setAttribute("aria-valuemax", Math.round(width + (current - range.min)));
-		splitter.setAttribute("aria-valuenow", Math.round(width));
+function display(line, value) {
+	line.current = value;
+	root.style.setProperty(line.variable, value.toFixed(1) + "px");
+	if(line.moved) {
+		root.classList.toggle(line.moved, Math.abs(value) >= 0.5 || line.wanted !== 0);
 	}
 }
 
-function save() {
-	const text = $tw.wiki.getTiddlerText(SHIFT_TITLE, "");
-	if(wanted === 0) {
-		if($tw.wiki.tiddlerExists(SHIFT_TITLE)) {
-			$tw.wiki.deleteTiddler(SHIFT_TITLE);
+/* Width shared by the line, in pixels: that of the sidebar, that of the preview */
+function updateAria(line, node) {
+	const splitter = node || query(line.selector),
+		range = splitter && line.measure(line, splitter);
+	if(range) {
+		const shift = range.shown === undefined ? line.current : range.shown,
+			ends = [range.width + (range.min - shift) * range.grows, range.width + (range.max - shift) * range.grows];
+		splitter.setAttribute("aria-valuemin", Math.round(Math.min(...ends)));
+		splitter.setAttribute("aria-valuemax", Math.round(Math.max(...ends)));
+		splitter.setAttribute("aria-valuenow", Math.round(range.width));
+	}
+}
+
+function stored(line) {
+	return parseFloat($tw.wiki.getTiddlerText(line.title, "0")) || 0;
+}
+
+function save(line) {
+	if(line.wanted === 0) {
+		if($tw.wiki.tiddlerExists(line.title)) {
+			$tw.wiki.deleteTiddler(line.title);
 		}
-	} else if(text !== wanted + "px") {
-		$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getCreationFields(), {title: SHIFT_TITLE, text: wanted + "px"}, $tw.wiki.getModificationFields()));
+	} else if(stored(line) !== line.wanted) {
+		$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getCreationFields(), {title: line.title, text: line.wanted + "px"}, $tw.wiki.getModificationFields()));
 	}
 }
 
@@ -104,67 +157,79 @@ function save() {
  * One frame: the line covers part of the distance to its goal, whatever the refresh rate of the
  * screen. While dragging, the goal is the average of the last positions of the pointer.
  */
-function tick(time) {
-	const elapsed = Math.min(50, time - lastTime);
-	lastTime = time;
-	if(drag) {
+function tick(line, time) {
+	const elapsed = Math.max(0, Math.min(50, time - line.lastTime)),
+		dragged = drag && drag.line === line;
+	line.lastTime = time;
+	if(dragged) {
 		drag.samples.push(drag.raw);
 		if(drag.samples.length > SAMPLES) {
 			drag.samples.shift();
 		}
 	}
-	const goal = drag ? drag.samples.reduce((sum, x) => sum + x, 0) / drag.samples.length : wanted,
-		gap = goal - current;
+	const goal = dragged ? drag.samples.reduce((sum, x) => sum + x, 0) / drag.samples.length : line.wanted,
+		gap = goal - line.current;
 	if(Math.abs(gap) < 0.3 || reducedMotion()) {
-		display(goal);
+		display(line, goal);
 	} else {
-		display(current + gap * (1 - Math.exp(-elapsed / LAG)));
+		display(line, line.current + gap * (1 - Math.exp(-elapsed / LAG)));
 	}
-	if(drag || current !== wanted) {
-		frame = requestAnimationFrame(tick);
+	if(dragged || line.current !== line.wanted) {
+		line.frame = requestAnimationFrame((next) => tick(line, next));
 	} else {
-		frame = null;
-		updateAria();
+		line.frame = null;
+		updateAria(line);
 	}
 }
 
-function animate() {
-	if(frame === null) {
-		lastTime = performance.now();
-		frame = requestAnimationFrame(tick);
+function animate(line) {
+	if(line.frame === null) {
+		line.lastTime = performance.now();
+		line.frame = requestAnimationFrame((time) => tick(line, time));
 	}
 }
 
-function moveTo(value) {
-	wanted = Math.round(clamp(value, limits()));
-	save();
-	animate();
+function moveTo(line, value, node) {
+	const range = line.measure(line, node);
+	line.wanted = range ? Math.round(clamp(value, range)) : 0;
+	save(line);
+	animate(line);
 }
 
 function endDrag(event) {
 	if(!drag || event.pointerId !== drag.pointerId) {
 		return;
 	}
-	const target = event.type === "pointercancel" ? drag.startShift : drag.raw;
+	const line = drag.line,
+		target = event.type === "pointercancel" ? drag.startShift : drag.raw;
+	drag.node.classList.remove("nk-layout-dragged");
+	line.wanted = Math.round(target);
 	drag = null;
 	root.classList.remove("nk-layout-resizing");
-	moveTo(target);
+	save(line);
+	animate(line);
 }
 
 /*
- * The listeners are on the document: TiddlyWiki may redraw the line at any time.
+ * The listeners are on the document: TiddlyWiki may redraw the lines at any time.
  */
 function listen() {
 	document.addEventListener("pointerdown", function(event) {
-		const splitter = event.target.closest && event.target.closest(".nk-layout-splitter");
-		if(!splitter || event.button !== 0) {
+		const found = event.button === 0 && lineOf(event),
+			range = found && found.line.measure(found.line, found.node);
+		if(!range) {
 			return;
 		}
 		event.preventDefault();
-		splitter.setPointerCapture(event.pointerId);
-		drag = {pointerId: event.pointerId, startX: event.clientX, startShift: current, raw: current, samples: [current], range: limits()};
+		found.node.setPointerCapture(event.pointerId);
+		if(range.shown !== undefined) {
+			display(found.line, range.shown);
+		}
+		const from = found.line.current;
+		drag = {line: found.line, node: found.node, pointerId: event.pointerId, startX: event.clientX, startShift: from, raw: from, samples: [from], range: range};
+		found.node.classList.add("nk-layout-dragged");
 		root.classList.add("nk-layout-resizing");
-		animate();
+		animate(found.line);
 	});
 	document.addEventListener("pointermove", function(event) {
 		if(drag && event.pointerId === drag.pointerId) {
@@ -175,45 +240,56 @@ function listen() {
 	document.addEventListener("pointerup", endDrag);
 	document.addEventListener("pointercancel", endDrag);
 	document.addEventListener("dblclick", function(event) {
-		if(event.target.closest && event.target.closest(".nk-layout-splitter")) {
-			moveTo(0);
+		const found = lineOf(event);
+		if(found) {
+			moveTo(found.line, 0, found.node);
 		}
 	});
 	document.addEventListener("click", function(event) {
 		if(event.target.closest && event.target.closest(".nk-layout-splitter-reset")) {
-			const splitter = query(".nk-layout-splitter");
-			moveTo(0);
+			const splitter = query(sidebarLine.selector);
+			moveTo(sidebarLine, 0);
 			// The button disappears: with the keyboard, the focus goes to the line
 			if(splitter && event.detail === 0) {
 				splitter.focus({preventScroll: true});
 			}
 		}
 	});
+	document.addEventListener("focusin", function(event) {
+		const found = lineOf(event);
+		if(found && !drag) {
+			updateAria(found.line, found.node);
+		}
+	});
+	// Captured: the editor template has shortcuts of its own on Escape and Enter
 	document.addEventListener("keydown", function(event) {
-		if(!event.target.classList || !event.target.classList.contains("nk-layout-splitter") || event.ctrlKey || event.altKey || event.metaKey) {
+		const found = event.ctrlKey || event.altKey || event.metaKey ? null : lineOf(event);
+		if(!found) {
 			return;
 		}
 		const step = event.shiftKey ? STEP * 4 : STEP;
 		if(event.key === "ArrowLeft") {
-			moveTo(wanted - step);
+			moveTo(found.line, found.line.wanted - step, found.node);
 		} else if(event.key === "ArrowRight") {
-			moveTo(wanted + step);
+			moveTo(found.line, found.line.wanted + step, found.node);
 		} else if(event.key === "Enter" || event.key === "Escape") {
-			moveTo(0);
+			moveTo(found.line, 0, found.node);
 		} else {
 			return;
 		}
 		event.preventDefault();
 		event.stopPropagation();
-	});
+	}, true);
 	window.addEventListener("resize", fit);
 	// Shift changed elsewhere (import, another browser on the same server)
 	$tw.wiki.addEventListener("change", function(changes) {
-		if(changes[SHIFT_TITLE] && !drag && stored() !== wanted) {
-			wanted = Math.round(clamp(stored(), limits()));
-			animate();
-		}
-		// Sidebar layout or width of the theme, sidebar shown again, other theme: once the page is redrawn
+		LINES.forEach(function(line) {
+			if(changes[line.title] && !drag && stored(line) !== line.wanted) {
+				line.wanted = Math.round(stored(line));
+				animate(line);
+			}
+		});
+		// Width of the theme, sidebar shown again, other theme: once the page is redrawn
 		if(Object.keys(changes).some((title) => title.startsWith(VANILLA) || title === "$:/state/sidebar" || title === "$:/theme" || title === "$:/layout")) {
 			requestAnimationFrame(() => requestAnimationFrame(fit));
 		}
@@ -222,24 +298,24 @@ function listen() {
 
 /*
  * A narrower window may leave no room for the shift asked for: it is reduced on display, not forgotten.
+ * The stylesheet does it for the line of the editor.
  */
 function fit() {
 	if(!drag) {
-		display(clamp(stored(), limits()));
-		wanted = Math.round(current);
-		updateAria();
+		const range = sidebarLine.measure(sidebarLine);
+		display(sidebarLine, range ? clamp(stored(sidebarLine), range) : 0);
+		sidebarLine.wanted = Math.round(sidebarLine.current);
+		updateAria(sidebarLine);
 	}
-}
-
-function stored() {
-	return parseFloat($tw.wiki.getTiddlerText(SHIFT_TITLE, "0")) || 0;
 }
 
 exports.startup = function() {
 	root = document.documentElement;
 	listen();
-	wanted = Math.round(stored());
-	display(wanted);
+	LINES.forEach(function(line) {
+		line.wanted = Math.round(stored(line));
+		display(line, line.wanted);
+	});
 	// Once the page is drawn, within the limits of the window
 	requestAnimationFrame(() => requestAnimationFrame(fit));
 };

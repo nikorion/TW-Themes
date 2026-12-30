@@ -22,13 +22,19 @@ Les deux sont patchés, mais uniquement pour l'instance de la rivière de récit
 ''Titres collants'' — `.tc-tiddler-title` passe en `position:sticky` quand l'option vanilla ''stickytitles'' est activée. Un écouteur `scroll` en phase de capture sur la rivière (les événements de défilement ne remontent pas) bascule une classe `tc-tiddler-stuck` dès qu'un titre s'est détaché de son propre cadre — utilisée pour dessiner l'ombre portée / la barre bord à bord qui signale « ce titre est épinglé, pas à sa position naturelle ».
 <<<
 
-! La ligne entre les tiddlers et la barre latérale
+! Barre latérale à gauche, aperçu à droite
 
-Faites-la glisser pour partager la largeur de la fenêtre. La largeur choisie est gardée dans le wiki (`$:/config/nikorion/layout/splitter-shift`).
+La barre latérale est à gauche, les tiddlers prennent tout le reste, chacun au milieu.
 
-* Un bouton rond, en haut de la ligne, la remet à sa place dès qu’elle a bougé ; un double-clic sur la ligne ou la touche Entrée font de même.
+À droite, un aperçu montre en petit toute la hauteur des tiddlers ouverts, avec la partie affichée. Cliquez n’importe où pour y aller, ou faites-le glisser ; le titre du tiddler survolé s’affiche à côté. Il remplace la barre de défilement, qui revient pendant l’édition d’un tiddler et dans une fenêtre de moins de 1240 pixels de large.
+
+! Les lignes à faire glisser
+
+L’une partage la largeur entre la barre latérale et les tiddlers, l’autre entre le texte d’un brouillon et son aperçu. Les largeurs choisies sont gardées dans le wiki (`$:/config/nikorion/layout/sidebar-shift` et `editor-shift`).
+
+* Un double-clic sur une ligne, ou la touche Entrée, la remet à sa place. Celle de la barre latérale a aussi pour cela un bouton rond, en haut, dès qu’elle a bougé.
 * Au clavier, les flèches gauche et droite la déplacent, par pas plus grands avec Maj.
-* Les tiddlers gardent au moins 460 pixels, marges comprises, et la barre latérale au moins 324 et au plus la moitié de la fenêtre. Dans une fenêtre trop petite pour la largeur choisie, la ligne se rapproche, puis revient quand la fenêtre s’agrandit.
+* La barre latérale garde au moins 260 pixels et au plus la moitié de la fenêtre, les tiddlers au moins 460, marges comprises. Le texte d’un brouillon garde au moins 360 pixels et son aperçu 300. Dans une fenêtre trop petite pour la largeur choisie, la ligne se rapproche, puis revient quand la fenêtre s’agrandit.
 
 ! Les barres de défilement
 
@@ -40,9 +46,7 @@ Sous le point de rupture de la barre latérale du thème, toute la page défile 
 
 ! Réglages
 
-La largeur et les couleurs de la barre de défilement se configurent depuis l’onglet ''Layout'' du panneau de configuration ([[settings.tid|$:/plugins/nikorion/layout/settings]]). La mise en page de la barre latérale elle-même (largeurs et espacements story/sidebar) reste sous le contrôle du thème standard (Theme Tweaks) : le plugin ne fait que placer la barre de défilement de la rivière à côté de la ligne, pour que la largeur du contenu ne dépende jamais du mode de largeur de la barre.
-
-Note pour la disposition ''fixed-fluid'' : la barre de défilement suit la métrique ''story width'' (Theme Tweaks) — ''tiddler width'' et ''story width'' sont des métriques indépendantes dans le thème standard ; ajustez donc ''tiddler width'' pour qu’il tienne dans ''story width'' (au plus story width − 84px, les deux gouttières de 42px du thème). Si ''tiddler width'' dépasse, la rivière s’élargit pour l’accueillir et la barre suit alors ''tiddler width'' — rien n’est tronqué, mais la colonne de story ne correspond plus à ''story width''.
+La largeur et les couleurs de la barre de défilement se configurent depuis l’onglet ''Layout'' du panneau de configuration ([[settings.tid|$:/plugins/nikorion/layout/settings]]). La largeur de la barre latérale au repos est la ''sidebar width'' du thème (Theme Tweaks) ; les autres largeurs, et le choix entre rivière fixe et fluide, ne changent pas la place de la barre latérale.
 
 ! Prérequis
 

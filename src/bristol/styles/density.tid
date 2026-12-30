@@ -321,6 +321,9 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		html:root body.tc-body .tc-tiddler-frame {
 			padding: 34px 56px 44px; /* twice as much as before (request of the user, 2026-12-24) */
 		}
+		html:root {
+			--nk-sheet-inset: 114px; /* these margins and the borders (styles/sheet) */
+		}
 		html:root body.tc-body .tc-story-river {
 			padding-top: 22px;
 		}

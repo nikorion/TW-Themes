@@ -19,6 +19,7 @@ type: text/vnd.tiddlywiki
 	{{$:/plugins/nikorion/layout/styles/base.css}}
 	{{$:/plugins/nikorion/layout/styles/splitter.css}}
 	{{$:/plugins/nikorion/layout/styles/scrollbar.css}}
+	{{$:/plugins/nikorion/layout/styles/editor.css}}
 
 	/* Defaults are shipped as shadow tiddlers (default-config.multids) at these
 	   same config titles: a real tiddler of the same title overrides the shadow,
@@ -55,90 +56,81 @@ type: text/vnd.tiddlywiki
 	</$reveal>
 
 
-	/* Sidebar layout: the plugin does NOT define its own river/sidebar geometry — widths and
-	   gaps come from the standard vanilla theme (Theme Tweaks metrics, transcluded directly
-	   because the core --tp-story-width/--tp-sidebar-width custom properties are not
-	   available on every supported TW version, plus vanilla's hard-coded 42px gutters /
-	   3em hidden-sidebar padding). The
-	   rules below place the river's scrollbar beside the line that shares the width
-	   (modules/splitter.js), 3px from it, and leave between the tiddlers and the scrollbar the
-	   same 42px as on their left. The scrollbar is drawn by the plugin (styles/scrollbar.css):
-	   the river stops before the line by its width and these 3px. */
-
-	/* Fixed-fluid: vanilla gives the river left:storyleft, width:storywidth, 42px paddings, and the
-	   sidebar left:storyright. The scrollbar is added after the right-hand padding, then the line,
-	   and the sidebar starts at the line, without the 42px overlap of vanilla, which would cover the
-	   scrollbar. When the sidebar is hidden the scrollbar lives at the right
-	   edge of the viewport, in the 42px padding. */
-	<$reveal state="$:/themes/tiddlywiki/vanilla/options/sidebarlayout" type="match" text="fixed-fluid">
-
-	<$reveal state="$:/state/sidebar" type="match" text="yes" default="yes">
-	/* max(): vanilla's storyright, storywidth and tiddlerwidth metrics are NOT linked — vanilla lets
-	   frames wider than the river simply overflow visibly. Here the river is a clipping scroll
-	   container, so it grows to fit the largest of them, and the line follows. */
+	/* The sidebar at the left, the story river in all the rest (choice of the user, 2026-12-30, on boards), whatever the
+	   sidebar layout of Vanilla: at the right, a fixed column of tiddlers left a large void on a wide screen. Only the
+	   width of the sidebar at rest comes from the theme (Theme Tweaks); the line (modules/splitter.js) shifts it.
+	   The tiddlers are drawn between two margins of 42px.
+	   --nk-layout-end: what stands at the right of the river, its scrollbar 3px from the edge of the window or, from
+	   1240px (the sidebar, a sheet of prose and their margins), the overview of the story, except while a draft is open. */
 	:root {
-		--nk-layout-river-end: calc(max({{$:/themes/tiddlywiki/vanilla/metrics/storyright}}, {{$:/themes/tiddlywiki/vanilla/metrics/storyleft}} + {{$:/themes/tiddlywiki/vanilla/metrics/storywidth}}, {{$:/themes/tiddlywiki/vanilla/metrics/storyleft}} + {{$:/themes/tiddlywiki/vanilla/metrics/tiddlerwidth}} + 84px) + var(--nk-layout-shift, 0px));
-		--nk-layout-line: calc(var(--nk-layout-river-end) + var(--nk-scrollbar-width) + 3px);
-		--nk-layout-bar-end: calc(var(--nk-layout-line) - 3px);
+		--nk-layout-line: calc(<%if [{$:/state/sidebar}!match[no]] %>{{$:/themes/tiddlywiki/vanilla/metrics/sidebarwidth}} + var(--nk-layout-shift, 0px)<%else%>0px<%endif%>);
+		--nk-layout-end: calc(var(--nk-scrollbar-width) + 3px);
+		--nk-layout-bar-end: calc(100vw - 3px);
+	}
+	@media (min-width: 1240px) {
+		{{$:/plugins/nikorion/layout/styles/overview.css}}
+		:root {
+			--nk-layout-end: 116px;
+		}
+		.nk-layout-bar.nk-layout-bar-river {
+			display: none;
+		}
+		:root:has(.tc-tiddler-edit-frame) {
+			--nk-layout-end: calc(var(--nk-scrollbar-width) + 3px);
+		}
+		:root:has(.tc-tiddler-edit-frame) .nk-layout-overview {
+			display: none;
+		}
+		:root:has(.tc-tiddler-edit-frame) .nk-layout-bar.nk-layout-bar-river {
+			display: flex;
+		}
 	}
 	html .tc-story-river {
-		width: calc(var(--nk-layout-river-end) - {{$:/themes/tiddlywiki/vanilla/metrics/storyleft}});
+		left: 0;
+		width: auto;
+		margin-left: var(--nk-layout-line);
+		margin-right: var(--nk-layout-end);
+		padding-left: 42px;
 		padding-right: 42px;
+		transition: none; /* the tiddlers follow the line without delay */
 	}
 	html .tc-sidebar-scrollable {
-		inset-inline-start: var(--nk-layout-line);
+		left: 0;
+		right: auto;
+		box-sizing: border-box;
+		width: var(--nk-layout-line);
 		margin-left: 0;
 	}
+	/* Each tiddler in the middle of the room between the sidebar and the overview (choice of the user, 2026-12-30, on a board):
+	   as much void on both sides, and one axis for all, narrow or wide. In the middle of the window, they looked off
+	   centre, the sidebar being the heavier side. left and right: for the tiddlers of the zoomin story view, which are absolute */
 	html .tc-story-river .tc-tiddler-frame {
-		width: calc({{$:/themes/tiddlywiki/vanilla/metrics/tiddlerwidth}} + var(--nk-layout-shift, 0px));
+		margin-inline: auto;
+		left: 0;
+		right: 0;
 	}
-	</$reveal>
 
-	<$reveal state="$:/state/sidebar" type="nomatch" text="yes" default="yes">
-	:root {
-		--nk-layout-bar-end: calc(100vw - 3px);
+	/* The button that hides the sidebar, at its top right corner. Once hidden, the buttons stand one under the other in
+	   the left margin of the river: in a row, they would cover the title of a wide tiddler. */
+	html .tc-topbar-right {
+		right: auto;
+		left: calc(var(--nk-layout-line) - 52px);
 	}
-	.tc-story-river {
-		padding-right: 42px;
+	html .tc-topbar-right :is(.tc-hide-sidebar-btn, .tc-show-sidebar-btn) svg {
+		transform: scaleX(-1);
 	}
-	</$reveal>
-
-	</$reveal>
-
-
-	/* Fluid-fixed: vanilla gives the river width:auto, margin-right:sidebarwidth, padding-right:0 —
-	   so the story content butts straight against the sidebar, with no free space mirroring the 42px
-	   gutter on the left. The river gets this padding back, and its scrollbar, drawn outside its
-	   padding, stands beside the line, itself on the edge of the sidebar. The river is the fluid
-	   element here, so it gives the room; the sidebar keeps its vanilla geometry. When the sidebar
-	   is hidden, vanilla's 3em padding-right hosts the scrollbar. */
-	<$reveal state="$:/themes/tiddlywiki/vanilla/options/sidebarlayout" type="match" text="fluid-fixed">
-
-	<$reveal state="$:/state/sidebar" type="match" text="yes" default="yes">
-	:root {
-		--nk-layout-line: calc(100vw - {{$:/themes/tiddlywiki/vanilla/metrics/sidebarwidth}} + var(--nk-layout-shift, 0px));
-		--nk-layout-bar-end: calc(var(--nk-layout-line) - 3px);
+	<%if [{$:/state/sidebar}match[no]] %>
+	html .tc-topbar-right,
+	html .tc-topbar-right .nk-topbar-controls {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
-	html .tc-story-river {
-		margin-right: calc({{$:/themes/tiddlywiki/vanilla/metrics/sidebarwidth}} + var(--nk-scrollbar-width) + 3px - var(--nk-layout-shift, 0px));
-		padding-right: 42px;
+	html .tc-topbar-right {
+		left: 0;
+		flex-direction: column-reverse;
 	}
-	html .tc-sidebar-scrollable {
-		margin-left: 0;
-		width: calc({{$:/themes/tiddlywiki/vanilla/metrics/sidebarwidth}} - var(--nk-layout-shift, 0px));
-	}
-	</$reveal>
-
-	<$reveal state="$:/state/sidebar" type="nomatch" text="yes" default="yes">
-	:root {
-		--nk-layout-bar-end: calc(100vw - 3px);
-	}
-	.tc-story-river {
-		padding-right: 3em;
-	}
-	</$reveal>
-
-	</$reveal>
+	<%endif%>
 
 }
 </$reveal>
