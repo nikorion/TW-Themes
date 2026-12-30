@@ -1,0 +1,6 @@
+title: $:/themes/nikorion/folio/language/fr-FR/
+type: text/vnd.tiddlywiki
+
+Components/Heading: Callouts, badges, fiches et tableaux
+Components/Brush: Coups de pinceau : des bouts irréguliers, comme de la gouache en mode sombre et de l’encre d’imprimerie en mode clair (par défaut)
+Components/Flat: Blocs à bords droits, avec la légère texture du réglage « Grain du papier »

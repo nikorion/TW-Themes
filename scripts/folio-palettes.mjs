@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { GLOSS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { KIND_HUES, codeTints, gouacheTints, kindIcons, selectionLines, strongTableLines } from "./kinds.mjs";
+import { KIND_HUES, codeTints, gouacheTints, kindIcons, selectionLines, strongLinkLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -240,10 +240,11 @@ const TONED = {
 	"highlight-bg": {
 		light: () => ["blue", inGamut(0.92, 0.04, rad(234))],
 	},
-	// Links on highlighted text: in dark mode, those of the text
-	"highlight-link": { dark: (hex) => ["cyan", hex("link")] },
-	"highlight-link-ext": { dark: (hex) => ["blue", hex("link-ext")] },
-	"highlight-link-visited": { dark: (hex) => ["purple", hex("link-visited")] },
+	// Links on highlighted text and tinted grounds: in dark mode, those of the text. Light mode, a hair deeper since
+	// 2026-12-30 (choice of the user, on a board): Lc 75 on the callouts and the totals of the tables with the grain too
+	"highlight-link": { light: () => ["cyan", "#004A45"], dark: (hex) => ["cyan", hex("link")] },
+	"highlight-link-ext": { light: () => ["blue", "#003F81"], dark: (hex) => ["blue", hex("link-ext")] },
+	"highlight-link-visited": { light: () => ["purple", "#4D2E89"], dark: (hex) => ["purple", hex("link-visited")] },
 	// Selection in the editor, light mode: OKLCH 0.882 0.065 240, the blue that stands out most from the
 	// editor where the darkened code reaches Lc 75; on the blue 150 even black hardly does (2026-12-22)
 	"editor-selection-bg": { light: () => ["blue", inGamut(0.882, 0.065, rad(240))] },
@@ -595,7 +596,10 @@ function build(mode) {
 		...[...used].sort((a, b) => order(a) - order(b)).map((k) => { const [h, s] = k.split("-"); return `nk-flexoki-${k}: ${colour(h, s)}`; }),
 		"",
 		...[...roles].map(([r, { hue, step }]) => `nk-${r}: ${`<<colour nk-flexoki-${hue}-${step}>>`}`),
-		...kindTints, ...kindIcons(mode, kindTints, (kind) => hex(`${kind}-line`)),
+		...kindTints,
+		...strongLinkLines(mode, codeTones(mode), hex),
+		// 2 more in light mode: the grain of the paper shows in the ink of the titles (styles/brush) and takes 1.5 from them
+		...kindIcons(mode, kindTints, (kind) => hex(`${kind}-line`), mode === "dark" ? 60 : 62),
 		...codeTones(mode),
 		...effects.gloss,
 		...HOLO.map((h, i) => `nk-holo-${i + 1}: ${holo(h)}`),

@@ -51,7 +51,7 @@ nk-flexoki-cyan-256: #77C5B5
 nk-flexoki-cyan-600: #24837B
 nk-flexoki-cyan-739: #00625B
 nk-flexoki-cyan-767: #005A54
-nk-flexoki-cyan-804: #004F4A
+nk-flexoki-cyan-820: #004A45
 nk-flexoki-blue-50: #E1ECEB
 nk-flexoki-blue-63: #CCEAFC
 nk-flexoki-blue-65: #D5E8F1
@@ -60,11 +60,11 @@ nk-flexoki-blue-150: #ABCFE2
 nk-flexoki-blue-600: #205EA6
 nk-flexoki-blue-644: #18579E
 nk-flexoki-blue-709: #084C92
-nk-flexoki-blue-739: #00458B
+nk-flexoki-blue-768: #003F81
 nk-flexoki-blue-800: #163B66
 nk-flexoki-purple-600: #5E409D
 nk-flexoki-purple-668: #553692
-nk-flexoki-purple-688: #52338F
+nk-flexoki-purple-718: #4D2E89
 nk-flexoki-magenta-448: #B85D8B
 nk-flexoki-magenta-600: #A02F6F
 nk-flexoki-magenta-724: #87135A
@@ -116,9 +116,9 @@ nk-icon: <<colour nk-flexoki-base-724>>
 nk-link: <<colour nk-flexoki-cyan-739>>
 nk-link-ext: <<colour nk-flexoki-blue-644>>
 nk-link-visited: <<colour nk-flexoki-purple-600>>
-nk-highlight-link: <<colour nk-flexoki-cyan-804>>
-nk-highlight-link-ext: <<colour nk-flexoki-blue-739>>
-nk-highlight-link-visited: <<colour nk-flexoki-purple-688>>
+nk-highlight-link: <<colour nk-flexoki-cyan-820>>
+nk-highlight-link-ext: <<colour nk-flexoki-blue-768>>
+nk-highlight-link-visited: <<colour nk-flexoki-purple-718>>
 nk-site-title: <<colour nk-flexoki-magenta-600>>
 nk-hl-comment: <<colour nk-flexoki-base-800>>
 nk-hl-punct: <<colour nk-flexoki-base-800>>
@@ -148,7 +148,7 @@ nk-button-danger-hover: <<colour nk-flexoki-red-750>>
 nk-button-danger-active: <<colour nk-flexoki-red-800>>
 nk-button-danger-tx: <<colour nk-flexoki-base-paper>>
 nk-button-danger-edge: <<colour nk-flexoki-red-700>>
-nk-button-edge: <<colour nk-flexoki-cyan-804>>
+nk-button-edge: <<colour nk-flexoki-cyan-820>>
 nk-button-primary-edge: <<colour nk-flexoki-cyan-739>>
 nk-alert-line: <<colour nk-flexoki-red-600>>
 nk-message-line: <<colour nk-flexoki-blue-150>>
@@ -192,14 +192,20 @@ nk-thead-purple: #E9E0FD
 nk-thead-purple-line: #BEB7D0
 nk-thead-magenta: #FFDBE7
 nk-thead-magenta-line: #D2B2BD
-nk-info-icon: #1A3E6A
-nk-success-icon: #374500
-nk-warning-icon: #604900
-nk-danger-icon: #6F231F
-nk-abstract-icon: #1C5550
-nk-tip-icon: #773713
+nk-thead-strong-link: #00433E
+nk-thead-strong-link-ext: #003977
+nk-thead-strong-link-visited: #462681
+nk-thead-strong-foot-link: #002E2B
+nk-thead-strong-foot-link-ext: #002755
+nk-thead-strong-foot-link-visited: #330A68
+nk-info-icon: #163A65
+nk-success-icon: #333F00
+nk-warning-icon: #5A4500
+nk-danger-icon: #691E1A
+nk-abstract-icon: #154F4B
+nk-tip-icon: #743410
 nk-question-icon: #3F2C64
-nk-example-icon: #723B56
+nk-example-icon: #6C3651
 nk-note-icon: #494845
 nk-thead-strong: #CECDC3
 nk-thead-strong-row: #E2E0D5

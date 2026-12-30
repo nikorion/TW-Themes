@@ -1,0 +1,309 @@
+created: 20261230120000000
+creator: nikorion
+list-after:
+modified: 20261230120000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/folio/styles/brush
+type: text/vnd.tiddlywiki
+
+\procedure nk-brush-ends(selector, colour)
+\rules only html
+<$let
+	_l={{{ [[$:/themes/nikorion/folio/images/brush-paper-left.svg]get[text]search-replace:g[currentColor],<colour>encodeuricomponent[]] }}}
+	_r={{{ [[$:/themes/nikorion/folio/images/brush-paper-right.svg]get[text]search-replace:g[currentColor],<colour>encodeuricomponent[]] }}}
+>
+<$text text=<<selector>>/> {
+	--nk-brush-paper-left: url("data:image/svg+xml,<$text text=<<_l>>/>");
+	--nk-brush-paper-right: url("data:image/svg+xml,<$text text=<<_r>>/>");
+}
+</$let>
+\end
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+/* The callouts, the badges, the cards and the tables painted with a brush (choice of the user, 2026-12-30, on boards):
+   gouache in dark mode, with faint streaks, and printing ink in light mode, flat, with a few gaps at its very ends. The
+   grain of the paper shows in the ink, a thin film, with the setting of the grain; not in the gouache, thick enough to
+   fill it (choice of the user, the same day). The outline is the same in both modes. A setting of the theme goes back to the flat blocks (styles/tiddlers-grain, with
+   its gouache). The outlines only cut the grounds that TW-Components and the palette give: no colour of its own, so no
+   contrast is lower than in the flat blocks; the icons of the callouts of Folio Light allow for the grain (kindIcons). The streaks can only darken, in dark mode alone. Outlines, streaks, gaps:
+   scripts/brush.mjs (pnpm brush). No CSS mask (tearing when scrolling fast in Firefox). Not in the high contrast mode of
+   Windows, which removes the grounds. */
+<%if [{$:/config/nikorion/folio/component-paint}!match[flat]] %>
+<$wikify name="_paper" text="<<colour tiddler-background>>" mode="inline">
+<$wikify name="_under" text="<<colour background>>" mode="inline">
+<$wikify name="_ink" text="<$macrocall $name='contrastcolour' target=<<_paper>> fallbackTarget=<<_under>> colourA='black' colourB='white'/>" mode="inline">
+<$let
+	_images="$:/themes/nikorion/folio/images/brush-"
+	_left={{{ [<_images>addsuffix[paper-left.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
+	_right={{{ [<_images>addsuffix[paper-right.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
+	_gaps-left={{{ [<_images>addsuffix[gaps-left.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
+	_gaps-right={{{ [<_images>addsuffix[gaps-right.svg]get[text]search-replace:g[currentColor],<_paper>encodeuricomponent[]] }}}
+>
+:root {
+	--nk-brush-paper-left: url("data:image/svg+xml,<$text text=<<_left>>/>");
+	--nk-brush-paper-right: url("data:image/svg+xml,<$text text=<<_right>>/>");
+<%if [<_ink>match[white]] %>
+	--nk-brush-streaks: url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/brush-streaks.png"/>");
+	--nk-brush-streaks-rows: url("<$macrocall $name="datauri" title="$:/themes/nikorion/folio/images/brush-streaks-rows.png"/>");
+<%else%>
+	--nk-brush-grain: var(--nk-surface-grain, none);
+	--nk-brush-gaps-left: url("data:image/svg+xml,<$text text=<<_gaps-left>>/>");
+	--nk-brush-gaps-right: url("data:image/svg+xml,<$text text=<<_gaps-right>>/>");
+<%endif%>
+}
+</$let>
+/* A table laid on something else than the paper has ends of that colour: in a callout, in a card, in the cell of
+   another table (request of the user, 2026-12-30: the brush everywhere). Without the key in the palette, straight ends */
+<$list filter="info tip success warning danger question example abstract note" variable="_kind">
+<$let _key=`nk-$(_kind)$-body`>
+<$wikify name="_ground" text="<$macrocall $name='colour' name=<<_key>>/>" mode="inline">
+<%if [<_ground>!is[blank]] %>
+<$transclude $variable="nk-brush-ends" selector=`.nk-callout[data-nk-kind="$(_kind)$"] .nk-callout-content` colour=<<_ground>>/>
+<%else%>
+<$text text=`.nk-callout[data-nk-kind="$(_kind)$"] .nk-callout-content`/> { --nk-brush-paper-left: none; --nk-brush-paper-right: none; }
+<%endif%>
+</$wikify>
+</$let>
+</$list>
+<$wikify name="_text" text="<<colour foreground>>" mode="inline">
+<$transclude $variable="nk-brush-ends" selector=".nk-card.nk-card.nk-card, td > *, th > *" colour=`color-mix(in srgb, $(_text)$ 4%, $(_paper)$)`/>
+</$wikify>
+<$list filter="red orange yellow green cyan blue purple magenta" variable="_hue">
+<$let _key=`nk-thead-$(_hue)$` _alias={{{ [<_hue>match[blue]then[primary]] [<_hue>match[cyan]then[info]] [<_hue>match[green]then[success]] [<_hue>match[yellow]then[warning]] [<_hue>match[red]then[danger]] :else[<_hue>] }}}>
+<$wikify name="_ground" text="<$macrocall $name='colour' name=<<_key>>/>" mode="inline">
+<%if [<_ground>!is[blank]] %>
+<$transclude $variable="nk-brush-ends" selector=`:is(.thead-$(_hue)$, .thead-$(_alias)$) > tbody > tr > td > *` colour=`color-mix(in srgb, $(_ground)$ 38%, $(_paper)$)`/>
+<%endif%>
+</$wikify>
+</$let>
+</$list>
+<$wikify name="_ground" text="<<colour nk-thead-strong-row>>" mode="inline">
+<%if [<_ground>!is[blank]] %>
+<$transclude $variable="nk-brush-ends" selector=".thead-strong > tbody > tr > td > *" colour=<<_ground>>/>
+<%endif%>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+@media not (forced-colors: active) {
+	/* A stroke goes a little past the block, so that its uneven ends stay clear of the text. Not in a cell, where it
+	   would touch the next one or make the table scroll */
+	html:root body.tc-body :is(.nk-callout, .nk-card) {
+		--nk-brush-before: 8px;
+		--nk-brush-after: 14px;
+	}
+	html:root body.tc-body :is(td, th) :is(.nk-callout, .nk-card) {
+		--nk-brush-before: 0px;
+		--nk-brush-after: 0px;
+	}
+	/* The ground of the titles, badges and cards is behind them, for nothing of theirs is to be cut: the mark of the
+	   keyboard focus, a menu */
+	html:root body.tc-body :is(.nk-callout-head, .nk-badge, .nk-card, .nk-card-header) {
+		position: relative;
+		isolation: isolate;
+		background: none;
+	}
+	html:root body.tc-body :is(.nk-callout-head, .nk-badge, .nk-card, .nk-card-header)::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0 calc(-1 * var(--nk-brush-after, 0px)) 0 calc(-1 * var(--nk-brush-before, 0px));
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-gaps-left, none), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks, none);
+		background-position: left top, left top, right top, left top;
+		background-repeat: repeat, repeat-y, repeat-y, repeat;
+		background-size: auto, 14px 88px, 14px 88px, 320px 88px;
+		clip-path: var(--nk-brush-title);
+	}
+	html:root body.tc-body .nk-callout {
+		background: none;
+	}
+	html:root body.tc-body :is(.nk-callout-head, .nk-badge)::before {
+		background-color: var(--nk-components-head, color-mix(in srgb, var(--nk-components-hue) 15%, var(--tpc-tiddler-background)));
+	}
+	/* The content of a callout cuts what goes past it anyway (overflow): the outline can be its own */
+	html:root body.tc-body .nk-callout-content {
+		margin: 1px calc(-1 * var(--nk-brush-after)) 0 calc(-1 * var(--nk-brush-before));
+		padding-right: calc(0.9em + var(--nk-brush-after));
+		padding-left: calc(0.9em + var(--nk-brush-before));
+		background-color: var(--nk-components-body, color-mix(in srgb, var(--nk-components-hue) 5%, var(--tpc-tiddler-background)));
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-gaps-left, none), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks, none);
+		background-position: left top, left top, right top, left top;
+		background-repeat: repeat, repeat-y, repeat-y, repeat;
+		background-size: auto, 14px 88px, 14px 88px, 320px 88px;
+		clip-path: var(--nk-brush-content);
+	}
+	/* Without a title: a touch of the brush under the icon, then the text */
+	html:root body.tc-body .nk-callout-untitled > .nk-callout-head::before {
+		inset: 0;
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks, none);
+		background-position: left top;
+		background-repeat: repeat;
+		background-size: auto, 320px 88px;
+		clip-path: var(--nk-brush-mark);
+	}
+	html:root body.tc-body .nk-callout-untitled > .nk-callout-content {
+		margin: 0 calc(-1 * var(--nk-brush-after)) 0 1px;
+		padding-left: 0.9em;
+	}
+	html:root body.tc-body .nk-badge {
+		border-color: transparent;
+		padding-inline: 0.65em 0.75em;
+	}
+	html:root body.tc-body .nk-badge::before {
+		inset: -1px;
+		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks, none);
+		background-position: left top;
+		background-repeat: repeat;
+		background-size: auto, 320px 88px;
+		clip-path: var(--nk-brush-mark);
+	}
+	/* A badge without a state: the grey of the title of a card, no colour and no icon, for a colour says a state (choice of
+	   the user, 2026-12-30). Its links, the tones of the closest grey, the total of the table thead-strong */
+	html:root body.tc-body .nk-badge[data-nk-kind="none"]::before {
+		background-color: var(--tpc-table-header-background);
+	}
+	html:root body.tc-body .nk-badge[data-nk-kind="none"] a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+		color: var(--tpc-nk-thead-strong-foot-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
+	}
+	html:root body.tc-body .nk-badge[data-nk-kind="none"] a.tc-tiddlylink-external:is(:link, :hover) {
+		color: var(--tpc-nk-thead-strong-foot-link-ext, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground)));
+	}
+	html:root body.tc-body .nk-badge[data-nk-kind="none"] a.tc-tiddlylink-external:visited {
+		color: var(--tpc-nk-thead-strong-foot-link-visited, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
+	}
+	/* A card stays neutral: the greys of an ordinary table, its rows for the content (choice of the user, 2026-12-30) */
+	html:root body.tc-body .nk-card {
+		border-color: transparent;
+		overflow: visible;
+	}
+	html:root body.tc-body .nk-card::before {
+		background-color: color-mix(in srgb, var(--tpc-foreground) 4%, var(--tpc-tiddler-background));
+		clip-path: var(--nk-brush-content);
+	}
+	html:root body.tc-body .nk-card-header {
+		border-bottom-color: transparent;
+	}
+	html:root body.tc-body .nk-card-header::before {
+		background-color: var(--tpc-table-header-background);
+	}
+	/* Its links have the tones made for a tinted ground, as in a callout: 7:1 there too in light mode */
+	html:root body.tc-body .nk-card a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+		color: var(--nk-thead-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
+	}
+	html:root body.tc-body .nk-card a.tc-tiddlylink-external:is(:link, :hover) {
+		color: var(--nk-thead-link, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground)));
+	}
+	html:root body.tc-body .nk-card a.tc-tiddlylink-external:visited {
+		color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
+	}
+
+	/* A table: one stroke for each row, its ends being the paper laid over the first and the last cells. A cell is not cut,
+	   for the menu of a tag in it would be. The layers go through --nk-surface-grain, that styles/tables-hover and the
+	   grounds of styles/tiddlers-grain already lay under their own. Same tables as in styles/tables. In a
+	   table with merged cells, see below which ones are at an end. At 125% or 150%, a browser rounds the ground of a cell
+	   further than its images, and a thin line of colour stuck out of the strokes: at an end, the ground stops 1px before
+	   (transparent border, background-clip) and the paper goes over that pixel */
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+		--nk-surface-grain: var(--nk-brush-grain, none), none, none, var(--nk-brush-streaks-rows, none);
+		--nk-gouache: none;
+		border-right-width: 0;
+		background-clip: padding-box, border-box, border-box, padding-box, padding-box;
+		background-image: var(--nk-surface-grain);
+		background-position: left top, left -2px top, left top, left top, left top;
+		background-repeat: repeat, no-repeat round, repeat-y, repeat, repeat;
+		background-size: auto, 7px 33px, 9px 88px, 4px 33px, auto;
+	}
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, :has([rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:first-child) {
+		border-left: 1px solid transparent;
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-left), var(--nk-brush-gaps-left, none), var(--nk-brush-streaks-rows, none);
+	}
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, :has([rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:last-child) {
+		border-right: 1px solid transparent;
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-right), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks-rows, none);
+		background-position: left top, right -2px top, right top, left top, left top;
+		background-size: auto, 11px 33px, 14px 88px, 4px 33px, auto;
+		padding-right: 1.1em;
+	}
+	/* No line of paper between two cells of a row. At 125% or 150%, a column starts in the middle of a pixel and the paper
+	   would show through it: the ground of a cell goes 1px under the next one. Half a pixel off and smaller, so as to stop at
+	   the line of paper under the row */
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:not(:last-child)) {
+		--nk-brush-ground: var(--nk-table-rows);
+		box-shadow: 1.5px -0.5px 0 -0.5px var(--nk-row-tint, transparent), 1.5px -0.5px 0 -0.5px var(--nk-brush-ground);
+	}
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > tfoot > tr > td:where(:not(:last-child)) {
+		--nk-brush-ground: var(--nk-table-foot, var(--nk-thead, var(--tpc-table-footer-background)));
+	}
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(th, :where(thead > tr) > td):where(:not(:last-child)) {
+		--nk-brush-ground: var(--nk-thead-head, var(--nk-thead, var(--tpc-table-header-background)));
+	}
+	/* The stripes and the row under the mouse of the classes of TW-Components: their tint under the ends, not in their place */
+	html:root body.tc-body table:is([class*="table-striped"], [class*="table-hover"]):not(.table-bordered, .table-lines, .table-borderless) > tbody > tr > td {
+		background-image: var(--nk-surface-grain, none), linear-gradient(var(--nk-row-tint, transparent), var(--nk-row-tint, transparent));
+	}
+	/* A single column: both ends */
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields, :has([rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr > :is(td, th):where(:only-child) {
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-right), var(--nk-brush-paper-left), var(--nk-brush-streaks-rows, none);
+		background-position: left top, right -2px top, left -2px top, left top, left top;
+		background-repeat: repeat, no-repeat round, no-repeat round, repeat, repeat;
+		background-size: auto, 11px 33px, 7px 33px, 4px 33px, auto;
+	}
+	/* Merged cells: under a cell that spans several rows, the first (or last) cell of the next rows is not at the end of the
+	   table, so it has no end of a stroke there. Alone in its row, it keeps the other end. Up to 10 rows; past that, the whole table has straight ends (above) */
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:first-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:first-child:not(:only-child)) {
+		border-left-width: 0;
+		--nk-surface-grain: var(--nk-brush-grain, none), none, none, var(--nk-brush-streaks-rows, none);
+	}
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:last-child:not(:only-child)),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:last-child:not(:only-child)) {
+		border-right-width: 0;
+		--nk-surface-grain: var(--nk-brush-grain, none), none, none, var(--nk-brush-streaks-rows, none);
+	}
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :first-child:is([rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child) {
+		border-left-width: 0;
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-right), var(--nk-brush-gaps-right, none), var(--nk-brush-streaks-rows, none);
+		background-repeat: repeat, no-repeat round, repeat-y, repeat, repeat;
+		background-position: left top, right -2px top, right top, left top, left top;
+		background-size: auto, 11px 33px, 14px 88px, 4px 33px, auto;
+	}
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="6"], [rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="7"], [rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="8"], [rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="9"], [rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child),
+	:where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields):not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *, .nk-dyntable-container *)) > :is(thead, tbody, tfoot) > tr:where(:has(> :last-child:is([rowspan="10"]))) + tr + tr + tr + tr + tr + tr + tr + tr + tr > :is(td, th):where(:only-child) {
+		border-right-width: 0;
+		--nk-surface-grain: var(--nk-brush-grain, none), var(--nk-brush-paper-left), var(--nk-brush-gaps-left, none), var(--nk-brush-streaks-rows, none);
+		background-repeat: repeat, no-repeat round, repeat-y, repeat, repeat;
+		background-position: left top, left -2px top, left top, left top, left top;
+		background-size: auto, 7px 33px, 9px 88px, 4px 33px, auto;
+	}
+}
+<%endif%>

@@ -191,6 +191,12 @@ nk-thead-purple: #2E1B52
 nk-thead-purple-line: #0F0127
 nk-thead-magenta: #500A35
 nk-thead-magenta-line: #210013
+nk-thead-strong-link: #84EDE2
+nk-thead-strong-link-ext: #BCDFFF
+nk-thead-strong-link-visited: #DCD7FF
+nk-thead-strong-foot-link: #84EDE2
+nk-thead-strong-foot-link-ext: #BCDFFF
+nk-thead-strong-foot-link-visited: #DCD7FF
 nk-info-icon: #BED7E3
 nk-success-icon: #B1D79D
 nk-warning-icon: #E6C970

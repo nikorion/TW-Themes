@@ -43,6 +43,7 @@ pnpm kern     # régénère les palettes Kern, tons des effets compris
 pnpm palettes # régénère les palettes Auto, contrôle les clés et les contrastes
 pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern
 pnpm grain    # régénère le grain du papier et la gouache de Folio
+pnpm brush    # régénère les coups de pinceau de Folio
 pnpm lint     # contrôle les modules JavaScript de nikorion Layout
 ```
 
@@ -137,6 +138,8 @@ Folio donne à Bristol l’aspect du papier d’imprimerie et de l’encre : ni
 
 **Gouache.** Les callouts, les blocs de code et les en-têtes de tableaux colorés du plugin TW-Components ont à la place une légère texture, celle d’une peinture posée à la main. Elle suit le réglage du grain du papier. `scripts/gouache.mjs` dessine ses 2 images ; `scripts/kinds.mjs` choisit les couleurs, aussi denses que le permet le contraste du texte.
 
+**Coups de pinceau.** Par défaut, les callouts, les badges et les fiches de TW-Components, ainsi que les tableaux, sont peints au pinceau : gouache à fines stries en mode sombre, aplat d’encre d’imprimerie en mode clair, avec le même contour. Le grain du papier se voit dans l’encre, un film mince, et pas dans la gouache, qui le comble. Le réglage `$:/config/nikorion/folio/component-paint` (`brush` ou `flat`) rend les blocs à bords droits, avec la gouache décrite plus haut. `scripts/brush.mjs` dessine les contours (`styles/brush-shapes.tid`, polygones `clip-path`), les stries et les bouts des lignes ; `styles/brush.tid` les met en place. Les contours découpent seulement les fonds donnés par la palette, et les stries ne font qu’assombrir, en mode sombre uniquement : aucun contraste ne baisse. Une case de tableau n’est pas découpée, car le menu d’un tag placé dedans le serait aussi : ce qui se trouve sous le tableau (le papier, un callout, une fiche, la case d’un autre tableau) est posé sur son bout, dans sa couleur.
+
 ## Kern
 
 Kern est le premier thème de nikorion, nommé Folio jusqu’au 21 décembre 2026, refait sur Bristol. Par-dessus, ses propres feuilles mettent le titre du wiki et les titres en Domitian avec ligatures, le h1 centré entre deux filets, le h2 suivi d’un filet, le h3 dans la police du texte, en gras ; le séparateur (`<hr>`) orné du logo de la chèvre, dans la couleur du texte et sans masque CSS ; une double bordure autour des tiddlers ; le texte en Noto Sans à 16 px ; les encadrés `info0`, `interro0` et `alert0` en Verdana, gardés pour les anciennes notes (les nouvelles emploient les callouts de TW-Components) ; et la couleur du compteur de notes de Kookma Refnotes.
@@ -162,7 +165,7 @@ Kern emploie les mêmes polices que Folio, sauf Rochester.
 | `wiki/` | Wiki de dev : Dashboard, Demo, Inventory |
 | `demo/` | Réglages de la démo |
 | `design/` | Notes sur le design visuel de TiddlyWiki, en français |
-| `scripts/` | Générateurs des palettes, des fonds de page, du grain du papier et de la gouache ; contrôle des contrastes et du thème des démos |
+| `scripts/` | Générateurs des palettes, des fonds de page, du grain du papier, de la gouache et des coups de pinceau ; contrôle des contrastes et du thème des démos |
 | `package.json` | Commandes et règles de report (`twDev.writeBack`) |
 
 ## Glossaire

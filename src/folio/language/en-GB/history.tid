@@ -67,3 +67,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- A little room between inline code and the sides of its frame. With Components, the selection covers this room too.
 * (2026-12-29) -- With Components, the links of a `thead-strong` table keep their colour, except in its headings.
 * (2026-12-29) -- In a table, the icon of a link no longer goes to a line of its own when there is room.
+* (2026-12-30) -- The callouts, the badges and the cards of Components, and the tables, are painted with a brush: gouache in dark mode, printing ink in light mode. The contrasts do not change. A setting of the theme brings back the blocks with straight edges.
+* (2026-12-30) -- The links in the tables, the callouts and the cards are easier to read: 7:1 at least on every coloured ground.

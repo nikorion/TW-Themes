@@ -15,7 +15,8 @@
     "bristol": "node scripts/bristol-palettes.mjs",
     "kern": "node scripts/kern-palettes.mjs",
     "backdrop": "node scripts/backdrop.mjs",
-    "grain": "node scripts/grain.mjs && node scripts/gouache.mjs"
+    "grain": "node scripts/grain.mjs && node scripts/gouache.mjs",
+    "brush": "node scripts/brush.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

@@ -271,6 +271,12 @@ nk-thead-purple: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio"
 nk-thead-purple-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-purple-line"/>
 nk-thead-magenta: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-magenta"/>
 nk-thead-magenta-line: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-magenta-line"/>
+nk-thead-strong-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-link"/>
+nk-thead-strong-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-link-ext"/>
+nk-thead-strong-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-link-visited"/>
+nk-thead-strong-foot-link: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-foot-link"/>
+nk-thead-strong-foot-link-ext: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-foot-link-ext"/>
+nk-thead-strong-foot-link-visited: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-thead-strong-foot-link-visited"/>
 nk-info-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-info-icon"/>
 nk-success-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-success-icon"/>
 nk-warning-icon: <$transclude $tiddler="$:/plugins/nikorion/palettes/pick/folio" key="nk-warning-icon"/>

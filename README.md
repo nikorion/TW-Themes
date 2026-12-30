@@ -43,6 +43,7 @@ pnpm kern     # regenerate the Kern palettes, effect tones included
 pnpm palettes # regenerate the Auto palettes, check the keys and the contrasts
 pnpm backdrop # regenerate the page backdrops: wood in Folio, steel in Kern
 pnpm grain    # regenerate the paper grain and the gouache of Folio
+pnpm brush    # regenerate the brushstrokes of Folio
 pnpm lint     # check the JavaScript modules of nikorion Layout
 ```
 
@@ -137,6 +138,8 @@ Folio gives Bristol the look of printing paper and ink: no reflection, no metal,
 
 **Gouache.** The callouts, the code blocks and the coloured headings of tables of the TW-Components plugin have a light texture instead, that of paint laid by hand. It follows the setting of the paper grain. `scripts/gouache.mjs` draws its 2 tiles; `scripts/kinds.mjs` picks the colours, as deep as the contrast of the text allows.
 
+**Brushstrokes.** By default, the callouts, badges and cards of TW-Components and the tables are painted with a brush: gouache with faint streaks in dark mode, flat printing ink in light mode, with the same outline. The grain of the paper shows in the ink, a thin film, and not in the gouache, which fills it. The setting `$:/config/nikorion/folio/component-paint` (`brush` or `flat`) goes back to the flat blocks, with the gouache above. `scripts/brush.mjs` draws the outlines (`styles/brush-shapes.tid`, `clip-path` polygons), the streaks and the ends of the rows; `styles/brush.tid` lays them out. The outlines only cut the grounds that the palette gives and the streaks only darken, in dark mode alone: no contrast goes down. A table cell is not cut, since the menu of a tag in it would be too: what lies under the table (the paper, a callout, a card, the cell of another table) is laid over its end instead, in its colour.
+
 ## Kern
 
 Kern is the first nikorion theme, named Folio until 2026-12-21, rebuilt on Bristol. On top of it, its own stylesheets set the site title and the headings in Domitian with discretionary ligatures, the h1 centred between two rules, the h2 followed by a rule, the h3 in the text font, bold; the rule between parts of a text (`<hr>`) with the goat logo, inlined in the colour of the text without a CSS mask; a double border around tiddlers; the text in Noto Sans at 16px; the coloured blocks `info0`, `interro0` and `alert0` in Verdana, kept for older notes (new ones use the callouts of TW-Components); and the colour of the footnote counter of Kookma Refnotes.
@@ -162,7 +165,7 @@ Kern uses the same fonts as Folio, except Rochester.
 | `wiki/` | Dev wiki: Dashboard, Demo, Inventory |
 | `demo/` | Settings of the demo |
 | `design/` | Notes on the visual design of TiddlyWiki, in French |
-| `scripts/` | Generators of the palettes, backdrops, paper grain and gouache; contrast checks; check of the demo theme |
+| `scripts/` | Generators of the palettes, backdrops, paper grain, gouache and brushstrokes; contrast checks; check of the demo theme |
 | `package.json` | Commands and write-back rules (`twDev.writeBack`) |
 
 ## Glossary

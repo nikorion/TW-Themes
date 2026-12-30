@@ -141,6 +141,24 @@ export const strongTableLines = (mode, greys, ink) => [
 	`nk-thead-strong-tx: ${ink}`,
 ];
 
+// The links on the rows (nk-thead-strong-link…) and on the total (nk-thead-strong-foot-link…) of that table: those of the
+// tinted grounds, pushed away from its greys, their hue kept, until 7:1 and Lc 75; 0.3 and 2 more in light mode, which the
+// grain of the paper takes. Nearly black on the total in light mode (choice of the user, 2026-12-30, on a board). In dark
+// mode, one tone for both. linkOf: the colour of a role; Folio alone
+export function strongLinkLines(mode, tints, linkOf) {
+	const tone = new Map(tints.map((l) => l.split(": "))), dark = mode === "dark", [min, lc] = dark ? [7, 75] : [7.3, 77];
+	return ["row", "foot"].flatMap((part) => ["link", "link-ext", "link-visited"].map((link) => {
+		const ground = parse(tone.get(`nk-thead-strong-${dark ? "foot" : part}`));
+		let colour = linkOf(`highlight-${link}`);
+		const [L, C, h] = toOklch(colour), away = dark ? 0.002 : -0.002;
+		for (let l = L + away; ratio(parse(colour), ground) < min || Math.abs(apca(parse(colour), ground)) < lc; l += away) {
+			if (l <= 0 || l >= 1) throw new Error(`${mode}: no ${link} passes on nk-thead-strong-${part}`);
+			colour = inGamut(l, C, h);
+		}
+		return `nk-thead-strong-${part === "foot" ? "foot-" : ""}${link}: ${colour}`;
+	}));
+}
+
 export const CODE_HUES = ["blue", "cyan", "green", "yellow", "red", "orange", "purple", "magenta"];
 
 // Kern. title: the colour of the text of the titles and of the header cells
@@ -154,13 +172,13 @@ export function kindTints(mode, title) {
 // The icon of each kind (nk-<kind>-icon), on its title, its text and its panels: 60% of its line and 40% of the text of
 // the titles, then pushed away from the title, its hue kept, until Lc 60 (choice of the user, 2026-12-27; Lc 45 before).
 // tints: the lines made above; lineOf: the colour of the line of a kind
-export function kindIcons(mode, tints, lineOf) {
+export function kindIcons(mode, tints, lineOf, lc = 60) {
 	const tone = new Map(tints.map((l) => l.split(": "))), away = mode === "dark" ? 0.002 : -0.002;
 	return [...Object.keys(KIND_HUES), "note"].map((kind) => {
 		const head = parse(tone.get(`nk-${kind}-head`));
 		let colour = toHex(over({ ...parse(lineOf(kind)), a: 0.6 }, parse(tone.get("nk-tint-tx"))));
 		const [L, C, h] = toOklch(colour);
-		for (let l = L + away; Math.abs(apca(parse(colour), head)) < 60; l += away) {
+		for (let l = L + away; Math.abs(apca(parse(colour), head)) < lc; l += away) {
 			if (l <= 0 || l >= 1) throw new Error(`${mode}: no icon of ${kind} passes on its title`);
 			colour = inGamut(l, C, h);
 		}

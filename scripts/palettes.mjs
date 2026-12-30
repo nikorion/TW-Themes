@@ -228,6 +228,11 @@ FAMILIES.bristol = {
 		.concat(["info", "success", "warning", "danger"].map((kind) => [`nk-${kind}-badge-icon`, `nk-${kind}-body`, 3, 60])),
 };
 
+// Folio alone: the links of the table thead-strong
+FAMILIES.folio.pairs.push(...["link", "link-ext", "link-visited"].flatMap((k) => [
+	[`nk-thead-strong-${k}`, "nk-thead-strong-row", 7, 75], [`nk-thead-strong-foot-${k}`, "nk-thead-strong-foot", 7, 75],
+]));
+
 // ---------- Reading a palette (.tid dictionary) ----------
 
 function readPalette(file) {

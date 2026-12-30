@@ -1,0 +1,6 @@
+title: $:/themes/nikorion/folio/language/en-GB/
+type: text/vnd.tiddlywiki
+
+Components/Heading: Callouts, badges, cards and tables
+Components/Brush: Brushstrokes: uneven ends, like gouache in dark mode and printing ink in light mode (default)
+Components/Flat: Flat blocks: straight edges, with the light texture of the paper grain setting
