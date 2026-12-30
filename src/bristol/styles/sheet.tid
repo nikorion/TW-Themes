@@ -22,7 +22,8 @@ type: text/vnd.tiddlywiki
 :root {
 	--nk-line-length: calc(36.9 * var(--tp-body-font-size, 16px)); /* 90 characters */
 	--nk-sheet-inset: 30px;
-	--nk-page-width: calc(var(--nk-line-length) + 86px + var(--nk-sheet-edge, 0px)); /* a sheet of prose when nikorion Layout shows two side by side: margins of 42px (styles/density) */
+	--nk-page-width: calc(var(--nk-line-length) + 86px + var(--nk-sheet-edge, 0px)); /* a sheet of prose when nikorion Layout shows two side by side: margins of 42px, see below */
+	--nk-page-give: 28px; /* what such a sheet can give up in a narrower window: its margins go down to 28px */
 	--nk-title-overhang: 0px; /* how far the buttons of the title go into the margin of the sheet */
 	--nk-title-raise: 0px; /* how far they go up into its top margin, when the title is under them */
 }
@@ -47,6 +48,17 @@ html:root body.tc-body .tc-story-river :is(.tc-tiddler-edit-frame, .tc-tiddler-v
 		--nk-sheet-inset: 86px;
 		--nk-title-overhang: 30px;
 		--nk-title-raise: 24px;
+	}
+	/* Two tiddlers side by side (nikorion Layout): inner margins of 42px, and down to 28px where the window is too narrow for
+	   that, so that both still fit with their lines whole and the room around them unchanged (request of the user, 2026-12-31).
+	   --nk-layout-page-lack: what each margin gives up, 0 to 14px, given by the layout. */
+	html:root.nk-layout-two-pages {
+		--nk-page-margin: calc(42px - var(--nk-layout-page-lack, 0px));
+		--nk-sheet-inset: calc(2 * var(--nk-page-margin) + 2px);
+		--nk-title-overhang: calc(var(--nk-page-margin) - 12px);
+	}
+	html:root.nk-layout-two-pages body.tc-body .tc-tiddler-frame {
+		padding-inline: var(--nk-page-margin);
 	}
 	/* Zoomin story view: the tiddlers are absolute, so the margins of the river do not hold them */
 	html:root body.tc-body .tc-page-view-zoomin .tc-story-river .tc-tiddler-frame {

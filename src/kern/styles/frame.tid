@@ -116,7 +116,7 @@ type: text/vnd.tiddlywiki
 			padding: calc(28px - var(--nk-frame-extra)) calc(42px - var(--nk-frame-extra)) calc(42px - var(--nk-frame-extra));
 		}
 		html:root body.tc-body .tc-tiddler-frame .tc-tiddler-info {
-			margin: 0 calc(var(--nk-frame-extra) - 42px);
+			margin: 0 calc(var(--nk-frame-extra) - var(--nk-page-margin, 42px)); /* two side by side: styles/sheet of the base */
 		}
 	}
 }

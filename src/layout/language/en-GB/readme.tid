@@ -3,7 +3,7 @@ type: text/vnd.tiddlywiki
 
 Replaces the default page layout with one where the story river, the sidebar tabs, and the tab content each scroll in their own independent region — instead of the whole page scrolling as one block.
 
-Select it from the layout switcher (<<icon $:/core/images/layout-button>> next to the sidebar) — it's an alternative ''$:/tags/Layout'' entry, so it lives alongside the default layout rather than replacing it outright.
+It is in use as soon as the plugin is installed. To go back to the default layout, or to return to this one, use the layout switcher (<<icon $:/core/images/layout-button>> in the toolbar of the sidebar): it is an entry ''$:/tags/Layout'' beside the default one, that it does not replace.
 
 ! What it changes
 
@@ -34,7 +34,7 @@ At the right, an overview shows the whole height of the story in small, with the
 
 A button of the sidebar shows the tiddlers one under the other, or two side by side. A tiddler too wide to share its row (a table, tabs, a draft) has one of its own.
 
-* The button is there only when two tiddlers fit in the window with their lines of text whole: from about 1920 pixels wide with the nikorion themes. It takes a theme that gives the width of a page (`--nk-page-width`), and it is hidden in the zoomin story view.
+* The button is there only when two tiddlers fit in the window with their lines of text whole: from about 1850 pixels wide with the nikorion themes, whose tiddlers then have narrower inner margins; from 1910 pixels, they keep all their margins. It takes a theme that gives the width of a page (`--nk-page-width`), and it is hidden in the zoomin story view.
 * A sidebar made wider gives way to the second page, then takes its width back with a single one.
 * The choice is kept in the wiki (`$:/config/nikorion/layout/pages`). In a window too narrow, the tiddlers stay one under the other.
 
@@ -56,7 +56,7 @@ Under the sidebar breakpoint of the theme, the page scrolls as a whole and the s
 
 ! Settings
 
-Scrollbar width/colours are configurable from the ''Layout'' tab in the control panel ([[settings.tid|$:/plugins/nikorion/layout/settings]]). The width of the sidebar at rest is the ''sidebar width'' of the theme (Theme Tweaks); the other widths, and the choice between a fixed and a fluid story river, do not change the place of the sidebar.
+Scrollbar width/colours are configurable from the ''nikorion Layout'' tab in the control panel ([[settings.tid|$:/plugins/nikorion/layout/settings]]). The width of the sidebar at rest is the ''sidebar width'' of the theme (Theme Tweaks); the other widths, and the choice between a fixed and a fluid story river, do not change the place of the sidebar.
 
 ! Requirements
 

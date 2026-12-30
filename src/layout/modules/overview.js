@@ -83,6 +83,18 @@ function draw() {
 			context.globalAlpha = alpha;
 			context.fillStyle = colour;
 			context.fillRect(x, y, w, h);
+		},
+		// Sheets told apart from each other and from the page, above all in dark mode (choice of the user, 2026-12-31, on a
+		// board; 25% too, paler). Inside the sheet, on whole pixels of the screen, or the line would be blurred
+		outline = function(sheet) {
+			const pixel = (value) => Math.round(value * ratio) / ratio,
+				line = Math.max(1, Math.round(ratio)) / ratio,
+				x = pixel(sheet.x),
+				y = pixel(sheet.y);
+			context.globalAlpha = 0.45;
+			context.strokeStyle = colours.text;
+			context.lineWidth = line;
+			context.strokeRect(x + line / 2, y + line / 2, pixel(sheet.x + sheet.width) - x - line, Math.max(line, pixel(sheet.y + sheet.height) - y - line));
 		};
 	canvas.width = Math.round(width * ratio);
 	canvas.height = Math.round(height * ratio);
@@ -97,6 +109,7 @@ function draw() {
 			title = frame.querySelector(".tc-title");
 		places.push({top: sheet.y, bottom: sheet.y + sheet.height, left: sheet.x, right: sheet.x + sheet.width, title: frame.getAttribute("data-tiddler-title")});
 		fill(colours.sheet, 1, sheet.x, sheet.y, sheet.width, sheet.height);
+		outline(sheet);
 		if(title) {
 			// From the top of the sheet: a sticky title may stand elsewhere at this moment
 			const line = title.getBoundingClientRect();

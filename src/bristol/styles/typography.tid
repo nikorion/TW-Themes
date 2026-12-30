@@ -162,6 +162,11 @@ html .tc-tiddler-frame .tc-control-panel-setting > :is(h1, h2, h3, p):first-chil
 	inherits: true;
 	initial-value: 0px;
 }
+@property --nk-title-overhang { /* read in pixels too, for the long titles */
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
 @property --nk-line-length {
 	syntax: "<length>";
 	inherits: true;

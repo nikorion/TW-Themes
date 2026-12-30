@@ -3,7 +3,7 @@ type: text/vnd.tiddlywiki
 
 Remplace la mise en page par défaut par une où la rivière de récits, les onglets de la barre latérale et le contenu des onglets défilent chacun dans leur propre zone indépendante — au lieu que toute la page défile comme un seul bloc.
 
-Sélectionnez-la depuis le sélecteur de mise en page (<<icon $:/core/images/layout-button>> à côté de la barre latérale) — c’est une entrée ''$:/tags/Layout'' alternative, qui cohabite donc avec la mise en page par défaut plutôt que de la remplacer d’office.
+Elle s’applique dès que le plugin est installé. Pour revenir à la mise en page par défaut, ou reprendre celle-ci, servez-vous du sélecteur de mise en page (<<icon $:/core/images/layout-button>> dans la barre d’outils de la barre latérale) : c’est une entrée ''$:/tags/Layout'' à côté de celle par défaut, qu’elle ne remplace pas.
 
 ! Ce que le plugin change
 
@@ -34,7 +34,7 @@ La barre latérale est à gauche, les tiddlers prennent tout le reste, chacun au
 
 Un bouton de la barre latérale affiche les tiddlers l’un sous l’autre, ou deux côte à côte. Un tiddler trop large pour partager sa ligne (un tableau, des onglets, un brouillon) reste seul sur la sienne.
 
-* Le bouton n’apparaît que si deux tiddlers tiennent dans la fenêtre sans raccourcir leurs lignes de texte : à partir de 1920 pixels de large environ avec les thèmes de nikorion. Il faut un thème qui donne la largeur d’une page (`--nk-page-width`), et il est masqué dans la vue « zoomin ».
+* Le bouton n’apparaît que si deux tiddlers tiennent dans la fenêtre sans raccourcir leurs lignes de texte : à partir de 1850 pixels de large environ avec les thèmes de nikorion, dont les tiddlers ont alors des marges intérieures plus étroites ; dès 1910 pixels, ils gardent toutes leurs marges. Il faut un thème qui donne la largeur d’une page (`--nk-page-width`), et il est masqué dans la vue « zoomin ».
 * Une barre latérale élargie se resserre pour laisser la place à la seconde page, puis reprend sa largeur au retour à une seule.
 * Le choix est gardé dans le wiki (`$:/config/nikorion/layout/pages`). Dans une fenêtre trop étroite, les tiddlers restent l’un sous l’autre.
 
@@ -56,7 +56,7 @@ Sous le point de rupture de la barre latérale du thème, toute la page défile 
 
 ! Réglages
 
-La largeur et les couleurs de la barre de défilement se configurent depuis l’onglet ''Layout'' du panneau de configuration ([[settings.tid|$:/plugins/nikorion/layout/settings]]). La largeur de la barre latérale au repos est la ''sidebar width'' du thème (Theme Tweaks) ; les autres largeurs, et le choix entre rivière fixe et fluide, ne changent pas la place de la barre latérale.
+La largeur et les couleurs de la barre de défilement se configurent depuis l’onglet ''nikorion Layout'' du panneau de configuration ([[settings.tid|$:/plugins/nikorion/layout/settings]]). La largeur de la barre latérale au repos est la ''sidebar width'' du thème (Theme Tweaks) ; les autres largeurs, et le choix entre rivière fixe et fluide, ne changent pas la place de la barre latérale.
 
 ! Prérequis
 
