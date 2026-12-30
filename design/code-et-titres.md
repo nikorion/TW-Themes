@@ -41,7 +41,7 @@ Dans les thèmes de ce dépôt, les liens du texte sont colorés et ne sont soul
 ### Le code en ligne dans les thèmes
 
 - Vanilla, le thème de base de TiddlyWiki : texte rouge vif (`#dd1144`), fond gris clair, bordure de 1 px, arrondi de 3 px. Source : `themes/tiddlywiki/vanilla/base.tid` du dépôt de TiddlyWiki.
-- Folio : dosage discret, choisi le 24 décembre 2026. Le code garde la couleur du texte, et une bordure très légère dessine la pastille. En clair, son fond est celui du tiddler (`#FFFCF0`), avec une bordure `#E6E4D9`. En sombre, le fond et la bordure sont des voiles translucides de la couleur du texte : ils prennent la teinte de ce qui se trouve derrière. Dans un callout coloré, un fond opaque presque noir ferait un trou. L’arrondi de 2 px est le plus petit de l’échelle du thème. Deux couleurs ont été essayées avant : un orange brun, qui se confondait avec les liens, puis un framboise pendant une journée.
+- Bristol, Folio et Kern : le même dosage discret dans les 3 thèmes, choisi le 29 décembre 2026. Le code garde la couleur du texte qui l’entoure, avec 30 % d’un ton : un gris de la palette ou, dans un callout ou un tableau, la couleur de celui-ci. Le contour (45 %) et le fond (6 %) sont des voiles translucides du même ton : ils prennent la teinte de ce qui se trouve derrière. Dans un callout coloré, un fond opaque presque noir ferait un trou. L’arrondi est de 2 px ; dans Folio, les angles sont droits. Deux couleurs ont été essayées avant dans Folio : un orange brun, qui se confondait avec les liens, puis un framboise pendant une journée.
 
 ### Des seuils de contraste moins stricts que pour le texte
 
@@ -50,13 +50,13 @@ Un fragment de code compte quelques caractères. Il ne se lit pas comme un long 
 - 7:1 sur son fond, le seuil du niveau le plus exigeant (AAA) des WCAG (Web Content Accessibility Guidelines, les règles d’accessibilité du web) ;
 - Lc 75 sur son fond, le minimum de l’APCA (Accessible Perceptual Contrast Algorithm, la méthode de contraste prévue pour les futures WCAG) pour du texte courant.
 
-Le texte courant, lui, vise au moins Lc 85, en clair comme en sombre. Comme le code de Folio en a la couleur, il dépasse largement ces seuils : 14,5:1 en clair, et 11:1 au moins en sombre, callouts compris. La commande `pnpm palettes` contrôle les seuils sur le fond du tiddler après chaque modification des palettes.
+Le texte courant, lui, vise au moins Lc 85, en clair comme en sombre. Comme le code de Folio en est très proche, il dépasse largement ces seuils : 11:1 au moins sur les tiddlers, dans les deux modes, et 9,7:1 au moins dans les callouts. La commande `pnpm palettes` contrôle les seuils sur le fond du tiddler après chaque modification des palettes.
 
 ## Distinguer les titres du texte
 
 ### La forme d’abord, la couleur ensuite
 
-Dans l’édition soignée, un titre se distingue par sa taille, sa police, sa graisse et l’espace qui l’entoure. La couleur n’est qu’un supplément. Un titre à empattements au-dessus d’un texte sans empattements forme déjà un contraste net. Avec la taille, il suffit souvent, et la graisse forte devient superflue : en grande taille, une police à empattements de graisse normale parait plus élégante qu’en gras. Folio suit ce choix : ses titres en Palatino ne sont jamais gras.
+Dans l’édition soignée, un titre se distingue par sa taille, sa police, sa graisse et l’espace qui l’entoure. La couleur n’est qu’un supplément. Un titre à empattements au-dessus d’un texte sans empattements forme déjà un contraste net. Avec la taille, il suffit souvent, et la graisse forte devient superflue : en grande taille, une police à empattements de graisse normale parait plus élégante qu’en gras. Folio suit ce choix : ses titres en Domitian, un clone libre de Palatino, ne sont jamais gras.
 
 ### Ajouter de la couleur sans brouiller la lecture
 

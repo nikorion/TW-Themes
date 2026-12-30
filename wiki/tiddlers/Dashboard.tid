@@ -1,6 +1,6 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261228190000000
+modified: 20261230230000000
 modifier: nikorion
 title: Dashboard
 type: text/vnd.tiddlywiki
@@ -36,3 +36,7 @@ type: text/vnd.tiddlywiki
 <%endif%>
 
 <<dev-lingo "Dashboard/Install" mode="block">>
+
+<<dev-lingo "Dashboard/OneFile" mode="block">>
+
+<<dev-lingo "Dashboard/Loaded" mode="block">>

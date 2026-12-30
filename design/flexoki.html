@@ -984,23 +984,22 @@
 .pastille-6c6b66{background-color:#6c6b66}
 .pastille-227d77{background-color:#227d77}
 .pastille-00625b{background-color:#00625b}
-.pastille-004e49{background-color:#004e49}
+.pastille-004a45{background-color:#004a45}
 .pastille-7de6db{background-color:#7de6db}
 .pastille-18579e{background-color:#18579e}
-.pastille-004489{background-color:#004489}
+.pastille-003f81{background-color:#003f81}
 .pastille-b2daff{background-color:#b2daff}
-.pastille-52328e{background-color:#52328e}
+.pastille-4d2e89{background-color:#4d2e89}
 .pastille-d6d0ff{background-color:#d6d0ff}
 .pastille-53bfb4{background-color:#53bfb4}
+.pastille-e471ab{background-color:#e471ab}
 .pastille-133051{background-color:#133051}
 .pastille-021b52{background-color:#021b52}
 .pastille-cceafc{background-color:#cceafc}
-.pastille-c3ecdd{background-color:#c3ecdd}
-.pastille-002626{background-color:#002626}
-.pastille-a6fffe{background-color:#a6fffe}
-.pastille-64635e{background-color:#64635e}
+.pastille-164f4a{background-color:#164f4a}
+.pastille-a2dece{background-color:#a2dece}
+.pastille-585753{background-color:#585753}
 .pastille-bcbab5{background-color:#bcbab5}
-.pastille-e471ab{background-color:#e471ab}
 </style>
 </head>
 <body>
@@ -1499,7 +1498,7 @@
 <li>les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.</li>
 </ul>
 <h3 id="comment-le-script-choisit-les-couleurs">Comment le script choisit les couleurs<a class="ancre" href="#comment-le-script-choisit-les-couleurs"><span class="visuellement-cache">Lien vers la section « Comment le script choisit les couleurs »</span><span aria-hidden="true">#</span></a></h3>
-<p>Les palettes sont produites par le script <code>scripts/folio-palettes.mjs</code> (commande <code>pnpm folio</code>). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG&nbsp;: 7:1 pour tout le texte et les icônes, sauf le texte atténué, le titre du wiki et les titres de tiddlers, à 4,5:1. Le second est un niveau APCA, propre à chaque rôle&nbsp;:</p>
+<p>Les palettes sont produites par le script <code>scripts/folio-palettes.mjs</code> (commande <code>pnpm folio</code>). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG&nbsp;: 7:1 pour tout le texte et les icônes, sauf le titre du wiki et les titres de tiddlers, à 4,5:1. Le second est un niveau APCA, propre à chaque rôle&nbsp;:</p>
 <ul>
 <li>Lc 85 au moins pour le texte courant (Lc 90 en mode clair) ;</li>
 <li>Lc 75 pour les liens, le code et les titres dans le texte ;</li>
@@ -1507,7 +1506,7 @@
 <li>Lc 45 pour le titre du wiki et les titres de tiddlers, du grand texte ;</li>
 <li>Lc 15 pour les bordures décoratives, en mode clair seulement&nbsp;: en sombre, ces lignes restent discrètes (environ 1,6:1), comme en clair.</li>
 </ul>
-<p>Un seul texte atténué existe depuis le 25&nbsp;décembre 2026. Il tient 4,5:1 et Lc 60 sur tous les fonds, et se distingue du texte courant par sa couleur et sa taille. Les liens ne sont jamais soulignés pour gagner du contraste. La commande <code>pnpm palettes</code> vérifie les mêmes niveaux.</p>
+<p>Le texte atténué tient lui aussi 7:1 depuis le 30 décembre 2026, au plus juste sur chaque fond&nbsp;: un ton pour les tiddlers, un pour la page, les champs et les callouts, un autre pour les en-têtes de tableau et les onglets. Il se distingue du texte courant par sa couleur et sa taille, 14 px. Les liens ne sont jamais soulignés pour gagner du contraste. La commande <code>pnpm palettes</code> vérifie les mêmes niveaux.</p>
 <h3 id="des-clartés-figées-pour-les-liens">Des clartés figées pour les liens<a class="ancre" href="#des-clartés-figées-pour-les-liens"><span class="visuellement-cache">Lien vers la section « Des clartés figées pour les liens »</span><span aria-hidden="true">#</span></a></h3>
 <p>Flexoki fige ses nuances&nbsp;: 600 pour les accents en mode clair, 400 en mode sombre. Ces nuances n’atteignent pas 7:1 sur son papier. Folio garde leur teinte et leur chroma, et fige sa propre clarté pour chaque lien, calculée en <span class="gloss-mot"><a class="gloss" href="#glossaire-oklch" id="glossaire-ref-oklch" aria-describedby="glossaire-bulle-oklch">OKLCH<span class="visuellement-cache"> (voir le glossaire)</span></a><span class="gloss-bulle" id="glossaire-bulle-oklch" aria-hidden="true">La forme d’OKLab qui décrit une couleur par sa clarté (L), son chroma (C, la saturation) et sa teinte (H, <em>hue</em> en anglais)&nbsp;; on peut y changer la clarté d’une couleur sans toucher à sa teinte ni à sa saturation.</span></span>, une forme d’OKLab. Le chroma n’est réduit que là où l’écran ne peut pas l’afficher à cette clarté, dans l’espace sRGB.</p>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-6">
@@ -1525,19 +1524,19 @@
 <tr>
 <td data-cell="0-0">interne</td>
 <td data-cell="0-1"><span class="couleur"><span class="pastille pastille-00625b" aria-hidden="true"></span><code>#00625B</code></span></td>
-<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-004e49" aria-hidden="true"></span><code>#004E49</code></span></td>
+<td data-cell="0-2"><span class="couleur"><span class="pastille pastille-004a45" aria-hidden="true"></span><code>#004A45</code></span></td>
 <td data-cell="0-3"><span class="couleur"><span class="pastille pastille-7de6db" aria-hidden="true"></span><code>#7DE6DB</code></span></td>
 </tr>
 <tr>
 <td data-cell="1-0">externe</td>
 <td data-cell="1-1"><span class="couleur"><span class="pastille pastille-18579e" aria-hidden="true"></span><code>#18579E</code></span></td>
-<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-004489" aria-hidden="true"></span><code>#004489</code></span></td>
+<td data-cell="1-2"><span class="couleur"><span class="pastille pastille-003f81" aria-hidden="true"></span><code>#003F81</code></span></td>
 <td data-cell="1-3"><span class="couleur"><span class="pastille pastille-b2daff" aria-hidden="true"></span><code>#B2DAFF</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0">visité</td>
 <td data-cell="2-1"><span class="couleur"><span class="pastille pastille-5e409d" aria-hidden="true"></span><code>#5E409D</code></span></td>
-<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-52328e" aria-hidden="true"></span><code>#52328E</code></span></td>
+<td data-cell="2-2"><span class="couleur"><span class="pastille pastille-4d2e89" aria-hidden="true"></span><code>#4D2E89</code></span></td>
 <td data-cell="2-3"><span class="couleur"><span class="pastille pastille-d6d0ff" aria-hidden="true"></span><code>#D6D0FF</code></span></td>
 </tr>
 </tbody>
@@ -1568,22 +1567,22 @@
 </tr>
 <tr>
 <td data-cell="1-0">filet des citations</td>
-<td data-cell="1-1">ocre 400, <span class="couleur"><span class="pastille pastille-d0a215" aria-hidden="true"></span><code>#D0A215</code></span></td>
+<td data-cell="1-1">magenta, <span class="couleur"><span class="pastille pastille-e471ab" aria-hidden="true"></span><code>#E471AB</code></span>, celui des titres</td>
 <td data-cell="1-2">sans texte</td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.</p>
-<p>Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet clair (nuances 200 à 400) et une pastille opaque. Les callouts du plugin TW-Components suivent la même règle&nbsp;: les 8 teintes de Flexoki, une par type, et le gris pour les notes et les tâches.</p>
-<p>Depuis le 23 décembre 2026, l’intensité de ces fonds suit leur importance&nbsp;:</p>
+<p>Les notifications, les alertes, le bandeau de rechargement et les fenêtres modales prennent depuis le 27 décembre 2026 les couleurs des callouts du plugin TW-Components&nbsp;: les 8 teintes de Flexoki, une par type, et le gris pour les notes et les tâches. Chaque type a un fond de titre, un fond de texte, un filet et une icône.</p>
+<p>Ces fonds sont aussi denses que le permettent les seuils de leur texte. Le script part d’une nuance de Flexoki et s’en écarte juste assez&nbsp;:</p>
 <ul>
-<li><strong>fort</strong> (danger)&nbsp;: aussi clair que le permettent les seuils, avec la saturation de la nuance 850 ;</li>
-<li><strong>moyen</strong> (information, succès, question, conseil)&nbsp;: la saturation de la nuance 900, et le même écart avec le tiddler pour toutes les teintes, 1,15:1 ;</li>
-<li><strong>nuance 900 telle quelle</strong> (avertissement, résumé, exemple)&nbsp;: retouchés par le calcul, ces trois fonds perdaient leur aspect mat, et le jaune 900 est déjà presque aussi clair que les seuils le permettent ;</li>
-<li><strong>léger</strong> (note, tâche)&nbsp;: un gris à peine plus clair que le tiddler, 1,05:1.</li>
+<li><strong>titre</strong>&nbsp;: nuance 700 en mode sombre, 200 en mode clair ;</li>
+<li><strong>texte</strong>&nbsp;: nuance 850 en mode sombre, 100 en mode clair ;</li>
+<li><strong>jaune et vert</strong>, dans les deux modes, <strong>bleu et rouge</strong> en mode clair&nbsp;: une teinte et une saturation choisies à part, plus vives que le calcul ;</li>
+<li><strong>gris</strong> (note, tâche)&nbsp;: la même règle, sur la gamme de base.</li>
 </ul>
-<p>Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le même principe : le bleu 850 de Flexoki (<span class="couleur"><span class="pastille pastille-133051" aria-hidden="true"></span><code>#133051</code></span>), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent les mêmes seuils. Il remplace un bleu très saturé (<span class="couleur"><span class="pastille pastille-021b52" aria-hidden="true"></span><code>#021B52</code></span>), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (<span class="couleur"><span class="pastille pastille-cceafc" aria-hidden="true"></span><code>#CCEAFC</code></span>). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, pâle (<span class="couleur"><span class="pastille pastille-c3ecdd" aria-hidden="true"></span><code>#C3ECDD</code></span>) ou profond (<span class="couleur"><span class="pastille pastille-002626" aria-hidden="true"></span><code>#002626</code></span>) selon le mode. Le pâle est le cyan 100 de Flexoki, à peine éclairci&nbsp;: un lavis de l’encre des tags et des boutons. Il remplace un turquoise vif (<span class="couleur"><span class="pastille pastille-a6fffe" aria-hidden="true"></span><code>#A6FFFE</code></span>) qui faisait plus feutre fluo qu’encre. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 75 (en clair, 4,5:1 et Lc 60). Un bleu qui respecte ces limites se verrait trop peu ou ressemblerait au surlignage.</p>
+<p>Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le même principe&nbsp;: le bleu 850 de Flexoki (<span class="couleur"><span class="pastille pastille-133051" aria-hidden="true"></span><code>#133051</code></span>), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent les mêmes seuils. Il remplace un bleu très saturé (<span class="couleur"><span class="pastille pastille-021b52" aria-hidden="true"></span><code>#021B52</code></span>), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (<span class="couleur"><span class="pastille pastille-cceafc" aria-hidden="true"></span><code>#CCEAFC</code></span>). Ce bleu n’est pas une nuance de Flexoki&nbsp;: le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour&nbsp;: l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris est inversé depuis le 29 décembre 2026&nbsp;: un texte couleur papier sur un vert d’eau profond (<span class="couleur"><span class="pastille pastille-164f4a" aria-hidden="true"></span><code>#164F4A</code></span>) en mode clair, un texte noir sur un vert d’eau pâle (<span class="couleur"><span class="pastille pastille-a2dece" aria-hidden="true"></span><code>#A2DECE</code></span>) en mode sombre. Avant, c’était un fond pâle sous les couleurs du texte ; il se perdait sur les callouts.</p>
 <h3 id="les-valeurs-retenues">Les valeurs retenues<a class="ancre" href="#les-valeurs-retenues"><span class="visuellement-cache">Lien vers la section « Les valeurs retenues »</span><span aria-hidden="true">#</span></a></h3>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="tableau-titre-8">
 <table data-tableau="8">
@@ -1604,28 +1603,28 @@
 <td data-cell="0-3">base 100, <span class="couleur"><span class="pastille pastille-e6e4d9" aria-hidden="true"></span><code>#E6E4D9</code></span></td>
 </tr>
 <tr>
-<td data-cell="1-0">texte atténué</td>
+<td data-cell="1-0">texte atténué, sur les tiddlers</td>
 <td data-cell="1-1">600 / 500</td>
-<td data-cell="1-2">gris, <span class="couleur"><span class="pastille pastille-64635e" aria-hidden="true"></span><code>#64635E</code></span></td>
+<td data-cell="1-2">gris, <span class="couleur"><span class="pastille pastille-585753" aria-hidden="true"></span><code>#585753</code></span></td>
 <td data-cell="1-3">gris, <span class="couleur"><span class="pastille pastille-bcbab5" aria-hidden="true"></span><code>#BCBAB5</code></span></td>
 </tr>
 <tr>
 <td data-cell="2-0">fond du code en ligne</td>
 <td data-cell="2-1">base 100 / 850</td>
-<td data-cell="2-2">papier, <span class="couleur"><span class="pastille pastille-fffcf0" aria-hidden="true"></span><code>#FFFCF0</code></span></td>
-<td data-cell="2-3">voile du texte à 3&nbsp;%</td>
+<td data-cell="2-2">voile gris à 6 %</td>
+<td data-cell="2-3">voile gris à 6 %</td>
 </tr>
 <tr>
 <td data-cell="3-0">texte du code en ligne</td>
 <td data-cell="3-1">magenta 600 / 400</td>
-<td data-cell="3-2">base 900, <span class="couleur"><span class="pastille pastille-282726" aria-hidden="true"></span><code>#282726</code></span></td>
-<td data-cell="3-3">base 100, <span class="couleur"><span class="pastille pastille-e6e4d9" aria-hidden="true"></span><code>#E6E4D9</code></span></td>
+<td data-cell="3-2">base 900, teintée de gris</td>
+<td data-cell="3-3">base 100, teintée de gris</td>
 </tr>
 <tr>
 <td data-cell="4-0">texte d’alerte</td>
 <td data-cell="4-1">rouge 600 / 400</td>
 <td data-cell="4-2">rouge 800</td>
-<td data-cell="4-3">rouge 200</td>
+<td data-cell="4-3">rouge 150</td>
 </tr>
 <tr>
 <td data-cell="5-0">titre du wiki et titres de tiddlers</td>
@@ -1636,7 +1635,7 @@
 </tbody>
 </table>
 </div>
-<p>Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (<span class="couleur"><span class="pastille pastille-fffcf0" aria-hidden="true"></span><code>#FFFCF0</code></span>) sur une page un peu plus grise (base 50, <span class="couleur"><span class="pastille pastille-f2f0e5" aria-hidden="true"></span><code>#F2F0E5</code></span>). En mode sombre, ils sont un peu plus clairs (base 950, <span class="couleur"><span class="pastille pastille-1c1b1a" aria-hidden="true"></span><code>#1C1B1A</code></span>) que la page (noir, <span class="couleur"><span class="pastille pastille-100f0f" aria-hidden="true"></span><code>#100F0F</code></span>), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, dans un fin contour, sur le fond du tiddler en clair et sur un voile translucide en sombre&nbsp;: <a href="code-et-titres.html">Le code en ligne et les titres</a>. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7)&nbsp;; il reste loin du papier.</p>
+<p>Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (<span class="couleur"><span class="pastille pastille-fffcf0" aria-hidden="true"></span><code>#FFFCF0</code></span>) sur une page un peu plus grise (base 50, <span class="couleur"><span class="pastille pastille-f2f0e5" aria-hidden="true"></span><code>#F2F0E5</code></span>). En mode sombre, ils sont un peu plus clairs (base 950, <span class="couleur"><span class="pastille pastille-1c1b1a" aria-hidden="true"></span><code>#1C1B1A</code></span>) que la page (noir, <span class="couleur"><span class="pastille pastille-100f0f" aria-hidden="true"></span><code>#100F0F</code></span>), et rien n’est blanc pur. Le code en ligne garde à peu près la couleur du texte, dans un fin contour, sur un voile translucide&nbsp;: <a href="code-et-titres.html">Le code en ligne et les titres</a>. Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc&nbsp;85 (13,48:1, Lc&nbsp;−88,7) ; il reste loin du papier.</p>
 <p>Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (<span class="couleur"><span class="pastille pastille-ce5d97" aria-hidden="true"></span><code>#CE5D97</code></span>) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45.</p>
 <h2 id="sources-consultées">Sources consultées<a class="ancre" href="#sources-consultées"><span class="visuellement-cache">Lien vers la section « Sources consultées »</span><span aria-hidden="true">#</span></a></h2>
 <ul class="sources">
@@ -1699,7 +1698,7 @@
 </div>
 <footer class="pied">
 <div class="grille">
-<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-28">28 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
+<p>Page générée depuis <code>flexoki.md</code> · <time datetime="2026-12-30">30 décembre 2026</time> · <a href="#contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer>

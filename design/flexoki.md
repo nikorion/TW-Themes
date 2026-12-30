@@ -195,7 +195,7 @@ Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026
 
 ### Comment le script choisit les couleurs
 
-Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour tout le texte et les icônes, sauf le texte atténué, le titre du wiki et les titres de tiddlers, à 4,5:1. Le second est un niveau APCA, propre à chaque rôle :
+Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande `pnpm folio`). Pour chaque rôle de texte, il part de la nuance de Flexoki et avance d’une nuance à la fois vers plus de contraste, jusqu’à ce que chaque paire du rôle atteigne 2 seuils. Le premier est un rapport WCAG : 7:1 pour tout le texte et les icônes, sauf le titre du wiki et les titres de tiddlers, à 4,5:1. Le second est un niveau APCA, propre à chaque rôle :
 
 - Lc 85 au moins pour le texte courant (Lc 90 en mode clair) ;
 - Lc 75 pour les liens, le code et les titres dans le texte ;
@@ -203,7 +203,7 @@ Les palettes sont produites par le script `scripts/folio-palettes.mjs` (commande
 - Lc 45 pour le titre du wiki et les titres de tiddlers, du grand texte ;
 - Lc 15 pour les bordures décoratives, en mode clair seulement : en sombre, ces lignes restent discrètes (environ 1,6:1), comme en clair.
 
-Un seul texte atténué existe depuis le 25 décembre 2026. Il tient 4,5:1 et Lc 60 sur tous les fonds, et se distingue du texte courant par sa couleur et sa taille. Les liens ne sont jamais soulignés pour gagner du contraste. La commande `pnpm palettes` vérifie les mêmes niveaux.
+Le texte atténué tient lui aussi 7:1 depuis le 30 décembre 2026, au plus juste sur chaque fond : un ton pour les tiddlers, un pour la page, les champs et les callouts, un autre pour les en-têtes de tableau et les onglets. Il se distingue du texte courant par sa couleur et sa taille, 14 px. Les liens ne sont jamais soulignés pour gagner du contraste. La commande `pnpm palettes` vérifie les mêmes niveaux.
 
 ### Des clartés figées pour les liens
 
@@ -211,9 +211,9 @@ Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode somb
 
 | Lien | Clair, sur le papier | Clair, sur un fond teinté | Sombre, sur tous les fonds |
 |---|---|---|---|
-| interne | `#00625B` | `#004E49` | `#7DE6DB` |
-| externe | `#18579E` | `#004489` | `#B2DAFF` |
-| visité | `#5E409D` | `#52328E` | `#D6D0FF` |
+| interne | `#00625B` | `#004A45` | `#7DE6DB` |
+| externe | `#18579E` | `#003F81` | `#B2DAFF` |
+| visité | `#5E409D` | `#4D2E89` | `#D6D0FF` |
 
 Tous les liens tiennent 7:1 et Lc 75 sur les tiddlers depuis le 25 décembre 2026, pour ne pas passer sous le niveau Bronze d’APCA. Les fonds teintés du mode clair sont le surlignage, les encadrés et les en-têtes de tableau.
 
@@ -232,33 +232,33 @@ Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit êt
 | Élément, en mode sombre | Couleur | Contraste du texte |
 |---|---|---|
 | tags | cyan `#53BFB4` | 8,6:1, Lc 60 |
-| filet des citations | ocre 400, `#D0A215` | sans texte |
+| filet des citations | magenta, `#E471AB`, celui des titres | sans texte |
 
 Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.
 
-Les notifications, les alertes et le bandeau de rechargement prennent un fond profond, bleu, rouge ou ocre, un filet clair (nuances 200 à 400) et une pastille opaque. Les callouts du plugin TW-Components suivent la même règle : les 8 teintes de Flexoki, une par type, et le gris pour les notes et les tâches.
+Les notifications, les alertes, le bandeau de rechargement et les fenêtres modales prennent depuis le 27 décembre 2026 les couleurs des callouts du plugin TW-Components : les 8 teintes de Flexoki, une par type, et le gris pour les notes et les tâches. Chaque type a un fond de titre, un fond de texte, un filet et une icône.
 
-Depuis le 23 décembre 2026, l’intensité de ces fonds suit leur importance :
+Ces fonds sont aussi denses que le permettent les seuils de leur texte. Le script part d’une nuance de Flexoki et s’en écarte juste assez :
 
-- **fort** (danger) : aussi clair que le permettent les seuils, avec la saturation de la nuance 850 ;
-- **moyen** (information, succès, question, conseil) : la saturation de la nuance 900, et le même écart avec le tiddler pour toutes les teintes, 1,15:1 ;
-- **nuance 900 telle quelle** (avertissement, résumé, exemple) : retouchés par le calcul, ces trois fonds perdaient leur aspect mat, et le jaune 900 est déjà presque aussi clair que les seuils le permettent ;
-- **léger** (note, tâche) : un gris à peine plus clair que le tiddler, 1,05:1.
+- **titre** : nuance 700 en mode sombre, 200 en mode clair ;
+- **texte** : nuance 850 en mode sombre, 100 en mode clair ;
+- **jaune et vert**, dans les deux modes, **bleu et rouge** en mode clair : une teinte et une saturation choisies à part, plus vives que le calcul ;
+- **gris** (note, tâche) : la même règle, sur la gamme de base.
 
-Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le même principe : le bleu 850 de Flexoki (`#133051`), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent les mêmes seuils. Il remplace un bleu très saturé (`#021B52`), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris s’en distingue par un turquoise, pâle (`#C3ECDD`) ou profond (`#002626`) selon le mode. Le pâle est le cyan 100 de Flexoki, à peine éclairci : un lavis de l’encre des tags et des boutons. Il remplace un turquoise vif (`#A6FFFE`) qui faisait plus feutre fluo qu’encre. Le texte et les liens y gardent leur couleur ; le texte y garde ses seuils, et les liens du mode sombre 7:1 et Lc 75 (en clair, 4,5:1 et Lc 60). Un bleu qui respecte ces limites se verrait trop peu ou ressemblerait au surlignage.
+Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le même principe : le bleu 850 de Flexoki (`#133051`), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent les mêmes seuils. Il remplace un bleu très saturé (`#021B52`), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris est inversé depuis le 29 décembre 2026 : un texte couleur papier sur un vert d’eau profond (`#164F4A`) en mode clair, un texte noir sur un vert d’eau pâle (`#A2DECE`) en mode sombre. Avant, c’était un fond pâle sous les couleurs du texte ; il se perdait sur les callouts.
 
 ### Les valeurs retenues
 
 | Rôle | Flexoki | Light | Dark |
 |---|---|---|---|
 | texte | noir / 200 | base 900, `#282726` | base 100, `#E6E4D9` |
-| texte atténué | 600 / 500 | gris, `#64635E` | gris, `#BCBAB5` |
-| fond du code en ligne | base 100 / 850 | papier, `#FFFCF0` | voile du texte à 3 % |
-| texte du code en ligne | magenta 600 / 400 | base 900, `#282726` | base 100, `#E6E4D9` |
-| texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 200 |
+| texte atténué, sur les tiddlers | 600 / 500 | gris, `#585753` | gris, `#BCBAB5` |
+| fond du code en ligne | base 100 / 850 | voile gris à 6 % | voile gris à 6 % |
+| texte du code en ligne | magenta 600 / 400 | base 900, teintée de gris | base 100, teintée de gris |
+| texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 150 |
 | titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E471AB` |
 
-Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde la couleur du texte, dans un fin contour, sur le fond du tiddler en clair et sur un voile translucide en sombre : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
+Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde à peu près la couleur du texte, dans un fin contour, sur un voile translucide : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
 
 Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (`#CE5D97`) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45.
 
