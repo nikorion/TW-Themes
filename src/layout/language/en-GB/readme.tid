@@ -20,6 +20,8 @@ Select it from the layout switcher (<<icon $:/core/images/layout-button>> next t
 Both are patched, but only for the story river instance (checked via `.tc-story-river`) — the sidebar's own `$scrollable` keeps its original behaviour. The patched version calls the browser's native `element.scrollIntoView()` instead of TW's JS-driven scroll math, so that `scroll-margin-top` (set on `.tc-tiddler-frame`) is honoured and the tiddler lands with the same top gap as at rest, rather than flush against the container edge.
 
 ''Sticky titles'' — `.tc-tiddler-title` is `position:sticky` when the vanilla ''stickytitles'' option is on. A capture-phase `scroll` listener on the river (scroll events don't bubble) toggles a `tc-tiddler-stuck` class once a title has detached from its own frame — used to draw the drop-shadow / edge-to-edge bar that signals "this title is pinned, not at its natural position".
+
+''Long titles'' — with a theme that gives `--nk-title-min` (the least size of a title, in sizes of the text; those of nikorion do), a tiddler title that does not fit beside its buttons gets smaller, down to that size, before it goes under them.
 <<<
 
 ! Sidebar at the left, overview at the right

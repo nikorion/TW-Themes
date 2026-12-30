@@ -23,6 +23,7 @@ const RIVER = ".tc-story-river",
 	VIEW_MIN = 14, // px, height of the part on display
 	LINE = 26, // px, height of a line of text in a tiddler
 	DELAY = 160, // ms without a change of size before drawing
+	READING = 1500, // ms, the title on display after a touch
 	BODY = ":is(.tc-tiddler-body, .tc-tiddler-preview-preview)",
 	BLOCKS = BODY + " :is(h1, h2, h3, h4, p, li, dt, dd, pre, table, img)";
 
@@ -31,6 +32,7 @@ let river = null, // the story river followed
 	children = null, // MutationObserver
 	timer = null,
 	drag = null, // {pointerId, grab}
+	naming = null, // timer: the title stays a moment after the finger has left
 	scale = 1, // of the drawing, vertically
 	places = []; // {top, bottom, title} of each tiddler in the drawing
 
@@ -203,6 +205,7 @@ function name(event) {
 	if(!label) {
 		return;
 	}
+	clearTimeout(naming);
 	const y = map ? event.clientY - map.getBoundingClientRect().top : 0,
 		place = map && places.find((p) => y >= p.top && y <= p.bottom);
 	label.hidden = !place;
@@ -225,6 +228,7 @@ function listen() {
 			inside = event.clientY >= view.top && event.clientY <= view.bottom;
 		drag = {pointerId: event.pointerId, grab: inside ? event.clientY - view.top : view.height / 2};
 		scrollFrom(event);
+		name(event); // a finger does not hover: the title as soon as it is down
 	});
 	document.addEventListener("pointermove", function(event) {
 		if(drag && event.pointerId === drag.pointerId) {
@@ -233,7 +237,14 @@ function listen() {
 		name(event);
 	});
 	["pointerup", "pointercancel"].forEach((type) => document.addEventListener(type, () => { drag = null; }));
-	document.documentElement.addEventListener("pointerleave", name);
+	document.documentElement.addEventListener("pointerleave", function(event) {
+		if(event.pointerType === "touch") {
+			clearTimeout(naming);
+			naming = setTimeout(name, READING, {target: document});
+		} else {
+			name(event);
+		}
+	});
 	document.addEventListener("scroll", function(event) {
 		if(event.target === river) {
 			follow();

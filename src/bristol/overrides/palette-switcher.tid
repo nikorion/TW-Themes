@@ -20,7 +20,8 @@ a theme selects its own (choice of the user, 2026-12-08).
 The preview of each card (nk-palette-preview) replaces the seven swatches of the core: a sample of
 text on the paper and the page, then three dots for the colours that take room when reading
 (tiddler titles, links, code: the character of the palette; request of the user, 2026-12-22), always the three, even when two colours are the
-same, each named on hover after the roles of its colour, one per line, four at most, by importance. Each value is rendered as wikitext with a local
+same, each named on hover after the roles of its colour, one per line, four at most, by importance; a line above the
+cards says what they are, for a touch screen has no hover (request of the user, 2026-12-30). Each value is rendered as wikitext with a local
 colour procedure that reads the previewed palette (the core one reads $:/palette), so that
 <<colour …>> links and values computed at render time (an Auto palette) resolve too. It lives here,
 not in $:/snippets/currpalettepreview, so that the theme overrides one tiddler of the core instead
@@ -166,6 +167,7 @@ else the description field, in English (request of the user, 2026-12-22). -->
 <$linkcatcher to="$:/palette">
 <$wikify name="_dark" text="<<nk-palettes-dark-list>>" mode="inline">
 <div class="nk-palette-chooser">
+<div class="nk-palette-legend"><<nk-palette-lingo Legend>></div>
 <$list filter="[function[nk-palettes-others]is[shadow]shadowsource[]each:value[]sort[]]" variable="_source">
 <$transclude $variable="nk-palette-group" filter="[function[nk-palettes-others]] :filter[shadowsource[]match<_source>]" caption={{{ [<_source>get[name]else<_source>] }}}/>
 </$list>

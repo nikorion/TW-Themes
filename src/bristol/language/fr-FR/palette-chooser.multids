@@ -5,6 +5,7 @@ Group/Light: Claires
 Group/Dark: Sombres
 Group/ThisWiki: Ce wiki
 Group/CoreSingles: TiddlyWiki, sans jumelle claire ou sombre
+Legend: Les trois pastilles d’une carte : titres des tiddlers, liens, code dans le texte.
 Role/Title: Titres des tiddlers
 Role/Link: Liens
 Role/Code: Code dans le texte

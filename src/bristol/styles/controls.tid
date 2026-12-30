@@ -220,37 +220,53 @@ html .tc-search :is(button.tc-btn-invisible, a):where(:not(.tc-block-dropdown *)
 	border-radius: var(--nk-radius-m);
 }
 
-/* Title bar of a tiddler: the icon at the start of the line, the buttons at its end, both floating, and
-   the title between them, a box as wide as its whole text. When it does not fit there on one line, it
-   goes down under the two and takes the whole width (request of the user, 2026-12-24; before, it wrapped in
-   the narrow room beside the buttons); the icon stays on the line of the buttons (request of the user,
-   2026-12-27: more compact). A box that finds no room beside floats goes under them: no width to know
-   beforehand. Only a word longer than the whole bar is broken (Chromium broke "Specime" / "n" at 360px, seen
-   2026-12-12, when the title was running text). The bar of the edit template has no buttons inside:
-   unchanged (the title of the draft has its own rules below). */
-html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) .tc-tiddler-title-icon {
-	float: left;
-	float: inline-start;
+/* Title bar of a tiddler: the title with its icon, and the buttons at the end of the line. When the title does not fit
+   beside them, it goes down under them with the whole width, and the buttons go up towards the edge of the sheet
+   (choice of the user, 2026-12-30, on a board): less void above a long title. No width to know beforehand: the
+   bar is a row that wraps upwards (wrap-reverse), and it starts higher than the title by --nk-title-raise
+   (styles/sheet), room that the margins below give back as long as all is on one line. Before going down, the
+   title gets smaller, to --nk-title-min at least (nikorion Layout, modules/titles.js; without it, the title keeps its
+   size). The sizes inside are in em, and the line height too: they follow. Only a word longer than the whole bar is broken.
+   The bar of the edit template has no buttons inside: unchanged (the title of the draft has its own rules below). */
+html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) {
 	display: flex;
-	align-items: center;
-	block-size: 1.35em; /* the line of the title */
+	flex-wrap: wrap-reverse;
+	align-items: center; /* the buttons on the middle of the title, as in edit mode */
+	margin-block-start: calc(-1 * var(--nk-title-raise, 0px));
 }
 html .tc-tiddler-frame .tc-titlebar > .tc-tiddler-controls {
+	order: 2;
+	float: none;
+	flex: none;
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center; /* on the middle of the icon and of the title, as in edit mode */
+	align-items: center;
 	justify-content: flex-end;
-	min-block-size: 1.35em;
+	max-inline-size: 100%;
+	margin-block-end: calc(-1 * var(--nk-title-raise, 0px));
+	margin-inline-start: auto;
 }
 /* a button in a box of its own (fold), not the menu of the first one */
 html .tc-tiddler-frame .tc-titlebar > .tc-tiddler-controls > .tc-reveal:not(.tc-popup, [hidden]) {
 	display: flex;
 }
+html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddler-controls) {
+	display: flex;
+	align-items: flex-start;
+	max-inline-size: calc(100% - var(--nk-title-overhang, 0px));
+	margin-block-start: var(--nk-title-raise, 0px);
+	line-height: 1.35;
+}
+html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) .tc-tiddler-title-icon {
+	flex: none;
+	display: flex;
+	align-items: center;
+	block-size: 1.35em; /* the first line of the title */
+}
 html .tc-tiddler-frame .tc-titlebar:has(> .tc-tiddler-controls) .tc-title {
-	display: inline-block;
-	max-inline-size: 100%;
+	display: block;
+	min-inline-size: 0;
 	margin: 0;
-	vertical-align: top;
 	line-height: inherit;
 	overflow-wrap: anywhere;
 }
@@ -689,7 +705,7 @@ html .tc-sidebar-tabs-main .tc-tab-content.tc-vertical {
 }
 /* In the lists of the sidebar, a link too long for its line is cut with an ellipsis (choice of the user,
    2026-12-24): some ran out of the frame, others went to the next line. Its tooltip gives the
-   whole title (overrides/sidebar-tabs). */
+   whole title (overrides/sidebar-tabs); on a touch screen, it is not cut (styles/density). */
 html .tc-sidebar-lists :is(.tc-sidebar-tab-open-item a, .tc-menu-list-item a, .tc-tab-content li > a, .kk-trashbin-link > a).tc-tiddlylink {
 	overflow: hidden;
 	text-overflow: ellipsis;

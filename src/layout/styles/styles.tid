@@ -41,9 +41,13 @@ type: text/vnd.tiddlywiki
 	.tc-tiddler-title {
 		position: -webkit-sticky;
 		position: sticky;
-		top: 0;
+		/* What the theme keeps above the title for its buttons is of use only when they stand there */
+		top: calc(-1 * var(--nk-title-raise, 0px));
 		z-index: 500;
 		background-color: var(--tpc-tiddler-background);
+	}
+	.tc-tiddler-title.nk-layout-title-below {
+		top: 0;
 	}
 	/* tc-tiddler-stuck: title has detached from its frame (frame scrolled above viewport).
 	   Negative margins extend the bar edge-to-edge; box-shadow signals the detach visually.

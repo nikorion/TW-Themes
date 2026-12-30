@@ -113,6 +113,7 @@ html .tc-tiddler-frame .tc-control-panel-setting > :is(h1, h2, h3, p):first-chil
 	--nk-h1-size: 1.9;
 	--nk-h2-size: 1.5;
 	--nk-h3-size: 1.22;
+	--nk-title-min: 2; /* smallest size of a long tiddler title, in sizes of the text: above h1, and 24px at least, the large text of WCAG */
 }
 :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3, h4, h5, h6) {
 	color: var(--tpc-foreground);

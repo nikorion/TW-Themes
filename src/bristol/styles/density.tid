@@ -56,6 +56,19 @@ html:root body.tc-body .tc-sidebar-lists :is(.tc-sidebar-tab-open-item a.tc-tidd
 	display: block;
 	line-height: var(--nk-target);
 }
+/* Without a pointer that hovers (a tablet, a phone), no tooltip gives the end of a title that is cut: it goes to the
+   next line instead (request of the user, 2026-12-30) */
+@media (hover: none) {
+	html:root body.tc-body .tc-sidebar-lists :is(.tc-sidebar-tab-open-item a, .tc-menu-list-item a, .tc-tab-content li > a, .kk-trashbin-link > a).tc-tiddlylink,
+	html:root body.tc-body .tc-sidebar-lists .tc-tiddler-missing > .tc-missing-tiddler-label {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	html:root body.tc-body .tc-sidebar-lists :is(.tc-sidebar-tab-open-item a.tc-tiddlylink, .tc-menu-list-item a.tc-tiddlylink) {
+		line-height: var(--tp-line-height, 1.5);
+		padding-block: var(--nk-target-line);
+	}
+}
 /* Tree of the explorer */
 html:root body.tc-body .tc-tree :is(a.tc-tiddlylink, button.tc-btn-invisible) {
 	display: inline-block;
@@ -131,6 +144,7 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		--nk-h1-size: 1.65;
 		--nk-h2-size: 1.35;
 		--nk-h3-size: 1.15;
+		--nk-title-min: 1.75;
 	}
 	html:root body.tc-body {
 		line-height: var(--tp-line-height);

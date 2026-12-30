@@ -20,6 +20,8 @@ Sélectionnez-la depuis le sélecteur de mise en page (<<icon $:/core/images/lay
 Les deux sont patchés, mais uniquement pour l'instance de la rivière de récits (repérée via `.tc-story-river`) — le `$scrollable` propre à la barre latérale garde son comportement d'origine. La version patchée appelle le `element.scrollIntoView()` natif du navigateur au lieu du calcul de défilement en JS de TiddlyWiki, afin que `scroll-margin-top` (posé sur `.tc-tiddler-frame`) soit respecté et que le tiddler arrive avec le même espace en haut qu'au repos, plutôt que collé au bord du conteneur.
 
 ''Titres collants'' — `.tc-tiddler-title` passe en `position:sticky` quand l'option vanilla ''stickytitles'' est activée. Un écouteur `scroll` en phase de capture sur la rivière (les événements de défilement ne remontent pas) bascule une classe `tc-tiddler-stuck` dès qu'un titre s'est détaché de son propre cadre — utilisée pour dessiner l'ombre portée / la barre bord à bord qui signale « ce titre est épinglé, pas à sa position naturelle ».
+
+''Longs titres'' — avec un thème qui donne `--nk-title-min` (la plus petite taille d'un titre, en nombre de fois celle du texte ; ceux de nikorion le font), un titre de tiddler qui ne tient pas à côté de ses boutons rétrécit jusqu'à cette taille avant de passer dessous.
 <<<
 
 ! Barre latérale à gauche, aperçu à droite

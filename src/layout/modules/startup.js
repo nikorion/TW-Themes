@@ -274,7 +274,9 @@ exports.startup = function() {
 			container.style.setProperty("--nk-layout-frame-padding", getComputedStyle(firstFrame).paddingLeft);
 		}
 		container.querySelectorAll(".tc-tiddler-title").forEach(function(title) {
-			var titleTop = title.getBoundingClientRect().top;
+			/* Where it sticks: above the top when its buttons are beside it (styles.tid) */
+			var offset = parseFloat(getComputedStyle(title).top) || 0;
+			var titleTop = title.getBoundingClientRect().top - offset;
 			var frame = title.closest(".tc-tiddler-frame");
 			var frameTop = frame ? frame.getBoundingClientRect().top : Infinity;
 			title.classList.toggle("tc-tiddler-stuck", titleTop <= containerTop + threshold && frameTop < containerTop);
