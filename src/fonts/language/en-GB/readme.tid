@@ -7,7 +7,7 @@ The fonts of the nikorion themes, Folio, Kern and Bristol, once for all of them.
 |Noto Sans |the text |
 |Domitian, a free clone of Palatino |the headings and the title of the wiki |
 |JetBrains Mono |the code |
-|Rochester, a script font |the title of the wiki, if you choose it in the settings of Folio |
+|Rochester, a script font |the title of the wiki, in Folio (a setting puts it back in Domitian) |
 
 Noto Sans covers the Latin script, JetBrains Mono the Latin and Greek ones. The other scripts take a font of your device.
 

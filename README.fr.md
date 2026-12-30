@@ -129,7 +129,7 @@ Bristol est le thème simple, proche de Vanilla, et la base sur laquelle reposen
 
 ## Folio
 
-Folio donne à Bristol l’aspect du papier d’imprimerie et de l’encre : ni reflet, ni métal, ni paillettes. Il s’est nommé Flexoki-APCA jusqu’au 21 décembre 2026. Les titres et le titre du wiki sont en Domitian, jamais en gras ; un réglage met le titre du wiki en Rochester.
+Folio donne à Bristol l’aspect du papier d’imprimerie et de l’encre : ni reflet, ni métal, ni paillettes. Il s’est nommé Flexoki-APCA jusqu’au 21 décembre 2026. Les titres sont en Domitian, jamais en gras ; le titre du wiki est en Rochester, ou en Domitian par un réglage.
 
 **Palettes Folio.** *Folio (Auto)*, la palette par défaut, suit le système avec *Folio (Light)* et *Folio (Dark)* : les couleurs de [Flexoki](https://stephango.com/flexoki) retravaillées pour le contraste. `scripts/folio-palettes.mjs` les génère : ne les modifiez jamais à la main, changez le script, puis lancez `pnpm folio` et `pnpm palettes`. Elles ont 3 couches, comme les palettes Flexoki du cœur : couleurs de base, rôles (texte, texte atténué, lien…), puis clés de Vanilla, qui pointent vers un rôle. Pour chaque rôle de texte, le script part de la nuance de Flexoki et avance vers plus de contraste jusqu’à atteindre les seuils du rôle. Le code dans le texte a la couleur du texte ; en mode sombre, son fond est translucide (`nk-inline-code-bg`).
 

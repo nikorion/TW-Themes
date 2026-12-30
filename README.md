@@ -129,7 +129,7 @@ Bristol is the plain theme, close to Vanilla, and the base on which Folio and Ke
 
 ## Folio
 
-Folio gives Bristol the look of printing paper and ink: no reflection, no metal, no sparkles. It was named Flexoki-APCA until 2026-12-21. Headings and site title are in Domitian, never bold; a setting puts the site title in Rochester.
+Folio gives Bristol the look of printing paper and ink: no reflection, no metal, no sparkles. It was named Flexoki-APCA until 2026-12-21. Headings are in Domitian, never bold; the site title is in Rochester, or in Domitian through a setting.
 
 **Folio palettes.** *Folio (Auto)*, the default, follows the system with *Folio (Light)* and *Folio (Dark)*: the colours of [Flexoki](https://stephango.com/flexoki) reworked for contrast. `scripts/folio-palettes.mjs` generates them: never edit them by hand, change the script, then run `pnpm folio` and `pnpm palettes`. They have 3 layers, like the Flexoki palettes of the core: base colours, roles (text, muted text, link…), then the Vanilla keys, which point to a role. For each text role, the script moves from the Flexoki step towards more contrast until the role reaches its thresholds. Inline code has the colour of the text; in dark mode its ground is translucent (`nk-inline-code-bg`).
 

@@ -8,9 +8,9 @@ title: $:/themes/nikorion/folio/styles/site-title
 type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
-/* The site title of Folio, its own look (not in the common base of the themes): in the serif of the
-   headings by default (request of the user, 2026-12-22), or in Rochester, a script font, chosen in
-   the settings of the theme ($:/config/nikorion/folio/site-title-font: serif or script). */
+/* The site title of Folio, its own look (not in the common base of the themes): in Rochester,
+   a script font, by default (choice of the user, 2026-12-30), or in the serif of the headings, chosen in
+   the settings of the theme ($:/config/nikorion/folio/site-title-font: script or serif). */
 <%if [{$:/config/nikorion/folio/site-title-font}match[script]] %>
 /* Rochester, a script font of the nikorion Fonts plugin, for the site title only (choice of the user,
    2026-12-09, the font of the former wiki-pi). */

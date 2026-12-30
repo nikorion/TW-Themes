@@ -71,3 +71,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-30) -- The links in the tables, the callouts and the cards are easier to read: 7:1 at least on every coloured ground.
 * (2026-12-30) -- The code blocks, the bar of the quotes and the highlighted text are painted with a brush too, with the same setting. The code blocks no longer have a frame. The strokes are smoother: no more white dots at their ends in light mode, fainter streaks in dark mode.
 * (2026-12-30) -- A code block in a table no longer has stripes.
+* (2026-12-30) -- The site title is in the script font, Rochester, by default; the serif of the headings stays a choice in the settings of the theme. The page toolbar is shorter: the buttons to save the wiki, open Commander, choose the palette or the theme and see more actions are hidden by default; tick them again in the //Tools// tab of the sidebar.
