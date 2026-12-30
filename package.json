@@ -36,7 +36,8 @@
         "$:/palette",
         "$:/layout",
         "$:/config/nikorion/layout/sidebar-shift",
-        "$:/config/nikorion/layout/editor-shift"
+        "$:/config/nikorion/layout/editor-shift",
+        "$:/config/nikorion/layout/pages"
       ],
       "plugins": [
         "src/layout"

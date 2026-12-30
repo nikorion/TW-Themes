@@ -1,0 +1,4 @@
+title: $:/plugins/nikorion/layout/images/two-pages
+type: text/vnd.tiddlywiki
+
+<svg class="tc-image-nk-layout-two-pages tc-image-button" width="22pt" height="22pt" viewBox="0 0 128 128"><path fill-rule="evenodd" d="M4 12h56v104h-56zM12 20v88h40v-88zM20 38h24v8h-24zM20 60h24v8h-24zM20 82h24v8h-24zM68 12h56v104h-56zM76 20v88h40v-88zM84 38h24v8h-24zM84 60h24v8h-24zM84 82h24v8h-24z"/></svg>

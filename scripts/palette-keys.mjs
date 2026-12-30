@@ -34,7 +34,7 @@ export const KEYS = {
 	"notification-background": "message-bg", "notification-border": "notification-line",
 	"page-background": "bg-2", "pre-background": "inset", "pre-border": "ui", "primary": "link",
 	"selection-background": "=nk-selection-bg", "selection-foreground": "=nk-selection-tx", "select-tag-background": "=background", "select-tag-foreground": "=foreground",
-	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "icon",
+	"sidebar-button-foreground": "=foreground", "sidebar-controls-foreground-hover": "tx", "sidebar-controls-foreground": "tx-muted-2",
 	"sidebar-foreground-shadow": "transparent", "sidebar-foreground": "tx-2", "sidebar-muted-foreground-hover": "tx", "sidebar-muted-foreground": "tx-muted-2",
 	"sidebar-tab-background-selected": "=page-background", "sidebar-tab-background": "surface", "sidebar-tab-border-selected": "=tab-border-selected", "sidebar-tab-border": "=tab-border",
 	"sidebar-tab-divider": "tab-line", "sidebar-tab-foreground-selected": "", "sidebar-tab-foreground": "=tab-foreground",

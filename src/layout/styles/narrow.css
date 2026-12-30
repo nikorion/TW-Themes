@@ -11,6 +11,10 @@
 html button.nk-layout-splitter-reset {
 	display: none;
 }
+/* No room for two tiddlers side by side, or a theme that does not say how wide a sheet is (modules/pages.js) */
+html:not(.nk-layout-room-for-two) button.nk-layout-pages-button {
+	display: none !important;
+}
 .tc-sidebar-header:has(.nk-layout-tabs-button[aria-expanded="false"]) .tc-sidebar-lists.tc-sidebar-tabs {
 	display: none;
 }

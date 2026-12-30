@@ -29,6 +29,7 @@ wiki/tiddlers/system/$__palette.tid
 # Layout chosen in the dev wiki and places of the lines of nikorion Layout (its default is in the plugin)
 wiki/tiddlers/system/$__layout.tid
 wiki/tiddlers/system/$__config_nikorion_layout_*-shift.tid
+wiki/tiddlers/system/$__config_nikorion_layout_pages.tid
 
 # Page of `pnpm check`
 .check/

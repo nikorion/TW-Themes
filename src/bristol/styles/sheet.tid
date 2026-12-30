@@ -19,6 +19,7 @@ type: text/vnd.tiddlywiki
 :root {
 	--nk-line-length: calc(36.9 * var(--tp-body-font-size, 16px)); /* 90 characters */
 	--nk-sheet-inset: 30px;
+	--nk-page-width: calc(var(--nk-line-length) + 86px + var(--nk-sheet-edge, 0px)); /* a sheet of prose when nikorion Layout shows two side by side: margins of 42px (styles/density) */
 	--nk-title-overhang: 0px; /* how far the buttons of the title go into the margin of the sheet */
 	--nk-title-raise: 0px; /* how far they go up into its top margin, when the title is under them */
 }

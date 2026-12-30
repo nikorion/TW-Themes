@@ -34,7 +34,7 @@ let river = null, // the story river followed
 	drag = null, // {pointerId, grab}
 	naming = null, // timer: the title stays a moment after the finger has left
 	scale = 1, // of the drawing, vertically
-	places = []; // {top, bottom, title} of each tiddler in the drawing
+	places = []; // {top, bottom, left, right, title} of each tiddler in the drawing
 
 function query(selector) {
 	return document.querySelector(selector);
@@ -95,7 +95,7 @@ function draw() {
 		}
 		const sheet = box(rect),
 			title = frame.querySelector(".tc-title");
-		places.push({top: sheet.y, bottom: sheet.y + sheet.height, title: frame.getAttribute("data-tiddler-title")});
+		places.push({top: sheet.y, bottom: sheet.y + sheet.height, left: sheet.x, right: sheet.x + sheet.width, title: frame.getAttribute("data-tiddler-title")});
 		fill(colours.sheet, 1, sheet.x, sheet.y, sheet.width, sheet.height);
 		if(title) {
 			// From the top of the sheet: a sticky title may stand elsewhere at this moment
@@ -206,8 +206,12 @@ function name(event) {
 		return;
 	}
 	clearTimeout(naming);
-	const y = map ? event.clientY - map.getBoundingClientRect().top : 0,
-		place = map && places.find((p) => y >= p.top && y <= p.bottom);
+	const box = map && map.getBoundingClientRect(),
+		x = map ? event.clientX - box.left : 0,
+		y = map ? event.clientY - box.top : 0,
+		away = (p) => Math.max(p.left - x, x - p.right, 0),
+		// Two side by side: the nearer one
+		place = map && places.filter((p) => y >= p.top && y <= p.bottom).sort((a, b) => away(a) - away(b))[0];
 	label.hidden = !place;
 	if(place) {
 		label.textContent = place.title;

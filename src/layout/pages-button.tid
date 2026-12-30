@@ -1,0 +1,26 @@
+title: $:/plugins/nikorion/layout/pages-button
+tags: $:/tags/PageControls
+caption: {{$:/plugins/nikorion/layout/images/two-pages}} <<layout-lingo-text "Pages/Caption">>
+description: <<layout-lingo-text "Pages/Description">>
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<!-- One tiddler or two in a row; the button shows what a click gives. Hidden without the room for two (modules/pages.js) -->
+<%if [{$:/layout}match[$:/plugins/nikorion/layout/layout]] %>
+<$let _setting="$:/config/nikorion/layout/pages"
+	_class={{{ [<tv-config-toolbar-class>] nk-layout-pages-button +[join[ ]] }}}>
+<%if [<_setting>get[text]match[2]] %>
+<$button class=<<_class>> tooltip=<<layout-lingo-text "Pages/One">> aria-label=<<layout-lingo-text "Pages/One">>>
+<$action-deletetiddler $tiddler=<<_setting>>/>
+<%if [<tv-config-toolbar-icons>match[yes]] %>{{$:/plugins/nikorion/layout/images/one-page}}<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %><span class="tc-btn-text"><$text text=<<layout-lingo-text "Pages/One">>/></span><%endif%>
+</$button>
+<%else%>
+<$button class=<<_class>> tooltip=<<layout-lingo-text "Pages/Two">> aria-label=<<layout-lingo-text "Pages/Two">>>
+<$action-setfield $tiddler=<<_setting>> text="2"/>
+<%if [<tv-config-toolbar-icons>match[yes]] %>{{$:/plugins/nikorion/layout/images/two-pages}}<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %><span class="tc-btn-text"><$text text=<<layout-lingo-text "Pages/Two">>/></span><%endif%>
+</$button>
+<%endif%>
+</$let>
+<%endif%>

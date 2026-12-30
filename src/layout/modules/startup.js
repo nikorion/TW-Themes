@@ -73,8 +73,8 @@ function updateOverscroll(scroller) {
 }
 
 /*
- * True when `element` belongs to the FIRST tiddler frame of the story river (no other
- * .tc-tiddler-frame sibling before it). Used to special-case the scroll destination: the
+ * True when `element` belongs to the FIRST tiddler frame of the story river, or to the one beside it
+ * (two pages, styles/pages.css). Used to special-case the scroll destination: the
  * first tiddler should land at scrollTop 0, so the full 42px resting margin-top of
  * .story-backdrop shows above it, instead of the smaller post-click scroll-margin-top gap.
  */
@@ -83,14 +83,13 @@ function isFirstStoryFrame(element) {
 	if(!frame) {
 		return false;
 	}
-	var node = frame.previousElementSibling;
-	while(node) {
+	var first = frame;
+	for(var node = frame.previousElementSibling; node; node = node.previousElementSibling) {
 		if(node.classList.contains("tc-tiddler-frame")) {
-			return false;
+			first = node;
 		}
-		node = node.previousElementSibling;
 	}
-	return true;
+	return first === frame || Math.abs(first.getBoundingClientRect().top - frame.getBoundingClientRect().top) < 1;
 }
 
 /*

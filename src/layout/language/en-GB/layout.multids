@@ -8,5 +8,9 @@ Splitter/Hint: Drag to share the width between the story and the sidebar. Double
 Splitter/Reset: Back to the usual widths
 Tabs/Show: Show the tabs
 Tabs/Hide: Hide the tabs
+Pages/Caption: One page or two
+Pages/Description: Show the tiddlers one under the other, or two side by side
+Pages/Two: Two pages side by side
+Pages/One: One page
 EditorLine/Label: Width of the preview
 EditorLine/Hint: Drag to share the width between the text and its preview. Double-click: back to the usual widths.

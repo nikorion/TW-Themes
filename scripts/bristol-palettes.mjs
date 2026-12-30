@@ -60,7 +60,7 @@ const NAVY = degrees("#182955"); // the titles of Vanilla
 const VEIL = { light: "#00000007", dark: "#00000040" };
 const MERGED = {
 	light: {
-		"blue-675": "blue-689", "blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
+		"blue-671": "blue-686", "red-652": "red-666", "base-700": "base-719", "base-685": "base-719",
 		"green-429": "green-456", "yellow-428": "yellow-459",
 	},
 	dark: {
@@ -69,6 +69,10 @@ const MERGED = {
 		"yellow-349": "yellow-336",
 	},
 };
+
+// A colour that takes the tone chosen for it once all the others are computed from it, and the number of that tone: the internal links, chosen on a
+// board (2026-12-27). On a tinted ground and on the panels at the sides, a deeper one (highlight-link).
+const CHOSEN = { light: { "blue-675": ["blue-689", "#0E4E94"] }, dark: {} };
 
 // ---------- One variant ----------
 
@@ -130,7 +134,9 @@ function build(mode) {
 	// 7:1 since 2026-12-30 (level AAA for every text), and no more, so that it stays apart from the body text: one tone for the
 	// paper, one for the page, the fields and the tinted grounds, one for the darker ones (choice of the user, on a board)
 	set("tx-muted", "base", text(0.6, 0, "base", by(["bg"], ["bg", "bg-2"]).map((b) => [hex(b), 7, 60])));
-	set("tx-muted-2", "base", by(text(0.6, 0, "base", [hex("bg-2"), hex("field-bg"), states.red, states.blue].map((b) => [b, 7, 60])), hex("tx-muted")));
+	// The page under the light grey of the sidebar: 5% of the text (src/layout/styles/styles.tid)
+	const SIDE = toHex(over({ ...parse(TX), a: 0.05 }, parse(hex("bg-2"))));
+	set("tx-muted-2", "base", by(text(0.6, 0, "base", [hex("bg-2"), SIDE, hex("field-bg"), states.red, states.blue].map((b) => [b, 7, 60])), hex("tx-muted")));
 	set("tx-muted-strong", "base", text(0.6, 0, "base", [...["surface", "surface-2", "panel-bg"].map(hex), states.red, states.blue].map((b) => [b, 7, 60])));
 	// Borders of the fields and buttons at 7:1; icons at Lc 60 too, in dark mode the tone of the muted text (choice of the
 	// user, 2026-12-27, on a board; Lc 52 before)
@@ -207,7 +213,7 @@ function build(mode) {
 	const grounds = tints.filter((l) => /-(body|thead-\w+):|^nk-thead-\w+:/.test(l)).map((l) => l.split(": ")[1]);
 	// The same links on a tinted ground, a little deeper in light mode where it needs it
 	for (const [role, tone] of Object.entries(LINKS)) {
-		const on = [...grounds, ...["bg-2", "surface", "alert-bg", "message-bg", "footnote-bg", "highlight-bg"].map(hex)];
+		const on = [...grounds, ...["bg-2", "surface", "alert-bg", "message-bg", "footnote-bg", "highlight-bg"].map(hex), SIDE];
 		set(`highlight-${role}`, tone[0], link(tone, toOklch(hex(role))[0], on, true));
 	}
 
@@ -306,7 +312,12 @@ function build(mode) {
 	const selectionTx = name("base", SCALES.base[by("black", "white")]);
 
 	// The near duplicates, once every colour has its name; a name that changed is an error, not a merge silently lost
-	const merged = MERGED[mode];
+	const merged = { ...MERGED[mode] };
+	for (const [name, [kept, tone]] of Object.entries(CHOSEN[mode])) {
+		if (!base.has(name) || base.has(kept)) throw new Error(`${mode}: no ${name}, or ${kept} already there (CHOSEN)`);
+		base.set(kept, tone);
+		merged[name] = kept;
+	}
 	for (const [gone, kept] of Object.entries(merged)) {
 		if (!base.has(gone) || !base.has(kept)) throw new Error(`${mode}: no ${base.has(gone) ? kept : gone} to merge (MERGED)`);
 		base.delete(gone);

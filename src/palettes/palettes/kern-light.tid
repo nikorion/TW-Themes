@@ -425,7 +425,7 @@ sidebar-tab-border: <<colour tab-border>>
 sidebar-tab-divider: <<colour nk-tab-line>>
 sidebar-tab-foreground-selected:
 sidebar-tab-foreground: <<colour tab-foreground>>
-sidebar-tiddler-link-foreground-hover: <<colour primary>>
+sidebar-tiddler-link-foreground-hover: <<colour nk-highlight-link>>
 sidebar-tiddler-link-foreground: <<colour nk-tx-2>>
 site-title-foreground: <<colour nk-site-title>>
 stability-stable: <<colour nk-success-tx>>

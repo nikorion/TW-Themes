@@ -1,0 +1,4 @@
+title: $:/plugins/nikorion/layout/images/one-page
+type: text/vnd.tiddlywiki
+
+<svg class="tc-image-nk-layout-one-page tc-image-button" width="22pt" height="22pt" viewBox="0 0 128 128"><path fill-rule="evenodd" d="M24 12h80v104h-80zM32 20v88h64v-88zM40 38h48v8h-48zM40 60h48v8h-48zM40 82h48v8h-48z"/></svg>

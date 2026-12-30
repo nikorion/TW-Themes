@@ -20,6 +20,7 @@ type: text/vnd.tiddlywiki
 	{{$:/plugins/nikorion/layout/styles/splitter.css}}
 	{{$:/plugins/nikorion/layout/styles/scrollbar.css}}
 	{{$:/plugins/nikorion/layout/styles/editor.css}}
+	{{$:/plugins/nikorion/layout/styles/pages.css}}
 
 	/* Defaults are shipped as shadow tiddlers (default-config.multids) at these
 	   same config titles: a real tiddler of the same title overrides the shadow,
@@ -99,6 +100,13 @@ type: text/vnd.tiddlywiki
 		padding-left: 42px;
 		padding-right: 42px;
 		transition: none; /* the tiddlers follow the line without delay */
+	}
+	/* A light grey over the page, on both sides of the tiddlers (choice of the user, 2026-12-30, on a board; 9% refused, some
+	   text fell under 7:1): the page and its grain show through. 5% of the text, so darker in a light palette, lighter
+	   in a dark one. The same 5% in scripts/palettes.mjs, which checks the text that stands on it. */
+	html .tc-sidebar-scrollable,
+	.nk-layout-overview {
+		background: color-mix(in srgb, var(--tpc-foreground) 5%, transparent);
 	}
 	html .tc-sidebar-scrollable {
 		left: 0;

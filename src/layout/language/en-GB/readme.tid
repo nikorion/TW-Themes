@@ -30,6 +30,14 @@ The sidebar stands at the left, the tiddlers take all the rest, each one in the 
 
 At the right, an overview shows the whole height of the story in small, with the part on display. Click anywhere in it to go there, or drag it; the title of the tiddler under the pointer is shown beside it. It takes the place of the scrollbar, which comes back while a tiddler is being edited, and in a window under 1240 pixels wide.
 
+! One page or two
+
+A button of the sidebar shows the tiddlers one under the other, or two side by side. A tiddler too wide to share its row (a table, tabs, a draft) has one of its own.
+
+* The button is there only when two tiddlers fit in the window with their lines of text whole: from about 1920 pixels wide with the nikorion themes. It takes a theme that gives the width of a page (`--nk-page-width`), and it is hidden in the zoomin story view.
+* A sidebar made wider gives way to the second page, then takes its width back with a single one.
+* The choice is kept in the wiki (`$:/config/nikorion/layout/pages`). In a window too narrow, the tiddlers stay one under the other.
+
 ! The lines to drag
 
 One shares the width between the sidebar and the tiddlers, the other between the text of a draft and its preview. The widths chosen are kept in the wiki (`$:/config/nikorion/layout/sidebar-shift` and `editor-shift`).

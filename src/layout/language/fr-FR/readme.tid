@@ -30,6 +30,14 @@ La barre latérale est à gauche, les tiddlers prennent tout le reste, chacun au
 
 À droite, un aperçu montre en petit toute la hauteur des tiddlers ouverts, avec la partie affichée. Cliquez n’importe où pour y aller, ou faites-le glisser ; le titre du tiddler survolé s’affiche à côté. Il remplace la barre de défilement, qui revient pendant l’édition d’un tiddler et dans une fenêtre de moins de 1240 pixels de large.
 
+! Une page ou deux
+
+Un bouton de la barre latérale affiche les tiddlers l’un sous l’autre, ou deux côte à côte. Un tiddler trop large pour partager sa ligne (un tableau, des onglets, un brouillon) reste seul sur la sienne.
+
+* Le bouton n’apparaît que si deux tiddlers tiennent dans la fenêtre sans raccourcir leurs lignes de texte : à partir de 1920 pixels de large environ avec les thèmes de nikorion. Il faut un thème qui donne la largeur d’une page (`--nk-page-width`), et il est masqué dans la vue « zoomin ».
+* Une barre latérale élargie se resserre pour laisser la place à la seconde page, puis reprend sa largeur au retour à une seule.
+* Le choix est gardé dans le wiki (`$:/config/nikorion/layout/pages`). Dans une fenêtre trop étroite, les tiddlers restent l’un sous l’autre.
+
 ! Les lignes à faire glisser
 
 L’une partage la largeur entre la barre latérale et les tiddlers, l’autre entre le texte d’un brouillon et son aperçu. Les largeurs choisies sont gardées dans le wiki (`$:/config/nikorion/layout/sidebar-shift` et `editor-shift`).

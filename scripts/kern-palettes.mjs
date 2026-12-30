@@ -335,7 +335,7 @@ const KEYS = {
 	"sidebar-tab-divider": "tab-line",
 	"sidebar-tab-foreground-selected": "",
 	"sidebar-tab-foreground": "=tab-foreground",
-	"sidebar-tiddler-link-foreground-hover": "=primary",
+	"sidebar-tiddler-link-foreground-hover": ["highlight-link", "=primary"],
 	"sidebar-tiddler-link-foreground": "tx-2",
 	"site-title-foreground": "site-title",
 	"stability-stable": "success-tx",

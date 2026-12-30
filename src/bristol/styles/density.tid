@@ -220,6 +220,10 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		min-height: 36px;
 		margin-inline: 0;
 	}
+	/* 1px less for those of the page: seven stand in one row of the sidebar at rest, with that of nikorion Layout */
+	html:root body.tc-body .tc-page-controls button.tc-btn-invisible:not(.tc-drop-down *) {
+		min-width: 43px;
+	}
 	/* those of a tiddler closer, for the room of its title (choice of the user, 2026-12-30) */
 	html:root body.tc-body .tc-tiddler-controls button.tc-btn-invisible:not(.tc-drop-down *) {
 		min-width: 36px;
@@ -341,6 +345,14 @@ html:root body.tc-body .tc-chooser-item a.tc-tiddlylink {
 		}
 		html:root {
 			--nk-sheet-inset: 114px; /* these margins and the borders (styles/sheet) */
+		}
+		/* Two tiddlers side by side (nikorion Layout): tighter margins, so that both fit in a window of 1920px with the
+		   sidebar at its usual width (choice of the user, 2026-12-30, on a board) */
+		html:root.nk-layout-two-pages body.tc-body .tc-tiddler-frame {
+			padding-inline: 42px;
+		}
+		html:root.nk-layout-two-pages {
+			--nk-sheet-inset: 86px;
 		}
 		html:root body.tc-body .tc-story-river {
 			padding-top: 22px;

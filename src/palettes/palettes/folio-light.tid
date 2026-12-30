@@ -412,7 +412,7 @@ select-tag-background: <<colour background>>
 select-tag-foreground: <<colour foreground>>
 sidebar-button-foreground: <<colour foreground>>
 sidebar-controls-foreground-hover: <<colour nk-tx>>
-sidebar-controls-foreground: <<colour nk-icon>>
+sidebar-controls-foreground: <<colour nk-tx-muted-2>>
 sidebar-foreground-shadow: transparent
 sidebar-foreground: <<colour nk-tx-2>>
 sidebar-muted-foreground-hover: <<colour nk-tx>>

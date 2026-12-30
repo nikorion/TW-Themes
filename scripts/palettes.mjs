@@ -350,6 +350,11 @@ const pairs = [
 		.map((k) => [`nk-hl-${k}`, "tiddler-editor-background", 7, 75]),
 ];
 
+// The sidebar and the overview of nikorion Layout: the page under a light grey, 5% of the text
+// (src/layout/styles/styles.tid). What stands there has the levels it has on the page.
+const SIDE_PANEL = "side panel", SIDE_SHADE = 0.05;
+const onSidePanel = ([t, b]) => b === "page-background" && /^(sidebar-|site-title|nk-tx-muted-2|nk-highlight-link)/.test(t);
+
 // ---------- Main ----------
 
 // The Vanilla palette of the installed core (the keys every palette is expected to have)
@@ -404,12 +409,14 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 		const themePairs = autoInfo.apca
 			? pairs.map(([t, b, r, lc]) => [t, b, level((autoInfo.ratios || {})[`${t}|${b}`] ?? r), level(autoInfo.apca[`${t}|${b}`] ?? lc)]).concat((autoInfo.pairs || []).map(([t, b, r, lc]) => [t, b, level(r), level(lc)]))
 			: pairs.map(([t, b, r, lc]) => [t, b, level(r), level(lc)]);
+		themePairs.push(...themePairs.filter(onSidePanel).map(([t, , r, lc]) => [t, SIDE_PANEL, r, lc]));
+		const sidePanel = toHex(over({ ...parse(resolve(pal, "foreground")), a: SIDE_SHADE }, pageBg));
 		const discomfort = new Map(); // message -> first pair it was seen on
 		for (const [t, b, minRatio, lcOfPair] of themePairs) {
 			const minLc = autoInfo.minLc && lcOfPair >= 45 && !/title/.test(t) ? Math.max(lcOfPair, autoInfo.minLc) : lcOfPair;
 			// "a~b": 60% of a, 40% of b
 			const [own, other] = t.split("~").map((k) => resolve(pal, k));
-			const tv = other ? toHex(over({ ...parse(own), a: 0.6 }, parse(other))) : own === "currentColor" ? resolve(pal, "foreground") : own, bv = resolve(pal, b);
+			const tv = other ? toHex(over({ ...parse(own), a: 0.6 }, parse(other))) : own === "currentColor" ? resolve(pal, "foreground") : own, bv = b === SIDE_PANEL ? sidePanel : resolve(pal, b);
 			// An optional key the palette does not have (nk-search-bg, for one): nothing to check here
 			if ((t.startsWith("nk-") && tv === null) || (b.startsWith("nk-") && bv === null)) continue;
 			// A key set to transparent paints nothing (nk-head-ray in light mode): nothing to check

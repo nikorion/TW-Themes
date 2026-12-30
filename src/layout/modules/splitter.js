@@ -22,7 +22,8 @@ exports.synchronous = true;
  * a move and deleted at rest; no stylesheet reads it, so that a move never recomputes the
  * stylesheets of the wiki.
  */
-const VANILLA = "$:/themes/tiddlywiki/vanilla/", // settings of the widths
+const pages = require("$:/plugins/nikorion/layout/pages.js"),
+	VANILLA = "$:/themes/tiddlywiki/vanilla/", // settings of the widths
 	RIVER_MIN = 460, // px, narrowest story river, its margins included, where the theme sets no length of line
 	SIDEBAR_MIN = 260, // px, narrowest sidebar
 	SIDEBAR_SHARE = 0.5, // of the window, widest sidebar
@@ -87,9 +88,15 @@ function tableWidths(river) {
 	return natural.widths;
 }
 
+/* Width of the river once the draft is closed: while one is open, the overview leaves its room */
+function riverWidth(river) {
+	const end = root.clientWidth - river.getBoundingClientRect().right;
+	return widthOf(river) - Math.max(0, lengthOf(getComputedStyle(root), "--nk-layout-overview") - end);
+}
+
 /*
  * The room that the river can give: down to a sheet of prose with its lines whole (--nk-line-length, the nikorion
- * themes) and to the widest table of the open tiddlers, so that nothing wraps. A table that already lacks room with the
+ * themes), to two side by side in this mode (pages.js), and to the widest table of the open tiddlers, so that nothing wraps. A table that already lacks room with the
  * line at rest does not count: it would forbid any move. As when reading: while a draft is open the overview
  * leaves its room, which it takes back when the draft is closed.
  */
@@ -97,15 +104,14 @@ function riverRoom(river, shift) {
 	const page = getComputedStyle(root),
 		length = lengthOf(page, "--nk-line-length"),
 		frame = river.querySelector(".tc-tiddler-frame"),
-		end = root.clientWidth - river.getBoundingClientRect().right,
-		room = widthOf(river) - Math.max(0, lengthOf(page, "--nk-layout-overview") - end);
+		room = riverWidth(river);
 	if(!length || !frame) {
 		return room - RIVER_MIN;
 	}
 	const margins = around(river),
 		atRest = room + shift - margins,
 		tables = tableWidths(river).filter((width) => width <= atRest);
-	return room - Math.ceil(margins + Math.max(length + around(frame), ...tables));
+	return room - Math.ceil(margins + Math.max(length + around(frame), pages.needed(), ...tables));
 }
 
 function reducedMotion() {
@@ -354,15 +360,24 @@ function listen() {
 		}
 		LINES.forEach(function(line) {
 			if(changes[line.title] && !drag && stored(line) !== line.wanted) {
-				line.wanted = Math.round(stored(line));
+				const range = line.measure(line); // that window may have had more room than this one
+				line.wanted = Math.round(range ? clamp(stored(line), range) : stored(line));
 				animate(line);
 			}
 		});
 		// Width of the theme, sidebar shown again, other theme: once the page is redrawn
-		if(Object.keys(changes).some((title) => title.startsWith(VANILLA) || title === "$:/state/sidebar" || title === "$:/theme" || title === "$:/layout")) {
+		if(Object.keys(changes).some((title) => title.startsWith(VANILLA) || title === "$:/state/sidebar" || title === "$:/view" || title === pages.SETTING || title === "$:/theme" || title === "$:/layout")) {
 			requestAnimationFrame(() => requestAnimationFrame(fit));
 		}
 	});
+}
+
+/* One tiddler or two in a row, according to the setting and to the room */
+function updatePages() {
+	const river = query(".tc-story-river"),
+		shift = query(sidebarLine.selector) ? sidebarLine.current : 0, // 0 too when the sidebar is hidden
+		wide = river && getComputedStyle(document.body).overflowY === "hidden"; // narrow.css otherwise
+	pages.update(wide ? riverWidth(river) + shift - around(river) : null);
 }
 
 /*
@@ -371,6 +386,7 @@ function listen() {
  */
 function fit() {
 	if(!drag) {
+		updatePages();
 		const range = sidebarLine.measure(sidebarLine);
 		display(sidebarLine, range ? clamp(stored(sidebarLine), range) : 0);
 		sidebarLine.wanted = Math.round(sidebarLine.current);
