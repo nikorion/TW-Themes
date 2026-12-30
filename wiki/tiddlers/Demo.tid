@@ -1,40 +1,17 @@
 created: 20261203120000000
 creator: nikorion
-modified: 20261229120000000
+modified: 20261230003809541
 modifier: nikorion
 title: Demo
 type: text/vnd.tiddlywiki
-
-\procedure demo-wikitext()
-!!! WikiText
-
-''Bold'', //italic//, @@marked@@, `code`, [[a link|Dashboard]], a filter: {{{ [!is[system]sort[title]limit[2]] }}}
-
-<style>
-.demo-nested { font-style: italic; } /* CSS */
-</style>
-<div class="demo-nested" style="font-weight: 600;">HTML, <$text text={{{ [[a widget]uppercase[]] }}}/></div>
-\end demo-wikitext
-
-\procedure demo-source()
-$(demo-wikitext)$
-
-```tiddlywiki
-\procedure greet(name:"you") Hello ''<<name>>''
-$(demo-wikitext)$
-```
-
-```js
-// JavaScript
-const dense = notes.filter((note) => /^PKM/.test(note.title) && note.words >= 42).map(({ title }) => `${title}!`);
-```
-\end demo-source
 
 <!--
 Two parts, never mixed: first what TiddlyWiki and the themes provide, then what other plugins add. Each element is
 shown once; its headings are the samples of h1, h2 and h3. The words are in language/<lang>/demo.multids: the second
 part takes up those of the first wherever it can. The frame of the code blocks comes from TW-Components, so the
 first part only has a block without a language.
+Short elements stand side by side (nk-themes-columns, $:/nikorion/themes/styles) to keep the page short.
+The sample of Highlight and TW-Editor is a page of its own, Highlight demo, opened from here in the editor.
 The tables have the look of the theme: only the tints of their headings are shown (thead-*), not the grids (table-*).
 -->
 <<dev-lingo "Demo/Intro" mode="block">>
@@ -43,16 +20,36 @@ The tables have the look of the theme: only the tints of their headings are show
 
 !! <<dev-lingo "Demo/Text">>
 
+<div class="nk-themes-columns">
+
+<div>
+
 <<dev-lingo "Demo/Body" mode="block">>
+
+</div>
+
+<div>
 
 <<dev-lingo "Demo/Links" mode="block">>
 
+</div>
+
+</div>
+
 !!! <<dev-lingo "Demo/Lists">>
+
+<div class="nk-themes-columns">
+
+<div>
 
 * <<dev-lingo "Demo/Item">>
 ** <<dev-lingo "Demo/Nested">>
 *# <<dev-lingo "Demo/Step1">>
 *# <<dev-lingo "Demo/Step2">>
+
+</div>
+
+<div>
 
 ; <<dev-lingo "Demo/Term">>
 : <<dev-lingo "Demo/Definition">>
@@ -60,6 +57,10 @@ The tables have the look of the theme: only the tints of their headings are show
 <<<
 <<dev-lingo "Demo/Quote">>
 <<<
+
+</div>
+
+</div>
 
 ---
 
@@ -70,6 +71,10 @@ The tables have the look of the theme: only the tints of their headings are show
 |<<dev-lingo "Demo/Row1Note">> |<<dev-lingo "Demo/Row1Kind">> |<<tag PKM>> <<tag Typography>> |2026-12-02 |2026-12-12 | 284|<<dev-lingo "Demo/Row1Summary">> |
 |<<dev-lingo "Demo/Row2Note">> |<<dev-lingo "Demo/Row2Kind">> |<<tag Colour>> |2026-12-08 |2026-12-11 | 517|<<dev-lingo "Demo/Row2Summary">> |
 |<<dev-lingo "Demo/Total">> |<|<|<|<| 801| |f
+
+<div class="nk-themes-columns">
+
+<div>
 
 ```
 plain text, no language: a long line and a long token wrap inside the block, which never scrolls sideways
@@ -84,12 +89,24 @@ https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/to
 
 </$let>
 
+</div>
+
+<div>
+
 <figure>
 [img[Demo/Picture]]
 <figcaption><<dev-lingo "Demo/Figure">></figcaption>
 </figure>
 
+</div>
+
+</div>
+
 !! <<dev-lingo "Demo/Controls">>
+
+<div class="nk-themes-columns">
+
+<div>
 
 <$button message="tm-notify" param="Demo/Notice"><<dev-lingo "Demo/Notify">></$button> <$button message="tm-modal" param="Demo/Modal"><<dev-lingo "Demo/OpenModal">></$button> <<dev-lingo "Demo/ButtonKinds">>
 
@@ -102,9 +119,17 @@ https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/to
 <<dev-lingo "Demo/Hidden">>
 </details>
 
+</div>
+
+<div>
+
 <<tabs "[[Demo/Tab 1]] [[Demo/Tab 2]]" "Demo/Tab 1" "$:/state/demo/tabs">>
 
 <<tabs "[[Demo/Tab 1]] [[Demo/Tab 2]]" "Demo/Tab 1" "$:/state/demo/vertical-tabs" "tc-vertical">>
+
+</div>
+
+</div>
 
 ! <<dev-lingo "Demo/Plugins">>
 
@@ -124,18 +149,35 @@ https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/to
 
 <<callout type="question" fold="closed" title=<<dev-lingo-text "Demo/Fold">> src=<<dev-lingo-text "Demo/Hidden">> >>
 
-</div>
-
 <<callout type="info" fold="open" title=<<dev-lingo-text "Demo/Text">> src=<<dev-lingo-text "Demo/Links">> >>
 
+</div>
+
+<div class="nk-themes-columns">
+
+<div>
+
 <<dev-lingo "Demo/Inline" mode="block">>
+
+</div>
+
+<div>
 
 <div class="card-group">
 <<card header=<<dev-lingo-text "Demo/Term">> text=<<dev-lingo-text "Demo/Definition">> >>
 <<card img="Demo/Picture" alt=<<dev-lingo-text "Demo/Figure">> text=<<dev-lingo-text "Demo/Figure">> >>
 </div>
 
+</div>
+
+</div>
+
 <div class="side-by-side">
+
+||k
+|!//Default// |h
+|[[Demo]] |
+|<<dev-lingo "Demo/Total">> |f
 
 |thead-red|k
 |!thead-red |h
@@ -184,6 +226,10 @@ https://example.org/a/very/long/path/without/any/space/to/check/that/a/single/to
 
 </div>
 
+<div class="nk-themes-columns">
+
+<div>
+
 @@.nk-table-block
 Dune,1965,***,x
 Emma,1815,**,-
@@ -192,32 +238,35 @@ Ulysses,1922,*,x
 
 <<table header:"no" sortType:"alphanumeric number" format:"text text rate checkbox">>
 
+</div>
+
+<div>
+
 ```sh Linux title="install.sh" {1}
 sudo apt install nodejs
 npm install -g tiddlywiki
 ```
 
-```powershell Windows
+```powershell Windows title="install.ps1" {2}
 winget install OpenJS.NodeJS
 npm install -g tiddlywiki
 ```
+
+</div>
+
+</div>
+
+!! Dynamic Table
+
+<<dyntable filter:"Dashboard Demo Inventory" fields:"title creator modified" stateTiddler:"Demo/pages" editButton:"no">>
 
 !! Highlight, Editor
 
 <<dev-lingo "Demo/Editor" mode="block">>
 
-<$let demo-code={{{ [<demo-source>substitute[]] }}}>
-
-<$transclude $tiddler="$:/state/demo/code" $mode="block">
-
-<<demo-code>>
-
-</$transclude>
-
-<$edit tiddler="$:/state/demo/code" mode="prose" default=<<demo-code>> class="tc-edit-texteditor"/>
-
-</$let>
-
-!! Dynamic Table
-
-<<dyntable filter:"Dashboard Demo Inventory" fields:"title creator modified" stateTiddler:"Demo/pages" editButton:"no">>
+<!-- Opened first, so that the draft comes below this page and not at the top of the story -->
+<$button class="tc-btn-invisible tc-tiddlylink">
+<$action-navigate $to="Highlight demo"/>
+<$action-sendmessage $message="tm-edit-tiddler" $param="Highlight demo"/>
+<<dev-lingo "Demo/EditorOpen">>
+</$button>

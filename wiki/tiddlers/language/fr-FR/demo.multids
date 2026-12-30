@@ -52,4 +52,5 @@ Plugins: Autres plugins
 PluginsNote: Rien de ce qui suit ne vient de TiddlyWiki seul ni des thèmes : il faut le plugin nommé dans le titre. Les thèmes donnent seulement leurs couleurs à ces éléments.
 Untitled: Un callout sans son titre.
 Inline: Badges : <<badge info "Nouveau">> <<badge success "Testé">> <<badge warning "Fragile">> <<badge danger "Cassé">> <<badge src:"Brouillon">>. Un texte étudié : <<ex "Elle @@est@@ ~~a~~ rentrée.">> Un lien vers Wikipédia : [[https://fr.wikipedia.org/wiki/Typographie]].
-Editor: Le même texte dans la note, puis dans l’éditeur de TW-Editor. Hors d’un bloc de code, la note met le WikiText en forme et l’éditeur, en mode prose, s’en approche ; dans un bloc, les deux affichent le code, avec les mêmes couleurs. Chaque langage imbriqué garde les siennes : filtre, HTML, CSS, JavaScript. Modifiez le texte dans l’éditeur, la note suit.
+Editor: Le même WikiText et le même code dans une note et dans TW-Editor, chaque langage imbriqué avec ses couleurs : filtre, HTML, CSS, JavaScript. La page s’ouvre dans l’éditeur, en mode prose ; le bouton d’aperçu de sa barre d’outils montre la note à côté.
+EditorOpen: Ouvrir Highlight demo dans l’éditeur

@@ -1,0 +1,33 @@
+created: 20261230000000000
+creator: nikorion
+modified: 20261230001932150
+modifier: nikorion
+title: Highlight demo
+type: text/vnd.tiddlywiki
+
+!!! WikiText
+
+''Bold'', //italic//, @@marked@@, `code`, [[a link|Dashboard]], a filter: {{{ [!is[system]sort[title]limit[2]] }}}
+
+<style>
+.demo-nested { font-style: italic; } /* CSS */
+</style>
+<div class="demo-nested" style="font-weight: 600;">HTML, <$text text={{{ [[a widget]uppercase[]] }}}/></div>
+
+```tiddlywiki
+\procedure greet(name:"you") Hello ''<<name>>''
+
+!!! WikiText
+
+''Bold'', //italic//, @@marked@@, `code`, [[a link|Dashboard]], a filter: {{{ [!is[system]sort[title]limit[2]] }}}
+
+<style>
+.demo-nested { font-style: italic; } /* CSS */
+</style>
+<div class="demo-nested" style="font-weight: 600;">HTML, <$text text={{{ [[a widget]uppercase[]] }}}/></div>
+```
+
+```js
+// JavaScript
+const dense = notes.filter((note) => /^PKM/.test(note.title) && note.words >= 42).map(({ title }) => `${title}!`);
+```
