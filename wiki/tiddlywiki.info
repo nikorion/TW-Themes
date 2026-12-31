@@ -3,7 +3,7 @@
     "plugins": [
         "nikorion/folio",
         "nikorion/kern",
-        "nikorion/bristol",
+        "nikorion/gamut",
         "nikorion/theme-base",
         "nikorion/layout",
         "nikorion/highlight-languages",
@@ -83,7 +83,7 @@
             "text/plain",
             "",
             "publishFilter",
-            "-[[$:/themes/nikorion/bristol]] -[[$:/themes/nikorion/folio]] -[[$:/plugins/nikorion/theme-base]] -[[$:/plugins/nikorion/layout]] -[[$:/config/SyncFilter]] -[[$:/config/FileSystemPaths]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/plugins/kookma/commander]] -[[$:/plugins/wikilabs/link-to-tabs]] -[[$:/plugins/wikilabs/link-to-tabs/config]] -[[$:/nikorion/themes/demo-theme.js]] -[[Edits here become the theme]] -[[Essai CodeMirror]] -[[$:/palette]] -[[$:/layout]] -[[$:/config/nikorion/layout/sidebar-shift]] -[[$:/config/nikorion/layout/editor-shift]] -[[$:/config/nikorion/layout/pages]]",
+            "-[[$:/themes/nikorion/gamut]] -[[$:/themes/nikorion/folio]] -[[$:/plugins/nikorion/theme-base]] -[[$:/plugins/nikorion/layout]] -[[$:/config/SyncFilter]] -[[$:/config/FileSystemPaths]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/plugins/kookma/commander]] -[[$:/plugins/wikilabs/link-to-tabs]] -[[$:/plugins/wikilabs/link-to-tabs/config]] -[[$:/nikorion/themes/demo-theme.js]] -[[Edits here become the theme]] -[[Essai CodeMirror]] -[[$:/palette]] -[[$:/layout]] -[[$:/config/nikorion/layout/sidebar-shift]] -[[$:/config/nikorion/layout/editor-shift]] -[[$:/config/nikorion/layout/pages]]",
             "--render",
             "$:/core/templates/tiddlywiki5.js",
             "[[tiddlywikicore-]addsuffix<version>addsuffix[.js]]",

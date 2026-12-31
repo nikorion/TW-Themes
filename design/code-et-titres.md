@@ -41,7 +41,7 @@ Dans les thèmes de ce dépôt, les liens du texte sont colorés et ne sont soul
 ### Le code en ligne dans les thèmes
 
 - Vanilla, le thème de base de TiddlyWiki : texte rouge vif (`#dd1144`), fond gris clair, bordure de 1 px, arrondi de 3 px. Source : `themes/tiddlywiki/vanilla/base.tid` du dépôt de TiddlyWiki.
-- Bristol, Folio et Kern : le même dosage discret dans les 3 thèmes, choisi le 29 décembre 2026. Le code garde la couleur du texte qui l’entoure, avec 30 % d’un ton : un gris de la palette ou, dans un callout ou un tableau, la couleur de celui-ci. Le contour (45 %) et le fond (6 %) sont des voiles translucides du même ton : ils prennent la teinte de ce qui se trouve derrière. Dans un callout coloré, un fond opaque presque noir ferait un trou. L’arrondi est de 2 px ; dans Folio, les angles sont droits. Deux couleurs ont été essayées avant dans Folio : un orange brun, qui se confondait avec les liens, puis un framboise pendant une journée.
+- Gamut, Folio et Kern : le même dosage discret dans les 3 thèmes, choisi le 29 décembre 2026. Le code garde la couleur du texte qui l’entoure, avec 30 % d’un ton : un gris de la palette ou, dans un callout ou un tableau, la couleur de celui-ci. Le contour (45 %) et le fond (6 %) sont des voiles translucides du même ton : ils prennent la teinte de ce qui se trouve derrière. Dans un callout coloré, un fond opaque presque noir ferait un trou. L’arrondi est de 2 px ; dans Folio, les angles sont droits. Deux couleurs ont été essayées avant dans Folio : un orange brun, qui se confondait avec les liens, puis un framboise pendant une journée.
 
 ### Des seuils de contraste moins stricts que pour le texte
 

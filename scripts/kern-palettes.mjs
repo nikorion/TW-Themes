@@ -58,7 +58,7 @@ const SCALES = {
 //   code and fields were one colour before): code sunk under the tiddler (#111A25), fields and editor sunk a little less
 //   (#131C28; #1B2634, above it, for a few hours the same day, now the search of the sidebar alone), the foot of a table
 //   above its head (#263345).
-// "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Bristol where the use is the
+// "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Gamut where the use is the
 // same; Kern has more of them, as its tones are finer.
 // nk-hl-*: the colours of the code, in the notes and in the editor: cold hues, one for each kind of token (choice of the
 // user, 2026-12-28, on a board; before, hues after Obsidian, with orange and yellow, on a dark block in both modes)

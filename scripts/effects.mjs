@@ -1,6 +1,6 @@
 // Tones of the visual effects of the themes (settings "Visual effects": chrome, titanium, glazed paper,
 // sparkles), computed from the tiddler and page backgrounds of a palette and held to the contrast
-// thresholds. Shared by the scripts of the 3 families (folio-, bristol- and kern-palettes.mjs).
+// thresholds. Shared by the scripts of the 3 families (folio-, gamut- and kern-palettes.mjs).
 
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 

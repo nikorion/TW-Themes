@@ -1,4 +1,4 @@
-title: $:/themes/nikorion/bristol/language/fr-FR/history
+title: $:/themes/nikorion/gamut/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
 * ''0.1.0'' (2026-12-27) -- Bonjour ! Un thème simple, proche de Vanilla : des tiddlers sans ombre à fine bordure, pas de fond de page, un léger relief pour les seuls commandes, messages et fenêtres modales, les couleurs de Vanilla rendues plus lisibles, et un mode sombre.
@@ -34,3 +34,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-31) -- Sans nikorion Layout : la barre latérale est posée sur un gris léger, et seul le contenu de son onglet défile, donc la recherche et les onglets restent visibles. Le cadre des onglets descend jusqu’en bas de la fenêtre. Un titre collant reste plus près du haut, avec une ombre dessous. L’aperçu d’un brouillon est aussi large que ses lignes et laisse le reste au texte. Dans Chrome, l’ascenseur de la page a la couleur des titres, comme dans Firefox.
 * (2026-12-31) -- Les palettes et les polices sont désormais dans un seul plugin, //nikorion Theme Base//, qui remplace //nikorion Palettes// et //nikorion Fonts// et doit être installé aussi. Il apporte aussi la ligne entre un brouillon et son aperçu, avec ou sans //nikorion Layout//.
 * (2026-12-31) -- L’essentiel de Bristol passe dans //nikorion Theme Base//, avec des réglages au choix ; rien ne change à l’écran. Le réglage des onglets principaux y passe aussi : choisissez de nouveau votre style si vous l’aviez changé.
+* (2026-12-31) -- Le thème Bristol s’appelle désormais //Gamut//, et ses palettes //Gamut (Light)//, //Gamut (Dark)// et //Gamut (Auto)//. Rien ne change à l’écran. Dans un wiki qui avait Bristol, installez Gamut, choisissez de nouveau le thème et la palette, puis supprimez Bristol.

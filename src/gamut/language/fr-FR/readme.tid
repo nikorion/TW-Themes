@@ -1,7 +1,7 @@
-title: $:/themes/nikorion/bristol/language/fr-FR/readme
+title: $:/themes/nikorion/gamut/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Bristol est un thème simple, proche de Vanilla, le thème de base de TiddlyWiki. Les tiddlers sont blancs et sans ombre, avec une fine bordure, comme les fiches bristol qui donnent son nom au thème : ni fond de page, ni texture ; seuls les commandes, les messages et les fenêtres modales ont un léger relief. Les couleurs sont celles de Vanilla, plus foncées là où elles étaient trop pâles pour bien se lire, et un mode sombre les reprend. Il a besoin du plugin //nikorion Theme Base//, comme //Folio// et //Kern//.
+Gamut est un thème simple, proche de Vanilla, le thème de base de TiddlyWiki. Le gamut est l’ensemble des couleurs qu’un écran ou une encre peut rendre. Les tiddlers sont blancs et sans ombre, avec une fine bordure : ni fond de page, ni texture ; seuls les commandes, les messages et les fenêtres modales ont un léger relief. Les couleurs sont celles de Vanilla, plus foncées là où elles étaient trop pâles pour bien se lire, et un mode sombre les reprend. Il a besoin du plugin //nikorion Theme Base//, comme //Folio// et //Kern//.
 
 ! Ce qu’il ajoute à Vanilla
 
@@ -21,4 +21,4 @@ Le texte garde 16 pixels dans les deux cas.
 
 ! Ses palettes
 
-Bristol fonctionne avec n’importe quelle palette. Sa palette par défaut, //Bristol (Auto)//, vient avec le plugin //nikorion Theme Base// et suit le réglage clair ou sombre de votre système, avec //Bristol (Light)// et //Bristol (Dark)//. Elle est choisie d’office tant que Bristol est le thème actif, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez-la alors dans //Panneau de contrôle → Apparence → Palette//.
+Gamut fonctionne avec n’importe quelle palette. Sa palette par défaut, //Gamut (Auto)//, vient avec le plugin //nikorion Theme Base// et suit le réglage clair ou sombre de votre système, avec //Gamut (Light)// et //Gamut (Dark)//. Elle est choisie d’office tant que Gamut est le thème actif, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez-la alors dans //Panneau de contrôle → Apparence → Palette//.

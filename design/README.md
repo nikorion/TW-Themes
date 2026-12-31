@@ -34,7 +34,7 @@ Le thème habille aussi l’éditeur, l’aperçu, la barre d’outils et le pan
 
 ### Projets TiddlyWiki
 
-- **Thèmes et leurs outils**, dans le reste de ce dépôt (dossiers `src` et `wiki`) : nikorion Theme Base, le socle commun, et les trois thèmes qui reposent sur lui, Folio, le thème par défaut, Kern et Bristol ; les plugins qui vont avec, nikorion Theme Base (palettes, polices et JavaScript des thèmes) et nikorion Layout ; et leurs outils : le tableau de bord qui choisit le thème actif et sa palette, la page Demo et la bascule entre mode clair et mode sombre.
+- **Thèmes et leurs outils**, dans le reste de ce dépôt (dossiers `src` et `wiki`) : nikorion Theme Base, le socle commun, et les trois thèmes qui reposent sur lui, Folio, le thème par défaut, Kern et Gamut ; les plugins qui vont avec, nikorion Theme Base (palettes, polices et JavaScript des thèmes) et nikorion Layout ; et leurs outils : le tableau de bord qui choisit le thème actif et sa palette, la page Demo et la bascule entre mode clair et mode sombre.
 
 ### Le design en général
 

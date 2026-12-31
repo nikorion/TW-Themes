@@ -3,7 +3,7 @@
 // place in every theme. To run again at each new version of TiddlyWiki: pnpm core-palettes.
 // Grounds keep their colour wherever they can; a text keeps its hue and its chroma, only its lightness moves, by the least that
 // reaches the thresholds of the nikorion palettes (WCAG AAA and APCA). A ground moves only when it is of the other polarity (a light
-// alert in a dark palette) or too close to the middle for any text. The colours of the code are those of the Bristol palettes.
+// alert in a dark palette) or too close to the middle for any text. The colours of the code are those of the Gamut palettes.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -67,7 +67,7 @@ function correct(file) {
 	const tint = (key, share) => over({ ...colour("foreground", paper()), a: share }, colour(key, paper()) || colour("page-background", paper())); // the grounds the sheets make of a key and of the text
 	const paper = () => colour("background"), at = (key) => { if (key === "@side") return tint("page-background", 0.05); if (key === "@tile") return tint("sidebar-tab-background", 0.06); const v = raw(key, now); return v ? colour(key, paper()) : null; };
 	const changes = [];
-	const own = read(join(root, `src/theme-base/palettes/bristol-${pal.scheme}.tid`)).entries; // the code, in the hues of Vanilla
+	const own = read(join(root, `src/theme-base/palettes/gamut-${pal.scheme}.tid`)).entries; // the code, in the hues of Vanilla
 	for (const [k, v] of own) if (k.startsWith("nk-hl-")) { let x = v, m; while ((m = /^<<colour ([\w-]+)>>$/.exec(x))) x = own.get(m[1]); now.set(k, x); }
 	for (const k of ["nk-tx-muted-2", "nk-tx-muted-strong"]) now.set(k, raw("muted-foreground", now)); // the muted text on the darker grounds
 	const put = (key, hex, kind) => {

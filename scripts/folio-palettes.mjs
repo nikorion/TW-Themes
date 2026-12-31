@@ -30,11 +30,11 @@ const dir = join(root, "src", "theme-base", "palettes");
 const prefix = "$:/palettes/nikorion/";
 
 // Opacity of the tiddlers, read in the sheets of the tiddlers (that of Folio, then that of
-// Bristol, on which it stands), the only places of it: if their background is a color-mix of tiddler-background with transparent, text on
+// nikorion Theme Base, on which it stands), the only places of it: if their background is a color-mix of tiddler-background with transparent, text on
 // a tiddler sits on a mix of bg and bg-2, and a check against bg is also made against that mix.
 // Opaque since 2026-12-08 (the user tried 65%, then removed the transparency): no mix, 1.
 const opacityMatch = /tiddler-background\) (\d+)%, transparent/
-	.exec(["folio/styles/tiddlers-paper.tid", "bristol/styles/tiddlers.tid"].map((f) => readFileSync(join(root, "src", f), "utf8")).join("\n"));
+	.exec(["folio/styles/tiddlers-paper.tid", "theme-base/styles/tiddlers.tid"].map((f) => readFileSync(join(root, "src", f), "utf8")).join("\n"));
 const TIDDLER_OPACITY = opacityMatch ? Number(opacityMatch[1]) / 100 : 1;
 
 // ---------- Flexoki scales (README of kepano/flexoki, MIT licence, Copyright (c) 2023 Steph Ango) ----------
@@ -288,7 +288,7 @@ const ROLES = [
 	// 7:1 under the grain of the paper (TONED); its heading, the grey of the title of a callout "note" (request of the
 	// user, 2026-12-23: too pale before); see codeTones
 	["code-ground", "base", "50", "black"],
-	// Code: the paper (inline code: styles/typography of Bristol, without a key of its own). A raspberry tried for a day
+	// Code: the paper (inline code: styles/typography of Theme Base, without a key of its own). A raspberry tried for a day
 	// drew the eye before the links
 	["code-bg", "base", "paper", "950"],
 	// Inline code in the CodeMirror editor, whose own ground is close to code-bg: the former grey, or it would not be seen

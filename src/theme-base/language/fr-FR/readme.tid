@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/theme-base/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Le socle commun des thèmes de nikorion, Bristol, Folio et Kern, qui en ont besoin. Il fonctionne aussi seul, sans aucun d’eux : TiddlyWiki garde son thème et devient plus facile à lire et à utiliser.
+Le socle commun des thèmes de nikorion, Gamut, Folio et Kern, qui en ont besoin. Il fonctionne aussi seul, sans aucun d’eux : TiddlyWiki garde son thème et devient plus facile à lire et à utiliser.
 
 ! Seul, avec les thèmes de TiddlyWiki
 
@@ -14,11 +14,11 @@ Le reste est à votre choix, dans //Panneau de contrôle → Paramétrage//, sou
 
 ! Palettes
 
-Les palettes sont ici pour être présentes quel que soit le thème actif : chacune fonctionne avec Folio, Kern, Bristol et n’importe quel autre thème, car elle donne une valeur à toutes les clés de la palette Vanilla. Choisissez-la dans //Panneau de contrôle → Apparence → Palette//.
+Les palettes sont ici pour être présentes quel que soit le thème actif : chacune fonctionne avec Folio, Kern, Gamut et n’importe quel autre thème, car elle donne une valeur à toutes les clés de la palette Vanilla. Choisissez-la dans //Panneau de contrôle → Apparence → Palette//.
 
 !! Celles de TiddlyWiki
 
-7 palettes de TiddlyWiki sont corrigées, sous les mêmes noms : Vanilla, Contrast, Flexoki et Spartan, les trois dernières en clair et en sombre. Les teintes restent ; un texte est seulement foncé ou éclairci, juste assez pour atteindre 7:1. Les blocs de code prennent les couleurs de Bristol. Spartan Night change le plus : ses liens violet vif, difficiles à lire, deviennent lavande pâle.
+7 palettes de TiddlyWiki sont corrigées, sous les mêmes noms : Vanilla, Contrast, Flexoki et Spartan, les trois dernières en clair et en sombre. Les teintes restent ; un texte est seulement foncé ou éclairci, juste assez pour atteindre 7:1. Les blocs de code prennent les couleurs de Gamut. Spartan Night change le plus : ses liens violet vif, difficiles à lire, deviennent lavande pâle.
 
 Les 13 autres sont retirées du choix, car elles n’ont pas de jumelle pour l’autre mode ou ne se ressembleraient plus une fois corrigées. Elles ne sont pas supprimées : un wiki qui utilise l’une d’elles la garde, et une case sous les palettes les montre toutes.
 
@@ -34,12 +34,12 @@ Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de Ti
 * //Kern (Light)// et //Kern (Dark)// : les couleurs du givre, des gris bleu glacé en clair, un bleu nuit en sombre, texte et liens à 7:1 ou plus ; le code en teintes froides, une par sorte de mot.
 * //Kern (Auto)// : claire ou sombre selon le réglage de votre système, et qui bascule dès qu’il change. Choisissez la palette claire et la palette sombre qu’elle suit dans //Panneau de contrôle → Paramétrage → Palettes de nikorion// (Kern (Light) et Kern (Dark) par défaut). C’est la palette par défaut du thème Kern.
 
-!! Bristol
+!! Gamut
 
-* //Bristol (Light)// et //Bristol (Dark)// : les couleurs de Vanilla, la palette par défaut de TiddlyWiki (gris neutres, liens bleus, titres bleu nuit, tags jaunes), plus foncées là où elles étaient trop pâles pour bien se lire, et leur jumelle sombre. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
-* //Bristol (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
+* //Gamut (Light)// et //Gamut (Dark)// : les couleurs de Vanilla, la palette par défaut de TiddlyWiki (gris neutres, liens bleus, titres bleu nuit, tags jaunes), plus foncées là où elles étaient trop pâles pour bien se lire, et leur jumelle sombre. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
+* //Gamut (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
 
-Ce sont les palettes du thème Bristol.
+Ce sont les palettes du thème Gamut.
 
 !! Ce que veulent dire AAA et Lc
 

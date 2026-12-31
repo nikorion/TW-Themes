@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/theme-base/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-The common base of the nikorion themes Bristol, Folio and Kern, which need it. It also works alone, without any of them: TiddlyWiki keeps its theme and becomes easier to read and to use.
+The common base of the nikorion themes Gamut, Folio and Kern, which need it. It also works alone, without any of them: TiddlyWiki keeps its theme and becomes easier to read and to use.
 
 ! Alone, with the themes of TiddlyWiki
 
@@ -14,11 +14,11 @@ The rest is up to you, in //Control Panel → Settings//, on the tab with the na
 
 ! Palettes
 
-The palettes are here so that they are there whatever the active theme: each one works with Folio, Kern, Bristol and any other theme, as it gives a value to every key of the Vanilla palette. Pick one in //Control Panel → Appearance → Palette//.
+The palettes are here so that they are there whatever the active theme: each one works with Folio, Kern, Gamut and any other theme, as it gives a value to every key of the Vanilla palette. Pick one in //Control Panel → Appearance → Palette//.
 
 !! Those of TiddlyWiki
 
-7 palettes of TiddlyWiki are corrected, under the same names: Vanilla, Contrast, Flexoki and Spartan, the last three light and dark. The hues stay; a text is only made darker or lighter, just enough to reach 7:1. Code blocks take the colours of Bristol. Spartan Night changes the most: its bright violet links, hard to read, become a pale lavender.
+7 palettes of TiddlyWiki are corrected, under the same names: Vanilla, Contrast, Flexoki and Spartan, the last three light and dark. The hues stay; a text is only made darker or lighter, just enough to reach 7:1. Code blocks take the colours of Gamut. Spartan Night changes the most: its bright violet links, hard to read, become a pale lavender.
 
 The 13 others are left out of the choice, as they have no twin for the other mode or would no longer look like themselves once corrected. They are not deleted: a wiki that uses one keeps it, and a box under the palettes shows them all.
 
@@ -34,12 +34,12 @@ They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWi
 * //Kern (Light)// and //Kern (Dark)//: the colours of frost, icy blue greys by day, night blue in the dark, text and links at 7:1 or more; code in cold hues, one for each kind of token.
 * //Kern (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → nikorion Palettes// (Kern (Light) and Kern (Dark) by default). It is the default palette of the Kern theme.
 
-!! Bristol
+!! Gamut
 
-* //Bristol (Light)// and //Bristol (Dark)//: the colours of Vanilla, the default palette of TiddlyWiki (neutral greys, blue links, midnight blue titles, yellow tags), darker where they were too pale to read, and their dark twin. All the text at 7:1 or more; at least Lc 85 for body text, Lc 75 for links and code.
-* //Bristol (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later).
+* //Gamut (Light)// and //Gamut (Dark)//: the colours of Vanilla, the default palette of TiddlyWiki (neutral greys, blue links, midnight blue titles, yellow tags), darker where they were too pale to read, and their dark twin. All the text at 7:1 or more; at least Lc 85 for body text, Lc 75 for links and code.
+* //Gamut (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later).
 
-They are the palettes of the Bristol theme.
+They are the palettes of the Gamut theme.
 
 !! What AAA and Lc mean
 
