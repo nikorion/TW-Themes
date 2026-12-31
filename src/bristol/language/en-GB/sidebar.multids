@@ -1,8 +1,0 @@
-title: $:/themes/nikorion/bristol/language/en-GB/
-type: text/vnd.tiddlywiki
-
-Sidebar/Heading: Main tabs
-Sidebar/Intro: Style of the tabs of the sidebar and of the first row of the control panel.
-Sidebar/Tiles: Tiles: each tab on a ground of its own
-Sidebar/Cells: Cells: a grid of thin lines
-Sidebar/Pill: Pill: the current tab in a pill, a thin line between the names

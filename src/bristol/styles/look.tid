@@ -10,7 +10,6 @@ type: text/vnd.tiddlywiki
 \rules only html conditional
 /* The look of Bristol itself, only while it is the theme chosen: Folio and Kern stand on this theme, and take
    everything from it but this sheet. A rule that suits every theme goes into another sheet. */
-<%if [{$:/theme}match[$:/themes/nikorion/bristol]] %>
 /* Buttons and form fields a little more angular than in the other themes, 7px (request of the user, 2026-12-27) */
 html:root body.tc-body {
 	--nk-radius-button: 4px;
@@ -91,4 +90,3 @@ html:root body.tc-body .nk-badge[data-nk-kind="warning"] > svg {
 html:root body.tc-body .nk-badge[data-nk-kind="danger"] > svg {
 	color: var(--tpc-nk-danger-badge-icon, var(--nk-components-line));
 }
-<%endif%>

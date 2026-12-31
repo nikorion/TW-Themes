@@ -69,7 +69,7 @@ type: text/vnd.tiddlywiki
 <%endif%>
 }
 </$let>
-/* The highlighted text: the colour of the palette or, in a callout, that of styles/typography of Bristol. Without the keys
+/* The highlighted text: the colour of the palette or, in a callout, that of styles/typography of nikorion Theme Base. Without the keys
    of the callout in the palette, its ground stays flat there */
 <$wikify name="_highlight" text="<<colour highlight-background>>" mode="inline">
 <$transclude $variable="nk-brush-highlight" selector=":root, td, th" colour=<<_highlight>>/>

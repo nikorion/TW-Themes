@@ -26,7 +26,7 @@ import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dir = join(root, "src", "palettes", "palettes");
+const dir = join(root, "src", "theme-base", "palettes");
 const prefix = "$:/palettes/nikorion/";
 
 // Opacity of the tiddlers, read in the sheets of the tiddlers (that of Folio, then that of

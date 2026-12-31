@@ -1,0 +1,104 @@
+created: 20261231160000000
+creator: nikorion
+modified: 20261231160000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/standard-layout
+type: text/vnd.tiddlywiki
+
+\rules only html transcludeinline conditional
+
+<%if [{$:/config/nikorion/theme-base/sidebar-panel}match[yes]] %>
+/* What the page needs when nikorion Layout is not in use (choices of the user, 2026-12-31, on a board): that layout has
+   its own scroll areas, sticky titles and widths, so nothing here applies to it. Beside the tiddlers only, from the
+   breakpoint of Vanilla. The colour of the two scrollbars: styles/controls. */
+<%if [{$:/layout}!match[$:/plugins/nikorion/layout/layout]] %>
+@media screen and (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
+<%if [{$:/state/sidebar}!match[no]] %>
+	/* The sidebar on a light grey, through which the page shows: the key of the side panels of nikorion Layout, with the
+	   same 5% of the text for another palette */
+	html:root body.tc-body .tc-sidebar-scrollable {
+		border-inline-start: 1px solid color-mix(in srgb, var(--tpc-foreground) 25%, transparent);
+		background: var(--tpc-nk-side-bg, color-mix(in srgb, var(--tpc-foreground) 5%, transparent));
+	}
+	/* Only the content of the tab scrolls: the search and the tabs stay in view, and the button that hides the sidebar no
+	   longer covers a long list (refused: a list that stops under this button, the search still going away). Each level
+	   between the sidebar and the tab passes the height on. The sidebar itself keeps its overflow, for a long list of
+	   results. In a low window, or zoomed in, too little would be left to the list: all of it scrolls, as in Vanilla. */
+	@media (min-height: 560px) {
+		html:root body.tc-body .tc-sidebar-scrollable {
+			display: flex;
+			flex-direction: column;
+		}
+		html:root body.tc-body :is(
+			.tc-sidebar-scrollable > div,
+			.tc-sidebar-header,
+			.tc-sidebar-header > .tc-reveal:not([hidden]),
+			.tc-sidebar-header > .tc-reveal > .tc-reveal:not([hidden]):has(.tc-sidebar-tabs-main),
+			.tc-sidebar-header > .tc-reveal > .tc-reveal > p:has(.tc-sidebar-tabs-main),
+			.tc-sidebar-lists.tc-sidebar-tabs,
+			.tc-tab-set.tc-sidebar-tabs-main
+		) {
+			display: flex;
+			flex: 1 1 auto;
+			flex-direction: column;
+			min-height: 0;
+		}
+		html:root body.tc-body .tc-sidebar-lists.tc-sidebar-tabs > p {
+			display: contents;
+		}
+		html:root body.tc-body :is(.tc-sidebar-header > .tc-reveal > :not(:has(.tc-sidebar-tabs-main)), .tc-tab-buttons.tc-sidebar-tabs-main) {
+			flex-shrink: 0;
+		}
+		html:root body.tc-body .tc-tab-content.tc-sidebar-tabs-main {
+			flex: 1 1 0;
+			min-height: 0;
+			overflow-y: auto;
+		}
+		html:root body.tc-body .tc-tab-content.tc-sidebar-tabs-main::-webkit-scrollbar-thumb {
+			background-color: var(--nk-scrollbar-main);
+		}
+		html:root body.tc-body .tc-tab-content.tc-sidebar-tabs-main::-webkit-scrollbar-thumb:is(:hover, :active) {
+			background-color: color-mix(in oklab, var(--nk-scrollbar-main), white 14%);
+		}
+		@supports not selector(::-webkit-scrollbar) {
+			html:root body.tc-body .tc-tab-content.tc-sidebar-tabs-main {
+				scrollbar-color: var(--nk-scrollbar-main) transparent;
+			}
+		}
+	}
+<%endif%>
+<%if [{$:/themes/tiddlywiki/vanilla/options/stickytitles}match[yes]] %>
+	/* A sticky title, once it is held at the top: 16px above it, less than the room the theme keeps there for its
+	   buttons, and yet these stay whole above a title of several lines (refused: no room at all, it cut them). It
+	   reaches the edges of the sheet, its shade too. */
+	html:root body.tc-body .tc-tiddler-view-frame {
+		view-timeline: --nk-sheet block;
+	}
+	html:root body.tc-body .tc-tiddler-view-frame > .tc-tiddler-title {
+		--nk-title-edge: calc((var(--nk-sheet-inset) - 2px) / 2); /* a side margin of the sheet, without its border */
+		top: calc(16px - var(--nk-title-raise));
+		margin-inline: calc(-1 * var(--nk-title-edge));
+		padding-inline: var(--nk-title-edge);
+	}
+	/* The shade shows only then: the sheet has left the window by the room above its title. No clip-path to keep it
+	   at the bottom, it would cut the menus of the title. A browser without these animations shows no shade. */
+	@supports (animation-timeline: view()) {
+		html:root body.tc-body .tc-tiddler-view-frame > .tc-tiddler-title {
+			animation: nk-title-held linear both;
+			animation-timeline: --nk-sheet;
+			animation-range: exit-crossing 18px exit-crossing 21px;
+		}
+	}
+<%endif%>
+}
+@keyframes nk-title-held {
+	from {
+		box-shadow: 0 6px 5px -5px transparent;
+	}
+	to {
+		box-shadow: 0 6px 5px -5px var(--tpc-nk-tiddler-shade-near, color-mix(in srgb, var(--tpc-foreground) 24%, transparent));
+	}
+}
+<%endif%>
+<%endif%>

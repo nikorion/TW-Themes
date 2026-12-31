@@ -1,0 +1,20 @@
+title: $:/nikorion/palette-chooser/language/fr-FR/
+type: text/vnd.tiddlywiki
+
+Group/Light: Claires
+Group/Dark: Sombres
+Group/ThisWiki: Ce wiki
+Group/Unsuited: TiddlyWiki, non adaptées à ce socle : contraste insuffisant
+Legend: Les trois pastilles d’une carte : titres des tiddlers, liens, code dans le texte.
+Role/Title: Titres des tiddlers
+Role/Link: Liens
+Role/Code: Code dans le texte
+Role/Site: Titre du wiki
+Role/Accent: Accent
+Role/External: Liens externes
+Role/Text: Texte
+Layer/Base: Couleurs de base
+Layer/Roles: Rôles
+Layer/TiddlyWiki: Couleurs de TiddlyWiki
+Undo: Rétablir la couleur supprimée
+Unsuited/Show: Montrer aussi les palettes de TiddlyWiki qui ne sont pas adaptées à ce socle : contraste insuffisant, ou pas de jumelle pour l’autre mode

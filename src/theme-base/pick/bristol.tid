@@ -3,7 +3,8 @@ type: text/vnd.tiddlywiki
 
 \parameters (key)
 <!-- The links of the chosen palette (to another of its keys) are followed within it, not through the active palette:
-the Auto palette needs none of its base colours. -->
+the Auto palette needs none of its base colours. A role (nk-…) that it lacks is not taken from Vanilla, whose corrected version
+(palettes/tiddlywiki) has some, made for a light page: the fallback of the sheets does it. -->
 \procedure colour(name) <$transclude $tiddler=<<nk-pick-palette>> $index=<<name>>><$transclude $tiddler="$:/palettes/Vanilla" $index=<<name>>/></$transclude>
 \whitespace trim
-<$let nk-pick-palette={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/bristol-dark]else[$:/palettes/nikorion/bristol-light]] }}}><$transclude tiddler=<<nk-pick-palette>> index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>>initial</$transclude></$transclude></$let>
+<$let nk-pick-palette={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/bristol-dark]else[$:/palettes/nikorion/bristol-light]] }}}><$transclude tiddler=<<nk-pick-palette>> index=<<key>>><%if [<key>prefix[nk-]] %>initial<%else%><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>>initial</$transclude><%endif%></$transclude></$let>

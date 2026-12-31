@@ -23,7 +23,7 @@ import { parse } from "../../../../documents/documentation-numerique/outils/cont
 import { effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
 import { KERN_COLOURS, KERN_GREY, kernLines, kindIcons, kindTints, selectionLines, sideShade, strongTableLines } from "./kinds.mjs";
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
+const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "theme-base", "palettes");
 
 // ---------- The colours ----------
 

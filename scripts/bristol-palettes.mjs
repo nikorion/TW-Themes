@@ -27,7 +27,7 @@ import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, sideShade, strongLinkL
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { FOLIO_TAGS } from "./tag-colours.mjs";
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
+const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "theme-base", "palettes");
 const degrees = (hex) => (toOklch(hex)[2] * 180 / Math.PI + 360) % 360;
 
 // ---------- Base colours ----------

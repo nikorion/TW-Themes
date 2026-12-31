@@ -11,6 +11,7 @@
     "build": "tiddlywiki wiki --build plugin-json demo && pnpm check",
     "check": "tiddlywiki wiki --build check && node scripts/check-demo-theme.mjs",
     "palettes": "node scripts/palettes.mjs",
+    "core-palettes": "node scripts/core-palettes.mjs",
     "folio": "node scripts/folio-palettes.mjs",
     "bristol": "node scripts/bristol-palettes.mjs",
     "kern": "node scripts/kern-palettes.mjs",
@@ -40,7 +41,8 @@
         "$:/config/nikorion/layout/pages"
       ],
       "plugins": [
-        "src/layout"
+        "src/layout",
+        "src/theme-base"
       ]
     }
   }

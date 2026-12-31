@@ -1,0 +1,341 @@
+created: 20261229033000000
+creator: nikorion
+modified: 20261229033000000
+modifier: nikorion
+list-after:
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/controls-relief
+type: text/vnd.tiddlywiki
+
+\define nk-typed() :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), textarea):not(:disabled, .tc-sidebar-search *)
+\define nk-mono() :is(input:is([type=text], [type=search], [type=number], [type=password], [type=email], [type=tel], [type=url], [type=date], [type=""]), input:not([type]), textarea):not(.tc-titlebar, textarea.tc-edit-texteditor, .cm-editor *)
+\define nk-list() select:not([multiple], [size], :disabled):not(.tc-titlebar)
+\define nk-arrow() :is(:is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-add-tag-ui) > :is(.tc-keyboard, .tc-add-tag-name) + button.tc-btn-invisible.tc-btn-dropdown, .tc-advanced-search > .tc-keyboard + .tc-popup-keep > button.tc-btn-invisible)
+\define nk-command() :is(button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button), input:is([type=button], [type=submit], [type=reset]))
+\define nk-file() input[type=file]:not(.tc-file-input-wrapper *)
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+<%if [{$:/config/nikorion/theme-base/relief}match[yes]] %>
+/* A relief for each control, after its use (requests of the user, 2026-12-29, on boards):
+   - what is typed in is sunk in the tiddler: a ground a little darker than what holds it, a sharp wall at the top;
+   - what is pressed stands out: a side of 2px shows under its face, like the key of a keyboard;
+   - what unfolds a list is flat (choice of the user, the same day: a relief was tried and dropped), as what is disabled.
+   Fields, lists and boxes let through the ground that holds them, so that they take the tint of a callout.
+   The search of the sidebar keeps its look. Colours: keys nk-relief-* of the palette; with a palette without them, the
+   ground of the editor and the soft shades of the buttons. */
+html:root body.tc-body {
+	--nk-well: inset 0 3px 0 var(--tpc-nk-relief-wall, var(--tpc-nk-field-shade, transparent)), inset 0 -2px 0 var(--tpc-nk-relief-lip, transparent);
+	--nk-cast: var(--tpc-nk-relief-cast, var(--tpc-nk-button-shade, transparent));
+	/* A key: light on the upper rim, then under the face its side, 2px, in a darker tone of the face, closed by the border
+	   that goes round the whole, and the shade it casts. 3px in all: --nk-rise */
+	--nk-rise: 3px;
+	--nk-shade-tone: var(--tpc-nk-relief-side, #000);
+	--nk-key-side: color-mix(in oklab, var(--tpc-background) 60%, var(--tpc-tiddler-editor-border));
+	--nk-key: inset 0 1px 0 var(--tpc-nk-relief-shine, transparent), 0 3px 0 -1px var(--nk-key-side), 0 3px 0 0 var(--tpc-tiddler-editor-border), 0 4px 4px var(--nk-cast);
+}
+
+/* ---------- Typed in: code font ----------
+   Every field of a form, as those of the editor already were in Vanilla (request of the user, 2026-12-29), except the title
+   and the text of a tiddler, which have their own. The height of the lower case of the text font: styles/controls. */
+html:root body.tc-body <<nk-mono>> {
+	font-family: {{$:/themes/tiddlywiki/vanilla/settings/editorfontfamily}};
+	font-size-adjust: 0.536;
+}
+
+/* ---------- Typed in: sunk ---------- */
+html:root body.tc-body :is(<<nk-typed>>, <<nk-list>>, <<nk-arrow>>) {
+	/* no shade around, nor the lift of focus: they would show through the ground */
+	--tpc-nk-lift: transparent;
+	--tpc-nk-control-shade: transparent;
+}
+html:root body.tc-body <<nk-typed>> {
+	background-color: var(--tpc-nk-relief-ground, var(--nk-field-background));
+	box-shadow: var(--nk-well);
+	filter: none;
+}
+/* Text on the line of the label or of the sentence around, whatever its font and the height of the field (choice of the user
+   on a board, 2026-12-29): set on the baseline, not on the middle of the line. The cells of a dynamic table keep the middle. */
+html:root body.tc-body :is(<<nk-typed>>, <<nk-list>>):not(textarea, .tc-titlebar, .nk-dyntable-container *) {
+	padding-block: 0 2px;
+	vertical-align: baseline;
+}
+html:root body.tc-body :is(.tc-type-selector, .tc-edit-field-add-name-wrapper, .tc-edit-fields :is(.tc-edit-field-name, .tc-edit-field-value)) {
+	vertical-align: baseline;
+}
+/* The name of a tag shares its line with its arrow, set on the middle: the same for both, else they are 0.3px apart, a whole
+   pixel in Firefox */
+html:root body.tc-body .tc-edit-add-tag-ui > .tc-add-tag-name input.tc-popup-handle<<nk-typed>> {
+	vertical-align: middle;
+}
+/* The code font stands higher in its line: the lower case 1px under the middle of the field, on the bottom of the hollow, not
+   above it (request of the user, 2026-12-29). Only the box moves: the text stays on the line of its label. */
+html:root body.tc-body input<<nk-mono>>:not(.nk-dyntable-container *) {
+	padding-block: 1px 0;
+}
+/* Half a pixel lower, so that the foot of the field stays on that of the buttons and lists beside it: the browser sets the text
+   on a whole pixel, it does not leave the line of its label */
+html:root body.tc-body input<<nk-mono>>:not(.nk-dyntable-container *, .tc-add-tag-name *),
+html:root body.tc-body :is(.tc-type-selector, .tc-edit-field-add-name-wrapper) {
+	vertical-align: -0.5px;
+}
+/* The filter of the advanced search shares its line with its arrow, set on the middle: the same for both */
+html:root body.tc-body .tc-advanced-search > .tc-keyboard input<<nk-typed>> {
+	vertical-align: middle;
+}
+/* The same room at both ends as the other fields: the value of a field had 3px */
+html:root body.tc-body input.tc-edit-texteditor<<nk-typed>>:not(.tc-titlebar, .nk-dyntable-container *) {
+	padding-inline: 12px;
+}
+@media not all and (any-pointer: coarse) {
+	html:root body.tc-body input.tc-edit-texteditor<<nk-typed>>:not(.tc-titlebar, .nk-dyntable-container *) {
+		padding-inline: 10px;
+	}
+}
+html:root body.tc-body <<nk-typed>>:focus-visible {
+	box-shadow: inset 0 0 0 1px var(--tpc-tiddler-editor-border), var(--nk-well);
+}
+/* the radius of the other fields and of the buttons; the text of a tiddler keeps its own */
+html:root body.tc-body textarea:not(.tc-edit-texteditor) {
+	border-radius: var(--nk-radius-button);
+}
+html:root body.tc-body .tc-sidebar-search .tc-search {
+	background-color: var(--tpc-nk-search-bg, var(--tpc-tiddler-editor-background));
+}
+/* What is searched for, in a colour of the palette (choice of the user for each family, 2026-12-29, on a board) */
+html:root body.tc-body .tc-sidebar-search .tc-search input.tc-popup-handle {
+	color: var(--tpc-nk-search-tx, var(--tpc-foreground));
+}
+/* Over the lines of the editor, which would hide a shade of its own box */
+html:root body.tc-body .cm-editor::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	border-radius: inherit;
+	box-shadow: var(--nk-well);
+	pointer-events: none;
+}
+
+/* ---------- Pressed: standing out ----------
+   What stands out is as tall as a field and its side hangs below: raised by that much, its foot lies on the line of the
+   foot of the fields and its face is above them (request of the user, 2026-12-29). Pressed, it goes down to their level. */
+html:root body.tc-body :is(<<nk-command>>, input[type=color]):not(:disabled, :active, .nk-btn-quiet, .tc-import button:has(+ button)) {
+	translate: 0 calc(-1 * var(--nk-rise));
+}
+html:root body.tc-body <<nk-command>> {
+	transition: background-color 0.15s ease-out, border-color 0.15s ease-out, box-shadow 0.15s ease-out, transform 0.15s ease-out, translate 0.15s ease-out;
+}
+html:root body.tc-body <<nk-command>>:active {
+	transition-duration: 0s;
+}
+/* The main action and a permanent deletion: on their deep ground, in light mode, the light of the upper rim of the others
+   was a white line (request of the user, 2026-12-29) */
+html:root body.tc-body button:is(.nk-btn-primary, .nk-btn-danger, .tc-btn-big-green),
+html:root body.tc-body .tc-import button:not(.tc-btn-invisible) + button:not(.tc-btn-invisible) {
+	--nk-button-shine: var(--tpc-nk-relief-shine-deep, transparent);
+}
+html:root body.tc-body <<nk-command>>:not(:disabled, .nk-btn-quiet) {
+	padding-block: calc(0.35em + 1px) calc(0.35em - 1px); /* the label 1px under the middle of the face, closer to the text around (user, 2026-12-29) */
+}
+@media not all and (any-pointer: coarse) {
+	html:root body.tc-body <<nk-command>> {
+		padding-block: 4px;
+	}
+	html:root body.tc-body <<nk-command>>:not(:disabled, .nk-btn-quiet) {
+		padding-block: 5px 3px;
+	}
+}
+html:root body.tc-body <<nk-command>>:not(:disabled, :active, .nk-btn-quiet, .tc-import button:has(+ button)) {
+	box-shadow: inset 0 1px 0 var(--nk-button-shine, var(--tpc-nk-relief-shine, transparent)), 0 3px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 3px 0 0 var(--nk-button-border), 0 4px 4px var(--nk-cast);
+}
+/* Chrome gives this field a fixed width and cut "No file chosen" in its middle */
+html:root body.tc-body <<nk-file>> {
+	inline-size: 25em;
+	max-inline-size: 100%;
+}
+html:root body.tc-body <<nk-file>>::file-selector-button {
+	margin-block: 2px 7px;
+	margin-inline-start: 1px;
+}
+html:root body.tc-body <<nk-file>>:not(:disabled)::file-selector-button {
+	box-shadow: inset 0 1px 0 var(--nk-button-shine, var(--tpc-nk-relief-shine, transparent)), 0 3px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 3px 0 0 var(--nk-button-border), 0 4px 4px var(--nk-cast);
+}
+
+/* ---------- Unfolds a list: flat, without a ground ---------- */
+html:root body.tc-body <<nk-list>> {
+	background-color: transparent;
+	filter: none;
+}
+/* Drawn compact, a field has a transparent border of 4px around its frame (styles/controls), and its open list would
+   start 4px away. A list box takes a real border, and that room as a margin. */
+@media not all and (any-pointer: coarse) {
+	html:root body.tc-body <<nk-list>> {
+		min-height: 32px;
+		margin: 4px 4px 4px 0;
+		margin-inline: 0 4px;
+		padding-inline-start: 10px;
+		border: 1px solid var(--tpc-tiddler-editor-border);
+		border-radius: var(--nk-radius-button);
+		outline: 0;
+	}
+	html:root body.tc-body td > <<nk-list>> {
+		margin-inline: 0;
+	}
+	html:root body.tc-body <<nk-list>>:focus {
+		outline: 2px solid var(--tpc-primary);
+		outline-offset: 0;
+	}
+}
+html:root body.tc-body select:is([multiple], [size]):not(:disabled) {
+	background-color: transparent;
+	box-shadow: none;
+	filter: none;
+}
+html:root body.tc-body <<nk-arrow>> {
+	background-color: transparent;
+	filter: none;
+}
+html:root body.tc-body <<nk-arrow>>:hover {
+	background-color: var(--tpc-tab-background);
+}
+html:root body.tc-body input[type=color]:not(:disabled) {
+	background-color: transparent;
+	box-shadow: var(--nk-key);
+}
+/* The open list takes the colours of the menus: in Firefox and Safari, which draw it themselves, the ground and the text
+   of the choices; its shape too where the browser allows it (Chrome 135) */
+html:root body.tc-body select option {
+	background-color: var(--tpc-dropdown-background);
+	color: var(--tpc-foreground);
+}
+@supports (appearance: base-select) {
+	@media (forced-colors: none) {
+		html:root body.tc-body <<nk-list>>,
+		html:root body.tc-body <<nk-list>>::picker(select) {
+			appearance: base-select;
+		}
+		html:root body.tc-body <<nk-list>> {
+			box-sizing: border-box;
+			display: inline-flex;
+			align-items: center;
+			font: inherit;
+			min-inline-size: min(10em, 100%); /* Chrome then fits the box to the choice shown, not to the longest one: what follows would move */
+		}
+		html:root body.tc-body <<nk-list>>::picker-icon {
+			display: none; /* the arrow is that of styles/lists */
+		}
+		html:root body.tc-body <<nk-list>>::picker(select) {
+			margin-block: 4px;
+			padding: 4px;
+			border: 1px solid var(--tpc-dropdown-border);
+			border-radius: var(--nk-radius-l);
+			background: var(--tpc-dropdown-background);
+			color: var(--tpc-foreground);
+			box-shadow: 0 4px 12px var(--nk-cast);
+		}
+		html:root body.tc-body <<nk-list>> option {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			min-height: max(32px, var(--nk-target));
+			padding: 0 14px 0 8px;
+			border-radius: var(--nk-radius-s);
+			background: transparent;
+		}
+		html:root body.tc-body <<nk-list>> option::checkmark {
+			color: var(--tpc-primary);
+			font-weight: 700;
+		}
+		html:root body.tc-body <<nk-list>> option:is(:hover, :focus-visible) {
+			outline: 0;
+			background: var(--tpc-tab-background);
+		}
+		/* the bar of the items selected with the keyboard in the other lists */
+		html:root body.tc-body <<nk-list>> option:focus-visible {
+			box-shadow: inset 3px 0 0 var(--tpc-primary);
+		}
+		html:root body.tc-body <<nk-list>> option:disabled {
+			color: var(--tpc-muted-foreground);
+		}
+	}
+}
+
+/* ---------- Check boxes, radio buttons, sliders ---------- */
+html:root body.tc-body input:is([type=checkbox], [type=radio]):not(:disabled) {
+	box-shadow: 0 1px 0 var(--tpc-tiddler-editor-border), 0 2px 2px var(--nk-cast);
+}
+/* The browser fills an empty box with a white or a grey of its own, foreign to a callout. A ticked one stays its own,
+   solid. A radio button without a name, as those of TiddlyWiki, is :indeterminate when it is not chosen. */
+@media (forced-colors: none) {
+	html:root body.tc-body :is(input[type=checkbox]:not(:checked, :indeterminate, :disabled), input[type=radio]:not(:disabled)) {
+		-webkit-appearance: none;
+		appearance: none;
+		box-sizing: border-box;
+		border: 1px solid var(--tpc-tiddler-editor-border);
+		border-radius: 3px;
+		background: transparent;
+	}
+	html:root body.tc-body input[type=radio]:not(:disabled):not(:disabled) {
+		border-radius: 50%;
+	}
+	html:root body.tc-body input[type=radio]:checked:not(:disabled):not(:disabled) {
+		border-color: var(--tpc-primary);
+		background: radial-gradient(circle, var(--tpc-primary) 48%, transparent 53%);
+	}
+	/* A slider: its rail sunk, a light tint of the main colour on the side of the values taken, its knob standing out */
+	html:root body.tc-body input[type=range]:not(:disabled) {
+		--nk-rail-fill: color-mix(in oklab, var(--tpc-primary) 45%, transparent);
+		--nk-knob-edge: var(--tpc-nk-knob-edge, var(--nk-button-border)); /* no label: its edge must be seen, even if that of the buttons is discreet */
+		-webkit-appearance: none;
+		appearance: none;
+		block-size: max(26px, var(--nk-target));
+		background: transparent;
+		vertical-align: middle;
+	}
+	html:root body.tc-body input[type=range]:not(:disabled)::-webkit-slider-runnable-track {
+		box-sizing: border-box;
+		block-size: 8px;
+		border: 1px solid var(--tpc-tiddler-editor-border);
+		border-radius: 4px;
+		background: var(--tpc-nk-relief-ground, var(--nk-field-background));
+		box-shadow: inset 0 2px 0 var(--tpc-nk-relief-wall, transparent);
+		overflow-x: clip; /* the tint, drawn from the knob, stops at the end of the rail */
+	}
+	html:root body.tc-body input[type=range]:not(:disabled)::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		box-sizing: border-box;
+		inline-size: 18px;
+		block-size: 18px;
+		margin-block-start: -7px;
+		border-radius: 50%;
+		background: var(--nk-button-background);
+		box-shadow: inset 0 0 0 1px var(--nk-knob-edge), 0 2px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 2px 0 0 var(--nk-knob-edge), 0 3px 3px var(--nk-cast);
+		/* Chrome has no part of its own for the values taken: a border image drawn before the knob, on its left alone */
+		border: 0 solid transparent;
+		border-image: linear-gradient(var(--nk-rail-fill), var(--nk-rail-fill)) 0 0 0 1 / 7px 0 5px 100vw / 0 0 0 100vw;
+	}
+	/* the same for Firefox: a selector it does not know would drop the whole rule */
+	html:root body.tc-body input[type=range]:not(:disabled)::-moz-range-track {
+		box-sizing: border-box;
+		block-size: 8px;
+		border: 1px solid var(--tpc-tiddler-editor-border);
+		border-radius: 4px;
+		background: var(--tpc-nk-relief-ground, var(--nk-field-background));
+		box-shadow: inset 0 2px 0 var(--tpc-nk-relief-wall, transparent);
+	}
+	html:root body.tc-body input[type=range]:not(:disabled)::-moz-range-progress {
+		block-size: 6px;
+		border-radius: 3px;
+		background: var(--nk-rail-fill);
+	}
+	html:root body.tc-body input[type=range]:not(:disabled)::-moz-range-thumb {
+		box-sizing: border-box;
+		inline-size: 18px;
+		block-size: 18px;
+		border: 1px solid var(--nk-knob-edge);
+		border-radius: 50%;
+		background: var(--nk-button-background);
+		box-shadow: 0 2px 0 -1px color-mix(in oklab, var(--nk-button-background) 72%, var(--nk-shade-tone)), 0 2px 0 0 var(--nk-knob-edge), 0 3px 3px var(--nk-cast);
+	}
+}
+<%endif%>

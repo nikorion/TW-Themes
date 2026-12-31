@@ -1,11 +1,11 @@
 title: $:/themes/nikorion/kern/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Kern est le premier thème de nikorion, refait sur //Bristol//, le thème simple de nikorion, à installer aussi : accessibilité (règles WCAG, niveau AA et souvent plus), lisibilité, affichage compact, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
+Kern est le premier thème de nikorion, refait sur le plugin //nikorion Theme Base//, à installer aussi : accessibilité (règles WCAG, niveau AA et souvent plus), lisibilité, affichage compact, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
 
 ! Ce que c’est
 
-Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il a besoin de Bristol et de Vanilla, sur lesquels il repose, mais pas de Folio.
+Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il a besoin de //nikorion Theme Base// et de Vanilla, sur lesquels il repose, mais ni de Bristol ni de Folio.
 
 ! Souris ou écran tactile
 
@@ -39,6 +39,6 @@ Ces feuilles passent après les autres feuilles du thème (champ `list-after` la
 
 ! Prérequis
 
-* Les thèmes Bristol et Vanilla (Vanilla est livré avec TiddlyWiki).
+* Le thème Vanilla, livré avec TiddlyWiki.
 * TiddlyWiki >= 5.3.5.
 * Aucune police à installer : le plugin //nikorion Theme Base//, dont Kern se sert, apporte //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.

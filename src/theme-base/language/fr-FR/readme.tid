@@ -1,11 +1,26 @@
 title: $:/plugins/nikorion/theme-base/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Ce que les thèmes de nikorion, Bristol, Folio et Kern, partagent et qu’un thème ne peut pas contenir lui-même : leurs palettes, leurs polices et la ligne qui répartit la largeur entre un brouillon et son aperçu. Ce n’est pas un thème : installez-le avec l’un d’eux.
+Le socle commun des thèmes de nikorion, Bristol, Folio et Kern, qui en ont besoin. Il fonctionne aussi seul, sans aucun d’eux : TiddlyWiki garde son thème et devient plus facile à lire et à utiliser.
+
+! Seul, avec les thèmes de TiddlyWiki
+
+* ''Commandes'' : boutons, champs et onglets font au moins 24 pixels de haut à la souris, 32 pour la plupart, et 44 sur un écran tactile. La commande active a un contour bien visible.
+* ''Texte'' : 16 pixels, sur des lignes de 90 caractères au plus. Une icône suit chaque lien, pour le reconnaître sans la couleur.
+* ''Couleurs'' : les palettes de TiddlyWiki sont corrigées là où leur contraste était trop faible (voir plus bas).
+* ''Brouillons'' : les lignes de l’aperçu se coupent là où elles se couperont dans la note.
+
+Le reste est à votre choix, dans //Panneau de contrôle → Paramétrage//, sous l’onglet au nom du thème de nikorion utilisé, ou de ce plugin : couleur du code dans le texte, icônes des liens, polices, longueur des lignes, tableaux, relief des boutons, barre latérale. Les thèmes de nikorion viennent avec leurs propres choix ; un choix fait par vous vaut dans tous les thèmes, jusqu’au bouton qui revient à ceux du thème.
 
 ! Palettes
 
 Les palettes sont ici pour être présentes quel que soit le thème actif : chacune fonctionne avec Folio, Kern, Bristol et n’importe quel autre thème, car elle donne une valeur à toutes les clés de la palette Vanilla. Choisissez-la dans //Panneau de contrôle → Apparence → Palette//.
+
+!! Celles de TiddlyWiki
+
+7 palettes de TiddlyWiki sont corrigées, sous les mêmes noms : Vanilla, Contrast, Flexoki et Spartan, les trois dernières en clair et en sombre. Les teintes restent ; un texte est seulement foncé ou éclairci, juste assez pour atteindre 7:1. Les blocs de code prennent les couleurs de Bristol. Spartan Night change le plus : ses liens violet vif, difficiles à lire, deviennent lavande pâle.
+
+Les 13 autres sont retirées du choix, car elles n’ont pas de jumelle pour l’autre mode ou ne se ressembleraient plus une fois corrigées. Elles ne sont pas supprimées : un wiki qui utilise l’une d’elles la garde, et une case sous les palettes les montre toutes.
 
 !! Folio
 
@@ -70,7 +85,7 @@ Les noms sont `noto-sans`, `domitian`, `jetbrains-mono` et `rochester`.
 
 ! Aperçu d’un brouillon
 
-Avec un thème de nikorion, les lignes de l’aperçu se coupent exactement là où elles se couperont dans la note : le texte est mis en page à sa taille habituelle, puis l’ensemble est réduit pour tenir, jusqu’à 14 pixels.
+Les lignes de l’aperçu se coupent exactement là où elles se couperont dans la note : le texte est mis en page à sa taille habituelle, puis l’ensemble est réduit pour tenir, jusqu’à 14 pixels.
 
 * Faites glisser la ligne entre le texte et l’aperçu pour répartir la largeur. Les lettres de l’aperçu grandissent avec lui, jusqu’à leur taille dans la note ; au-delà, seules ses marges s’élargissent. Il ne peut pas être plus étroit qu’au départ, car ses lignes raccourciraient.
 * Un double-clic sur la ligne, ou la touche Entrée, la remet à sa place, de même qu’un bouton rond, en haut, dès qu’elle a bougé. Au clavier, les flèches gauche et droite la déplacent, par pas plus grands avec Maj.

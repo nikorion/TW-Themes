@@ -33,9 +33,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
 
 // The palettes, their families, and the Auto palette of each family: its name and description
-const DIR = join(root, "src", "palettes", "palettes");
+const DIR = join(root, "src", "theme-base", "palettes");
 const PREFIX = "$:/palettes/nikorion/";
-// Base colours, internal to a palette (src/bristol/styles/properties.tid leaves out the same ones)
+// Base colours, internal to a palette (src/theme-base/styles/properties.tid leaves out the same ones)
 const BASE_COLOUR = /^nk-(flexoki|vanilla|kern)-/;
 // APCA bronze levels by role, common to every family (rule of the user, 2026-12-21): body text 90
 // preferred and 75 minimum, other content text 60, icons 60 (user, 2026-12-27), very muted text 45, borders 15. Body
@@ -365,13 +365,13 @@ let failures = 0, warnings = 0;
 // The APCA levels assume this typography of the body text, at weight 400: a smaller size or a thinner
 // font asks for a higher Lc, which the ratios computed here cannot show
 const TYPOGRAPHY = { "metrics/bodyfontsize": "16px", "metrics/fontsize": "16px", "settings/fontfamily": '"Noto Sans"' };
+const settingsOf = (name) => { const file = join(root, "src", name, "overrides", "vanilla-settings.multids"); return existsSync(file) ? readFileSync(file, "utf8") : ""; };
 for (const theme of ["bristol", "folio", "kern"]) {
-	const file = join(root, "src", theme, "overrides", "vanilla-settings.multids");
-	const text = existsSync(file) ? readFileSync(file, "utf8") : "";
+	const text = settingsOf(theme) + "\n" + settingsOf("theme-base");
 	for (const [key, expected] of Object.entries(TYPOGRAPHY)) {
-		// the first font of the stack only; folio and kern inherit the settings of bristol unless they set them
+		// the first font of the stack only; the sizes come from nikorion Theme Base, the font from each theme
 		const found = text.match(new RegExp(`^${key}:[ \\t]*([^,\\r\\n]*)`, "m"))?.[1].trim();
-		if (found === undefined ? theme === "bristol" : found !== expected) {
+		if (found !== expected) {
 			failures++;
 			console.log(`❌ src/${theme}: ${key} is ${found ?? "not set"}, the APCA levels assume ${expected}. Check them against the APCA font lookup table, then update TYPOGRAPHY (scripts/palettes.mjs).`);
 		}

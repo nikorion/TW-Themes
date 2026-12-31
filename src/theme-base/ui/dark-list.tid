@@ -2,6 +2,12 @@ title: $:/plugins/nikorion/theme-base/ui/dark-list
 tags: $:/tags/Global
 type: text/vnd.tiddlywiki
 
+<!-- The palettes of TiddlyWiki (choice of the user, 2026-12-31): those that have a light and a dark version, and Vanilla, are
+corrected for the contrasts and shipped here under their own titles (scripts/core-palettes.mjs), so they come from this
+plugin; those that still come from the core are left out of the choice, never deleted: a wiki that uses one keeps it. -->
+\function nk-palettes-unsuited() [all[shadows]tag[$:/tags/Palette]] :filter[shadowsource[]match[$:/core]]
+\function nk-palettes-corrected() [all[shadows]tag[$:/tags/Palette]!prefix[$:/palettes/nikorion/]] :filter[shadowsource[]match[$:/plugins/nikorion/theme-base]]
+
 <!-- nk-palettes-dark-list: the titles of the dark palettes, as a title list, to be wikified into a
 variable; every other palette is light. Judged on what is seen, the background of the tiddlers, not
 on the color-scheme field (choice of the user, 2026-12-22: Rocker says dark, its tiddlers are white):

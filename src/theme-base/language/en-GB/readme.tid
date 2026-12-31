@@ -1,11 +1,26 @@
 title: $:/plugins/nikorion/theme-base/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-What the nikorion themes Bristol, Folio and Kern share and a theme cannot hold itself: their palettes, their fonts, and the line that shares the width between a draft and its preview. It is not a theme: install it with one of them.
+The common base of the nikorion themes Bristol, Folio and Kern, which need it. It also works alone, without any of them: TiddlyWiki keeps its theme and becomes easier to read and to use.
+
+! Alone, with the themes of TiddlyWiki
+
+* ''Controls'': buttons, fields and tabs are at least 24 pixels high with a mouse, most of them 32, and 44 on a touch screen. The control in use has a clear outline.
+* ''Text'': 16 pixels, on lines of 90 characters at most. An icon follows each link, so that links are told apart without colour.
+* ''Colours'': the palettes of TiddlyWiki are corrected where their contrast was too low (see below).
+* ''Drafts'': the lines of the preview break where they will in the note.
+
+The rest is up to you, in //Control Panel → Settings//, on the tab with the name of the nikorion theme in use, or of this plugin: colour of inline code, icons of the links, fonts, length of the lines, tables, relief of the buttons, sidebar. The nikorion themes come with their own choices; one you make yourself holds in every theme, until the button that goes back to those of the theme.
 
 ! Palettes
 
 The palettes are here so that they are there whatever the active theme: each one works with Folio, Kern, Bristol and any other theme, as it gives a value to every key of the Vanilla palette. Pick one in //Control Panel → Appearance → Palette//.
+
+!! Those of TiddlyWiki
+
+7 palettes of TiddlyWiki are corrected, under the same names: Vanilla, Contrast, Flexoki and Spartan, the last three light and dark. The hues stay; a text is only made darker or lighter, just enough to reach 7:1. Code blocks take the colours of Bristol. Spartan Night changes the most: its bright violet links, hard to read, become a pale lavender.
+
+The 13 others are left out of the choice, as they have no twin for the other mode or would no longer look like themselves once corrected. They are not deleted: a wiki that uses one keeps it, and a box under the palettes shows them all.
 
 !! Folio
 
@@ -70,7 +85,7 @@ The names are `noto-sans`, `domitian`, `jetbrains-mono` and `rochester`.
 
 ! Preview of a draft
 
-With a nikorion theme, the lines of the preview break exactly where they will in the note: the text is laid out at its usual size, then the whole is reduced to fit, down to 14 pixels.
+The lines of the preview break exactly where they will in the note: the text is laid out at its usual size, then the whole is reduced to fit, down to 14 pixels.
 
 * Drag the line between the text and the preview to share the width. The letters of the preview grow with it, up to their size in the note; beyond that, only its margins get wider. It cannot get narrower than at first, as its lines would get shorter.
 * A double click on the line, or the Enter key, puts it back, and so does a round button at its top, once it has moved. With the keyboard, the left and right arrows move it, in larger steps with Shift.

@@ -9,8 +9,7 @@ type: text/vnd.tiddlywiki
 \rules only html transcludeinline conditional
 
 /* A draft and its preview: the line dragged to share the width (modules/preview.js, overrides/edit-body.tid), and the
-   size of the preview. With the nikorion themes and nikorion Layout only: this plugin is active under every theme. */
-<%if [{$:/theme}prefix[$:/themes/nikorion/]] [{$:/layout}match[$:/plugins/nikorion/layout/layout]] %>
+   size of the preview. */
 /* The lines of the preview break exactly where they break in the note (request of the user, 2026-12-31). Its content is
    laid out at full size, in the width of the note, then reduced as a picture: no other way holds in every case. Smaller
    letters (zoom, font-size) are rounded to the pixels of the screen by Firefox, which moved the breaks, on a screen at
@@ -172,4 +171,3 @@ html button.nk-preview-line-reset {
 		transition: none;
 	}
 }
-<%endif%>

@@ -1,0 +1,53 @@
+created: 20261231200000000
+creator: nikorion
+modified: 20261231200000000
+modifier: nikorion
+title: $:/plugins/nikorion/theme-base/settings/options
+type: text/vnd.tiddlywiki
+
+<!-- The values come from the theme in use (its shadow tiddlers, else those of this plugin); a choice made here is a real
+tiddler, which wins over them in every theme. The button deletes these. -->
+\function nk-options-chosen() [prefix[$:/config/nikorion/theme-base/]!prefix[$:/config/nikorion/theme-base/preview-shift]!prefix[$:/config/nikorion/theme-base/unsuited-palettes]]
+
+! <<theme-base-lingo Options/Heading>>
+
+<<theme-base-lingo Options/Intro>>
+
+<%if [function[nk-options-chosen]first[]] %>
+<$button><$action-deletetiddler $filter="[function[nk-options-chosen]]"/><<theme-base-lingo Options/Reset>></$button>
+<%endif%>
+
+!! <<theme-base-lingo Options/Text>>
+
+<ul style="list-style: none; padding: 0;">
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/code-colour" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/CodeColour>></$checkbox></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/link-icons" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/LinkIcons>></$checkbox></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/fonts" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/Fonts>></$checkbox></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/tables" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/Tables>></$checkbox></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/short-date" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/ShortDate>></$checkbox></li>
+</ul>
+
+<<theme-base-lingo Options/Width>>
+
+<ul style="list-style: none; padding: 0;">
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$radio tiddler="$:/config/nikorion/theme-base/text-width" field="text" value="full"> <<theme-base-lingo Options/WidthFull>></$radio></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$radio tiddler="$:/config/nikorion/theme-base/text-width" field="text" value="column"> <<theme-base-lingo Options/WidthColumn>></$radio></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$radio tiddler="$:/config/nikorion/theme-base/text-width" field="text" value="sheet"> <<theme-base-lingo Options/WidthSheet>></$radio></li>
+</ul>
+
+!! <<theme-base-lingo Options/Interface>>
+
+<ul style="list-style: none; padding: 0;">
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/relief" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/Relief>></$checkbox></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/sidebar-centred" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/SidebarCentred>></$checkbox></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/sidebar-panel" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/SidebarPanel>></$checkbox></li>
+</ul>
+
+<<theme-base-lingo Sidebar/Intro>>
+
+<ul style="list-style: none; padding: 0;">
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$radio tiddler="$:/config/nikorion/theme-base/sidebar-tabs" field="text" value="none"> <<theme-base-lingo Sidebar/None>></$radio></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$radio tiddler="$:/config/nikorion/theme-base/sidebar-tabs" field="text" value="tiles"> <<theme-base-lingo Sidebar/Tiles>></$radio></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$radio tiddler="$:/config/nikorion/theme-base/sidebar-tabs" field="text" value="cells"> <<theme-base-lingo Sidebar/Cells>></$radio></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$radio tiddler="$:/config/nikorion/theme-base/sidebar-tabs" field="text" value="pill"> <<theme-base-lingo Sidebar/Pill>></$radio></li>
+</ul>
