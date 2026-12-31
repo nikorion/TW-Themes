@@ -114,6 +114,13 @@ type: text/css
 	border-bottom-right-radius: var(--nk-radius-l);
 }
 
+/* A heading cell is centred by the browser, unlike the cells below it. Without an alignment of its own (|!Heading| in
+   WikiText, th in HTML), it starts with them (request of the user, 2026-12-31); one asked for by spaces
+   (| !Heading |) sets the align attribute and stays. One element: the classes of the plugins still win. inherit, not
+   start: a class such as text-center on the table centres its headings too. */
+:where(.tc-tiddler-body, .tc-tiddler-preview-preview) th:where(:not([align])) {
+	text-align: inherit;
+}
 /* Room inside the cells (request of the user, 2026-12-12: Vanilla has 0 7px, the text touched the
    rules). A compromise with the density a KMS needs: a cell of one line is 35px high (27px of text
    + 4px above and below), 10px on each side; a heading cell is 43px high, 13px on each side, the

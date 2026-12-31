@@ -31,3 +31,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-30) -- Each tiddler fits what it holds and stands in the middle: the lines keep 90 characters at most, and a wide table widens the tiddler, not the text. The preview of a draft shows the same lines, in smaller text.
 * (2026-12-30) -- A title too long to stand beside its buttons starts under them, and all of it stays in view. With nikorion Layout, it gets smaller first.
 * (2026-12-30) -- On a touch screen, the long titles of the sidebar go on to the next line instead of being cut, and a line above the palettes says what the three dots of a card are.
+* (2026-12-31) -- Tables: a heading cell written `|!Heading|` stands on the left, like the cells below it, no longer in the middle. Spaces still choose another side: `| !Heading|` on the right, `| !Heading |` in the middle.
