@@ -218,7 +218,11 @@ FAMILIES.gamut = {
 	auto: "gamut-auto",
 	pick: "$:/plugins/nikorion/theme-base/pick/gamut",
 	name: "Gamut (Auto)",
-	pairs: FAMILIES.folio.pairs.concat(["background", "table-header-background",
+	// The links of the highlighted text have tones of their own (nk-mark-link…)
+	pairs: FAMILIES.folio.pairs.filter(([t, b]) => !(b === "highlight-background" && t.startsWith("nk-highlight-")))
+		.concat(["link", "link-ext", "link-visited"].map((k) => [`nk-mark-${k}`, "highlight-background", 7, 75]))
+		.concat([["blockquote-bar", "background", 3, 45], ["nk-tab-bar", "nk-sidebar-tab-on", 3, 0], ["nk-tab-bar", "background", 3, 45]])
+		.concat(["background", "table-header-background",
 		...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`)]
 		.map((b) => ["code-foreground", b, 7, 75]))
 		.concat(["background", "page-background", "modal-footer-background"].map((b) => ["button-border", b, 7, 0]))

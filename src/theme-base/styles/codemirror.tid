@@ -550,6 +550,10 @@ html .cm-editor.cm-tw-prose .cm-tw-inline-code {
 html .cm-editor.cm-tw-prose .cm-tw-highlight .cm-tw-inline-code {
 	--nk-tok: var(--tpc-highlight-foreground);
 }
+/* its marks too: their grey is made for the ground of the editor, not for the highlighter */
+html .cm-editor.cm-tw-prose .cm-tw-highlight .cm-tw-inline-code .tok-lang-tiddlywiki.tok-mark {
+	--nk-tok: var(--tpc-highlight-foreground);
+}
 html .cm-editor.cm-tw-prose .cm-tw-inline-code .tok-monospace:not(.tok-mark) {
 	color: inherit;
 }
@@ -565,9 +569,13 @@ html .cm-editor.cm-tw-prose .tok-link:not(.tok-mark, .cm-tw-code *) {
 /* @@…@@: the highlighted text of the view (its ground and colour come from the editor plugin), its links too */
 html .cm-editor.cm-tw-prose .cm-tw-highlight {
 	--nk-tok: var(--tpc-highlight-foreground);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	margin-inline: -1px;
+	padding-inline: 2px;
 }
 html .cm-editor.cm-tw-prose .cm-tw-highlight .tok-link:not(.tok-mark, .cm-tw-code *) {
-	--nk-tok: var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground));
+	--nk-tok: var(--tpc-nk-mark-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
 	color: var(--nk-tok);
 }
 html .cm-editor.cm-tw-prose .cm-content .cm-tw-highlight::selection,

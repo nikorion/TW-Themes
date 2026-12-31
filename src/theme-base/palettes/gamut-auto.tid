@@ -158,7 +158,6 @@ nk-surface-2: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" 
 nk-ui: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-ui"/>
 nk-ui-2: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-ui-2"/>
 nk-ui-3: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-ui-3"/>
-nk-quote-bar: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-quote-bar"/>
 nk-panel-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-panel-bg"/>
 nk-code-ground: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-code-ground"/>
 nk-code-mark: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-code-mark"/>
@@ -178,6 +177,8 @@ nk-icon: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="
 nk-untagged: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-untagged"/>
 nk-ui-field: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-ui-field"/>
 nk-site-title: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-site-title"/>
+nk-quote-bar: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-quote-bar"/>
+nk-tab-bar: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-tab-bar"/>
 nk-link: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-link"/>
 nk-link-ext: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-link-ext"/>
 nk-link-visited: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-link-visited"/>
@@ -195,11 +196,16 @@ nk-message-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut"
 nk-footnote-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-footnote-bg"/>
 nk-highlight-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-bg"/>
 nk-highlight-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-tx"/>
+nk-mark-link: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-mark-link"/>
+nk-mark-link-ext: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-mark-link-ext"/>
+nk-mark-link-visited: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-mark-link-visited"/>
 nk-insert-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-insert-bg"/>
 nk-delete-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-delete-bg"/>
 nk-button-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-bg"/>
 nk-button-bg-hover: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-bg-hover"/>
 nk-button-bg-active: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-bg-active"/>
+nk-button-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-tx"/>
+nk-button-edge: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-edge"/>
 nk-highlight-link: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-link"/>
 nk-highlight-link-ext: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-link-ext"/>
 nk-highlight-link-visited: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-link-visited"/>
@@ -427,3 +433,4 @@ nk-tag-light-grey: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/ga
 nk-tag-l: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-tag-l"/>
 nk-tag-c: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-tag-c"/>
 nk-tag-ink: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-tag-ink"/>
+nk-mark-code: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-mark-code"/>

@@ -1,14 +1,15 @@
-// Gamut (Light) and Gamut (Dark), palettes of the nikorion Theme Base plugin: the colours of Vanilla, the
-// default palette of TiddlyWiki, held to the thresholds of Folio (WCAG and APCA), and their dark twin.
+// Gamut (Light) and Gamut (Dark), palettes of the nikorion Theme Base plugin: summer at noon, a white and neutral
+// light, clear outlines, frank colours, none of which leads, never flashy (user, 2026-12-31). First drawn from Vanilla,
+// the default palette of TiddlyWiki, and still held to the thresholds of Folio (WCAG and APCA).
 // Named Bristol until 2026-12-31, as the theme (user).
 //
 //   node scripts/gamut-palettes.mjs     write src/theme-base/palettes/gamut-light.tid and -dark.tid
 //                                       (then node scripts/palettes.mjs writes gamut-auto.tid)
 //
-// Choice of the user (2026-12-27, board C:\transit\TW-Themes\palettes-vanilla\planche.html, direction A):
-// neutral greys, blue links, midnight blue titles, yellow tags, as in Vanilla. Gamut no longer follows the identity of
-// Vanilla (user, 2026-12-29): clear, a white ground in light mode, deep and vibrant colours, never flashy; the inline
-// code lost its raspberry first. Refused: greys tinted with blue (B), titles and tags without colour (C).
+// Links, tags, bar of the quotes, bar of the tab, buttons and highlighter: chosen by the user one by one on boards
+// (2026-12-31, C:\transit\TW-Themes\gamut\tri-des-couleurs\, with the 101 colours refused). "Vibrant" means deeper and
+// less washed out to him, not brighter. Titles in the colour of the text, headings of the tables in grey (each hue is that
+// of a callout). Refused before: greys tinted with blue, coloured titles, coloured bullets.
 //
 // Organised after Flexoki (Steph Ango), in the same three layers as Folio:
 //   1. base colours: 8 hues and a grey, in numbered steps (nk-vanilla-<hue>-<step>), only those in use;
@@ -26,7 +27,7 @@ import { parse, ratio, apca, over } from "../../../../documents/documentation-nu
 import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
 import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, sideShade, strongLinkLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
-import { FOLIO_TAGS } from "./tag-colours.mjs";
+import { DARK_TAGS, FOLIO_TAGS } from "./tag-colours.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "theme-base", "palettes");
 const degrees = (hex) => (toOklch(hex)[2] * 180 / Math.PI + 360) % 360;
@@ -50,7 +51,6 @@ const SCALES = {
 		Object.fromEntries(Object.entries(STEPS).map(([step, [L, share]]) => [step, inGamut(L, c * share, rad(h))]))])),
 };
 const LIGHTNESS = { base: Object.entries(GREY).map(([s, c]) => [s, toOklch(c)[0]]), hue: Object.entries(STEPS).map(([s, [L]]) => [s, L]) };
-const NAVY = degrees("#182955"); // the titles of Vanilla
 
 // Near duplicates: the script finds each tone on its own, and some land a hair apart. The first one gives way to the
 // second, which keeps every threshold (the deeper of two texts, the paler of two grounds in light mode; choice of the
@@ -66,14 +66,14 @@ const MERGED = {
 	},
 	dark: {
 		"green-850": "green-828", "red-232": "red-227",
-		"base-337": "base-321", "blue-164": "blue-154", "red-157": "red-134",
+		"base-337": "base-321", "red-157": "red-134",
 		"yellow-349": "yellow-336",
 	},
 };
 
-// A colour that takes the tone chosen for it once all the others are computed from it, and the number of that tone: the internal links, chosen on a
-// board (2026-12-27). On a tinted ground and on the panels at the sides, a deeper one (highlight-link).
-const CHOSEN = { light: { "blue-675": ["blue-689", "#0E4E94"] }, dark: {} };
+// The grounds of the callouts, of the notices and of the tables were computed to carry the links of 2026-12-27. They keep
+// their colours, whatever the links become: scripts/palettes.mjs checks that the links of today hold on them
+const GROUND_LINKS = { light: ["#125197", "#1A2BD0", "#37189B"], dark: ["#BED1FF", "#93DAFF", "#DBC9FF"] };
 
 // ---------- One variant ----------
 
@@ -116,7 +116,7 @@ function build(mode) {
 	for (const [role, light, night] of [
 		["bg", "white", "950"], ["bg-2", "100", "black"], ["inset", "50", "black"], ["menu-bg", "white", "black"],
 		["code-bg", "50", "black"], ["surface", "150", "900"], ["surface-2", "200", "850"],
-		["ui", "200", "850"], ["ui-2", "200", "800"], ["ui-3", "400", "600"], ["quote-bar", "400", "600"],
+		["ui", "200", "850"], ["ui-2", "200", "800"], ["ui-3", "400", "600"],
 		["panel-bg", "white", "900"], ["code-ground", "50", "black"], ["code-mark", "150", "950"],
 		["on-accent", "white", "black"], ["backdrop", "black", "black"], ["tab-line", "300", "700"], ["tab-edge", "300", "700"],
 	]) set(role, "base", by(light, night));
@@ -145,28 +145,26 @@ function build(mode) {
 	set("icon", "base", by(LINE, hex("tx-muted")));
 	set("untagged", "base", by(hex("surface-2"), hex("icon"))); // the pill "untagged": pale in light mode, for its text to reach 7:1
 	set("ui-field", "base", LINE);
-	// Titles: the midnight blue of Vanilla as it is, the same hue lit in dark mode
-	set("site-title", "blue", by("#182955", text(0.78, 0.075, NAVY, ["bg", "bg-2"].map((b) => [hex(b), 7, 60]))));
+	// Titles: the colour of the text (user, 2026-12-31: no coloured title)
+	set("site-title", "base", TX);
+	// Bar of a quote: a frank blue. Bar of the tab that is shown: blue-green
+	set("quote-bar", "blue", by("#4987FF", "#6196FB"));
+	set("tab-bar", "cyan", by("#007D7D", "#59A4A4"));
 
-	// Links. In light mode (choices of the user, 2026-12-27, on boards), external and visited ones next to the #0000EE
-	// and #0000AA of Vanilla, a little softer and more violet; internal ones azure: at 7:1, the #5778D8 of Vanilla
-	// darkens to #2E49AB, too close to the external ones. In dark mode, the blue of Vanilla, cyan and purple.
-	// The light ones pass on highlighted text too: a theme that does not read nk-highlight-link (Vanilla) leaves them
-	// as they are there
-	const HIGHLIGHT = by("#FFF3A6", tone(0.355, 0.14, 98));
-	const LINKS = { "link": ["blue", 0.115, HUES.blue[0], by("#125197")], "link-ext": [by("blue", "cyan"), 0.095, 232, by("#1A2BD0")], "link-visited": [by("blue", "purple"), 0.1, HUES.purple[0], by("#37189B")] };
-	const link = ([, C, h, fixed], L, on, deepen = false) => {
+	// Links: blue-green to a note, blue to a site, purple to a site already seen. On the callouts, the panels and the
+	// other tinted grounds, tones a little further from the ground (highlight-link, below)
+	const LINKS = { "link": ["cyan", by("#005C60", "#7FDDE2")], "link-ext": ["blue", by("#004EAC", "#B7D0F2")], "link-visited": ["purple", by("#6F3E82", "#D9C6FF")] };
+	const link = ([, fixed], on, deepen = false) => {
 		const pairs = on.map((b) => [b, 7, 75]);
-		if (!fixed) return text(L, C, h, pairs);
 		if (passes(fixed, pairs)) return fixed;
 		if (!deepen) throw new Error(`${mode}: ${fixed} fails as a link`);
 		const [l, c, hue] = toOklch(fixed);
 		return text(l, c, (hue * 180) / Math.PI, pairs);
 	};
 	for (const [role, tone] of Object.entries(LINKS)) {
-		set(role, tone[0], link(tone, by(0.6, 0.66), [TINT, ...by([HIGHLIGHT], []), ...["bg", "bg-2", "inset", "panel-bg"].map(hex)]));
+		set(role, tone[0], link(tone, ["bg", "bg-2", "inset"].map(hex)));
 	}
-	const links = Object.keys(LINKS).map(hex);
+	const links = GROUND_LINKS[mode];
 	const carries = (lc = 85) => [[TX, 7, lc], ...links.map((l) => [l, 7, 75])];
 
 	// Tinted grounds: pale in light mode, deep in dark mode, always with the text and the links of the tiddler
@@ -179,17 +177,25 @@ function build(mode) {
 	set("alert-bg", "red", states.red);
 	set("message-bg", "blue", tint("blue", by(0.95, 0.27), by(0.022, 0.03)));
 	set("footnote-bg", "blue", hex("message-bg"));
-	// Highlighted text: a soft yellow under the black of Vanilla (choice of the user, 2026-12-27, on a board: the
-	// #FFFF00 of Vanilla was too strong, #FFF3CF too pale). In dark mode, white on the deepest yellow that still reads as one;
-	// the links on it are lightened below
-	set("highlight-bg", "yellow", HIGHLIGHT);
-	set("highlight-tx", "base", by("#000000", "white"));
+	// Highlighted text: a dense yellow under a black text, in dark mode too, the only way to a true yellow there (choices of
+	// the user, 2027-01-01, on a board: #FFF3A6 was washed out; #FFFF00, too strong, and #FFF3CF, too pale, refused before).
+	// Its links have tones of their own, dark in both modes
+	set("highlight-bg", "yellow", by("#FFDE5D", "#F2CD5F"));
+	set("highlight-tx", "base", "#000000");
+	for (const [role, hue, C, h] of [["link", "cyan", 0.09, 200], ["link-ext", "blue", 0.19, 258], ["link-visited", "purple", 0.12, 316]]) {
+		let l = 0.5;
+		while (!passes(tone(l, C, h), [[hex("highlight-bg"), 7, 75]])) if ((l -= 0.002) <= 0) throw new Error(`${mode}: no ${role} on the highlighter`);
+		set(`mark-${role}`, hue, tone(l, C, h));
+	}
 	set("insert-bg", "green", by(tone(0.93, 0.07, "green"), tone(0.31, 0.06, "green")));
 	set("delete-bg", "red", by(tone(0.92, 0.05, "red"), tone(0.31, 0.07, "red")));
-	// Plain buttons, at rest, hovered and pressed: a blue that stands out (choice of the user, 2026-12-28, on a board)
-	set("button-bg", "blue", by("#C0D2FF", "#2B3C6F"));
-	set("button-bg-hover", "blue", by("#ADC2F5", "#2F437F"));
-	set("button-bg-active", "blue", by("#ADC2F5", "#314481"));
+	// Plain buttons, at rest, hovered and pressed: pale sky under a black text, deep blue under a white one
+	const button = (L, C) => tone(L, C, by(232, 256));
+	set("button-bg", "blue", by("#B4DFF6", "#2A4E7D"));
+	set("button-bg-hover", "blue", by(button(0.845, 0.065), button(0.44, 0.092)));
+	set("button-bg-active", "blue", by(button(0.815, 0.07), button(0.45, 0.094)));
+	set("button-tx", "base", by("black", "white"));
+	set("button-edge", "blue", text(by(0.42, 0.72), by(0.055, 0.09), by(232, 256), ["bg", "bg-2", "inset", "panel-bg"].map((b) => [hex(b), 7, 0])));
 
 	// Callouts (their title, then the rest) and tinted header cells of the tables, plugin TW-Components
 	const TITLE = by(SCALES.base.black, SCALES.base.white);
@@ -212,10 +218,10 @@ function build(mode) {
 		return `nk-${kind}-badge-icon: ${text(by(0.62, 0.66), by(0.15, 0.11), KINDS[kind], [[ground, 3, 60]])}`;
 	});
 	const grounds = tints.filter((l) => /-(body|thead-\w+):|^nk-thead-\w+:/.test(l)).map((l) => l.split(": ")[1]);
-	// The same links on a tinted ground, a little deeper in light mode where it needs it
+	// The same links on a tinted ground, a little deeper in light mode, lighter in dark mode, where it needs it
 	for (const [role, tone] of Object.entries(LINKS)) {
-		const on = [...grounds, ...["bg-2", "surface", "alert-bg", "message-bg", "footnote-bg", "highlight-bg"].map(hex), SIDE];
-		set(`highlight-${role}`, tone[0], link(tone, toOklch(hex(role))[0], on, true));
+		const on = [...grounds, ...["bg-2", "surface", "panel-bg", "alert-bg", "message-bg", "footnote-bg"].map(hex), SIDE];
+		set(`highlight-${role}`, tone[0], link(tone, on, true));
 	}
 
 	// Code within the text: the colour of the text (user, 2026-12-29; the raspberry of Vanilla before). What is typed in the
@@ -223,9 +229,9 @@ function build(mode) {
 	set("code-tx", "base", TX);
 	set("search-tx", "red", by("#9F002D", "#FFC6C7"));
 
-	// Tags: the yellow of Vanilla, under a dark ink in both modes (white on it, in Vanilla, is at 1.6:1)
-	set("tag-bg", "yellow", by("#EECC66", tone(0.8, 0.105, "yellow")));
-	set("tag-tx", "base", by("950", "black"));
+	// Tags: a sky blue, light under a dark ink, dense under a white one in dark mode (user, 2027-01-01)
+	set("tag-bg", "blue", by("#87D8FF", "#005B91"));
+	set("tag-tx", "base", by("950", "white"));
 
 	// Syntax highlighting, in the colours of Vanilla (choice of the user, 2026-12-28, on a board): keywords in its raspberry,
 	// commands and functions in its blue; numbers and constants share a tone, they were a hair apart
@@ -233,7 +239,8 @@ function build(mode) {
 	set("hl-comment", "base", text(0.6, 0, "base", ["inset", "field-bg", "code-mark"].map((b) => [hex(b), 7, 60])));
 	set("hl-punct", "base", text(0.6, 0, "base", code));
 	for (const [token, hue] of Object.entries({ string: "green", number: "orange", function: "blue", constant: "orange", variable: "cyan", invalid: "red", feature: "blue" })) {
-		set(`hl-${token}`, hue, text(by(0.58, 0.66), HUES[hue][1] * by(0.95, 0.72), hue, code.concat([[hex("code-mark"), 7, 75]])));
+		// in dark mode, the blue is the one merged with the links until 2026-12-31
+		set(`hl-${token}`, hue, dark && hue === "blue" ? "#BED1FF" : text(by(0.58, 0.66), HUES[hue][1] * by(0.95, 0.72), hue, code.concat([[hex("code-mark"), 7, 75]])));
 	}
 	set("hl-keyword", "red", text(by(0.56, 0.7), by(0.18, 0.105), "red", code.concat([[hex("code-mark"), 7, 75]])));
 	// Selection in the CodeMirror editor, behind the colours of the code, themselves mixed with black or white
@@ -275,6 +282,8 @@ function build(mode) {
 		...strongLinkLines(mode, strongTableLines(mode, SCALES.base, by(SCALES.base.black, SCALES.base.white)), hex),
 		...selectionLines(mode, { deep: "#0E4E94", paper: "#FFFFFF", pale: "#B9CFFF", ink: "#0F0F0F" }),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
+		// Ground of a code on the highlighter in dark mode, whose yellow is light: towards white, not towards the paper
+		...by([], ["nk-mark-code: #FFFFFF4D"]),
 		`nk-code-mark-ink: ${by("25%", "10%")}`, `nk-code-mark-tone: ${by("#000000", "#FFFFFF")}`,
 		`nk-code-tab: ${by("#0000001F", "#FFFFFF1C")}`, `nk-code-hover: ${by("#00000012", "#FFFFFF0F")}`, `nk-code-sheen: ${by("#FFFFFF80", "#FFFFFF1F")}`,
 	];
@@ -300,9 +309,9 @@ function build(mode) {
 		"nk-search-bg: <<colour nk-inset>>",
 		`nk-tab-shade: ${by("#0000001A", "#00000052")}`, `nk-title-rule: ${hex("ui-2")}`,
 	];
-	// Colours of the tags: those of Folio, with the ink of this palette, and a greener yellow: the default tag
-	// is yellow here, and the two must be told apart (MIN_GAP, scripts/tag-colours.mjs)
-	const tags = Object.entries({ ...FOLIO_TAGS[mode], "nk-tag-yellow": by(tone(0.76, 0.09, 104), tone(0.82, 0.14, 113)), "nk-tag-ink": hex("tag-tx") }).map(([k, v]) => `${k}: ${v}`);
+	// Colours of the tags: in light mode, those of Folio with a greener yellow; in dark mode, dark ones under a white ink,
+	// like the default tag, but for the two greys, lighter than in Kern: they melted into the tiddler
+	const tags = Object.entries({ ...by({ ...FOLIO_TAGS.light, "nk-tag-yellow": tone(0.76, 0.09, 104) }, { ...DARK_TAGS, "nk-tag-grey": "#3B3834", "nk-tag-light-grey": "#58544F" }), "nk-tag-ink": hex("tag-tx") }).map(([k, v]) => `${k}: ${v}`);
 
 	// The keys of Vanilla
 	const value = (v) => {
@@ -310,16 +319,11 @@ function build(mode) {
 		if (roles.has(v)) return `<<colour nk-${v}>>`;
 		return v;
 	};
-	const keys = Object.entries({ ...KEYS, "code-border": "ui-2", "code-foreground": "code-tx" }).map(([k, v]) => `${k}: ${value(v)}`);
+	const keys = Object.entries({ ...KEYS, "code-border": "ui-2", "code-foreground": "code-tx", "button-foreground": "button-tx", "button-border": "button-edge" }).map(([k, v]) => `${k}: ${value(v)}`);
 	const selectionTx = name("base", SCALES.base[by("black", "white")]);
 
 	// The near duplicates, once every colour has its name; a name that changed is an error, not a merge silently lost
 	const merged = { ...MERGED[mode] };
-	for (const [name, [kept, tone]] of Object.entries(CHOSEN[mode])) {
-		if (!base.has(name) || base.has(kept)) throw new Error(`${mode}: no ${name}, or ${kept} already there (CHOSEN)`);
-		base.set(kept, tone);
-		merged[name] = kept;
-	}
 	for (const [gone, kept] of Object.entries(merged)) {
 		if (!base.has(gone) || !base.has(kept)) throw new Error(`${mode}: no ${base.has(gone) ? kept : gone} to merge (MERGED)`);
 		base.delete(gone);

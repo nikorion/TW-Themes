@@ -43,6 +43,11 @@ html .cm-editor.cm-tw-prose .cm-tw-heading.cm-tw-heading3 {
 	font-weight: 600;
 }
 
+/* The main tab of the sidebar that is shown: a bar at its foot (choice of the user, 2026-12-31, on a board) */
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	box-shadow: inset 0 -3px 0 var(--tpc-nk-tab-bar, var(--tpc-primary));
+}
+
 /* Tiddlers as cards laid flat on the page: a thin line around them, that of Vanilla, no shadow, no grain,
    whatever the palette says of them (nk-tiddler-edge and nk-tiddler-shade-… are for the other themes). */
 html:root body.tc-body .tc-tiddler-frame {
@@ -58,15 +63,15 @@ html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button:is(:hover, 
 	fill: var(--tpc-tiddler-controls-foreground-hover);
 }
 
-/* Links on a tinted ground (callouts, header cells, messages, notices): the tones the palette made for highlighted
+/* Links on a tinted ground (callouts, header cells, messages, notices, modals): the tones the palette made for highlighted
    text, deeper in light mode so that they stay at 7:1 (choice of the user, 2026-12-25) */
-html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert, .tc-modal) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
 }
-html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:is(:link, :hover) {
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert, .tc-modal) a.tc-tiddlylink-external:is(:link, :hover) {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground)));
 }
-html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:visited {
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert, .tc-modal) a.tc-tiddlylink-external:visited {
 	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
 }
 

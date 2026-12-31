@@ -103,7 +103,7 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) a.nk-link-selected:is(.t
 }
 <%endif%>
 /* On highlighted text (2026-12-22) a link takes the colours the palette made for that background
-   (nk-highlight-link, -link-ext, -link-visited) or, without them, the colour of the highlighted text,
+   (nk-mark-link, -link-ext, -link-visited; else nk-highlight-link…, those of the tinted grounds) or, without them, the colour of the highlighted text,
    the only one sure to be read there; its icon and its weight still tell it apart. A ground that asks for the colour
    of the text sets --nk-thead-link: a callout (styles/typography), the headings of a table (below). */
 /* In the headings of a table, the colour of the text too: their ground is deep enough to bring a link under 7:1 and
@@ -115,13 +115,13 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead td) a:is(.
 	color: var(--nk-thead-link);
 }
 html :is(mark, .tc-inline-style) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])) {
-	color: var(--nk-thead-link, var(--tpc-nk-highlight-link, inherit));
+	color: var(--nk-thead-link, var(--tpc-nk-mark-link, var(--tpc-nk-highlight-link, inherit)));
 }
 html :is(mark, .tc-inline-style) a.tc-tiddlylink-external:is(:link, :hover) {
-	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-ext, inherit));
+	color: var(--nk-thead-link, var(--tpc-nk-mark-link-ext, var(--tpc-nk-highlight-link-ext, inherit)));
 }
 html :is(mark, .tc-inline-style) a.tc-tiddlylink-external:visited {
-	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, inherit));
+	color: var(--nk-thead-link, var(--tpc-nk-mark-link-visited, var(--tpc-nk-highlight-link-visited, inherit)));
 }
 /* The same on the other grounds darker than the paper (2026-12-30, for 7:1 there too) */
 html :is(tfoot td, .tc-message-box, .tc-notification, .tc-alert, .tc-site-subtitle) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {

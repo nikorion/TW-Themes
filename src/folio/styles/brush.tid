@@ -383,6 +383,7 @@ type: text/vnd.tiddlywiki
 		box-decoration-break: clone;
 		margin-inline-end: -3px;
 		border-radius: 0;
+		padding: 0;
 		padding-inline-end: 3px;
 		background-color: var(--nk-brush-highlight-ground, transparent);
 		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks-rows, none), var(--nk-brush-highlight-left), var(--nk-brush-highlight-right), var(--nk-brush-highlight-middle);

@@ -36,7 +36,7 @@ Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de Ti
 
 !! Gamut
 
-* //Gamut (Light)// et //Gamut (Dark)// : les couleurs de Vanilla, la palette par défaut de TiddlyWiki (gris neutres, liens bleus, titres bleu nuit, tags jaunes), plus foncées là où elles étaient trop pâles pour bien se lire, et leur jumelle sombre. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
+* //Gamut (Light)// et //Gamut (Dark)// : des gris neutres et des couleurs franches, dont aucune ne domine : liens bleu-vert vers vos notes, bleus vers les autres sites, tags bleu ciel, jaune dense pour le texte surligné. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
 * //Gamut (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
 
 Ce sont les palettes du thème Gamut.

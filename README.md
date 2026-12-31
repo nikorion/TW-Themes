@@ -134,7 +134,7 @@ Everything in this section holds for the three themes, and under any other theme
 
 **Editor.** With [TW-Editor](https://github.com/nikorion/TW-Editor), a CodeMirror 6 editor which gives the syntax stable class names (`tok-*`), a palette of nikorion gives the editor the colours of the theme and of the code in the notes. The themes ship no setting of that plugin; with another palette, the editor keeps its own colours.
 
-**Gamut palettes.** *Gamut (Auto)*, the default, follows the system with *Gamut (Light)* and *Gamut (Dark)*: the colours of the Vanilla palette held to the thresholds above, and their dark twin. `scripts/gamut-palettes.mjs` generates them from 8 hues, those of Vanilla first, in the numbered steps of Flexoki: change the script, then run `pnpm gamut` and `pnpm palettes`. The table that gives a role to each key of Vanilla (`scripts/palette-keys.mjs`) is shared with Folio: after a change there, run `pnpm folio` too.
+**Gamut palettes.** *Gamut (Auto)*, the default, follows the system with *Gamut (Light)* and *Gamut (Dark)*: neutral greys and frank colours held to the thresholds above. `scripts/gamut-palettes.mjs` generates them from 8 hues, in the numbered steps of Flexoki, and from the colours chosen one by one for the links, the tags, the buttons, the bar of the quotes and the highlighted text: change the script, then run `pnpm gamut` and `pnpm palettes`. The table that gives a role to each key of Vanilla (`scripts/palette-keys.mjs`) is shared with Folio: after a change there, run `pnpm folio` too.
 
 ## Folio
 

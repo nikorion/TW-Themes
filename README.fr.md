@@ -134,7 +134,7 @@ Tout ce que décrit cette section vaut pour les trois thèmes, et avec tout autr
 
 **Éditeur.** Avec [TW-Editor](https://github.com/nikorion/TW-Editor), éditeur CodeMirror 6 qui donne à la syntaxe des noms de classes stables (`tok-*`), une palette de nikorion donne à l’éditeur les couleurs du thème et celles du code dans les notes. Les thèmes ne livrent aucun réglage de ce plugin ; avec une autre palette, l’éditeur garde ses propres couleurs.
 
-**Palettes Gamut.** *Gamut (Auto)*, la palette par défaut, suit le système avec *Gamut (Light)* et *Gamut (Dark)* : les couleurs de la palette Vanilla tenues aux seuils ci-dessus, et leur jumelle sombre. `scripts/gamut-palettes.mjs` les génère à partir de 8 teintes, d’abord celles de Vanilla, dans les paliers numérotés de Flexoki : changez le script, puis lancez `pnpm gamut` et `pnpm palettes`. La table qui donne un rôle à chaque clé de Vanilla (`scripts/palette-keys.mjs`) est commune avec Folio : après l’avoir modifiée, lancez aussi `pnpm folio`.
+**Palettes Gamut.** *Gamut (Auto)*, la palette par défaut, suit le système avec *Gamut (Light)* et *Gamut (Dark)* : des gris neutres et des couleurs franches tenus aux seuils ci-dessus. `scripts/gamut-palettes.mjs` les génère à partir de 8 teintes, dans les paliers numérotés de Flexoki, et des couleurs choisies une à une pour les liens, les tags, les boutons, le filet des citations et le texte surligné : changez le script, puis lancez `pnpm gamut` et `pnpm palettes`. La table qui donne un rôle à chaque clé de Vanilla (`scripts/palette-keys.mjs`) est commune avec Folio : après l’avoir modifiée, lancez aussi `pnpm folio`.
 
 ## Folio
 

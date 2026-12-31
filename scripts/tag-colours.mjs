@@ -36,6 +36,15 @@ export const FOLIO_TAGS = {
 	},
 };
 
+// Dark tones under a white text, for the dark palettes that have it: those of Kern (scripts/kern-palettes.mjs)
+export const DARK_TAGS = {
+	"nk-tag-pink": "#550125", "nk-tag-light-pink": "#772A54", "nk-tag-red": "#543232", "nk-tag-light-red": "#7F2920",
+	"nk-tag-orange": "#491C00", "nk-tag-light-orange": "#6B3B00", "nk-tag-yellow": "#392800", "nk-tag-light-yellow": "#524600",
+	"nk-tag-green": "#003600", "nk-tag-light-green": "#324D36", "nk-tag-blue": "#00264F", "nk-tag-light-blue": "#204585",
+	"nk-tag-purple": "#35155D", "nk-tag-light-purple": "#533E65", "nk-tag-grey": "#2D2B27", "nk-tag-light-grey": "#4A4642",
+	"nk-tag-l": "0.38", "nk-tag-c": "0.08",
+};
+
 // The tones that the softening of any other colour can give, one every 15 degrees of hue
 export const softened = (l, c) => Array.from({ length: 24 }, (_, i) => inGamut(l, c, rad(i * 15)));
 

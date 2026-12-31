@@ -1,7 +1,7 @@
 title: $:/themes/nikorion/gamut/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Gamut is a plain theme, close to Vanilla, the base theme of TiddlyWiki. A gamut is the whole range of colours that a screen or an ink can give. The tiddlers are white, with a thin border and no shadow: no backdrop, no texture; only the controls, the messages and the modal windows stand out slightly. The colours are those of Vanilla, darker where they were too pale to read, and a dark mode takes them up. It needs the plugin //nikorion Theme Base//, as //Folio// and //Kern// do.
+Gamut is a plain theme, close to Vanilla, the base theme of TiddlyWiki. A gamut is the whole range of colours that a screen or an ink can give. The tiddlers are white, with a thin border and no shadow: no backdrop, no texture; only the controls, the messages and the modal windows stand out slightly. The colours are frank and none of them leads, in light and in dark mode. It needs the plugin //nikorion Theme Base//, as //Folio// and //Kern// do.
 
 ! What it adds to Vanilla
 

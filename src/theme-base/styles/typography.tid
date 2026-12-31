@@ -286,23 +286,36 @@ html :is(th, thead td, tfoot td, mark, .tc-inline-style, .cm-tw-highlight) {
 }
 html :is(mark, .tc-inline-style, .cm-tw-highlight) {
 	--nk-inline-tone: color-mix(in srgb, var(--tpc-highlight-background) 35%, var(--tpc-highlight-foreground));
+	--nk-inline-ground: var(--tpc-nk-mark-code, color-mix(in srgb, var(--tpc-tiddler-background) 30%, transparent));
 }
 /* Highlighted text in a callout: the tone of its title, a little softened (choice of the user, 2026-12-29, on a board).
    The highlighter of the palette may have the very colour of a callout: blue on blue in Folio. Its links take the colour
    of the text, sure to be read there. Not in a table inside the callout, whose colours are its own. */
-html .nk-callout-content mark:not(.nk-code-line, .nk-callout-content :is(td, th) *) {
-	background-color: var(--nk-mark-bg);
-}
 html .nk-callout-content :is(mark:not(.nk-code-line), .tc-inline-style):not(.nk-callout-content :is(td, th) *) {
 	--nk-inline-tone: inherit;
+	--nk-inline-ground: color-mix(in srgb, var(--tpc-tiddler-background) 30%, transparent);
 	--nk-thead-link: currentColor;
 	--nk-mark-bg: color-mix(in srgb, var(--nk-components-head, color-mix(in srgb, var(--nk-components-hue) 15%, var(--tpc-tiddler-background))) 65%, var(--nk-components-body, color-mix(in srgb, var(--nk-components-hue) 5%, var(--tpc-tiddler-background))));
 	color: var(--tpc-nk-tint-tx, var(--tpc-foreground));
 }
-/* The ground of the highlighter stops a pixel before the ends of its text, or its edge would show between two pieces of
-   selected text */
-html .tc-inline-style {
-	background: linear-gradient(var(--nk-mark-bg, var(--tpc-highlight-background)), var(--nk-mark-bg, var(--tpc-highlight-background))) 50% 0 / calc(100% - 2px) 100% no-repeat;
+/* The highlighter: 2px of room at both ends of each line (request of the user, 2027-01-01: the text touched the edge of the
+   yellow, and a black text on a dark page was lost there). As for a code below, the browsers leave that room out of the
+   selection: TW-Components marks the ends that are selected, and they take its colour, at its height. */
+html :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
+	--nk-mark-top: 0px;
+	--nk-mark-bottom: 0px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding: var(--nk-mark-top) 2px var(--nk-mark-bottom);
+	background: linear-gradient(var(--nk-mark-start, transparent), var(--nk-mark-start, transparent)) 0 0 / 2px 100% no-repeat,
+		linear-gradient(var(--nk-mark-end, transparent), var(--nk-mark-end, transparent)) 100% 0 / 2px 100% no-repeat,
+		linear-gradient(var(--nk-mark-bg, var(--tpc-highlight-background)), var(--nk-mark-bg, var(--tpc-highlight-background))) 0 var(--nk-mark-top) / 100% calc(100% - var(--nk-mark-top) - var(--nk-mark-bottom)) no-repeat;
+}
+html .nk-mark-selected-start {
+	--nk-mark-start: var(--nk-sel);
+}
+html .nk-mark-selected-end {
+	--nk-mark-end: var(--nk-sel);
 }
 /* A tight frame, as tall as the letters (21px for lines of 26px), so that the frames of two lines never touch. Its four
    lines are painted inside, with no border, and 3px of room at each end (request of the user, 2026-12-29). The browsers leave
@@ -350,10 +363,18 @@ html :not(pre) > code.nk-code-selected-start {
 html :not(pre) > code.nk-code-selected-end {
 	--nk-inline-end: var(--nk-sel-code);
 }
+html :is(mark, .tc-inline-style):is(.nk-mark-selected-start, .nk-mark-selected-end):not([style*="background"]) {
+	--nk-mark-top: max(0px, (var(--nk-line) - 1.362em) / 2);
+	--nk-mark-bottom: max(0px, (var(--nk-line) - 1.362em) / 2);
+}
 @supports (-moz-appearance: none) {
 	html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
 		--nk-inline-top: 0px;
 		--nk-inline-bottom: 0px;
+	}
+	html :is(mark, .tc-inline-style):is(.nk-mark-selected-start, .nk-mark-selected-end):not([style*="background"]) {
+		--nk-mark-top: 0px;
+		--nk-mark-bottom: 0px;
 	}
 }
 html :not(pre) > code {
