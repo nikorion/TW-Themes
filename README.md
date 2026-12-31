@@ -119,6 +119,8 @@ Bristol is the plain theme, close to Vanilla, and the base on which Folio and Ke
 
 **Controls.** Tables scroll sideways rather than overflow. Alerts, notifications, drafts, the reload banner and modal windows take the colours of the callouts. A button can take one of 3 classes: `nk-btn-primary` (main action), `nk-btn-quiet` (cancel) and `nk-btn-danger` (permanent deletion).
 
+**Standard layout.** `styles/standard-layout.tid` applies only without nikorion Layout, which has its own scroll areas and widths: the grey of the sidebar, the content of its tab that scrolls alone, the place and the shade of a sticky title, the width of the preview of a draft. In a window less than 560px high, the whole sidebar scrolls.
+
 **Palette chooser.** It replaces the one of the core with cards showing each palette’s text, paper and accents, all on one page: by theme or plugin, then those of TiddlyWiki, and last those of TiddlyWiki without a light or dark twin. Light and dark palettes stand in 2 columns, twins on the same row.
 
 **Settings.** One tab for the 3 themes, named after the theme chosen: the common section (style of the sidebar tabs), then those of that theme.

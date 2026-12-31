@@ -1977,7 +1977,7 @@ html:root body.tc-body .tc-sidebar-search .tc-block-dropdown.tc-search-drop-down
    refused: their full colour, and the same softened). In the standard layout, the page and the sidebar scroll
    in their place, in their colour. Chromium and Safari: ::-webkit-scrollbar, which any scrollbar-width or
    scrollbar-color would turn off. Firefox has only these two properties: the thickness and the shade under
-   the pointer are its own. */
+   the pointer are its own. The scrollbar of the page is that of the body for Chromium: named here, else it stayed grey. */
 html {
 	--nk-scrollbar-main: color-mix(in oklab, var(--tpc-nk-scrollbar, var(--tpc-tiddler-title-foreground)) 75%, var(--tpc-page-background)); /* softened, 3:1 at least (choice of the user, 2026-12-24) */
 	--nk-scrollbar-ink: color-mix(in oklab, var(--tpc-muted-foreground) 80%, var(--tpc-tiddler-background));
@@ -2002,10 +2002,12 @@ html {
 		background-color: color-mix(in oklab, var(--nk-scrollbar-ink), var(--tpc-foreground) 25%);
 	}
 	html:root::-webkit-scrollbar-thumb,
+	html:root > body::-webkit-scrollbar-thumb,
 	html .tc-sidebar-scrollable::-webkit-scrollbar-thumb {
 		background-color: var(--nk-scrollbar-main);
 	}
 	html:root::-webkit-scrollbar-thumb:is(:hover, :active),
+	html:root > body::-webkit-scrollbar-thumb:is(:hover, :active),
 	html .tc-sidebar-scrollable::-webkit-scrollbar-thumb:is(:hover, :active) {
 		background-color: color-mix(in oklab, var(--nk-scrollbar-main), white 14%);
 	}

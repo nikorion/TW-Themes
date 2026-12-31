@@ -119,6 +119,8 @@ Bristol est le thème simple, proche de Vanilla, et la base sur laquelle reposen
 
 **Commandes.** Les tableaux défilent de côté au lieu de déborder. Alertes, notifications, brouillons, bandeau de rechargement et fenêtres modales prennent les couleurs des callouts. Un bouton peut prendre l’une de 3 classes : `nk-btn-primary` (action principale), `nk-btn-quiet` (annuler) et `nk-btn-danger` (suppression définitive).
 
+**Mise en page standard.** `styles/standard-layout.tid` ne s’applique que sans nikorion Layout, qui a ses propres zones de défilement et largeurs : gris de la barre latérale, contenu de son onglet qui défile seul, place et ombre d’un titre collant, largeur de l’aperçu d’un brouillon. Dans une fenêtre de moins de 560 px de haut, toute la barre latérale défile.
+
 **Sélecteur de palettes.** Il remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette, toutes sur une seule page : par thème ou plugin, puis celles de TiddlyWiki, et enfin celles de TiddlyWiki sans jumelle claire ou sombre. Palettes claires et sombres sont rangées en 2 colonnes, les jumelles sur la même ligne.
 
 **Réglages.** Un seul onglet pour les 3 thèmes, au nom du thème choisi : la section commune (style des onglets de la barre latérale), puis celles de ce thème.
