@@ -19,7 +19,6 @@ type: text/vnd.tiddlywiki
 	{{$:/plugins/nikorion/layout/styles/base.css}}
 	{{$:/plugins/nikorion/layout/styles/splitter.css}}
 	{{$:/plugins/nikorion/layout/styles/scrollbar.css}}
-	{{$:/plugins/nikorion/layout/styles/editor.css}}
 	{{$:/plugins/nikorion/layout/styles/pages.css}}
 
 	/* Defaults are shipped as shadow tiddlers (default-config.multids) at these

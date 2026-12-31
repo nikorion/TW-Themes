@@ -57,7 +57,7 @@ and of the text field of the details row. The list shows the tag itself in each 
 palette and theme will draw it (macro tag-pill-body of the core): 16 tones that the palette keeps far
 enough apart (nk-tag-*, scripts/tag-colours.mjs), and the default one, which removes the field. The name
 of the tone stands beside it, so that colour is not the only cue. What is stored is the plain colour of
-$:/plugins/nikorion/palettes/tag-colours: another theme shows it as it is. A round dot shows it beside the
+$:/plugins/nikorion/theme-base/tag-colours: another theme shows it as it is. A round dot shows it beside the
 name, with a caption under the list (request of the user, same day).
 A palette without nk-tag-* keys borrows the tones of Folio (styles/tags). A colour already there but not in the list is
 named as such, and stays until another one is picked.
@@ -99,7 +99,7 @@ Compare with $:/TagManager of the core at each upgrade of TiddlyWiki. -->
 
 \procedure color-picker-button()
 \whitespace trim
-\function _data() [[$:/plugins/nikorion/palettes/tag-colours]]
+\function _data() [[$:/plugins/nikorion/theme-base/tag-colours]]
 <div class="tc-drop-down-wrapper">
 <$button class="tc-btn-invisible" tooltip={{$:/language/TagManager/Colour/Heading}} aria-label={{$:/language/TagManager/Colour/Heading}} popup={{{ [[$:/state/tag-manager/color/]addsuffix<currentTiddler>] }}}>{{$:/core/images/palette}}</$button>
 <$reveal type="popup" tag="div" class="tc-drop-down tc-popup-keep nk-tag-choices" state={{{ [[$:/state/tag-manager/color/]addsuffix<currentTiddler>] }}}>

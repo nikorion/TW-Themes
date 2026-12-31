@@ -1,0 +1,9 @@
+title: $:/plugins/nikorion/theme-base/readme
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<$let _lang={{{ [[$:/language]get[text]get[name]else[en-GB]] }}}>
+<$transclude $mode="block" $tiddler={{{ [[$:/plugins/nikorion/theme-base/language/]addsuffix<_lang>addsuffix[/readme]] }}}>
+<$transclude $mode="block" $tiddler="$:/plugins/nikorion/theme-base/language/en-GB/readme"/>
+</$transclude>
+</$let>

@@ -1,9 +1,0 @@
-title: $:/plugins/nikorion/palettes/pick/kern
-type: text/vnd.tiddlywiki
-
-\parameters (key)
-<!-- The links of the chosen palette (to another of its keys) are followed within it, not through the active palette:
-the Auto palette needs none of its base colours. -->
-\procedure colour(name) <$transclude $tiddler=<<nk-pick-palette>> $index=<<name>>><$transclude $tiddler="$:/palettes/Vanilla" $index=<<name>>/></$transclude>
-\whitespace trim
-<$let nk-pick-palette={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then{$:/config/nikorion/palettes/kern-dark}else{$:/config/nikorion/palettes/kern-light}] :filter[get[type]match[application/x-tiddler-dictionary]] -[[$:/palettes/nikorion/kern-auto]] ~[[$:/palettes/nikorion/kern-light]] }}}><$transclude tiddler=<<nk-pick-palette>> index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>>initial</$transclude></$transclude></$let>

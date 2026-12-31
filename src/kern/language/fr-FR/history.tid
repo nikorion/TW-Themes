@@ -60,3 +60,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- Un peu d’espace entre le code en ligne et les côtés de son cadre. Avec Components, la sélection couvre aussi cet espace.
 * (2026-12-29) -- Avec Components, les liens d’un tableau `thead-strong` gardent leur couleur, sauf dans l’en-tête.
 * (2026-12-29) -- Dans un tableau, l’icône d’un lien ne passe plus seule à la ligne quand la place suffit.
+* (2026-12-31) -- Les palettes et les polices sont désormais dans un seul plugin, //nikorion Theme Base//, qui remplace //nikorion Palettes// et //nikorion Fonts// et doit être installé aussi. Il apporte aussi la ligne entre un brouillon et son aperçu, avec ou sans //nikorion Layout//.

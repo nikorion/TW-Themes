@@ -169,18 +169,14 @@ html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) > :is(
 	margin-inline-start: max(0px, (100% - var(--nk-line-length)) / 2);
 }
 
-/* The preview of a draft, beside its text: all smaller, 14px for a text of 16px, so that its lines break where they
-   will in the note (choice of the user, 2026-12-30, on a board; 15px refused). The muted text stays at 14px, the
-   size its contrast is meant for. --nk-preview-width: read by nikorion Layout, the column and its margins. */
+/* The preview of a draft, beside its text: the same lines as in the note, all smaller, 14px for a text of 16px (choice of
+   the user, 2026-12-30, on a board; 15px refused), and up to 16px when it is made wider (request of the user, 2026-12-31).
+   The muted text stays at 14px at least, the size its contrast is meant for. Read by nikorion Theme Base (styles/preview),
+   which does it: the column and the margins of the preview, the smallest scale, the width at rest. */
 :root {
-	--nk-preview-width: calc(0.875 * var(--nk-line-length) + 34px);
-}
-html:root .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview .tc-tiddler-preview-preview {
-	zoom: 0.875;
-	padding: 10px 16px;
-<%if [{$:/config/TextEditor/EditorHeight/Mode}match[fixed]] %>
-	height: calc({{$:/config/TextEditor/EditorHeight/Height}} / 0.875);
-<%endif%>
+	--nk-preview-full: calc(var(--nk-line-length) + 33px);
+	--nk-preview-least: 0.875;
+	--nk-preview-width: calc(var(--nk-preview-least) * var(--nk-preview-full) + 2px);
 }
 /* Vanilla breaks the words of a preview anywhere, which let the columns of a table get narrower than a word: here too
    the table scrolls instead */

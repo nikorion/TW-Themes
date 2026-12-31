@@ -8,10 +8,10 @@ type: text/vnd.tiddlywiki
 
 <!--
 Shared by the Dashboard and the theme picker (the light/dark switch of the page controls is in the
-nikorion Palettes plugin).
+nikorion Theme Base plugin).
 
-The palettes are not in the themes: the nikorion Palettes plugin ($:/plugins/nikorion/palettes,
-src/palettes/) ships them all, titled $:/palettes/nikorion/<name> and tagged $:/tags/Palette, so
+The palettes are not in the themes: the nikorion Theme Base plugin ($:/plugins/nikorion/theme-base,
+src/theme-base/) ships them all, titled $:/palettes/nikorion/<name> and tagged $:/tags/Palette, so
 they exist whatever the active theme and every one is offered with every theme, with the core's
 Vanilla palette. Light and dark variants: field color-scheme exactly "light" or "dark"; "light dark"
 = a palette that follows the system.
@@ -64,8 +64,8 @@ Flexoki Light; Folio (Auto) kept as it is), else its title -->
 \procedure nk-themes-scheme-icon(palette)
 \whitespace trim
 <$let _scheme={{{ [<palette>get[color-scheme]] }}}>
-<%if [<_scheme>match[light]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/plugins/nikorion/palettes/images/sun}}</span>
-<%elseif [<_scheme>match[dark]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/plugins/nikorion/palettes/images/moon}}</span>
+<%if [<_scheme>match[light]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/plugins/nikorion/theme-base/images/sun}}</span>
+<%elseif [<_scheme>match[dark]] %><span class="nk-themes-scheme-icon" aria-hidden="true">{{$:/plugins/nikorion/theme-base/images/moon}}</span>
 <%endif%>
 </$let>
 \end

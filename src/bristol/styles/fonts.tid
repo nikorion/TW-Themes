@@ -7,11 +7,11 @@ title: $:/themes/nikorion/bristol/styles/fonts
 type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
-/* The fonts of the text and of the code. The @font-face rules and the files are in the nikorion Fonts plugin,
+/* The fonts of the text and of the code. The @font-face rules and the files are in the nikorion Theme Base plugin,
    once for all the themes. Without the plugin, nothing is included: the text takes the next installed font of
    each stack.
    --nk-heading-font is not set here: a theme that stands on this one may set it (Folio and Kern: Domitian).
    Without it, all the titles are in the font of the text, that of the wiki included (choice of the user,
    2026-12-27: no serif in Bristol). */
-{{$:/plugins/nikorion/fonts/faces/noto-sans}}
-{{$:/plugins/nikorion/fonts/faces/jetbrains-mono}}
+{{$:/plugins/nikorion/theme-base/faces/noto-sans}}
+{{$:/plugins/nikorion/theme-base/faces/jetbrains-mono}}

@@ -18,7 +18,7 @@ Le texte garde 16 pixels dans les deux cas.
 
 ! Ses palettes
 
-Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Sa palette par défaut, //Kern (Auto)//, vient avec le plugin //nikorion Palettes//, qui livre aussi //Kern (Light)//, //Kern (Dark)// et les palettes de Folio : voir le readme de ce plugin. Quand Kern est le thème actif, //Kern (Auto)// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern (Auto)// dans la liste des palettes.
+Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Sa palette par défaut, //Kern (Auto)//, vient avec le plugin //nikorion Theme Base//, qui livre aussi //Kern (Light)//, //Kern (Dark)// et les palettes de Folio : voir le readme de ce plugin. Quand Kern est le thème actif, //Kern (Auto)// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern (Auto)// dans la liste des palettes.
 
 Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La coloration du code utilise les clés facultatives `nk-hl-*` : Kern (Light) et Kern (Dark) donnent une teinte froide par sorte de mot, les palettes Folio les leurs ; avec une palette qui ne les a pas, le plugin de coloration garde ses couleurs.
 
@@ -41,4 +41,4 @@ Ces feuilles passent après les autres feuilles du thème (champ `list-after` la
 
 * Les thèmes Bristol et Vanilla (Vanilla est livré avec TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
-* Aucune police à installer : le plugin //nikorion Fonts//, dont Kern se sert, apporte //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.
+* Aucune police à installer : le plugin //nikorion Theme Base//, dont Kern se sert, apporte //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.

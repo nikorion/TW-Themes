@@ -12,5 +12,3 @@ Pages/Caption: Une page ou deux
 Pages/Description: Affiche les tiddlers l’un sous l’autre, ou deux côte à côte
 Pages/Two: Deux pages côte à côte
 Pages/One: Une seule page
-EditorLine/Label: Largeur de l’aperçu
-EditorLine/Hint: Faites glisser pour répartir la largeur entre le texte et son aperçu. Double-clic : revenir aux largeurs d’origine.

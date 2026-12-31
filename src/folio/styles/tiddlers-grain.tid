@@ -13,7 +13,7 @@ type: text/vnd.tiddlywiki
    visible, on by default; it can be turned off in the settings of the theme. Tiles and strength:
    scripts/grain.mjs (pnpm grain). One tile for a light paper, one for a dark paper, picked from the
    background of the tiddlers as it is seen, whatever the color-scheme field of the palette says: dark
-   if white stands out on it more than black, as in the palettes plugin (ui/dark-list). So any palette
+   if white stands out on it more than black, as in the plugin nikorion Theme Base (ui/dark-list). So any palette
    works, an Auto one included. */
 <%if [{$:/config/nikorion/folio/tiddler-grain}!match[no]] %>
 <$wikify name="_paper" text="<<colour tiddler-background>>" mode="inline">

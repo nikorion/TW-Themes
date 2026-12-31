@@ -12,9 +12,9 @@ type: text/vnd.tiddlywiki
    a script font, by default (choice of the user, 2026-12-30), or in the serif of the headings, chosen in
    the settings of the theme ($:/config/nikorion/folio/site-title-font: script or serif). */
 <%if [{$:/config/nikorion/folio/site-title-font}match[script]] %>
-/* Rochester, a script font of the nikorion Fonts plugin, for the site title only (choice of the user,
+/* Rochester, a script font of the nikorion Theme Base plugin, for the site title only (choice of the user,
    2026-12-09, the font of the former wiki-pi). */
-{{$:/plugins/nikorion/fonts/faces/rochester}}
+{{$:/plugins/nikorion/theme-base/faces/rochester}}
 
 /* Site title in Rochester; the headings
    font where it fails to load. Larger than the serif title (2.35em in Vanilla): a script font

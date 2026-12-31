@@ -1,6 +1,6 @@
-// Kern (Light) and Kern (Dark), palettes of the nikorion Palettes plugin.
+// Kern (Light) and Kern (Dark), palettes of the nikorion Theme Base plugin.
 //
-//   node scripts/kern-palettes.mjs     write src/palettes/palettes/kern-light.tid and kern-dark.tid
+//   node scripts/kern-palettes.mjs     write src/theme-base/palettes/kern-light.tid and kern-dark.tid
 //                                      (then node scripts/palettes.mjs writes kern-auto.tid and checks the contrasts)
 //
 // Rebuilt on regular ranges on 2026-12-27 (choice of the user, on a board; before, colours chosen one by one), in the
@@ -472,7 +472,7 @@ function build(mode) {
 	return [
 		`title: $:/palettes/nikorion/kern-${mode}`,
 		`name: ${dark ? "Kern (Dark)" : "Kern (Light)"}`,
-		// French: src/palettes/language/fr-FR/descriptions.multids
+		// French: src/theme-base/language/fr-FR/descriptions.multids
 		`description: ${dark ? "Winter night, smoked glass, deep blue" : "Frosted glass, deep blue"}. Maximum readability (contrast AAA, Lc 85+).`,
 		"tags: $:/tags/Palette",
 		"type: application/x-tiddler-dictionary",
@@ -488,5 +488,5 @@ function build(mode) {
 
 for (const mode of ["light", "dark"]) {
 	writeFileSync(join(dir, `kern-${mode}.tid`), build(mode), "utf8");
-	console.log(`Wrote src/palettes/palettes/kern-${mode}.tid`);
+	console.log(`Wrote src/theme-base/palettes/kern-${mode}.tid`);
 }

@@ -1,4 +1,4 @@
-// Palettes of the nikorion Palettes plugin (src/palettes/palettes/): generate each Auto palette and
+// Palettes of the nikorion Theme Base plugin (src/theme-base/palettes/): generate each Auto palette and
 // check the contrast of the variants.
 //
 //   node scripts/palettes.mjs          generate the Auto palettes, check keys, report contrasts
@@ -104,7 +104,7 @@ const FAMILIES = {
 	kern: {
 		variants: ["kern-light", "kern-dark"],
 		auto: "kern-auto",
-		pick: "$:/plugins/nikorion/palettes/pick/kern",
+		pick: "$:/plugins/nikorion/theme-base/pick/kern",
 		name: "Kern (Auto)",
 		description: "Light or dark, following your system.",
 		// 7:1 and Lc 75 for the links in both modes, and Lc 60 at least for the rest, icons included, but the borders and the two
@@ -138,7 +138,7 @@ const FAMILIES = {
 	"folio": {
 		variants: ["folio-light", "folio-dark"],
 		auto: "folio-auto",
-		pick: "$:/plugins/nikorion/palettes/pick/folio",
+		pick: "$:/plugins/nikorion/theme-base/pick/folio",
 		name: "Folio (Auto)",
 		description: "Light or dark, following your system.",
 		// Everything at 7:1 but the two large titles, and never under the bronze level of
@@ -216,7 +216,7 @@ FAMILIES.bristol = {
 	...FAMILIES.folio,
 	variants: ["bristol-light", "bristol-dark"],
 	auto: "bristol-auto",
-	pick: "$:/plugins/nikorion/palettes/pick/bristol",
+	pick: "$:/plugins/nikorion/theme-base/pick/bristol",
 	name: "Bristol (Auto)",
 	pairs: FAMILIES.folio.pairs.concat(["background", "table-header-background",
 		...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`)]
@@ -382,7 +382,7 @@ for (const theme of ["bristol", "folio", "kern"]) {
 const known = Object.values(FAMILIES).flatMap((f) => [...f.variants, f.auto]);
 for (const f of readdirSync(DIR).filter((f) => f.endsWith(".tid") && !known.includes(f.slice(0, -4)))) {
 	failures++;
-	console.log(`❌ src/palettes/palettes/${f}: in no family of FAMILIES (scripts/palettes.mjs).`);
+	console.log(`❌ src/theme-base/palettes/${f}: in no family of FAMILIES (scripts/palettes.mjs).`);
 }
 
 for (const [family, autoInfo] of Object.entries(FAMILIES)) {
@@ -497,7 +497,7 @@ for (const [family, autoInfo] of Object.entries(FAMILIES)) {
 		// of var() works; an empty value would cut it (tab without a ground in Folio (Auto) in dark mode, 2026-12-27).
 		...autoKeys.map((k) => variants.every((v) => !(pals[v].entries.get(k) ?? "").trim() && pals[v].entries.has(k)) ? `${k}:` : `${k}: <$transclude $tiddler="${autoInfo.pick}" key="${k}"/>`),
 	].join("\n");
-	const rel = `src/palettes/palettes/${autoBase}.tid`;
+	const rel = `src/theme-base/palettes/${autoBase}.tid`;
 	if (!checkOnly) {
 		writeFileSync(join(dir, autoBase + ".tid"), auto, "utf8");
 		console.log(`\nWrote ${rel} (${autoKeys.length} keys).`);

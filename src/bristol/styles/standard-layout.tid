@@ -67,10 +67,6 @@ type: text/vnd.tiddlywiki
 		}
 	}
 <%endif%>
-	/* The preview of a draft as wide as the lines need, at most half; the text takes the rest */
-	html:root body.tc-body .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview {
-		grid-template-columns: minmax(0, 1fr) minmax(0, clamp(300px, min(var(--nk-preview-width, 50%), 50%), 100% - 360px));
-	}
 <%if [{$:/themes/tiddlywiki/vanilla/options/stickytitles}match[yes]] %>
 	/* A sticky title, once it is held at the top: 16px above it, less than the room the theme keeps there for its
 	   buttons, and yet these stay whole above a title of several lines (refused: no room at all, it cut them). It

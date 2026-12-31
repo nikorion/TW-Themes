@@ -18,7 +18,7 @@ The text stays at 16 pixels in both cases.
 
 ! Its palettes
 
-Kern works with any palette: pick one in //Control Panel → Appearance → Palette//. Its default palette, //Kern (Auto)//, comes with the //nikorion Palettes// plugin, which also ships //Kern (Light)//, //Kern (Dark)// and the palettes of Folio: see the readme of that plugin. While Kern is the active theme, //Kern (Auto)// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Kern (Auto)// in the list of palettes.
+Kern works with any palette: pick one in //Control Panel → Appearance → Palette//. Its default palette, //Kern (Auto)//, comes with the //nikorion Theme Base// plugin, which also ships //Kern (Light)//, //Kern (Dark)// and the palettes of Folio: see the readme of that plugin. While Kern is the active theme, //Kern (Auto)// is selected automatically, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick //Kern (Auto)// in the list of palettes.
 
 The stylesheets hard-code no colour: they read the palette. Code highlighting uses the optional keys `nk-hl-*`: Kern (Light) and Kern (Dark) give one cold hue for each kind of token, the Folio palettes their own; with a palette that lacks them, the highlight plugin keeps its colours.
 
@@ -41,4 +41,4 @@ These stylesheets come after the others of the theme (field `list-after` left em
 
 * The themes Bristol and Vanilla (Vanilla ships with TiddlyWiki).
 * TiddlyWiki >= 5.3.5.
-* No font to install: the plugin //nikorion Fonts//, used by Kern, brings //Noto Sans// for the text, //Domitian// for the headings and //JetBrains Mono// for the code.
+* No font to install: the plugin //nikorion Theme Base//, used by Kern, brings //Noto Sans// for the text, //Domitian// for the headings and //JetBrains Mono// for the code.

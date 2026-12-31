@@ -5,7 +5,7 @@ Bristol is a plain theme, close to Vanilla, the base theme of TiddlyWiki. The ti
 
 ! What it adds to Vanilla
 
-* ''Fonts'': the text, its headings and the title of the wiki are in Noto Sans, at 16 pixels, on lines of 90 characters at most. Code is in JetBrains Mono. These fonts come with the plugin //nikorion Fonts//, so the theme looks the same on every device.
+* ''Fonts'': the text, its headings and the title of the wiki are in Noto Sans, at 16 pixels, on lines of 90 characters at most. Code is in JetBrains Mono. These fonts come with the plugin //nikorion Theme Base//, so the theme looks the same on every device.
 * ''Link icons'': a small icon follows each link in the text of a tiddler. A chain stands for a link to a tiddler, a broken chain for a tiddler that does not exist yet, an arrow leaving a box for another site. Links can be told apart without colour.
 * ''Keyboard'': the borders of the fields and the control in focus are clearly visible.
 * ''Palettes'': a chooser shows every palette as a card, light and dark side by side.
@@ -21,4 +21,4 @@ The text stays at 16 pixels in both cases.
 
 ! Its palettes
 
-Bristol works with any palette. Its default palette, //Bristol (Auto)//, comes with the plugin //nikorion Palettes//, and follows the light or dark setting of your system with //Bristol (Light)// and //Bristol (Dark)//. It is selected automatically while Bristol is the active theme, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick one in //Control Panel → Appearance → Palette//.
+Bristol works with any palette. Its default palette, //Bristol (Auto)//, comes with the plugin //nikorion Theme Base//, and follows the light or dark setting of your system with //Bristol (Light)// and //Bristol (Dark)//. It is selected automatically while Bristol is the active theme, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick one in //Control Panel → Appearance → Palette//.

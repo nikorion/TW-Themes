@@ -37,7 +37,7 @@ Themes and plugins (src/):
 - Logos of Wikipedia and TiddlyWiki placed after links: Tweaks plugin
   (https://github.com/kookma/TW-Tweaks, MIT License, Copyright (c) 2024 Mohammad
   Rahmani). The logos belong to their sites.
-- Fonts (src/fonts/files/, each with the text of its licence): Domitian, Noto
+- Fonts (src/theme-base/files/, each with the text of its licence): Domitian, Noto
   Sans and JetBrains Mono (SIL Open Font License 1.1), Rochester (Apache License
   2.0).
 

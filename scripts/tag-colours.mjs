@@ -3,7 +3,7 @@
 //
 // Same names in every palette (nk-tag-<name>), tones of its own: the palette of Kern in dark mode has
 // light text on its tags, so its tones are dark. What a tag stores is the plain colour of
-// src/palettes/tag-colours.json, whatever the palette; a colour outside this list is softened by the
+// src/theme-base/tag-colours.json, whatever the palette; a colour outside this list is softened by the
 // theme to the lightness nk-tag-l, with a chroma of nk-tag-c at most (OKLCH), hue kept.
 //
 // The tones were searched (2026-12-22) to push the two closest ones as far apart as possible, the default

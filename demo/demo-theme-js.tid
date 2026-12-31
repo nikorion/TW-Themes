@@ -13,4 +13,4 @@ TW-Themes is enough to update them all. $tw.preloadTiddlers is the entry point o
 -->
 `/* Theme of the nikorion demos, built from https://github.com/nikorion/TW-Themes (MIT License; fonts: see their licences) */
 window.$tw = window.$tw || Object.create(null);
-$tw.preloadTiddlers = ($tw.preloadTiddlers || []).concat(`<$macrocall $name="jsontiddlers" filter="[[$:/themes/nikorion/bristol]] [[$:/themes/nikorion/folio]] [[$:/plugins/nikorion/palettes]] [[$:/plugins/nikorion/fonts]] [[$:/plugins/nikorion/layout]]" $output="text/raw"/>`);`
+$tw.preloadTiddlers = ($tw.preloadTiddlers || []).concat(`<$macrocall $name="jsontiddlers" filter="[[$:/themes/nikorion/bristol]] [[$:/themes/nikorion/folio]] [[$:/plugins/nikorion/theme-base]] [[$:/plugins/nikorion/layout]]" $output="text/raw"/>`);`

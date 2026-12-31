@@ -1,0 +1,175 @@
+created: 20261231190000000
+creator: nikorion
+modified: 20261231190000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/preview
+type: text/vnd.tiddlywiki
+
+\rules only html transcludeinline conditional
+
+/* A draft and its preview: the line dragged to share the width (modules/preview.js, overrides/edit-body.tid), and the
+   size of the preview. With the nikorion themes and nikorion Layout only: this plugin is active under every theme. */
+<%if [{$:/theme}prefix[$:/themes/nikorion/]] [{$:/layout}match[$:/plugins/nikorion/layout/layout]] %>
+/* The lines of the preview break exactly where they break in the note (request of the user, 2026-12-31). Its content is
+   laid out at full size, in the width of the note, then reduced as a picture: no other way holds in every case. Smaller
+   letters (zoom, font-size) are rounded to the pixels of the screen by Firefox, which moved the breaks, on a screen at
+   125% above all.
+   Given by the theme: --nk-preview-full, the width the content needs for its lines; --nk-preview-least, the smallest
+   scale (that of a text of 14px), which is the one at rest; --nk-preview-width, the width at rest. A theme that gives
+   nothing: half of the room, full size.
+   tan(atan2()) divides two lengths, which calc() does not do in every browser. */
+html .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview .nk-preview-box {
+	grid-area: preview;
+	box-sizing: border-box;
+	min-inline-size: 0;
+	margin: 4px 0 3px 3px;
+	border: 1px solid var(--tpc-tiddler-editor-border);
+<%if [{$:/config/TextEditor/EditorHeight/Mode}match[fixed]] %>
+	height: {{$:/config/TextEditor/EditorHeight/Height}};
+	overflow-y: scroll;
+<%endif%>
+}
+/* The room left by the scrollbar of a fixed height: in Firefox, the units of a box that scrolls (cqi) do not take its bar off */
+.nk-preview-room {
+	display: flow-root;
+	container-type: inline-size;
+}
+html:root .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview .nk-preview-room > .tc-tiddler-preview-preview {
+	--nk-preview-scale: clamp(var(--nk-preview-least, 1), tan(atan2(100cqi, var(--nk-preview-full, 1px))), 1);
+	box-sizing: border-box;
+	inline-size: calc(100% / var(--nk-preview-scale));
+	block-size: auto;
+	margin: 0;
+	/* What the reduction leaves empty under the content, whose full height is given by modules/preview.js */
+	margin-block-end: calc(var(--nk-preview-height, 0px) * (var(--nk-preview-scale) - 1));
+	border: 0;
+	padding: 10px 16px;
+	overflow: visible;
+	transform: scale(var(--nk-preview-scale));
+	transform-origin: top left;
+}
+html[dir="rtl"] .tc-tiddler-frame .nk-preview-room > .tc-tiddler-preview-preview {
+	transform-origin: top right;
+}
+
+.nk-preview-line,
+.nk-preview-line-back,
+html button.nk-preview-line-reset {
+	display: none;
+}
+@media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
+	/* At rest, the preview has the width given by the theme, at most half. Never less, for its lines would get shorter; a
+	   theme that gives no width lets it go down to 300px. The text keeps 360px (the same limits in modules/preview.js). */
+	html:root body.tc-body .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview:has(> .nk-preview-line) {
+		--nk-preview-bar: <%if [{$:/config/TextEditor/EditorHeight/Mode}match[fixed]] %>17px<%else%>0px<%endif%>; /* the scrollbar of a preview of fixed height */
+		grid-template-areas:
+			"toolbar toolbar toolbar"
+			"editor line preview";
+		grid-template-columns: minmax(0, 1fr) 17px minmax(0, clamp(min(var(--nk-preview-width, 300px) + var(--nk-preview-bar), 50%), min(var(--nk-preview-width, 50%) + var(--nk-preview-bar), 50%) - var(--nk-preview-shift, 0px), 100% - 377px));
+	}
+	html .tc-tiddler-frame .tc-tiddler-editor.tc-tiddler-preview > .nk-preview-line ~ .nk-preview-box {
+		margin-inline-start: 0;
+	}
+	/* The same look and the same gestures as the line of the sidebar in nikorion Layout (request of the user, 2026-12-30) */
+	.nk-preview-line {
+		--nk-preview-line-colour: color-mix(in srgb, var(--tpc-sidebar-foreground) 30%, transparent);
+		display: block;
+		grid-area: line;
+		position: relative;
+		margin: 4px -4px 3px; /* a zone of 25px to grab (WCAG 2.5.8) */
+		z-index: 1;
+		cursor: ew-resize;
+		touch-action: none;
+		outline: none;
+	}
+	.nk-preview-line::before {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		left: 12px; /* the place of the line in the zone */
+		width: 1px;
+		background: var(--nk-preview-line-colour);
+		transition: background-color 0.15s ease-in;
+	}
+	.nk-preview-line:is(:hover, .nk-preview-line-dragged) {
+		--nk-preview-line-colour: color-mix(in srgb, var(--tpc-primary) 50%, transparent);
+	}
+	.nk-preview-line:is(:hover, .nk-preview-line-dragged)::before {
+		transition: background-color 0.2s ease-out;
+	}
+	/* with the keyboard, the focus has to be plain to see (WCAG 2.4.7, 1.4.11) */
+	.nk-preview-line:focus-visible {
+		--nk-preview-line-colour: var(--tpc-primary);
+	}
+	.nk-preview-line:focus-visible::before {
+		width: 3px;
+	}
+	/* Back to the rest position: a round button on the line, at its top, only when the line has moved (request of the user,
+	   2026-12-31). The same as that of the sidebar in nikorion Layout. */
+	html:root .nk-preview-line-back {
+		display: block;
+		grid-area: line;
+		align-self: start;
+		position: relative;
+		z-index: 2;
+		block-size: 0;
+	}
+	html:root.nk-preview-shifted button.nk-preview-line-reset {
+		position: absolute;
+		top: 14px;
+		left: 50%;
+		translate: -50%;
+		display: grid;
+		place-items: center;
+		box-sizing: border-box;
+		width: 28px;
+		height: 28px;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--tpc-sidebar-controls-foreground, var(--tpc-muted-foreground));
+		border-radius: 50%;
+		background: var(--tpc-tiddler-background);
+		color: var(--tpc-sidebar-controls-foreground, var(--tpc-muted-foreground));
+		cursor: pointer;
+		transition: color 0.15s ease-in, border-color 0.15s ease-in;
+	}
+	html:root button.nk-preview-line-reset svg {
+		width: 16px;
+		height: 16px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	html:root.nk-preview-shifted button.nk-preview-line-reset:is(:hover, :focus-visible) {
+		border-color: var(--tpc-primary);
+		color: var(--tpc-primary);
+	}
+	html:root button.nk-preview-line-reset:focus-visible {
+		outline: 2px solid var(--tpc-primary);
+		outline-offset: 2px;
+	}
+}
+@media (any-pointer: coarse) {
+	html:root.nk-preview-shifted button.nk-preview-line-reset {
+		width: 44px;
+		height: 44px;
+	}
+}
+/* During a move: the same pointer everywhere, no text selected, and the frame of the editor does not catch the pointer */
+.nk-preview-resizing,
+.nk-preview-resizing * {
+	cursor: ew-resize !important;
+	user-select: none !important;
+}
+.nk-preview-resizing iframe {
+	pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.nk-preview-line::before {
+		transition: none;
+	}
+}
+<%endif%>

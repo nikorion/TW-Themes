@@ -1,0 +1,6 @@
+title: $:/plugins/nikorion/theme-base/language/en-GB/
+type: text/vnd.tiddlywiki
+
+PreviewLine/Label: Width of the preview
+PreviewLine/Hint: Drag to share the width between the text and its preview. Double-click: back to the usual widths.
+PreviewLine/Reset: Back to the usual widths

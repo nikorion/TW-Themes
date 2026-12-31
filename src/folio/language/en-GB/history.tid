@@ -73,3 +73,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-30) -- A code block in a table no longer has stripes.
 * (2026-12-30) -- The site title is in the script font, Rochester, by default; the serif of the headings stays a choice in the settings of the theme. The page toolbar is shorter: the buttons to save the wiki, open Commander, choose the palette or the theme and see more actions are hidden by default; tick them again in the //Tools// tab of the sidebar.
 * (2026-12-30) -- The title of a tiddler stays in view while you scroll through it (sticky titles), by default.
+* (2026-12-31) -- The palettes and the fonts are now in one plugin, //nikorion Theme Base//, which replaces //nikorion Palettes// and //nikorion Fonts// and must be installed too. It also brings the line between a draft and its preview, with or without //nikorion Layout//.

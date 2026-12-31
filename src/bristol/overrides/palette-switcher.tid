@@ -15,7 +15,7 @@ light, dark, day or night) sit on the same row, the palettes without a twin belo
 its column (choice of the user, 2026-12-20); those of TiddlyWiki without a twin make a last group of
 their own (request of the user, 2026-12-22). Light or dark as seen, from the background of the
 tiddlers, whatever the color-scheme field says (choice of the user, 2026-12-22): nk-palettes-dark-list
-of the palettes plugin. Auto palettes (color-scheme "light dark") are left out:
+of the plugin nikorion Theme Base. Auto palettes (color-scheme "light dark") are left out:
 a theme selects its own (choice of the user, 2026-12-08).
 The preview of each card (nk-palette-preview) replaces the seven swatches of the core: a sample of
 text on the paper and the page, then three dots for the colours that take room when reading
@@ -26,7 +26,7 @@ colour procedure that reads the previewed palette (the core one reads $:/palette
 <<colour …>> links and values computed at render time (an Auto palette) resolve too. It lives here,
 not in $:/snippets/currpalettepreview, so that the theme overrides one tiddler of the core instead
 of two (choice of the user, 2026-12-20).
-Description of a palette (nk-palette-description): the translation shipped by the palettes plugin for
+Description of a palette (nk-palette-description): the translation shipped by the plugin nikorion Theme Base for
 the current language (its language/<lang>/descriptions.multids, the palettes of TiddlyWiki included),
 else the description field, in English (request of the user, 2026-12-22). -->
 \procedure nk-palette-lingo(key)
@@ -107,7 +107,7 @@ else the description field, in English (request of the user, 2026-12-22). -->
 \function nk-palettes-core() [function[nk-palettes]] :filter[shadowsource[]match[$:/core]]
 \function nk-palettes-others() [function[nk-palettes]] -[function[nk-palettes-core]]
 \function nk-palette-language() [[$:/language]get[text]get[name]else[en-GB]]
-\function nk-palette-description() [all[current]removeprefix[$:/palettes/]addprefix[/Description/]addprefix<nk-palette-language>addprefix[$:/plugins/nikorion/palettes/language/]get[text]] :else[all[current]get[description]]
+\function nk-palette-description() [all[current]removeprefix[$:/palettes/]addprefix[/Description/]addprefix<nk-palette-language>addprefix[$:/plugins/nikorion/theme-base/language/]get[text]] :else[all[current]get[description]]
 \procedure nk-palette-card()
 <$let _chosen={{{ [all[current]match{$:/palette}then[yes]] }}}>
 <div class={{{ [[nk-palette-card]] [<_chosen>match[yes]then[nk-palette-card-chosen]] +[join[ ]] }}}>

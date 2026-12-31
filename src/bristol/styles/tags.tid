@@ -45,7 +45,7 @@ html .tc-tag-label:is([style*="background-color:;"], [style*="background-color: 
 <%endif%>
 html:root {
 	--nk-tag-l: var(--tpc-nk-tag-l);
-<$list filter="[[$:/plugins/nikorion/palettes/tag-colours]indexes[]] :map[[$:/plugins/nikorion/palettes/tag-colours]getindex<currentTiddler>]" variable="name">
+<$list filter="[[$:/plugins/nikorion/theme-base/tag-colours]indexes[]] :map[[$:/plugins/nikorion/theme-base/tag-colours]getindex<currentTiddler>]" variable="name">
 	--nk-tag-<<name>>: var(--tpc-nk-tag-<<name>>);
 </$list>
 }
