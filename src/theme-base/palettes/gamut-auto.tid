@@ -206,6 +206,11 @@ nk-button-bg-hover: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/g
 nk-button-bg-active: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-bg-active"/>
 nk-button-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-tx"/>
 nk-button-edge: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-edge"/>
+nk-button-primary: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-primary"/>
+nk-button-primary-hover: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-primary-hover"/>
+nk-button-primary-active: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-primary-active"/>
+nk-button-primary-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-primary-tx"/>
+nk-button-primary-edge: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-button-primary-edge"/>
 nk-highlight-link: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-link"/>
 nk-highlight-link-ext: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-link-ext"/>
 nk-highlight-link-visited: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-highlight-link-visited"/>

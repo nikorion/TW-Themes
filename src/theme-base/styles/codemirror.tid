@@ -572,7 +572,7 @@ html .cm-editor.cm-tw-prose .cm-tw-highlight {
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
 	margin-inline: -1px;
-	padding-inline: 2px;
+	padding: 0.131em 2px; /* as tall as in the note (faces/noto-sans): 1.625em instead of 1.362em */
 }
 html .cm-editor.cm-tw-prose .cm-tw-highlight .tok-link:not(.tok-mark, .cm-tw-code *) {
 	--nk-tok: var(--tpc-nk-mark-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));

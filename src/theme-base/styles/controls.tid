@@ -1793,11 +1793,11 @@ html .tc-modal-backdrop {
    place instead (import: cancel then import; a modal whose footer holds one button, such as Close). */
 html body button:is(.nk-btn-primary, .tc-btn-big-green),
 html body .tc-import button:not(.tc-btn-invisible) + button:not(.tc-btn-invisible) {
-	--nk-button-background: var(--tpc-primary);
-	--nk-button-foreground: var(--tpc-background);
+	--nk-button-background: var(--tpc-nk-button-primary, var(--tpc-primary));
+	--nk-button-foreground: var(--tpc-nk-button-primary-tx, var(--tpc-background));
 	--nk-button-border: var(--tpc-nk-button-primary-edge, var(--tpc-primary));
-	--nk-button-hover: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 8%);
-	--nk-button-active: color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%);
+	--nk-button-hover: var(--tpc-nk-button-primary-hover, color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 8%));
+	--nk-button-active: var(--tpc-nk-button-primary-active, color-mix(in oklab, var(--nk-button-background), var(--nk-button-foreground) 16%));
 }
 /* A permanent deletion: a solid red if the palette has one (request of the user, 2026-12-28), else a red frame */
 html body button.nk-btn-danger {

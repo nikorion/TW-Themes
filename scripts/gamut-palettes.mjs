@@ -189,13 +189,20 @@ function build(mode) {
 	}
 	set("insert-bg", "green", by(tone(0.93, 0.07, "green"), tone(0.31, 0.06, "green")));
 	set("delete-bg", "red", by(tone(0.92, 0.05, "red"), tone(0.31, 0.07, "red")));
-	// Plain buttons, at rest, hovered and pressed: pale sky under a black text, deep blue under a white one
-	const button = (L, C) => tone(L, C, by(232, 256));
-	set("button-bg", "blue", by("#B4DFF6", "#2A4E7D"));
-	set("button-bg-hover", "blue", by(button(0.845, 0.065), button(0.44, 0.092)));
-	set("button-bg-active", "blue", by(button(0.815, 0.07), button(0.45, 0.094)));
-	set("button-tx", "base", by("black", "white"));
-	set("button-edge", "blue", text(by(0.42, 0.72), by(0.055, 0.09), by(232, 256), ["bg", "bg-2", "inset", "panel-bg"].map((b) => [hex(b), 7, 0])));
+	// Buttons (choice of the user, 2027-01-01, on a board): the plain ones, the many, in the dense blue of the tags under a
+	// white text, turquoise in dark mode; Import, the main action, in the sky of the tags, deep blue in dark mode, the
+	// former colour of the plain ones
+	const edge = (hue, L, C) => text(L, C, hue, ["bg", "bg-2", "inset", "panel-bg"].map((b) => [hex(b), 7, 0]));
+	set("button-bg", by("blue", "cyan"), by("#005B91", "#7FDDE2"));
+	set("button-bg-hover", by("blue", "cyan"), by("#005282", "#8CE0E5"));
+	set("button-bg-active", by("blue", "cyan"), by("#004974", "#99E4E8"));
+	set("button-tx", "base", by("white", "#1C1C1C"));
+	set("button-edge", by("blue", "cyan"), by(edge(245, 0.42, 0.09), "#7FDDE2"));
+	set("button-primary", "blue", by("#87D8FF", "#2A4E7D"));
+	set("button-primary-hover", "blue", by("#93DCFF", "#264671"));
+	set("button-primary-active", "blue", by("#9FE0FF", "#223E64"));
+	set("button-primary-tx", "base", by("black", "white"));
+	set("button-primary-edge", "blue", edge(by(232, 256), by(0.42, 0.72), 0.09));
 
 	// Callouts (their title, then the rest) and tinted header cells of the tables, plugin TW-Components
 	const TITLE = by(SCALES.base.black, SCALES.base.white);

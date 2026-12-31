@@ -71,11 +71,11 @@ type: text/vnd.tiddlywiki
    the line. Nothing more is copied. */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption, div:where(.tc-control-panel)) a.nk-link-selected:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, .tc-plugin-info, :has(img, svg)) {
 	--nk-icon-room: 1.4em;
-	padding-block: calc((1lh - 1.362em) / 2);
+	padding-block: max(0px, (1lh - var(--nk-letter-box, 1.362em)) / 2);
 	background: linear-gradient(to left, var(--nk-sel) var(--nk-icon-room), transparent var(--nk-icon-room));
 	box-shadow: 1.5px 0 var(--nk-sel);
 }
-/* The selection of Firefox is as tall as the letters, not as the line */
+/* The selection of Firefox is as tall as the box of the letters, whatever the line */
 @supports (-moz-appearance: none) {
 	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) a.nk-link-selected:is(.tc-tiddlylink, .tc-tiddlylink-external) {
 		padding-block: 0 !important;

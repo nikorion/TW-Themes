@@ -333,7 +333,7 @@ html .cm-editor.cm-tw-prose .cm-tw-inline-code {
 	padding: var(--nk-inline-top) 3px var(--nk-inline-bottom);
 	border: 0;
 	border-radius: var(--nk-radius-s, 2px);
-	background: linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / 4px 100% no-repeat,
+	background: linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / var(--nk-inline-strip, 4px) 100% no-repeat,
 		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 4px 100% no-repeat,
 		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
 		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
@@ -343,8 +343,9 @@ html .cm-editor.cm-tw-prose .cm-tw-inline-code {
 	line-height: 1;
 }
 /* The room at the ends of a selected code: TW-Components marks the ends that are in the selection (modules/selected-links.js),
-   and they take its colour. Chrome selects the whole height of the line, Firefox that of the letters: the strip is as tall
-   (half a pixel: the letters sit a little low in the line). */
+   and they take its colour. Chrome selects the whole height of the line, Firefox that of the letters, lower for a code than for
+   the text around: a code selected from end to end is coloured whole, as tall as the line (half a pixel: the letters sit a
+   little low in the line). */
 @property --nk-line {
 	syntax: "<length>";
 	inherits: true;
@@ -357,6 +358,9 @@ html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
 	--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 0.56px);
 	--nk-inline-bottom: max(0px, (var(--nk-line) - 1.32em) / 2 - 0.44px);
 }
+html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
+	--nk-inline-strip: 100%;
+}
 html :not(pre) > code.nk-code-selected-start {
 	--nk-inline-start: var(--nk-sel-code);
 }
@@ -364,11 +368,11 @@ html :not(pre) > code.nk-code-selected-end {
 	--nk-inline-end: var(--nk-sel-code);
 }
 html :is(mark, .tc-inline-style):is(.nk-mark-selected-start, .nk-mark-selected-end):not([style*="background"]) {
-	--nk-mark-top: max(0px, (var(--nk-line) - 1.362em) / 2);
-	--nk-mark-bottom: max(0px, (var(--nk-line) - 1.362em) / 2);
+	--nk-mark-top: max(0px, (var(--nk-line) - var(--nk-letter-box, 1.362em)) / 2);
+	--nk-mark-bottom: max(0px, (var(--nk-line) - var(--nk-letter-box, 1.362em)) / 2);
 }
 @supports (-moz-appearance: none) {
-	html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
+	html :not(pre) > code:is(.nk-code-selected-start:not(.nk-code-selected-end), .nk-code-selected-end:not(.nk-code-selected-start)) {
 		--nk-inline-top: 0px;
 		--nk-inline-bottom: 0px;
 	}

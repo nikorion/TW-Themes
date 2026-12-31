@@ -52,17 +52,20 @@ nk-vanilla-cyan-761: #00484C
 nk-vanilla-blue-47: #EBF1FF
 nk-vanilla-blue-60: #E6EDFC
 nk-vanilla-blue-117: #CCDBFF
-nk-vanilla-blue-130: #B4DFF6
+nk-vanilla-blue-139: #9FE0FF
 nk-vanilla-blue-150: #C0D2FF
-nk-vanilla-blue-173: #A2D4F0
-nk-vanilla-blue-174: #87D8FF
-nk-vanilla-blue-206: #94CBE8
+nk-vanilla-blue-157: #93DCFF
+nk-vanilla-blue-173: #87D8FF
 nk-vanilla-blue-395: #4987FF
 nk-vanilla-blue-428: #5E80E0
+nk-vanilla-blue-650: #005B91
 nk-vanilla-blue-665: #004EAC
 nk-vanilla-blue-686: #2F489A
 nk-vanilla-blue-692: #0049A3
-nk-vanilla-blue-701: #2B5266
+nk-vanilla-blue-696: #005282
+nk-vanilla-blue-699: #19517B
+nk-vanilla-blue-701: #005474
+nk-vanilla-blue-733: #004974
 nk-vanilla-blue-752: #003C88
 nk-vanilla-purple-428: #956ED2
 nk-vanilla-purple-653: #6F3E82
@@ -123,17 +126,22 @@ nk-mark-link-ext: <<colour nk-vanilla-blue-752>>
 nk-mark-link-visited: <<colour nk-vanilla-purple-734>>
 nk-insert-bg: <<colour nk-vanilla-green-74>>
 nk-delete-bg: <<colour nk-vanilla-red-86>>
-nk-button-bg: <<colour nk-vanilla-blue-130>>
-nk-button-bg-hover: <<colour nk-vanilla-blue-173>>
-nk-button-bg-active: <<colour nk-vanilla-blue-206>>
-nk-button-tx: <<colour nk-vanilla-base-black>>
-nk-button-edge: <<colour nk-vanilla-blue-701>>
+nk-button-bg: <<colour nk-vanilla-blue-650>>
+nk-button-bg-hover: <<colour nk-vanilla-blue-696>>
+nk-button-bg-active: <<colour nk-vanilla-blue-733>>
+nk-button-tx: <<colour nk-vanilla-base-white>>
+nk-button-edge: <<colour nk-vanilla-blue-699>>
+nk-button-primary: <<colour nk-vanilla-blue-173>>
+nk-button-primary-hover: <<colour nk-vanilla-blue-157>>
+nk-button-primary-active: <<colour nk-vanilla-blue-139>>
+nk-button-primary-tx: <<colour nk-vanilla-base-black>>
+nk-button-primary-edge: <<colour nk-vanilla-blue-701>>
 nk-highlight-link: <<colour nk-vanilla-cyan-709>>
 nk-highlight-link-ext: <<colour nk-vanilla-blue-692>>
 nk-highlight-link-visited: <<colour nk-vanilla-purple-683>>
 nk-code-tx: <<colour nk-vanilla-base-850>>
 nk-search-tx: <<colour nk-vanilla-red-664>>
-nk-tag-bg: <<colour nk-vanilla-blue-174>>
+nk-tag-bg: <<colour nk-vanilla-blue-173>>
 nk-tag-tx: <<colour nk-vanilla-base-950>>
 nk-hl-comment: <<colour nk-vanilla-base-719>>
 nk-hl-punct: <<colour nk-vanilla-base-719>>
