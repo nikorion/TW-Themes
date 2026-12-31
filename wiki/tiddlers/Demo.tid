@@ -42,9 +42,9 @@ The table has the look of the theme, without a class of TW-Components (request o
 !! <<dev-lingo "Demo/Blocks">>
 
 |<<dev-lingo "Demo/Caption">>|c
-|!<<dev-lingo "Demo/Note">> |!<<dev-lingo "Demo/Kind">> |!Tags | !<<dev-lingo "Demo/Created">>| !<<dev-lingo "Demo/Modified">>| !<<dev-lingo "Demo/Words">>|!<<dev-lingo "Demo/Summary">> |h
-|<<dev-lingo "Demo/Row1Note">> |<<dev-lingo "Demo/Row1Kind">> |<<tag PKM>> <<tag Typography>> | 2026-12-02| 2026-12-12| 284|<<dev-lingo "Demo/Row1Summary">> |
-|<<dev-lingo "Demo/Row2Note">> |<<dev-lingo "Demo/Row2Kind">> |<<tag Colour>> | 2026-12-08| 2026-12-11| 517|<<dev-lingo "Demo/Row2Summary">> |
+|!<<dev-lingo "Demo/Note">> |!<<dev-lingo "Demo/Kind">> |!Tags |!<<dev-lingo "Demo/Created">> |!<<dev-lingo "Demo/Modified">> | !<<dev-lingo "Demo/Words">>|!<<dev-lingo "Demo/Summary">> |h
+|<<dev-lingo "Demo/Row1Note">> |<<dev-lingo "Demo/Row1Kind">> |<<tag PKM>> <<tag Typography>> |2026-12-02 |2026-12-12 | 284|<<dev-lingo "Demo/Row1Summary">> |
+|<<dev-lingo "Demo/Row2Note">> |<<dev-lingo "Demo/Row2Kind">> |<<tag Colour>> |2026-12-08 |2026-12-11 | 517|<<dev-lingo "Demo/Row2Summary">> |
 |<<dev-lingo "Demo/Total">> |<|<|<|<| 801| |f
 
 ```
