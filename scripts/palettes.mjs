@@ -25,6 +25,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { toHex } from "./effects.mjs";
+import { EXCHANGE_PAIRS } from "./gamut-exchange.mjs";
 import { CODE_HUES, kindPairs, sideShade } from "./kinds.mjs";
 import { MIN_GAP, TAG_NAMES, gap, softened } from "./tag-colours.mjs";
 import { comfort } from "./comfort.mjs";
@@ -221,6 +222,7 @@ FAMILIES.gamut = {
 	// The links of the highlighted text have tones of their own (nk-mark-link…)
 	pairs: FAMILIES.folio.pairs.filter(([t, b]) => !(b === "highlight-background" && t.startsWith("nk-highlight-")))
 		.concat(["link", "link-ext", "link-visited"].map((k) => [`nk-mark-${k}`, "highlight-background", 7, 75]))
+		.concat(EXCHANGE_PAIRS)
 		.concat(["nk-button-primary", "nk-button-primary-hover", "nk-button-primary-active"].map((b) => ["nk-button-primary-tx", b, 7, 60]))
 		.concat(["background", "page-background"].map((b) => ["nk-button-primary-edge", b, 7, 0]))
 		.concat([["blockquote-bar", "background", 3, 45], ["nk-tab-bar", "nk-sidebar-tab-on", 3, 0], ["nk-tab-bar", "background", 3, 45]])

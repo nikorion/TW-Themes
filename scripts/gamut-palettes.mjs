@@ -25,7 +25,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, ratio, apca, over } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
-import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, sideShade, strongLinkLines, strongTableLines } from "./kinds.mjs";
+import { exchangeLines } from "./gamut-exchange.mjs";
+import { CODE_HUES, KIND_HUES, kindIcons, sideShade, strongLinkLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
 import { DARK_TAGS, FOLIO_TAGS } from "./tag-colours.mjs";
 
@@ -181,7 +182,7 @@ function build(mode) {
 	// the user, 2027-01-01, on a board: #FFF3A6 was washed out; #FFFF00, too strong, and #FFF3CF, too pale, refused before).
 	// Its links have tones of their own, dark in both modes
 	set("highlight-bg", "yellow", by("#FFDE5D", "#F2CD5F"));
-	set("highlight-tx", "base", "#000000");
+	set("highlight-tx", "base", "black");
 	for (const [role, hue, C, h] of [["link", "cyan", 0.09, 200], ["link-ext", "blue", 0.19, 258], ["link-visited", "purple", 0.12, 316]]) {
 		let l = 0.5;
 		while (!passes(tone(l, C, h), [[hex("highlight-bg"), 7, 75]])) if ((l -= 0.002) <= 0) throw new Error(`${mode}: no ${role} on the highlighter`);
@@ -287,10 +288,8 @@ function build(mode) {
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground(by(0.915, 0.34), by(0.05, 0.065), hue, [[by(SCALES.base[900], SCALES.base.white), 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
 		...strongTableLines(mode, SCALES.base, by(SCALES.base.black, SCALES.base.white)),
 		...strongLinkLines(mode, strongTableLines(mode, SCALES.base, by(SCALES.base.black, SCALES.base.white)), hex),
-		...selectionLines(mode, { deep: "#0E4E94", paper: "#FFFFFF", pale: "#B9CFFF", ink: "#0F0F0F" }),
+		...exchangeLines(mode),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
-		// Ground of a code on the highlighter in dark mode, whose yellow is light: towards white, not towards the paper
-		...by([], ["nk-mark-code: #FFFFFF4D"]),
 		`nk-code-mark-ink: ${by("25%", "10%")}`, `nk-code-mark-tone: ${by("#000000", "#FFFFFF")}`,
 		`nk-code-tab: ${by("#0000001F", "#FFFFFF1C")}`, `nk-code-hover: ${by("#00000012", "#FFFFFF0F")}`, `nk-code-sheen: ${by("#FFFFFF80", "#FFFFFF1F")}`,
 	];

@@ -75,16 +75,32 @@ type: text/vnd.tiddlywiki
 <$transclude $variable="nk-brush-highlight" selector=":root, td, th" colour=<<_highlight>>/>
 </$wikify>
 <$list filter="info tip success warning danger question example abstract note" variable="_kind">
-<$let _head-key=`nk-$(_kind)$-head` _body-key=`nk-$(_kind)$-body`>
+<$let _head-key=`nk-$(_kind)$-head` _body-key=`nk-$(_kind)$-body` _mark-key=`nk-$(_kind)$-mark`>
 <$wikify name="_head" text="<$macrocall $name='colour' name=<<_head-key>>/>" mode="inline">
 <$wikify name="_body" text="<$macrocall $name='colour' name=<<_body-key>>/>" mode="inline">
 <%if [<_head>!is[blank]] :and[<_body>!is[blank]] %>
+<%if [{$:/palette}indexes[]match<_mark-key>] %>
+<$wikify name="_mark" text="<$macrocall $name='colour' name=<<_mark-key>>/>" mode="inline">
+<$transclude $variable="nk-brush-highlight" selector=`.nk-callout[data-nk-kind="$(_kind)$"]` colour=<<_mark>>/>
+</$wikify>
+<%else%>
 <$transclude $variable="nk-brush-highlight" selector=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content` colour=`color-mix(in srgb, $(_head)$ 65%, $(_body)$)`/>
+<%endif%>
 <%else%>
 <$text text=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content`/> { --nk-brush-highlight-ground: var(--nk-mark-bg); --nk-brush-highlight-left: none; --nk-brush-highlight-middle: none; --nk-brush-highlight-right: none; }
 <%endif%>
 </$wikify>
 </$wikify>
+</$let>
+</$list>
+/* The tables with coloured headings, for the palettes that give their highlighted text a colour of its own (Gamut) */
+<$list filter="red orange yellow green cyan blue purple magenta strong" variable="_hue">
+<$let _key=`nk-thead-$(_hue)$-mark` _alias={{{ [<_hue>match[blue]then[primary]] [<_hue>match[cyan]then[info]] [<_hue>match[green]then[success]] [<_hue>match[yellow]then[warning]] [<_hue>match[red]then[danger]] :else[<_hue>] }}}>
+<%if [{$:/palette}indexes[]match<_key>] %>
+<$wikify name="_mark" text="<$macrocall $name='colour' name=<<_key>>/>" mode="inline">
+<$transclude $variable="nk-brush-highlight" selector=`table:is(.thead-$(_hue)$, .thead-$(_alias)$) > * > tr > :is(td, th)` colour=<<_mark>>/>
+</$wikify>
+<%endif%>
 </$let>
 </$list>
 /* A table laid on something else than the paper has ends of that colour: in a callout, in a card, in the cell of

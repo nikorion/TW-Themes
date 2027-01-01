@@ -1,0 +1,352 @@
+created: 20270101210000000
+creator: nikorion
+modified: 20270101210000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/typography-selection
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+/* The text selected with the mouse and the highlighted text, with colours made for each ground: those of the paper, of each
+   callout and of each table with coloured headings; and other ones where they meet, so that a highlighted passage still shows
+   within a selection (choices of the user, 2027-01-01, on boards). For the palettes that have these colours, the Gamut ones
+   (scripts/gamut-exchange.mjs): without them, nothing here is emitted and styles/typography rules alone.
+   Each container gives its colours, the nearest one wins; a selected link has those of the text around it, its icon too. */
+<%if [{$:/palette}indexes[]match[nk-selection-mark-bg]] %>
+/* The paper, and what has its colours wherever it stands: a card, its header included, and a table without coloured headings */
+html,
+html .nk-card,
+html table:is(:not([class*="thead-"]), .thead-secondary) {
+	--nk-sel: var(--tpc-nk-selection-bg);
+	--nk-sel-tx: var(--tpc-nk-selection-tx);
+	--nk-both: var(--tpc-nk-selection-mark-bg);
+	--nk-both-tx: var(--tpc-nk-selection-mark-tx);
+	--nk-mark-ground: var(--tpc-highlight-background);
+	--nk-mark-tx: var(--tpc-highlight-foreground);
+	--nk-mark-link: var(--tpc-nk-mark-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-link-visited);
+}
+/* A callout of no known kind has the look of a note */
+html .nk-callout {
+	--nk-sel: var(--tpc-nk-note-sel);
+	--nk-sel-tx: var(--tpc-nk-note-sel-tx);
+	--nk-both: var(--tpc-nk-note-both);
+	--nk-both-tx: var(--tpc-nk-note-both-tx);
+	--nk-mark-ground: var(--tpc-nk-note-mark);
+	--nk-mark-tx: var(--tpc-nk-note-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout > .nk-callout-head {
+	--nk-both: var(--tpc-nk-note-both-head);
+}
+html .nk-callout[data-nk-kind="info"] {
+	--nk-sel: var(--tpc-nk-info-sel);
+	--nk-sel-tx: var(--tpc-nk-info-sel-tx);
+	--nk-both: var(--tpc-nk-info-both);
+	--nk-both-tx: var(--tpc-nk-info-both-tx);
+	--nk-mark-ground: var(--tpc-nk-info-mark);
+	--nk-mark-tx: var(--tpc-nk-info-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="info"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-info-both-head);
+}
+html .nk-callout[data-nk-kind="success"] {
+	--nk-sel: var(--tpc-nk-success-sel);
+	--nk-sel-tx: var(--tpc-nk-success-sel-tx);
+	--nk-both: var(--tpc-nk-success-both);
+	--nk-both-tx: var(--tpc-nk-success-both-tx);
+	--nk-mark-ground: var(--tpc-nk-success-mark);
+	--nk-mark-tx: var(--tpc-nk-success-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="success"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-success-both-head);
+}
+html .nk-callout[data-nk-kind="warning"] {
+	--nk-sel: var(--tpc-nk-warning-sel);
+	--nk-sel-tx: var(--tpc-nk-warning-sel-tx);
+	--nk-both: var(--tpc-nk-warning-both);
+	--nk-both-tx: var(--tpc-nk-warning-both-tx);
+	--nk-mark-ground: var(--tpc-nk-warning-mark);
+	--nk-mark-tx: var(--tpc-nk-warning-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="warning"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-warning-both-head);
+}
+html .nk-callout[data-nk-kind="danger"] {
+	--nk-sel: var(--tpc-nk-danger-sel);
+	--nk-sel-tx: var(--tpc-nk-danger-sel-tx);
+	--nk-both: var(--tpc-nk-danger-both);
+	--nk-both-tx: var(--tpc-nk-danger-both-tx);
+	--nk-mark-ground: var(--tpc-nk-danger-mark);
+	--nk-mark-tx: var(--tpc-nk-danger-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="danger"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-danger-both-head);
+}
+html .nk-callout[data-nk-kind="abstract"] {
+	--nk-sel: var(--tpc-nk-abstract-sel);
+	--nk-sel-tx: var(--tpc-nk-abstract-sel-tx);
+	--nk-both: var(--tpc-nk-abstract-both);
+	--nk-both-tx: var(--tpc-nk-abstract-both-tx);
+	--nk-mark-ground: var(--tpc-nk-abstract-mark);
+	--nk-mark-tx: var(--tpc-nk-abstract-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="abstract"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-abstract-both-head);
+}
+html .nk-callout[data-nk-kind="tip"] {
+	--nk-sel: var(--tpc-nk-tip-sel);
+	--nk-sel-tx: var(--tpc-nk-tip-sel-tx);
+	--nk-both: var(--tpc-nk-tip-both);
+	--nk-both-tx: var(--tpc-nk-tip-both-tx);
+	--nk-mark-ground: var(--tpc-nk-tip-mark);
+	--nk-mark-tx: var(--tpc-nk-tip-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="tip"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-tip-both-head);
+}
+html .nk-callout[data-nk-kind="question"] {
+	--nk-sel: var(--tpc-nk-question-sel);
+	--nk-sel-tx: var(--tpc-nk-question-sel-tx);
+	--nk-both: var(--tpc-nk-question-both);
+	--nk-both-tx: var(--tpc-nk-question-both-tx);
+	--nk-mark-ground: var(--tpc-nk-question-mark);
+	--nk-mark-tx: var(--tpc-nk-question-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="question"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-question-both-head);
+}
+html .nk-callout[data-nk-kind="example"] {
+	--nk-sel: var(--tpc-nk-example-sel);
+	--nk-sel-tx: var(--tpc-nk-example-sel-tx);
+	--nk-both: var(--tpc-nk-example-both);
+	--nk-both-tx: var(--tpc-nk-example-both-tx);
+	--nk-mark-ground: var(--tpc-nk-example-mark);
+	--nk-mark-tx: var(--tpc-nk-example-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="example"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-example-both-head);
+}
+html table:is(.thead-red, .thead-danger) {
+	--nk-sel: var(--tpc-nk-thead-red-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-red-sel-tx);
+	--nk-both: var(--tpc-nk-thead-red-both);
+	--nk-both-tx: var(--tpc-nk-thead-red-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-red-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-red-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-orange {
+	--nk-sel: var(--tpc-nk-thead-orange-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-orange-sel-tx);
+	--nk-both: var(--tpc-nk-thead-orange-both);
+	--nk-both-tx: var(--tpc-nk-thead-orange-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-orange-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-orange-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-yellow, .thead-warning) {
+	--nk-sel: var(--tpc-nk-thead-yellow-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-yellow-sel-tx);
+	--nk-both: var(--tpc-nk-thead-yellow-both);
+	--nk-both-tx: var(--tpc-nk-thead-yellow-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-yellow-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-yellow-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-green, .thead-success) {
+	--nk-sel: var(--tpc-nk-thead-green-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-green-sel-tx);
+	--nk-both: var(--tpc-nk-thead-green-both);
+	--nk-both-tx: var(--tpc-nk-thead-green-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-green-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-green-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-cyan, .thead-info) {
+	--nk-sel: var(--tpc-nk-thead-cyan-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-cyan-sel-tx);
+	--nk-both: var(--tpc-nk-thead-cyan-both);
+	--nk-both-tx: var(--tpc-nk-thead-cyan-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-cyan-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-cyan-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-blue, .thead-primary) {
+	--nk-sel: var(--tpc-nk-thead-blue-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-blue-sel-tx);
+	--nk-both: var(--tpc-nk-thead-blue-both);
+	--nk-both-tx: var(--tpc-nk-thead-blue-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-blue-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-blue-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-purple {
+	--nk-sel: var(--tpc-nk-thead-purple-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-purple-sel-tx);
+	--nk-both: var(--tpc-nk-thead-purple-both);
+	--nk-both-tx: var(--tpc-nk-thead-purple-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-purple-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-purple-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-magenta {
+	--nk-sel: var(--tpc-nk-thead-magenta-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-magenta-sel-tx);
+	--nk-both: var(--tpc-nk-thead-magenta-both);
+	--nk-both-tx: var(--tpc-nk-thead-magenta-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-magenta-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-magenta-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-strong {
+	--nk-sel: var(--tpc-nk-thead-strong-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-strong-sel-tx);
+	--nk-both: var(--tpc-nk-thead-strong-both);
+	--nk-both-tx: var(--tpc-nk-thead-strong-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-strong-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-strong-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-strong-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-strong-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-strong-link-visited);
+}
+html table.thead-strong > thead {
+	--nk-both: var(--tpc-nk-thead-strong-both-head);
+}
+html table.thead-strong > tfoot {
+	--nk-both: var(--tpc-nk-thead-strong-both-foot);
+}
+/* The highlighted text. A code in it has its very ground, its frame alone tells it apart. A passage whose author gave a ground of
+   its own keeps it */
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
+	--nk-sel: var(--nk-both);
+	--nk-sel-tx: var(--nk-both-tx);
+	--nk-mark-bg: var(--nk-mark-ground);
+	--nk-inline-tone: var(--nk-mark-tx);
+	--nk-inline-ground: transparent;
+	color: var(--nk-mark-tx);
+}
+/* Selected from end to end, the passage takes the colour of the selection: no row of its own under a code in Firefox */
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style).nk-mark-selected-start.nk-mark-selected-end:not([style*="background"]) {
+	--nk-mark-bg: var(--nk-sel);
+}
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])) {
+	color: var(--nk-mark-link);
+}
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink-external:is(:link, :hover) {
+	color: var(--nk-mark-link-ext);
+}
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink-external:visited {
+	color: var(--nk-mark-link-visited);
+}
+/* A selected code: the ground of the selected text around it, and its frame, which always shows (request of the user,
+   2027-01-01). The browsers paint the selection over the frame. Selected from end to end, the code paints both itself under a
+   selection with no colour. Cut by the selection: its sides stand in the room at its ends, which is not selected; its top and
+   its bottom are drawn again by the selection, as lines of the text. */
+html :not(pre) > code {
+	--nk-sel-edge: color-mix(in srgb, var(--nk-sel-tx) 60%, var(--nk-sel));
+	text-decoration-skip-ink: none;
+	/* Chrome reads it here, not in ::selection */
+	text-underline-offset: 3.8px;
+}
+html :not(pre) > code::selection,
+html :not(pre) > code ::selection {
+	background-color: var(--nk-sel);
+}
+html :not(pre) > code.nk-code-selected-start {
+	--nk-inline-start: var(--nk-sel);
+	--nk-side-start: var(--nk-sel-edge);
+}
+html :not(pre) > code.nk-code-selected-end {
+	--nk-inline-end: var(--nk-sel);
+	--nk-side-end: var(--nk-sel-edge);
+	--nk-side-in: 1px;
+}
+html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
+	border-radius: 0;
+	--nk-inline-edge: var(--nk-sel-edge);
+	--nk-inline-strip: 100%;
+	--nk-full: var(--nk-sel-edge);
+}
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
+	background: linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 1px 2px no-repeat,
+		linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) calc(100% - var(--nk-side-in, 0px)) var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) calc(100% - var(--nk-side-in, 0px)) calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) calc(100% - var(--nk-side-in, 0px)) calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 var(--nk-inline-top) / calc(100% - 1px) 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / calc(100% - 1px) 1px no-repeat,
+		linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / var(--nk-inline-strip, 3px) 100% no-repeat,
+		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 3px 100% no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
+}
+html :not(pre) > code::selection {
+	text-decoration: underline overline 1px var(--nk-sel-edge);
+	text-underline-offset: 3.8px;
+}
+@supports not (-moz-appearance: none) {
+	html :not(pre) > code:is(.nk-code-selected-start:not(.nk-code-selected-end), .nk-code-selected-end:not(.nk-code-selected-start)) {
+		--nk-up: 1px;
+	}
+}
+html :not(pre) > code.nk-code-selected-start.nk-code-selected-end::selection {
+	background-color: transparent;
+	text-decoration: none;
+}
+/* Firefox rounds the top of the text around it upwards when the screen is at 125 or 150% */
+@supports (-moz-appearance: none) {
+	@media (min-resolution: 1.01dppx) {
+		html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
+			--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 1.1px);
+		}
+	}
+}
+<%endif%>
