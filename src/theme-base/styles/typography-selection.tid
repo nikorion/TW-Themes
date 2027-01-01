@@ -22,6 +22,10 @@ html {
    (scripts/gamut-exchange.mjs): without them, nothing here is emitted and styles/typography rules alone.
    Each container gives its colours, the nearest one wins; a selected link has those of the text around it, its icon too. */
 <%if [{$:/palette}indexes[]match[nk-selection-mark-bg]] %>
+/* The frame of a selected code, clearer than in the other palettes (styles/typography) */
+html {
+	--nk-sel-edge-share: 60%;
+}
 /* The paper, and what has its colours wherever it stands: a card, its header included, and a table without coloured headings */
 html,
 html .nk-card,

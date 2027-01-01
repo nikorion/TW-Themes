@@ -509,7 +509,8 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::selecti
    selection with no colour. Cut by the selection: its sides stand in the room at its ends, which is not selected; its top and
    its bottom are drawn again by the selection, as lines of the text. */
 html :not(pre) > code {
-	--nk-sel-edge: color-mix(in srgb, var(--nk-sel-tx) 60%, var(--nk-sel));
+	/* Discreet (choice of the user, 2027-01-01, on a board: 60, 45, 30 or 18%); Gamut keeps 60% (styles/typography-selection) */
+	--nk-sel-edge: color-mix(in srgb, var(--nk-sel-tx) var(--nk-sel-edge-share, 30%), var(--nk-sel));
 	text-decoration-skip-ink: none;
 	/* Chrome reads it here, not in ::selection */
 	text-underline-offset: 3.8px;
