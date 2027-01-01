@@ -311,6 +311,22 @@ html :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
 		linear-gradient(var(--nk-mark-end, transparent), var(--nk-mark-end, transparent)) 100% 0 / 2px 100% no-repeat,
 		linear-gradient(var(--nk-mark-bg, var(--tpc-highlight-background)), var(--nk-mark-bg, var(--tpc-highlight-background))) 0 var(--nk-mark-top) / 100% calc(100% - var(--nk-mark-top) - var(--nk-mark-bottom)) no-repeat;
 }
+/* Cut by the selection, it has an end or several lines out of it: TW-Components tells which ends are reached (--nk-rims) */
+html .nk-mark-cut:not([style*="background"]) {
+	position: relative;
+}
+html .nk-mark-cut:not([style*="background"])::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: var(--nk-rims-left);
+	width: var(--nk-rims-width);
+	height: var(--nk-rims-height);
+	/* Firefox paints the lines one after the other: above the ground of the next ones */
+	z-index: 1;
+	background: var(--nk-rims);
+	pointer-events: none;
+}
 html .nk-mark-selected-start {
 	--nk-mark-start: var(--nk-sel);
 }
@@ -420,6 +436,72 @@ html :not(.cm-editor, .cm-editor *)::selection {
 html :not(pre) > code::selection,
 html :not(pre) > code ::selection {
 	background-color: var(--nk-sel-code);
+}
+/* Raised and lowered letters, moved by their place in the line, not pushed afterwards as the browsers do: the selection of
+   Chrome moved with them, over the line above. Same place to the
+   pixel. With the taller box of the letters of the text (faces/noto-sans), they went past the line too. */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(sup, sub) {
+	position: static;
+	font-stretch: normal;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sup {
+	vertical-align: 0.5em;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sub {
+	vertical-align: -0.25em;
+}
+/* A key made its line 0.4px taller than the others, a hairline in the selected text */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd {
+	margin-block: -1px;
+}
+/* A selected key: the browsers colour its letters only, not its room, its frame nor the line around it. TW-Components marks it
+   (nk-selected, modules/selected-links.js): the key becomes a full rectangle of the selection, as tall as the line, and its
+   frame is drawn inside. Nothing moves. */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected {
+	position: relative;
+	border-color: transparent;
+	border-radius: 0;
+	background: var(--nk-sel) border-box;
+	box-shadow: 0.5px -0.28em var(--nk-sel), -0.5px -0.28em var(--nk-sel), 0.5px 0 var(--nk-sel), -0.5px 0 var(--nk-sel);
+	color: var(--nk-sel-tx);
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::before {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	border: 1px solid color-mix(in srgb, var(--nk-sel-tx) 60%, var(--nk-sel));
+	border-bottom-width: 2px;
+	border-radius: var(--nk-radius-s, 3px);
+	pointer-events: none;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::selection {
+	background-color: transparent;
+}
+/* Firefox colours the box of the letters, not the line: gaps around the raised and lowered ones, smaller, and a hairline
+   above the bold ones when the screen is at 200%. Selected from end to end, they paint the height of the line themselves (1.625em, the letters of the
+   text standing 1.2005em above their foot; here in parts of their own size). It also keeps the underline and the strike in
+   the colour they have out of the selection. */
+@supports (-moz-appearance: none) {
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(u, ins, s, strike, del).nk-selected {
+		text-decoration-color: var(--nk-sel-tx);
+	}
+	@media (min-resolution: 1.9dppx) {
+		html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+			box-shadow: 0 -0.75px var(--nk-sel);
+		}
+	}
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+		background: var(--nk-sel);
+	}
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sup.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+		padding-block: 0.067em 0.81em;
+	}
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sub.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+		padding-block: 0.817em 0.06em;
+	}
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *)::selection {
+		background-color: transparent;
+	}
 }
 /* When the screen is not at 100%, Chrome leaves a hairline of the ground between two pieces of selection: they overlap by
    a pixel around a code and a highlighted passage, by half of one around links and the styles of the text */

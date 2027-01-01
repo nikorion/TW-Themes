@@ -408,6 +408,10 @@ type: text/vnd.tiddlywiki
 		background-size: auto, 4px 33px, 6px 100%, 8px 100%, calc(100% - 12px) 100%;
 	}
 
+	html:root body.tc-body .nk-mark-cut:not([style*="background"])::before {
+		content: none;
+	}
+
 	/* What a cell holds gets the grain alone back, not the ends and the streaks of the row: they drew stripes on a code
 	   block, on a tag */
 	:is(td, th) > * {

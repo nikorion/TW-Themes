@@ -304,7 +304,6 @@ html :not(pre) > code.nk-code-selected-start {
 html :not(pre) > code.nk-code-selected-end {
 	--nk-inline-end: var(--nk-sel);
 	--nk-side-end: var(--nk-sel-edge);
-	--nk-side-in: 1px;
 }
 html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
 	border-radius: 0;
@@ -315,18 +314,23 @@ html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
 html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
 	background: linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 1px 2px no-repeat,
 		linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
-		linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) calc(100% - var(--nk-side-in, 0px)) var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
 		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
 		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
-		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) calc(100% - var(--nk-side-in, 0px)) calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
-		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) calc(100% - var(--nk-side-in, 0px)) calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
-		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 var(--nk-inline-top) / calc(100% - 1px) 1px no-repeat,
-		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / calc(100% - 1px) 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
 		linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / var(--nk-inline-strip, 3px) 100% no-repeat,
 		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 3px 100% no-repeat,
 		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
 		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
 		linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
+}
+/* No margin of the selection past the frame, on either side (request of the user, 2027-01-01). The text after the code overlaps
+   its edge by a pixel (styles/typography) and its selection hid the line there: the code goes above it. */
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end, .nk-code-cut) {
+	position: relative;
 }
 html :not(pre) > code::selection {
 	text-decoration: underline overline 1px var(--nk-sel-edge);
