@@ -471,17 +471,21 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::after {
 	content: "";
 	position: absolute;
 	inset: calc(-1 * var(--nk-above, 1px + 0.24em)) -2px calc(-1 * var(--nk-below, 1px));
-	z-index: -1;
+	z-index: -2;
 	background: var(--nk-sel);
 	pointer-events: none;
 }
+/* The key itself, raised: a ground further from its letters than that of the selection, lighter or darker, and a thick foot, so that
+   it is not taken for a code, which has a thin frame alone (choice of the user, 2027-01-01, board 13, B) */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::before {
 	content: "";
 	position: absolute;
+	z-index: -1;
 	inset: -1px -1px calc(-1 * min(1px, var(--nk-below, 1px)));
-	border: 1px solid color-mix(in srgb, var(--nk-sel-tx) 60%, var(--nk-sel));
-	border-bottom-width: 2px;
-	border-radius: var(--nk-radius-s, 3px);
+	border: 1px solid color-mix(in srgb, var(--nk-sel-tx) 70%, var(--nk-sel));
+	border-bottom-width: 3px;
+	border-radius: 5px;
+	background: color-mix(in srgb, var(--nk-sel) 35%, oklch(from var(--nk-sel-tx) calc(1.05 - l) 0 0));
 	pointer-events: none;
 }
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::selection {
