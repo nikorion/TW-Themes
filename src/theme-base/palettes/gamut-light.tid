@@ -254,7 +254,6 @@ nk-thead-strong-foot-link-ext: #00265C
 nk-thead-strong-foot-link-visited: #410F52
 nk-selection-bg: #87D8FF
 nk-selection-tx: #0F0F0F
-nk-selection-code: #87D8FF
 nk-selection-tone: 92%
 nk-selection-mark-bg: #9ADC76
 nk-selection-mark-tx: #0F0F0F

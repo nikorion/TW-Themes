@@ -70,7 +70,7 @@ const family = (scope) => (scope === "thead-strong" ? "strong" : scope.startsWit
 export function exchangeLines(mode) {
 	const { page, ...scopes } = EXCHANGE[mode];
 	return [
-		`nk-selection-bg: ${page[2]}`, `nk-selection-tx: ${page[3]}`, `nk-selection-code: ${page[2]}`, `nk-selection-tone: ${mode === "dark" ? 68 : 92}%`,
+		`nk-selection-bg: ${page[2]}`, `nk-selection-tx: ${page[3]}`, `nk-selection-tone: ${mode === "dark" ? 68 : 92}%`,
 		`nk-selection-mark-bg: ${page[4]}`, `nk-selection-mark-tx: ${page[5]}`,
 		...EXCHANGE_DIFF[mode].map((colour, i) => `${DIFF_KEYS[i]}: ${colour}`),
 		...Object.entries(scopes).flatMap(([scope, row]) => [...PARTS, ...extra(scope)].map((part, i) => `nk-${scope}-${part}: ${row[i]}`)),

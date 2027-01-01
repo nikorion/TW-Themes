@@ -110,14 +110,13 @@ export function codeTints(mode, flexoki, title) {
 // Text selected with the mouse, inverted (choice of the user, 2026-12-29, on a board; pale grounds under the colours of
 // the text before, lost on the callouts): on a light ground, a deep colour of the family under light text, on a dark
 // ground, a light one under dark text.
-// Inline code, a step further from the text (-code). In a callout: its own colour (styles/typography of Theme Base).
+// In a callout: its own colour (styles/typography of Theme Base).
 export function selectionLines(mode, { deep, paper, pale, ink }) {
-	const step = (colour, pole) => toHex(over({ ...parse(colour), a: 0.72 }, parse(pole)));
-	const [ground, text, pole] = mode === "dark" ? [pale, ink, paper] : [deep, paper, ink];
+	const [ground, text] = mode === "dark" ? [pale, ink] : [deep, paper];
 	return [
 		// Share of the colour of a callout in its selection, the rest from the text: as much as Lc 75 allows
 		`nk-selection-tone: ${mode === "dark" ? 68 : 92}%`,
-		`nk-selection-bg: ${ground}`, `nk-selection-tx: ${text}`, `nk-selection-code: ${step(ground, pole)}`,
+		`nk-selection-bg: ${ground}`, `nk-selection-tx: ${text}`,
 	];
 }
 

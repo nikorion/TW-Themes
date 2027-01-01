@@ -382,7 +382,6 @@ nk-thead-strong-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/k
 nk-selection-tone: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/kern" key="nk-selection-tone"/>
 nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/kern" key="nk-selection-bg"/>
 nk-selection-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/kern" key="nk-selection-tx"/>
-nk-selection-code: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/kern" key="nk-selection-code"/>
 nk-info-line: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/kern" key="nk-info-line"/>
 nk-success-line: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/kern" key="nk-success-line"/>
 nk-warning-line: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/kern" key="nk-warning-line"/>

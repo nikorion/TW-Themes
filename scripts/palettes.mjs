@@ -347,7 +347,6 @@ const pairs = [
 	["primary", "page-background", 3, 0],
 	// Text selected with the mouse, inline code included
 	["selection-foreground", "selection-background", 7, 75],
-	["nk-selection-tx", "nk-selection-code", 7, 75],
 	// Stronger table of TW-Components
 	...["", "-row", "-foot"].map((part) => ["nk-thead-strong-tx", `nk-thead-strong${part}`, 7, 75]),
 	// What is typed in the search of the sidebar

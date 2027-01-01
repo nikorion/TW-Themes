@@ -218,7 +218,6 @@ nk-thead-strong-tx: #FFFCF0
 nk-selection-tone: 68%
 nk-selection-bg: #A2DECE
 nk-selection-tx: #100F0F
-nk-selection-code: #BCE6D8
 nk-code-head: #282726
 nk-code-head-tx: #FFFCF0
 nk-code-blue: #163B66

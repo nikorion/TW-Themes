@@ -306,7 +306,6 @@ nk-thead-strong-tx: #FAFCFE
 nk-selection-tone: 68%
 nk-selection-bg: #9DDBFF
 nk-selection-tx: #0D141E
-nk-selection-code: #B8E4FF
 nk-info-line: #82C2F7
 nk-success-line: #79CFAB
 nk-warning-line: #D1B96D

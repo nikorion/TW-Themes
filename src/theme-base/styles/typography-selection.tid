@@ -8,6 +8,14 @@ type: text/vnd.tiddlywiki
 
 \rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
 
+/* A palette that leaves the selection to the browser (Vanilla): its colours by their names, for what is painted here, the
+   codes and the keys */
+<%if yes -[{$:/palette}getindex[selection-background]!is[blank]then[yes]] %>
+html {
+	--nk-sel: Highlight;
+	--nk-sel-tx: HighlightText;
+}
+<%endif%>
 /* The text selected with the mouse and the highlighted text, with colours made for each ground: those of the paper, of each
    callout and of each table with coloured headings; and other ones where they meet, so that a highlighted passage still shows
    within a selection (choices of the user, 2027-01-01, on boards). For the palettes that have these colours, the Gamut ones
@@ -291,88 +299,5 @@ html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style
 }
 html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink-external:visited {
 	color: var(--nk-mark-link-visited);
-}
-/* A selected code: the ground of the selected text around it, and its frame, which always shows (request of the user,
-   2027-01-01). The browsers paint the selection over the frame. Selected from end to end, the code paints both itself under a
-   selection with no colour. Cut by the selection: its sides stand in the room at its ends, which is not selected; its top and
-   its bottom are drawn again by the selection, as lines of the text. */
-html :not(pre) > code {
-	--nk-sel-edge: color-mix(in srgb, var(--nk-sel-tx) 60%, var(--nk-sel));
-	text-decoration-skip-ink: none;
-	/* Chrome reads it here, not in ::selection */
-	text-underline-offset: 3.8px;
-}
-html :not(pre) > code::selection,
-html :not(pre) > code ::selection {
-	background-color: var(--nk-sel);
-}
-html :not(pre) > code.nk-code-selected-start {
-	--nk-inline-start: var(--nk-sel);
-	--nk-side-start: var(--nk-sel-edge);
-}
-html :not(pre) > code.nk-code-selected-end {
-	--nk-inline-end: var(--nk-sel);
-	--nk-side-end: var(--nk-sel-edge);
-}
-html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
-	border-radius: 0;
-	--nk-inline-edge: var(--nk-sel-edge);
-	--nk-inline-strip: 100%;
-	--nk-full: var(--nk-sel-edge);
-}
-html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
-	background: linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 1px 2px no-repeat,
-		linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
-		linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
-		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
-		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
-		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
-		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
-		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
-		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
-		linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / var(--nk-inline-strip, 3px) 100% no-repeat,
-		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 3px 100% no-repeat,
-		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
-		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
-		linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
-}
-/* No margin of the selection past the frame, on either side (request of the user, 2027-01-01). The text after the code overlaps
-   its edge by a pixel (styles/typography) and its selection hid the line there: the code goes above it. */
-html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end, .nk-code-cut) {
-	position: relative;
-}
-html :not(pre) > code::selection {
-	text-decoration: underline overline 1px var(--nk-sel-edge);
-	text-underline-offset: 3.8px;
-}
-@supports not (-moz-appearance: none) {
-	html :not(pre) > code:is(.nk-code-selected-start:not(.nk-code-selected-end), .nk-code-selected-end:not(.nk-code-selected-start)) {
-		--nk-up: 1px;
-	}
-}
-html :not(pre) > code.nk-code-selected-start.nk-code-selected-end::selection {
-	background-color: transparent;
-	text-decoration: none;
-}
-/* A code cut by the selection, in Firefox: it colours the height of the letters only, and the line above them cannot be drawn
-   at another height. TW-Components marks the code and tells which part is selected (nk-code-cut, modules/selected-links.js): the
-   code paints that part itself, as tall as the line, like a code selected from end to end. Without the module, or for a code
-   written on two lines, the rules above remain. */
-@supports (-moz-appearance: none) {
-	html:root :not(pre) > code.nk-code-cut {
-		border-radius: 0;
-		background: linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
-			linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
-			linear-gradient(var(--nk-sel-edge), var(--nk-sel-edge)) var(--nk-cut-from) var(--nk-inline-top) / var(--nk-cut-width) 1px no-repeat,
-			linear-gradient(var(--nk-sel-edge), var(--nk-sel-edge)) var(--nk-cut-from) calc(100% - var(--nk-inline-bottom)) / var(--nk-cut-width) 1px no-repeat,
-			linear-gradient(var(--nk-sel), var(--nk-sel)) var(--nk-cut-from) 0 / var(--nk-cut-width) 100% no-repeat,
-			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
-			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
-			linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
-	}
-	html:root :not(pre) > code.nk-code-cut::selection {
-		background-color: transparent;
-		text-decoration: none;
-	}
 }
 <%endif%>

@@ -297,7 +297,6 @@ nk-thead-strong-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/f
 nk-selection-tone: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/folio" key="nk-selection-tone"/>
 nk-selection-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/folio" key="nk-selection-bg"/>
 nk-selection-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/folio" key="nk-selection-tx"/>
-nk-selection-code: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/folio" key="nk-selection-code"/>
 nk-sidebar-tab-on: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/folio" key="nk-sidebar-tab-on"/>
 nk-code-head: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/folio" key="nk-code-head"/>
 nk-code-head-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/folio" key="nk-code-head-tx"/>

@@ -220,7 +220,6 @@ nk-thead-strong-tx: #100F0F
 nk-selection-tone: 92%
 nk-selection-bg: #164F4A
 nk-selection-tx: #FFFCF0
-nk-selection-code: #143D39
 nk-sidebar-tab-on: <<colour nk-bg>>
 nk-code-head: #555451
 nk-code-head-tx: #FFFCF0

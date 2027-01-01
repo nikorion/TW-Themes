@@ -374,15 +374,6 @@ html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
 	--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 0.56px);
 	--nk-inline-bottom: max(0px, (var(--nk-line) - 1.32em) / 2 - 0.44px);
 }
-html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
-	--nk-inline-strip: 100%;
-}
-html :not(pre) > code.nk-code-selected-start {
-	--nk-inline-start: var(--nk-sel-code);
-}
-html :not(pre) > code.nk-code-selected-end {
-	--nk-inline-end: var(--nk-sel-code);
-}
 html :is(mark, .tc-inline-style):is(.nk-mark-selected-start, .nk-mark-selected-end):not([style*="background"]) {
 	--nk-mark-top: max(0px, (var(--nk-line) - var(--nk-letter-box, 1.362em)) / 2);
 	--nk-mark-bottom: max(0px, (var(--nk-line) - var(--nk-letter-box, 1.362em)) / 2);
@@ -409,17 +400,15 @@ html .cm-editor.cm-tw-prose .cm-tw-heading .cm-tw-inline-code {
 }
 
 /* Text selected with the mouse, inverted: light text on a deep colour in light mode, the reverse in dark mode (choice of
-   the user, 2026-12-29, on a board). In a callout, the colour of the callout. No frame around the code: the grounds alone set things apart, that of the code a step further from the text.
+   the user, 2026-12-29, on a board). In a callout, the colour of the callout. A selected code has the same ground and keeps its frame (see below).
    The colours are set on the containers: ::selection reads them on the element whose text is selected. */
 html {
-	--nk-sel: var(--tpc-selection-background);
-	--nk-sel-tx: var(--tpc-selection-foreground);
-	--nk-sel-code: var(--tpc-nk-selection-code, var(--tpc-selection-background));
+	--nk-sel: var(--tpc-selection-background, Highlight);
+	--nk-sel-tx: var(--tpc-selection-foreground, HighlightText);
 }
 html .nk-callout {
 	--nk-sel: color-mix(in srgb, var(--nk-components-icon, var(--nk-components-line)) var(--tpc-nk-selection-tone, 68%), var(--tpc-foreground));
 	--nk-sel-tx: var(--tpc-nk-selection-tx, var(--tpc-tiddler-background));
-	--nk-sel-code: color-mix(in srgb, var(--nk-sel) 72%, var(--tpc-foreground));
 }
 html ::selection {
 	background-color: var(--nk-sel);
@@ -432,10 +421,6 @@ html img::selection {
 /* Some words of the code blocks have their colour from this property, which wins over color. The editor has its own rules */
 html :not(.cm-editor, .cm-editor *)::selection {
 	-webkit-text-fill-color: var(--nk-sel-tx);
-}
-html :not(pre) > code::selection,
-html :not(pre) > code ::selection {
-	background-color: var(--nk-sel-code);
 }
 /* Raised and lowered letters, moved by their place in the line, not pushed afterwards as the browsers do: the selection of
    Chrome moved with them, over the line above. Same place to the
@@ -505,6 +490,89 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::selecti
 	}
 	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *)::selection {
 		background-color: transparent;
+	}
+}
+/* A selected code: the ground of the selected text around it, and its frame, which always shows, in every theme
+   (request of the user, 2027-01-01). The browsers paint the selection over the frame. Selected from end to end, the code paints both itself under a
+   selection with no colour. Cut by the selection: its sides stand in the room at its ends, which is not selected; its top and
+   its bottom are drawn again by the selection, as lines of the text. */
+html :not(pre) > code {
+	--nk-sel-edge: color-mix(in srgb, var(--nk-sel-tx) 60%, var(--nk-sel));
+	text-decoration-skip-ink: none;
+	/* Chrome reads it here, not in ::selection */
+	text-underline-offset: 3.8px;
+}
+html :not(pre) > code::selection,
+html :not(pre) > code ::selection {
+	background-color: var(--nk-sel);
+}
+html :not(pre) > code.nk-code-selected-start {
+	--nk-inline-start: var(--nk-sel);
+	--nk-side-start: var(--nk-sel-edge);
+}
+html :not(pre) > code.nk-code-selected-end {
+	--nk-inline-end: var(--nk-sel);
+	--nk-side-end: var(--nk-sel-edge);
+}
+html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
+	border-radius: 0;
+	--nk-inline-edge: var(--nk-sel-edge);
+	--nk-inline-strip: 100%;
+	--nk-full: var(--nk-sel-edge);
+}
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
+	background: linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 1px 2px no-repeat,
+		linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / var(--nk-inline-strip, 3px) 100% no-repeat,
+		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 3px 100% no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
+}
+/* No margin of the selection past the frame, on either side (request of the user, 2027-01-01). The text after the code overlaps
+   its edge by a pixel (styles/typography) and its selection hid the line there: the code goes above it. */
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end, .nk-code-cut) {
+	position: relative;
+}
+html :not(pre) > code::selection {
+	text-decoration: underline overline 1px var(--nk-sel-edge);
+	text-underline-offset: 3.8px;
+}
+@supports not (-moz-appearance: none) {
+	html :not(pre) > code:is(.nk-code-selected-start:not(.nk-code-selected-end), .nk-code-selected-end:not(.nk-code-selected-start)) {
+		--nk-up: 1px;
+	}
+}
+html :not(pre) > code.nk-code-selected-start.nk-code-selected-end::selection {
+	background-color: transparent;
+	text-decoration: none;
+}
+/* A code cut by the selection, in Firefox: it colours the height of the letters only, and the line above them cannot be drawn
+   at another height. TW-Components marks the code and tells which part is selected (nk-code-cut, modules/selected-links.js): the
+   code paints that part itself, as tall as the line, like a code selected from end to end. Without the module, or for a code
+   written on two lines, the rules above remain. */
+@supports (-moz-appearance: none) {
+	html:root :not(pre) > code.nk-code-cut {
+		border-radius: 0;
+		background: linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+			linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+			linear-gradient(var(--nk-sel-edge), var(--nk-sel-edge)) var(--nk-cut-from) var(--nk-inline-top) / var(--nk-cut-width) 1px no-repeat,
+			linear-gradient(var(--nk-sel-edge), var(--nk-sel-edge)) var(--nk-cut-from) calc(100% - var(--nk-inline-bottom)) / var(--nk-cut-width) 1px no-repeat,
+			linear-gradient(var(--nk-sel), var(--nk-sel)) var(--nk-cut-from) 0 / var(--nk-cut-width) 100% no-repeat,
+			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+			linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
+	}
+	html:root :not(pre) > code.nk-code-cut::selection {
+		background-color: transparent;
+		text-decoration: none;
 	}
 }
 /* Firefox rounds the height of each font on its own: the code goes up and down to the edges of the text beside it, measured by
