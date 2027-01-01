@@ -470,7 +470,7 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected {
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::after {
 	content: "";
 	position: absolute;
-	inset: calc(-1 * var(--nk-above, 1px + 0.24em)) -1.5px calc(-1 * var(--nk-below, 1px));
+	inset: calc(-1 * var(--nk-above, 1px + 0.24em)) -2px calc(-1 * var(--nk-below, 1px));
 	z-index: -1;
 	background: var(--nk-sel);
 	pointer-events: none;
@@ -499,12 +499,6 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::selecti
 		padding-block: max(0px, var(--nk-above, 0px)) max(0px, var(--nk-below, 0px));
 		background: var(--nk-sel);
 	}
-	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sup.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
-		padding-block: max(0px, var(--nk-above, 0.032em)) max(0px, var(--nk-below, 0.773em));
-	}
-	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sub.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
-		padding-block: max(0px, var(--nk-above, 0.782em)) max(0px, var(--nk-below, 0.023em));
-	}
 	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *)::selection {
 		background-color: transparent;
 	}
@@ -525,6 +519,24 @@ html :is(:not(pre) > code, mark:not(.nk-code-line), .tc-inline-style) {
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) :is(a.tc-tiddlylink, a.tc-tiddlylink-external, strong, em, u, s):not(.tc-btn-invisible) {
 	margin-inline: -0.5px;
 }
+/* It still leaves one at 125 or 150%, where it softens the two edges that meet. A word selected from end to end has a ground in
+   one piece, which passes under the joint by 1px, the least that leaves nothing. Nothing moves. */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) :is(strong, em, u, s).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	margin-inline: -1px;
+	padding-inline: 0.5px;
+	background: var(--nk-sel);
+}
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) :is(b, i, ins, strike, del, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	margin-inline: -1px;
+	padding-inline: 1px;
+	background: var(--nk-sel);
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sup.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	padding-block: max(0px, var(--nk-above, 0.032em)) max(0px, var(--nk-below, 0.773em));
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sub.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	padding-block: max(0px, var(--nk-above, 0.782em)) max(0px, var(--nk-below, 0.023em));
+}
 /* After the icon of a link */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) a:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, :has(img, svg)) {
 	margin-inline-end: -1px;
@@ -544,4 +556,7 @@ html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(td
 /* Code blocks raised from the tiddler, like images and tables (request of the user, 2026-12-20). */
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) pre {
 	box-shadow: 0 1px 4px var(--tpc-nk-control-shade, transparent);
+}
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(td, th) :is(strong, em, u, s).nk-selected:last-child {
+	padding-inline-end: 0;
 }
