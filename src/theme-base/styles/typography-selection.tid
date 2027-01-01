@@ -287,10 +287,6 @@ html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style
 	--nk-inline-ground: transparent;
 	color: var(--nk-mark-tx);
 }
-/* Selected from end to end, the passage takes the colour of the selection: no row of its own under a code in Firefox */
-html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style).nk-mark-selected-start.nk-mark-selected-end:not([style*="background"]) {
-	--nk-mark-bg: var(--nk-sel);
-}
 html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])) {
 	color: var(--nk-mark-link);
 }

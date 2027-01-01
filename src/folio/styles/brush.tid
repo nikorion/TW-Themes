@@ -408,8 +408,11 @@ type: text/vnd.tiddlywiki
 		background-size: auto, 4px 33px, 6px 100%, 8px 100%, calc(100% - 12px) 100%;
 	}
 
-	html:root body.tc-body .nk-mark-cut:not([style*="background"])::before {
-		content: none;
+	/* Selected from end to end, the stroke gives way to the colour of the selection, in one piece as tall as the line, which passes
+	   under the text that follows by 1px: Chrome showed a hairline of the stroke there at 125 or 150% */
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(mark:not(.nk-code-line), .tc-inline-style).nk-mark-selected-start.nk-mark-selected-end:not([style*="background"]) {
+		padding-block: var(--nk-mark-top) var(--nk-mark-bottom);
+		background: linear-gradient(var(--nk-sel), var(--nk-sel)) left top / calc(100% - 2px) 100% no-repeat;
 	}
 
 	/* What a cell holds gets the grain alone back, not the ends and the streaks of the row: they drew stripes on a code

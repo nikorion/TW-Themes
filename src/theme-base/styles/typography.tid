@@ -314,6 +314,12 @@ html :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
 /* Cut by the selection, it has an end or several lines out of it: TW-Components tells which ends are reached (--nk-rims) */
 html .nk-mark-cut:not([style*="background"]) {
 	position: relative;
+	z-index: -1;
+}
+/* Under the text that follows, whose selection covers the joint: above it, Chrome showed a hairline of the highlighter there at
+   125 or 150% */
+html :has(> .nk-mark-cut) {
+	isolation: isolate;
 }
 html .nk-mark-cut:not([style*="background"])::before {
 	content: "";
@@ -397,6 +403,12 @@ html :is(h1, h2, h3, h4, h5, h6) :not(pre) > code,
 html :is(h1, h2, h3, h4, h5, h6) > code,
 html .cm-editor.cm-tw-prose .cm-tw-heading .cm-tw-inline-code {
 	font-size: 0.86em;
+}
+
+/* Selected from end to end, the passage takes the colour of the selection: no row of its own under a code in Firefox, and no
+   hairline of it at the ends in Chrome at 125 or 150% */
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style).nk-mark-selected-start.nk-mark-selected-end:not([style*="background"]) {
+	--nk-mark-bg: var(--nk-sel);
 }
 
 /* Text selected with the mouse, inverted: light text on a deep colour in light mode, the reverse in dark mode (choice of
