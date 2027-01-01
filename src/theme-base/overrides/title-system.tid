@@ -1,0 +1,13 @@
+created: 20270101221500000
+creator: nikorion
+modified: 20270101221500000
+modifier: nikorion
+title: $:/core/ui/ViewTemplate/title/system
+type: text/vnd.tiddlywiki
+
+<!-- Copy of the core, with the button that folds the tiddler. Compare on each TiddlyWiki upgrade. -->
+\whitespace trim
+{{||$:/plugins/nikorion/theme-base/ui/fold-button}}
+<h2 class="tc-title" title={{$:/language/SystemTiddler/Tooltip}}>
+<span class="tc-system-title-prefix">$:/</span><$text text={{{ [<currentTiddler>removeprefix[$:/]] }}}/>
+</h2>

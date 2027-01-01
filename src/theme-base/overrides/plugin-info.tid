@@ -6,7 +6,7 @@ title: $:/core/ui/Components/plugin-info
 type: text/vnd.tiddlywiki
 
 <!-- Copy of the core (Plugins tab of the control panel, body of a plugin), with the description in the
-current language (procedures/plugin-description). Compare on each TiddlyWiki upgrade. -->
+current language (procedures/plugin-description) and a switch on the box in place of the button inside it (styles/icon-buttons). Compare on each TiddlyWiki upgrade. -->
 \define lingo-base() $:/language/ControlPanel/Plugins/
 
 \define popup-state-macro()
@@ -70,6 +70,7 @@ $:/config/Plugins/Disabled/$(currentTiddler)$
 \define plugin-info(type,default-popup-state)
 \whitespace trim
 <$set name="popup-state" value=<<popup-state-macro>>>
+	<div class="nk-plugin-box">
 	<$reveal type="nomatch" state=<<plugin-disable-title>> text="yes">
 		<$link to={{!!title}} class="tc-plugin-info">
 			<<plugin-table-body type:"$type$" default-popup-state:"""$default-popup-state$""">>
@@ -83,26 +84,20 @@ $:/config/Plugins/Disabled/$(currentTiddler)$
 	<$reveal type="match" text="yes" state=<<popup-state>> default="""$default-popup-state$""">
 		<div class="tc-plugin-info-dropdown">
 			<div class="tc-plugin-info-dropdown-body">
-				<$list filter="[all[current]] -[[$:/core]]">
-					<div style="float:right;">
-						<$reveal type="nomatch" state=<<plugin-disable-title>> text="yes">
-							<$button set=<<plugin-disable-title>> setTo="yes" tooltip={{$:/language/ControlPanel/Plugins/Disable/Hint}} aria-label={{$:/language/ControlPanel/Plugins/Disable/Caption}}>
-								<<lingo Disable/Caption>>
-							</$button>
-						</$reveal>
-						<$reveal type="match" state=<<plugin-disable-title>> text="yes">
-							<$button set=<<plugin-disable-title>> setTo="no" tooltip={{$:/language/ControlPanel/Plugins/Enable Hint}} aria-label={{$:/language/ControlPanel/Plugins/Enable/Caption}}>
-								<<lingo Enable/Caption>>
-							</$button>
-						</$reveal>
-					</div>
-				</$list>
 				<$set name="tabsList" filter="[<currentTiddler>list[]] contents">
 					<$macrocall $name="tabs" state=<<tabs-state-macro>> tabsList=<<tabsList>> default={{{ [enlist<tabsList>] }}} template="$:/core/ui/PluginInfo"/>
 				</$set>
 			</div>
 		</div>
 	</$reveal>
+	<$list filter="[all[current]] -[[$:/core]]" variable="ignore">
+		<div class="nk-plugin-switch">
+			<$checkbox tiddler=<<plugin-disable-title>> field="text" checked="no" unchecked="yes" default="no" class="nk-switch">
+				<span class="nk-switch-label"><$transclude $variable="theme-base-lingo" title="Plugin/Enabled"/></span>
+			</$checkbox>
+		</div>
+	</$list>
+	</div>
 </$set>
 \end
 

@@ -1,0 +1,216 @@
+created: 20270101221500000
+creator: nikorion
+modified: 20270101221500000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/icon-buttons
+type: text/vnd.tiddlywiki
+
+\define nk-add() :is(.tc-edit-tags .tc-add-tag-button, .tc-edit-field-add .tc-edit-field-add-button) > button
+\define nk-plus() url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M56 72H8a8 8 0 010-16h48V8a8 8 0 0116 0v48h48a8 8 0 010 16H72v48a8 8 0 01-16 0z'/%3E%3C/svg%3E")
+\rules only html macrocallinline transcludeinline macrodef conditional
+
+/* An icon or a button with a text (rule agreed with the user, 2027-01-01, on boards)? An icon for what is done often, on what
+   stands beside it, and understood without a word: fold, add, delete, close. A button with its text for what concludes or
+   commits, or would be unclear without its word: import, cancel, download. A switch for what is on or off. */
+
+<%if [{$:/config/nikorion/theme-base/icon-buttons}match[yes]] %>
+/* ---------- Fold a tiddler: a double arrow before its title (ui/fold-button) ----------
+   In the margin of the sheet, so that the title does not move; where there is no margin, in front of the title. It takes the
+   place of the two bands of the core and of the button of the title bar.
+   --nk-fold-room: the width of the margin. */
+html:root body.tc-body .tc-titlebar {
+	--nk-fold-size: max(36px, var(--nk-target, 24px));
+}
+html:root body.tc-body .tc-tiddler-title > .tc-titlebar:has(.nk-fold) {
+	overflow: visible; /* hidden in Vanilla, for its floating buttons: it would cut the arrow in the margin */
+}
+html:root body.tc-body .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddler-controls):has(> .nk-fold) {
+	position: relative;
+	padding-inline-start: calc(var(--nk-fold-size) + 4px);
+}
+html:root body.tc-body .tc-titlebar button.nk-fold {
+	position: absolute;
+	inset-block-start: calc((1.35em - var(--nk-fold-size)) / 2 - 1px); /* on the line of the other buttons */
+	inset-inline-start: -6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--nk-fold-size);
+	block-size: var(--nk-fold-size);
+	margin: 0;
+	padding: 0;
+	border-radius: var(--nk-radius-m);
+	font-size: inherit;
+	transition: background-color 0.15s ease-out;
+}
+html:root body.tc-body .tc-titlebar button.nk-fold svg {
+	inline-size: 18px;
+	block-size: 18px;
+	fill: var(--tpc-tiddler-controls-foreground);
+}
+html:root body.tc-body .tc-titlebar button.nk-fold:hover {
+	background-color: var(--tpc-tab-background);
+}
+html:root body.tc-body .tc-titlebar button.nk-fold:is(:hover, :focus-visible) svg {
+	fill: var(--tpc-tiddler-controls-foreground-hover);
+}
+@media (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) {
+	:root {
+		--nk-fold-room: <%if [{$:/config/nikorion/theme-base/text-width}match[sheet]] %>56px<%else%>42px<%endif%>;
+	}
+	@media (any-pointer: coarse) {
+		:root {
+			--nk-fold-room: 42px;
+		}
+	}
+	html:root.nk-layout-two-pages {
+		--nk-fold-room: var(--nk-page-margin, 28px);
+	}
+	html:root body.tc-body .tc-titlebar:has(> .tc-tiddler-controls) > :not(.tc-tiddler-controls):has(> .nk-fold) {
+		padding-inline-start: 0;
+	}
+	html:root body.tc-body .tc-titlebar button.nk-fold {
+		inset-inline-start: calc(-1 * min(var(--nk-fold-size) + 8px, var(--nk-fold-room)));
+		inline-size: min(var(--nk-fold-size), var(--nk-fold-room) + 4px);
+	}
+}
+html:root body.tc-body .tc-tiddler-view-frame:has(> .tc-tiddler-title .nk-fold) > .tc-reveal :is(.tc-fold-banner, .tc-unfold-banner),
+html:root body.tc-body .tc-titlebar:has(.nk-fold) > .tc-tiddler-controls button[class~="tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold"]:not(.tc-drop-down *) {
+	display: none;
+}
+/* Folded, a tiddler is its title alone: as little room under it as above it, or above the buttons when they stand over a
+   long title, about 23px to the eye (choice of the user, 2027-01-01, on a board; 17px not kept) */
+html:root body.tc-body .tc-story-river .tc-tiddler-view-frame:has(> .tc-tiddler-title .nk-folded) {
+	--nk-title-raise: 0px;
+	padding-block: 12px 10px;
+}
+
+/* ---------- Add a tag, a field, a value: a plus, the twin of the bins ----------
+   The word stays in the button, for screen readers; only its drawing changes. */
+html:root:root body.tc-body <<nk-add>> {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	inline-size: max(32px, var(--nk-target, 24px));
+	min-inline-size: 0;
+	block-size: max(32px, var(--nk-target, 24px));
+	min-block-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--nk-radius-button);
+	background: none;
+	box-shadow: none;
+	filter: none;
+	translate: none;
+	font-size: 0;
+	vertical-align: middle;
+}
+html:root:root body.tc-body <<nk-add>>::before {
+	content: "";
+	position: static;
+	flex: none;
+	inline-size: 16px;
+	block-size: 16px;
+	background: var(--tpc-tiddler-controls-foreground);
+	-webkit-mask: <<nk-plus>> center / contain no-repeat;
+	mask: <<nk-plus>> center / contain no-repeat;
+}
+html:root:root body.tc-body <<nk-add>>:hover {
+	background-color: var(--tpc-tab-background);
+}
+html:root:root body.tc-body <<nk-add>>:is(:hover, :focus-visible)::before {
+	background: var(--tpc-foreground);
+}
+html:root body.tc-body .tc-edit-tags .tc-add-tag-button {
+	margin-inline-start: 8px;
+}
+@media (forced-colors: active) {
+	html:root:root body.tc-body <<nk-add>>::before {
+		forced-color-adjust: none;
+		background: ButtonText;
+	}
+}
+/* Nothing typed: nothing to add */
+html:root:root body.tc-body :is(.tc-edit-add-tag-ui, .tc-edit-field-add-name-wrapper):has(input:placeholder-shown) ~ .tc-edit-field-add-button > button::before,
+html:root:root body.tc-body .tc-edit-add-tag-ui:has(> .tc-add-tag-name input:placeholder-shown) > .tc-add-tag-button > button::before {
+	opacity: 0.35;
+}
+<%endif%>
+
+/* ---------- A bin that has nothing to clear is greyed (request of the user, 2027-01-01) ----------
+   The type of a tiddler, empty or the one of a tiddler without type (class of ui/default-type-class); elsewhere, the button is disabled. */
+html:root body.tc-body button.tc-btn-icon:disabled svg,
+html:root body.tc-body .tc-type-selector:has(> .tc-keyboard input:placeholder-shown) > button.tc-btn-icon svg,
+html:root body.tc-body .nk-type-default .tc-edit-type-selector-wrapper:not(.nk-single-control) .tc-type-selector > button.tc-btn-icon svg {
+	opacity: 0.35;
+}
+html:root body.tc-body button.tc-btn-icon:disabled:hover {
+	background-color: transparent;
+}
+
+/* ---------- On or off: a switch ---------- */
+html:root body.tc-body .nk-switch {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: max(32px, var(--nk-target, 24px));
+	cursor: pointer;
+}
+@media (forced-colors: none) {
+	html:root body.tc-body .nk-switch input[type=checkbox]:is(:checked, :not(:checked)):not(:disabled) {
+		-webkit-appearance: none;
+		appearance: none;
+		box-sizing: border-box;
+		flex: none;
+		inline-size: 38px;
+		block-size: 22px;
+		margin: 0;
+		border: 1px solid var(--tpc-tiddler-editor-border);
+		border-radius: 11px;
+		background: radial-gradient(circle at 10px 10px, var(--tpc-tiddler-controls-foreground) 6.5px, transparent 7.2px);
+		box-shadow: none;
+		cursor: pointer;
+	}
+	html:root body.tc-body .nk-switch input[type=checkbox]:checked:checked:not(:disabled) {
+		border-color: var(--tpc-primary);
+		background: radial-gradient(circle at 26px 10px, var(--tpc-tiddler-background) 7px, transparent 7.7px) var(--tpc-primary);
+	}
+}
+.nk-switch-label {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+/* On the box of each plugin (overrides/plugin-info), beside the link that the box is: what is on is seen without unfolding it */
+.nk-plugin-box {
+	position: relative;
+}
+.nk-plugin-box > .nk-plugin-switch {
+	position: absolute;
+	inset-block-start: 6px;
+	inset-inline-end: 14px;
+}
+html .nk-plugin-box:has(> .nk-plugin-switch) a.tc-tiddlylink.tc-plugin-info {
+	padding-inline-end: 64px;
+}
+/* A plugin that is off: muted, as its switch says it (request of the user, 2027-01-01), in place of the fluorescent stripes
+   of Vanilla, on which the text of a dark palette could not be read */
+html:root body.tc-body a.tc-tiddlylink.tc-plugin-info-disabled {
+	background-image: none;
+}
+html:root body.tc-body a.tc-tiddlylink.tc-plugin-info-disabled,
+html:root body.tc-body a.tc-tiddlylink.tc-plugin-info-disabled :is(h1, h2, .tc-plugin-info-stability) {
+	color: var(--tpc-nk-tx-muted, var(--tpc-muted-foreground));
+}
+html:root body.tc-body a.tc-tiddlylink.tc-plugin-info-disabled .tc-plugin-info-stability {
+	border-color: currentColor;
+	background: none;
+}
+html:root body.tc-body a.tc-tiddlylink.tc-plugin-info-disabled .tc-plugin-info-icon {
+	opacity: 0.5;
+}

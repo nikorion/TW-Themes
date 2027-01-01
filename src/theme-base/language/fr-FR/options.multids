@@ -16,5 +16,6 @@ Options/WidthColumn: 90 caractères au plus, dans un tiddler qui garde sa largeu
 Options/WidthSheet: 90 caractères au plus, dans un tiddler centré, ajusté à son contenu
 Options/Interface: Interface
 Options/Relief: Relief : champs en creux, boutons en relief
+Options/IconButtons: Icônes : une double flèche devant le titre pour replier un tiddler, un plus pour ajouter un tag ou un champ
 Options/SidebarCentred: Titre du wiki et boutons au milieu de la barre latérale
 Options/SidebarPanel: Barre latérale sur un gris clair, avec la recherche et les onglets toujours visibles (disposition standard seulement)

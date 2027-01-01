@@ -16,5 +16,6 @@ Options/WidthColumn: At most 90 characters, in a tiddler that keeps its width
 Options/WidthSheet: At most 90 characters, in a centred tiddler that fits its content
 Options/Interface: Interface
 Options/Relief: Relief: fields hollowed out, buttons raised
+Options/IconButtons: Icons: a double arrow before the title to fold a tiddler, a plus to add a tag or a field
 Options/SidebarCentred: Title of the wiki and buttons in the middle of the sidebar
 Options/SidebarPanel: Sidebar on a light grey, with the search and the tabs always in view (standard layout only)
