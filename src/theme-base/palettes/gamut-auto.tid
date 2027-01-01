@@ -334,6 +334,10 @@ nk-selection-code: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/ga
 nk-selection-tone: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-selection-tone"/>
 nk-selection-mark-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-selection-mark-bg"/>
 nk-selection-mark-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-selection-mark-tx"/>
+nk-insert-sel: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-insert-sel"/>
+nk-insert-sel-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-insert-sel-tx"/>
+nk-delete-sel: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-delete-sel"/>
+nk-delete-sel-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-delete-sel-tx"/>
 nk-info-mark: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-info-mark"/>
 nk-info-mark-tx: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-info-mark-tx"/>
 nk-info-sel: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/gamut" key="nk-info-sel"/>

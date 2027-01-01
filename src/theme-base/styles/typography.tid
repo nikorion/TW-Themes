@@ -461,14 +461,24 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected {
 	position: relative;
 	border-color: transparent;
 	border-radius: 0;
-	background: var(--nk-sel) border-box;
-	box-shadow: 0.5px -0.28em var(--nk-sel), -0.5px -0.28em var(--nk-sel), 0.5px 0 var(--nk-sel), -0.5px 0 var(--nk-sel);
+	z-index: 0;
+	background: transparent;
+	box-shadow: none;
 	color: var(--nk-sel-tx);
+}
+/* The ground, from the top to the foot of the text beside the key (--nk-above and --nk-below, measured by TW-Components) */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::after {
+	content: "";
+	position: absolute;
+	inset: calc(-1 * var(--nk-above, 1px + 0.24em)) -1.5px calc(-1 * var(--nk-below, 1px));
+	z-index: -1;
+	background: var(--nk-sel);
+	pointer-events: none;
 }
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::before {
 	content: "";
 	position: absolute;
-	inset: -1px;
+	inset: -1px -1px calc(-1 * min(1px, var(--nk-below, 1px)));
 	border: 1px solid color-mix(in srgb, var(--nk-sel-tx) 60%, var(--nk-sel));
 	border-bottom-width: 2px;
 	border-radius: var(--nk-radius-s, 3px);
@@ -477,30 +487,34 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::before 
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::selection {
 	background-color: transparent;
 }
-/* Firefox colours the box of the letters, not the line: gaps around the raised and lowered ones, smaller, and a hairline
-   above the bold ones when the screen is at 200%. Selected from end to end, they paint the height of the line themselves (1.625em, the letters of the
-   text standing 1.2005em above their foot; here in parts of their own size). It also keeps the underline and the strike in
-   the colour they have out of the selection. */
+/* Firefox colours the box of the letters, not the line: gaps around the raised and lowered ones, smaller, and a hairline above
+   the bold ones. Selected from end to end, they paint the height of the line themselves. TW-Components measures the room up to the
+   text beside them (--nk-above, --nk-below), since Firefox rounds each font on its own; without such a text, a word alone, the
+   sizes given here. It also keeps the underline and the strike in the colour they have out of the selection. */
 @supports (-moz-appearance: none) {
 	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(u, ins, s, strike, del).nk-selected {
 		text-decoration-color: var(--nk-sel-tx);
 	}
-	@media (min-resolution: 1.9dppx) {
-		html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
-			box-shadow: 0 -0.75px var(--nk-sel);
-		}
-	}
-	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+		padding-block: max(0px, var(--nk-above, 0px)) max(0px, var(--nk-below, 0px));
 		background: var(--nk-sel);
 	}
 	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sup.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
-		padding-block: 0.067em 0.81em;
+		padding-block: max(0px, var(--nk-above, 0.032em)) max(0px, var(--nk-below, 0.773em));
 	}
 	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sub.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
-		padding-block: 0.817em 0.06em;
+		padding-block: max(0px, var(--nk-above, 0.782em)) max(0px, var(--nk-below, 0.023em));
 	}
-	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *)::selection {
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *)::selection {
 		background-color: transparent;
+	}
+}
+/* Firefox rounds the height of each font on its own: the code goes up and down to the edges of the text beside it, measured by
+   TW-Components. Its frame does not move: it stands at the letters of the code. */
+@supports (-moz-appearance: none) {
+	html:root :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end, .nk-code-cut) {
+		--nk-inline-top: max(0px, var(--nk-above, (var(--nk-line) - 1.32em) / 2 + 0.56px));
+		--nk-inline-bottom: max(0px, var(--nk-below, (var(--nk-line) - 1.32em) / 2 - 0.44px));
 	}
 }
 /* When the screen is not at 100%, Chrome leaves a hairline of the ground between two pieces of selection: they overlap by

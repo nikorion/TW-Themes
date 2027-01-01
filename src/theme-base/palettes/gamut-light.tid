@@ -258,6 +258,10 @@ nk-selection-code: #87D8FF
 nk-selection-tone: 92%
 nk-selection-mark-bg: #9ADC76
 nk-selection-mark-tx: #0F0F0F
+nk-insert-sel: #85DFC5
+nk-insert-sel-tx: #0F0F0F
+nk-delete-sel: #E5C1D4
+nk-delete-sel-tx: #0F0F0F
 nk-info-mark: #2E3E67
 nk-info-mark-tx: #DEE8FF
 nk-info-sel: #374E92

@@ -80,11 +80,9 @@ html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, t
 	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) a.nk-link-selected:is(.tc-tiddlylink, .tc-tiddlylink-external) {
 		padding-block: 0 !important;
 	}
-	/* At 200%, it rounds the box of a link half a pixel lower than that of the text */
-	@media (min-resolution: 1.9dppx) {
-		html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) a.nk-link-selected:is(.tc-tiddlylink, .tc-tiddlylink-external) {
-			padding-block: 0.4px 0 !important;
-		}
+	/* It rounds the box of a link on its own: up to that of the text beside it, measured by TW-Components */
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) a.nk-link-selected:is(.tc-tiddlylink, .tc-tiddlylink-external) {
+		padding-block: max(0px, var(--nk-above, 0px)) max(0px, var(--nk-below, 0px)) !important;
 	}
 }
 html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) a.nk-link-selected:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible)::after {

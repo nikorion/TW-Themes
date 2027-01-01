@@ -260,6 +260,15 @@ html table.thead-strong > thead {
 html table.thead-strong > tfoot {
 	--nk-both: var(--tpc-nk-thead-strong-both-foot);
 }
+/* The differences between tiddlers: still green when added, red when removed, within the selection */
+html .tc-diff-insert {
+	--nk-sel: var(--tpc-nk-insert-sel);
+	--nk-sel-tx: var(--tpc-nk-insert-sel-tx);
+}
+html .tc-diff-delete {
+	--nk-sel: var(--tpc-nk-delete-sel);
+	--nk-sel-tx: var(--tpc-nk-delete-sel-tx);
+}
 /* The highlighted text. A code in it has its very ground, its frame alone tells it apart. A passage whose author gave a ground of
    its own keeps it */
 html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
@@ -345,22 +354,12 @@ html :not(pre) > code.nk-code-selected-start.nk-code-selected-end::selection {
 	background-color: transparent;
 	text-decoration: none;
 }
-/* Firefox rounds the top of the text around it upwards when the screen is at 125 or 150% */
-@supports (-moz-appearance: none) {
-	@media (min-resolution: 1.01dppx) and (max-resolution: 1.9dppx) {
-		html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
-			--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 1.4px);
-		}
-	}
-}
 /* A code cut by the selection, in Firefox: it colours the height of the letters only, and the line above them cannot be drawn
    at another height. TW-Components marks the code and tells which part is selected (nk-code-cut, modules/selected-links.js): the
    code paints that part itself, as tall as the line, like a code selected from end to end. Without the module, or for a code
    written on two lines, the rules above remain. */
 @supports (-moz-appearance: none) {
 	html:root :not(pre) > code.nk-code-cut {
-		--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 0.56px);
-		--nk-inline-bottom: max(0px, (var(--nk-line) - 1.32em) / 2 - 0.44px);
 		border-radius: 0;
 		background: linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
 			linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
@@ -370,11 +369,6 @@ html :not(pre) > code.nk-code-selected-start.nk-code-selected-end::selection {
 			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
 			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
 			linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
-	}
-	@media (min-resolution: 1.01dppx) and (max-resolution: 1.9dppx) {
-		html:root :not(pre) > code.nk-code-cut {
-			--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 1.4px);
-		}
 	}
 	html:root :not(pre) > code.nk-code-cut::selection {
 		background-color: transparent;

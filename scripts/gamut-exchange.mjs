@@ -54,6 +54,13 @@ export const EXCHANGE_LINKS = {
 	light: { tint: ["#8EECF1", "#C9E0FF", "#E5D8FF"], thead: ["#87E5EA", "#BFD8FA", "#DECEFF"], strong: ["#9AF8FD", "#DAEAFF", "#EDE5FF"] },
 	dark: { tint: ["#004043", "#00357B", "#532365"], thead: ["#005054", "#004397", "#643377"], strong: ["#001A1B", "#001438", "#250031"] },
 };
+// The differences between tiddlers, selected: the blue of the selection mixed with the green or the red of their ground (choice of
+// the user, 2027-01-01, board 12, A). Each row: added, its text, removed, its text
+export const EXCHANGE_DIFF = {
+	light: ["#85DFC5", "#0F0F0F", "#E5C1D4", "#0F0F0F"],
+	dark: ["#A0D6BC", "#0F0F0F", "#ECBED7", "#0F0F0F"],
+};
+const DIFF_KEYS = ["nk-insert-sel", "nk-insert-sel-tx", "nk-delete-sel", "nk-delete-sel-tx"];
 export const EXCHANGE_KINDS = ["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"];
 const PARTS = ["mark", "mark-tx", "sel", "sel-tx", "both", "both-tx"], LINK_KEYS = ["link", "link-ext", "link-visited"];
 const extra = (scope) => (scope === "thead-strong" ? ["both-head", "both-foot"] : scope === "page" || scope.startsWith("thead-") ? [] : ["both-head"]);
@@ -65,6 +72,7 @@ export function exchangeLines(mode) {
 	return [
 		`nk-selection-bg: ${page[2]}`, `nk-selection-tx: ${page[3]}`, `nk-selection-code: ${page[2]}`, `nk-selection-tone: ${mode === "dark" ? 68 : 92}%`,
 		`nk-selection-mark-bg: ${page[4]}`, `nk-selection-mark-tx: ${page[5]}`,
+		...EXCHANGE_DIFF[mode].map((colour, i) => `${DIFF_KEYS[i]}: ${colour}`),
 		...Object.entries(scopes).flatMap(([scope, row]) => [...PARTS, ...extra(scope)].map((part, i) => `nk-${scope}-${part}: ${row[i]}`)),
 		...Object.entries(EXCHANGE_LINKS[mode]).flatMap(([set, links]) => links.map((colour, i) => `nk-mark-${set}-${LINK_KEYS[i]}: ${colour}`)),
 	];
@@ -72,6 +80,7 @@ export function exchangeLines(mode) {
 // The pairs to check: [text, ground, ratio, Lc]
 export const EXCHANGE_PAIRS = [
 	["nk-selection-tx", "nk-selection-bg", 7, 75], ["nk-selection-mark-tx", "nk-selection-mark-bg", 7, 75],
+	["nk-insert-sel-tx", "nk-insert-sel", 7, 75], ["nk-delete-sel-tx", "nk-delete-sel", 7, 75],
 	...Object.keys(EXCHANGE.light).filter((scope) => scope !== "page").flatMap((scope) => [
 		["mark-tx", "mark"], ["sel-tx", "sel"], ["both-tx", "both"], ...extra(scope).map((part) => ["both-tx", part]),
 	].map(([text, ground]) => [`nk-${scope}-${text}`, `nk-${scope}-${ground}`, 7, 75])
