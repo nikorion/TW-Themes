@@ -12,9 +12,14 @@ type: text/vnd.tiddlywiki
    nk-tiddler-shade…), which the core does not emit (it only emits the keys of the Vanilla palette).
    The base colours of a palette (nk-flexoki-…, nk-vanilla-…, nk-kern-…) stay internal to it: not emitted. With a palette that
    lacks a key, its variable is not defined: a stylesheet that reads one gives a Vanilla key as
-   fallback, var(--tpc-nk-tx-2, var(--tpc-muted-foreground)). */
+   fallback, var(--tpc-nk-tx-2, var(--tpc-muted-foreground)).
+   Second list: the corrected Vanilla of this plugin has a few nk-* keys, which the core emits for every palette with the
+   values of Vanilla: taken back, or the active tab of the sidebar would be light grey under a light text in Folio Dark. */
 :root {
 <$list filter="[{$:/palette}indexes[]prefix[nk-]!prefix[nk-flexoki-]!prefix[nk-vanilla-]!prefix[nk-kern-]]" variable="key">
 	--tpc-<<key>>: <$transclude $variable="colour" $mode="inline" name=<<key>>/>;
+</$list>
+<$list filter="[[$:/palettes/Vanilla]indexes[]prefix[nk-]] -[{$:/palette}indexes[]]" variable="key">
+	--tpc-<<key>>: initial;
 </$list>
 }

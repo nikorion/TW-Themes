@@ -52,3 +52,4 @@ type: text/vnd.tiddlywiki
 * (2027-01-01) -- Le texte surligné a 2 px de marge aux deux bouts de chaque ligne, sauf avec les coups de pinceau de Folio. Le texte des boutons est moins gras.
 * (2027-01-01) -- Dans Firefox, le texte sélectionné à la souris est aussi haut que la ligne, comme dans Chrome, et le texte surligné aussi, dans les deux.
 * (2027-01-01) -- Une double flèche devant le titre replie et déplie un tiddler, à la place de la barre sous le titre et du bouton de la barre de titre. Un tiddler replié prend moins de place. Dans l’éditeur, un plus ajoute un tag ou un champ, et la corbeille du type est grisée quand il n’y a rien à vider. Chaque plugin a un interrupteur sur sa fiche, et un plugin désactivé est atténué, sans rayures jaunes.
+* (2027-01-01) -- L’onglet actif de la barre latérale est de nouveau lisible avec Folio Dark et Kern Dark.
