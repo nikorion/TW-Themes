@@ -4,6 +4,7 @@ code-colour: no
 text-width: sheet
 fonts: yes
 relief: yes
+icon-buttons: yes
 tables: yes
 sidebar-panel: yes
 sidebar-centred: yes

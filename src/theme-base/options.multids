@@ -5,6 +5,7 @@ link-icons: yes
 text-width: column
 fonts: no
 relief: no
+icon-buttons: no
 tables: no
 sidebar-panel: no
 sidebar-centred: no

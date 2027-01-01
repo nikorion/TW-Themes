@@ -39,6 +39,7 @@ tiddler, which wins over them in every theme. The button deletes these. -->
 
 <ul style="list-style: none; padding: 0;">
 <li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/relief" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/Relief>></$checkbox></li>
+<li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/icon-buttons" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/IconButtons>></$checkbox></li>
 <li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/sidebar-centred" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/SidebarCentred>></$checkbox></li>
 <li style="padding-inline-start: 1.6em; text-indent: -1.6em;"><$checkbox tiddler="$:/config/nikorion/theme-base/sidebar-panel" field="text" checked="yes" unchecked="no"> <<theme-base-lingo Options/SidebarPanel>></$checkbox></li>
 </ul>
