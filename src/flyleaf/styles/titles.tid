@@ -33,13 +33,11 @@ html body.tc-body .cm-editor.cm-tw-prose .cm-tw-heading.cm-tw-heading3 {
 	font-family: var(--tp-font-family, inherit);
 	font-weight: 600;
 }
-/* A short stroke of blossom under h1, in the shape of the leaf */
+/* A line of blossom under h1, as long as the lines of text (request of the user, 2027-01-02; a short stroke before) */
 html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h1:not(.tc-control-panel *, .tc-plugin-info *)::after {
 	content: "";
 	display: block;
-	inline-size: 2.2rem;
-	block-size: 4px;
-	margin-block-start: 0.18em;
-	border-radius: 0 4px;
+	block-size: 2px;
+	margin-block-start: 0.2em;
 	background: var(--tpc-blockquote-bar);
 }

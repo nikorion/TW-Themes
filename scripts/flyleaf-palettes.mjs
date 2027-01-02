@@ -1,7 +1,8 @@
 // Flyleaf (Light) and Flyleaf (Dark), palettes of the nikorion Theme Base plugin: spring and hope. FIRST DRAFT
 // (2027-01-02), nothing in it is chosen by the user yet.
-// Light mode, a morning after the rain: a white leaf with a breath of green, on an endpaper of tender green. Dark mode, the
-// dusk of a mild evening: the greens of the undergrowth. In both, young leaf for what guides, apple blossom for the few accents.
+// Light mode, a morning after the rain; dark mode, the dusk of a mild evening. In both, greys with a breath of green, the
+// deep green of the leaves for what guides, apple blossom for the few accents. Lively and deep, never flashy; the green
+// itself is subtle (user, 2027-01-02).
 //
 //   node scripts/flyleaf-palettes.mjs   write src/theme-base/palettes/flyleaf-light.tid and -dark.tid
 //                                       (then node scripts/palettes.mjs writes flyleaf-auto.tid)
@@ -18,44 +19,55 @@ import { parse, ratio, apca, over } from "../../../../documents/documentation-nu
 import { STEPS, effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
 import { CODE_HUES, KIND_HUES, kindIcons, selectionLines, sideShade, strongLinkLines, strongTableLines } from "./kinds.mjs";
 import { KEYS, PLAIN_ROLES } from "./palette-keys.mjs";
-import { DARK_TAGS, FOLIO_TAGS } from "./tag-colours.mjs";
+import { DARK_TAGS, FOLIO_TAGS, gap } from "./tag-colours.mjs";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "theme-base", "palettes");
 
 // ---------- The choices of the palette ----------
 
-// Every pair is [light, dark]; a colour is [OKLCH lightness, chroma, hue of HUES]
+// Every pair is [light, dark]; a colour is [OKLCH lightness, chroma, hue of HUES or degrees], or a hex the user kept as it
+// was on the first board (2027-01-02, C:\transit\TW-Themes\flyleaf\premier-jet\), filed under one of the 8 hues
 const SPEC = {
 	name: "flyleaf",
 	title: "Flyleaf",
-	description: ["Spring morning after the rain: white leaf, tender green, apple blossom", "Dusk of a mild spring evening: undergrowth green, young leaves, apple blossom"],
-	// Hue in degrees and chroma. leaf: young leaves, yellower than the green of a success; blossom: the accents
+	description: ["Spring morning after the rain: white leaf, deep leaf green, apple blossom", "Dusk of a mild spring evening: soft grey, deep leaf green, apple blossom"],
+	// Hue in degrees and chroma: the 8 hues of every family and no other (user, 2027-01-02). The green is that of the young
+	// leaves and the red leans to the apple blossom, so that both come from their scale
 	hues: {
-		leaf: [130, 0.12], blossom: [5, 0.14], red: [22, 0.15], orange: [55, 0.125], yellow: [98, 0.125], green: [155, 0.115],
-		cyan: [200, 0.09], blue: [252, 0.125], purple: [305, 0.12], magenta: [345, 0.13],
+		red: [10, 0.16], orange: [52, 0.14], yellow: [88, 0.135], green: [142, 0.11],
+		cyan: [200, 0.1], blue: [254, 0.14], purple: [298, 0.14], magenta: [338, 0.135],
 	},
-	// Hue and chroma of the greys
-	grey: { light: [130, 0.008], dark: [145, 0.016] },
-	page: [[0.94, 0.03, "leaf"], [0.172, 0.018, "leaf"]],
-	paper: [[0.994, 0.004, "leaf"], [0.232, 0.02, "leaf"]],
-	title: [[0.42, 0.11, "leaf"], [0.865, 0.09, "leaf"]],
+	// Hue and chroma of the greys: a very light breath of the same green (user, the same day)
+	grey: { light: [142, 0.005], dark: [142, 0.006] },
+	page: [0.952, 0.2], // lightness of the page, a grey: the tender green of the first board was too flashy, its dark one too black
+	paper: [0.994, 0.25],
+	heading: ["#335100", [0.84, 0.062, "green"]],
 	// Links to a note, to a site, to a site already seen
-	link: [[0.44, 0.1, 150], [0.84, 0.1, 150]],
-	linkExt: [[0.43, 0.13, 256], [0.84, 0.075, 250]],
-	linkVisited: [[0.43, 0.12, 330], [0.84, 0.075, 330]],
-	accent: [[0.66, 0.15, "blossom"], [0.74, 0.11, "blossom"]], // bar of the quotes, of the tab that is shown, rule of h1
-	endpaper: [[0.8, 0.115, "leaf"], [0.52, 0.085, "leaf"]], // the strip along the spine of a tiddler
-	tag: [[0.885, 0.085, 126], [0.41, 0.075, 128]],
-	button: [[0.895, 0.065, "leaf"], [0.4, 0.065, "leaf"]],
-	primary: [[0.41, 0.085, "leaf"], [0.84, 0.09, "leaf"]],
-	highlight: [[0.93, 0.115, 103], [0.88, 0.105, 102]], // primrose, under a black text in both modes: a dark yellow is brown
+	link: ["#165A2C", "#9BDDA8"],
+	linkExt: ["#134E94", "#A9D2FE"],
+	linkVisited: ["#73336F", "#EEC0E9"],
+	accent: ["#D56080", [0.62, 0.135, "red"]], // bar of the quotes, rule under h1
+	tab: [[0.54, 0.105, "green"], [0.7, 0.095, "green"]], // what lights the active tab
+	endpaper: [[0.56, 0.07, "green"], [0.42, 0.045, "green"]], // the strip along the spine of a tiddler
+	tag: ["#CBE4A7", "#3E5223"],
+	// Plain buttons: a deep green under a white text. The main action: a light one under a black text
+	button: [[0.42, 0.065, "green"], [0.41, 0.055, "green"]],
+	primary: [[0.84, 0.07, "green"], [0.83, 0.065, "green"]],
+	highlight: ["#F6EC8F", "#E5DA87"], // primrose, under a black text in both modes: a dark yellow is brown
+	// Callouts: [lightness, chroma] of the title by hue, denser than on the first board; "all" for the others
+	head: [
+		{ all: [0.85, 0.1], yellow: [0.885, 0.15], orange: [0.82, 0.125], green: [0.86, 0.08], base: [0.87, 0] },
+		{ all: [0.42, 0.11], yellow: [0.47, 0.1], orange: [0.45, 0.115], green: [0.42, 0.08], base: [0.4, 0] },
+	],
+	body: [{ all: [0.955, 0.03], yellow: [0.962, 0.05], orange: [0.955, 0.035] }, { all: [0.3, 0.045], yellow: [0.31, 0.045] }],
 	// Tones of scripts/tag-colours.mjs too close to the default tag, here a tender green
 	tags: { light: { "nk-tag-light-green": "#B5EBD3" }, dark: { "nk-tag-light-green": "#1C4F49" } },
 };
 
+const SPEC_GAP = 1.1; // CIEDE2000
 const { hues: HUES } = SPEC;
 const greyOf = (L) => inGamut(L, L > 0.5 ? SPEC.grey.light[1] : SPEC.grey.dark[1], rad(L > 0.5 ? SPEC.grey.light[0] : SPEC.grey.dark[0]));
-const GREY_STEPS = { 50: 0.977, 100: 0.96, 150: 0.937, 200: 0.893, 300: 0.8, 400: 0.72, 500: 0.62, 600: 0.52, 700: 0.44, 800: 0.37, 850: 0.315, 900: 0.275, 950: 0.232, black: 0.17 };
+const GREY_STEPS = { 50: 0.977, 100: 0.96, 150: 0.937, 200: 0.893, 300: 0.8, 400: 0.72, 500: 0.62, 600: 0.52, 700: 0.44, 800: 0.37, 850: 0.335, 900: 0.295, 950: 0.25, black: 0.17 };
 const GREY = { white: "#FFFFFF", ...Object.fromEntries(Object.entries(GREY_STEPS).map(([s, L]) => [s, greyOf(L)])) };
 const SCALES = {
 	base: GREY,
@@ -75,10 +87,15 @@ function build(mode) {
 
 	const hex = (role) => base.get(roles.get(role));
 	const passes = (text, pairs) => pairs.every(([ground, r, lc]) => ratio(parse(text), parse(ground)) >= r && Math.abs(apca(parse(text), parse(ground))) >= lc);
+	// A colour of SPEC, a hex or [lightness, chroma, hue]
+	const colour = (v) => (typeof v === "string" ? v : tone(...v));
+	const start = (v) => { if (typeof v !== "string") return v; const [l, c, h] = toOklch(v); return [l, c, (h * 180) / Math.PI]; };
 	const angle = (hue) => (typeof hue === "number" ? hue : HUES[hue][0]);
 	const tone = (L, C, hue) => (hue === "base" ? greyOf(L) : inGamut(L, C, rad(angle(hue))));
 	// The first lightness from L, away from the ground, at which a text passes on every ground
-	const text = ([L, C, hue], pairs) => {
+	const text = (from, pairs) => {
+		if (typeof from === "string" && passes(from, pairs)) return from;
+		const [L, C, hue] = start(from);
 		for (let l = L; l > 0 && l < 1; l += away) if (passes(tone(l, C, hue), pairs)) return tone(l, C, hue);
 		throw new Error(`${mode}: no tone of ${hue} passes`);
 	};
@@ -93,6 +110,9 @@ function build(mode) {
 	const name = (hue, colour) => {
 		const step = Object.keys(SCALES[hue]).find((s) => SCALES[hue][s] === colour);
 		if (step) { base.set(`${hue}-${step}`, colour); return `${hue}-${step}`; }
+		// A hair from a tone in use: that one (scripts/palettes.mjs then checks it in each of its roles)
+		const near = [...base].find(([k, c]) => k.startsWith(`${hue}-`) && gap(parse(c), parse(colour)) < SPEC_GAP);
+		if (near) return near[0];
 		let n = stepNumber(LIGHTNESS[hue === "base" ? "base" : "hue"], toOklch(colour)[0]);
 		while (SCALES[hue][n] || (base.has(`${hue}-${n}`) && base.get(`${hue}-${n}`) !== colour)) n++;
 		base.set(`${hue}-${n}`, colour);
@@ -102,8 +122,8 @@ function build(mode) {
 	const all = (names, r, lc) => names.map((n) => [n.startsWith("#") ? n : hex(n), r, lc]);
 
 	// Grounds and lines: a leaf of paper on the endpaper of the book
-	set("bg", "leaf", tone(...spec("paper")));
-	set("bg-2", "leaf", tone(...spec("page")));
+	set("bg", "base", greyOf(spec("paper")));
+	set("bg-2", "base", greyOf(spec("page")));
 	for (const [role, light, night] of [
 		["inset", "50", "black"], ["menu-bg", "white", "black"], ["code-bg", "50", "black"], ["surface", "150", "900"], ["surface-2", "200", "850"],
 		["ui", "200", "850"], ["ui-2", "200", "800"], ["ui-3", "400", "600"], ["panel-bg", "white", "900"], ["code-ground", "50", "black"],
@@ -125,14 +145,15 @@ function build(mode) {
 	set("untagged", "base", by(hex("surface-2"), hex("icon")));
 	set("ui-field", "base", LINE);
 	// Titles in the green of a young leaf, at 7:1 although 4.5:1 is enough for them
-	for (const role of ["title", "site-title"]) set(role, "leaf", text(spec("title"), all(["bg", "bg-2", SIDE], 7, 60)));
-	for (const role of ["quote-bar", "tab-bar"]) set(role, "blossom", text(spec("accent"), all(["bg", "bg-2", "surface"], 3, 45)));
+	for (const role of ["title", "site-title"]) set(role, "green", text(spec("heading"), all(["bg", "bg-2", SIDE], 7, 60)));
+	set("quote-bar", "red", text(spec("accent"), all(["bg", "bg-2"], 3, 45)));
+	set("tab-bar", "green", text(spec("tab"), all(["bg", "bg-2", "surface"], 3, 45)));
 
-	set("endpaper", "leaf", tone(...spec("endpaper"))); // along the spine of a tiddler (src/flyleaf/styles/tiddlers)
+	set("endpaper", "green", colour(spec("endpaper"))); // along the spine of a tiddler (src/flyleaf/styles/tiddlers)
 
 	// Links. On the callouts and the other tinted grounds, tones a little further from the ground (highlight-link, below)
 	const LINKS = { "link": ["green", spec("link")], "link-ext": ["blue", spec("linkExt")], "link-visited": ["magenta", spec("linkVisited")] };
-	for (const [role, [hue, start]] of Object.entries(LINKS)) set(role, hue, text(start, all(["bg", "bg-2", "inset"], 7, 75)));
+	for (const [role, [hue, from]] of Object.entries(LINKS)) set(role, hue, text(from, all(["bg", "bg-2", "inset"], 7, 75)));
 	const carries = (lc = 85) => [[TX, 7, lc], ...Object.keys(LINKS).map((l) => [hex(l), 7, by(70, 75)])];
 
 	// Tinted grounds: pale in light mode, deep in dark mode, always with the text and the links of the tiddler
@@ -143,51 +164,50 @@ function build(mode) {
 	set("message-bg", "blue", tint("blue", by(0.95, 0.27), by(0.022, 0.03)));
 	set("footnote-bg", "blue", hex("message-bg"));
 	set("highlight-tx", "base", "black");
-	set("highlight-bg", "yellow", tone(...spec("highlight")));
+	set("highlight-bg", "yellow", colour(spec("highlight")));
 	// Its links, dark in both modes
 	for (const [role, hue, C, h] of [["link", "green", 0.1, 150], ["link-ext", "blue", 0.13, 256], ["link-visited", "magenta", 0.12, 330]]) {
 		let l = 0.5;
-		while (!passes(tone(l, C, h), all(["highlight-bg"], 7, 75))) if ((l -= 0.002) <= 0) throw new Error(`${mode}: no ${role} on the highlighter`);
+		while (!passes(tone(l, C, h), all(["highlight-bg"], 7.4, 77))) if ((l -= 0.002) <= 0) throw new Error(`${mode}: no ${role} on the highlighter`);
 		set(`mark-${role}`, hue, tone(l, C, h));
 	}
-	set("insert-bg", "green", tone(by(0.92, 0.34), by(0.065, 0.06), "green"));
-	set("delete-bg", "blossom", tone(by(0.91, 0.33), by(0.05, 0.07), "blossom"));
+	set("insert-bg", "green", tone(by(0.91, 0.36), by(0.085, 0.075), "green"));
+	set("delete-bg", "red", tone(by(0.9, 0.36), by(0.06, 0.085), "red"));
 
-	// Buttons: a tender ground and a deep edge; the main action in the deep green
+	// Buttons
 	const shift = ([L, C, h], by) => tone(L + by, C, h);
-	const edge = text([by(0.45, 0.6), 0.08, "leaf"], all(["bg", "bg-2", "inset", "panel-bg"], 7, 0));
+	const edge = text([by(0.45, 0.6), 0.09, "green"], all(["bg", "bg-2", "inset", "panel-bg"], 7, 0));
 	const button = spec("button"), primary = spec("primary");
-	for (const [suffix, step] of [["", 0], ["-hover", by(-0.025, -0.025)], ["-active", by(-0.05, -0.05)]]) {
-		set(`button-bg${suffix}`, "leaf", shift(button, step));
-		set(`button-primary${suffix}`, "leaf", shift(primary, step));
+	for (const [suffix, step] of [["", 0], ["-hover", by(-0.03, -0.03)], ["-active", by(-0.055, -0.055)]]) {
+		set(`button-bg${suffix}`, "green", shift(button, step));
+		set(`button-primary${suffix}`, "green", shift(primary, step));
 	}
-	set("button-tx", "base", by("black", "white"));
-	set("button-edge", "leaf", edge);
-	set("button-primary-tx", "base", by("white", "black"));
-	set("button-primary-edge", "leaf", edge);
+	set("button-tx", "base", "white");
+	set("button-edge", "green", edge);
+	set("button-primary-tx", "base", "black");
+	set("button-primary-edge", "green", edge);
 
 	// Callouts (their title, then the rest) and tinted header cells of the tables, plugin TW-Components
 	const TITLE = by(SCALES.base.black, SCALES.base.white);
-	const share = (hue, C) => (hue === "base" ? 0 : C);
 	const tints = [`nk-tint-tx: ${TITLE}`,
 		...Object.entries(KINDS).flatMap(([kind, hue]) => [
-			`nk-${kind}-head: ${ground([by(0.895, 0.385), share(hue, by(0.07, 0.07)), hue], [[TITLE, 7, 75]])}`,
-			`nk-${kind}-body: ${tint(hue, by(0.965, 0.275), share(hue, by(0.022, 0.03)))}`,
+			`nk-${kind}-head: ${ground([...(spec("head")[hue] ?? spec("head").all), hue], [[TITLE, 7, 75]])}`,
+			`nk-${kind}-body: ${tint(hue, ...(spec("body")[hue] ?? spec("body").all))}`,
 		]),
 		...CODE_HUES.flatMap((hue) => {
-			const cell = ground([by(0.935, 0.32), by(0.04, 0.05), hue], [[TITLE, 7, 85], ...Object.keys(LINKS).map((l) => [hex(l), 7, by(70, 75)])]);
+			const cell = ground([by(0.92, 0.33), by(0.055, 0.06), hue], [[TITLE, 7, 85], ...Object.keys(LINKS).map((l) => [hex(l), 7, by(70, 75)])]);
 			const [L, C, h] = toOklch(cell);
 			return [`nk-thead-${hue}: ${cell}`, `nk-thead-${hue}-line: ${inGamut(L - by(0.13, -0.1), C, h)}`];
 		})];
 	const grounds = tints.filter((l) => /-body:|^nk-thead-\w+:/.test(l)).map((l) => l.split(": ")[1]);
-	for (const [role, [hue, start]] of Object.entries(LINKS)) {
+	for (const [role, [hue]] of Object.entries(LINKS)) {
 		const on = all([...grounds, "bg-2", "surface", "panel-bg", "alert-bg", "message-bg", "footnote-bg", SIDE], 7, 75);
-		set(`highlight-${role}`, hue, text([toOklch(hex(role))[0], start[1], start[2]], on));
+		set(`highlight-${role}`, hue, text(hex(role), on));
 	}
 
 	// Tags: a tender green under a dark ink, deep under a white one in dark mode
 	set("tag-tx", "base", by("black", "white"));
-	set("tag-bg", "leaf", tone(...spec("tag")));
+	set("tag-bg", "green", colour(spec("tag")));
 
 	// Syntax highlighting
 	const code = all(["inset", "field-bg", "code-ground", "code-mark"], 7.6, 77);
@@ -227,7 +247,7 @@ function build(mode) {
 		`nk-code-head: ${SCALES.base[by("150", "900")]}`, `nk-code-head-tx: ${headTx}`,
 		...CODE_HUES.flatMap((hue) => [`nk-code-${hue}: ${ground([by(0.915, 0.35), by(0.05, 0.06), hue], [[headTx, 7, 75]])}`, `nk-code-${hue}-bar: ${bar(hue)}`]),
 		...strong, ...strongLinkLines(mode, strong, hex),
-		...selectionLines(mode, { deep: tone(0.41, 0.085, "leaf"), paper: "#FFFFFF", pale: tone(0.87, 0.085, "leaf"), ink: SCALES.base.black }),
+		...selectionLines(mode, { deep: tone(0.41, 0.065, "green"), paper: "#FFFFFF", pale: tone(0.87, 0.05, "green"), ink: SCALES.base.black }),
 		"nk-code-edge: 100%", `nk-code-line: ${SCALES.base[by("200", "800")]}`,
 		`nk-code-mark-ink: ${by("25%", "10%")}`, `nk-code-mark-tone: ${by("#000000", "#FFFFFF")}`,
 		`nk-code-tab: ${by("#0000001F", "#FFFFFF1C")}`, `nk-code-hover: ${by("#00000012", "#FFFFFF0F")}`, `nk-code-sheen: ${by("#FFFFFF80", "#FFFFFF1F")}`,

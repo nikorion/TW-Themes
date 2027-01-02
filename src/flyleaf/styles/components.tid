@@ -9,7 +9,7 @@ type: text/vnd.tiddlywiki
 
 \rules only html conditional
 /* What is laid in the text, and the sidebar. The links follow the rules of Folio (styles/components there). */
-/* The main tab of the sidebar that is shown: a bar of blossom at its foot */
+/* The main tab of the sidebar that is shown: a bar of green at its foot (blossom refused, user, 2027-01-02) */
 html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
 	box-shadow: inset 0 -3px 0 var(--tpc-nk-tab-bar, var(--tpc-primary));
 }
