@@ -53,7 +53,7 @@ Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le s
 
 Le wiki de dev (`wiki/`) s’ouvre sur le Dashboard :
 
-- *Dashboard* choisit le thème actif et sa palette, et liste les thèmes avec leur version, leur dossier source et leur palette par défaut. Les palettes Flexoki d’origine de TiddlyWiki (*Flexoki Light* et *Flexoki Dark*) sont proposées aussi, pour comparer.
+- *Dashboard* choisit le thème actif et sa palette, et liste les thèmes avec leur version, leur dossier source et leur palette par défaut. Le wiki de dev et la démo ne proposent que les palettes de nikorion, dans le sélecteur de palettes aussi : `$:/config/nikorion/theme-base/core-palettes` y vaut `no`.
 - *Demo* montre une seule fois chaque élément qu’un thème met en forme dans TiddlyWiki (texte, liens, listes, tableau, image, commandes, onglets, fenêtre modale, notification).
 - *Plugins demo* montre ce qu’ajoutent d’autres plugins (callouts, badges, fiches, variantes de tableaux et de blocs de code de TW-Components, tableau dynamique). Son dernier lien ouvre *Highlight demo* dans l’éditeur : le même WikiText et le même code dans une note et dans TW-Editor.
 - *Edits here become the theme* explique où vont les modifications faites dans le navigateur (section suivante).

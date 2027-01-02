@@ -12,8 +12,8 @@ nikorion Theme Base plugin).
 
 The palettes are not in the themes: the nikorion Theme Base plugin ($:/plugins/nikorion/theme-base,
 src/theme-base/) ships them all, titled $:/palettes/nikorion/<name> and tagged $:/tags/Palette, so
-they exist whatever the active theme and every one is offered with every theme, with the core's
-Vanilla palette. Light and dark variants: field color-scheme exactly "light" or "dark"; "light dark"
+they exist whatever the active theme and every one is offered with every theme. Those of
+TiddlyWiki are not offered here (request of the user, 2027-01-02). Light and dark variants: field color-scheme exactly "light" or "dark"; "light dark"
 = a palette that follows the system.
 
 A theme names its default palette in its own $:/palette shadow (palettes/select.tid). TiddlyWiki
@@ -30,16 +30,11 @@ for Folio, Kern Auto for Kern) then applies, else the core one (Vanilla).
 
 \function nk-themes.own-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/nikorion/]!is[draft]] :sort[get[name]else{!!title}]
 
-<!-- Core palettes offered with every theme for comparison: the original Flexoki palettes of
-TiddlyWiki (the Folio palettes are Flexoki reworked for contrast). -->
-\function nk-themes.compare-palettes() [all[shadows+tiddlers]tag[$:/tags/Palette]prefix[$:/palettes/Flexoki]sort[]]
-
 <!-- Splits a palette name at each capital: FlexokiLight → Flexoki Light -->
 \define nk-themes.camel-split() (?=[A-Z])
 
-<!-- The palettes offered with a theme: Vanilla, the core palettes to compare with, then the nikorion
-palettes (any theme works with any palette) -->
-\function nk-themes.palettes(theme) [[$:/palettes/Vanilla]] [function[nk-themes.compare-palettes]] [function[nk-themes.own-palettes]]
+<!-- The palettes offered with a theme: those of nikorion (any theme works with any palette) -->
+\function nk-themes.palettes(theme) [function[nk-themes.own-palettes]]
 
 <!-- The default palette of a theme: Vanilla for Vanilla, else the $:/palette shadow the theme ships -->
 \function nk-themes.inventory(theme) [<theme>match[$:/themes/tiddlywiki/vanilla]then[$:/palettes/Vanilla]] :else[<theme>get[text]jsonget[tiddlers],[$:/palette],[text]]
