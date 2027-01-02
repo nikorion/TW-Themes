@@ -102,6 +102,17 @@ html input:is([type=button], [type=submit], [type=reset]):not(:disabled):active 
 html label:has(> input:is([type=checkbox], [type=radio])) {
 	display: inline-block;
 }
+/* The options of the settings tab: the second line of a caption starts under the first, not under the box. The indent is
+   on the label, a block of its own: set on the line of the list, it was inherited and counted twice, and the boxes stood
+   on the frame (2027-01-02). 1.41em: the box, its margin and a space. */
+html .nk-options {
+	padding: 0;
+	list-style: none;
+}
+html .nk-options > li > label {
+	padding-inline-start: 1.41em;
+	text-indent: -1.41em;
+}
 /* Pressed: the whole button, border and label together, sinks away (it shrinks to 95%, its shadow
    closes up; 97%, 95% shrank too much), for as long as the mouse (or the space key) is held; on release it comes back in
    0.15s, so that a quick click shows too (requests of the user, 2026-12-20: an inner shadow and a

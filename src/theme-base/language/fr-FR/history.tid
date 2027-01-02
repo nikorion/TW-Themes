@@ -57,3 +57,4 @@ type: text/vnd.tiddlywiki
 * (2027-01-02) -- Dans Firefox, un passage surligné et sélectionné sur plusieurs lignes prend la couleur de la sélection jusqu’aux deux bouts de ses lignes.
 * (2027-01-02) -- Avec Folio Light, l’onglet actif des listes de la barre latérale est plus foncé : son nom se lit aussi bien que le reste.
 * (2027-01-02) -- Trois palettes pour un nouveau thème, Flyleaf : //Flyleaf (Light)//, //Flyleaf (Dark)// et //Flyleaf (Auto)//, aux couleurs du printemps.
+* (2027-01-02) -- Onglet de réglages du thème : les cases à cocher et les boutons radio restent dans leur cadre, et un libellé sur deux lignes est aligné.
