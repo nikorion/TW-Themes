@@ -49,15 +49,15 @@ nk-flyleaf-green-245: #95C590
 nk-flyleaf-green-324: #7CAE76
 nk-flyleaf-green-342: #76AA70
 nk-flyleaf-green-355: #78A572
+nk-flyleaf-green-683: #245F22
 nk-flyleaf-green-698: #3F543D
 nk-flyleaf-green-700: #2F592B
 nk-flyleaf-green-711: #3E5223
+nk-flyleaf-green-722: #1B5619
+nk-flyleaf-green-749: #124F11
 nk-flyleaf-green-766: #244721
-nk-flyleaf-green-787: #293F26
 nk-flyleaf-green-850: #1E331B
-nk-flyleaf-green-851: #1D331B
 nk-flyleaf-green-861: #003513
-nk-flyleaf-green-904: #142912
 nk-flyleaf-cyan-159: #96DFE2
 nk-flyleaf-cyan-345: #3AACB2
 nk-flyleaf-blue-152: #B4D5FF
@@ -131,13 +131,13 @@ nk-mark-link-ext: <<colour nk-flyleaf-blue-847>>
 nk-mark-link-visited: <<colour nk-flyleaf-magenta-834>>
 nk-insert-bg: <<colour nk-flyleaf-green-766>>
 nk-delete-bg: <<colour nk-flyleaf-red-767>>
-nk-button-bg: <<colour nk-flyleaf-green-851>>
+nk-button-bg: <<colour nk-flyleaf-green-683>>
 nk-button-primary: <<colour nk-flyleaf-green-179>>
-nk-button-bg-hover: <<colour nk-flyleaf-green-787>>
+nk-button-bg-hover: <<colour nk-flyleaf-green-722>>
 nk-button-primary-hover: <<colour nk-flyleaf-green-220>>
-nk-button-bg-active: <<colour nk-flyleaf-green-904>>
+nk-button-bg-active: <<colour nk-flyleaf-green-749>>
 nk-button-primary-active: <<colour nk-flyleaf-green-244>>
-nk-button-tx: <<colour nk-flyleaf-green-179>>
+nk-button-tx: <<colour nk-flyleaf-base-white>>
 nk-button-edge: <<colour nk-flyleaf-green-245>>
 nk-button-primary-tx: <<colour nk-flyleaf-base-black>>
 nk-button-primary-edge: <<colour nk-flyleaf-green-245>>

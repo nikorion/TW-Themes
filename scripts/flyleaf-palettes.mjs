@@ -50,9 +50,9 @@ const SPEC = {
 	tab: [[0.54, 0.105, "green"], [0.7, 0.095, "green"]], // what lights the active tab
 	endpaper: [[0.56, 0.07, "green"], [0.42, 0.045, "green"]], // the strip along the spine of a tiddler
 	tag: ["#CBE4A7", "#3E5223"],
-	// Plain buttons: a deep green under a white text; in dark mode, a green close to the night under a pale green text, two
-	// dull greens under a white text being refused (user, 2027-01-02). The main action: a light one under a black text
-	button: [[0.42, 0.065, "green"], [0.295, 0.05, "green"]],
+	// Plain buttons, under a white text: a deep green; in dark mode a lively and deep one, chosen by the user after two dull
+	// greens (2027-01-02). The main action: a light one under a black text
+	button: [[0.42, 0.065, "green"], "#245F22"],
 	primary: [[0.84, 0.07, "green"], [0.83, 0.065, "green"]],
 	highlight: ["#F6EC8F", "#E5DA87"], // primrose, under a black text in both modes: a dark yellow is brown
 	// Callouts: [lightness, chroma] of the title by hue, denser than on the first board; "all" for the others
@@ -179,12 +179,11 @@ function build(mode) {
 	const shift = ([L, C, h], by) => tone(L + by, C, h);
 	const edge = text([by(0.45, 0.6), 0.09, "green"], all(["bg", "bg-2", "inset", "panel-bg"], 7, 0));
 	const button = spec("button"), primary = spec("primary");
-	for (const [suffix, step, plain = step] of [["", 0], ["-hover", by(-0.03, -0.03), by(-0.03, 0.045)], ["-active", by(-0.055, -0.055), by(-0.055, -0.04)]]) {
-		set(`button-bg${suffix}`, "green", shift(button, plain));
+	for (const [suffix, step] of [["", 0], ["-hover", by(-0.03, -0.03)], ["-active", by(-0.055, -0.055)]]) {
+		set(`button-bg${suffix}`, "green", step ? shift(start(button), step) : colour(button));
 		set(`button-primary${suffix}`, "green", shift(primary, step));
 	}
-	if (mode === "light") set("button-tx", "base", "white");
-	else set("button-tx", "green", text(spec("heading"), all(["button-bg", "button-bg-hover", "button-bg-active"], 7, 60)));
+	set("button-tx", "base", "white");
 	set("button-edge", "green", edge);
 	set("button-primary-tx", "base", "black");
 	set("button-primary-edge", "green", edge);
