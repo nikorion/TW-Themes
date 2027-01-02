@@ -1,0 +1,12 @@
+title: $:/config/nikorion/theme-base/
+
+code-colour: yes
+text-width: sheet
+fonts: yes
+relief: yes
+icon-buttons: yes
+tables: yes
+sidebar-panel: yes
+sidebar-centred: yes
+sidebar-tabs: cells
+short-date: yes

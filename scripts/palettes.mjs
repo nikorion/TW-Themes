@@ -263,6 +263,22 @@ FAMILIES.flyleaf = {
 		["tiddler-link-foreground", "page-background", 7, 60]],
 };
 
+// Bristol, the plain palettes after Vanilla (scripts/bristol-palettes.mjs): the thresholds of Folio, and the raspberry of the
+// inline code on the tinted grounds
+FAMILIES.bristol = {
+	...FAMILIES.folio,
+	variants: ["bristol-light", "bristol-dark"],
+	auto: "bristol-auto",
+	pick: "$:/plugins/nikorion/theme-base/pick/bristol",
+	name: "Bristol (Auto)",
+	pairs: FAMILIES.folio.pairs.filter(([t]) => t !== "nk-page-link")
+		.concat([["tiddler-link-foreground", "page-background", 7, 60], ["nk-button-danger-edge", "background", 7, 0]])
+		.concat(["background", "page-background", "modal-footer-background"].map((b) => ["button-border", b, 7, 0]))
+		.concat(["background", "code-background", "table-footer-background",
+			...["info", "success", "warning", "danger", "abstract", "tip", "question", "example", "note"].map((kind) => `nk-${kind}-body`)]
+			.map((b) => ["code-foreground", b, 7, 75])),
+};
+
 // ---------- Reading a palette (.tid dictionary) ----------
 
 function readPalette(file) {
@@ -396,7 +412,7 @@ let failures = 0, warnings = 0;
 // font asks for a higher Lc, which the ratios computed here cannot show
 const TYPOGRAPHY = { "metrics/bodyfontsize": "16px", "metrics/fontsize": "16px", "settings/fontfamily": '"Noto Sans"' };
 const settingsOf = (name) => { const file = join(root, "src", name, "overrides", "vanilla-settings.multids"); return existsSync(file) ? readFileSync(file, "utf8") : ""; };
-for (const theme of ["gamut", "folio", "kern", "flyleaf"]) {
+for (const theme of ["gamut", "bristol", "folio", "kern", "flyleaf"]) {
 	const text = settingsOf(theme) + "\n" + settingsOf("theme-base");
 	for (const [key, expected] of Object.entries(TYPOGRAPHY)) {
 		// the first font of the stack only; the sizes come from nikorion Theme Base, the font from each theme

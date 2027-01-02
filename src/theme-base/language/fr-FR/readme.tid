@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/theme-base/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Le socle commun des thèmes de nikorion, Gamut, Folio, Kern et Flyleaf, qui en ont besoin. Il fonctionne aussi seul, sans aucun d’eux : TiddlyWiki garde son thème et devient plus facile à lire et à utiliser.
+Le socle commun des thèmes de nikorion, Bristol, Gamut, Folio, Kern et Flyleaf, qui en ont besoin. Il fonctionne aussi seul, sans aucun d’eux : TiddlyWiki garde son thème et devient plus facile à lire et à utiliser.
 
 ! Seul, avec les thèmes de TiddlyWiki
 
@@ -14,7 +14,7 @@ Le reste est à votre choix, dans //Panneau de contrôle → Paramétrage//, sou
 
 ! Palettes
 
-Les palettes sont ici pour être présentes quel que soit le thème actif : chacune fonctionne avec Folio, Kern, Gamut, Flyleaf et n’importe quel autre thème, car elle donne une valeur à toutes les clés de la palette Vanilla. Choisissez-la dans //Panneau de contrôle → Apparence → Palette//.
+Les palettes sont ici pour être présentes quel que soit le thème actif : chacune fonctionne avec Folio, Kern, Gamut, Flyleaf, Bristol et n’importe quel autre thème, car elle donne une valeur à toutes les clés de la palette Vanilla. Choisissez-la dans //Panneau de contrôle → Apparence → Palette//.
 
 !! Celles de TiddlyWiki
 
@@ -40,6 +40,11 @@ Ce ne sont pas les palettes //Flexoki Light// et //Flexoki Dark// du cœur de Ti
 * //Gamut (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
 
 Ce sont les palettes du thème Gamut.
+
+!! Bristol
+
+* //Bristol (Light)// et //Bristol (Dark)// : les couleurs de Vanilla, plus foncées là où elles étaient trop pâles pour bien se lire, et un mode sombre, que Vanilla n’a pas : gris neutres, liens bleus, titres bleu nuit, tags jaunes, code framboise. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
+* //Bristol (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent). C’est la palette par défaut du thème Bristol.
 
 !! Flyleaf
 

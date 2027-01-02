@@ -1,0 +1,92 @@
+created: 20261227120000000
+creator: nikorion
+modified: 20261227180000000
+modifier: nikorion
+list-after:
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/bristol/styles/look
+type: text/vnd.tiddlywiki
+
+\rules only html conditional
+/* The look of Bristol itself: the plain theme, a redesign of Vanilla (user, 2027-01-02). It starts from the first Bristol,
+   which became Gamut on 2026-12-31. A rule that suits every theme goes into nikorion Theme Base. */
+/* Buttons and form fields a little more angular than in the other themes, 7px (request of the user, 2026-12-27) */
+html:root body.tc-body {
+	--nk-radius-button: 4px;
+}
+
+/* The title of the wiki in the font of the text, no serif (choice of the user, 2026-12-27), at the size that gives
+   it lowercase letters as tall as those of Folio and Kern */
+html body.tc-body .tc-site-title {
+	font-size: calc(2.35em * var(--nk-site-title-scale, 1)); /* the scale: styles/density */
+	line-height: 1.2;
+}
+/* Its line is less tall than theirs: down to the line of the title of the first tiddler, in the compact display
+   (styles/density) */
+@media not all and (any-pointer: coarse) {
+	html body.tc-body .tc-site-title {
+		margin-block-start: 4px;
+	}
+}
+
+/* Tabs and headings of the tables in the font of the text: at the size of the text. The common base sets
+   0.488 there, meant for a serif, which would make Noto Sans smaller than the text around it. */
+html body.tc-body .tc-tab-buttons > button,
+html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead > tr > td) {
+	font-size-adjust: 0.536;
+}
+/* h3 in semibold: hardly larger than the text, it would pass for a line of it without a font of its own. h4 to
+   h6, already in semibold in the common base, are smaller. */
+html body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) h3 {
+	font-weight: 600;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading.cm-tw-heading3 {
+	font-weight: 600;
+}
+
+/* Tiddlers as cards laid flat on the page: a thin line around them, that of Vanilla, no shadow, no grain,
+   whatever the palette says of them (nk-tiddler-edge and nk-tiddler-shade-… are for the other themes). */
+html:root body.tc-body .tc-tiddler-frame {
+	border: 1px solid var(--tpc-tiddler-border);
+	border-radius: var(--nk-radius-tiddler);
+	box-shadow: none;
+}
+/* The buttons of the title bar in the grey of the other control buttons */
+html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button svg {
+	fill: var(--tpc-tiddler-controls-foreground);
+}
+html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button:is(:hover, :focus-visible) svg {
+	fill: var(--tpc-tiddler-controls-foreground-hover);
+}
+
+/* Links on a tinted ground (callouts, header cells, messages, notices, modals): the tones the palette made for highlighted
+   text, deeper in light mode so that they stay at 7:1 (choice of the user, 2026-12-25) */
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert, .tc-modal) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+	color: var(--nk-thead-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
+}
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert, .tc-modal) a.tc-tiddlylink-external:is(:link, :hover) {
+	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground)));
+}
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, .tc-message-box, .tc-notification, .tc-alert, .tc-modal) a.tc-tiddlylink-external:visited {
+	color: var(--nk-thead-link, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited)));
+}
+
+/* The badges of TW-Components with a bright edge and icon on a discreet ground (choice of the user, 2026-12-27: they
+   stand out better here than the solid ones of the other themes) */
+html:root body.tc-body .nk-badge:not([data-nk-kind="none"]) {
+	border-color: var(--nk-components-line);
+	background: var(--nk-components-body, var(--tpc-tiddler-background));
+	color: var(--tpc-foreground);
+}
+html:root body.tc-body .nk-badge[data-nk-kind="info"] > svg {
+	color: var(--tpc-nk-info-badge-icon, var(--nk-components-line));
+}
+html:root body.tc-body .nk-badge[data-nk-kind="success"] > svg {
+	color: var(--tpc-nk-success-badge-icon, var(--nk-components-line));
+}
+html:root body.tc-body .nk-badge[data-nk-kind="warning"] > svg {
+	color: var(--tpc-nk-warning-badge-icon, var(--nk-components-line));
+}
+html:root body.tc-body .nk-badge[data-nk-kind="danger"] > svg {
+	color: var(--tpc-nk-danger-badge-icon, var(--nk-components-line));
+}

@@ -4,6 +4,9 @@ type: text/vnd.tiddlywiki
 nikorion/folio-light: Après-midi doré d’automne : papier doux et chaud, encre d’imprimerie. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/folio-dark: Soirée d’automne à la lampe : papier noir et chaud, gouache mate. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/folio-auto: Claire ou sombre, selon votre système.
+nikorion/bristol-light: Carton blanc et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/bristol-dark: Carton noir et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/bristol-auto: Claire ou sombre, selon votre système.
 nikorion/kern-light: Matin de givre : verre dépoli, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-dark: Soir d’hiver, bleu nuit : verre fumé, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-auto: Claire ou sombre, selon votre système.
