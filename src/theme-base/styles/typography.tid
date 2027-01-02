@@ -321,14 +321,15 @@ html .nk-mark-cut:not([style*="background"]) {
 html :has(> .nk-mark-cut) {
 	isolation: isolate;
 }
-html .nk-mark-cut:not([style*="background"])::before {
+html .nk-mark-cut:not([style*="background"])::after {
 	content: "";
 	position: absolute;
 	top: 0;
 	left: var(--nk-rims-left);
 	width: var(--nk-rims-width);
 	height: var(--nk-rims-height);
-	/* Firefox paints the lines one after the other: above the ground of the next ones */
+	/* Firefox paints the lines one after the other, each with what it holds: at the end of the last one (::after, not ::before),
+	   above the ground of them all */
 	z-index: 1;
 	background: var(--nk-rims);
 	pointer-events: none;
