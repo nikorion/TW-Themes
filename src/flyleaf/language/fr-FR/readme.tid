@@ -1,0 +1,25 @@
+title: $:/themes/nikorion/flyleaf/language/fr-FR/readme
+type: text/vnd.tiddlywiki
+
+Flyleaf est un thème léger et frais comme le printemps : chaque tiddler est la première page d’un livre neuf. En anglais, //flyleaf// désigne la page de garde, cette page blanche entre la couverture et le texte. Autour des tiddlers, la page est d’un gris à peine teinté de vert ; le vert feuille des titres et des boutons et le rose des fleurs de pommier font le reste, en mode clair comme en mode sombre. Il a besoin du plugin //nikorion Theme Base//, comme //Folio//, //Kern// et //Gamut//.
+
+! Son apparence
+
+* ''Une page tenue par sa reliure'' : une bande verte longe la gauche de chaque tiddler, avec l’ombre douce du pli à côté. Les angles de droite sont ronds, et le bord de la page suivante dépasse derrière.
+* ''Des feuilles'' : les boutons, les tags et les badges ont le contour d’une jeune feuille, avec deux angles opposés ronds et les deux autres presque droits. Les callouts et les fiches ont un seul angle rond, comme les tiddlers.
+* ''Titres'' : le titre du wiki, ceux des tiddlers et les deux premiers niveaux d’en-tête sont en italique, en Domitian, un clone libre de Palatino. Un fin trait rose passe sous chaque en-tête de premier niveau, sur toute la largeur du texte.
+* ''Texte surligné'' : un jaune primevère sous un texte noir, en mode sombre aussi.
+
+! Lecture
+
+* ''Polices'' : le texte est en Noto Sans, à 16 pixels, sur des lignes de 90 caractères au plus. Le code est en JetBrains Mono. Ces polices viennent avec le plugin //nikorion Theme Base//, pour garder la même apparence sur tous les appareils.
+* ''Icônes de lien'' : une petite icône suit chaque lien du texte d’un tiddler. Un maillon désigne un lien vers un tiddler, un maillon brisé un tiddler qui n’existe pas encore, une flèche qui sort d’une boîte un autre site. Les liens se reconnaissent ainsi sans la couleur.
+* ''Souris ou écran tactile'' : le thème s’adapte seul à l’appareil. À la souris, la plupart des commandes font 32 pixels de haut et aucune ne descend sous 24 pixels, le minimum du niveau AA des règles d’accessibilité (WCAG). Sur un écran tactile, elles font 44 pixels au moins, la taille du niveau AAA.
+
+! Ses réglages
+
+Flyleaf n’a pas de réglage propre. Ceux que partagent les thèmes de nikorion sont dans //Panneau de contrôle → Paramétrage//, dans l’onglet //Flyleaf//.
+
+! Ses palettes
+
+Flyleaf fonctionne avec n’importe quelle palette. Sa palette par défaut, //Flyleaf (Auto)//, vient avec le plugin //nikorion Theme Base// et suit le réglage clair ou sombre de votre système, avec //Flyleaf (Light)// et //Flyleaf (Dark)//. Elle est choisie d’office tant que Flyleaf est le thème actif, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez-la alors dans //Panneau de contrôle → Apparence → Palette//.

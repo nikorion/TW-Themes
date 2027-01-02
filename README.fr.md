@@ -7,9 +7,9 @@
 
 TW-Themes rassemble les thèmes TiddlyWiki de nikorion et les outils pour les concevoir. Chaque thème est un plugin, dont les sources sont dans `src/<thème>/`. Un seul wiki de dev les montre tous : vous y choisissez le thème actif et sa palette, vérifiez le résultat sur une page Demo et modifiez le thème depuis le navigateur.
 
-Le dépôt contient 3 thèmes, tous expérimentaux : Gamut, simple et proche de Vanilla, Folio, thème par défaut du wiki de dev et de la démo, et Kern, avec l’apparence du premier thème de nikorion. Tous trois reposent sur un plugin, nikorion Theme Base (`src/theme-base/`) : l’interface commune, les palettes, les polices et le JavaScript, que TiddlyWiki n’exécute pas depuis un thème. Il fonctionne aussi seul, avec les thèmes de TiddlyWiki, qu’il rend plus faciles à lire et à utiliser. nikorion Layout (`src/layout/`), une mise en page où les tiddlers et la barre latérale défilent séparément, est conçu ici aussi, car il doit aller avec chaque thème.
+Le dépôt contient 4 thèmes, tous expérimentaux : Gamut, simple et proche de Vanilla, Folio, thème par défaut du wiki de dev et de la démo, Kern, avec l’apparence du premier thème de nikorion, et Flyleaf, léger et frais comme la première page d’un livre neuf. Tous les quatre reposent sur un plugin, nikorion Theme Base (`src/theme-base/`) : l’interface commune, les palettes, les polices et le JavaScript, que TiddlyWiki n’exécute pas depuis un thème. Il fonctionne aussi seul, avec les thèmes de TiddlyWiki, qu’il rend plus faciles à lire et à utiliser. nikorion Layout (`src/layout/`), une mise en page où les tiddlers et la barre latérale défilent séparément, est conçu ici aussi, car il doit aller avec chaque thème.
 
-Le travail se range en trois couches. Un socle commun, nikorion Theme Base, rend l’interface accessible, lisible, ergonomique et élégante. Gamut, Folio et Kern y ajoutent leur propre caractère (apparence, esthétique, agencement). Chaque thème fonctionne avec n’importe quelle palette. Les palettes de nikorion suivent les mêmes buts et vont bien dans chaque thème ; elles donnent toutes les clés de la palette Vanilla, pour servir aussi à d’autres thèmes.
+Le travail se range en trois couches. Un socle commun, nikorion Theme Base, rend l’interface accessible, lisible, ergonomique et élégante. Gamut, Folio, Kern et Flyleaf y ajoutent leur propre caractère (apparence, esthétique, agencement). Chaque thème fonctionne avec n’importe quelle palette. Les palettes de nikorion suivent les mêmes buts et vont bien dans chaque thème ; elles donnent toutes les clés de la palette Vanilla, pour servir aussi à d’autres thèmes.
 
 ## Installation
 
@@ -18,12 +18,12 @@ Le travail se range en trois couches. Un socle commun, nikorion Theme Base, rend
 **Depuis la bibliothèque de plugins nikorion** (TiddlyWiki propose ensuite chaque nouvelle version en mise à jour) :
 
 1. Sur [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), glissez le bouton **Bibliothèque de plugins nikorion** sur votre wiki (une fois par wiki).
-2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Folio**, **Kern** ou **Gamut**, parmi les thèmes. Vérifiez que **nikorion Theme Base** vient avec. **nikorion Layout** est facultatif. Sans thème de nikorion, installez **nikorion Theme Base** seul, parmi les plugins.
+2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Folio**, **Kern**, **Gamut** ou **Flyleaf**, parmi les thèmes. Vérifiez que **nikorion Theme Base** vient avec. **nikorion Layout** est facultatif. Sans thème de nikorion, installez **nikorion Theme Base** seul, parmi les plugins.
 3. Enregistrez et rechargez le wiki, puis choisissez le thème dans *Panneau de configuration → Apparence → Thème*. Un thème ne peut pas se choisir lui-même : TiddlyWiki lit `$:/theme` avant de charger les plugins de thème.
 
-**En un seul fichier** : sur la page de la bibliothèque, [Folio](https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins), [Kern](https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins) ou [Gamut](https://nikorion.github.io/TW-Plugin-Library/?select=gamut#plugins) avec tout ce qu’il lui faut, déjà coché : ajoutez ou retirez des plugins, téléchargez le fichier et glissez-le sur votre wiki, puis suivez l’étape 3 ci-dessus. [Components](https://github.com/nikorion/TW-Components) (callouts, badges, fiches, blocs de code pour vos notes) est coché avec Folio et Kern : recommandé, pas obligatoire.
+**En un seul fichier** : sur la page de la bibliothèque, [Folio](https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins), [Kern](https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins), [Gamut](https://nikorion.github.io/TW-Plugin-Library/?select=gamut#plugins) ou [Flyleaf](https://nikorion.github.io/TW-Plugin-Library/?select=flyleaf,components#plugins) avec tout ce qu’il lui faut, déjà coché : ajoutez ou retirez des plugins, téléchargez le fichier et glissez-le sur votre wiki, puis suivez l’étape 3 ci-dessus. [Components](https://github.com/nikorion/TW-Components) (callouts, badges, fiches, blocs de code pour vos notes) est coché avec Folio, Kern et Flyleaf : recommandé, pas obligatoire.
 
-**À la main** : téléchargez [`TW-Theme-Base-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Theme-Base-Plugin.json), nécessaire à tous les thèmes, puis [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json), [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json) ou [`TW-Gamut-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Gamut-Plugin.json), et glissez-les sur votre wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) est facultatif.
+**À la main** : téléchargez [`TW-Theme-Base-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Theme-Base-Plugin.json), nécessaire à tous les thèmes, puis [`TW-Folio-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json), [`TW-Kern-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json), [`TW-Gamut-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Gamut-Plugin.json) ou [`TW-Flyleaf-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Flyleaf-Plugin.json), et glissez-les sur votre wiki. [`TW-Layout-Plugin.json`](https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json) est facultatif.
 
 **Recommandé avec tous les thèmes** : [Lucide Core](https://pmario.github.io/lucide-tiddlywiki-plugin/), un plugin de pmario qui remplace les icônes de TiddlyWiki par celles de Lucide. La démo l’utilise. Il n’est pas dans la bibliothèque nikorion : récupérez-le sur sa propre page. Les thèmes fonctionnent sans lui.
 
@@ -40,6 +40,7 @@ pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, un pour chaque 
 pnpm folio    # régénère les palettes Folio
 pnpm gamut    # régénère les palettes Gamut
 pnpm kern     # régénère les palettes Kern, tons des effets compris
+pnpm flyleaf  # régénère les palettes Flyleaf
 pnpm palettes # régénère les palettes Auto, contrôle les clés et les contrastes
 pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern
 pnpm grain    # régénère le grain du papier et la gouache de Folio
@@ -47,7 +48,7 @@ pnpm brush    # régénère les coups de pinceau de Folio
 pnpm lint     # contrôle les modules JavaScript
 ```
 
-Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le serveur de dev. `pnpm folio`, `pnpm gamut`, `pnpm kern` et `pnpm palettes` importent aussi leurs mesures de contraste d’un projet voisin, situé quatre dossiers plus haut : `documents/documentation-numerique`. Sans lui, ces 4 commandes s’arrêtent sur une erreur ; les thèmes se construisent quand même, car les palettes qu’elles écrivent sont commitées.
+Les commandes s’appuient sur le dépôt voisin `tw-dev`, qui fait tourner le serveur de dev. `pnpm folio`, `pnpm gamut`, `pnpm kern`, `pnpm flyleaf` et `pnpm palettes` importent aussi leurs mesures de contraste d’un projet voisin, situé quatre dossiers plus haut : `documents/documentation-numerique`. Sans lui, ces 5 commandes s’arrêtent sur une erreur ; les thèmes se construisent quand même, car les palettes qu’elles écrivent sont commitées.
 
 ## Le wiki de dev
 
@@ -109,15 +110,15 @@ Le build produit alors `dist/TW-<Thème>-Plugin.json` et ajoute le thème à la 
 
 ## nikorion Theme Base : le socle commun
 
-Tout ce que décrit cette section vaut pour les trois thèmes, et avec tout autre thème aussi, sauf ce qu’une option désactive.
+Tout ce que décrit cette section vaut pour les quatre thèmes, et avec tout autre thème aussi, sauf ce qu’une option désactive.
 
 **Options.** Ce qui change le caractère d’un thème dépend d’un réglage, `$:/config/nikorion/theme-base/…` : couleur du code dans le texte, icônes des liens, longueur des lignes (`full`, `column` ou `sheet`), polices, tableaux, relief, barre latérale, date. `options.multids` donne les valeurs pour un thème qui ignore ce plugin : elles gardent son caractère. Un thème de nikorion livre les siennes dans `overrides/theme-base-settings.multids`, qui l’emportent par `plugin-priority` ; un choix fait dans l’onglet de réglages (`theme-settings.tid`) l’emporte sur les deux. Une nouvelle règle qui relève du goût passe derrière une option ; une règle qui sert le contraste, la taille ou le focus, non.
 
 **Palettes de TiddlyWiki.** Le plugin n’en livre ni n’en modifie aucune : elles viennent du cœur, et le sélecteur de palettes les montre toutes. Une palette tirée de l’une d’elles prend un titre à elle, `$:/palettes/nikorion/<nom>`.
 
-**Apparence de Gamut.** `src/gamut/styles/look.tid` : des tiddlers à fine bordure et sans ombre, des boutons et des champs aux angles de 4 px (7 px dans Kern, 2 px dans Folio), les titres et le titre du wiki dans la police du texte, sans empattements. Ni fond de page, ni texture, ni effet. L’apparence propre de Folio et de Kern vit aussi dans leurs fichiers, dont les feuilles de style portent un champ `list-after` vide pour passer après le socle.
+**Apparence de Gamut.** `src/gamut/styles/look.tid` : des tiddlers à fine bordure et sans ombre, des boutons et des champs aux angles de 4 px (7 px dans Kern, 2 px dans Folio), les titres et le titre du wiki dans la police du texte, sans empattements. Ni fond de page, ni texture, ni effet. L’apparence propre de Folio, de Kern et de Flyleaf vit aussi dans leurs fichiers, dont les feuilles de style portent un champ `list-after` vide pour passer après le socle.
 
-**Typographie.** Texte courant en 16 px, graisse 400, en Noto Sans ; code en JetBrains Mono, ramené à la hauteur des minuscules du texte. Les blocs de texte font 36,9 em de large au plus, pour que les lignes restent sous 90 caractères (80 est la limite du critère WCAG 1.4.8, niveau AAA ; le niveau AA n’en fixe aucune) ; ils forment une colonne au milieu d’une feuille qui s’ajuste à son contenu : un tableau, un jeu d’onglets ou un bloc de code passe à la ligne dans la colonne, et seul ce qui ne peut plus se couper élargit la feuille et sort de la colonne, des deux côtés. Le titre du tiddler commence avec le texte. Les polices sont dans nikorion Theme Base (`src/theme-base/`) : Noto Sans (alphabet latin), JetBrains Mono (alphabets latin et grec, cadres, flèches et signes mathématiques, sans ligatures), Domitian, un clone libre de Palatino pour les titres de Folio et de Kern, et Rochester, une police manuscrite. Un wiki qui a plusieurs thèmes ne les contient qu’une fois, et seul le thème actif inclut leurs règles `@font-face` (`styles/fonts.tid`).
+**Typographie.** Texte courant en 16 px, graisse 400, en Noto Sans ; code en JetBrains Mono, ramené à la hauteur des minuscules du texte. Les blocs de texte font 36,9 em de large au plus, pour que les lignes restent sous 90 caractères (80 est la limite du critère WCAG 1.4.8, niveau AAA ; le niveau AA n’en fixe aucune) ; ils forment une colonne au milieu d’une feuille qui s’ajuste à son contenu : un tableau, un jeu d’onglets ou un bloc de code passe à la ligne dans la colonne, et seul ce qui ne peut plus se couper élargit la feuille et sort de la colonne, des deux côtés. Le titre du tiddler commence avec le texte. Les polices sont dans nikorion Theme Base (`src/theme-base/`) : Noto Sans (alphabet latin), JetBrains Mono (alphabets latin et grec, cadres, flèches et signes mathématiques, sans ligatures), Domitian, un clone libre de Palatino pour les titres de Folio, de Kern et de Flyleaf, et Rochester, une police manuscrite. Un wiki qui a plusieurs thèmes ne les contient qu’une fois, et seul le thème actif inclut leurs règles `@font-face` (`styles/fonts.tid`).
 
 **Densité.** Aucun réglage : l’affichage suit l’appareil. Les autres feuilles de style décrivent l’affichage tactile, avec des cibles de 44 × 44 px (WCAG 2.5.5). `styles/density.tid` le complète, puis réduit les marges, les interlignes et les commandes quand aucun écran tactile n’est présent : 32 px pour la plupart des commandes, jamais sous les 24 px du niveau AA (WCAG 2.5.8). La variable `--nk-target` porte la taille d’une cible dans chaque cas ; une nouvelle commande demande ses deux tailles.
 
@@ -129,11 +130,19 @@ Tout ce que décrit cette section vaut pour les trois thèmes, et avec tout autr
 
 **Sélecteur de palettes.** Il remplace celui du cœur par des cartes montrant le texte, le papier et les accents de chaque palette, toutes sur une seule page : par thème ou plugin, puis celles de TiddlyWiki, et enfin celles de TiddlyWiki sans jumelle claire ou sombre. Palettes claires et sombres sont rangées en 2 colonnes, les jumelles sur la même ligne.
 
-**Réglages.** Un seul onglet pour les 3 thèmes, au nom du thème choisi : la section commune (style des onglets de la barre latérale), puis celles de ce thème.
+**Réglages.** Un seul onglet pour les 4 thèmes, au nom du thème choisi : la section commune (style des onglets de la barre latérale), puis celles de ce thème.
 
 **Éditeur.** Avec [TW-Editor](https://github.com/nikorion/TW-Editor), éditeur CodeMirror 6 qui donne à la syntaxe des noms de classes stables (`tok-*`), une palette de nikorion donne à l’éditeur les couleurs du thème et celles du code dans les notes. Les thèmes ne livrent aucun réglage de ce plugin ; avec une autre palette, l’éditeur garde ses propres couleurs.
 
-**Palettes Gamut.** *Gamut (Auto)*, la palette par défaut, suit le système avec *Gamut (Light)* et *Gamut (Dark)* : des gris neutres et des couleurs franches tenus aux seuils ci-dessus. `scripts/gamut-palettes.mjs` les génère à partir de 8 teintes, dans les paliers numérotés de Flexoki, et des couleurs choisies une à une pour les liens, les tags, les boutons, le filet des citations et le texte surligné : changez le script, puis lancez `pnpm gamut` et `pnpm palettes`. La table qui donne un rôle à chaque clé de Vanilla (`scripts/palette-keys.mjs`) est commune avec Folio : après l’avoir modifiée, lancez aussi `pnpm folio`.
+**Palettes Gamut.** *Gamut (Auto)*, la palette par défaut, suit le système avec *Gamut (Light)* et *Gamut (Dark)* : des gris neutres et des couleurs franches tenus aux seuils ci-dessus. `scripts/gamut-palettes.mjs` les génère à partir de 8 teintes, dans les paliers numérotés de Flexoki, et des couleurs choisies une à une pour les liens, les tags, les boutons, le filet des citations et le texte surligné : changez le script, puis lancez `pnpm gamut` et `pnpm palettes`. La table qui donne un rôle à chaque clé de Vanilla (`scripts/palette-keys.mjs`) est commune avec Folio et Flyleaf : après l’avoir modifiée, lancez aussi `pnpm folio` et `pnpm flyleaf`.
+
+## Flyleaf
+
+Flyleaf a l’aspect d’un livre neuf au printemps. Il suit Folio, la référence pour un nouveau thème : mêmes options du socle commun, mêmes règles de liens, une feuille de style par sujet. Il n’a ni image, ni script, ni réglage propre.
+
+**Apparence.** `styles/tiddlers.tid` : la bande de la reliure, l’ombre du pli et le bord de la page suivante, faits d’un seul fond et d’une seule ombre ; sur un écran étroit, la bande et l’ombre s’amincissent pour ne pas atteindre le texte. `styles/corners.tid` : le contour d’une feuille, deux longueurs portées par `--nk-leaf` et `--nk-leaf-large`. `styles/titles.tid` : l’italique et le trait sous h1.
+
+**Palettes Flyleaf.** *Flyleaf (Auto)*, la palette par défaut, suit le système avec *Flyleaf (Light)* et *Flyleaf (Dark)*. `scripts/flyleaf-palettes.mjs` les génère à partir de 8 teintes et d’un gris à peine teinté de vert, sans autre teinte de base : le vert feuille vient du vert, le rose pommier du rouge. `SPEC`, en tête du script, contient tous les choix ; une couleur écrite en hexadécimal y a été retenue à l’œil et reste telle quelle. Changez le script, puis lancez `pnpm flyleaf` et `pnpm palettes`.
 
 ## Folio
 

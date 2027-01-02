@@ -4,6 +4,7 @@
         "nikorion/folio",
         "nikorion/kern",
         "nikorion/gamut",
+        "nikorion/flyleaf",
         "nikorion/theme-base",
         "nikorion/layout",
         "nikorion/highlight-languages",

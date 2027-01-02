@@ -8,12 +8,18 @@ title: $:/themes/nikorion/flyleaf/styles/tiddlers
 type: text/vnd.tiddlywiki
 
 \rules only html conditional
-/* FIRST DRAFT (2027-01-02): nothing in this theme is chosen by the user yet. A rule that suits every theme goes into
-   nikorion Theme Base. */
-/* Each tiddler is the leaf of a new book: bound at its left by a strip of the endpaper, with the soft hollow of the fold
+/* Each tiddler is the leaf of a new book: bound at its left by a strip of green, with the soft hollow of the fold
    beside it; its free corners are round, and the edge of the next leaf shows behind it. */
 html:root body.tc-body {
 	--nk-spine: 7px;
+	--nk-fold-width: 13px;
+}
+/* On a narrow screen the text starts close to the edge: a thinner strip, and a shade that stops before the text */
+@media (max-width: <$text text={{{ [{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}removesuffix[px]subtract[1]addsuffix[px]] }}}/>) {
+	html:root body.tc-body {
+		--nk-spine: 4px;
+		--nk-fold-width: 7px;
+	}
 }
 html:root body.tc-body .tc-tiddler-frame {
 	border: 1px solid var(--tpc-tiddler-border);
@@ -21,7 +27,7 @@ html:root body.tc-body .tc-tiddler-frame {
 	background: linear-gradient(90deg,
 		var(--tpc-nk-endpaper, var(--tpc-tiddler-border)) var(--nk-spine),
 		var(--tpc-nk-fold, transparent) var(--nk-spine),
-		transparent calc(var(--nk-spine) + 13px)) border-box var(--tpc-tiddler-background);
+		transparent calc(var(--nk-spine) + var(--nk-fold-width))) border-box var(--tpc-tiddler-background);
 	border-inline-start: 0;
 	box-shadow: 4px 3px 0 -1px var(--tpc-tiddler-background), 4px 3px 0 0 var(--tpc-tiddler-border);
 }

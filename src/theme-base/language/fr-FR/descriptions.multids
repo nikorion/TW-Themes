@@ -7,6 +7,9 @@ nikorion/folio-auto: Claire ou sombre, selon votre système.
 nikorion/kern-light: Matin de givre : verre dépoli, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-dark: Soir d’hiver, bleu nuit : verre fumé, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-auto: Claire ou sombre, selon votre système.
+nikorion/flyleaf-light: Matin de printemps après la pluie : feuille blanche, vert feuille profond, fleurs de pommier. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/flyleaf-dark: Crépuscule d’un soir doux de printemps : gris doux, vert feuille profond, fleurs de pommier. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/flyleaf-auto: Claire ou sombre, selon votre système.
 nikorion/gamut-light: Midi en été : fond blanc, couleurs vives et franches. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/gamut-dark: Nuit d’été : fond noir uni, couleurs vives et franches. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/gamut-auto: Claire ou sombre, selon votre système.

@@ -29,7 +29,7 @@ Un thème de TW-Themes doit fonctionner avec n’importe quelle palette, et tout
 4. Ce repli vise de préférence une clé de Vanilla (`var(--tpc-primary)`, ou un mélange par `color-mix()`) plutôt qu’une couleur fixe : la couleur suit alors la palette active, claire ou sombre.
 5. Une palette d’un thème donne une valeur à toutes les clés de Vanilla. Elle peut avoir en plus des rôles `nk-…`, que les thèmes lisent, et des couleurs de base internes (`nk-flexoki-…`, `nk-vanilla-…`), que seule la palette lit : aucun thème ne les lit.
 
-Les 3 thèmes du dépôt, Folio, Kern et Gamut, appliquent les 5 points. Leurs palettes claires et sombres ont toutes des couleurs de base internes ; les palettes Auto n’en ont pas, car elles prennent chaque valeur dans la palette claire ou sombre qu’elles suivent. Pour celles de Folio, voir [Flexoki et ses palettes TiddlyWiki](flexoki.md).
+Les 4 thèmes du dépôt, Folio, Kern, Gamut et Flyleaf, appliquent les 5 points. Leurs palettes claires et sombres ont toutes des couleurs de base internes ; les palettes Auto n’en ont pas, car elles prennent chaque valeur dans la palette claire ou sombre qu’elles suivent. Pour celles de Folio, voir [Flexoki et ses palettes TiddlyWiki](flexoki.md).
 
 ## Les clés, zone par zone
 

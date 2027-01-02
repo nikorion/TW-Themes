@@ -56,3 +56,4 @@ type: text/vnd.tiddlywiki
 * (2027-01-02) -- The palettes of TiddlyWiki are all in the choice of palettes, with their own colours. The name of the active tab can be read with those that give it a ground of its own: Contrast, Cupertino Dark, DarkPhotos, Gruvbox Dark, Muted, Nord, Solarized.
 * (2027-01-02) -- In Firefox, a highlighted passage selected over several lines has the colour of the selection up to both ends of its lines.
 * (2027-01-02) -- With Folio Light, the active tab of the lists of the sidebar is darker, so that its name reads as well as the rest.
+* (2027-01-02) -- Three palettes for a new theme, Flyleaf: //Flyleaf (Light)//, //Flyleaf (Dark)// and //Flyleaf (Auto)//, in the colours of spring.

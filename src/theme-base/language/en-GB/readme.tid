@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/theme-base/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-The common base of the nikorion themes Gamut, Folio and Kern, which need it. It also works alone, without any of them: TiddlyWiki keeps its theme and becomes easier to read and to use.
+The common base of the nikorion themes Gamut, Folio, Kern and Flyleaf, which need it. It also works alone, without any of them: TiddlyWiki keeps its theme and becomes easier to read and to use.
 
 ! Alone, with the themes of TiddlyWiki
 
@@ -14,7 +14,7 @@ The rest is up to you, in //Control Panel → Settings//, on the tab with the na
 
 ! Palettes
 
-The palettes are here so that they are there whatever the active theme: each one works with Folio, Kern, Gamut and any other theme, as it gives a value to every key of the Vanilla palette. Pick one in //Control Panel → Appearance → Palette//.
+The palettes are here so that they are there whatever the active theme: each one works with Folio, Kern, Gamut, Flyleaf and any other theme, as it gives a value to every key of the Vanilla palette. Pick one in //Control Panel → Appearance → Palette//.
 
 !! Those of TiddlyWiki
 
@@ -40,6 +40,11 @@ They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWi
 * //Gamut (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later).
 
 They are the palettes of the Gamut theme.
+
+!! Flyleaf
+
+* //Flyleaf (Light)// and //Flyleaf (Dark)//: greys with a very light breath of green, the deep green of young leaves for the titles, the buttons and the links to your notes, blue for other sites, the pink of apple blossom for the quotes, a primrose yellow for highlighted text. All the text at 7:1 or more; at least Lc 85 for body text, Lc 75 for links and code.
+* //Flyleaf (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later). It is the default palette of the Flyleaf theme.
 
 !! What AAA and Lc mean
 
@@ -67,7 +72,7 @@ The text looks the same on every device, with no font to install and no request 
 
 |!Font |!Use |
 |Noto Sans |the text |
-|Domitian, a free clone of Palatino |the headings and the title of the wiki, in Folio and Kern |
+|Domitian, a free clone of Palatino |the headings and the title of the wiki, in Folio, Kern and Flyleaf |
 |JetBrains Mono |the code |
 |Rochester, a script font |the title of the wiki, in Folio (a setting puts Domitian back) |
 

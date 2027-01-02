@@ -1,0 +1,25 @@
+title: $:/themes/nikorion/flyleaf/language/en-GB/readme
+type: text/vnd.tiddlywiki
+
+Flyleaf is a theme as light and fresh as spring: each tiddler is the first page of a new book. A flyleaf is that blank page, between the cover and the text. The page around the tiddlers is a grey with a very light breath of green; the leaf green of the titles and the buttons and the pink of apple blossom do the rest, in light and in dark mode. It needs the plugin //nikorion Theme Base//, as //Folio//, //Kern// and //Gamut// do.
+
+! Its look
+
+* ''A page held by its binding'': a green strip runs along the left of each tiddler, with the soft shade of the fold beside it. The right corners are round, and the edge of the next page shows behind.
+* ''Leaves'': buttons, tags and badges have the outline of a young leaf, two opposite corners round and the two others nearly square. Callouts and cards have one round corner, like the tiddlers.
+* ''Titles'': the title of the wiki, those of the tiddlers and the two first levels of headings are in italics, in Domitian, a free clone of Palatino. A thin pink line runs under each heading of the first level, as wide as the text.
+* ''Highlighted text'': a primrose yellow under a black text, in dark mode too.
+
+! Reading
+
+* ''Fonts'': the text is in Noto Sans, at 16 pixels, on lines of 90 characters at most. Code is in JetBrains Mono. These fonts come with the plugin //nikorion Theme Base//, so the theme looks the same on every device.
+* ''Link icons'': a small icon follows each link in the text of a tiddler. A chain stands for a link to a tiddler, a broken chain for a tiddler that does not exist yet, an arrow leaving a box for another site. Links can be told apart without colour.
+* ''Mouse or touch screen'': the theme adapts to the device by itself. With a mouse, most controls are 32 pixels high and none goes under 24 pixels, the minimum of level AA of the accessibility guidelines (WCAG). On a touch screen, they are 44 pixels at least, the size of level AAA.
+
+! Its settings
+
+Flyleaf has no setting of its own. Those shared by the nikorion themes are in //Control Panel → Settings//, on the tab //Flyleaf//.
+
+! Its palettes
+
+Flyleaf works with any palette. Its default palette, //Flyleaf (Auto)//, comes with the plugin //nikorion Theme Base//, and follows the light or dark setting of your system with //Flyleaf (Light)// and //Flyleaf (Dark)//. It is selected automatically while Flyleaf is the active theme, unless your wiki already has a palette of its own (a `$:/palette` tiddler): then pick one in //Control Panel → Appearance → Palette//.
