@@ -53,4 +53,4 @@ type: text/vnd.tiddlywiki
 * (2027-01-01) -- Dans Firefox, le texte sélectionné à la souris est aussi haut que la ligne, comme dans Chrome, et le texte surligné aussi, dans les deux.
 * (2027-01-01) -- Une double flèche devant le titre replie et déplie un tiddler, à la place de la barre sous le titre et du bouton de la barre de titre. Un tiddler replié prend moins de place. Dans l’éditeur, un plus ajoute un tag ou un champ, et la corbeille du type est grisée quand il n’y a rien à vider. Chaque plugin a un interrupteur sur sa fiche, et un plugin désactivé est atténué, sans rayures jaunes.
 * (2027-01-01) -- L’onglet actif de la barre latérale est de nouveau lisible avec Folio Dark et Kern Dark.
-* (2027-01-02) -- Les palettes de TiddlyWiki sont toutes dans le choix des palettes, avec leurs propres couleurs. Avec Contrast et Muted, le nom de l’onglet actif se lit dans les thèmes de nikorion.
+* (2027-01-02) -- Les palettes de TiddlyWiki sont toutes dans le choix des palettes, avec leurs propres couleurs. Le nom de l’onglet actif se lit avec celles qui lui donnent un fond à part : Contrast, Cupertino Dark, DarkPhotos, Gruvbox Dark, Muted, Nord, Solarized.

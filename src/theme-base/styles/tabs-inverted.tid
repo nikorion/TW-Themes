@@ -58,3 +58,36 @@ html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:no
 </$wikify>
 </$wikify>
 </$wikify>
+<%if yes -[{$:/palette}indexes[]prefix[nk-]limit[1]then[yes]] %>
+/* The active tab is written in the colour of the links, made for the tiddlers. A palette that gives this tab a ground of its own,
+   neither that of the tiddlers nor that of the page, or of the other polarity (Cupertino Dark, Gruvbox Dark, Nord; in the
+   sidebar, DarkPhotos and Muted too), has a colour for it: that one is taken. Never for the palettes of nikorion. */
+<$wikify name="_bg" text="<<colour background>>" mode="inline">
+<$wikify name="_page" text="<<colour page-background>>" mode="inline">
+<$wikify name="_pole" text="<$macrocall $name='contrastcolour' target=<<_bg>> colourA='black' colourB='white'/>" mode="inline">
+<$wikify name="_on" text="<<colour tab-background-selected>>" mode="inline">
+<$wikify name="_on-pole" text="<$macrocall $name='contrastcolour' target=<<_on>> fallbackTarget=<<_bg>> colourA='black' colourB='white'/>" mode="inline">
+<%if [<_on>prefix[#]!match<_bg>!match<_page>] [<_on>prefix[#]then<_on-pole>!match<_pole>] %>
+html:root .tc-tab-buttons:not(.tc-sidebar-lists *, .tc-drop-down *) > button.tc-tab-selected:is(button, :has(+ .wltc-link-to-tab > a)),
+html:root .tc-tab-buttons:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-selected + .wltc-link-to-tab > a {
+	color: var(--tpc-tab-foreground-selected);
+}
+<%endif%>
+</$wikify>
+</$wikify>
+<$wikify name="_ink" text="<<colour sidebar-tab-foreground-selected>>" mode="inline">
+<$wikify name="_on" text="<<colour sidebar-tab-background-selected>>" mode="inline">
+<$wikify name="_on-pole" text="<$macrocall $name='contrastcolour' target=<<_on>> fallbackTarget=<<_bg>> colourA='black' colourB='white'/>" mode="inline">
+<%if [<_ink>!match[]then<_on>prefix[#]!match<_bg>!match<_page>] [<_ink>!match[]then<_on>prefix[#]then<_on-pole>!match<_pole>] %>
+html:root .tc-tab-buttons:is(.tc-sidebar-lists *) > button.tc-tab-selected:is(button, :has(+ .wltc-link-to-tab > a)),
+html:root .tc-tab-buttons:is(.tc-sidebar-lists *) > .tc-tab-selected + .wltc-link-to-tab > a {
+	color: var(--tpc-sidebar-tab-foreground-selected);
+}
+<%endif%>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+<%endif%>

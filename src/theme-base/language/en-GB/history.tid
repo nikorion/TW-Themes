@@ -53,4 +53,4 @@ type: text/vnd.tiddlywiki
 * (2027-01-01) -- In Firefox, text selected with the mouse is as tall as the line, as in Chrome, and so is highlighted text in both.
 * (2027-01-01) -- A double arrow before the title folds and unfolds a tiddler, in place of the band under the title and of the button of the title bar. A folded tiddler takes less room. In the editor, a plus adds a tag or a field, and the bin of the type is greyed when there is nothing to clear. Each plugin has a switch on its box, and one that is off is muted instead of striped in yellow.
 * (2027-01-01) -- The active tab of the sidebar can be read again with Folio Dark and Kern Dark.
-* (2027-01-02) -- The palettes of TiddlyWiki are all in the choice of palettes, with their own colours. With Contrast and Muted, the name of the active tab can be read in the nikorion themes.
+* (2027-01-02) -- The palettes of TiddlyWiki are all in the choice of palettes, with their own colours. The name of the active tab can be read with those that give it a ground of its own: Contrast, Cupertino Dark, DarkPhotos, Gruvbox Dark, Muted, Nord, Solarized.
