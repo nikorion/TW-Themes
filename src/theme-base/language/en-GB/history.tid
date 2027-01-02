@@ -57,5 +57,6 @@ type: text/vnd.tiddlywiki
 * (2027-01-02) -- In Firefox, a highlighted passage selected over several lines has the colour of the selection up to both ends of its lines.
 * (2027-01-02) -- With Folio Light, the active tab of the lists of the sidebar is darker, so that its name reads as well as the rest.
 * (2027-01-02) -- Folio takes autumn colours of its own: titles, bullets and the bar of the quotes in rust; links to a note, buttons and selected text in fir green; tags in sage green. The callout “abstract” and the code follow. The other colours do not change.
+* (2027-01-02) -- Kern in colder colours: tags in cold greens and bluish greys, light with a dark text in dark mode; highlighted text on deep blue in dark mode, instead of brown; the date of an alert in the red of its sign. The other colours do not change.
 * (2027-01-02) -- Three palettes for a new theme, Flyleaf: //Flyleaf (Light)//, //Flyleaf (Dark)// and //Flyleaf (Auto)//, in the colours of spring.
 * (2027-01-02) -- Settings tab of the theme: the check boxes and the radio buttons stay inside their frame, and a caption of two lines is aligned.
