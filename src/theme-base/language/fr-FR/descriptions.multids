@@ -1,14 +1,14 @@
 title: $:/plugins/nikorion/theme-base/language/fr-FR/Description/
 type: text/vnd.tiddlywiki
 
-nikorion/folio-light: Papier doux et chaud, encre d’imprimerie. Lisibilité maximum (contraste AAA, Lc ≥ 85).
-nikorion/folio-dark: Papier noir doux et chaud, gouache. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/folio-light: Après-midi doré d’automne : papier doux et chaud, encre d’imprimerie. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/folio-dark: Soirée d’automne à la lampe : papier noir et chaud, gouache mate. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/folio-auto: Claire ou sombre, selon votre système.
-nikorion/kern-light: Verre givré, bleu profond. Lisibilité maximum (contraste AAA, Lc ≥ 85).
-nikorion/kern-dark: Nuit d’hiver, verre fumé, bleu profond. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/kern-light: Matin de givre : verre dépoli, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/kern-dark: Soir d’hiver, bleu nuit : verre fumé, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-auto: Claire ou sombre, selon votre système.
-nikorion/gamut-light: Carton blanc et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
-nikorion/gamut-dark: Carton noir et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/gamut-light: Midi en été : fond blanc, couleurs vives et franches. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/gamut-dark: Nuit d’été : fond noir uni, couleurs vives et franches. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/gamut-auto: Claire ou sombre, selon votre système.
 Blanca: Blanche et épurée, pour se concentrer
 Blue: Une palette bleue

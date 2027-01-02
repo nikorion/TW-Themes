@@ -473,7 +473,7 @@ function build(mode) {
 		`title: $:/palettes/nikorion/kern-${mode}`,
 		`name: ${dark ? "Kern (Dark)" : "Kern (Light)"}`,
 		// French: src/theme-base/language/fr-FR/descriptions.multids
-		`description: ${dark ? "Winter night, smoked glass, deep blue" : "Frosted glass, deep blue"}. Maximum readability (contrast AAA, Lc 85+).`,
+		`description: ${dark ? "Winter evening, midnight blue: smoked glass, icy blues" : "Frosty morning: frosted glass, icy blues"}. Maximum readability (contrast AAA, Lc 85+).`,
 		"tags: $:/tags/Palette",
 		"type: application/x-tiddler-dictionary",
 		`color-scheme: ${mode}`,

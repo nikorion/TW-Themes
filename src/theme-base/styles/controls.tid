@@ -1108,6 +1108,12 @@ html .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab > a,
 html .tc-tab-buttons > button.tc-tab-selected:has(+ .wltc-link-to-tab > a) {
 	color: var(--tpc-tiddler-link-foreground);
 }
+/* In the sidebar this tab has the ground of the page, darker than the paper in light mode: the links of the paper may fall under
+   7:1 there (6.3:1 in Folio Light), and a palette then gives a colour for the page (choice of the user, 2027-01-02) */
+html .tc-sidebar-lists .tc-tab-buttons > .tc-tab-selected + .wltc-link-to-tab > a,
+html .tc-sidebar-lists .tc-tab-buttons > button.tc-tab-selected:is(button, :has(+ .wltc-link-to-tab > a:hover)):has(+ .wltc-link-to-tab > a) {
+	color: var(--tpc-nk-page-link, var(--tpc-tiddler-link-foreground));
+}
 /* Hover: the icon and the label make one link (request of the user, 2026-12-19; a light square
    under the icon alone stood out of the tab): the label of the tab is underlined, like a link of the
    text. No change of surface, which altered the glazed paper (request of the user, 2026-12-19).
