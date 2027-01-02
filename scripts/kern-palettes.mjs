@@ -66,7 +66,7 @@ const ROLES = {
 	"nk-alert-bg": ["yellow-100", "yellow-850"],
 	"nk-alert-line": ["yellow-400", "yellow-600"],
 	"nk-alert-tx": ["red-800", "red-150"],
-	"nk-alert-muted": ["yellow-800", "yellow-150"],
+	"nk-alert-muted": "=nk-danger-icon", // the red of the sign of the alert, on its red ground (choice of the user, 2027-01-02, on a board; yellow before)
 	"nk-bg": ["base-paper", "base-900"],
 	"nk-quote-bar": ["base-300", "base-700"],
 	"nk-code-bg": ["base-100", "base-850"],
@@ -84,7 +84,9 @@ const ROLES = {
 	"nk-link-ext": ["#004F86", "#9DDBFF"],
 	"nk-footnote-bg": ["blue-50", "blue-800"],
 	"nk-tx": ["base-850", "base-150"],
-	"nk-highlight-bg": ["#FCE489", "#5D4B1A"],
+	// Dark mode: water under the ice, a deep cold ground as in Folio (choice of the user, 2027-01-02, on a board; before, #5D4B1A, a
+	// brown, and almost the title of the callout Warning)
+	"nk-highlight-bg": ["#FCE489", "#0F5365"],
 	"nk-highlight-tx": ["base-900", "base-100"],
 	"nk-message-bg": ["blue-50", "blue-850"],
 	"nk-message-line": ["blue-200", "blue-700"],
@@ -119,8 +121,8 @@ const ROLES = {
 	// The header stands out more than the total: deeper in light mode, lighter in dark mode (user, 2026-12-29)
 	"nk-table-foot": ["base-100", "base-850"],
 	"nk-table-head": ["base-150", "#263345"],
-	"nk-tag-bg": ["base-150", "base-800"],
-	"nk-tag-tx": ["base-850", "base-150"],
+	"nk-tag-bg": ["base-150", "base-300"],
+	"nk-tag-tx": ["base-850", "base-900"],
 	"nk-testcase-1": ["blue-200", "blue-800"],
 	"nk-testcase-2": ["yellow-200", "yellow-700"],
 	"nk-testcase-3": ["green-200", "green-700"],
@@ -235,25 +237,28 @@ const ROLES = {
 	// -tab-glow, -tx-term, -tag-ink, -title-rule, -site-title-shadow
 };
 
-// Colours of the tags (scripts/tag-colours.mjs)
+// Colours of the tags (scripts/tag-colours.mjs). Cold since 2027-01-02 (choice of the user, on a board,
+// C:\transit\TW-Themes\kern\revue-hiver\): before, an olive green and beige greys in light mode; in dark mode, the dark tones of
+// Gamut under a light text, browns for the most part: an orange or a yellow deep enough for that text is always a brown. So
+// light pills with a dark text there, as in Folio, the default tag too (nk-tag-bg, nk-tag-tx)
 const TAGS = {
-	"nk-tag-pink": ["#F59FB4", "#550125"],
-	"nk-tag-light-pink": ["#FFCCE3", "#772A54"],
-	"nk-tag-red": ["#FAA695", "#543232"],
-	"nk-tag-light-red": ["#FFDED9", "#7F2920"],
-	"nk-tag-orange": ["#ECA974", "#491C00"],
-	"nk-tag-light-orange": ["#FFD6B3", "#6B3B00"],
-	"nk-tag-yellow": ["#D1B565", "#392800"],
-	"nk-tag-light-yellow": ["#F4E9B0", "#524600"],
-	"nk-tag-green": ["#9EC37A", "#003600"],
-	"nk-tag-light-green": ["#CEF4D2", "#324D36"],
-	"nk-tag-blue": ["#9ABAF2","#00264F"],
-	"nk-tag-light-blue": ["#A6DBFF","#204585"],
-	"nk-tag-purple": ["#D0A8EE", "#35155D"],
-	"nk-tag-light-purple": ["#E3D7FF", "#533E65"],
-	"nk-tag-grey": ["#BBB7B3", "#2D2B27"],
-	"nk-tag-light-grey": ["#E1DDD6", "#4A4642"],
-	"nk-tag-l": ["0.85", "0.38"],
+	"nk-tag-pink": ["#F59FB4", "#EB9CC1"],
+	"nk-tag-light-pink": ["#FFCCE3", "#FFCFEC"],
+	"nk-tag-red": ["#FAA695", "#F29D9A"],
+	"nk-tag-light-red": ["#FFDED9", "#FFD3CE"],
+	"nk-tag-orange": ["#ECA974", "#ECA275"],
+	"nk-tag-light-orange": ["#FFD6B3", "#F8D0AF"],
+	"nk-tag-yellow": ["#CDB860", "#C7B560"],
+	"nk-tag-light-yellow": ["#F3F0C7", "#EAE6BD"],
+	"nk-tag-green": ["#6ACAA0", "#6FC49C"],
+	"nk-tag-light-green": ["#C5F0DF", "#C5EFDD"],
+	"nk-tag-blue": ["#9ABAF2", "#76B9F2"],
+	"nk-tag-light-blue": ["#A6DBFF", "#BED5FF"],
+	"nk-tag-purple": ["#D0A8EE", "#BDA8F2"],
+	"nk-tag-light-purple": ["#E9D3FF", "#D2CAE9"],
+	"nk-tag-grey": ["#A9BCC4", "#B3B3B3"],
+	"nk-tag-light-grey": ["#C9CCE5", "#E0E2E6"],
+	"nk-tag-l": ["0.85", "0.8"],
 	"nk-tag-c": ["0.07", "0.08"],
 };
 
