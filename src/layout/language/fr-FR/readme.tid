@@ -38,13 +38,13 @@ Un bouton de la barre latérale affiche les tiddlers l’un sous l’autre, ou d
 * Une barre latérale élargie se resserre pour laisser la place à la seconde page, puis reprend sa largeur au retour à une seule.
 * Le choix est gardé dans le wiki (`$:/config/nikorion/layout/pages`). Dans une fenêtre trop étroite, les tiddlers restent l’un sous l’autre.
 
-! Les lignes à faire glisser
+! La ligne à faire glisser
 
-L’une partage la largeur entre la barre latérale et les tiddlers, l’autre entre le texte d’un brouillon et son aperçu. Les largeurs choisies sont gardées dans le wiki (`$:/config/nikorion/layout/sidebar-shift` et `editor-shift`).
+Elle partage la largeur entre la barre latérale et les tiddlers. La largeur choisie est gardée dans le wiki (`$:/config/nikorion/layout/sidebar-shift`). Le plugin //nikorion Theme Base//, qui vient avec les thèmes de nikorion, en ajoute une semblable entre le texte d’un brouillon et son aperçu.
 
-* Un double-clic sur une ligne, ou la touche Entrée, la remet à sa place. Celle de la barre latérale a aussi pour cela un bouton rond, en haut, dès qu’elle a bougé.
+* Un double-clic sur la ligne, ou la touche Entrée, la remet à sa place, de même qu’un bouton rond, en haut, dès qu’elle a bougé.
 * Au clavier, les flèches gauche et droite la déplacent, par pas plus grands avec Maj.
-* La barre latérale garde au moins 260 pixels et au plus la moitié de la fenêtre, et s’arrête avant que les tiddlers ouverts ne manquent de place : aucune ligne de texte ne raccourcit, aucun tableau ne se replie, sauf un tableau déjà trop large quand la ligne est à sa place habituelle (avec un autre thème que ceux de nikorion, les tiddlers gardent au moins 460 pixels, marges comprises). Le texte d’un brouillon garde au moins 360 pixels et son aperçu 300. Dans une fenêtre trop petite pour la largeur choisie, la ligne se rapproche, puis revient quand la fenêtre s’agrandit.
+* La barre latérale garde au moins 260 pixels et au plus la moitié de la fenêtre, et s’arrête avant que les tiddlers ouverts ne manquent de place : aucune ligne de texte ne raccourcit, aucun tableau ne se replie, sauf un tableau déjà trop large quand la ligne est à sa place habituelle (avec un autre thème que ceux de nikorion, les tiddlers gardent au moins 460 pixels, marges comprises). Dans une fenêtre trop petite pour la largeur choisie, la ligne se rapproche, puis revient quand la fenêtre s’agrandit.
 
 ! Les barres de défilement
 

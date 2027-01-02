@@ -38,13 +38,13 @@ A button of the sidebar shows the tiddlers one under the other, or two side by s
 * A sidebar made wider gives way to the second page, then takes its width back with a single one.
 * The choice is kept in the wiki (`$:/config/nikorion/layout/pages`). In a window too narrow, the tiddlers stay one under the other.
 
-! The lines to drag
+! The line to drag
 
-One shares the width between the sidebar and the tiddlers, the other between the text of a draft and its preview. The widths chosen are kept in the wiki (`$:/config/nikorion/layout/sidebar-shift` and `editor-shift`).
+It shares the width between the sidebar and the tiddlers. The width chosen is kept in the wiki (`$:/config/nikorion/layout/sidebar-shift`). The plugin //nikorion Theme Base//, which comes with the nikorion themes, adds a similar one between the text of a draft and its preview.
 
-* A double click on a line, or the Enter key, puts it back. That of the sidebar also has a round button for it, at its top, once it has moved.
+* A double click on the line, or the Enter key, puts it back, and so does a round button at its top, once it has moved.
 * With the keyboard, the left and right arrows move it, in larger steps with Shift.
-* The sidebar keeps at least 260 pixels and at most half the window, and stops before the open tiddlers lack room: no line of text gets shorter, no table wraps, unless the table is already too wide with the line at its usual place (with another theme than those of nikorion, the tiddlers keep at least 460 pixels, margins included). The text of a draft keeps at least 360 pixels and its preview 300. In a window too small for the width chosen, the line moves closer, then goes back when the window grows.
+* The sidebar keeps at least 260 pixels and at most half the window, and stops before the open tiddlers lack room: no line of text gets shorter, no table wraps, unless the table is already too wide with the line at its usual place (with another theme than those of nikorion, the tiddlers keep at least 460 pixels, margins included). In a window too small for the width chosen, the line moves closer, then goes back when the window grows.
 
 ! The scrollbars
 

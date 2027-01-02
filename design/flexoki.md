@@ -183,8 +183,6 @@ FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’atteint le
 - les icônes des tiddlers utilisent en mode clair `ui-3`, une couleur de bordure, et en mode sombre `tx-3` ;
 - les liens externes du mode clair utilisent le bleu 400, alors que Flexoki réserve la nuance 600 au texte en mode clair. Le bleu 600 donne 6,4:1 sur le papier.
 
-Les palettes FlexokiLight et FlexokiDark restent proposées dans le tableau de bord du wiki de dev de ce dépôt, pour comparer.
-
 ## Les palettes Folio, du thème du même nom
 
 Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Folio (Light), Folio (Dark) et Folio (Auto), qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :

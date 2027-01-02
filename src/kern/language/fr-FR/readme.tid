@@ -1,11 +1,11 @@
 title: $:/themes/nikorion/kern/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Kern est le premier thème de nikorion, refait sur //Bristol//, le thème simple de nikorion, à installer aussi : accessibilité (règles WCAG, niveau AA et souvent plus), lisibilité, affichage compact, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
+Kern est un thème frais, net et moderne : des bleus de glace et des reflets, dans la lumière d’un soir d’hiver. C’est le premier thème de nikorion, refait sur le plugin //nikorion Theme Base//, à installer aussi : accessibilité (règles WCAG, niveau AA et souvent plus), lisibilité, affichage compact, commandes, tableaux, notifications, icônes des liens, éditeur CodeMirror 6, sélecteur de palettes. Par-dessus, il garde l’apparence du premier thème.
 
 ! Ce que c’est
 
-Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il a besoin de Bristol et de Vanilla, sur lesquels il repose, mais pas de Folio.
+Un thème complet (plugin de type //theme//) : choisissez-le dans //Panneau de contrôle → Apparence → Thème//. Il a besoin de //nikorion Theme Base// et de Vanilla, sur lesquels il repose, mais ni de Gamut ni de Folio.
 
 ! Souris ou écran tactile
 
@@ -18,7 +18,7 @@ Le texte garde 16 pixels dans les deux cas.
 
 ! Ses palettes
 
-Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Sa palette par défaut, //Kern (Auto)//, vient avec le plugin //nikorion Palettes//, qui livre aussi //Kern (Light)//, //Kern (Dark)// et les palettes de Folio : voir le readme de ce plugin. Quand Kern est le thème actif, //Kern (Auto)// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern (Auto)// dans la liste des palettes.
+Kern fonctionne avec n’importe quelle palette : choisissez-la dans //Panneau de contrôle → Apparence → Palette//. Sa palette par défaut, //Kern (Auto)//, vient avec le plugin //nikorion Theme Base//, qui livre aussi //Kern (Light)//, //Kern (Dark)// et les palettes de Folio : voir le readme de ce plugin. Quand Kern est le thème actif, //Kern (Auto)// est choisie d’office, sauf si votre wiki a déjà sa propre palette (un tiddler `$:/palette`) : choisissez alors //Kern (Auto)// dans la liste des palettes.
 
 Les feuilles de style ne fixent aucune couleur : elles lisent la palette. La coloration du code utilise les clés facultatives `nk-hl-*` : Kern (Light) et Kern (Dark) donnent une teinte froide par sorte de mot, les palettes Folio les leurs ; avec une palette qui ne les a pas, le plugin de coloration garde ses couleurs.
 
@@ -39,6 +39,6 @@ Ces feuilles passent après les autres feuilles du thème (champ `list-after` la
 
 ! Prérequis
 
-* Les thèmes Bristol et Vanilla (Vanilla est livré avec TiddlyWiki).
+* Le thème Vanilla, livré avec TiddlyWiki.
 * TiddlyWiki >= 5.3.5.
-* Aucune police à installer : le plugin //nikorion Fonts//, dont Kern se sert, apporte //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.
+* Aucune police à installer : le plugin //nikorion Theme Base//, dont Kern se sert, apporte //Noto Sans// pour le texte, //Domitian// pour les titres et //JetBrains Mono// pour le code.

@@ -1,0 +1,7 @@
+title: $:/themes/tiddlywiki/vanilla/
+type: text/vnd.tiddlywiki
+
+metrics/sidebarwidth: 324px
+settings/codefontfamily: "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace
+settings/editorfontfamily: "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace
+settings/fontfamily: "Noto Sans", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Source Sans 3", "DejaVu Sans", system-ui, sans-serif

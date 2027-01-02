@@ -1,0 +1,73 @@
+created: 20261231200000000
+creator: nikorion
+modified: 20261231200000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/options
+type: text/vnd.tiddlywiki
+
+\rules only html transcludeinline conditional
+
+/* The options of nikorion Theme Base (settings/…) that have no sheet of their own. A nikorion theme sets them its own way
+   (its overrides/theme-base-settings): with any other theme, whatever would change its character is off.
+   --nk-line-length: 90 characters. The other two, for a theme whose buttons go into the margin of the sheet (styles/sheet):
+   how far beside the title, and above it. */
+:root {
+	--nk-line-length: calc(36.9 * var(--tp-body-font-size, 16px));
+	--nk-title-overhang: 0px;
+	--nk-title-raise: 0px;
+}
+/* The preview of a draft, beside its text: the same lines as in the note, all smaller, 14px for a text of 16px (choice of
+   the user, 2026-12-30, on a board; 15px refused), and up to 16px when it is made wider (request of the user, 2026-12-31).
+   The muted text stays at 14px at least, the size its contrast is meant for. Read by nikorion Theme Base (styles/preview),
+   which does it: the column and the margins of the preview, the smallest scale, the width at rest. */
+:root {
+	--nk-preview-full: calc(var(--nk-line-length) + 33px);
+	--nk-preview-least: 0.875;
+	--nk-preview-width: calc(var(--nk-preview-least) * var(--nk-preview-full) + 2px);
+}
+/* Vanilla breaks the words of a preview anywhere, which let the columns of a table get narrower than a word: here too
+   the table scrolls instead */
+html:root .tc-tiddler-preview-preview table {
+	overflow-wrap: break-word;
+}
+html:root body.tc-body .tc-tiddler-preview-preview :is(.tc-muted, .tc-tiddler-help) {
+	font-size: 1em;
+	line-height: var(--tp-body-line-height);
+}
+
+/* Lines as wide as the tiddler, as in TiddlyWiki. The preview of a draft keeps its lines of 90 characters */
+<%if [{$:/config/nikorion/theme-base/text-width}match[full]] %>
+html:root body.tc-body .tc-tiddler-body {
+	--nk-measure: 100vw;
+}
+<%endif%>
+
+/* Inline code in the colours the palette gives it, part of the character of many palettes, the pink of Vanilla first
+   (request of the user, 2026-12-31). Not on a ground of another colour (headings of a table, highlighted text, callouts), where they
+   were not made to be read. The same in the prose mode of the editor. */
+<%if [{$:/config/nikorion/theme-base/code-colour}match[yes]] %>
+html:root body.tc-body :is(:not(pre) > code, .cm-editor.cm-tw-prose .cm-tw-inline-code):not(:is(th, thead td, tfoot td, mark, .tc-inline-style, .cm-tw-highlight, .nk-callout-content, .tc-btn-invisible, .tc-tab-buttons) *) {
+	--nk-inline-edge: var(--tpc-code-border);
+	--nk-inline-paint: var(--tpc-code-background);
+	--nk-tok: var(--tpc-code-foreground);
+	color: var(--tpc-code-foreground);
+}
+<%endif%>
+
+/* The fonts of nikorion under another theme. A font chosen in the settings of Vanilla, by the user or by the theme, wins */
+<%if [{$:/config/nikorion/theme-base/fonts}match[yes]] %>
+<%if [[$:/themes/tiddlywiki/vanilla/settings/fontfamily]!is[tiddler]shadowsource[]match[$:/themes/tiddlywiki/vanilla]] %>
+html:root {
+	--nk-text-font: "Noto Sans", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Source Sans 3", "DejaVu Sans", system-ui, sans-serif;
+}
+html:root, html:root body.tc-body {
+	font-family: var(--nk-text-font);
+}
+<%endif%>
+<%if [[$:/themes/tiddlywiki/vanilla/settings/codefontfamily]!is[tiddler]shadowsource[]match[$:/themes/tiddlywiki/vanilla]] %>
+html:root body.tc-body :is(pre, code) {
+	font-family: "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace;
+}
+<%endif%>
+<%endif%>

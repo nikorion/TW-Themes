@@ -1,6 +1,6 @@
-// Kern (Light) and Kern (Dark), palettes of the nikorion Palettes plugin.
+// Kern (Light) and Kern (Dark), palettes of the nikorion Theme Base plugin.
 //
-//   node scripts/kern-palettes.mjs     write src/palettes/palettes/kern-light.tid and kern-dark.tid
+//   node scripts/kern-palettes.mjs     write src/theme-base/palettes/kern-light.tid and kern-dark.tid
 //                                      (then node scripts/palettes.mjs writes kern-auto.tid and checks the contrasts)
 //
 // Rebuilt on regular ranges on 2026-12-27 (choice of the user, on a board; before, colours chosen one by one), in the
@@ -23,7 +23,7 @@ import { parse } from "../../../../documents/documentation-numerique/outils/cont
 import { effectTones, inGamut, rad, stepNumber, toHex, toOklch } from "./effects.mjs";
 import { KERN_COLOURS, KERN_GREY, kernLines, kindIcons, kindTints, selectionLines, sideShade, strongTableLines } from "./kinds.mjs";
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "palettes", "palettes");
+const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "theme-base", "palettes");
 
 // ---------- The colours ----------
 
@@ -58,7 +58,7 @@ const SCALES = {
 //   code and fields were one colour before): code sunk under the tiddler (#111A25), fields and editor sunk a little less
 //   (#131C28; #1B2634, above it, for a few hours the same day, now the search of the sidebar alone), the foot of a table
 //   above its head (#263345).
-// "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Bristol where the use is the
+// "=key" → <<colour key>>; null: no such key in this mode. The names are those of Folio and Gamut where the use is the
 // same; Kern has more of them, as its tones are finer.
 // nk-hl-*: the colours of the code, in the notes and in the editor: cold hues, one for each kind of token (choice of the
 // user, 2026-12-28, on a board; before, hues after Obsidian, with orange and yellow, on a dark block in both modes)
@@ -472,7 +472,7 @@ function build(mode) {
 	return [
 		`title: $:/palettes/nikorion/kern-${mode}`,
 		`name: ${dark ? "Kern (Dark)" : "Kern (Light)"}`,
-		// French: src/palettes/language/fr-FR/descriptions.multids
+		// French: src/theme-base/language/fr-FR/descriptions.multids
 		`description: ${dark ? "Winter night, smoked glass, deep blue" : "Frosted glass, deep blue"}. Maximum readability (contrast AAA, Lc 85+).`,
 		"tags: $:/tags/Palette",
 		"type: application/x-tiddler-dictionary",
@@ -488,5 +488,5 @@ function build(mode) {
 
 for (const mode of ["light", "dark"]) {
 	writeFileSync(join(dir, `kern-${mode}.tid`), build(mode), "utf8");
-	console.log(`Wrote src/palettes/palettes/kern-${mode}.tid`);
+	console.log(`Wrote src/theme-base/palettes/kern-${mode}.tid`);
 }

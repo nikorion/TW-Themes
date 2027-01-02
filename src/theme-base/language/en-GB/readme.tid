@@ -1,0 +1,94 @@
+title: $:/plugins/nikorion/theme-base/language/en-GB/readme
+type: text/vnd.tiddlywiki
+
+The common base of the nikorion themes Gamut, Folio and Kern, which need it. It also works alone, without any of them: TiddlyWiki keeps its theme and becomes easier to read and to use.
+
+! Alone, with the themes of TiddlyWiki
+
+* ''Controls'': buttons, fields and tabs are at least 24 pixels high with a mouse, most of them 32, and 44 on a touch screen. The control in use has a clear outline.
+* ''Text'': 16 pixels, on lines of 90 characters at most. An icon follows each link, so that links are told apart without colour.
+* ''Colours'': those of the palette you chose. The palettes of TiddlyWiki stay as they are (see below).
+* ''Drafts'': the lines of the preview break where they will in the note.
+
+The rest is up to you, in //Control Panel → Settings//, on the tab with the name of the nikorion theme in use, or of this plugin: colour of inline code, icons of the links, fonts, length of the lines, tables, relief of the buttons, sidebar. The nikorion themes come with their own choices; one you make yourself holds in every theme, until the button that goes back to those of the theme.
+
+! Palettes
+
+The palettes are here so that they are there whatever the active theme: each one works with Folio, Kern, Gamut and any other theme, as it gives a value to every key of the Vanilla palette. Pick one in //Control Panel → Appearance → Palette//.
+
+!! Those of TiddlyWiki
+
+All the palettes of TiddlyWiki work too, with their own colours. The contrast of their text varies from one to another: for text at 7:1 or more, choose a palette of nikorion.
+
+They come last in the list of palettes: first those with a light and a dark version, then the others.
+
+!! Folio
+
+* //Folio (Light)// and //Folio (Dark)//: the colours of [[Flexoki|https://stephango.com/flexoki]], an ink-on-paper colour scheme by Steph Ango, darker or lighter where needed (muted text takes another step of the Flexoki scales; links keep the hue and saturation of their Flexoki accent, at another lightness; code keeps its hue), so that text reaches a contrast of 7:1 or more (WCAG level AAA) and the APCA level of its role: at least Lc 85 for body text, Lc 75 for links, code and headings in the text, Lc 60 for secondary text. Links stay without underline.
+* //Folio (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later). It is the default palette of the Folio theme.
+
+They are not the //Flexoki Light// and //Flexoki Dark// palettes of the TiddlyWiki core, which use the original steps of Flexoki.
+
+!! Kern
+
+* //Kern (Light)// and //Kern (Dark)//: the colours of frost, icy blue greys by day, night blue in the dark, text and links at 7:1 or more; code in cold hues, one for each kind of token.
+* //Kern (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes. Choose which light and which dark palette it follows in //Control Panel → Settings → nikorion Palettes// (Kern (Light) and Kern (Dark) by default). It is the default palette of the Kern theme.
+
+!! Gamut
+
+* //Gamut (Light)// and //Gamut (Dark)//: neutral greys and frank colours, none of which leads: blue-green links to your notes, blue ones to other sites, sky blue tags, a dense yellow for highlighted text. All the text at 7:1 or more; at least Lc 85 for body text, Lc 75 for links and code.
+* //Gamut (Auto)//: light or dark, following the setting of your system, and switching as soon as it changes (TiddlyWiki 5.4 or later).
+
+They are the palettes of the Gamut theme.
+
+!! What AAA and Lc mean
+
+Both tell how much text stands out from its background, hence how easy it is to read.
+
+* ''AAA'' is the highest level of the web accessibility guidelines (WCAG), which cover far more than colours. For contrast, it asks for 7:1 at least for ordinary text; the usual level, AA, asks for 4.5:1.
+* ''Lc'' is the contrast as the eye perceives it, measured with APCA, a more recent method. The higher the figure, the clearer the text: 75 is the minimum for body text, 90 the ideal. The body text of these palettes reaches 85 at least; headings in the text, code and links 75.
+
+!! AAA level: with the theme of the same name
+
+* ''With its own theme'' (Folio palettes with Folio, for example), the contrast of the text is at level AAA (WCAG 1.4.6), in both modes: body text, links, code, muted text and messages at 7:1 or more, large titles at 4.5:1 or more, on the backgrounds where the theme puts them.
+* ''With any other theme'', the palette works in compatibility mode: every colour is there, but the other theme decides where it goes, so the AAA level is no longer guaranteed.
+
+!! Light/dark switch
+
+A sun or moon button in the page toolbar switches the current palette to its light or dark twin (Kern (Light) ↔ Kern (Dark), and also the twins of the core, such as Flexoki Light ↔ Flexoki Dark). From an Auto palette it goes to one of the two palettes it follows; going back to the mode of your system selects the Auto palette again, which then follows the system once more. The button is hidden for a palette without a twin. Show or hide it in //Control Panel → Appearance → Toolbars → Page Toolbar//.
+
+!! Keys of their own
+
+Besides the keys of Vanilla, the palettes give roles that the nikorion themes read, under the same names in every palette (`nk-hl-keyword` for the colour of keywords in code, `nk-tiddler-shade` for the shadow of the tiddlers…). Another theme ignores them.
+
+! Fonts
+
+The text looks the same on every device, with no font to install and no request to the network.
+
+|!Font |!Use |
+|Noto Sans |the text |
+|Domitian, a free clone of Palatino |the headings and the title of the wiki, in Folio and Kern |
+|JetBrains Mono |the code |
+|Rochester, a script font |the title of the wiki, in Folio (a setting puts Domitian back) |
+
+Noto Sans covers the Latin script, JetBrains Mono the Latin and Greek ones. Other scripts take a font of your device. The active theme takes the fonts it needs; with any other theme, they do nothing.
+
+To use one of them in a stylesheet of your own, include its rules, then name the font:
+
+```
+{{$:/plugins/nikorion/theme-base/faces/domitian}}
+
+.tc-tiddler-title { font-family: Domitian, serif; }
+```
+
+The names are `noto-sans`, `domitian`, `jetbrains-mono` and `rochester`.
+
+! Preview of a draft
+
+The lines of the preview break exactly where they will in the note: the text is laid out at its usual size, then the whole is reduced to fit, down to 14 pixels.
+
+* Drag the line between the text and the preview to share the width. The letters of the preview grow with it, up to their size in the note; beyond that, only its margins get wider. It cannot get narrower than at first, as its lines would get shorter.
+* A double click on the line, or the Enter key, puts it back, and so does a round button at its top, once it has moved. With the keyboard, the left and right arrows move it, in larger steps with Shift.
+* The text of the draft keeps at least 360 pixels. The width chosen is kept in the wiki (`$:/config/nikorion/theme-base/preview-shift`).
+
+The line works with the standard layout of TiddlyWiki and with //nikorion Layout//. In a narrow window, where the sidebar goes above the tiddlers, there is no line.

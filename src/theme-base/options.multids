@@ -1,0 +1,13 @@
+title: $:/config/nikorion/theme-base/
+
+code-colour: yes
+link-icons: yes
+text-width: column
+fonts: no
+relief: no
+icon-buttons: no
+tables: no
+sidebar-panel: no
+sidebar-centred: no
+sidebar-tabs: none
+short-date: no

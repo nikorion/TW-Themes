@@ -2,7 +2,7 @@
    --nk-layout-line, is set in styles.tid. The zone to grab
    is 24px wide (WCAG 2.5.8), 32px on a touch screen (no wider: it would cover the tiddlers), almost all on the side of the river, in its margin, so as not
    to cover the scrollbar of the tabs; the line drawn in it is thin. Neutral at rest, tinted with the
-   accent colour of the palette under the pointer and during a move. That of the editor (editor.css) has the same look. */
+   accent colour of the palette under the pointer and during a move. That of the preview of a draft (nikorion Theme Base, styles/preview) has the same look. */
 .nk-layout-splitter.nk-layout-splitter {
 	display: block; /* hidden on a narrow window: narrow.css */
 	position: fixed;
@@ -15,12 +15,11 @@
 	touch-action: none;
 	outline: none;
 }
-.nk-layout-splitter,
-.nk-layout-editor-line {
+.nk-layout-splitter {
 	--nk-splitter-colour: color-mix(in srgb, var(--tpc-sidebar-foreground) 30%, transparent);
 }
 /* the line */
-:is(.nk-layout-splitter, .nk-layout-editor-line)::before {
+.nk-layout-splitter::before {
 	content: "";
 	position: absolute;
 	inset-block: 0;
@@ -31,17 +30,17 @@
 }
 /* Discreet (request of the user, 2026-12-24): no thicker, half of the accent colour, no grip; the pointer
    says that the line can be moved */
-:is(.nk-layout-splitter, .nk-layout-editor-line):is(:hover, .nk-layout-dragged) {
+.nk-layout-splitter:is(:hover, .nk-layout-dragged) {
 	--nk-splitter-colour: color-mix(in srgb, var(--tpc-primary) 50%, transparent);
 }
-:is(.nk-layout-splitter, .nk-layout-editor-line):is(:hover, .nk-layout-dragged)::before {
+.nk-layout-splitter:is(:hover, .nk-layout-dragged)::before {
 	transition: background-color 0.2s ease-out;
 }
 /* with the keyboard, the focus has to be plain to see (WCAG 2.4.7, 1.4.11) */
-:is(.nk-layout-splitter, .nk-layout-editor-line):focus-visible {
+.nk-layout-splitter:focus-visible {
 	--nk-splitter-colour: var(--tpc-primary);
 }
-:is(.nk-layout-splitter, .nk-layout-editor-line):focus-visible::before {
+.nk-layout-splitter:focus-visible::before {
 	width: 3px;
 }
 
@@ -108,7 +107,7 @@ html button.nk-layout-splitter-reset:focus-visible {
 	pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-	:is(.nk-layout-splitter, .nk-layout-editor-line)::before {
+	.nk-layout-splitter::before {
 		transition: none;
 	}
 }

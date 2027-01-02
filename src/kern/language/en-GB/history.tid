@@ -60,3 +60,5 @@ type: text/vnd.tiddlywiki
 * (2026-12-29) -- A little room between inline code and the sides of its frame. With Components, the selection covers this room too.
 * (2026-12-29) -- With Components, the links of a `thead-strong` table keep their colour, except in its headings.
 * (2026-12-29) -- In a table, the icon of a link no longer goes to a line of its own when there is room.
+* (2026-12-31) -- The palettes and the fonts are now in one plugin, //nikorion Theme Base//, which replaces //nikorion Palettes// and //nikorion Fonts// and must be installed too. It also brings the line between a draft and its preview, with or without //nikorion Layout//.
+* (2026-12-31) -- The theme no longer needs Bristol, only //nikorion Theme Base//. Bristol may be deleted if you do not use it. The setting for the main tabs is now in that plugin: choose your style again if you had changed it.

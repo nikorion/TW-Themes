@@ -1,0 +1,24 @@
+created: 20270101221500000
+creator: nikorion
+modified: 20270101221500000
+modifier: nikorion
+title: $:/plugins/nikorion/theme-base/ui/fold-button
+type: text/vnd.tiddlywiki
+
+<!-- Folds and unfolds a tiddler, before its title (styles/icon-buttons). Shown by the two templates of the title
+(overrides/title-default, title-system); "folded-state" comes from the view template of the core, hence the test: no button
+where a title is shown elsewhere. -->
+\whitespace trim
+<%if [{$:/config/nikorion/theme-base/icon-buttons}match[yes]] :filter[[folded-state]is[variable]] %>
+<%if [<folded-state>get[text]match[hide]] %>
+<$button tooltip={{$:/language/Buttons/Unfold/Hint}} aria-label={{$:/language/Buttons/Unfold/Caption}} class="tc-btn-invisible nk-fold nk-folded">
+<$action-sendmessage $message="tm-fold-tiddler" $param=<<currentTiddler>> foldedState=<<folded-state>>/>
+{{$:/core/images/chevron-right}}
+</$button>
+<%else%>
+<$button tooltip={{$:/language/Buttons/Fold/Hint}} aria-label={{$:/language/Buttons/Fold/Caption}} class="tc-btn-invisible nk-fold">
+<$action-sendmessage $message="tm-fold-tiddler" $param=<<currentTiddler>> foldedState=<<folded-state>>/>
+{{$:/core/images/chevron-down}}
+</$button>
+<%endif%>
+<%endif%>

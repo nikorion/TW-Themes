@@ -1,0 +1,19 @@
+created: 20261231200000000
+creator: nikorion
+modified: 20261231200000000
+modifier: nikorion
+tags: $:/tags/ControlPanel/SettingsTab
+title: $:/plugins/nikorion/theme-base/theme-settings
+caption: <$text text={{{ [{$:/theme}prefix[$:/themes/nikorion/]get[name]] :else[[$:/plugins/nikorion/theme-base]get[name]] }}}/>
+type: text/vnd.tiddlywiki
+
+<!-- One tab, named after the nikorion theme in use, else after this plugin: the options common to every theme, then the
+sections of that theme, $:/themes/nikorion/<theme>/settings/… -->
+<$transclude $tiddler="$:/plugins/nikorion/theme-base/settings/options" $mode="block"/>
+<%if [{$:/theme}prefix[$:/themes/nikorion/]] %>
+<$let own={{{ [{$:/theme}addsuffix[/settings/]] }}}>
+<$list filter="[all[shadows+tiddlers]prefix<own>sort[]]">
+<$transclude $tiddler=<<currentTiddler>> $mode="block"/>
+</$list>
+</$let>
+<%endif%>

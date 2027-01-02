@@ -1,0 +1,303 @@
+created: 20270101210000000
+creator: nikorion
+modified: 20270101210000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/typography-selection
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+/* A palette that leaves the selection to the browser (Vanilla): its colours by their names, for what is painted here, the
+   codes and the keys */
+<%if yes -[{$:/palette}getindex[selection-background]!is[blank]then[yes]] %>
+html {
+	--nk-sel: Highlight;
+	--nk-sel-tx: HighlightText;
+}
+<%endif%>
+/* The text selected with the mouse and the highlighted text, with colours made for each ground: those of the paper, of each
+   callout and of each table with coloured headings; and other ones where they meet, so that a highlighted passage still shows
+   within a selection (choices of the user, 2027-01-01, on boards). For the palettes that have these colours, the Gamut ones
+   (scripts/gamut-exchange.mjs): without them, nothing here is emitted and styles/typography rules alone.
+   Each container gives its colours, the nearest one wins; a selected link has those of the text around it, its icon too. */
+<%if [{$:/palette}indexes[]match[nk-selection-mark-bg]] %>
+/* The frame of a selected code, clearer than in the other palettes (styles/typography) */
+html {
+	--nk-sel-edge-share: 60%;
+}
+/* The paper, and what has its colours wherever it stands: a card, its header included, and a table without coloured headings */
+html,
+html .nk-card,
+html table:is(:not([class*="thead-"]), .thead-secondary) {
+	--nk-sel: var(--tpc-nk-selection-bg);
+	--nk-sel-tx: var(--tpc-nk-selection-tx);
+	--nk-both: var(--tpc-nk-selection-mark-bg);
+	--nk-both-tx: var(--tpc-nk-selection-mark-tx);
+	--nk-mark-ground: var(--tpc-highlight-background);
+	--nk-mark-tx: var(--tpc-highlight-foreground);
+	--nk-mark-link: var(--tpc-nk-mark-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-link-visited);
+}
+/* A callout of no known kind has the look of a note */
+html .nk-callout {
+	--nk-sel: var(--tpc-nk-note-sel);
+	--nk-sel-tx: var(--tpc-nk-note-sel-tx);
+	--nk-both: var(--tpc-nk-note-both);
+	--nk-both-tx: var(--tpc-nk-note-both-tx);
+	--nk-mark-ground: var(--tpc-nk-note-mark);
+	--nk-mark-tx: var(--tpc-nk-note-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout > .nk-callout-head {
+	--nk-both: var(--tpc-nk-note-both-head);
+}
+html .nk-callout[data-nk-kind="info"] {
+	--nk-sel: var(--tpc-nk-info-sel);
+	--nk-sel-tx: var(--tpc-nk-info-sel-tx);
+	--nk-both: var(--tpc-nk-info-both);
+	--nk-both-tx: var(--tpc-nk-info-both-tx);
+	--nk-mark-ground: var(--tpc-nk-info-mark);
+	--nk-mark-tx: var(--tpc-nk-info-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="info"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-info-both-head);
+}
+html .nk-callout[data-nk-kind="success"] {
+	--nk-sel: var(--tpc-nk-success-sel);
+	--nk-sel-tx: var(--tpc-nk-success-sel-tx);
+	--nk-both: var(--tpc-nk-success-both);
+	--nk-both-tx: var(--tpc-nk-success-both-tx);
+	--nk-mark-ground: var(--tpc-nk-success-mark);
+	--nk-mark-tx: var(--tpc-nk-success-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="success"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-success-both-head);
+}
+html .nk-callout[data-nk-kind="warning"] {
+	--nk-sel: var(--tpc-nk-warning-sel);
+	--nk-sel-tx: var(--tpc-nk-warning-sel-tx);
+	--nk-both: var(--tpc-nk-warning-both);
+	--nk-both-tx: var(--tpc-nk-warning-both-tx);
+	--nk-mark-ground: var(--tpc-nk-warning-mark);
+	--nk-mark-tx: var(--tpc-nk-warning-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="warning"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-warning-both-head);
+}
+html .nk-callout[data-nk-kind="danger"] {
+	--nk-sel: var(--tpc-nk-danger-sel);
+	--nk-sel-tx: var(--tpc-nk-danger-sel-tx);
+	--nk-both: var(--tpc-nk-danger-both);
+	--nk-both-tx: var(--tpc-nk-danger-both-tx);
+	--nk-mark-ground: var(--tpc-nk-danger-mark);
+	--nk-mark-tx: var(--tpc-nk-danger-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="danger"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-danger-both-head);
+}
+html .nk-callout[data-nk-kind="abstract"] {
+	--nk-sel: var(--tpc-nk-abstract-sel);
+	--nk-sel-tx: var(--tpc-nk-abstract-sel-tx);
+	--nk-both: var(--tpc-nk-abstract-both);
+	--nk-both-tx: var(--tpc-nk-abstract-both-tx);
+	--nk-mark-ground: var(--tpc-nk-abstract-mark);
+	--nk-mark-tx: var(--tpc-nk-abstract-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="abstract"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-abstract-both-head);
+}
+html .nk-callout[data-nk-kind="tip"] {
+	--nk-sel: var(--tpc-nk-tip-sel);
+	--nk-sel-tx: var(--tpc-nk-tip-sel-tx);
+	--nk-both: var(--tpc-nk-tip-both);
+	--nk-both-tx: var(--tpc-nk-tip-both-tx);
+	--nk-mark-ground: var(--tpc-nk-tip-mark);
+	--nk-mark-tx: var(--tpc-nk-tip-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="tip"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-tip-both-head);
+}
+html .nk-callout[data-nk-kind="question"] {
+	--nk-sel: var(--tpc-nk-question-sel);
+	--nk-sel-tx: var(--tpc-nk-question-sel-tx);
+	--nk-both: var(--tpc-nk-question-both);
+	--nk-both-tx: var(--tpc-nk-question-both-tx);
+	--nk-mark-ground: var(--tpc-nk-question-mark);
+	--nk-mark-tx: var(--tpc-nk-question-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="question"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-question-both-head);
+}
+html .nk-callout[data-nk-kind="example"] {
+	--nk-sel: var(--tpc-nk-example-sel);
+	--nk-sel-tx: var(--tpc-nk-example-sel-tx);
+	--nk-both: var(--tpc-nk-example-both);
+	--nk-both-tx: var(--tpc-nk-example-both-tx);
+	--nk-mark-ground: var(--tpc-nk-example-mark);
+	--nk-mark-tx: var(--tpc-nk-example-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-tint-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-tint-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-tint-link-visited);
+}
+html .nk-callout[data-nk-kind="example"] > .nk-callout-head {
+	--nk-both: var(--tpc-nk-example-both-head);
+}
+html table:is(.thead-red, .thead-danger) {
+	--nk-sel: var(--tpc-nk-thead-red-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-red-sel-tx);
+	--nk-both: var(--tpc-nk-thead-red-both);
+	--nk-both-tx: var(--tpc-nk-thead-red-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-red-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-red-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-orange {
+	--nk-sel: var(--tpc-nk-thead-orange-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-orange-sel-tx);
+	--nk-both: var(--tpc-nk-thead-orange-both);
+	--nk-both-tx: var(--tpc-nk-thead-orange-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-orange-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-orange-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-yellow, .thead-warning) {
+	--nk-sel: var(--tpc-nk-thead-yellow-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-yellow-sel-tx);
+	--nk-both: var(--tpc-nk-thead-yellow-both);
+	--nk-both-tx: var(--tpc-nk-thead-yellow-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-yellow-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-yellow-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-green, .thead-success) {
+	--nk-sel: var(--tpc-nk-thead-green-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-green-sel-tx);
+	--nk-both: var(--tpc-nk-thead-green-both);
+	--nk-both-tx: var(--tpc-nk-thead-green-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-green-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-green-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-cyan, .thead-info) {
+	--nk-sel: var(--tpc-nk-thead-cyan-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-cyan-sel-tx);
+	--nk-both: var(--tpc-nk-thead-cyan-both);
+	--nk-both-tx: var(--tpc-nk-thead-cyan-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-cyan-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-cyan-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table:is(.thead-blue, .thead-primary) {
+	--nk-sel: var(--tpc-nk-thead-blue-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-blue-sel-tx);
+	--nk-both: var(--tpc-nk-thead-blue-both);
+	--nk-both-tx: var(--tpc-nk-thead-blue-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-blue-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-blue-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-purple {
+	--nk-sel: var(--tpc-nk-thead-purple-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-purple-sel-tx);
+	--nk-both: var(--tpc-nk-thead-purple-both);
+	--nk-both-tx: var(--tpc-nk-thead-purple-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-purple-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-purple-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-magenta {
+	--nk-sel: var(--tpc-nk-thead-magenta-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-magenta-sel-tx);
+	--nk-both: var(--tpc-nk-thead-magenta-both);
+	--nk-both-tx: var(--tpc-nk-thead-magenta-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-magenta-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-magenta-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-thead-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-thead-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-thead-link-visited);
+}
+html table.thead-strong {
+	--nk-sel: var(--tpc-nk-thead-strong-sel);
+	--nk-sel-tx: var(--tpc-nk-thead-strong-sel-tx);
+	--nk-both: var(--tpc-nk-thead-strong-both);
+	--nk-both-tx: var(--tpc-nk-thead-strong-both-tx);
+	--nk-mark-ground: var(--tpc-nk-thead-strong-mark);
+	--nk-mark-tx: var(--tpc-nk-thead-strong-mark-tx);
+	--nk-mark-link: var(--tpc-nk-mark-strong-link);
+	--nk-mark-link-ext: var(--tpc-nk-mark-strong-link-ext);
+	--nk-mark-link-visited: var(--tpc-nk-mark-strong-link-visited);
+}
+html table.thead-strong > thead {
+	--nk-both: var(--tpc-nk-thead-strong-both-head);
+}
+html table.thead-strong > tfoot {
+	--nk-both: var(--tpc-nk-thead-strong-both-foot);
+}
+/* The differences between tiddlers: still green when added, red when removed, within the selection */
+html .tc-diff-insert {
+	--nk-sel: var(--tpc-nk-insert-sel);
+	--nk-sel-tx: var(--tpc-nk-insert-sel-tx);
+}
+html .tc-diff-delete {
+	--nk-sel: var(--tpc-nk-delete-sel);
+	--nk-sel-tx: var(--tpc-nk-delete-sel-tx);
+}
+/* The highlighted text. A code in it has its very ground, its frame alone tells it apart. A passage whose author gave a ground of
+   its own keeps it */
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
+	--nk-sel: var(--nk-both);
+	--nk-sel-tx: var(--nk-both-tx);
+	--nk-mark-bg: var(--nk-mark-ground);
+	--nk-inline-tone: var(--nk-mark-tx);
+	--nk-inline-ground: transparent;
+	color: var(--nk-mark-tx);
+}
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])) {
+	color: var(--nk-mark-link);
+}
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink-external:is(:link, :hover) {
+	color: var(--nk-mark-link-ext);
+}
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) a.tc-tiddlylink-external:visited {
+	color: var(--nk-mark-link-visited);
+}
+<%endif%>

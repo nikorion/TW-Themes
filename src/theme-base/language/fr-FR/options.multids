@@ -1,0 +1,21 @@
+title: $:/plugins/nikorion/theme-base/language/fr-FR/
+type: text/vnd.tiddlywiki
+
+Options/Heading: Apparence
+Options/Intro: Le thème utilisé décide de ce qui est coché. Ce que vous choisissez ici l’emporte sur lui, dans tous les thèmes.
+Options/Reset: Revenir aux choix du thème
+Options/Text: Texte
+Options/CodeColour: Code dans le texte à la couleur de la palette (rose avec Vanilla), sinon à la couleur du texte
+Options/LinkIcons: Une icône après chaque lien ; sans elle, seuls les liens vers d’autres sites sont soulignés, comme dans TiddlyWiki
+Options/Fonts: Les polices Noto Sans et JetBrains Mono, sinon celles de votre système
+Options/Tables: Tableaux en tuiles, sans traits, qui prennent toute la largeur avant de défiler
+Options/ShortDate: Date courte sous le titre (« modifié le 30 décembre 2026 »), sinon la date et l’heure de TiddlyWiki
+Options/Width: Longueur des lignes :
+Options/WidthFull: Aussi larges que le tiddler
+Options/WidthColumn: 90 caractères au plus, dans un tiddler qui garde sa largeur
+Options/WidthSheet: 90 caractères au plus, dans un tiddler centré, ajusté à son contenu
+Options/Interface: Interface
+Options/Relief: Relief : champs en creux, boutons en relief
+Options/IconButtons: Icônes : une double flèche devant le titre pour replier un tiddler, un plus pour ajouter un tag ou un champ
+Options/SidebarCentred: Titre du wiki et boutons au milieu de la barre latérale
+Options/SidebarPanel: Barre latérale sur un gris clair, avec la recherche et les onglets toujours visibles (disposition standard seulement)

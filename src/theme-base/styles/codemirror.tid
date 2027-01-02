@@ -1,0 +1,624 @@
+created: 20261209160000000
+creator: nikorion
+modified: 20261224210000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/codemirror
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef conditional
+
+/* The CodeMirror 6 editor (plugin nikorion Editor) in the colours of Flexoki, like the
+   highlight.js code of styles/highlight. It puts stable classes on the tokens (tok-keyword,
+   tok-heading…, the classHighlighter of @lezer/highlight). The custom property
+   --codemirror-6-tok-colours below tells it that this sheet colours them: with its option "Follow
+   the TiddlyWiki theme" ($:/config/nikorion/editor/followTheme) on "auto", the default, it then
+   loads neither One Dark nor GitHub Light, and these rules alone colour the editor; with another
+   palette the property is gone and the editor goes back to the colours of the plugin. Forced to
+   "no", these rules still win (more specific), the generated classes of those themes underneath.
+   Token colours: the nk-hl-* keys, checked by scripts/folio-palettes.mjs on the
+   background of the code and the editor (inset: 7:1, APCA Lc 75; comments Lc 60). Surfaces: Vanilla
+   keys, as in styles/editor. With a palette without the hl keys nothing is emitted, and
+   the editor keeps the colours of the plugin.
+   Selectors start with "html .cm-editor": the base theme of CodeMirror scopes its rules with a
+   generated class (.ͼ1 .cm-gutters…), one class and an element outweigh it. */
+<%if [{$:/palette}indexes[]match[nk-hl-keyword]] %>
+html:root {
+	--codemirror-6-tok-colours: nikorion;
+}
+
+/* ---------- Surfaces ---------- */
+html .cm-editor {
+	background-color: var(--tpc-tiddler-editor-background);
+	color: var(--tpc-foreground);
+	border: 1px solid var(--tpc-tiddler-editor-border);
+	border-radius: var(--nk-radius-l);
+	--indent-marker-bg-color: color-mix(in srgb, var(--tpc-foreground) 12%, var(--tpc-tiddler-editor-background));
+	--indent-marker-active-bg-color: color-mix(in srgb, var(--tpc-foreground) 30%, var(--tpc-tiddler-editor-background));
+}
+/* Focus: the outline of the other edit fields (styles/focus), 2px of the primary colour 3px inside,
+   on the background of the field, so that the border stays visible (WCAG 2.4.13). */
+html .cm-editor.cm-focused {
+	outline: 2px solid var(--tpc-primary);
+	outline-offset: 0;
+	/* the glow of an active element (styles/focus); a box shadow: a filter would move the tooltips,
+	   fixed to the window */
+	box-shadow: 0 0 6px var(--tpc-nk-glow, transparent), 0 1px 2px var(--tpc-nk-lift, transparent), 0 3px 10px var(--tpc-nk-lift, transparent);
+}
+@media (forced-colors: active) {
+	html .cm-editor.cm-focused {
+		outline-color: Highlight;
+	}
+}
+/* The fork wraps the editor in a box with "overflow: auto" in its style attribute, which cut the
+   focus ring, drawn outside, but at its corners. The editor scrolls itself (cm-scroller). */
+html div.tc-edit-texteditor:has(> .cm-editor) {
+	overflow: visible !important;
+}
+/* In the control panel, among one-line fields: the same frame as theirs: flush with the start of the cell, 8px short at the end (compact
+   drawing, styles/controls), and their radius. */
+@media not all and (any-pointer: coarse) {
+	html .tc-control-panel div.tc-edit-texteditor > .cm-editor {
+		margin: 4px 8px 4px 0;
+		border-radius: var(--nk-radius-button);
+		/* 36px for one line, as the drawn one-line fields */
+		min-height: 36px;
+	}
+	html .tc-control-panel div.tc-edit-texteditor > .cm-editor .cm-content {
+		padding-block: 4px;
+	}
+}
+/* Same rhythm as the editor of the core (styles/editor): line height 1.6, 8 x 10 px of padding. */
+html .cm-editor .cm-scroller {
+	line-height: 1.6;
+}
+html .cm-editor .cm-content {
+	--nk-tok: var(--tpc-foreground); /* colour of the text, then of each token */
+	padding: 8px 0;
+}
+html .cm-editor .cm-line {
+	padding: 0 10px 0 10px;
+}
+
+/* Gutter: the fork makes it transparent and borderless (!important), so it lies on the background
+   of the editor. Line numbers muted (secondary text: very-muted-foreground fell under 4.5:1 on the
+   light editor), the number of the current line in the colour of the text. */
+html .cm-editor .cm-gutters {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+}
+html .cm-editor .cm-lineNumbers .cm-gutterElement {
+	padding: 0 6px 0 8px;
+}
+html .cm-editor .cm-activeLineGutter {
+	background-color: transparent;
+	color: var(--tpc-foreground);
+}
+html .cm-editor .cm-foldGutter .cm-gutterElement {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+}
+
+/* Current line: the background of the tiddler, half-way. In the light palette it is lighter than
+   the editor (paper on inset) and raises the contrast of the tokens, checked at 7:1 on the editor;
+   a wash of the text colour darkened it and pushed them under 7:1. In the dark palette it is a
+   little lighter than the editor, the tokens keep a wide margin there (9:1 and more). */
+html .cm-editor .cm-activeLine {
+	background-color: transparent;
+	color: inherit; /* the fork gives it the body text, brighter than the editor text in dark mode */
+}
+/* This background is drawn under the selection (layer -2 of CodeMirror), itself under the text: on
+   the line itself it veiled the selection, paler on one line than on several. The lines are already
+   positioned, and the marks of the indents use ::before. */
+html .cm-editor .cm-activeLine::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -3;
+	background-color: color-mix(in srgb, var(--tpc-background) 60%, transparent);
+	pointer-events: none;
+}
+
+/* Cursor and selection. The fork draws the cursor and the outlines of the search matches and of
+   the matching brackets in the current colour, with !important: the cursor takes the colour of
+   the text from the editor, the outlines that of the token they surround.
+   A palette whose selection is a solid colour under light text gives the editor a softer one
+   (nk-editor-selection-bg), and a colour for the text on it (nk-editor-selection-tx): each token keeps
+   60% of its own, a pastel of it; "initial" there leaves the tokens as they are. The tokens give their
+   colour in --nk-tok: in ::selection, Chrome turns a color-mix of currentColor to grey. !important:
+   the fork has color: inherit !important. */
+<%if [{$:/palette}indexes[]match[nk-editor-selection-tx]] %>
+html .cm-editor .cm-content::selection,
+html .cm-editor .cm-content ::selection {
+	color: color-mix(in srgb, var(--nk-tok) 60%, var(--tpc-nk-editor-selection-tx, var(--nk-tok))) !important;
+}
+<%endif%>
+html .cm-editor .cm-selectionBackground,
+html .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background));
+}
+/* The other occurrences of the selected word: a hint, well under the selection itself. The mark is
+   around the tokens: its fill colour reaches them, where its colour would not, mixed
+   with the colour of each. */
+html .cm-editor .cm-selectionMatch {
+	-webkit-text-fill-color: color-mix(in srgb, currentColor 60%, var(--tpc-nk-editor-selection-tx, currentColor));
+	background-color: var(--tpc-nk-editor-match-bg, color-mix(in srgb, var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) 35%, transparent));
+}
+html .cm-editor .cm-snippetField {
+	background-color: color-mix(in srgb, var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) 55%, transparent);
+}
+html .cm-editor .cm-searchMatch {
+	background-color: var(--tpc-highlight-background);
+}
+/* the colour of the highlight, whatever the token: those of the code are made for the editor */
+html .cm-editor .cm-scroller .cm-searchMatch:not(.cm-searchMatch-selected),
+html .cm-editor .cm-scroller .cm-searchMatch:not(.cm-searchMatch-selected) [class*="tok-"] {
+	color: var(--tpc-highlight-foreground);
+}
+html .cm-editor .cm-searchMatch-selected {
+	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background));
+}
+html .cm-editor .cm-matchingBracket {
+	background-color: color-mix(in srgb, var(--tpc-foreground) 14%, transparent);
+}
+html .cm-editor .cm-nonmatchingBracket,
+html .cm-editor .cm-specialChar {
+	color: var(--tpc-nk-hl-invalid);
+}
+html .cm-editor .cm-placeholder {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+}
+html .cm-editor .cm-trailingSpace {
+	background-color: color-mix(in srgb, var(--tpc-nk-hl-invalid) 25%, transparent);
+}
+
+/* Search panel and the other panels: part of the editor, on its ground, a hairline between them and the text; the
+   fields, buttons and check boxes of the theme (styles/controls), in their compact size. */
+html .cm-editor .cm-panels {
+	background-color: transparent;
+	color: var(--tpc-foreground);
+	font-family: var(--nk-text-font, {{$:/themes/tiddlywiki/vanilla/settings/fontfamily}});
+}
+html .cm-editor .cm-panels-top {
+	border-bottom: 1px solid var(--tpc-nk-ui, var(--tpc-table-border));
+}
+html .cm-editor .cm-panels-bottom {
+	border-top: 1px solid var(--tpc-nk-ui, var(--tpc-table-border));
+}
+/* the frame of the fields: styles/controls, 4px inside the box with a mouse, hence the margin */
+html .cm-editor .cm-panels .cm-textfield {
+	box-sizing: border-box;
+	padding-block: 2px;
+	background-color: var(--tpc-background);
+	color: var(--tpc-foreground);
+	font-family: inherit;
+}
+@media not all and (any-pointer: coarse) {
+	html .cm-editor .cm-panel.cm-search {
+		row-gap: 0;
+	}
+	html .cm-editor .cm-panel.cm-search > .cm-textfield {
+		height: 40px;
+		min-height: 40px;
+		margin: 0 -4px;
+	}
+}
+html .cm-editor .cm-panels label {
+	display: inline-flex;
+	align-items: center;
+}
+html .cm-editor .cm-panels label input[type="checkbox"] {
+	margin: 0 0.35em 0 0;
+}
+html .cm-editor .cm-panels .cm-button {
+	min-width: 0;
+	min-height: 32px;
+	padding: 2px 12px;
+	background: var(--nk-button-background);
+	color: var(--nk-button-foreground);
+	border: 1px solid var(--nk-button-border);
+	border-radius: var(--nk-radius-button);
+	font-family: inherit;
+	font-weight: 600;
+}
+html .cm-editor .cm-panels .cm-button:hover {
+	background: var(--nk-button-hover);
+}
+html .cm-editor .cm-panels .cm-button:active {
+	background: var(--nk-button-active);
+}
+html .cm-editor .cm-panels button[name="close"][name] {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	min-height: 32px;
+	padding: 0;
+	background: none;
+	color: var(--tpc-tiddler-controls-foreground);
+	border: none;
+	border-radius: var(--nk-radius-m);
+	box-shadow: none;
+	font: 400 22px/1 var(--nk-text-font, {{$:/themes/tiddlywiki/vanilla/settings/fontfamily}});
+}
+html .cm-editor .cm-panels button[name="close"][name]:hover {
+	background-color: var(--tpc-tab-background);
+}
+@media (any-pointer: coarse) {
+	html .cm-editor .cm-panels :is(.cm-textfield, .cm-button, button[name="close"][name]) {
+		min-width: 44px;
+		min-height: 44px;
+	}
+	html .cm-editor .cm-panels label {
+		padding-block: 10px;
+	}
+}
+
+/* ---------- Completion and other pop-ups ----------
+   The drop-down menus of the wiki: their background and border, a rounded corner and a soft shadow
+   so that the list stands out from the editor it covers. The chosen item takes the neutral surface
+   and the bar of the other lists (styles/controls; request of the user, 2026-12-27). The plugin mounts these pop-ups next to the editor,
+   not inside it (in a sibling with the theme classes of CodeMirror, within .tc-edit-texteditor):
+   hence the second scope. The fork removes their border with !important: the hairline is drawn as
+   an outline instead, inside the box (it follows the rounded corners). */
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip {
+	background-color: var(--tpc-dropdown-background);
+	color: var(--tpc-foreground);
+	outline: 1px solid var(--tpc-dropdown-border);
+	outline-offset: -1px;
+	border-radius: var(--nk-radius-l);
+	box-shadow: 0 4px 14px color-mix(in srgb, var(--tpc-foreground) 14%, transparent);
+	overflow: hidden;
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip .cm-tooltip-arrow::before {
+	border-top-color: var(--tpc-dropdown-border);
+	border-bottom-color: var(--tpc-dropdown-border);
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip .cm-tooltip-arrow::after {
+	border-top-color: var(--tpc-dropdown-background);
+	border-bottom-color: var(--tpc-dropdown-background);
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-section:not(:first-child) {
+	border-top: 1px solid var(--tpc-dropdown-border);
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+	padding: 4px 8px;
+	line-height: 1.4;
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-tooltip-autocomplete > ul > completion-section {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+	border-bottom: 1px solid var(--tpc-dropdown-border);
+	opacity: 1;
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-autocomplete ul li[aria-selected] {
+	background: var(--tpc-tab-background);
+	color: var(--tpc-foreground);
+	box-shadow: inset 3px 0 0 var(--tpc-primary);
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-autocomplete-disabled ul li[aria-selected] {
+	background: var(--tpc-tab-background);
+	color: var(--tpc-foreground);
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-completionDetail {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip-autocomplete ul li[aria-selected] .cm-completionDetail {
+	color: inherit;
+}
+html :is(.cm-editor, .tc-edit-texteditor) .cm-tooltip.cm-completionInfo {
+	background-color: var(--tpc-dropdown-background);
+	color: var(--tpc-foreground);
+	outline: 1px solid var(--tpc-dropdown-border);
+	outline-offset: -1px;
+}
+
+/* ---------- Syntax ----------
+   Same kinds as styles/highlight (the Mappings table of Flexoki). WikiText first: headings in the
+   colour of the sections of highlight.js, bold and italic only by their weight and slant. */
+/* Bold tokens: Medium (500) in dark mode, where the Bold of JetBrains Mono glared (key
+   nk-editor-bold of the palette, 2026-12-12); Bold in light mode. */
+html .cm-editor .tok-heading {
+	--nk-tok: var(--tpc-nk-hl-constant);
+	color: var(--nk-tok);
+	font-weight: var(--tpc-nk-editor-bold, 600);
+}
+html .cm-editor .tok-strong {
+	font-weight: var(--tpc-nk-editor-bold, 700);
+}
+html .cm-editor .tok-emphasis {
+	font-style: italic;
+}
+html .cm-editor .tok-link,
+html .cm-editor .tok-url {
+	--nk-tok: var(--tpc-nk-hl-variable);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-comment {
+	--nk-tok: var(--tpc-nk-hl-comment);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-punctuation,
+html .cm-editor .tok-operator {
+	--nk-tok: var(--tpc-nk-hl-punct);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-keyword,
+html .cm-editor .tok-inserted {
+	--nk-tok: var(--tpc-nk-hl-keyword);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-string,
+html .cm-editor .tok-string2 {
+	--nk-tok: var(--tpc-nk-hl-string);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-number {
+	--nk-tok: var(--tpc-nk-hl-number);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-className,
+html .cm-editor .tok-macroName,
+html .cm-editor .tok-variableName.tok-definition {
+	--nk-tok: var(--tpc-nk-hl-function);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-atom,
+html .cm-editor .tok-bool,
+html .cm-editor .tok-literal,
+html .cm-editor .tok-typeName {
+	--nk-tok: var(--tpc-nk-hl-constant);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-variableName,
+html .cm-editor .tok-variableName2,
+html .cm-editor .tok-propertyName,
+html .cm-editor .tok-labelName {
+	--nk-tok: var(--tpc-nk-hl-variable);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-invalid,
+html .cm-editor .tok-deleted {
+	--nk-tok: var(--tpc-nk-hl-invalid);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-meta,
+html .cm-editor .tok-namespace {
+	--nk-tok: var(--tpc-nk-hl-feature);
+	color: var(--nk-tok);
+}
+
+/* ---------- Alignment with the reading view (styles/highlight) ----------
+   highlight.js leaves plain what it does not name (variables, most punctuation), Lezer names every
+   token: the editor is brought back to the colours of the view, language by language, typed tiddlers
+   and ``` blocks alike. The classes tok-lang-*, tok-function, tok-self… come from the nikorion
+   fork. */
+html .cm-editor .tok-punctuation,
+html .cm-editor .tok-operator,
+html .cm-editor [class*="rainbow-bracket-"],
+html .cm-editor [class*="rainbow-bracket-"] > span {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-json.tok-punctuation,
+html .cm-editor .tok-lang-json[class*="rainbow-bracket-"],
+html .cm-editor .tok-lang-json > [class*="rainbow-bracket-"],
+html .cm-editor [class*="rainbow-bracket-"] > .tok-lang-json.tok-punctuation,
+html .cm-editor [data-language="json"] [class*="rainbow-bracket-"],
+html .cm-editor [data-language="json"] [class*="rainbow-bracket-"] > span {
+	--nk-tok: var(--tpc-nk-hl-punct);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-json.tok-bool,
+html .cm-editor .tok-lang-json.tok-null {
+	--nk-tok: var(--tpc-nk-hl-keyword);
+	color: var(--nk-tok);
+}
+
+/* JavaScript: variables plain (properties keep the variable colour, like .hljs-property), "this" as a
+   variable, functions as functions, null as a constant */
+html .cm-editor .tok-lang-javascript.tok-variableName {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-javascript.tok-self {
+	--nk-tok: var(--tpc-nk-hl-variable);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-javascript.tok-function {
+	--nk-tok: var(--tpc-nk-hl-function);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-javascript.tok-null {
+	--nk-tok: var(--tpc-nk-hl-constant);
+	color: var(--nk-tok);
+}
+
+/* CSS */
+html .cm-editor .tok-lang-css.tok-variableName,
+html .cm-editor .tok-lang-css.tok-atom {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-css.tok-tagname {
+	--nk-tok: var(--tpc-nk-hl-keyword);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-css.tok-labelName {
+	--nk-tok: var(--tpc-nk-hl-function);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-css.tok-unit,
+html .cm-editor .tok-lang-css.tok-color {
+	--nk-tok: var(--tpc-nk-hl-number);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-css.tok-pseudo,
+html .cm-editor .tok-lang-css.tok-attribute,
+html .cm-editor .tok-lang-css.tok-modifier,
+html .cm-editor .tok-lang-css.tok-opkeyword {
+	--nk-tok: var(--tpc-nk-hl-feature);
+	color: var(--nk-tok);
+}
+
+/* HTML: element names like the attributes (.hljs-name), brackets of the tags too (.hljs-tag) */
+html .cm-editor .tok-lang-html.tok-tagname,
+html .cm-editor .tok-lang-html.tok-punctuation {
+	--nk-tok: var(--tpc-nk-hl-variable);
+	color: var(--nk-tok);
+}
+
+/* Code blocks: analysed by highlight.js, as in the notes, and coloured by styles/highlight. The marks of highlight.js
+   stand around those of CodeMirror, colourless there: what highlight.js leaves plain is plain. */
+html:root body .cm-editor .cm-line.hljs[class] {
+	padding: 0 10px;
+	background: none;
+	color: var(--tpc-foreground);
+	font-weight: 400;
+	font-style: normal;
+}
+html:root body .cm-editor .hljs[class] :is([class*="tok-"], [class*="rainbow-bracket-"], .cm-tw-code)[class][class] {
+	color: inherit;
+	font-weight: inherit;
+	font-style: inherit;
+	background: none;
+}
+
+/* WikiText (the fork analyses it with the parser of TiddlyWiki): elements and widgets like HTML,
+   operators of filters like functions, their run prefixes like keywords; markup (the '' of bold,
+   the [[ of a link, the <% of a condition…) in the grey of punctuation, inside a heading too. */
+html .cm-editor .tok-lang-tiddlywiki.tok-tagname,
+html .cm-editor .tok-lang-tiddlywiki.tok-widget,
+html .cm-editor .tok-lang-tiddlywiki.tok-attribute {
+	--nk-tok: var(--tpc-nk-hl-variable);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-function {
+	--nk-tok: var(--tpc-nk-hl-function);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-opkeyword {
+	--nk-tok: var(--tpc-nk-hl-keyword);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark {
+	--nk-tok: var(--tpc-nk-hl-punct);
+	color: var(--nk-tok);
+}
+/* The marks of the lists look like the bullets and the numbers of the note (request of the user, 2026-12-30): the
+   colour of the text, unless the theme gives the bullets another one, level by level (--nk-bullet, -2, -3) */
+html .cm-editor .tok-lang-tiddlywiki.tok-mark:is(.tok-bullet, .tok-list-number) {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark.tok-bullet {
+	--nk-tok: var(--nk-bullet, var(--tpc-foreground));
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark.tok-bullet2 {
+	--nk-tok: var(--nk-bullet-2, var(--tpc-foreground));
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-mark.tok-bullet3 {
+	--nk-tok: var(--nk-bullet-3, var(--tpc-foreground));
+}
+/* Code mode shows the syntax by colour, weight, slant and stroke only (choice of the user, 2026-12-28): no ground behind
+   inline code, no smaller nor shifted superscript and subscript, which belong to the layout, so to the prose mode. Inline
+   code has the colour it has in the notes. The WikiText blocks of the notes do the same (styles/highlight). */
+html .cm-editor .tok-comment {
+	font-style: italic;
+}
+html .cm-editor .tok-lang-tiddlywiki.tok-monospace:not(.tok-mark) {
+	--nk-tok: var(--tpc-code-foreground);
+	color: var(--nk-tok);
+}
+/* Prose mode (class cm-tw-prose of the fork, request of the user, 2026-12-20): the colours of the
+   reading view, the code in the text (cm-tw-code) keeping those of the editor. Text and headings in
+   the colour of the text of the view,
+   bold in the weight of the view, links in the colour and weight of the links of the text. */
+html .cm-editor.cm-tw-prose .cm-line {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+html .cm-editor.cm-tw-prose .cm-tw-code {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+/* Inline code of the text as in the view (its frame and ground: styles/typography; request of the user, 2026-12-24);
+   its marks stay visible inside. In a code block, it keeps the look of the code mode. */
+html .cm-editor.cm-tw-prose .cm-tw-inline-code {
+	--nk-tok: color-mix(in srgb, var(--nk-inline-tone) var(--nk-inline-tint, 30%), var(--tpc-foreground));
+	color: var(--nk-tok);
+}
+html .cm-editor.cm-tw-prose .cm-tw-highlight .cm-tw-inline-code {
+	--nk-tok: var(--tpc-highlight-foreground);
+}
+/* its marks too: their grey is made for the ground of the editor, not for the highlighter */
+html .cm-editor.cm-tw-prose .cm-tw-highlight .cm-tw-inline-code .tok-lang-tiddlywiki.tok-mark {
+	--nk-tok: var(--tpc-highlight-foreground);
+}
+html .cm-editor.cm-tw-prose .cm-tw-inline-code .tok-monospace:not(.tok-mark) {
+	color: inherit;
+}
+html .cm-editor.cm-tw-prose .tok-heading:not(.tok-mark, .cm-tw-code *) {
+	--nk-tok: var(--tpc-foreground);
+	color: var(--nk-tok);
+}
+html .cm-editor.cm-tw-prose .tok-link:not(.tok-mark, .cm-tw-code *) {
+	--nk-tok: var(--tpc-tiddler-link-foreground);
+	color: var(--nk-tok);
+	font-weight: 500;
+}
+/* @@…@@: the highlighted text of the view (its ground and colour come from the editor plugin), its links too */
+html .cm-editor.cm-tw-prose .cm-tw-highlight {
+	--nk-tok: var(--tpc-highlight-foreground);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	margin-inline: -1px;
+	padding: 0.131em 2px; /* as tall as in the note (faces/noto-sans): 1.625em instead of 1.362em */
+}
+html .cm-editor.cm-tw-prose .cm-tw-highlight .tok-link:not(.tok-mark, .cm-tw-code *) {
+	--nk-tok: var(--tpc-nk-mark-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground)));
+	color: var(--nk-tok);
+}
+html .cm-editor.cm-tw-prose .cm-content .cm-tw-highlight::selection,
+html .cm-editor.cm-tw-prose .cm-content .cm-tw-highlight ::selection {
+	background-color: var(--tpc-nk-editor-selection-bg, var(--tpc-selection-background)) !important;
+}
+<%endif%>
+/* Prose mode, the forms of the reading view (styles/typography), whatever the palette: text at the
+   size of the body text, headings in the sizes of h1 to h6, the serif of the view for h1 to h3,
+   bold in bold (the Medium of the editor was for the monospace). The code in the text keeps its
+   font, its x-height brought to that of the text as in the view. Lines get taller with their
+   heading: the markup stays visible, nothing is hidden. */
+html .cm-editor.cm-tw-prose .cm-line {
+	font-size: var(--tp-body-font-size, 1rem);
+}
+html .cm-editor.cm-tw-prose .cm-tw-code {
+	font-size-adjust: 0.536;
+}
+html .cm-editor.cm-tw-prose .tok-strong:not(.tok-heading) {
+	font-weight: 700;
+}
+html .cm-editor.cm-tw-prose .tok-heading {
+	font-weight: inherit;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading:is(.cm-tw-heading1, .cm-tw-heading2, .cm-tw-heading3) {
+	font-family: var(--nk-heading-font, var(--nk-text-font, {{$:/themes/tiddlywiki/vanilla/settings/fontfamily}}));
+	font-size-adjust: none;
+	font-weight: 400;
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading:is(.cm-tw-heading4, .cm-tw-heading5, .cm-tw-heading6) {
+	font-weight: 600;
+	line-height: 1.4;
+}
+html .cm-editor.cm-tw-prose .cm-tw-heading1 { font-size: calc(var(--tp-body-font-size, 1rem) * var(--nk-h1-size)); line-height: 1.2; }
+html .cm-editor.cm-tw-prose .cm-tw-heading2 { font-size: calc(var(--tp-body-font-size, 1rem) * var(--nk-h2-size)); line-height: 1.25; }
+html .cm-editor.cm-tw-prose .cm-tw-heading3 { font-size: calc(var(--tp-body-font-size, 1rem) * var(--nk-h3-size)); line-height: 1.3; }
+html .cm-editor.cm-tw-prose .cm-tw-heading4 { font-size: calc(var(--tp-body-font-size, 1rem) * 1.02); }
+html .cm-editor.cm-tw-prose .cm-tw-heading5 { font-size: calc(var(--tp-body-font-size, 1rem) * 0.95); }
+html .cm-editor.cm-tw-prose .cm-tw-heading6 { font-size: calc(var(--tp-body-font-size, 1rem) * 0.9); }
+html .cm-editor .tok-underline {
+	text-decoration: underline;
+}
+html .cm-editor .tok-strikethrough {
+	text-decoration: line-through;
+}

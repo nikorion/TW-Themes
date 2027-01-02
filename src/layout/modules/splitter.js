@@ -12,11 +12,11 @@ exports.after = ["startup"];
 exports.synchronous = true;
 
 /*
- * The two lines dragged to share a width: between the sidebar and the story river, and between the
- * text and the preview of a draft.
+ * The line dragged to share a width between the sidebar and the story river. That of the preview of a draft is in
+ * nikorion Theme Base.
  *
  * All of the geometry is in the stylesheet, relative to the metrics of the theme: this module only
- * sets a variable on the root element for each line, the distance from its rest position (positive to
+ * sets a variable on the root element, the distance of the line from its rest position (positive to
  * the right, 0px at rest). So the rest position is always that of the theme, and going back to it is
  * setting the shift to 0. The shift is kept in one configuration tiddler, written once at the end of
  * a move and deleted at rest; no stylesheet reads it, so that a move never recomputes the
@@ -27,8 +27,6 @@ const pages = require("$:/plugins/nikorion/layout/pages.js"),
 	RIVER_MIN = 460, // px, narrowest story river, its margins included, where the theme sets no length of line
 	SIDEBAR_MIN = 260, // px, narrowest sidebar
 	SIDEBAR_SHARE = 0.5, // of the window, widest sidebar
-	TEXT_MIN = 360, // px, narrowest text beside its preview (styles/editor.css has the same two limits)
-	PREVIEW_MIN = 300, // px, narrowest preview
 	SAMPLES = 2, // positions of the pointer averaged, one per frame
 	LAG = 25, // ms, time constant of the delay behind the pointer
 	MAGNET = 10, // px, distance at which the rest position catches the line
@@ -149,33 +147,7 @@ const sidebarLine = {
 			};
 		}
 	},
-	editorLine = {
-		selector: ".nk-layout-editor-line",
-		variable: "--nk-layout-editor-shift",
-		title: "$:/config/nikorion/layout/editor-shift",
-		wanted: 0, current: 0, frame: null, lastTime: 0,
-		measure(line, node) {
-			const handle = node || query(line.selector),
-				editor = handle && handle.closest(".tc-tiddler-editor"),
-				preview = editor && editor.querySelector(".tc-tiddler-preview-preview");
-			if(!preview) {
-				return null;
-			}
-			// The stylesheet has limits of its own, for a narrower window: the width at rest is read, not deduced
-			const width = widthOf(preview);
-			root.style.setProperty(line.variable, "0px");
-			const rest = widthOf(preview);
-			root.style.setProperty(line.variable, line.current.toFixed(1) + "px");
-			return {
-				min: Math.min(0, Math.round(rest + handle.offsetWidth + TEXT_MIN - editor.clientWidth)),
-				max: Math.max(0, Math.round(rest - PREVIEW_MIN)),
-				width: width,
-				shown: rest - width, // the shift really on display
-				grows: -1
-			};
-		}
-	},
-	LINES = [sidebarLine, editorLine];
+	LINES = [sidebarLine];
 
 /* The line under an event, and its element */
 function lineOf(event) {
@@ -196,12 +168,12 @@ function display(line, value) {
 	}
 }
 
-/* Width shared by the line, in pixels: that of the sidebar, that of the preview */
+/* Width of the sidebar, in pixels */
 function updateAria(line, node) {
 	const splitter = node || query(line.selector),
 		range = splitter && line.measure(line, splitter);
 	if(range) {
-		const shift = range.shown === undefined ? line.current : range.shown,
+		const shift = line.current,
 			ends = [range.width + (range.min - shift) * range.grows, range.width + (range.max - shift) * range.grows];
 		splitter.setAttribute("aria-valuemin", Math.round(Math.min(...ends)));
 		splitter.setAttribute("aria-valuemax", Math.round(Math.max(...ends)));
@@ -292,9 +264,6 @@ function listen() {
 		}
 		event.preventDefault();
 		found.node.setPointerCapture(event.pointerId);
-		if(range.shown !== undefined) {
-			display(found.line, range.shown);
-		}
 		const from = found.line.current;
 		drag = {line: found.line, node: found.node, pointerId: event.pointerId, startX: event.clientX, startShift: from, raw: from, samples: [from], range: range};
 		found.node.classList.add("nk-layout-dragged");
@@ -331,7 +300,6 @@ function listen() {
 			updateAria(found.line, found.node);
 		}
 	});
-	// Captured: the editor template has shortcuts of its own on Escape and Enter
 	document.addEventListener("keydown", function(event) {
 		const found = event.ctrlKey || event.altKey || event.metaKey ? null : lineOf(event);
 		if(!found) {
@@ -382,7 +350,6 @@ function updatePages() {
 
 /*
  * A narrower window may leave no room for the shift asked for: it is reduced on display, not forgotten.
- * The stylesheet does it for the line of the editor.
  */
 function fit() {
 	if(!drag) {

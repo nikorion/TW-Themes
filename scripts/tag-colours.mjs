@@ -3,7 +3,7 @@
 //
 // Same names in every palette (nk-tag-<name>), tones of its own: the palette of Kern in dark mode has
 // light text on its tags, so its tones are dark. What a tag stores is the plain colour of
-// src/palettes/tag-colours.json, whatever the palette; a colour outside this list is softened by the
+// src/theme-base/tag-colours.json, whatever the palette; a colour outside this list is softened by the
 // theme to the lightness nk-tag-l, with a chroma of nk-tag-c at most (OKLCH), hue kept.
 //
 // The tones were searched (2026-12-22) to push the two closest ones as far apart as possible, the default
@@ -34,6 +34,15 @@ export const FOLIO_TAGS = {
 			["#FFC6E0", "#FFDAD3", "#FECDA2", "#F4E6A0", "#C1F4C7", "#C0E5FF", "#DEDBFF", "#E6E4DF"]),
 		"nk-tag-l": "0.775", "nk-tag-c": "0.11", "nk-tag-ink": "#100F0F",
 	},
+};
+
+// Dark tones under a white text, for the dark palettes that have it: those of Kern (scripts/kern-palettes.mjs)
+export const DARK_TAGS = {
+	"nk-tag-pink": "#550125", "nk-tag-light-pink": "#772A54", "nk-tag-red": "#543232", "nk-tag-light-red": "#7F2920",
+	"nk-tag-orange": "#491C00", "nk-tag-light-orange": "#6B3B00", "nk-tag-yellow": "#392800", "nk-tag-light-yellow": "#524600",
+	"nk-tag-green": "#003600", "nk-tag-light-green": "#324D36", "nk-tag-blue": "#00264F", "nk-tag-light-blue": "#204585",
+	"nk-tag-purple": "#35155D", "nk-tag-light-purple": "#533E65", "nk-tag-grey": "#2D2B27", "nk-tag-light-grey": "#4A4642",
+	"nk-tag-l": "0.38", "nk-tag-c": "0.08",
 };
 
 // The tones that the softening of any other colour can give, one every 15 degrees of hue

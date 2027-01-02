@@ -1,0 +1,30 @@
+created: 20261227173000000
+creator: nikorion
+modified: 20261227173000000
+modifier: nikorion
+tags: $:/tags/Global
+title: $:/plugins/nikorion/theme-base/procedures/search-matches
+type: text/vnd.tiddlywiki
+
+<!-- Name of a group of search results, after its number (choice of the user, 2026-12-27): "12 title matches:".
+Called by overrides/search-matches-title and -all, which TiddlyWiki shows in $:/core/ui/DefaultSearchResultList:
+configTiddler and userInput come from there. list: field that holds the filter of the group, counted without
+its limit, as the core does in $:/core/ui/SideBarSegments/search. group: Title or All, in
+language/<lang>/search.multids, which has a text for 0, for 1 and for n results; another language keeps the
+text of its own plugin, hidden by these overrides (as overrides/draft-title). -->
+\procedure nk-search-matches(list, group)
+\whitespace trim
+<$let nk-limit="limit\[\d+\]" nk-core-title={{{ [<group>addprefix[$:/language/Search/Matches/]] }}}>
+<$let nk-filter={{{ [<configTiddler>get<list>search-replace:g:regexp<nk-limit>,[]] }}}>
+<$let nk-number={{{ [subfilter<nk-filter>count[]] }}}>
+<$let nk-form={{{ [<nk-number>match[0]] [<nk-number>match[1]] :else[[n]] }}}>
+<span class="nk-search-matches">
+<<nk-number>>
+&#32;
+<$text text={{{ [[$:/language]get[text]get[name]addprefix[$:/plugins/nikorion/theme-base/language/]addsuffix[/Search/]addsuffix<group>addsuffix[/]addsuffix<nk-form>get[text]] :else[[$:/language]get[text]get[text]jsonget[tiddlers],<nk-core-title>,[text]] :else[[$:/plugins/nikorion/theme-base/language/en-GB/Search/]addsuffix<group>addsuffix[/]addsuffix<nk-form>get[text]] }}}/>
+</span>
+</$let>
+</$let>
+</$let>
+</$let>
+\end

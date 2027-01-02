@@ -1,0 +1,62 @@
+created: 20261228030000000
+creator: nikorion
+modified: 20261228030000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/tables-narrow
+type: text/vnd.tiddlywiki
+
+\rules only transcludeinline conditional
+
+<%if [{$:/config/nikorion/theme-base/tables}match[yes]] %>
+/* Where the page is narrow (a phone, or a small window with the sidebar beside it), each name stands above its
+   field, which takes the line: side by side, neither had room. So do the keyboard shortcuts, in three columns; a
+   table of two columns without field keeps them.
+   A sheet of its own, in wikitext, to follow the breakpoint of the sidebar (setting of Vanilla): styles/tables is
+   plain CSS, where no setting can be read. */
+@media (max-width: 480px), (min-width: {{$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint}}) and (max-width: 1400px) {
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table) {
+		--nk-combo-width: min(16rem, 100vw - 124px);
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)) {
+		display: block;
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)):not(.tc-control-panel-setting .tc-table-no-border) {
+		border: 1px solid var(--tpc-table-border);
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)) > :is(thead, tbody, tfoot) {
+		display: block;
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)) tr {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		padding-block: 0.35em;
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)):not(.tc-control-panel-setting .tc-table-no-border) tr:not(:last-child) {
+		border-block-end: 1px solid var(--tpc-table-border);
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)) tr > :is(td, th):nth-child(n) {
+		flex: 0 1 auto;
+		box-sizing: border-box;
+		inline-size: auto;
+		min-inline-size: 0;
+		border: 0;
+		padding-block: 0.2em;
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)) tr:has(td:nth-child(3), input, select, textarea, .cm-editor) > :is(td, th):first-child {
+		flex-basis: 100%;
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(td:nth-child(3), td :is(input, select, textarea, .cm-editor)) tr > td:not(:first-child):has(input, select, textarea, .cm-editor) {
+		flex: 1 1 9em;
+	}
+
+	/* A long hint (styles/tables): under the field, itself under the name */
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	html .tc-tiddler-frame[data-tiddler-title^="$:/"] .tc-control-panel table:not(.tc-edit-fields, .nk-dyntable-container *, .tc-plugin-info-dropdown *, .nk-pm-table):has(> tbody > tr > td:first-child:nth-last-child(2) > br + em) > tbody > tr > td:first-child > br + em {
+		grid-row: 3;
+	}
+}
+<%endif%>

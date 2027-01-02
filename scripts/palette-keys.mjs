@@ -1,5 +1,5 @@
 // The keys of the Vanilla palette, and the role each one takes, for the generated families (Folio:
-// scripts/folio-palettes.mjs; Bristol: scripts/bristol-palettes.mjs).
+// scripts/folio-palettes.mjs; Gamut: scripts/gamut-palettes.mjs).
 
 // Roles of the borders and grounds that no theme reads, the same steps in both families: [hue, light, dark]
 export const PLAIN_ROLES = {

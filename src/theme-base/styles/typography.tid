@@ -1,0 +1,648 @@
+created: 20261209120000000
+creator: nikorion
+modified: 20261230010000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/typography
+type: text/css
+
+/* Typography. Sizes, line heights and font stacks live in the Vanilla settings
+   (overrides/vanilla-settings.multids); this sheet adds what Vanilla has no setting for.
+
+   Font stacks: the text font is Noto Sans, shipped with the theme (styles/fonts); code is in
+   JetBrains Mono, shipped too. The font of the headings is not part of this sheet: a theme may set --nk-heading-font in a file of its own, else the text font. */
+
+/* The x-height of Noto Sans for whatever font shows the text (a script that the shipped subset
+   does not cover, a font that does not load): 16px of Segoe UI would look smaller, under the size
+   APCA asks. The titles in the font of the headings keep their own proportions. */
+html body.tc-body {
+	font-size-adjust: 0.536;
+}
+
+/* Body text at weight 400 in both modes (choice of the user, 2026-12-11; 350 before), 16px in Noto
+   Sans (2026-12-21; 17px in Segoe UI Variable before). Its lower case is 0.536em high, so 16px looks
+   as large as 16.5px of the reference font of APCA, the smallest size APCA gives for Lc 85 at weight
+   400: the dark text must not go below Lc 85 nor below weight 400. */
+.tc-tiddler-body, .tc-tiddler-preview-preview {
+	font-weight: 400;
+}
+/* The preview of the editor at the size of the text it previews (2026-12-12): Vanilla gives the body
+   text size and line height to .tc-tiddler-body only, so the preview was at 16px / 24px instead of
+   16px / 27px, and every size in em with it (headings, measure, cells of the tables). Same selector
+   weight as Vanilla's (frame, element of the frame). Variables of $:/core/stylesheets/custom-properties. */
+.tc-tiddler-frame .tc-tiddler-preview-preview {
+	font-size: var(--tp-body-font-size);
+	line-height: var(--tp-body-line-height);
+}
+
+/* A thin line between the header of a tiddler (title, author and date, tags) and its text, in view
+   mode: it also sets the title apart from the h1 headings of the text, which share its colour and
+   font. Under the title first (request of the user, 2026-12-19), moved below the metadata, which
+   belongs to the header (2026-12-20). Not on a folded tiddler, which has no body. */
+html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body {
+	border-top: 1px solid var(--tpc-nk-title-rule, var(--tpc-tiddler-border));
+	padding-top: 14px;
+}
+html .tc-tiddler-view-frame:has(.tc-subtitle) > .tc-tiddler-body > :first-child {
+	margin-top: 0;
+}
+/* Tags above the author and date (request of the user, 2026-12-20; the order itself is set by
+   overrides/tags-view-template): the tags close to the title, the date above the line. */
+html .tc-tiddler-view-frame .tc-tags-wrapper {
+	margin-block: 4px 8px;
+}
+html .tc-tiddler-view-frame .tc-subtitle {
+	margin-bottom: 14px;
+}
+
+/* Titles. Discretionary ligatures give the Th and Qu of Domitian; fonts without them ignore it. */
+html .tc-site-title,
+html .tc-titlebar .tc-title,
+:is(.tc-tiddler-body,.tc-tiddler-preview-preview) :is(h1, h2, h3) {
+	font-family: var(--nk-heading-font, inherit);
+	font-size-adjust: none;
+	font-weight: 400;
+	font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+
+/* Headings of the tables and labels of the tabs in the font of the headings too (request of the user, 2026-12-19);
+   the x-height adjusted, whichever font is in use. 0.488, not the 0.536 of the text: Domitian
+   (x-height 0.473) then keeps the size Palatino Linotype had here (it declares 0.519, more than it
+   draws, and was enlarged by 3% only). */
+html .tc-tab-buttons > button,
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(th, thead > tr > td) {
+	font-family: var(--nk-heading-font, inherit);
+	font-size-adjust: 0.488;
+}
+
+/* A quiet rule between two parts of a text (request of the user, 2026-12-19). */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) hr {
+	margin-block: 2.2em; /* more room round a rule (request of the user, 2026-12-20) */
+	border: 0;
+	border-top: 1px solid var(--tpc-table-border);
+}
+/* A folding passage ends with the same rule: under its title when closed, under its content when open (request of
+   the user, 2026-12-30). Not the callouts of TW-Components nor the layers of the palette editor, which are details
+   too and have their own frame. */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) details:not(.nk-callout, .nk-pm-layer) {
+	margin-block: 0.5em;
+	padding-block-end: 0.4em;
+	border-block-end: 1px solid var(--tpc-table-border);
+}
+/* The settings of the control panel are set apart by the same rule (request of the user, 2026-12-27): the border
+   Vanilla gives them has the colour of the bar of the quotes, which stood out as an accent. */
+html .tc-control-panel-setting {
+	margin-block-start: 2.2em;
+	padding-block-start: 2.2em;
+	border-top: 1px solid var(--tpc-table-border);
+}
+html .tc-tiddler-frame .tc-control-panel-setting > :is(h1, h2, h3, p):first-child {
+	margin-block-start: 0;
+}
+
+
+/* Headings of the tiddler text follow the TiddlyWiki convention (! = h1, !! = h2…), so that
+   existing wikis need no rewriting. Each level is smaller than the tiddler title (2.35em of the
+   tiddler frame, set by Vanilla) and distinct from the next: no rule under any of them
+   (the only rule is under the tiddler title), h4 to h6 use the text font in semibold. In the control
+   panel and the plugin information too (request of the user, 2026-12-20). The sizes of h1 to h3 are variables:
+   the compact display lowers them (styles/density), and the prose mode of the editor reads them too
+   (styles/codemirror), so that a heading has one size in the note and in the editor. */
+:root,
+.tc-plugin-info {
+	--nk-h1-size: 1.9;
+	--nk-h2-size: 1.5;
+	--nk-h3-size: 1.22;
+	--nk-title-min: 2; /* smallest size of a long tiddler title, in sizes of the text: above h1, and 24px at least, the large text of WCAG */
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--tpc-foreground);
+	text-wrap: balance;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) h1 {
+	font-size: calc(var(--nk-h1-size) * 1em);
+	line-height: 1.2;
+	margin: 0.95em 0 0.4em;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) h2 {
+	font-size: calc(var(--nk-h2-size) * 1em);
+	line-height: 1.25;
+	margin: 1.2em 0 0.45em;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) h3 {
+	font-size: calc(var(--nk-h3-size) * 1em);
+	line-height: 1.3;
+	margin: 1em 0 0.3em;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h4, h5, h6) {
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 1em 0 0.25em;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) h4 { font-size: 1.02em; }
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) h5 { font-size: 0.95em; }
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) h6 { font-size: 0.9em; }
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) > :is(h1, h2, h3, h4, h5, h6):first-child {
+	margin-top: 0;
+}
+
+/* Reading measure: at most 90 characters per line (choice of the user, 2026-12-22: 80, the limit of
+   WCAG 1.4.8, level AAA, before; level AA sets none). The measure is set on the text blocks, not on the tiddler, which
+   may be wider (styles/sheet, where --nk-line-length and the column are). Registered as a length so that an em is resolved
+   once, and headings use the same width as the text under them. */
+@property --nk-measure {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+/* The length of a line (styles/sheet) registered too; here, for <length> would be read as an element in a wikitext sheet.
+    nikorion Layout reads it in pixels, to stop the line of the sidebar before the lines of text get shorter */
+@property --nk-page-width {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --nk-title-overhang { /* read in pixels too, for the long titles */
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@property --nk-line-length {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+.tc-tiddler-body, .tc-tiddler-preview-preview {
+	--nk-measure: var(--nk-line-length);
+}
+/* Muted text smaller than the text around it, 14px in the body (choice of the user, 2026-12-30, on a board; 15px before, with
+   a paler grey, under 7:1): at 7:1 its colour alone hardly sets it apart. Not in italics, which tell a title or a stress; no
+   thinner weight, which would ask for more contrast. The help text of
+   the core too (2026-12-25), which is the same muted text. */
+.tc-muted, .tc-tiddler-help {
+	font-size: 0.875em;
+}
+:is(.tc-muted, .tc-tiddler-help) :is(.tc-muted, .tc-tiddler-help) {
+	font-size: inherit;
+}
+/* Its lines closer by the same share: the line height of the body text is a length, which the smaller size
+   alone does not shrink (request of the user, 2026-12-25) */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(.tc-muted, .tc-tiddler-help) {
+	line-height: calc(var(--tp-body-line-height) * 0.875);
+}
+/* On a ground darker than the paper, a deeper tone of it, for the same 7:1 (level AAA for every text, user, 2026-12-30): one
+   for the page, the rows of the tables and the tinted grounds, one for the headings and the total of a table. Deeper still (highlighted text, coloured
+   headings, the table thead-strong), the colour of the text: its size alone sets it apart */
+html :is(td, .nk-callout, .nk-card-header, .tc-message-box, .tc-notification, .tc-alert, .tc-drop-down, .tc-sidebar-scrollable) :is(.tc-muted, .tc-tiddler-help) {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+}
+html :is(th, thead, tfoot, .tc-tab-buttons, .tc-chooser-item.tc-chosen) :is(.tc-muted, .tc-tiddler-help) {
+	color: var(--tpc-nk-tx-muted-strong, var(--tpc-muted-foreground));
+}
+html:root :is(mark, .thead-strong, table[class*="thead-"] :is(th, thead)) :is(.tc-muted, .tc-tiddler-help) {
+	color: inherit;
+}
+/* Hint in an empty field: the muted text, whole. The browsers fade it, under 4.5:1 (2026-12-25) */
+html :is(input, textarea)::placeholder {
+	color: var(--tpc-nk-tx-muted-2, var(--tpc-muted-foreground));
+	opacity: 1;
+}
+/* the same number of characters per line for a whole paragraph of it */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) > .tc-muted {
+	--nk-measure: 36.9em;
+}
+/* No measure in the cells of a table: their text wraps only once the table is as wide as the tiddler
+   (styles/tables). A callout, a list or a code block there kept its table narrower (request of the
+   user, 2026-12-23). A length, for the property is one: the width of the window, more than any cell. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(td, th) {
+	--nk-measure: 100vw;
+}
+/* Terms of the definition lists (dt, bold) a little lighter than the body text in light mode
+   (request of the user, 2026-12-12): role tx-term of the palette, at the level of the body text rule
+   (Lc 90); the same as the body text in dark mode. Another palette: not defined, body text. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) dt {
+	color: var(--tpc-nk-tx-term, inherit);
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6):not(.tc-control-panel *, .tc-plugin-info *) {
+	max-inline-size: var(--nk-measure);
+}
+/* Only the editorial text has the measure (request of the user, 2026-12-12). A paragraph that holds
+   something else may use the whole width of the tiddler, wrapping what would not fit, never scrolling:
+   a table, even inside another block (a card, a fold), a block of the interface (the control panel, a set of tabs: the tabs, 44px high, wrapped onto a
+   second row in the measure), form controls written on one line (fields, lists, buttons, checkboxes and
+   radio buttons, which are labels around an input), pictures and frames, display maths. Blocks other
+   than p, ul, ol, dl, blockquote and headings never had the measure: code blocks (styles/controls,
+   wrapped by the codewrapping setting of Vanilla), tables (styles/tables), figures, details,
+   the divs of widgets and plugins.
+   A paragraph of prose with a button or a picture inside also loses the measure: CSS cannot tell it
+   from a line of controls. Not for svg: the core icons are svg, transcluded into sentences. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) p:has(> :is(pre, .tc-control-panel, .tc-tab-set, input, select, textarea, button, img, video, audio, iframe, canvas, object, embed), table, > label > :is(input, select, textarea), > span > .katex-display) {
+	max-inline-size: none;
+}
+/* Display maths cannot wrap: an equation wider than the tiddler scrolls, the only element besides
+   tables that does (KaTeX sets it on one line and lets it overflow). The padding keeps the frame
+   of \boxed off the clipping edge: at some screen scales, rounding cut its top or bottom line. */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) .katex-display {
+	padding: 2px;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+
+/* No ligatures in code: some code fonts fuse sequences such as "<!--" or "!=" into one glyph. */
+:is(code, pre, kbd, samp, .tc-edit-texteditor, .cm-scroller) {
+	font-variant-ligatures: none;
+}
+
+/* Code at the height of the text: at the same font size, the lower case of a code font may be taller
+   or shorter than that of Noto Sans (x-height 0.536). font-size-adjust gives every code font the
+   x-height of the text font, whichever fallback is in use. */
+:is(code, pre, kbd, samp) {
+	font-size-adjust: 0.536;
+}
+
+/* Inline code (choices of the user, 2026-12-29, on boards; the same in every theme): the text around it with a hint
+   of a tone, a thin edge and a light ground of that tone. The tone is a grey of the palette, or that of the nearest
+   callout, table or highlighted passage. Each container sets it (--nk-inline-tone), so a table inside a callout keeps
+   its own colours. Everything is mixed from keys that exist anyway: no key of its own. */
+html {
+	--nk-inline-tone: var(--tpc-nk-note-icon, var(--tpc-foreground));
+}
+html .nk-callout-content {
+	--nk-inline-tone: var(--nk-components-icon, color-mix(in srgb, var(--nk-components-line) 60%, var(--tpc-nk-tint-tx, var(--tpc-foreground))));
+	--nk-inline-ground: initial;
+	--nk-inline-tint: initial;
+}
+/* The hue of a table is that of its thead-* class (TW-Components) */
+html :is(td, th) {
+	--nk-inline-tone: var(--nk-table-ink, color-mix(in srgb, var(--nk-thead-hue, var(--tpc-nk-note-icon, var(--tpc-foreground))) 60%, var(--tpc-nk-tint-tx, var(--tpc-foreground))));
+	--nk-inline-ground: initial;
+	--nk-inline-tint: initial;
+}
+/* On a deeper ground (headings and totals of a table, highlighted text), the code goes towards the paper and keeps the
+   colour of the text: darker, it would fall under 7:1 and Lc 75 */
+html :is(th, thead td, tfoot td, mark, .tc-inline-style, .cm-tw-highlight) {
+	--nk-inline-ground: color-mix(in srgb, var(--tpc-tiddler-background) 30%, transparent);
+	--nk-inline-tint: 0%;
+}
+html :is(mark, .tc-inline-style, .cm-tw-highlight) {
+	--nk-inline-tone: color-mix(in srgb, var(--tpc-highlight-background) 35%, var(--tpc-highlight-foreground));
+	--nk-inline-ground: var(--tpc-nk-mark-code, color-mix(in srgb, var(--tpc-tiddler-background) 30%, transparent));
+}
+/* Highlighted text in a callout: the tone of its title, a little softened (choice of the user, 2026-12-29, on a board).
+   The highlighter of the palette may have the very colour of a callout: blue on blue in Folio. Its links take the colour
+   of the text, sure to be read there. Not in a table inside the callout, whose colours are its own. */
+html .nk-callout-content :is(mark:not(.nk-code-line), .tc-inline-style):not(.nk-callout-content :is(td, th) *) {
+	--nk-inline-tone: inherit;
+	--nk-inline-ground: color-mix(in srgb, var(--tpc-tiddler-background) 30%, transparent);
+	--nk-thead-link: currentColor;
+	--nk-mark-bg: color-mix(in srgb, var(--nk-components-head, color-mix(in srgb, var(--nk-components-hue) 15%, var(--tpc-tiddler-background))) 65%, var(--nk-components-body, color-mix(in srgb, var(--nk-components-hue) 5%, var(--tpc-tiddler-background))));
+	color: var(--tpc-nk-tint-tx, var(--tpc-foreground));
+}
+/* The highlighter: 2px of room at both ends of each line (request of the user, 2027-01-01: the text touched the edge of the
+   yellow, and a black text on a dark page was lost there). As for a code below, the browsers leave that room out of the
+   selection: TW-Components marks the ends that are selected, and they take its colour, at its height. */
+html :is(mark:not(.nk-code-line), .tc-inline-style):not([style*="background"]) {
+	--nk-mark-top: 0px;
+	--nk-mark-bottom: 0px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding: var(--nk-mark-top) 2px var(--nk-mark-bottom);
+	background: linear-gradient(var(--nk-mark-start, transparent), var(--nk-mark-start, transparent)) 0 0 / 2px 100% no-repeat,
+		linear-gradient(var(--nk-mark-end, transparent), var(--nk-mark-end, transparent)) 100% 0 / 2px 100% no-repeat,
+		linear-gradient(var(--nk-mark-bg, var(--tpc-highlight-background)), var(--nk-mark-bg, var(--tpc-highlight-background))) 0 var(--nk-mark-top) / 100% calc(100% - var(--nk-mark-top) - var(--nk-mark-bottom)) no-repeat;
+}
+/* Cut by the selection, it has an end or several lines out of it: TW-Components tells which ends are reached (--nk-rims) */
+html .nk-mark-cut:not([style*="background"]) {
+	position: relative;
+	z-index: -1;
+}
+/* Under the text that follows, whose selection covers the joint: above it, Chrome showed a hairline of the highlighter there at
+   125 or 150% */
+html :has(> .nk-mark-cut) {
+	isolation: isolate;
+}
+html .nk-mark-cut:not([style*="background"])::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: var(--nk-rims-left);
+	width: var(--nk-rims-width);
+	height: var(--nk-rims-height);
+	/* Firefox paints the lines one after the other, each with what it holds: at the end of the last one (::after, not ::before),
+	   above the ground of them all */
+	z-index: 1;
+	background: var(--nk-rims);
+	pointer-events: none;
+}
+html .nk-mark-selected-start {
+	--nk-mark-start: var(--nk-sel);
+}
+html .nk-mark-selected-end {
+	--nk-mark-end: var(--nk-sel);
+}
+/* A tight frame, as tall as the letters (21px for lines of 26px), so that the frames of two lines never touch. Its four
+   lines are painted inside, with no border, and 3px of room at each end (request of the user, 2026-12-29). The browsers leave
+   borders and room out of the selection, where they stood like brackets around the code (refused by the user, the same
+   day): the room is coloured by the rules below. A whole border is also 2px taller, and Firefox
+   draws an inner shadow wrong where a code is cut at the end of a line. It stays open there, so that its parts read as one code (choice of the user, 2026-12-23).
+   line-height: at that of the text, a line with code came out 1px taller than the others in Chrome.
+   Also the inline code of the editor in prose mode (its colour: styles/codemirror). */
+html :not(pre) > code,
+html .cm-editor.cm-tw-prose .cm-tw-inline-code {
+	--nk-inline-edge: color-mix(in srgb, var(--nk-inline-tone) 45%, transparent);
+	--nk-inline-paint: var(--nk-inline-ground, color-mix(in srgb, var(--nk-inline-tone) 6%, transparent));
+	--nk-inline-top: 0px;
+	--nk-inline-bottom: 0px;
+	padding: var(--nk-inline-top) 3px var(--nk-inline-bottom);
+	border: 0;
+	border-radius: var(--nk-radius-s, 2px);
+	background: linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / var(--nk-inline-strip, 4px) 100% no-repeat,
+		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 4px 100% no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
+	line-height: 1;
+}
+/* The room at the ends of a selected code: TW-Components marks the ends that are in the selection (modules/selected-links.js),
+   and they take its colour. Chrome selects the whole height of the line, Firefox that of the letters, lower for a code than for
+   the text around: a code selected from end to end is coloured whole, as tall as the line (half a pixel: the letters sit a
+   little low in the line). */
+@property --nk-line {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, div, blockquote, figcaption, summary, h1, h2, h3, h4, h5, h6) {
+	--nk-line: 1lh;
+}
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
+	--nk-inline-top: max(0px, (var(--nk-line) - 1.32em) / 2 + 0.56px);
+	--nk-inline-bottom: max(0px, (var(--nk-line) - 1.32em) / 2 - 0.44px);
+}
+html :is(mark, .tc-inline-style):is(.nk-mark-selected-start, .nk-mark-selected-end):not([style*="background"]) {
+	--nk-mark-top: max(0px, (var(--nk-line) - var(--nk-letter-box, 1.362em)) / 2);
+	--nk-mark-bottom: max(0px, (var(--nk-line) - var(--nk-letter-box, 1.362em)) / 2);
+}
+@supports (-moz-appearance: none) {
+	html :not(pre) > code:is(.nk-code-selected-start:not(.nk-code-selected-end), .nk-code-selected-end:not(.nk-code-selected-start)) {
+		--nk-inline-top: 0px;
+		--nk-inline-bottom: 0px;
+	}
+	html :is(mark, .tc-inline-style):is(.nk-mark-selected-start, .nk-mark-selected-end):not([style*="background"]) {
+		--nk-mark-top: 0px;
+		--nk-mark-bottom: 0px;
+	}
+}
+html :not(pre) > code {
+	color: color-mix(in srgb, var(--nk-inline-tone) var(--nk-inline-tint, 30%), currentColor);
+}
+/* In a heading, whose lines are closer for their size, a little smaller than the text: at the same size, the frames of
+   two lines overlapped (choice of the user, 2026-12-29, on a board) */
+html :is(h1, h2, h3, h4, h5, h6) :not(pre) > code,
+html :is(h1, h2, h3, h4, h5, h6) > code,
+html .cm-editor.cm-tw-prose .cm-tw-heading .cm-tw-inline-code {
+	font-size: 0.86em;
+}
+
+/* Selected from end to end, the passage takes the colour of the selection: no row of its own under a code in Firefox, and no
+   hairline of it at the ends in Chrome at 125 or 150% */
+html:root body.tc-body :is(mark:not(.nk-code-line), .tc-inline-style).nk-mark-selected-start.nk-mark-selected-end:not([style*="background"]) {
+	--nk-mark-bg: var(--nk-sel);
+}
+
+/* Text selected with the mouse, inverted: light text on a deep colour in light mode, the reverse in dark mode (choice of
+   the user, 2026-12-29, on a board). In a callout, the colour of the callout. A selected code has the same ground and keeps its frame (see below).
+   The colours are set on the containers: ::selection reads them on the element whose text is selected. */
+html {
+	--nk-sel: var(--tpc-selection-background, Highlight);
+	--nk-sel-tx: var(--tpc-selection-foreground, HighlightText);
+}
+html .nk-callout {
+	--nk-sel: color-mix(in srgb, var(--nk-components-icon, var(--nk-components-line)) var(--tpc-nk-selection-tone, 68%), var(--tpc-foreground));
+	--nk-sel-tx: var(--tpc-nk-selection-tx, var(--tpc-tiddler-background));
+}
+html ::selection {
+	background-color: var(--nk-sel);
+	color: var(--nk-sel-tx);
+}
+/* A selected picture stays visible under a veil of it */
+html img::selection {
+	background-color: color-mix(in srgb, var(--nk-sel) 35%, transparent);
+}
+/* Some words of the code blocks have their colour from this property, which wins over color. The editor has its own rules */
+html :not(.cm-editor, .cm-editor *)::selection {
+	-webkit-text-fill-color: var(--nk-sel-tx);
+}
+/* Raised and lowered letters, moved by their place in the line, not pushed afterwards as the browsers do: the selection of
+   Chrome moved with them, over the line above. Same place to the
+   pixel. With the taller box of the letters of the text (faces/noto-sans), they went past the line too. */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(sup, sub) {
+	position: static;
+	font-stretch: normal;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sup {
+	vertical-align: 0.5em;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sub {
+	vertical-align: -0.25em;
+}
+/* A key made its line 0.4px taller than the others, a hairline in the selected text */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd {
+	margin-block: -1px;
+}
+/* A selected key: the browsers colour its letters only, not its room, its frame nor the line around it. TW-Components marks it
+   (nk-selected, modules/selected-links.js): the key becomes a full rectangle of the selection, as tall as the line, and its
+   frame is drawn inside. Nothing moves. */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected {
+	position: relative;
+	border-color: transparent;
+	border-radius: 0;
+	z-index: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--nk-sel-tx);
+}
+/* The ground, from the top to the foot of the text beside the key (--nk-above and --nk-below, measured by TW-Components) */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::after {
+	content: "";
+	position: absolute;
+	inset: calc(-1 * var(--nk-above, 1px + 0.24em)) -2px calc(-1 * var(--nk-below, 1px));
+	z-index: -2;
+	background: var(--nk-sel);
+	pointer-events: none;
+}
+/* The key itself, raised: a ground further from its letters than that of the selection, lighter or darker, and a thick foot, so that
+   it is not taken for a code, which has a thin frame alone (choice of the user, 2027-01-01, board 13, B) */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -1px -1px calc(-1 * min(1px, var(--nk-below, 1px)));
+	border: 1px solid color-mix(in srgb, var(--nk-sel-tx) 70%, var(--nk-sel));
+	border-bottom-width: 3px;
+	border-radius: 5px;
+	background: color-mix(in srgb, var(--nk-sel) 35%, oklch(from var(--nk-sel-tx) calc(1.05 - l) 0 0));
+	pointer-events: none;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) kbd.nk-selected::selection {
+	background-color: transparent;
+}
+/* Firefox colours the box of the letters, not the line: gaps around the raised and lowered ones, smaller, and a hairline above
+   the bold ones. Selected from end to end, they paint the height of the line themselves. TW-Components measures the room up to the
+   text beside them (--nk-above, --nk-below), since Firefox rounds each font on its own; without such a text, a word alone, the
+   sizes given here. It also keeps the underline and the strike in the colour they have out of the selection. */
+@supports (-moz-appearance: none) {
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(u, ins, s, strike, del).nk-selected {
+		text-decoration-color: var(--nk-sel-tx);
+	}
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+		padding-block: max(0px, var(--nk-above, 0px)) max(0px, var(--nk-below, 0px));
+		background: var(--nk-sel);
+	}
+	html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(strong, b, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *)::selection {
+		background-color: transparent;
+	}
+}
+/* A selected code: the ground of the selected text around it, and its frame, which always shows, in every theme
+   (request of the user, 2027-01-01). The browsers paint the selection over the frame. Selected from end to end, the code paints both itself under a
+   selection with no colour. Cut by the selection: its sides stand in the room at its ends, which is not selected; its top and
+   its bottom are drawn again by the selection, as lines of the text. */
+html :not(pre) > code {
+	/* Discreet (choice of the user, 2027-01-01, on a board: 60, 45, 30 or 18%); Gamut keeps 60% (styles/typography-selection) */
+	--nk-sel-edge: color-mix(in srgb, var(--nk-sel-tx) var(--nk-sel-edge-share, 30%), var(--nk-sel));
+	text-decoration-skip-ink: none;
+	/* Chrome reads it here, not in ::selection */
+	text-underline-offset: 3.8px;
+}
+html :not(pre) > code::selection,
+html :not(pre) > code ::selection {
+	background-color: var(--nk-sel);
+}
+html :not(pre) > code.nk-code-selected-start {
+	--nk-inline-start: var(--nk-sel);
+	--nk-side-start: var(--nk-sel-edge);
+}
+html :not(pre) > code.nk-code-selected-end {
+	--nk-inline-end: var(--nk-sel);
+	--nk-side-end: var(--nk-sel-edge);
+}
+html :not(pre) > code.nk-code-selected-start.nk-code-selected-end {
+	border-radius: 0;
+	--nk-inline-edge: var(--nk-sel-edge);
+	--nk-inline-strip: 100%;
+	--nk-full: var(--nk-sel-edge);
+}
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end) {
+	background: linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 1px 2px no-repeat,
+		linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-start, transparent), var(--nk-side-start, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(var(--nk-inline-top) - var(--nk-up, 0px)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-side-end, transparent), var(--nk-side-end, transparent)) 100% calc(100% - var(--nk-inline-bottom)) / 3px 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-full, transparent), var(--nk-full, transparent)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-start, transparent), var(--nk-inline-start, transparent)) 0 0 / var(--nk-inline-strip, 3px) 100% no-repeat,
+		linear-gradient(var(--nk-inline-end, transparent), var(--nk-inline-end, transparent)) 100% 0 / 3px 100% no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+		linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
+}
+/* No margin of the selection past the frame, on either side (request of the user, 2027-01-01). The text after the code overlaps
+   its edge by a pixel (styles/typography) and its selection hid the line there: the code goes above it. */
+html :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end, .nk-code-cut) {
+	position: relative;
+}
+html :not(pre) > code::selection {
+	text-decoration: underline overline 1px var(--nk-sel-edge);
+	text-underline-offset: 3.8px;
+}
+@supports not (-moz-appearance: none) {
+	html :not(pre) > code:is(.nk-code-selected-start:not(.nk-code-selected-end), .nk-code-selected-end:not(.nk-code-selected-start)) {
+		--nk-up: 1px;
+	}
+}
+html :not(pre) > code.nk-code-selected-start.nk-code-selected-end::selection {
+	background-color: transparent;
+	text-decoration: none;
+}
+/* A code cut by the selection, in Firefox: it colours the height of the letters only, and the line above them cannot be drawn
+   at another height. TW-Components marks the code and tells which part is selected (nk-code-cut, modules/selected-links.js): the
+   code paints that part itself, as tall as the line, like a code selected from end to end. Without the module, or for a code
+   written on two lines, the rules above remain. */
+@supports (-moz-appearance: none) {
+	html:root :not(pre) > code.nk-code-cut {
+		border-radius: 0;
+		background: linear-gradient(var(--nk-side-start, var(--nk-inline-edge)), var(--nk-side-start, var(--nk-inline-edge))) 0 var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+			linear-gradient(var(--nk-side-end, var(--nk-inline-edge)), var(--nk-side-end, var(--nk-inline-edge))) 100% var(--nk-inline-top) / 1px calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat,
+			linear-gradient(var(--nk-sel-edge), var(--nk-sel-edge)) var(--nk-cut-from) var(--nk-inline-top) / var(--nk-cut-width) 1px no-repeat,
+			linear-gradient(var(--nk-sel-edge), var(--nk-sel-edge)) var(--nk-cut-from) calc(100% - var(--nk-inline-bottom)) / var(--nk-cut-width) 1px no-repeat,
+			linear-gradient(var(--nk-sel), var(--nk-sel)) var(--nk-cut-from) 0 / var(--nk-cut-width) 100% no-repeat,
+			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 var(--nk-inline-top) / 100% 1px no-repeat,
+			linear-gradient(var(--nk-inline-edge), var(--nk-inline-edge)) 0 calc(100% - var(--nk-inline-bottom)) / 100% 1px no-repeat,
+			linear-gradient(var(--nk-inline-paint), var(--nk-inline-paint)) 0 var(--nk-inline-top) / 100% calc(100% - var(--nk-inline-top) - var(--nk-inline-bottom)) no-repeat;
+	}
+	html:root :not(pre) > code.nk-code-cut::selection {
+		background-color: transparent;
+		text-decoration: none;
+	}
+}
+/* Firefox rounds the height of each font on its own: the code goes up and down to the edges of the text beside it, measured by
+   TW-Components. Its frame does not move: it stands at the letters of the code. */
+@supports (-moz-appearance: none) {
+	html:root :not(pre) > code:is(.nk-code-selected-start, .nk-code-selected-end, .nk-code-cut) {
+		--nk-inline-top: max(0px, var(--nk-above, (var(--nk-line) - 1.32em) / 2 + 0.56px));
+		--nk-inline-bottom: max(0px, var(--nk-below, (var(--nk-line) - 1.32em) / 2 - 0.44px));
+	}
+}
+/* When the screen is not at 100%, Chrome leaves a hairline of the ground between two pieces of selection: they overlap by
+   a pixel around a code and a highlighted passage, by half of one around links and the styles of the text */
+html :is(:not(pre) > code, mark:not(.nk-code-line), .tc-inline-style) {
+	margin-inline: -1px;
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) :is(a.tc-tiddlylink, a.tc-tiddlylink-external, strong, em, u, s):not(.tc-btn-invisible) {
+	margin-inline: -0.5px;
+}
+/* It still leaves one at 125 or 150%, where it softens the two edges that meet. A word selected from end to end has a ground in
+   one piece, which passes under the joint by 1px, the least that leaves nothing. Nothing moves. */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) :is(strong, em, u, s).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	margin-inline: -1px;
+	padding-inline: 0.5px;
+	background: var(--nk-sel);
+}
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) :is(b, i, ins, strike, del, sup, sub).nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	margin-inline: -1px;
+	padding-inline: 1px;
+	background: var(--nk-sel);
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sup.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	padding-block: max(0px, var(--nk-above, 0.032em)) max(0px, var(--nk-below, 0.773em));
+}
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) sub.nk-selected:not(:is(h1, h2, h3, h4, h5, h6) *) {
+	padding-block: max(0px, var(--nk-above, 0.782em)) max(0px, var(--nk-below, 0.023em));
+}
+/* After the icon of a link */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(p, li, dd, dt, td, th, blockquote, figcaption) a:is(.tc-tiddlylink, .tc-tiddlylink-external):not(.tc-btn-invisible, :has(img, svg)) {
+	margin-inline-end: -1px;
+}
+/* Not at the end of a cell: the browsers take this margin off the width of the column, then break the line before the last
+   word, or before the icon of a link */
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(td, th) :is(a.tc-tiddlylink, a.tc-tiddlylink-external, code, mark, .tc-inline-style, strong, em, u, s):last-child {
+	margin-inline-end: 0;
+}
+
+/* Images of the text: rounded corners and a light relief (request of the user, 2026-12-20) */
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) img:not(.tc-control-panel :where(:not(.tc-plugin-info-dropdown *)), .tc-plugin-info *) {
+	border-radius: var(--nk-radius-xl);
+	box-shadow: 0 3px 10px var(--tpc-nk-control-shade, transparent);
+}
+
+/* Code blocks raised from the tiddler, like images and tables (request of the user, 2026-12-20). */
+html :is(.tc-tiddler-body, .tc-tiddler-preview-preview) pre {
+	box-shadow: 0 1px 4px var(--tpc-nk-control-shade, transparent);
+}
+html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(td, th) :is(strong, em, u, s).nk-selected:last-child {
+	padding-inline-end: 0;
+}

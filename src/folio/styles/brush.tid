@@ -69,22 +69,38 @@ type: text/vnd.tiddlywiki
 <%endif%>
 }
 </$let>
-/* The highlighted text: the colour of the palette or, in a callout, that of styles/typography of Bristol. Without the keys
+/* The highlighted text: the colour of the palette or, in a callout, that of styles/typography of nikorion Theme Base. Without the keys
    of the callout in the palette, its ground stays flat there */
 <$wikify name="_highlight" text="<<colour highlight-background>>" mode="inline">
 <$transclude $variable="nk-brush-highlight" selector=":root, td, th" colour=<<_highlight>>/>
 </$wikify>
 <$list filter="info tip success warning danger question example abstract note" variable="_kind">
-<$let _head-key=`nk-$(_kind)$-head` _body-key=`nk-$(_kind)$-body`>
+<$let _head-key=`nk-$(_kind)$-head` _body-key=`nk-$(_kind)$-body` _mark-key=`nk-$(_kind)$-mark`>
 <$wikify name="_head" text="<$macrocall $name='colour' name=<<_head-key>>/>" mode="inline">
 <$wikify name="_body" text="<$macrocall $name='colour' name=<<_body-key>>/>" mode="inline">
 <%if [<_head>!is[blank]] :and[<_body>!is[blank]] %>
+<%if [{$:/palette}indexes[]match<_mark-key>] %>
+<$wikify name="_mark" text="<$macrocall $name='colour' name=<<_mark-key>>/>" mode="inline">
+<$transclude $variable="nk-brush-highlight" selector=`.nk-callout[data-nk-kind="$(_kind)$"]` colour=<<_mark>>/>
+</$wikify>
+<%else%>
 <$transclude $variable="nk-brush-highlight" selector=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content` colour=`color-mix(in srgb, $(_head)$ 65%, $(_body)$)`/>
+<%endif%>
 <%else%>
 <$text text=`.nk-callout[data-nk-kind="$(_kind)$"] > .nk-callout-content`/> { --nk-brush-highlight-ground: var(--nk-mark-bg); --nk-brush-highlight-left: none; --nk-brush-highlight-middle: none; --nk-brush-highlight-right: none; }
 <%endif%>
 </$wikify>
 </$wikify>
+</$let>
+</$list>
+/* The tables with coloured headings, for the palettes that give their highlighted text a colour of its own (Gamut) */
+<$list filter="red orange yellow green cyan blue purple magenta strong" variable="_hue">
+<$let _key=`nk-thead-$(_hue)$-mark` _alias={{{ [<_hue>match[blue]then[primary]] [<_hue>match[cyan]then[info]] [<_hue>match[green]then[success]] [<_hue>match[yellow]then[warning]] [<_hue>match[red]then[danger]] :else[<_hue>] }}}>
+<%if [{$:/palette}indexes[]match<_key>] %>
+<$wikify name="_mark" text="<$macrocall $name='colour' name=<<_key>>/>" mode="inline">
+<$transclude $variable="nk-brush-highlight" selector=`table:is(.thead-$(_hue)$, .thead-$(_alias)$) > * > tr > :is(td, th)` colour=<<_mark>>/>
+</$wikify>
+<%endif%>
 </$let>
 </$list>
 /* A table laid on something else than the paper has ends of that colour: in a callout, in a card, in the cell of
@@ -383,12 +399,20 @@ type: text/vnd.tiddlywiki
 		box-decoration-break: clone;
 		margin-inline-end: -3px;
 		border-radius: 0;
+		padding: 0;
 		padding-inline-end: 3px;
 		background-color: var(--nk-brush-highlight-ground, transparent);
 		background-image: var(--nk-brush-grain, none), var(--nk-brush-streaks-rows, none), var(--nk-brush-highlight-left), var(--nk-brush-highlight-right), var(--nk-brush-highlight-middle);
 		background-position: left top, left top, left top, right top, left 5px top;
 		background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
 		background-size: auto, 4px 33px, 6px 100%, 8px 100%, calc(100% - 12px) 100%;
+	}
+
+	/* Selected from end to end, the stroke gives way to the colour of the selection, in one piece as tall as the line, which passes
+	   under the text that follows by 1px: Chrome showed a hairline of the stroke there at 125 or 150% */
+	html:root body.tc-body :is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(mark:not(.nk-code-line), .tc-inline-style).nk-mark-selected-start.nk-mark-selected-end:not([style*="background"]) {
+		padding-block: var(--nk-mark-top) var(--nk-mark-bottom);
+		background: linear-gradient(var(--nk-sel), var(--nk-sel)) left top / calc(100% - 2px) 100% no-repeat;
 	}
 
 	/* What a cell holds gets the grain alone back, not the ends and the streaks of the row: they drew stripes on a code

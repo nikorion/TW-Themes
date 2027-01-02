@@ -1,0 +1,58 @@
+title: $:/plugins/nikorion/theme-base/faces/noto-sans
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline filteredtranscludeinline macrodef
+/* Noto Sans (SIL Open Font License 1.1, see files/NotoSans-OFL.txt): version 2.015, variable weight cut
+   to 400-700 (bold and the 500 of the links included), characters cut to the Latin script, punctuation,
+   arrows and maths signs; other scripts fall back to the next font of the stack. */
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/plugins/nikorion/theme-base/files/NotoSans-Roman-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/plugins/nikorion/theme-base/files/NotoSans-Italic-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}
+/* The same two for the text of the notes, where the box of the letters is as tall as a line (1.625em, 26px for 16px)
+   instead of 1.362em, the letters at the same place. Firefox gives that box to the text selected with the mouse, Chrome the
+   whole line: they are now as tall, and so is a highlighted passage (request of the user, 2027-01-01). No block changes size,
+   the line height being set. Not the headings, whose lines are closer: selected, a line would cover the tails of the
+   letters above. The width, 125%, only tells the two pairs apart (Noto Sans has no wide version here): the name stays the
+   same, so a wiki with another font in its settings is left alone. Safari does not know the overrides, and keeps the box
+   of the font. */
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/plugins/nikorion/theme-base/files/NotoSans-Roman-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+	font-stretch: 125%;
+	ascent-override: 120.05%;
+	descent-override: 42.45%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: "Noto Sans";
+	src: url("<<datauri "$:/plugins/nikorion/theme-base/files/NotoSans-Italic-latin.woff2">>") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+	font-stretch: 125%;
+	ascent-override: 120.05%;
+	descent-override: 42.45%;
+	line-gap-override: 0%;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) {
+	--nk-letter-box: 1.625em;
+	font-stretch: 125%;
+}
+:is(.tc-tiddler-body, .tc-tiddler-preview-preview) :is(h1, h2, h3, h4, h5, h6) {
+	--nk-letter-box: 1.362em;
+	font-stretch: normal;
+}

@@ -1,0 +1,9 @@
+created: 20270101221500000
+creator: nikorion
+modified: 20270101221500000
+modifier: nikorion
+tags: $:/tags/ClassFilters/TiddlerTemplate
+title: $:/plugins/nikorion/theme-base/ui/default-type-class
+type: text/vnd.tiddlywiki
+
+[<..currentTiddler>has[draft.of]get[type]match[text/vnd.tiddlywiki]then[nk-type-default]]

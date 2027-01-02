@@ -1,0 +1,93 @@
+created: 20270102120000000
+creator: nikorion
+modified: 20270102120000000
+modifier: nikorion
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/theme-base/styles/tabs-inverted
+type: text/vnd.tiddlywiki
+
+\rules only html macrocallinline transcludeinline conditional
+
+/* Palettes whose tabs are of the other polarity, a light ground in a dark palette or the reverse (Contrast of TiddlyWiki: the
+   ground of the tabs is the colour of the text). The sheets write in the colour of the text on that ground, for the active tab
+   and for what is hovered or chosen: the word vanished. Where the colour of the tiddlers reads better on it than that of the
+   text, it is taken instead. Nothing is emitted for the other palettes, nor for a ground that lets the page show through (Spartan Day,
+   Twilight), which contrastcolour takes for black: only a plain #rrggbb counts. */
+<$wikify name="_fg" text="<<colour foreground>>" mode="inline">
+<$wikify name="_bg" text="<<colour background>>" mode="inline">
+<$wikify name="_tab" text="<<colour tab-background>>" mode="inline">
+<$wikify name="_side" text="<<colour sidebar-tab-background>>" mode="inline">
+<$wikify name="_tab-ink" text="<$macrocall $name='contrastcolour' target=<<_tab>> fallbackTarget=<<_bg>> colourA=<<_fg>> colourB=<<_bg>>/>" mode="inline">
+<$wikify name="_side-ink" text="<$macrocall $name='contrastcolour' target=<<_side>> fallbackTarget=<<_bg>> colourA=<<_fg>> colourB=<<_bg>>/>" mode="inline">
+<%if [<_tab>prefix[#]then<_tab-ink>match<_bg>] %>
+/* This ground also serves, out of the tabs, for the buttons and the items hovered or chosen: a tint of the tiddlers there */
+html:root {
+	--tpc-tab-background: color-mix(in srgb, var(--tpc-foreground) 20%, var(--tpc-background));
+}
+html:root .tc-tab-buttons {
+	--tpc-tab-background: <<_tab>>;
+}
+html:root body.tc-body .tc-tab-buttons:not(.tc-sidebar-lists *, .tc-drop-down *) > button:not(.tc-tab-selected):hover {
+	color: var(--tpc-background);
+}
+<%if [{$:/config/nikorion/theme-base/sidebar-tabs}!is[blank]!match[none]] %>
+html:root body.tc-body .tc-control-panel > .tc-tab-set:not(.tc-tab-content *) > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) {
+	--nk-tab-on: color-mix(in srgb, var(--tpc-background) 17%, var(--nk-tabs-ground));
+}
+html:root body.tc-body .tc-control-panel > .tc-tab-set:not(.tc-tab-content *) > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	color: var(--tpc-background);
+}
+<%endif%>
+<%endif%>
+<%if [<_side>prefix[#]then<_side-ink>match<_bg>] %>
+html:root body.tc-body .tc-sidebar-lists .tc-tab-buttons > button:not(.tc-tab-selected):hover {
+	color: var(--tpc-background);
+}
+<%if [{$:/config/nikorion/theme-base/sidebar-tabs}!is[blank]!match[none]] %>
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) {
+	--nk-tab-on: color-mix(in srgb, var(--tpc-background) 17%, var(--nk-tabs-ground));
+}
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	color: var(--tpc-background);
+}
+<%endif%>
+<%endif%>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+<%if yes -[{$:/palette}indexes[]prefix[nk-]limit[1]then[yes]] %>
+/* The active tab is written in the colour of the links, made for the tiddlers. A palette that gives this tab a ground of its own,
+   neither that of the tiddlers nor that of the page, or of the other polarity (Cupertino Dark, Gruvbox Dark, Nord; in the
+   sidebar, DarkPhotos and Muted too), has a colour for it: that one is taken. Never for the palettes of nikorion. */
+<$wikify name="_bg" text="<<colour background>>" mode="inline">
+<$wikify name="_page" text="<<colour page-background>>" mode="inline">
+<$wikify name="_pole" text="<$macrocall $name='contrastcolour' target=<<_bg>> colourA='black' colourB='white'/>" mode="inline">
+<$wikify name="_on" text="<<colour tab-background-selected>>" mode="inline">
+<$wikify name="_on-pole" text="<$macrocall $name='contrastcolour' target=<<_on>> fallbackTarget=<<_bg>> colourA='black' colourB='white'/>" mode="inline">
+<%if [<_on>prefix[#]!match<_bg>!match<_page>] [<_on>prefix[#]then<_on-pole>!match<_pole>] %>
+html:root .tc-tab-buttons:not(.tc-sidebar-lists *, .tc-drop-down *) > button.tc-tab-selected:is(button, :has(+ .wltc-link-to-tab > a)),
+html:root .tc-tab-buttons:not(.tc-sidebar-lists *, .tc-drop-down *) > .tc-tab-selected + .wltc-link-to-tab > a {
+	color: var(--tpc-tab-foreground-selected);
+}
+<%endif%>
+</$wikify>
+</$wikify>
+<$wikify name="_ink" text="<<colour sidebar-tab-foreground-selected>>" mode="inline">
+<$wikify name="_on" text="<<colour sidebar-tab-background-selected>>" mode="inline">
+<$wikify name="_on-pole" text="<$macrocall $name='contrastcolour' target=<<_on>> fallbackTarget=<<_bg>> colourA='black' colourB='white'/>" mode="inline">
+<%if [<_ink>!match[]then<_on>prefix[#]!match<_bg>!match<_page>] [<_ink>!match[]then<_on>prefix[#]then<_on-pole>!match<_pole>] %>
+html:root .tc-tab-buttons:is(.tc-sidebar-lists *) > button.tc-tab-selected:is(button, :has(+ .wltc-link-to-tab > a)),
+html:root .tc-tab-buttons:is(.tc-sidebar-lists *) > .tc-tab-selected + .wltc-link-to-tab > a {
+	color: var(--tpc-sidebar-tab-foreground-selected);
+}
+<%endif%>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+</$wikify>
+<%endif%>

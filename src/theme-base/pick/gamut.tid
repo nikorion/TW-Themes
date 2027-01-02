@@ -1,0 +1,10 @@
+title: $:/plugins/nikorion/theme-base/pick/gamut
+type: text/vnd.tiddlywiki
+
+\parameters (key)
+<!-- The links of the chosen palette (to another of its keys) are followed within it, not through the active palette:
+the Auto palette needs none of its base colours. A role (nk-…) that it lacks is
+"initial": Vanilla has none, and the fallback of the sheets applies. -->
+\procedure colour(name) <$transclude $tiddler=<<nk-pick-palette>> $index=<<name>>><$transclude $tiddler="$:/palettes/Vanilla" $index=<<name>>/></$transclude>
+\whitespace trim
+<$let nk-pick-palette={{{ [{$:/info/browser/darkmode}] [{$:/info/darkmode}] +[match[yes]then[$:/palettes/nikorion/gamut-dark]else[$:/palettes/nikorion/gamut-light]] }}}><$transclude tiddler=<<nk-pick-palette>> index=<<key>>><$transclude tiddler="$:/palettes/Vanilla" index=<<key>>>initial</$transclude></$transclude></$let>
