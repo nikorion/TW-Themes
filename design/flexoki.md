@@ -185,11 +185,22 @@ FlexokiDark s’en sort mieux que FlexokiLight, mais aucune des 2 n’atteint le
 
 ## Les palettes Folio, du thème du même nom
 
-Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Folio (Light), Folio (Dark) et Folio (Auto), qui suit le réglage clair ou sombre du système. Elles gardent les couleurs de Flexoki (licence MIT) et leur organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :
+Le thème Folio de ce dépôt (nommé Flexoki-APCA jusqu’au 21 décembre 2026) ne reprend pas les palettes du cœur. Il a ses propres palettes : Folio (Light), Folio (Dark) et Folio (Auto), qui suit le réglage clair ou sombre du système. Elles partent des couleurs de Flexoki (licence MIT) et gardent son organisation en 3 couches, avec des clés `nk-…` en plus de celles de Vanilla :
 
-- les couleurs de base, internes à la palette : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-cyan-739` ;
+- les couleurs de base, internes à la palette : les nuances de Flexoki réellement utilisées, par exemple `nk-flexoki-base-900`, et les tons recalculés des accents de texte, par exemple `nk-flexoki-fir-740` ;
 - les rôles : `nk-tx` (texte), `nk-tx-2` (texte atténué), `nk-link`, `nk-bg` (fond des tiddlers), `nk-bg-2` (fond de la page)… ; les thèmes en lisent certains (`nk-hl-keyword`, `nk-tiddler-shade`…), sous des noms communs à toutes les palettes du dépôt ;
 - les 143 clés de Vanilla, qui désignent un rôle, ou directement une couleur de base pour les clés purement décoratives.
+
+### Les teintes propres à Folio
+
+Depuis le 2 janvier 2027, Folio quitte une partie des teintes de Flexoki pour des couleurs de sous-bois, en automne. Chacune garde la clarté des nuances de Flexoki, mais change de teinte, et parfois de vivacité :
+
+- le magenta des titres et de la barre des citations devient un rouge rouille ;
+- le cyan des liens internes, des boutons et du texte sélectionné devient un vert sapin ;
+- les tags sans couleur choisie prennent un vert sauge, et le callout « résumé » un vert jade ;
+- dans le code, les mots-clés, les chaines et les fonctions intégrées suivent le même mouvement.
+
+Le rouge, l’orange, le jaune, le bleu, le violet et les gris restent ceux de Flexoki, comme le magenta du callout « exemple ».
 
 ### Comment le script choisit les couleurs
 
@@ -209,7 +220,7 @@ Flexoki fige ses nuances : 600 pour les accents en mode clair, 400 en mode somb
 
 | Lien | Clair, sur le papier | Clair, sur un fond teinté | Sombre, sur tous les fonds |
 |---|---|---|---|
-| interne | `#00625B` | `#004A45` | `#7DE6DB` |
+| interne | `#216240` | `#095130` | `#99E5B6` |
 | externe | `#18579E` | `#003F81` | `#B2DAFF` |
 | visité | `#5E409D` | `#4D2E89` | `#D6D0FF` |
 
@@ -217,9 +228,9 @@ Tous les liens tiennent 7:1 et Lc 75 sur les tiddlers depuis le 25 décembre 20
 
 Trois essais ont précédé ce choix. Le chroma le plus fort que l’écran peut afficher donnait des liens trop marqués, surtout en sombre. Une clarté commune à tous les accents, fixée par le plus difficile, éclaircissait les autres sans raison. Des liens plus colorés, à Lc 65 en sombre et à 4,5:1 en clair, sont restés trois jours. En contrepartie du choix final, le lien externe et le lien visité se distinguent moins en mode sombre : ce sont deux tons clairs voisins, bleu et violet.
 
-Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom d’une couleur de base porte un numéro calculé d’après sa clarté : un nom comme `nk-flexoki-cyan-739` se place entre les nuances 700 et 800 du cyan de Flexoki.
+Les clartés des liens ne sont jamais recalculées couleur par couleur. Si un rôle ne passe plus ses seuils, le script s’arrête avec une erreur au lieu de déplacer la clarté. Le nom d’une couleur de base porte un numéro calculé d’après sa clarté, qui la place entre 2 nuances de sa gamme : `nk-flexoki-fir-740`, par exemple, pour le vert sapin des liens (`fir`).
 
-La coloration syntaxique suit une autre règle. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, la clarté la plus haute où les 8 accents tiennent 7:1 et Lc 75 sur le papier et sur la page. Le vert y tourne vers un vert feuille (teinte 142), l’olive de Flexoki étant terne à cette clarté. Le cyan du mode sombre, teinte de l’accent, garde le chroma de Flexoki.
+La coloration syntaxique suit une autre règle. Ses couleurs prennent le chroma de Flexoki multiplié par 1,3. En mode sombre, chacune prend la clarté la plus basse qui passe ses seuils : vive sans être plus lumineuse. En mode clair, elle reste vers 0,42, la clarté la plus haute où les 8 accents tiennent 7:1 et Lc 75 sur le papier et sur la page. Les mots-clés y prennent un vert feuille (teinte 142), car l’olive est terne à cette clarté. En mode sombre, le vert des chaines, proche de celui des liens, garde son chroma d’origine.
 
 ### L’encre le jour, la gouache la nuit
 
@@ -229,12 +240,12 @@ Le petit texte ne peut pas porter cette densité. À Lc 75, une couleur doit êt
 
 | Élément, en mode sombre | Couleur | Contraste du texte |
 |---|---|---|
-| tags | cyan `#53BFB4` | 8,6:1, Lc 60 |
-| filet des citations | magenta, `#E471AB`, celui des titres | sans texte |
+| tags | vert sauge `#87BC9F` | 8,9:1, Lc 61 |
+| filet des citations | rouille, `#E8794F`, celle des titres | sans texte |
 
-Chaque aplat part de la nuance 400 de Flexoki. Le script l’éclaircit juste assez pour que l’encre noire y atteigne son seuil.
+La rouille part de la nuance 400 de sa gamme, éclaircie juste assez pour atteindre son seuil. Le vert sauge est choisi à part, assez loin des 16 couleurs proposées pour les tags.
 
-Les notifications, les alertes, le bandeau de rechargement et les fenêtres modales prennent depuis le 27 décembre 2026 les couleurs des callouts du plugin TW-Components : les 8 teintes de Flexoki, une par type, et le gris pour les notes et les tâches. Chaque type a un fond de titre, un fond de texte, un filet et une icône.
+Les notifications, les alertes, le bandeau de rechargement et les fenêtres modales prennent depuis le 27 décembre 2026 les couleurs des callouts du plugin TW-Components : 8 teintes, une par type, et le gris pour les notes et les tâches. Chaque type a un fond de titre, un fond de texte, un filet et une icône.
 
 Ces fonds sont aussi denses que le permettent les seuils de leur texte. Le script part d’une nuance de Flexoki et s’en écarte juste assez :
 
@@ -243,7 +254,7 @@ Ces fonds sont aussi denses que le permettent les seuils de leur texte. Le scrip
 - **jaune et vert**, dans les deux modes, **bleu et rouge** en mode clair : une teinte et une saturation choisies à part, plus vives que le calcul ;
 - **gris** (note, tâche) : la même règle, sur la gamme de base.
 
-Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le même principe : le bleu 850 de Flexoki (`#133051`), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent les mêmes seuils. Il remplace un bleu très saturé (`#021B52`), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris est inversé depuis le 29 décembre 2026 : un texte couleur papier sur un vert d’eau profond (`#164F4A`) en mode clair, un texte noir sur un vert d’eau pâle (`#A2DECE`) en mode sombre. Avant, c’était un fond pâle sous les couleurs du texte ; il se perdait sur les callouts.
+Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le même principe : le bleu 850 de Flexoki (`#133051`), mat, et plus clair que le fond des notifications pour s’en distinguer. Les liens y tiennent les mêmes seuils. Il remplace un bleu très saturé (`#021B52`), qui faisait électrique. Le mode clair en reprend la teinte, avec un bleu pâle (`#CCEAFC`). Ce bleu n’est pas une nuance de Flexoki : le bleu 50 se voyait trop peu sur le papier, et le bleu 100 obligeait à noircir les liens. Un ocre plein a été essayé, puis écarté le même jour : l’encre noire y effaçait la couleur des liens. Flexoki ne prévoit d’ailleurs aucune couleur de surlignage. Le texte sélectionné à la souris est inversé depuis le 29 décembre 2026 : un texte couleur papier sur un vert sapin profond (`#284E38`) en mode clair, un texte noir sur un vert pâle (`#ADDDBF`) en mode sombre. Avant, c’était un fond pâle sous les couleurs du texte ; il se perdait sur les callouts.
 
 ### Les valeurs retenues
 
@@ -254,11 +265,11 @@ Le texte y garde Lc 85, et les liens 7:1 et Lc 75. Le texte surligné suit le m�
 | fond du code en ligne | base 100 / 850 | voile gris à 6 % | voile gris à 6 % |
 | texte du code en ligne | magenta 600 / 400 | base 900, teintée de gris | base 100, teintée de gris |
 | texte d’alerte | rouge 600 / 400 | rouge 800 | rouge 150 |
-| titre du wiki et titres de tiddlers | magenta 600 / 400 | magenta 600, `#A02F6F` | `#E471AB` |
+| titre du wiki et titres de tiddlers | magenta 600 / 400 | rouille, `#A53A00` | rouille, `#E8794F` |
 
 Les fonds suivent les choix de l’ancien Folio, devenu Kern. En mode clair, les tiddlers ont la couleur du papier (`#FFFCF0`) sur une page un peu plus grise (base 50, `#F2F0E5`). En mode sombre, ils sont un peu plus clairs (base 950, `#1C1B1A`) que la page (noir, `#100F0F`), et rien n’est blanc pur. Le code en ligne garde à peu près la couleur du texte, dans un fin contour, sur un voile translucide : [Le code en ligne et les titres](code-et-titres.md). Le texte courant du mode sombre monte à la nuance 100 pour atteindre Lc 85 (13,48:1, Lc −88,7) ; il reste loin du papier.
 
-Depuis le 21 décembre 2026, les titres prennent le magenta de Flexoki. En clair, c’est la nuance 600 telle quelle. En sombre, la nuance 400 (`#CE5D97`) ne donne que Lc 35 : elle est éclaircie juste assez pour atteindre Lc 45.
+Les titres ont porté le magenta de Flexoki du 21 décembre 2026 au 2 janvier 2027. La rouille qui le remplace suit la même règle. En clair, c’est la nuance 600 de sa gamme. En sombre, la nuance 400 est éclaircie juste assez pour atteindre Lc 45.
 
 ## Sources consultées
 

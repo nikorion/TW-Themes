@@ -34,11 +34,9 @@ nk-kern-orange-150: #FFC6A5
 nk-kern-orange-200: #F8B084
 nk-kern-orange-300: #E3915E
 nk-kern-orange-800: #532A0E
-nk-kern-yellow-150: #E9D38F
 nk-kern-yellow-300: #C3A544
 nk-kern-yellow-600: #786000
 nk-kern-yellow-700: #614D00
-nk-kern-yellow-707: #5D4B1A
 nk-kern-yellow-800: #433500
 nk-kern-yellow-850: #362B07
 nk-kern-yellow-900: #2B2308
@@ -50,6 +48,7 @@ nk-kern-green-700: #005E43
 nk-kern-green-800: #07412E
 nk-kern-cyan-150: #9AE1F3
 nk-kern-cyan-300: #51B8CF
+nk-kern-cyan-718: #0F5365
 nk-kern-cyan-800: #003E4A
 nk-kern-blue-50: #E7F4FF
 nk-kern-blue-100: #CBE7FF
@@ -75,7 +74,7 @@ nk-kern-magenta-800: #512444
 nk-alert-bg: <<colour nk-kern-yellow-850>>
 nk-alert-line: <<colour nk-kern-yellow-600>>
 nk-alert-tx: <<colour nk-kern-red-150>>
-nk-alert-muted: <<colour nk-kern-yellow-150>>
+nk-alert-muted: <<colour nk-danger-icon>>
 nk-bg: <<colour nk-kern-base-900>>
 nk-quote-bar: <<colour nk-kern-base-700>>
 nk-code-bg: <<colour nk-kern-base-850>>
@@ -93,7 +92,7 @@ nk-link-visited: <<colour nk-kern-purple-148>>
 nk-link-ext: <<colour nk-kern-blue-157>>
 nk-footnote-bg: <<colour nk-kern-blue-800>>
 nk-tx: <<colour nk-kern-base-150>>
-nk-highlight-bg: <<colour nk-kern-yellow-707>>
+nk-highlight-bg: <<colour nk-kern-cyan-718>>
 nk-highlight-tx: <<colour nk-kern-base-100>>
 nk-message-bg: <<colour nk-kern-blue-850>>
 nk-message-line: <<colour nk-kern-blue-700>>
@@ -125,8 +124,8 @@ nk-tab-edge: <<colour nk-kern-base-700>>
 nk-table-line: <<colour nk-kern-base-800>>
 nk-table-foot: <<colour nk-kern-base-850>>
 nk-table-head: <<colour nk-kern-base-821>>
-nk-tag-bg: <<colour nk-kern-base-800>>
-nk-tag-tx: <<colour nk-kern-base-150>>
+nk-tag-bg: <<colour nk-kern-base-300>>
+nk-tag-tx: <<colour nk-kern-base-900>>
 nk-testcase-1: <<colour nk-kern-blue-800>>
 nk-testcase-2: <<colour nk-kern-yellow-700>>
 nk-testcase-3: <<colour nk-kern-green-700>>
@@ -220,23 +219,23 @@ nk-tiddler-shade-near: #0000005C
 nk-tiddler-shade-far: #0000004D
 nk-tiddler-shade-deep: #000000D9
 nk-tiddler-edge: transparent
-nk-tag-pink: #550125
-nk-tag-light-pink: #772A54
-nk-tag-red: #543232
-nk-tag-light-red: #7F2920
-nk-tag-orange: #491C00
-nk-tag-light-orange: #6B3B00
-nk-tag-yellow: #392800
-nk-tag-light-yellow: #524600
-nk-tag-green: #003600
-nk-tag-light-green: #324D36
-nk-tag-blue: #00264F
-nk-tag-light-blue: #204585
-nk-tag-purple: #35155D
-nk-tag-light-purple: #533E65
-nk-tag-grey: #2D2B27
-nk-tag-light-grey: #4A4642
-nk-tag-l: 0.38
+nk-tag-pink: #EB9CC1
+nk-tag-light-pink: #FFCFEC
+nk-tag-red: #F29D9A
+nk-tag-light-red: #FFD3CE
+nk-tag-orange: #ECA275
+nk-tag-light-orange: #F8D0AF
+nk-tag-yellow: #C7B560
+nk-tag-light-yellow: #EAE6BD
+nk-tag-green: #6FC49C
+nk-tag-light-green: #C5EFDD
+nk-tag-blue: #76B9F2
+nk-tag-light-blue: #BED5FF
+nk-tag-purple: #BDA8F2
+nk-tag-light-purple: #D2CAE9
+nk-tag-grey: #B3B3B3
+nk-tag-light-grey: #E0E2E6
+nk-tag-l: 0.8
 nk-tag-c: 0.08
 nk-gloss: rgba(255, 255, 255, 0.017)
 nk-gloss-55: rgba(255, 255, 255, 0.0094)

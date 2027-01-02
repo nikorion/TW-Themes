@@ -55,6 +55,31 @@ const FLEXOKI = {
 	magenta: scale(STEPS, ["#FEE4E5", "#FCCFDA", "#F9B9CF", "#F4A4C2", "#E47DA8", "#CE5D97", "#B74583", "#A02F6F", "#87285E", "#641F46", "#4F1B39", "#39172B", "#24131D"]),
 };
 
+// ---------- Hues of Folio ----------
+// Autumn, direction "Sous-bois" (choice of the user, 2027-01-02, board C:\transit\TW-Themes\folio\couleurs-automne): the
+// magenta and the cyan of Flexoki leave the titles, the links and the controls. Each hue keeps the lightness of the steps of
+// a hue of Flexoki, turned to another OKLCH angle (degrees), with a share of its chroma. Kept in the magenta of Flexoki: the
+// callout "example" (choice of the user, the same day; refused: khaki, dusty rose). The names of the base colours keep
+// nk-flexoki-, the prefix left out of the Auto palette and of the variables.
+const turned = (from, h, share = 1) => Object.fromEntries(Object.entries(FLEXOKI[from]).map(([s, c]) => { const [L, C] = toOklch(c); return [s, inGamut(L, C * share, rad(h))]; }));
+const FIR = 157;
+Object.assign(FLEXOKI, {
+	rust: turned("magenta", 41, 0.95), // titles, bar of the quotes, bullets
+	fir: turned("cyan", FIR), // internal links, buttons, selection
+	pine: turned("cyan", 165), // strings of the code
+	jade: turned("cyan", 170, 0.9), // callout "abstract"
+	moss: turned("green", 124), // keywords of the code; light mode: LEAF_HUE
+	wine: turned("magenta", 0, 0.85), // built-in functions of the code
+	sage: turned("cyan", 160, 0.7), // default tag
+});
+// A tone found for the cyan, turned to the fir green. Light mode, buttons: lighter if the label asks for it (Lc 60)
+const fir = (hex, label) => {
+	let [L, C] = toOklch(hex), c = inGamut(L, C, rad(FIR));
+	while (label && Math.abs(apca(parse(label), parse(c))) < 60.5) c = inGamut(L += 0.002, C, rad(FIR));
+	return c;
+};
+const FOLIO_KINDS = { ...KIND_HUES, abstract: "jade" };
+
 // ---------- Roles ----------
 // [role, hue, light step, dark step, checks]. A check [other role, min ratio, min Lc] makes the
 // role move towards more contrast (darker in light mode, lighter in dark mode) until it passes;
@@ -95,8 +120,8 @@ const CODE_CHROMA = 1.3, LEAF_HUE = 142; // syntax colours, see below
 // APCA), 7:1 and Lc 75 in both modes. Dark mode: one colour per link for every ground it lies on (callouts, panels,
 // highlighted or selected text), paler than at Lc 65. Light mode: those values on the paper, a deeper tone on the
 // tinted grounds (role highlight-link).
-const LINK_LIGHT = { "link": 0.446, "link-ext": 0.458, "link-visited": null };
-const LINK_DARK = { "link": 0.859, "link-ext": 0.871, "link-visited": 0.877 };
+const LINK_LIGHT = { "link": 0.445, "link-ext": 0.458, "link-visited": null };
+const LINK_DARK = { "link": 0.86, "link-ext": 0.871, "link-visited": 0.877 };
 // The links the grounds were made for (callouts, panels, selection), before that day: the grounds, chosen by the
 // user on boards, keep their colours
 const GROUND_LINKS = {
@@ -170,7 +195,7 @@ const even = (hue) => {
 // Tints of the callouts and of the header cells of the tables: scripts/kinds.mjs, from the pigments of Flexoki
 const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 	title: FLEXOKI.base[mode === "dark" ? "paper" : "black"], text: hex("tx"),
-	links: GROUND_LINKS[mode], levels: { body: 85, thead: 85, link: 7 },
+	links: GROUND_LINKS[mode], kinds: FOLIO_KINDS, levels: { body: 85, thead: 85, link: 7 },
 });
 // The rest of the code blocks of TW-Components (their headings: codeTints, scripts/kinds.mjs). Light mode: an edge all
 // around in the tone of the heading, to see the code better (requests of the user, 2026-12-23, for the light mode, then for both). A light
@@ -179,7 +204,7 @@ const tints = (mode, hex) => gouacheTints(mode, FLEXOKI, {
 // heading; in dark mode that heading is too close to the paper to draw an edge, so the base 800
 const codeTones = (mode) => [
 	...strongTableLines(mode, FLEXOKI.base, FLEXOKI.base[mode === "dark" ? "paper" : "black"]),
-	...selectionLines(mode, { deep: "#164F4A", paper: FLEXOKI.base.paper, pale: "#A2DECE", ink: FLEXOKI.base.black }),
+	...selectionLines(mode, { deep: fir("#164F4A"), paper: FLEXOKI.base.paper, pale: fir("#A2DECE"), ink: FLEXOKI.base.black }),
 	// The main tab of the sidebar that is shown: the paper in light mode, brighter than the others; the theme mixes one in dark mode
 	...(mode === "dark" ? [] : ["nk-sidebar-tab-on: <<colour nk-bg>>"]),
 	...codeTints(mode, FLEXOKI, FLEXOKI.base.paper),
@@ -211,13 +236,13 @@ const TONED = {
 	// the base 950 and 900, 1.16:1
 	"code-mark": { light: () => ["base", "#E0DED3"], dark: () => ["base", "#20201F"] },
 	"code-ground": { light: (hex) => ["base", toHex(over({ ...parse(hex("bg")), a: 0.3 }, parse(hex("inset"))))] },
-	// Plain buttons hovered and pressed, light mode: a wash of cyan, paler than its steps
-	"button-bg": { dark: () => ["cyan", "#18514C"] },
-	"button-bg-hover": { light: () => ["cyan", "#7FCCBC"], dark: () => ["cyan", "#144640"] },
-	"button-bg-active": { light: () => ["cyan", "#77C5B5"], dark: () => ["cyan", "#113D38"] },
+	// Plain buttons hovered and pressed, light mode: a wash of the fir green, paler than its steps
+	"button-bg": { light: (hex) => ["fir", fir("#87D3C3", hex("tx"))], dark: () => ["fir", fir("#18514C")] },
+	"button-bg-hover": { light: (hex) => ["fir", fir("#7FCCBC", hex("tx"))], dark: () => ["fir", fir("#144640")] },
+	"button-bg-active": { light: (hex) => ["fir", fir("#77C5B5", hex("tx"))], dark: () => ["fir", fir("#113D38")] },
 	// The red between the 700 and the 800 of Flexoki, at 7:1 under the text in dark mode, where the 700 is at 6.4:1
-	"button-edge": { light: (hex) => ["cyan", hex("highlight-link")], dark: () => ["cyan", "#0D2F2C"] },
-	"button-primary-edge": { light: (hex) => ["cyan", hex("link")], dark: (hex) => ["cyan", sideTone(hex("link"))] },
+	"button-edge": { light: (hex) => ["fir", hex("highlight-link")], dark: () => ["fir", fir("#0D2F2C")] },
+	"button-primary-edge": { light: (hex) => ["fir", hex("link")], dark: (hex) => ["fir", sideTone(hex("link"))] },
 	"button-danger-edge": { dark: (hex) => ["red", sideTone(hex("button-danger"))] },
 	"button-danger": { dark: () => ["red", "#80241F"] },
 	"button-danger-hover": { light: () => ["red", "#80241F"] },
@@ -225,9 +250,8 @@ const TONED = {
 	"icon": { dark: (hex) => ["base", hex("tx-muted")] },
 	"tx-muted-2": { dark: (hex) => ["base", hex("tx-muted")] },
 	"untagged": { light: (hex) => ["base", hex("surface-2")], dark: (hex) => ["base", hex("icon")] },
-	// Tag pills, dark mode: solid cyan, black ink (gouache, 2026-12-22). Before, from 2026-12-19: the cyan
-	// 150 on the most vivid deep teal. Light mode unchanged.
-	"tag-bg": { light: () => ["cyan", inGamut(0.91, 0.047, rad(171))], dark: () => solid("cyan", 60) }, // light: a hair from the cyan 100
+	// Tag pills: a sage green, black ink in dark mode (gouache, 2026-12-22), at 9 at least from the 16 colours of the tags
+	"tag-bg": { light: () => ["sage", "#AEDCC2"], dark: () => ["sage", "#87BC9F"] },
 	// Highlighted text (mark, @@). Light mode (request of the user, 2026-12-22: the hues of the dark
 	// mode): a pale blue, OKLCH 0.92 0.04 234, as far
 	// from the paper as the yellow it replaces (OKLab 0.087 and 0.084). The blue 50 of Flexoki was too
@@ -244,7 +268,7 @@ const TONED = {
 	},
 	// Links on highlighted text and tinted grounds: in dark mode, those of the text. Light mode, a hair deeper since
 	// 2026-12-30 (choice of the user, on a board): Lc 75 on the callouts and the totals of the tables with the grain too
-	"highlight-link": { light: () => ["cyan", "#004A45"], dark: (hex) => ["cyan", hex("link")] },
+	"highlight-link": { light: () => ["fir", "#095130"], dark: (hex) => ["fir", hex("link")] },
 	"highlight-link-ext": { light: () => ["blue", "#003F81"], dark: (hex) => ["blue", hex("link-ext")] },
 	"highlight-link-visited": { light: () => ["purple", "#4D2E89"], dark: (hex) => ["purple", hex("link-visited")] },
 	// Selection in the editor, light mode: OKLCH 0.882 0.065 240, the blue that stands out most from the
@@ -301,9 +325,9 @@ const ROLES = [
 	// buttons and menus are not concerned (ui-field).
 	["ui-2", "base", "200", "800"],
 	["ui-3", "base", "300", "700", [["bg", 0, 15]]], // scrollbars
-	// Bar of the quotes: the magenta of the titles (choice of the user, 2026-12-29, on a board; a grey in light mode and an
+	// Bar of the quotes: the colour of the titles (choice of the user, 2026-12-29, on a board; a grey in light mode and an
 	// ochre in dark mode before). The bullets of the lists take it too: styles/components of Folio
-	["quote-bar", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
+	["quote-bar", "rust", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
 	// Border of the edit fields and drop-down menus: 7:1 (choice of the user, 2026-12-25; WCAG 1.4.11 asks 3:1) on every surface they
 	// stand on (tiddler, page for the sidebar search, inset for the modal footer); the field and the
 	// button have nearly the colour of the tiddler, so their border is what shows where they are.
@@ -316,12 +340,12 @@ const ROLES = [
 	// tiddler in dark mode, where the tiddler colour hardly stood out from the page (2026-12-20).
 	["panel-bg", "base", "paper", "850"],
 	// The strip of each kind, on the callouts and on the panels out of the flow; the grounds and the icons: scripts/kinds.mjs
-	...Object.entries(KIND_HUES).map(([kind, hue]) => [`${kind}-line`, hue, "600", { info: "200", abstract: "300" }[kind] ?? "400", [["bg", 3, 45]]]),
+	...Object.entries(FOLIO_KINDS).map(([kind, hue]) => [`${kind}-line`, hue, "600", { info: "200", abstract: "300" }[kind] ?? "400", [["bg", 3, 45]]]),
 	["note-line", "base", "600", "400", [["bg", 3, 45]]],
 	["message-bg", "blue", "50", "950"],
 	["highlight-bg", "blue", "50", "850"],
 	["highlight-tx", "base", "950", "100", [["highlight-bg", 7, 75]]],
-	["tag-bg", "cyan", "100", "850"],
+	["tag-bg", "sage", "100", "850"],
 	["tag-tx", "base", "900", "black"], // text of the tag pills: the body text, black ink in dark mode
 	["insert-bg", "green", "100", "900"],
 	["delete-bg", "red", "100", "900"],
@@ -365,16 +389,16 @@ const ROLES = [
 	["icon", "base", "500", "600", [["bg", 7, 60], ["bg-2", 7, 60]]], // dark mode: TONED
 	["untagged", "base", "200", "600"], // the pill "untagged": pale in light mode, for its text to reach 7:1 (TONED)
 	// Links: LINK_LIGHT and LINK_DARK above
-	["link", "cyan", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
+	["link", "fir", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
 	["link-ext", "blue", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
 	["link-visited", "purple", "600", "400", [["bg", 7, 75], ["panel-bg", 7, 75], ["bg-2", 4.5, [60, 75]]]],
 	// The same links on a tinted ground (highlighted text, callouts, header cells, page, notices; styles/links and
 	// styles/components), deeper in light mode, those of the text in dark mode
-	...[["highlight-link", "cyan"], ["highlight-link-ext", "blue"], ["highlight-link-visited", "purple"]]
+	...[["highlight-link", "fir"], ["highlight-link-ext", "blue"], ["highlight-link-visited", "purple"]]
 		.map(([k, hue]) => [k, hue, "600", "400", ["highlight-bg", "bg-2", "surface", "alert-bg", "message-bg", "footnote-bg"].map((b) => [b, 7, 75])]),
-	// Plain site title and tiddler titles (choice of the user, 2026-12-21): the magenta of Flexoki, 600 as it
-	// is in light mode; in dark mode its 400 (#CE5D97, Lc 35) lightened just to Lc 45. Large text only.
-	["site-title", "magenta", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
+	// Plain site title and tiddler titles (choice of the user, 2026-12-21), in rust
+	// since 2027-01-02: the step 600 in light mode; in dark mode the 400, lightened just to Lc 45. Large text only.
+	["site-title", "rust", "600", "400", [["bg", 4.5, 45], ["bg-2", 4.5, 45]]],
 	// Syntax highlighting (highlight.js, styles/highlight.tid; 2026-12-09, the user asked for the colours
 	// of Flexoki): the "Mappings" table of stephango.com/flexoki, one accent per kind of token, 600 in
 	// light mode and 400 in dark mode; kinds it does not list follow the VS Code theme of the author
@@ -382,14 +406,14 @@ const ROLES = [
 	// background; comments, secondary text there, 7:1 and Lc 60 (Flexoki: very muted, tx-3).
 	["hl-comment", "base", "300", "700", [["inset", 7, 60], ["field-bg", 7, 60]]],
 	["hl-punct", "base", "600", "500", [["inset", 7, 75], ["field-bg", 7, 75]]], // punctuation, operators (tx-2)
-	["hl-keyword", "green", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
-	["hl-string", "cyan", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
+	["hl-keyword", "moss", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
+	["hl-string", "pine", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
 	["hl-number", "purple", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]],
 	["hl-function", "orange", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // functions, classes
 	["hl-constant", "yellow", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // constants, literals, types
 	["hl-variable", "blue", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // variables, attributes, tags
 	["hl-invalid", "red", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // invalid, imports, deletions
-	["hl-feature", "magenta", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // language features, meta, built-ins
+	["hl-feature", "wine", "600", "400", [["inset", 7, 75], ["field-bg", 7, 75]]], // language features, meta, built-ins
 	["danger", "red", "600", "400", [["alert-bg", [7, 4.5], [60, 45]], ["bg", [3, 7], [45, 58]], ["panel-bg", 4.5, 45]]],
 	// Titles and count of an alert, on its ground
 	["alert-tx", "red", "600", "400", [["alert-bg", 7, 60]]],
@@ -402,11 +426,11 @@ const ROLES = [
 	["download-bg", "green", "600", "400", [["on-accent", 7, 60, "under"]]],
 	["tab-line", "base", "300", "700"], // frame of the tabs (TONED)
 	["tab-edge", "base", "200", "800"], // edges of the tabs (TONED)
-	// Plain buttons: a frame in the accent on the ground of the tiddler, washed with cyan when hovered and pressed (choice of
+	// Plain buttons: a frame in the accent on the ground of the tiddler, washed with it when hovered and pressed (choice of
 	// the user, 2026-12-28, on a board: the main button is already a solid green, a second one is not needed)
-	["button-bg", "cyan", "200", "800"], // dark mode: TONED
-	["button-bg-hover", "cyan", "50", "900"], // light mode: TONED
-	["button-bg-active", "cyan", "100", "850"], // light mode: TONED
+	["button-bg", "fir", "200", "800"], // dark mode: TONED
+	["button-bg-hover", "fir", "50", "900"], // light mode: TONED
+	["button-bg-active", "fir", "100", "850"], // light mode: TONED
 	// Button of a permanent deletion: a solid red, not too vivid (choice of the user, 2026-12-28, on a
 	// board; a red frame alone before)
 	["button-danger", "red", "700", "700"], // dark mode: TONED
@@ -417,8 +441,8 @@ const ROLES = [
 	// Edge of the plain buttons (TONED): the accent in light mode; in dark mode, the tone of the side of the button. A bright
 	// edge caught the eye more than the label, which tells the button by itself (choice of the user, 2026-12-29, on a
 	// board). The knob of the sliders, without a label, keeps the bright one: nk-knob-edge
-	["button-edge", "cyan", "600", "900"],
-	["button-primary-edge", "cyan", "600", "900"], // the main action, the same day
+	["button-edge", "fir", "600", "900"],
+	["button-primary-edge", "fir", "600", "900"], // the main action, the same day
 ];
 
 // ---------- Keys read by the theme: KEYS, scripts/palette-keys.mjs ----------
@@ -476,13 +500,13 @@ function build(mode) {
 		// Syntax colours (request of the user, 2026-12-19: less washed out, not brighter). Dark mode: each
 		// accent at the lowest OKLCH lightness at which it still passes, chroma up to CODE_CHROMA times that of
 		// Flexoki where the gamut holds it (at the shared 0.87 of the links they were pastels, the blue
-		// glaring). Light mode: the lightness of the links, the green turned from Flexoki's hue (123, olive,
-		// dull once darkened) to a leaf green.
+		// glaring). Light mode: the lightness of the links, the keywords turned to a leaf green (choice of the user,
+		// 2027-01-02: the moss of the dark mode is close to olive there).
 		if (name.startsWith("hl-") && hue !== "base") {
 			const [, C0, h0] = toOklch(FLEXOKI[hue][steps[i]]);
-			const h = !dark && hue === "green" ? rad(LEAF_HUE) : h0, C = dark ? C0 * (hue === "cyan" ? 1 : CODE_CHROMA) : C0; // cyan, the hue of the accent: less flashy (2026-12-20)
+			const h = !dark && hue === "moss" ? rad(LEAF_HUE) : h0, C = dark ? C0 * (hue === "pine" ? 1 : CODE_CHROMA) : C0; // pine, near the hue of the links: less flashy (2026-12-20)
 			let L = ACCENT_TEXT_L[mode], c = inGamut(L, C, h);
-			// light mode: a hair darker where the leaf green just misses 7:1
+			// light mode: a hair darker where a green just misses 7:1
 			if (!dark) while (L > 0.38 && !passes(c)) c = inGamut(L -= 0.002, C, h);
 			if (!passes(c)) throw new Error(`${mode}: role ${name} no longer passes its thresholds`);
 			if (dark) while (passes(inGamut(L - 0.002, C, h))) c = inGamut(L -= 0.002, C, h);
@@ -574,7 +598,7 @@ function build(mode) {
 		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${dark ? "#000000E6" : "#100F0F2E"}`,
 		`nk-relief-lip: ${dark ? "#FFFCF040" : "#FFFCF0"}`, `nk-relief-cast: ${dark ? "#000000CC" : "#100F0F38"}`,
 		`nk-relief-side: ${dark ? "#000000" : "#100F0F"}`, `nk-relief-shine: ${dark ? "#FFFCF038" : "#FFFCF0B3"}`, `nk-relief-shine-deep: ${dark ? "#FFFCF038" : "#FFFCF033"}`,
-		"nk-search-bg: <<colour nk-inset>>", "nk-search-tx: <<colour nk-hl-string>>", // cyan (user, 2026-12-29, on a board)
+		"nk-search-bg: <<colour nk-inset>>", "nk-search-tx: <<colour nk-hl-string>>", // that of the strings (user, 2026-12-29, on a board)
 		// inner relief of the search of the sidebar: a black shade cannot be seen on the black of a dark field
 		`nk-field-shade: ${dark ? "#000000" : "#100F0F29"}`,
 		`nk-field-lip: ${dark ? "#FFFCF01F" : "transparent"}`,

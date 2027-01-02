@@ -238,6 +238,8 @@ FAMILIES.gamut = {
 // The active tab of the lists of the sidebar, a link on the page
 FAMILIES.gamut.pairs.push(["tiddler-link-foreground", "page-background", 7, 60]);
 FAMILIES.kern.pairs.push(["tiddler-link-foreground", "page-background", 7, 60]);
+// The date of an alert, on the ground that the themes give it (styles/notices)
+FAMILIES.kern.pairs.push(["alert-muted-foreground", "nk-danger-body", 7, 60]);
 FAMILIES.folio.pairs.push(["nk-page-link", "page-background", 7, 60]);
 
 // Folio alone: the links of the table thead-strong

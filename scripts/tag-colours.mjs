@@ -1,7 +1,7 @@
 // Colours of the tags: the 16 tones that the tag manager of the themes offers (overrides/tag-manager),
 // 8 hues, each deep and light, and the measure of the gap between two colours.
 //
-// Same names in every palette (nk-tag-<name>), tones of its own: the palette of Kern in dark mode has
+// Same names in every palette (nk-tag-<name>), tones of its own: the palette of Gamut in dark mode has
 // light text on its tags, so its tones are dark. What a tag stores is the plain colour of
 // src/theme-base/tag-colours.json, whatever the palette; a colour outside this list is softened by the
 // theme to the lightness nk-tag-l, with a chroma of nk-tag-c at most (OKLCH), hue kept.
@@ -36,7 +36,7 @@ export const FOLIO_TAGS = {
 	},
 };
 
-// Dark tones under a white text, for the dark palettes that have it: those of Kern (scripts/kern-palettes.mjs)
+// Dark tones under a white text, for the dark palettes that have it: that of Gamut (scripts/gamut-palettes.mjs)
 export const DARK_TAGS = {
 	"nk-tag-pink": "#550125", "nk-tag-light-pink": "#772A54", "nk-tag-red": "#543232", "nk-tag-light-red": "#7F2920",
 	"nk-tag-orange": "#491C00", "nk-tag-light-orange": "#6B3B00", "nk-tag-yellow": "#392800", "nk-tag-light-yellow": "#524600",
