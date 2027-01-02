@@ -128,6 +128,8 @@ function build(mode) {
 	for (const role of ["title", "site-title"]) set(role, "leaf", text(spec("title"), all(["bg", "bg-2", SIDE], 7, 60)));
 	for (const role of ["quote-bar", "tab-bar"]) set(role, "blossom", text(spec("accent"), all(["bg", "bg-2", "surface"], 3, 45)));
 
+	set("endpaper", "leaf", tone(...spec("endpaper"))); // along the spine of a tiddler (src/flyleaf/styles/tiddlers)
+
 	// Links. On the callouts and the other tinted grounds, tones a little further from the ground (highlight-link, below)
 	const LINKS = { "link": ["green", spec("link")], "link-ext": ["blue", spec("linkExt")], "link-visited": ["magenta", spec("linkVisited")] };
 	for (const [role, [hue, start]] of Object.entries(LINKS)) set(role, hue, text(start, all(["bg", "bg-2", "inset"], 7, 75)));
@@ -238,8 +240,8 @@ function build(mode) {
 		return `nk-holo-${i + 1}: ${dark ? SCALES[h][300] : toHex(Object.fromEntries(["r", "g", "b"].map((k) => [k, Math.max(0, paper[k] - accent[k])])))}`;
 	});
 	const shades = [
-		// The endpaper along the spine of a tiddler, and the hollow of the fold beside it (src/flyleaf/styles/leaf)
-		`nk-endpaper: ${tone(...spec("endpaper"))}`, `nk-fold: ${by("#2A3F1C1F", "#00000073")}`,
+		// The hollow of the fold, beside the endpaper (src/flyleaf/styles/tiddlers)
+		`nk-fold: ${by("#2A3F1C1F", "#00000073")}`,
 		"nk-glow: transparent", "nk-tab-glow: transparent",
 		`nk-lift: ${by("#0000001F", "transparent")}`, `nk-control-shade: ${by("#0000001F", "#00000080")}`,
 		`nk-tab-content-shade: ${by("#0000001F", "transparent")}`, `nk-tab-content-shade-wide: ${by("transparent", "#00000080")}`,
@@ -248,6 +250,8 @@ function build(mode) {
 		"nk-tiddler-edge: transparent", `nk-field-shade: ${by("#0000001F", "#000000")}`, `nk-field-lip: ${by("transparent", "#FFFFFF1A")}`,
 		`nk-relief-ground: ${VEIL[mode]}`, `nk-relief-wall: ${by("#0000002E", "#000000E6")}`, `nk-relief-lip: ${by("#FFFFFF", "#FFFFFF40")}`,
 		`nk-relief-cast: ${by("#00000038", "#000000CC")}`, "nk-relief-side: #000000", `nk-relief-shine: ${by("#FFFFFFB3", "#FFFFFF38")}`, `nk-relief-shine-deep: ${by("#FFFFFF33", "#FFFFFF38")}`,
+		// As in Folio: the knob of the sliders has no label, and a link on the page needs the tone of the tinted grounds
+		"nk-knob-edge: <<colour nk-button-edge>>", "nk-page-link: <<colour nk-highlight-link>>",
 		"nk-search-bg: <<colour nk-inset>>",
 		`nk-tab-shade: ${by("#0000001A", "#00000052")}`, `nk-title-rule: ${hex("ui-2")}`,
 	];

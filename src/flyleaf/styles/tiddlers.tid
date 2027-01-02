@@ -1,0 +1,33 @@
+created: 20270102020000000
+creator: nikorion
+modified: 20270102020000000
+modifier: nikorion
+list-after:
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flyleaf/styles/tiddlers
+type: text/vnd.tiddlywiki
+
+\rules only html conditional
+/* FIRST DRAFT (2027-01-02): nothing in this theme is chosen by the user yet. A rule that suits every theme goes into
+   nikorion Theme Base. */
+/* Each tiddler is the leaf of a new book: bound at its left by a strip of the endpaper, with the soft hollow of the fold
+   beside it; its free corners are round, and the edge of the next leaf shows behind it. */
+html:root body.tc-body {
+	--nk-spine: 7px;
+}
+html:root body.tc-body .tc-tiddler-frame {
+	border: 1px solid var(--tpc-tiddler-border);
+	border-radius: 3px 16px 16px 3px;
+	background: linear-gradient(90deg,
+		var(--tpc-nk-endpaper, var(--tpc-tiddler-border)) var(--nk-spine),
+		var(--tpc-nk-fold, transparent) var(--nk-spine),
+		transparent calc(var(--nk-spine) + 13px)) border-box var(--tpc-tiddler-background);
+	border-inline-start: 0;
+	box-shadow: 4px 3px 0 -1px var(--tpc-tiddler-background), 4px 3px 0 0 var(--tpc-tiddler-border);
+}
+html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button svg {
+	fill: var(--tpc-tiddler-controls-foreground);
+}
+html:root body.tc-body .tc-tiddler-frame .tc-tiddler-controls button:is(:hover, :focus-visible) svg {
+	fill: var(--tpc-tiddler-controls-foreground-hover);
+}

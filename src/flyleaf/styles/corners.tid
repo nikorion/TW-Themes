@@ -1,0 +1,29 @@
+created: 20270102020000000
+creator: nikorion
+modified: 20270102020000000
+modifier: nikorion
+list-after:
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flyleaf/styles/corners
+type: text/vnd.tiddlywiki
+
+\rules only html conditional
+/* The outline of a young leaf: buttons, tags and badges have two opposite corners round, the two others nearly square;
+   callouts and cards one round corner, that of a tiddler. The rest keeps the scale of the common base (styles/controls). */
+html:root body.tc-body {
+	--nk-leaf: 2px 10px; /* top left and bottom right nearly square, the two others round */
+	--nk-leaf-large: 2px 16px 2px 2px; /* the bar of a callout stays straight */
+}
+html:root body.tc-body button:not(.tc-btn-invisible, .tc-tab-buttons > button, .tc-tag-label, .tc-untagged-label, .tc-tiddlylink, .tc-btn-boxed, .tc-drop-down button, .tc-plugin-reload-warning button),
+html:root body.tc-body :is(.tc-tag-label, .tc-untagged-label, .nk-badge) {
+	border-radius: var(--nk-leaf);
+}
+html:root body.tc-body :is(.nk-callout, .nk-card, .tc-message-box) {
+	border-radius: var(--nk-leaf-large);
+}
+html:root body.tc-body .nk-callout > .nk-callout-head {
+	border-radius: 0 16px 0 0;
+}
+html:root body.tc-body .nk-callout.nk-callout-untitled > .nk-callout-head {
+	border-radius: 0;
+}

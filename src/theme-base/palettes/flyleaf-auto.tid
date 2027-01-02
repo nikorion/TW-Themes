@@ -181,6 +181,7 @@ nk-title: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" ke
 nk-site-title: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-site-title"/>
 nk-quote-bar: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-quote-bar"/>
 nk-tab-bar: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-tab-bar"/>
+nk-endpaper: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-endpaper"/>
 nk-link: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-link"/>
 nk-link-ext: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-link-ext"/>
 nk-link-visited: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-link-visited"/>
@@ -363,7 +364,6 @@ nk-chrome-small-lo: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/f
 nk-chrome-small-ground: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-chrome-small-ground"/>
 nk-chrome-small-hi: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-chrome-small-hi"/>
 nk-chrome-ink: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-chrome-ink"/>
-nk-endpaper: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-endpaper"/>
 nk-fold: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-fold"/>
 nk-glow: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-glow"/>
 nk-tab-glow: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-tab-glow"/>
@@ -386,6 +386,8 @@ nk-relief-cast: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyle
 nk-relief-side: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-relief-side"/>
 nk-relief-shine: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-relief-shine"/>
 nk-relief-shine-deep: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-relief-shine-deep"/>
+nk-knob-edge: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-knob-edge"/>
+nk-page-link: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-page-link"/>
 nk-search-bg: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-search-bg"/>
 nk-tab-shade: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-tab-shade"/>
 nk-title-rule: <$transclude $tiddler="$:/plugins/nikorion/theme-base/pick/flyleaf" key="nk-title-rule"/>

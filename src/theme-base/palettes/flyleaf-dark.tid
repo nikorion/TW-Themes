@@ -29,6 +29,7 @@ nk-flyleaf-leaf-177: #B7D799
 nk-flyleaf-leaf-204: #AFCF91
 nk-flyleaf-leaf-229: #A8C789
 nk-flyleaf-leaf-260: #A0BC86
+nk-flyleaf-leaf-561: #59733C
 nk-flyleaf-leaf-711: #3E5223
 nk-flyleaf-leaf-721: #3C4F28
 nk-flyleaf-leaf-750: #354821
@@ -115,6 +116,7 @@ nk-title: <<colour nk-flyleaf-leaf-151>>
 nk-site-title: <<colour nk-flyleaf-leaf-151>>
 nk-quote-bar: <<colour nk-flyleaf-blossom-280>>
 nk-tab-bar: <<colour nk-flyleaf-blossom-280>>
+nk-endpaper: <<colour nk-flyleaf-leaf-561>>
 nk-link: <<colour nk-flyleaf-green-179>>
 nk-link-ext: <<colour nk-flyleaf-blue-167>>
 nk-link-visited: <<colour nk-flyleaf-magenta-155>>
@@ -297,7 +299,6 @@ nk-chrome-small-lo: #D7CEC6
 nk-chrome-small-ground: #F9C59C
 nk-chrome-small-hi: #DBDFE3
 nk-chrome-ink: #FFFFFF
-nk-endpaper: #59733C
 nk-fold: #00000073
 nk-glow: transparent
 nk-tab-glow: transparent
@@ -320,6 +321,8 @@ nk-relief-cast: #000000CC
 nk-relief-side: #000000
 nk-relief-shine: #FFFFFF38
 nk-relief-shine-deep: #FFFFFF38
+nk-knob-edge: <<colour nk-button-edge>>
+nk-page-link: <<colour nk-highlight-link>>
 nk-search-bg: <<colour nk-inset>>
 nk-tab-shade: #00000052
 nk-title-rule: #3B423B

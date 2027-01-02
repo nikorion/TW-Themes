@@ -1,0 +1,56 @@
+created: 20270102020000000
+creator: nikorion
+modified: 20270102020000000
+modifier: nikorion
+list-after:
+tags: $:/tags/Stylesheet
+title: $:/themes/nikorion/flyleaf/styles/components
+type: text/vnd.tiddlywiki
+
+\rules only html conditional
+/* What is laid in the text, and the sidebar. The links follow the rules of Folio (styles/components there). */
+/* The main tab of the sidebar that is shown: a bar of blossom at its foot */
+html:root body.tc-body .tc-sidebar-tabs-main > .tc-tab-buttons.tc-tab-buttons:not(.tc-vertical) > button.tc-tab-selected {
+	box-shadow: inset 0 -3px 0 var(--tpc-nk-tab-bar, var(--tpc-primary));
+}
+/* The links of the control panel are those of the text, icon and weight (request of the user, 2026-12-27): see
+   styles/links of the common base. Its headings have the weight of the headings. */
+html:root body.tc-body .tc-control-panel {
+	--nk-panel-link-icon: "\00a0";
+	--nk-panel-link-weight: 500;
+}
+html:root body.tc-body .tc-control-panel :is(h1, h2, h3) {
+	--nk-panel-link-weight: 400;
+}
+/* The table thead-strong, greyer: tones of its own, for the rows and for the total. What brings its own ground into a cell
+   goes back to the usual ones */
+.thead-strong {
+	--nk-ground-link: var(--tpc-nk-thead-strong-link);
+	--nk-ground-link-ext: var(--tpc-nk-thead-strong-link-ext);
+	--nk-ground-link-visited: var(--tpc-nk-thead-strong-link-visited);
+}
+.thead-strong > tfoot {
+	--nk-ground-link: var(--tpc-nk-thead-strong-foot-link);
+	--nk-ground-link-ext: var(--tpc-nk-thead-strong-foot-link-ext);
+	--nk-ground-link-visited: var(--tpc-nk-thead-strong-foot-link-visited);
+}
+.thead-strong td :is(.nk-callout, .nk-card, table:not(.thead-strong)) {
+	--nk-ground-link: initial;
+	--nk-ground-link-ext: initial;
+	--nk-ground-link-visited: initial;
+}
+/* Links on a tinted ground (callouts, header cells, rows of the tables since 2026-12-30, the table thead-strong, messages, notices): the tones the palette made for highlighted
+   text, deeper in light mode so that they stay at 7:1 (choice of the user, 2026-12-25) */
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, :where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields) > tbody > tr > td), .thead-strong, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink:is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+	color: var(--nk-thead-link, var(--nk-ground-link, var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground))));
+}
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, :where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields) > tbody > tr > td), .thead-strong, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:is(:link, :hover) {
+	color: var(--nk-thead-link, var(--nk-ground-link-ext, var(--tpc-nk-highlight-link-ext, var(--tpc-external-link-foreground))));
+}
+html:root body.tc-body :is(.nk-callout, th, thead, tfoot, :where(:is(.tc-tiddler-body, .tc-tiddler-preview-preview) table:is(.table-ground, :not(.table-bordered, .table-lines, .table-borderless)):not([class*="-table"], .tc-diff-tiddlers, .tc-edit-fields) > tbody > tr > td), .thead-strong, .tc-message-box, .tc-notification, .tc-alert) a.tc-tiddlylink-external:visited {
+	color: var(--nk-thead-link, var(--nk-ground-link-visited, var(--tpc-nk-highlight-link-visited, var(--tpc-external-link-foreground-visited))));
+}
+/* In the editor too: its ground is darker than the paper in light mode (7:1 there as well, 2026-12-30) */
+html:root body.tc-body .cm-editor.cm-tw-prose .tok-link:not(.tok-mark, .cm-tw-code *) {
+	--nk-tok: var(--tpc-nk-highlight-link, var(--tpc-tiddler-link-foreground));
+}
