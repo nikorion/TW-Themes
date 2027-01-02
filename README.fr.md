@@ -39,7 +39,6 @@ pnpm dev      # wiki de dev avec rechargement à chaud ; l’adresse (port libre
 pnpm build    # dist/TW-<Thème>-Plugin.json pour chaque thème, un pour chaque autre plugin, et la démo dans docs/
 pnpm folio    # régénère les palettes Folio
 pnpm gamut    # régénère les palettes Gamut
-pnpm core-palettes  # corrige de nouveau les palettes de TiddlyWiki, après chacune de ses nouvelles versions
 pnpm kern     # régénère les palettes Kern, tons des effets compris
 pnpm palettes # régénère les palettes Auto, contrôle les clés et les contrastes
 pnpm backdrop # régénère les fonds de page : bois dans Folio, acier dans Kern
@@ -114,7 +113,7 @@ Tout ce que décrit cette section vaut pour les trois thèmes, et avec tout autr
 
 **Options.** Ce qui change le caractère d’un thème dépend d’un réglage, `$:/config/nikorion/theme-base/…` : couleur du code dans le texte, icônes des liens, longueur des lignes (`full`, `column` ou `sheet`), polices, tableaux, relief, barre latérale, date. `options.multids` donne les valeurs pour un thème qui ignore ce plugin : elles gardent son caractère. Un thème de nikorion livre les siennes dans `overrides/theme-base-settings.multids`, qui l’emportent par `plugin-priority` ; un choix fait dans l’onglet de réglages (`theme-settings.tid`) l’emporte sur les deux. Une nouvelle règle qui relève du goût passe derrière une option ; une règle qui sert le contraste, la taille ou le focus, non.
 
-**Palettes de TiddlyWiki.** `pnpm core-palettes` écrit Vanilla, Contrast, Flexoki et Spartan, corrigées, dans `src/theme-base/palettes/tiddlywiki/`, sous les titres qu’elles ont dans le cœur. La commande garde la teinte et la saturation, et déplace la clarté juste assez pour atteindre les seuils. Les palettes qui viennent encore du cœur sont absentes du sélecteur (`nk-palettes-unsuited`, dans `ui/dark-list.tid`), sauf celle que le wiki utilise.
+**Palettes de TiddlyWiki.** Le plugin n’en livre ni n’en modifie aucune : elles viennent du cœur, et le sélecteur de palettes les montre toutes. Une palette tirée de l’une d’elles prend un titre à elle, `$:/palettes/nikorion/<nom>`. `node scripts/core-palettes.mjs <palette> "<nouveau nom>"` en écrit une première version dans `src/theme-base/palettes/` : la commande garde la teinte et la saturation, et déplace la clarté juste assez pour atteindre les seuils du script. Elle n’écrase jamais un fichier.
 
 **Apparence de Gamut.** `src/gamut/styles/look.tid` : des tiddlers à fine bordure et sans ombre, des boutons et des champs aux angles de 4 px (7 px dans Kern, 2 px dans Folio), les titres et le titre du wiki dans la police du texte, sans empattements. Ni fond de page, ni texture, ni effet. L’apparence propre de Folio et de Kern vit aussi dans leurs fichiers, dont les feuilles de style portent un champ `list-after` vide pour passer après le socle.
 
@@ -168,7 +167,7 @@ Kern emploie les mêmes polices que Folio, sauf Rochester.
 | `src/<thème>/styles/` | Feuilles de style |
 | `src/<thème>/palettes/` | Palette par défaut du thème |
 | `src/layout/` | Plugin nikorion Layout : mise en page à zones de défilement séparées, barre latérale à gauche, aperçu de toute la hauteur à droite, une page ou deux côte à côte, et ligne pour partager la largeur |
-| `src/theme-base/` | Plugin nikorion Theme Base : les feuilles de style communes et les tiddlers du cœur qu’elles ont besoin de changer, les options ; les palettes, leur bascule Auto et ses réglages, les palettes corrigées de TiddlyWiki ; les polices, avec leurs licences et leurs règles `@font-face` ; la ligne entre un brouillon et son aperçu |
+| `src/theme-base/` | Plugin nikorion Theme Base : les feuilles de style communes et les tiddlers du cœur qu’elles ont besoin de changer, les options ; les palettes, leur bascule Auto et ses réglages ; les polices, avec leurs licences et leurs règles `@font-face` ; la ligne entre un brouillon et son aperçu |
 | `src/<thème>/overrides/` | Réglages de Vanilla et copies de tiddlers du cœur |
 | `src/<thème>/language/` | Readme, licence, historique et réglages en anglais et en français |
 | `wiki/` | Wiki de dev : Dashboard, Demo, Plugins demo, Highlight demo, Inventory |

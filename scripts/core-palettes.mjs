@@ -1,17 +1,24 @@
-// The palettes of TiddlyWiki that nikorion Theme Base corrects: Vanilla, and those that have a light and a dark version (choice of the
-// user, 2026-12-31; Solarized left out, its correction would not look like it). Same titles as in the core, so that they take their
-// place in every theme. To run again at each new version of TiddlyWiki: pnpm core-palettes.
+// A first version of a palette in the style of one of TiddlyWiki, with enough contrast:
+//   node scripts/core-palettes.mjs <palette of the core> "<new name>", for example: SpartanNight "Iris (Dark)"
+// It writes src/theme-base/palettes/<name>.tid, titled $:/palettes/nikorion/<name>, then to be added to a family of FAMILIES
+// (scripts/palettes.mjs). The palettes of TiddlyWiki themselves are never replaced (user, 2027-01-01): no run without a new name,
+// no title of the core, no file written over.
 // Grounds keep their colour wherever they can; a text keeps its hue and its chroma, only its lightness moves, by the least that
-// reaches the thresholds of the nikorion palettes (WCAG AAA and APCA). A ground moves only when it is of the other polarity (a light
-// alert in a dark palette) or too close to the middle for any text. The colours of the code are those of the Gamut palettes.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+// reaches the thresholds below (WCAG AAA and APCA). A ground moves only when it is of the other polarity (a light alert in a dark
+// palette) or too close to the middle for any text. The colours of the code are those of the Gamut palettes.
+// Before a real use: TEXT is looser than the palettes of nikorion (icons and field borders 7:1, line of the quotes 3:1).
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, over, ratio, apca } from "../../../../documents/documentation-numerique/outils/contrast.mjs";
 import { toOklch, toHex, inGamut } from "./effects.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = join(root, "node_modules/tiddlywiki/core/palettes/"), OUT = join(root, "src/theme-base/palettes/tiddlywiki");
-mkdirSync(OUT, { recursive: true });
+const SRC = join(root, "node_modules/tiddlywiki/core/palettes/"), OUT = join(root, "src/theme-base/palettes");
+const core = readdirSync(SRC).filter((f) => f.endsWith(".tid")).map((f) => f.slice(0, -4));
+const [from, name] = process.argv.slice(2), slug = (name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const stop = (why) => { console.error(`❌ ${why} Nothing written.`); process.exit(1); };
+if (!core.includes(from) || !slug) stop(`Usage: node scripts/core-palettes.mjs <palette> "<new name>"; palettes: ${core.join(", ")}.`);
+if (existsSync(join(OUT, slug + ".tid"))) stop(`src/theme-base/palettes/${slug}.tid exists already.`);
 
 // [text key, ratio, Lc, grounds]
 const TEXT = [
@@ -54,7 +61,7 @@ const vanilla = read(SRC + "Vanilla.tid");
 const report = [];
 const known = new Map(); // corrected Vanilla, on which the others fall back
 
-function correct(file) {
+function correct(file, write) {
 	const pal = read(SRC + file), now = new Map(pal.entries), base = file === "Vanilla.tid" ? now : known;
 	const raw = (key, map, seen = new Set()) => {
 		if (seen.has(key)) return null;
@@ -119,12 +126,15 @@ function correct(file) {
 	TEXT.slice(1).forEach(step);
 
 	if (base === now) for (const [k, v] of now) known.set(k, v);
+	if (!write) return;
 	const left = TEXT.filter(([k, r, lc, g]) => { const f = at(k), b = at(g[0]); return raw(k, now) && f && b && !passes(f, b, r - 0.05, lc - 0.5); }).map(([k]) => k);
-	report.push({ name: pal.name, moved: changes.length, left });
+	report.push({ name, moved: changes.length, left });
 	const done = new Set(), body = pal.lines.map((l) => { const i = l.indexOf(":"), k = i > 0 ? l.slice(0, i).trim() : ""; if (k && now.has(k) && !l.startsWith("#")) { done.add(k); return now.get(k) === pal.entries.get(k) ? l : `${k}: ${now.get(k)}`; } return l; });
 	const more = [...now].filter(([k]) => !done.has(k)).map(([k, v]) => `${k}: ${v}`);
-	writeFileSync(`${OUT}/${file}`, pal.head + "\n\n" + [...more, ...body].join("\n"), "utf8");
+	const head = pal.head.replace(/^title: .*$/m, `title: $:/palettes/nikorion/${slug}`).replace(/^name: .*$/m, () => `name: ${name}`);
+	writeFileSync(join(OUT, slug + ".tid"), head + "\n\n" + [...more, ...body].join("\n"), { encoding: "utf8", flag: "wx" });
 }
-["Vanilla", "ContrastLight", "ContrastDark", "FlexokiLight", "FlexokiDark", "SpartanDay", "SpartanNight"].map((f) => f + ".tid").forEach(correct);
+if (from !== "Vanilla") correct("Vanilla.tid", false); // the others fall back on it
+correct(from + ".tid", true);
 for (const r of report) console.log(`${r.left.length ? "❌" : "✅"} ${r.name}: ${r.moved} colours moved${r.left.length ? ", under the thresholds: " + r.left.join(", ") : ""}`);
 if (report.some((r) => r.left.length)) process.exitCode = 1;

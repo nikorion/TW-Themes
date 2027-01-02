@@ -4,7 +4,7 @@ type: text/vnd.tiddlywiki
 Group/Light: Light
 Group/Dark: Dark
 Group/ThisWiki: This wiki
-Group/Unsuited: TiddlyWiki, not suited to this base: too little contrast
+Group/CoreSingles: TiddlyWiki, without a light or dark twin
 Legend: The three dots of a card: tiddler titles, links, inline code.
 Role/Title: Tiddler titles
 Role/Link: Links
@@ -17,4 +17,3 @@ Layer/Base: Base colours
 Layer/Roles: Roles
 Layer/TiddlyWiki: TiddlyWiki colours
 Undo: Put the deleted colour back
-Unsuited/Show: Show the palettes of TiddlyWiki that are not suited to this base too: too little contrast, or no twin for the other mode

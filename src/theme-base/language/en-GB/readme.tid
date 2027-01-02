@@ -7,7 +7,7 @@ The common base of the nikorion themes Gamut, Folio and Kern, which need it. It 
 
 * ''Controls'': buttons, fields and tabs are at least 24 pixels high with a mouse, most of them 32, and 44 on a touch screen. The control in use has a clear outline.
 * ''Text'': 16 pixels, on lines of 90 characters at most. An icon follows each link, so that links are told apart without colour.
-* ''Colours'': the palettes of TiddlyWiki are corrected where their contrast was too low (see below).
+* ''Colours'': those of the palette you chose. The palettes of TiddlyWiki stay as they are (see below).
 * ''Drafts'': the lines of the preview break where they will in the note.
 
 The rest is up to you, in //Control Panel → Settings//, on the tab with the name of the nikorion theme in use, or of this plugin: colour of inline code, icons of the links, fonts, length of the lines, tables, relief of the buttons, sidebar. The nikorion themes come with their own choices; one you make yourself holds in every theme, until the button that goes back to those of the theme.
@@ -18,9 +18,9 @@ The palettes are here so that they are there whatever the active theme: each one
 
 !! Those of TiddlyWiki
 
-7 palettes of TiddlyWiki are corrected, under the same names: Vanilla, Contrast, Flexoki and Spartan, the last three light and dark. The hues stay; a text is only made darker or lighter, just enough to reach 7:1. Code blocks take the colours of Gamut. Spartan Night changes the most: its bright violet links, hard to read, become a pale lavender.
+All the palettes of TiddlyWiki work too, with their own colours. The contrast of their text varies from one to another: for text at 7:1 or more, choose a palette of nikorion.
 
-The 13 others are left out of the choice, as they have no twin for the other mode or would no longer look like themselves once corrected. They are not deleted: a wiki that uses one keeps it, and a box under the palettes shows them all.
+They come last in the list of palettes: first those with a light and a dark version, then the others.
 
 !! Folio
 

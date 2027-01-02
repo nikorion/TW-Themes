@@ -111,7 +111,7 @@ Everything else is the core's $:/PaletteManager: compare on each TiddlyWiki upgr
 <<nk-pm-reset-if-pristine>>
 \end nk-pm-undo-actions
 
-\function nk-pm-standard() [[$:/palettes/Vanilla]indexes[]!prefix[nk-]]
+\function nk-pm-standard() [[$:/palettes/Vanilla]indexes[]]
 \function nk-pm-refs() [function[nk-pm-listed]] :map:flat[function[nk-pm-value]trim[]removeprefix[<<colour]removesuffix[>>]trim[]]
 \function nk-pm-is-base() [all[current]regexp[^(nk-)?flexoki-]] ~[function[nk-pm-refs]match<currentTiddler>]
 \function nk-pm-own() [function[nk-pm-listed]] -[function[nk-pm-standard]]

@@ -7,7 +7,7 @@ Le socle commun des thèmes de nikorion, Gamut, Folio et Kern, qui en ont besoin
 
 * ''Commandes'' : boutons, champs et onglets font au moins 24 pixels de haut à la souris, 32 pour la plupart, et 44 sur un écran tactile. La commande active a un contour bien visible.
 * ''Texte'' : 16 pixels, sur des lignes de 90 caractères au plus. Une icône suit chaque lien, pour le reconnaître sans la couleur.
-* ''Couleurs'' : les palettes de TiddlyWiki sont corrigées là où leur contraste était trop faible (voir plus bas).
+* ''Couleurs'' : celles de la palette que vous avez choisie. Les palettes de TiddlyWiki restent telles quelles (voir plus bas).
 * ''Brouillons'' : les lignes de l’aperçu se coupent là où elles se couperont dans la note.
 
 Le reste est à votre choix, dans //Panneau de contrôle → Paramétrage//, sous l’onglet au nom du thème de nikorion utilisé, ou de ce plugin : couleur du code dans le texte, icônes des liens, polices, longueur des lignes, tableaux, relief des boutons, barre latérale. Les thèmes de nikorion viennent avec leurs propres choix ; un choix fait par vous vaut dans tous les thèmes, jusqu’au bouton qui revient à ceux du thème.
@@ -18,9 +18,9 @@ Les palettes sont ici pour être présentes quel que soit le thème actif : cha
 
 !! Celles de TiddlyWiki
 
-7 palettes de TiddlyWiki sont corrigées, sous les mêmes noms : Vanilla, Contrast, Flexoki et Spartan, les trois dernières en clair et en sombre. Les teintes restent ; un texte est seulement foncé ou éclairci, juste assez pour atteindre 7:1. Les blocs de code prennent les couleurs de Gamut. Spartan Night change le plus : ses liens violet vif, difficiles à lire, deviennent lavande pâle.
+Toutes les palettes de TiddlyWiki fonctionnent aussi, avec leurs propres couleurs. Le contraste de leur texte varie de l’une à l’autre : pour un texte à 7:1 ou plus, choisissez une palette de nikorion.
 
-Les 13 autres sont retirées du choix, car elles n’ont pas de jumelle pour l’autre mode ou ne se ressembleraient plus une fois corrigées. Elles ne sont pas supprimées : un wiki qui utilise l’une d’elles la garde, et une case sous les palettes les montre toutes.
+Elles viennent en dernier dans la liste des palettes : d’abord celles qui ont une version claire et une version sombre, puis les autres.
 
 !! Folio
 

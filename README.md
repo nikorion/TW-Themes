@@ -39,7 +39,6 @@ pnpm dev      # dev wiki with hot reload; the URL (random free port) is printed 
 pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, one for each other plugin, and the demo in docs/
 pnpm folio    # regenerate the Folio palettes
 pnpm gamut    # regenerate the Gamut palettes
-pnpm core-palettes  # correct the palettes of TiddlyWiki again, after each new version of it
 pnpm kern     # regenerate the Kern palettes, effect tones included
 pnpm palettes # regenerate the Auto palettes, check the keys and the contrasts
 pnpm backdrop # regenerate the page backdrops: wood in Folio, steel in Kern
@@ -114,7 +113,7 @@ Everything in this section holds for the three themes, and under any other theme
 
 **Options.** What changes the character of a theme depends on a setting, `$:/config/nikorion/theme-base/…`: colour of inline code, icons of the links, length of the lines (`full`, `column` or `sheet`), fonts, tables, relief, icons instead of buttons, sidebar, date. `options.multids` holds the values for a theme that knows nothing of this plugin: they keep its character. A nikorion theme ships its own in `overrides/theme-base-settings.multids`, which win by `plugin-priority`; a choice of the user, in the settings tab (`theme-settings.tid`), wins over both. A new rule that is a matter of taste goes behind an option; one that serves contrast, size or focus does not.
 
-**Palettes of TiddlyWiki.** `pnpm core-palettes` writes Vanilla, Contrast, Flexoki and Spartan, corrected, to `src/theme-base/palettes/tiddlywiki/`, under the titles they have in the core. It keeps hue and chroma, and moves the lightness by the least that reaches the thresholds. The palettes that still come from the core are left out of the palette chooser (`nk-palettes-unsuited`, in `ui/dark-list.tid`), unless one is in use.
+**Palettes of TiddlyWiki.** The plugin ships none and changes none: the core provides them, and the palette chooser shows them all. A palette drawn from one of them takes a title of its own, `$:/palettes/nikorion/<name>`. `node scripts/core-palettes.mjs <palette> "<new name>"` writes a first version of it in `src/theme-base/palettes/`: it keeps hue and chroma, and moves the lightness by the least that reaches the thresholds of the script. It never writes over a file.
 
 **Look of Gamut.** `src/gamut/styles/look.tid`: tiddlers with a thin border and no shadow, buttons and fields with corners of 4px (7px in Kern, 2px in Folio), headings and site title in the font of the text, without a serif. No backdrop, texture or effect. The own look of Folio and Kern lives in their files too, whose stylesheets carry an empty `list-after` field to come after the common base.
 
@@ -167,7 +166,7 @@ Kern uses the same fonts as Folio, except Rochester.
 | `src/<theme>/` | Sources of a theme plugin |
 | `src/<theme>/styles/` | Stylesheets |
 | `src/<theme>/palettes/` | Default palette of the theme |
-| `src/theme-base/` | nikorion Theme Base plugin: the common stylesheets and the tiddlers of the core they need changed, the options; the palettes, their Auto switch and its settings, the corrected palettes of TiddlyWiki; the fonts, with their licences and their `@font-face` rules; the line between a draft and its preview |
+| `src/theme-base/` | nikorion Theme Base plugin: the common stylesheets and the tiddlers of the core they need changed, the options; the palettes, their Auto switch and its settings; the fonts, with their licences and their `@font-face` rules; the line between a draft and its preview |
 | `src/layout/` | nikorion Layout plugin: page layout with separate scroll areas, the sidebar at the left, an overview of the story at the right, one page or two side by side, and a line to share the width |
 | `src/<theme>/overrides/` | Vanilla settings and copies of core tiddlers |
 | `src/<theme>/language/` | Readme, licence, history and settings in English and French |

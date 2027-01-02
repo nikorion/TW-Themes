@@ -4,7 +4,7 @@ type: text/vnd.tiddlywiki
 Group/Light: Claires
 Group/Dark: Sombres
 Group/ThisWiki: Ce wiki
-Group/Unsuited: TiddlyWiki, non adaptées à ce socle : contraste insuffisant
+Group/CoreSingles: TiddlyWiki, sans jumelle claire ou sombre
 Legend: Les trois pastilles d’une carte : titres des tiddlers, liens, code dans le texte.
 Role/Title: Titres des tiddlers
 Role/Link: Liens
@@ -17,4 +17,3 @@ Layer/Base: Couleurs de base
 Layer/Roles: Rôles
 Layer/TiddlyWiki: Couleurs de TiddlyWiki
 Undo: Rétablir la couleur supprimée
-Unsuited/Show: Montrer aussi les palettes de TiddlyWiki qui ne sont pas adaptées à ce socle : contraste insuffisant, ou pas de jumelle pour l’autre mode

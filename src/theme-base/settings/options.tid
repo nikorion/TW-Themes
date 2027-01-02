@@ -7,7 +7,7 @@ type: text/vnd.tiddlywiki
 
 <!-- The values come from the theme in use (its shadow tiddlers, else those of this plugin); a choice made here is a real
 tiddler, which wins over them in every theme. The button deletes these. -->
-\function nk-options-chosen() [prefix[$:/config/nikorion/theme-base/]!prefix[$:/config/nikorion/theme-base/preview-shift]!prefix[$:/config/nikorion/theme-base/unsuited-palettes]]
+\function nk-options-chosen() [prefix[$:/config/nikorion/theme-base/]!prefix[$:/config/nikorion/theme-base/preview-shift]]
 
 ! <<theme-base-lingo Options/Heading>>
 

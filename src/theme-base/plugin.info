@@ -1,8 +1,8 @@
 {
   "title": "$:/plugins/nikorion/theme-base",
   "name": "nikorion Theme Base",
-  "description": "A clearer, more accessible TiddlyWiki under any theme: larger controls, corrected palettes, lines of 90 characters, a preview that breaks like the note, options. With the palettes and the fonts of the nikorion themes, which stand on it",
-  "description-fr-FR": "Un TiddlyWiki plus lisible et plus accessible, avec n’importe quel thème : commandes plus grandes, palettes corrigées, lignes de 90 caractères, aperçu coupé comme la note, options. Avec les palettes et les polices des thèmes de nikorion, qui reposent dessus",
+  "description": "A clearer, more accessible TiddlyWiki under any theme: larger controls, lines of 90 characters, a preview that breaks like the note, options. With the palettes and the fonts of the nikorion themes, which stand on it",
+  "description-fr-FR": "Un TiddlyWiki plus lisible et plus accessible, avec n’importe quel thème : commandes plus grandes, lignes de 90 caractères, aperçu coupé comme la note, options. Avec les palettes et les polices des thèmes de nikorion, qui reposent dessus",
   "author": "nikorion",
   "version": "0.1.0",
   "stability": "STABILITY_1_EXPERIMENTAL",
