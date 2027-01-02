@@ -56,3 +56,4 @@ type: text/vnd.tiddlywiki
 * (2027-01-02) -- Les palettes de TiddlyWiki sont toutes dans le choix des palettes, avec leurs propres couleurs. Le nom de l’onglet actif se lit avec celles qui lui donnent un fond à part : Contrast, Cupertino Dark, DarkPhotos, Gruvbox Dark, Muted, Nord, Solarized.
 * (2027-01-02) -- Dans Firefox, un passage surligné et sélectionné sur plusieurs lignes prend la couleur de la sélection jusqu’aux deux bouts de ses lignes.
 * (2027-01-02) -- Avec Folio Light, l’onglet actif des listes de la barre latérale est plus foncé : son nom se lit aussi bien que le reste.
+* (2027-01-02) -- Folio prend ses propres couleurs d’automne : les titres, les puces et la barre des citations en rouille ; les liens vers une note, les boutons et le texte sélectionné en vert sapin ; les tags en vert sauge. Le callout « résumé » et le code suivent. Les autres couleurs ne changent pas.

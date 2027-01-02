@@ -77,19 +77,19 @@ const lively = (mode, hue, part, env) => {
 	// in dark mode, the text stays well under its title, although it could be as light
 	return deepest(mode, part, [mode === "dark" ? { head: 0.55, body: 0.29, thead: 0.33 }[part] : 0.6, spec[1 + PARTS.indexOf(part)], rad(spec[0])], { ...env, strong: isStrong(mode, hue) });
 };
-const keys = (tone, hues) => [
-	...Object.entries({ ...KIND_HUES, note: "grey" }).flatMap(([kind, hue]) => ["head", "body"].map((part) => `nk-${kind}-${part}: ${tone(part, hue, kind)}`)),
+const keys = (tone, hues, kinds = KIND_HUES) => [
+	...Object.entries({ ...kinds, note: "grey" }).flatMap(([kind, hue]) => ["head", "body"].map((part) => `nk-${kind}-${part}: ${tone(part, hue, kind)}`)),
 	...hues.filter((h) => h !== "grey").flatMap((h) => {
 		const colour = tone("thead", h), [L, C, angle] = toOklch(colour);
 		return [`nk-thead-${h}: ${colour}`, `nk-thead-${h}-line: ${L > 0.5 ? inGamut(L - 0.13, C * 0.9, angle) : inGamut(L - 0.13, C * 0.8, angle)}`];
 	}),
 ];
 
-// Folio. flexoki: its colours; env: see deepest
+// Folio. flexoki: its colours; env: see deepest, and kinds: the hue of each kind
 export function gouacheTints(mode, flexoki, env) {
 	env = { ...env, veil: PAPER[mode] + (mode === "dark" ? VEIL : 0) };
 	return [`nk-tint-tx: ${env.title}`, ...keys((part, hue) => lively(mode, hue, part, env)
-		?? deepest(mode, part, toOklch(flexoki[hue === "grey" ? "base" : hue][PIGMENTS[mode][part]]), env), Object.keys(KERN_HUES))];
+		?? deepest(mode, part, toOklch(flexoki[hue === "grey" ? "base" : hue][PIGMENTS[mode][part]]), env), Object.keys(KERN_HUES), env.kinds)];
 }
 
 // Headings of the code blocks of TW-Components in Folio (requests of the user, 2026-12-23): the grey by default, "still
