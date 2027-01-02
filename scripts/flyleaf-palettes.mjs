@@ -50,13 +50,14 @@ const SPEC = {
 	tab: [[0.54, 0.105, "green"], [0.7, 0.095, "green"]], // what lights the active tab
 	endpaper: [[0.56, 0.07, "green"], [0.42, 0.045, "green"]], // the strip along the spine of a tiddler
 	tag: ["#CBE4A7", "#3E5223"],
-	// Plain buttons: a deep green under a white text. The main action: a light one under a black text
-	button: [[0.42, 0.065, "green"], [0.41, 0.055, "green"]],
+	// Plain buttons: a deep green under a white text; in dark mode, a green close to the night under a pale green text, two
+	// dull greens under a white text being refused (user, 2027-01-02). The main action: a light one under a black text
+	button: [[0.42, 0.065, "green"], [0.295, 0.05, "green"]],
 	primary: [[0.84, 0.07, "green"], [0.83, 0.065, "green"]],
 	highlight: ["#F6EC8F", "#E5DA87"], // primrose, under a black text in both modes: a dark yellow is brown
 	// Callouts: [lightness, chroma] of the title by hue, denser than on the first board; "all" for the others
 	head: [
-		{ all: [0.85, 0.1], yellow: [0.885, 0.15], orange: [0.82, 0.125], green: [0.86, 0.08], base: [0.87, 0] },
+		{ all: [0.85, 0.1], yellow: [0.9, 0.11], orange: [0.82, 0.125], green: [0.86, 0.08], base: [0.87, 0] },
 		{ all: [0.42, 0.11], yellow: [0.47, 0.1], orange: [0.45, 0.115], green: [0.42, 0.08], base: [0.4, 0] },
 	],
 	body: [{ all: [0.955, 0.03], yellow: [0.962, 0.05], orange: [0.955, 0.035] }, { all: [0.3, 0.045], yellow: [0.31, 0.045] }],
@@ -178,11 +179,12 @@ function build(mode) {
 	const shift = ([L, C, h], by) => tone(L + by, C, h);
 	const edge = text([by(0.45, 0.6), 0.09, "green"], all(["bg", "bg-2", "inset", "panel-bg"], 7, 0));
 	const button = spec("button"), primary = spec("primary");
-	for (const [suffix, step] of [["", 0], ["-hover", by(-0.03, -0.03)], ["-active", by(-0.055, -0.055)]]) {
-		set(`button-bg${suffix}`, "green", shift(button, step));
+	for (const [suffix, step, plain = step] of [["", 0], ["-hover", by(-0.03, -0.03), by(-0.03, 0.045)], ["-active", by(-0.055, -0.055), by(-0.055, -0.04)]]) {
+		set(`button-bg${suffix}`, "green", shift(button, plain));
 		set(`button-primary${suffix}`, "green", shift(primary, step));
 	}
-	set("button-tx", "base", "white");
+	if (mode === "light") set("button-tx", "base", "white");
+	else set("button-tx", "green", text(spec("heading"), all(["button-bg", "button-bg-hover", "button-bg-active"], 7, 60)));
 	set("button-edge", "green", edge);
 	set("button-primary-tx", "base", "black");
 	set("button-primary-edge", "green", edge);

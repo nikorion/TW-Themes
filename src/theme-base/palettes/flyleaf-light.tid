@@ -181,7 +181,7 @@ nk-info-head: #ACD1FF
 nk-info-body: #E6F1FF
 nk-success-head: #B4DFAE
 nk-success-body: #E5F6E3
-nk-warning-head: #FFD464
+nk-warning-head: #FCDA86
 nk-warning-body: #FFF1D1
 nk-danger-head: #FFB8C2
 nk-danger-body: #FFEAED
