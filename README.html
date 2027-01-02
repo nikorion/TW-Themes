@@ -983,7 +983,7 @@
 </ol>
 <p><strong>In one file</strong>: on the page of the library, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Folio</span></a>, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Kern</span></a>, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=gamut#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Gamut</span></a>, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=flyleaf,components#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flyleaf</span></a> or <a href="https://nikorion.github.io/TW-Plugin-Library/?select=bristol#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Bristol</span></a> with everything it needs, already ticked: add or remove plugins, download the file and drag it onto your wiki, then follow step 3 above. <a href="https://github.com/nikorion/TW-Components" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> <span class="mot-fin">Components</span></span></a> (callouts, badges, cards, code blocks for your notes) is ticked with Folio, Kern and Flyleaf: recommended, not required.</p>
 <p><strong>By hand</strong>: download <a href="https://nikorion.github.io/TW-Themes/TW-Theme-Base-Plugin.json" class="externe" rel="noopener"><code>TW-Theme-Base-Plugin.json</code></a>, needed by every theme, then <a href="https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json" class="externe" rel="noopener"><code>TW-Folio-Plugin.json</code></a>, <a href="https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json" class="externe" rel="noopener"><code>TW-Kern-Plugin.json</code></a>, <a href="https://nikorion.github.io/TW-Themes/TW-Gamut-Plugin.json" class="externe" rel="noopener"><code>TW-Gamut-Plugin.json</code></a>, <a href="https://nikorion.github.io/TW-Themes/TW-Flyleaf-Plugin.json" class="externe" rel="noopener"><code>TW-Flyleaf-Plugin.json</code></a> or <a href="https://nikorion.github.io/TW-Themes/TW-Bristol-Plugin.json" class="externe" rel="noopener"><code>TW-Bristol-Plugin.json</code></a>, and drag them onto your wiki. <a href="https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json" class="externe" rel="noopener"><code>TW-Layout-Plugin.json</code></a> is optional.</p>
-<p><strong>Recommended with every theme</strong>: <a href="https://pmario.github.io/lucide-tiddlywiki-plugin/" class="externe avec-fin" rel="noopener">Lucide <span class="mot-fin">Core</span></a>, a plugin by pmario that replaces the icons of TiddlyWiki with those of Lucide. The demo uses it. It is not in the nikorion library: get it from its own page. The themes work without it.</p>
+<p><strong>Icons</strong>: <a href="https://pmario.github.io/lucide-tiddlywiki-plugin/" class="externe avec-fin" rel="noopener">Lucide <span class="mot-fin">Core</span></a>, a plugin by pmario that replaces the icons of TiddlyWiki with those of Lucide, is installed with every theme from the library. By hand, add <a href="https://nikorion.github.io/TW-Themes/TW-Lucide-Core-Plugin.json" class="externe" rel="noopener"><code>TW-Lucide-Core-Plugin.json</code></a>. The themes also work without it.</p>
 <p><strong>On Node.js, from the sources</strong>: link <code>src/&lt;theme&gt;</code> and <code>src/theme-base</code> as <code>nikorion/&lt;theme&gt;</code> and <code>nikorion/theme-base</code> in the folder named by <code>TIDDLYWIKI_PLUGIN_PATH</code>, then list them in the <code>plugins</code> of the wiki’s <code>tiddlywiki.info</code>. Keep <code>tiddlywiki/vanilla</code> in its <code>themes</code>: every theme needs it.</p>
 <p>Without nikorion Theme Base, a theme shows no error but loses most of its look. The themes need TiddlyWiki 5.3.5 or later; the live light and dark switch needs 5.4.</p>
 <h2 id="en-work-on-the-themes">Work on the themes<a class="ancre" href="#en-work-on-the-themes"><span class="visuellement-cache">Link to section « Work on the themes »</span><span aria-hidden="true">#</span></a></h2>
@@ -1112,45 +1112,50 @@
 </tr>
 <tr>
 <td data-cell="3-0"><code>src/theme-base/</code></td>
-<td data-cell="3-1">nikorion Theme Base plugin:… <sup><a href="#note-1" id="note-1-ref" class="note-marque" aria-label="See note *">*</a></sup></td>
+<td data-cell="3-1">nikorion Theme Base plugin:… <sup><a href="#note-1" id="note-1-ref" class="note-marque" aria-label="See note 1">1</a></sup></td>
 </tr>
 <tr>
 <td data-cell="4-0"><code>src/layout/</code></td>
 <td data-cell="4-1">nikorion Layout plugin: page layout with separate scroll areas, the sidebar at the left, an overview of the story at the right, one page or two side by side, and a line to share the width</td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>src/&lt;theme&gt;/overrides/</code></td>
-<td data-cell="5-1">Vanilla settings and copies of core tiddlers</td>
+<td data-cell="5-0"><code>src/lucide-core/</code></td>
+<td data-cell="5-1">Lucide Core, the plugin of pmario,… <sup><a href="#note-2" id="note-2-ref" class="note-marque" aria-label="See note 2">2</a></sup></td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>src/&lt;theme&gt;/language/</code></td>
-<td data-cell="6-1">Readme, licence, history and settings in English and French</td>
+<td data-cell="6-0"><code>src/&lt;theme&gt;/overrides/</code></td>
+<td data-cell="6-1">Vanilla settings and copies of core tiddlers</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>wiki/</code></td>
-<td data-cell="7-1">Dev wiki: Dashboard, Demo, Plugins demo, Highlight demo, Inventory</td>
+<td data-cell="7-0"><code>src/&lt;theme&gt;/language/</code></td>
+<td data-cell="7-1">Readme, licence, history and settings in English and French</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>demo/</code></td>
-<td data-cell="8-1">Settings of the demo</td>
+<td data-cell="8-0"><code>wiki/</code></td>
+<td data-cell="8-1">Dev wiki: Dashboard, Demo, Plugins demo, Highlight demo, Inventory</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>design/</code></td>
-<td data-cell="9-1">Notes on the visual design of TiddlyWiki, in French</td>
+<td data-cell="9-0"><code>demo/</code></td>
+<td data-cell="9-1">Settings of the demo</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>scripts/</code></td>
-<td data-cell="10-1">Generators of the palettes, backdrops, paper grain, gouache and brushstrokes; contrast checks; check of the demo theme</td>
+<td data-cell="10-0"><code>design/</code></td>
+<td data-cell="10-1">Notes on the visual design of TiddlyWiki, in French</td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>package.json</code></td>
-<td data-cell="11-1">Commands and write-back rules (<code>twDev.writeBack</code>)</td>
+<td data-cell="11-0"><code>scripts/</code></td>
+<td data-cell="11-1">Generators of the palettes, backdrops, paper grain, gouache and brushstrokes; contrast checks; check of the demo theme</td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>package.json</code></td>
+<td data-cell="12-1">Commands and write-back rules (<code>twDev.writeBack</code>)</td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-1"><a href="#note-1-ref" class="note-marque" aria-label="Back to the table, note *">*</a> <em>the common stylesheets and the tiddlers of the core they need changed, the options; the palettes, their Auto switch and its settings; the fonts, with their licences and their <code>@font-face</code> rules; the line between a draft and its preview</em></li>
+<li id="note-1"><a href="#note-1-ref" class="note-marque" aria-label="Back to the table, note 1">1</a> <em>the common stylesheets and the tiddlers of the core they need changed, the options; the palettes, their Auto switch and its settings; the fonts, with their licences and their <code>@font-face</code> rules; the line between a draft and its preview</em></li>
+<li id="note-2"><a href="#note-2-ref" class="note-marque" aria-label="Back to the table, note 2">2</a> <em>copied unmodified from <a href="https://github.com/pmario/lucide-tiddlywiki-plugin" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> its</span> <span class="mot-fin">repository</span></a> (folder <code>plugins/tiddlywiki/lucide-core</code>, commit <code>c67eedf</code>, 5 November 2026). Never edit it here: to update it, replace the whole folder, then raise the version of the themes if their look changes. <code>writeBack.exclude</code> protects it from edits made in the dev wiki</em></li>
 </ol>
 <h2 id="en-glossary">Glossary<a class="ancre" href="#en-glossary"><span class="visuellement-cache">Link to section « Glossary »</span><span aria-hidden="true">#</span></a></h2>
 <dl class="glossaire">
@@ -1166,7 +1171,7 @@
 <dd>Web Content Accessibility Guidelines, the accessibility rules of the web. <a class="gloss-retour" href="#en-glossaire-ref-wcag" aria-label="Back to the text: WCAG"><span aria-hidden="true">↩</span></a></dd>
 </dl>
 <h2 id="en-licence">Licence<a class="ancre" href="#en-licence"><span class="visuellement-cache">Link to section « Licence »</span><span aria-hidden="true">#</span></a></h2>
-<p>MIT licence, see <code>LICENSE</code>. The Domitian font is by (URW)++ Design &amp; Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (<code>src/theme-base/files/Domitian-OFL.txt</code>). The Noto Sans font is by The Noto Project Authors, under the same licence (<code>src/theme-base/files/NotoSans-OFL.txt</code>). The JetBrains Mono font is by The JetBrains Mono Project Authors, under the same licence (<code>src/theme-base/files/JetBrainsMono-OFL.txt</code>). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (<code>src/theme-base/files/Rochester-LICENSE.txt</code>). The colours of the Folio and Flexoki 2 palettes come from Flexoki by Steph Ango, under the MIT licence.</p>
+<p>MIT licence, see <code>LICENSE</code>. The Domitian font is by (URW)++ Design &amp; Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (<code>src/theme-base/files/Domitian-OFL.txt</code>). The Noto Sans font is by The Noto Project Authors, under the same licence (<code>src/theme-base/files/NotoSans-OFL.txt</code>). The JetBrains Mono font is by The JetBrains Mono Project Authors, under the same licence (<code>src/theme-base/files/JetBrainsMono-OFL.txt</code>). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (<code>src/theme-base/files/Rochester-LICENSE.txt</code>). The colours of the Folio and Flexoki 2 palettes come from Flexoki by Steph Ango, under the MIT licence. The icons of <code>src/lucide-core/</code> are by the Lucide and Feather contributors, and the plugin by pmario, under the ISC licence (<code>licences-lucide-core.txt</code>).</p>
 </article>
 </main>
 </div>
@@ -1209,7 +1214,7 @@
 </ol>
 <p><strong>En un seul fichier</strong> : sur la page de la bibliothèque, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=folio,components#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Folio</span></a>, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=kern,components#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Kern</span></a>, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=gamut#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Gamut</span></a>, <a href="https://nikorion.github.io/TW-Plugin-Library/?select=flyleaf,components#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flyleaf</span></a> ou <a href="https://nikorion.github.io/TW-Plugin-Library/?select=bristol#plugins" class="externe avec-fin" rel="noopener"><span class="mot-fin">Bristol</span></a> avec tout ce qu’il lui faut, déjà coché : ajoutez ou retirez des plugins, téléchargez le fichier et glissez-le sur votre wiki, puis suivez l’étape 3 ci-dessus. <a href="https://github.com/nikorion/TW-Components" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> <span class="mot-fin">Components</span></span></a> (callouts, badges, fiches, blocs de code pour vos notes) est coché avec Folio, Kern et Flyleaf&nbsp;: recommandé, pas obligatoire.</p>
 <p><strong>À la main</strong>&nbsp;: téléchargez <a href="https://nikorion.github.io/TW-Themes/TW-Theme-Base-Plugin.json" class="externe" rel="noopener"><code>TW-Theme-Base-Plugin.json</code></a>, nécessaire à tous les thèmes, puis <a href="https://nikorion.github.io/TW-Themes/TW-Folio-Plugin.json" class="externe" rel="noopener"><code>TW-Folio-Plugin.json</code></a>, <a href="https://nikorion.github.io/TW-Themes/TW-Kern-Plugin.json" class="externe" rel="noopener"><code>TW-Kern-Plugin.json</code></a>, <a href="https://nikorion.github.io/TW-Themes/TW-Gamut-Plugin.json" class="externe" rel="noopener"><code>TW-Gamut-Plugin.json</code></a>, <a href="https://nikorion.github.io/TW-Themes/TW-Flyleaf-Plugin.json" class="externe" rel="noopener"><code>TW-Flyleaf-Plugin.json</code></a> ou <a href="https://nikorion.github.io/TW-Themes/TW-Bristol-Plugin.json" class="externe" rel="noopener"><code>TW-Bristol-Plugin.json</code></a>, et glissez-les sur votre wiki. <a href="https://nikorion.github.io/TW-Themes/TW-Layout-Plugin.json" class="externe" rel="noopener"><code>TW-Layout-Plugin.json</code></a> est facultatif.</p>
-<p><strong>Recommandé avec tous les thèmes</strong>&nbsp;: <a href="https://pmario.github.io/lucide-tiddlywiki-plugin/" class="externe avec-fin" rel="noopener">Lucide <span class="mot-fin">Core</span></a>, un plugin de pmario qui remplace les icônes de TiddlyWiki par celles de Lucide. La démo l’utilise. Il n’est pas dans la bibliothèque nikorion&nbsp;: récupérez-le sur sa propre page. Les thèmes fonctionnent sans lui.</p>
+<p><strong>Icônes</strong> : <a href="https://pmario.github.io/lucide-tiddlywiki-plugin/" class="externe avec-fin" rel="noopener">Lucide <span class="mot-fin">Core</span></a>, un plugin de pmario qui remplace les icônes de TiddlyWiki par celles de Lucide, s’installe avec chaque thème depuis la bibliothèque. À la main, ajoutez <a href="https://nikorion.github.io/TW-Themes/TW-Lucide-Core-Plugin.json" class="externe" rel="noopener"><code>TW-Lucide-Core-Plugin.json</code></a>. Les thèmes fonctionnent aussi sans lui.</p>
 <p><strong>Avec Node.js, depuis les sources</strong> : liez <code>src/&lt;thème&gt;</code> et <code>src/theme-base</code> sous les noms <code>nikorion/&lt;thème&gt;</code> et <code>nikorion/theme-base</code> dans le dossier désigné par <code>TIDDLYWIKI_PLUGIN_PATH</code>, puis ajoutez-les aux <code>plugins</code> du <code>tiddlywiki.info</code> du wiki. Gardez <code>tiddlywiki/vanilla</code> dans ses <code>themes</code>&nbsp;: tous les thèmes en ont besoin.</p>
 <p>Sans nikorion Theme Base, un thème n’affiche aucune erreur, mais perd l’essentiel de son apparence. Les thèmes demandent TiddlyWiki 5.3.5 ou plus ; la bascule claire ou sombre en direct demande la version 5.4.</p>
 <h2 id="fr-travailler-sur-les-thèmes">Travailler sur les thèmes<a class="ancre" href="#fr-travailler-sur-les-thèmes"><span class="visuellement-cache">Lien vers la section « Travailler sur les thèmes »</span><span aria-hidden="true">#</span></a></h2>
@@ -1303,7 +1308,7 @@
 <h2 id="fr-folio">Folio<a class="ancre" href="#fr-folio"><span class="visuellement-cache">Lien vers la section « Folio »</span><span aria-hidden="true">#</span></a></h2>
 <p>Folio a l’aspect du papier d’imprimerie et de l’encre&nbsp;: ni reflet, ni métal, ni paillettes. Il s’est nommé Flexoki-APCA jusqu’au 21&nbsp;décembre 2026. Les titres sont en Domitian, jamais en gras ; le titre du wiki est en Rochester, ou en Domitian par un réglage. Les angles sont droits, comme ceux du papier coupé (<code>styles/corners.tid</code>).</p>
 <p><strong>Palettes Folio.</strong> <em>Folio (Auto)</em>, la palette par défaut, suit le système avec <em>Folio (Light)</em> et <em>Folio (Dark)</em>&nbsp;: les couleurs de <a href="https://stephango.com/flexoki" class="externe avec-fin" rel="noopener"><span class="mot-fin">Flexoki</span></a> retravaillées pour le contraste. <code>scripts/folio-palettes.mjs</code> les génère&nbsp;: ne les modifiez jamais à la main, changez le script, puis lancez <code>pnpm folio</code> et <code>pnpm palettes</code>. Elles ont 3 couches, comme les palettes Flexoki du cœur&nbsp;: couleurs de base, rôles (texte, texte atténué, lien…), puis clés de Vanilla, qui pointent vers un rôle. Pour chaque rôle de texte, le script part de la nuance de Flexoki et avance vers plus de contraste jusqu’à atteindre les seuils du rôle. Le code dans le texte est le même dans tous les thèmes&nbsp;: la couleur du texte qui l’entoure, teintée d’un gris de la palette, ou de la couleur du callout ou du tableau qui le contient, sur un fond translucide de ce ton (<code>styles/typography.tid</code> de nikorion Theme Base).</p>
-<p><strong>Palettes Flexoki 2.</strong> <em>Flexoki 2 (Light)</em>, <em>(Dark)</em> et <em>(Auto)</em> ne sont liées à aucun thème&nbsp;: les paliers publiés de Flexoki, listés dans la table <code>PUBLISHED</code> de <code>scripts/flexoki-palettes.mjs</code>, avec un vert feuille au lieu de son olive pour le succès et les mots-clés. Changez le script, puis lancez <code>pnpm flexoki</code> et <code>pnpm palettes</code>. Le <em>2</em> les distingue des palettes Flexoki du cœur.</p>
+<p><strong>Palettes Flexoki 2.</strong> <em>Flexoki 2 (Light)</em>, <em>(Dark)</em> et <em>(Auto)</em> ne sont liées à aucun thème : les paliers publiés de Flexoki, listés dans la table <code>PUBLISHED</code> de <code>scripts/flexoki-palettes.mjs</code>, avec un vert feuille au lieu de son olive pour le succès et les mots-clés. Changez le script, puis lancez <code>pnpm flexoki</code> et <code>pnpm palettes</code>. Le <em>2</em> les distingue des palettes Flexoki du cœur.</p>
 <p><strong>Ombre.</strong> L’ombre sous les tiddlers, légère en mode clair, profonde en mode sombre, est activée par défaut et se désactive dans l’onglet de réglages ; la palette en donne les couleurs et la force (<code>nk-tiddler-shade-near</code>, <code>nk-tiddler-shade-far</code>, <code>nk-tiddler-shade-deep</code>), <code>styles/tiddlers-paper.tid</code> la taille. Avec les palettes de Folio, les tiddlers n’ont pas de bordure (<code>nk-tiddler-edge</code> est transparente)&nbsp;: l’ombre seule les détache de la page.</p>
 <p><strong>Grain du papier.</strong> Les tiddlers ont le très léger relief en nid d’abeille d’un papier à dessin. Il est activé par défaut et se désactive dans l’onglet de réglages. <code>styles/tiddlers-grain.tid</code> choisit l’une des 2 petites images, pour un papier clair ou sombre, d’après la couleur de fond des tiddlers&nbsp;: il fonctionne donc avec n’importe quelle palette. Les onglets et les en-têtes de tableaux l’ont aussi ; sur leur gris, un papier clair prend une troisième image, plus douce, pour que le grain y paraisse aussi marqué qu’autour. <code>scripts/grain.mjs</code> dessine ces images dans <code>src/folio/images/</code> et règle leur force.</p>
 <p><strong>Gouache.</strong> Les tags ont à la place une légère texture, celle d’une peinture posée à la main ; les en-têtes des callouts, des blocs de code et des tableaux colorés de TW-Components l’ont aussi quand les coups de pinceau ci-dessous sont désactivés. Elle suit le réglage du grain du papier. <code>scripts/gouache.mjs</code> dessine ses 2 images ; <code>scripts/kinds.mjs</code> choisit les couleurs, aussi denses que le permet le contraste du texte.</p>
@@ -1338,46 +1343,51 @@
 </tr>
 <tr>
 <td data-cell="3-0"><code>src/layout/</code></td>
-<td data-cell="3-1">Plugin nikorion Layout&nbsp;:… <sup><a href="#note-2" id="note-2-ref" class="note-marque" aria-label="Voir la note 1">1</a></sup></td>
+<td data-cell="3-1">Plugin nikorion Layout&nbsp;:… <sup><a href="#note-3" id="note-3-ref" class="note-marque" aria-label="Voir la note 1">1</a></sup></td>
 </tr>
 <tr>
-<td data-cell="4-0"><code>src/theme-base/</code></td>
-<td data-cell="4-1">Plugin nikorion Theme Base&nbsp;:… <sup><a href="#note-3" id="note-3-ref" class="note-marque" aria-label="Voir la note 2">2</a></sup></td>
+<td data-cell="4-0"><code>src/lucide-core/</code></td>
+<td data-cell="4-1">Lucide Core, le plugin de pmario,… <sup><a href="#note-4" id="note-4-ref" class="note-marque" aria-label="Voir la note 2">2</a></sup></td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>src/&lt;thème&gt;/overrides/</code></td>
-<td data-cell="5-1">Réglages de Vanilla et copies de tiddlers du cœur</td>
+<td data-cell="5-0"><code>src/theme-base/</code></td>
+<td data-cell="5-1">Plugin nikorion Theme Base&nbsp;:… <sup><a href="#note-5" id="note-5-ref" class="note-marque" aria-label="Voir la note 3">3</a></sup></td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>src/&lt;thème&gt;/language/</code></td>
-<td data-cell="6-1">Readme, licence, historique et réglages en anglais et en français</td>
+<td data-cell="6-0"><code>src/&lt;thème&gt;/overrides/</code></td>
+<td data-cell="6-1">Réglages de Vanilla et copies de tiddlers du cœur</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>wiki/</code></td>
-<td data-cell="7-1">Wiki de dev&nbsp;: Dashboard, Demo, Plugins demo, Highlight demo, Inventory</td>
+<td data-cell="7-0"><code>src/&lt;thème&gt;/language/</code></td>
+<td data-cell="7-1">Readme, licence, historique et réglages en anglais et en français</td>
 </tr>
 <tr>
-<td data-cell="8-0"><code>demo/</code></td>
-<td data-cell="8-1">Réglages de la démo</td>
+<td data-cell="8-0"><code>wiki/</code></td>
+<td data-cell="8-1">Wiki de dev&nbsp;: Dashboard, Demo, Plugins demo, Highlight demo, Inventory</td>
 </tr>
 <tr>
-<td data-cell="9-0"><code>design/</code></td>
-<td data-cell="9-1">Notes sur le design visuel de TiddlyWiki, en français</td>
+<td data-cell="9-0"><code>demo/</code></td>
+<td data-cell="9-1">Réglages de la démo</td>
 </tr>
 <tr>
-<td data-cell="10-0"><code>scripts/</code></td>
-<td data-cell="10-1">Générateurs des palettes, des fonds de page, du grain du papier, de la gouache et des coups de pinceau ; contrôle des contrastes et du thème des démos</td>
+<td data-cell="10-0"><code>design/</code></td>
+<td data-cell="10-1">Notes sur le design visuel de TiddlyWiki, en français</td>
 </tr>
 <tr>
-<td data-cell="11-0"><code>package.json</code></td>
-<td data-cell="11-1">Commandes et règles de report (<code>twDev.writeBack</code>)</td>
+<td data-cell="11-0"><code>scripts/</code></td>
+<td data-cell="11-1">Générateurs des palettes, des fonds de page, du grain du papier, de la gouache et des coups de pinceau ; contrôle des contrastes et du thème des démos</td>
+</tr>
+<tr>
+<td data-cell="12-0"><code>package.json</code></td>
+<td data-cell="12-1">Commandes et règles de report (<code>twDev.writeBack</code>)</td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol class="notes-tableau">
-<li id="note-2"><a href="#note-2-ref" class="note-marque" aria-label="Retour au tableau, note 1">1</a> <em>mise en page à zones de défilement séparées, barre latérale à gauche, aperçu de toute la hauteur à droite, une page ou deux côte à côte, et ligne pour partager la largeur</em></li>
-<li id="note-3"><a href="#note-3-ref" class="note-marque" aria-label="Retour au tableau, note 2">2</a> <em>les feuilles de style communes et les tiddlers du cœur qu’elles ont besoin de changer, les options ; les palettes, leur bascule Auto et ses réglages ; les polices, avec leurs licences et leurs règles <code>@font-face</code> ; la ligne entre un brouillon et son aperçu</em></li>
+<li id="note-3"><a href="#note-3-ref" class="note-marque" aria-label="Retour au tableau, note 1">1</a> <em>mise en page à zones de défilement séparées, barre latérale à gauche, aperçu de toute la hauteur à droite, une page ou deux côte à côte, et ligne pour partager la largeur</em></li>
+<li id="note-4"><a href="#note-4-ref" class="note-marque" aria-label="Retour au tableau, note 2">2</a> <em>copié sans modification depuis <a href="https://github.com/pmario/lucide-tiddlywiki-plugin" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> son</span> <span class="mot-fin">dépôt</span></a> (dossier <code>plugins/tiddlywiki/lucide-core</code>, commit <code>c67eedf</code>, 5 novembre 2026). Ne le modifiez jamais ici : pour le mettre à jour, remplacez tout le dossier, puis augmentez la version des thèmes si leur aspect change. <code>writeBack.exclude</code> le protège des modifications faites dans le wiki de dev</em></li>
+<li id="note-5"><a href="#note-5-ref" class="note-marque" aria-label="Retour au tableau, note 3">3</a> <em>les feuilles de style communes et les tiddlers du cœur qu’elles ont besoin de changer, les options ; les palettes, leur bascule Auto et ses réglages ; les polices, avec leurs licences et leurs règles <code>@font-face</code> ; la ligne entre un brouillon et son aperçu</em></li>
 </ol>
 <h2 id="fr-glossaire">Glossaire<a class="ancre" href="#fr-glossaire"><span class="visuellement-cache">Lien vers la section « Glossaire »</span><span aria-hidden="true">#</span></a></h2>
 <dl class="glossaire">
@@ -1393,7 +1403,7 @@
 <dd><em lang="en">Web Content Accessibility Guidelines</em>, les règles d’accessibilité du web. <a class="gloss-retour" href="#fr-glossaire-ref-wcag" aria-label="Retour au texte : WCAG"><span aria-hidden="true">↩</span></a></dd>
 </dl>
 <h2 id="fr-licence">Licence<a class="ancre" href="#fr-licence"><span class="visuellement-cache">Lien vers la section « Licence »</span><span aria-hidden="true">#</span></a></h2>
-<p>Licence MIT, voir <code>LICENSE</code>. La police Domitian est de (URW)++ Design &amp; Development et Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 (<code>src/theme-base/files/Domitian-OFL.txt</code>). La police Noto Sans est de The Noto Project Authors, sous la même licence (<code>src/theme-base/files/NotoSans-OFL.txt</code>). La police JetBrains Mono est de The JetBrains Mono Project Authors, sous la même licence (<code>src/theme-base/files/JetBrainsMono-OFL.txt</code>). La police Rochester est de Gillian Fisher pour Font Diner, sous licence Apache 2.0 (<code>src/theme-base/files/Rochester-LICENSE.txt</code>). Les couleurs des palettes Folio et Flexoki 2 viennent de Flexoki, de Steph Ango, sous licence MIT.</p>
+<p>Licence MIT, voir <code>LICENSE</code>. La police Domitian est de (URW)++ Design &amp; Development et Daniel Benjamin Miller, sous licence SIL Open Font License 1.1 (<code>src/theme-base/files/Domitian-OFL.txt</code>). La police Noto Sans est de The Noto Project Authors, sous la même licence (<code>src/theme-base/files/NotoSans-OFL.txt</code>). La police JetBrains Mono est de The JetBrains Mono Project Authors, sous la même licence (<code>src/theme-base/files/JetBrainsMono-OFL.txt</code>). La police Rochester est de Gillian Fisher pour Font Diner, sous licence Apache 2.0 (<code>src/theme-base/files/Rochester-LICENSE.txt</code>). Les couleurs des palettes Folio et Flexoki 2 viennent de Flexoki, de Steph Ango, sous licence MIT. Les icônes de <code>src/lucide-core/</code> sont des contributeurs de Lucide et de Feather, et le plugin de pmario, sous licence ISC (<code>licences-lucide-core.txt</code>).</p>
 </article>
 </main>
 </div>

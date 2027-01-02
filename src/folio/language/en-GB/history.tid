@@ -76,3 +76,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-31) -- The palettes and the fonts are now in one plugin, //nikorion Theme Base//, which replaces //nikorion Palettes// and //nikorion Fonts// and must be installed too. It also brings the line between a draft and its preview, with or without //nikorion Layout//.
 * (2026-12-31) -- The theme no longer needs Bristol, only //nikorion Theme Base//. Bristol may be deleted if you do not use it. The setting for the main tabs is now in that plugin: choose your style again if you had changed it.
 * (2027-01-02) -- The title of a tiddler no longer stays in view while you scroll, by default. To get it back: //Control Panel → Appearance → Theme Tweaks//.
+* ''0.1.1'' (2027-01-02) -- //Lucide Core//, a plugin by pmario with the icons of Lucide, is now installed with the theme, for the same icons as in the demo. The theme also works without it: disable it in //Control Panel → Plugins// to get the icons of TiddlyWiki back.

@@ -33,6 +33,9 @@
       "dirs": [
         "src/*"
       ],
+      "exclude": [
+        "src/lucide-core"
+      ],
       "default": "src/folio",
       "keep": [
         "$:/theme",

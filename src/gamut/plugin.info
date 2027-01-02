@@ -4,7 +4,7 @@
   "description": "Bright and colourful as summer, crisp and familiar: vivid, clear colours on a plain background. A compromise between accessibility and density, made for a PKM. Opens on the Gamut palettes",
   "description-fr-FR": "Lumineux et coloré comme l’été, net et familier : des couleurs vives et franches sur un fond uni. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Gamut",
   "author": "nikorion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.3.5",
   "plugin-priority": "110",
@@ -12,5 +12,5 @@
   "source": "https://github.com/nikorion/TW-Themes",
   "type": "application/json",
   "plugin-type": "theme",
-  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base"
+  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base $:/plugins/tiddlywiki/lucide-core"
 }

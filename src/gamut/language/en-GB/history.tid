@@ -36,3 +36,4 @@ type: text/vnd.tiddlywiki
 * (2026-12-31) -- Most of what Bristol holds goes to //nikorion Theme Base//, with settings to choose from; nothing changes on screen. The setting for the main tabs goes there too: choose your style again if you had changed it.
 * (2026-12-31) -- The theme Bristol is now called //Gamut//, and its palettes //Gamut (Light)//, //Gamut (Dark)// and //Gamut (Auto)//. Nothing changes on screen. In a wiki that had Bristol, install Gamut, pick the theme and the palette again, then delete Bristol.
 * (2027-01-01) -- The main tab that is shown has a coloured bar at its foot. The new colours are in the history of //nikorion Theme Base//.
+* ''0.1.1'' (2027-01-02) -- //Lucide Core//, a plugin by pmario with the icons of Lucide, is now installed with the theme, for the same icons as in the demo. The theme also works without it: disable it in //Control Panel → Plugins// to get the icons of TiddlyWiki back.

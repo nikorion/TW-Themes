@@ -4,7 +4,7 @@
   "description": "Light and fresh as spring: the first page of a new book, held by a strip of leaf green. A compromise between accessibility and density, made for a PKM. Opens on the Flyleaf palettes",
   "description-fr-FR": "Léger et frais comme le printemps : la première page d’un livre neuf, tenue par une bande vert feuille. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Flyleaf",
   "author": "nikorion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.3.5",
   "plugin-priority": "110",
@@ -12,5 +12,5 @@
   "source": "https://github.com/nikorion/TW-Themes",
   "type": "application/json",
   "plugin-type": "theme",
-  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base"
+  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base $:/plugins/tiddlywiki/lucide-core"
 }

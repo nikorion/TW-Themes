@@ -4,7 +4,7 @@
   "description": "Vanilla, plain and easy to read: flat white tiddlers, a dark mode, accessible and compact. Opens on the Bristol palettes",
   "description-fr-FR": "Vanilla, simple et facile à lire : tiddlers blancs sans relief, mode sombre, accessible et compact. S’ouvre sur les palettes Bristol",
   "author": "nikorion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.3.5",
   "plugin-priority": "110",
@@ -12,5 +12,5 @@
   "source": "https://github.com/nikorion/TW-Themes",
   "type": "application/json",
   "plugin-type": "theme",
-  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base"
+  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base $:/plugins/tiddlywiki/lucide-core"
 }

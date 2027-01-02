@@ -4,7 +4,7 @@
   "description": "Cool and crisp as winter, modern: icy blues and reflections. A compromise between accessibility and density, made for a PKM. Opens on the Kern palettes",
   "description-fr-FR": "Frais et net comme l’hiver, moderne : des bleus de glace et des reflets. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Kern",
   "author": "nikorion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.3.5",
   "plugin-priority": "110",
@@ -12,5 +12,5 @@
   "source": "https://github.com/nikorion/TW-Themes",
   "type": "application/json",
   "plugin-type": "theme",
-  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base"
+  "dependents": "$:/themes/tiddlywiki/vanilla $:/plugins/nikorion/theme-base $:/plugins/tiddlywiki/lucide-core"
 }

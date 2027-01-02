@@ -2,3 +2,4 @@ title: $:/themes/nikorion/bristol/language/en-GB/history
 type: text/vnd.tiddlywiki
 
 * ''0.1.0'' (2027-01-02) -- Hello! A plain theme, close to Vanilla: tiddlers with a thin border and no shadow, no backdrop, a slight relief for controls, messages and modal windows only, Vanilla's colours made easier to read, and a dark mode. It takes up the first look of the theme now named //Gamut//.
+* ''0.1.1'' (2027-01-02) -- //Lucide Core//, a plugin by pmario with the icons of Lucide, is now installed with the theme, for the same icons as in the demo. The theme also works without it: disable it in //Control Panel → Plugins// to get the icons of TiddlyWiki back.

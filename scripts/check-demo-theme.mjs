@@ -45,7 +45,7 @@ const probe = `(async () => {
 		errors: window.__errors,
 		red: (document.querySelector(".tc-error-form") || {}).textContent || "",
 		tiddlers: document.querySelectorAll(".tc-tiddler-frame").length,
-		plugins: ["themes/nikorion/folio", "plugins/nikorion/theme-base", "plugins/nikorion/layout"]
+		plugins: ["themes/nikorion/folio", "plugins/nikorion/theme-base", "plugins/nikorion/layout", "plugins/tiddlywiki/lucide-core"]
 			.filter((name) => !wiki || !wiki.getTiddler("$:/" + name)),
 		palette: wiki ? wiki.getTiddlerText("$:/palette") : "",
 		layout: wiki ? wiki.getTiddlerText("$:/layout") : "",
