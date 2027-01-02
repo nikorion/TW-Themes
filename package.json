@@ -14,6 +14,7 @@
     "folio": "node scripts/folio-palettes.mjs",
     "gamut": "node scripts/gamut-palettes.mjs",
     "kern": "node scripts/kern-palettes.mjs",
+    "flyleaf": "node scripts/flyleaf-palettes.mjs",
     "backdrop": "node scripts/backdrop.mjs",
     "grain": "node scripts/grain.mjs && node scripts/gouache.mjs",
     "brush": "node scripts/brush.mjs"
