@@ -39,6 +39,7 @@ pnpm dev      # dev wiki with hot reload; the URL (random free port) is printed 
 pnpm build    # dist/TW-<Theme>-Plugin.json for each theme, one for each other plugin, and the demo in docs/
 pnpm folio    # regenerate the Folio palettes
 pnpm bristol  # regenerate the Bristol palettes
+pnpm flexoki  # regenerate the Flexoki 2 palettes
 pnpm gamut    # regenerate the Gamut palettes
 pnpm kern     # regenerate the Kern palettes, effect tones included
 pnpm flyleaf  # regenerate the Flyleaf palettes
@@ -49,7 +50,7 @@ pnpm brush    # regenerate the brushstrokes of Folio
 pnpm lint     # check the JavaScript modules
 ```
 
-The commands rely on the sibling repository `tw-dev`, which runs the dev server. `pnpm bristol`, `pnpm folio`, `pnpm gamut`, `pnpm kern`, `pnpm flyleaf` and `pnpm palettes` also import their contrast measures from a sibling project found four folders up, `documents/documentation-numerique`. Without it, these 6 commands stop with an error; the themes still build, since the palettes they write are committed.
+The commands rely on the sibling repository `tw-dev`, which runs the dev server. `pnpm bristol`, `pnpm flexoki`, `pnpm folio`, `pnpm gamut`, `pnpm kern`, `pnpm flyleaf` and `pnpm palettes` also import their contrast measures from a sibling project found four folders up, `documents/documentation-numerique`. Without it, these 7 commands stop with an error; the themes still build, since the palettes they write are committed.
 
 ## The dev wiki
 
@@ -139,7 +140,7 @@ Everything in this section holds for the five themes, and under any other theme 
 
 **Bristol palettes.** *Bristol (Auto)*, the default, follows the system with *Bristol (Light)* and *Bristol (Dark)*: the colours of Vanilla held to the thresholds above, with the dark twin that Vanilla does not have: neutral greys, blue links, midnight blue titles, yellow tags, raspberry code. `scripts/bristol-palettes.mjs` generates them: change the script, then run `pnpm bristol` and `pnpm palettes`. They are the ground on which the palettes drawn from those of TiddlyWiki are compared.
 
-**Gamut palettes.** *Gamut (Auto)*, the default, follows the system with *Gamut (Light)* and *Gamut (Dark)*: neutral greys and frank colours held to the thresholds above. `scripts/gamut-palettes.mjs` generates them from 8 hues, in the numbered steps of Flexoki, and from the colours chosen one by one for the links, the tags, the buttons, the bar of the quotes and the highlighted text: change the script, then run `pnpm gamut` and `pnpm palettes`. The table that gives a role to each key of Vanilla (`scripts/palette-keys.mjs`) is shared with Bristol, Folio and Flyleaf: after a change there, run `pnpm bristol`, `pnpm folio` and `pnpm flyleaf` too.
+**Gamut palettes.** *Gamut (Auto)*, the default, follows the system with *Gamut (Light)* and *Gamut (Dark)*: neutral greys and frank colours held to the thresholds above. `scripts/gamut-palettes.mjs` generates them from 8 hues, in the numbered steps of Flexoki, and from the colours chosen one by one for the links, the tags, the buttons, the bar of the quotes and the highlighted text: change the script, then run `pnpm gamut` and `pnpm palettes`. The table that gives a role to each key of Vanilla (`scripts/palette-keys.mjs`) is shared with Bristol, Flexoki 2, Folio and Flyleaf: after a change there, run `pnpm bristol`, `pnpm flexoki`, `pnpm folio` and `pnpm flyleaf` too.
 
 ## Flyleaf
 
@@ -154,6 +155,8 @@ Flyleaf has the look of a new book in spring. It follows Folio, the reference fo
 Folio has the look of printing paper and ink: no reflection, no metal, no sparkles. It was named Flexoki-APCA until 2026-12-21. Headings are in Domitian, never bold; the site title is in Rochester, or in Domitian through a setting. The corners are square, as those of cut paper (`styles/corners.tid`).
 
 **Folio palettes.** *Folio (Auto)*, the default, follows the system with *Folio (Light)* and *Folio (Dark)*: the colours of [Flexoki](https://stephango.com/flexoki) reworked for contrast. `scripts/folio-palettes.mjs` generates them: never edit them by hand, change the script, then run `pnpm folio` and `pnpm palettes`. They have 3 layers, like the Flexoki palettes of the core: base colours, roles (text, muted text, link…), then the Vanilla keys, which point to a role. For each text role, the script moves from the Flexoki step towards more contrast until the role reaches its thresholds. Inline code is the same in every theme: the colour of the text around it, tinged with a grey of the palette, or with the colour of the callout or the table that holds it, on a translucent ground of that tone (`styles/typography.tid` of nikorion Theme Base).
+
+**Flexoki 2 palettes.** *Flexoki 2 (Light)*, *(Dark)* and *(Auto)* belong to no theme: the published steps of Flexoki, listed in the `PUBLISHED` table of `scripts/flexoki-palettes.mjs`, with a leaf green instead of its olive for success and keywords. Change the script, then run `pnpm flexoki` and `pnpm palettes`. The *2* tells them from the Flexoki palettes of the core.
 
 **Shadow.** The shadow under the tiddlers, light in light mode, deep in dark mode, is on by default and can be turned off in the settings tab; the palette gives its colours and strength (`nk-tiddler-shade-near`, `nk-tiddler-shade-far`, `nk-tiddler-shade-deep`), `styles/tiddlers-paper.tid` its size. With the palettes of Folio, the tiddlers have no border (`nk-tiddler-edge` is transparent): the shadow alone sets them off from the page.
 
@@ -200,4 +203,4 @@ Kern uses the same fonts as Folio, except Rochester.
 
 ## Licence
 
-MIT licence, see `LICENSE`. The Domitian font is by (URW)++ Design & Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (`src/theme-base/files/Domitian-OFL.txt`). The Noto Sans font is by The Noto Project Authors, under the same licence (`src/theme-base/files/NotoSans-OFL.txt`). The JetBrains Mono font is by The JetBrains Mono Project Authors, under the same licence (`src/theme-base/files/JetBrainsMono-OFL.txt`). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (`src/theme-base/files/Rochester-LICENSE.txt`). The colours of the Folio palettes come from Flexoki by Steph Ango, under the MIT licence.
+MIT licence, see `LICENSE`. The Domitian font is by (URW)++ Design & Development and Daniel Benjamin Miller, under the SIL Open Font License 1.1 (`src/theme-base/files/Domitian-OFL.txt`). The Noto Sans font is by The Noto Project Authors, under the same licence (`src/theme-base/files/NotoSans-OFL.txt`). The JetBrains Mono font is by The JetBrains Mono Project Authors, under the same licence (`src/theme-base/files/JetBrainsMono-OFL.txt`). The Rochester font is by Gillian Fisher for Font Diner, under the Apache License 2.0 (`src/theme-base/files/Rochester-LICENSE.txt`). The colours of the Folio and Flexoki 2 palettes come from Flexoki by Steph Ango, under the MIT licence.

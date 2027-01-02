@@ -15,7 +15,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ! Third-party components
 
-* The Folio palettes use the colours of [[Flexoki|https://stephango.com/flexoki]] by Steph Ango (MIT, Copyright (©) 2023 Steph Ango), with other steps of its scales chosen for contrast.
+* The Folio and Flexoki 2 palettes use the colours of [[Flexoki|https://stephango.com/flexoki]] by Steph Ango (MIT, Copyright (©) 2023 Steph Ango), with other steps of its scales chosen for contrast.
 * Domitian, a free clone of Palatino: Copyright (©) 2014, 2015 (URW)++ Design & Development, Copyright (©) 2019–2020 Daniel Benjamin Miller, under the SIL Open Font License 1.1 ([[full text|$:/plugins/nikorion/theme-base/files/Domitian-OFL.txt]]).
 * Rochester: Copyright (©) 2010 Font Diner, Inc DBA Sideshow (designer: Gillian Fisher), under the Apache License 2.0 ([[full text|$:/plugins/nikorion/theme-base/files/Rochester-LICENSE.txt]]).
 * Noto Sans (Latin subset): Copyright (©) 2022 The Noto Project Authors, under the SIL Open Font License 1.1 ([[full text|$:/plugins/nikorion/theme-base/files/NotoSans-OFL.txt]]).

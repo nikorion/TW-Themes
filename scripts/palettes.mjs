@@ -263,6 +263,15 @@ FAMILIES.flyleaf = {
 		["tiddler-link-foreground", "page-background", 7, 60]],
 };
 
+// Flexoki 2, which began as the palettes of Folio before it took its own colours (scripts/flexoki-palettes.mjs): same thresholds
+FAMILIES.flexoki2 = {
+	...FAMILIES.folio,
+	variants: ["flexoki-2-light", "flexoki-2-dark"],
+	auto: "flexoki-2-auto",
+	pick: "$:/plugins/nikorion/theme-base/pick/flexoki-2",
+	name: "Flexoki 2 (Auto)",
+};
+
 // Bristol, the plain palettes after Vanilla (scripts/bristol-palettes.mjs): the thresholds of Folio, and the raspberry of the
 // inline code on the tinted grounds
 FAMILIES.bristol = {

@@ -7,6 +7,9 @@ nikorion/folio-auto: Claire ou sombre, selon votre système.
 nikorion/bristol-light: Carton blanc et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/bristol-dark: Carton noir et lisse, encre bleue, d’après Vanilla. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/bristol-auto: Claire ou sombre, selon votre système.
+nikorion/flexoki-2-light: Encre sur papier crème, d’après Flexoki : rose et vert d’eau. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/flexoki-2-dark: Encre sur papier noir, d’après Flexoki : rose et vert d’eau. Lisibilité maximum (contraste AAA, Lc ≥ 85).
+nikorion/flexoki-2-auto: Claire ou sombre, selon votre système.
 nikorion/kern-light: Matin de givre : verre dépoli, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-dark: Soir d’hiver, bleu nuit : verre fumé, bleus de glace. Lisibilité maximum (contraste AAA, Lc ≥ 85).
 nikorion/kern-auto: Claire ou sombre, selon votre système.

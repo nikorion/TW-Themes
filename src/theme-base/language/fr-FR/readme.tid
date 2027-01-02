@@ -46,6 +46,13 @@ Ce sont les palettes du thème Gamut.
 * //Bristol (Light)// et //Bristol (Dark)// : les couleurs de Vanilla, plus foncées là où elles étaient trop pâles pour bien se lire, et un mode sombre, que Vanilla n’a pas : gris neutres, liens bleus, titres bleu nuit, tags jaunes, code framboise. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
 * //Bristol (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent). C’est la palette par défaut du thème Bristol.
 
+!! Flexoki 2
+
+* //Flexoki 2 (Light)// et //Flexoki 2 (Dark)// : les couleurs de [[Flexoki|https://stephango.com/flexoki]], de Steph Ango, presque toutes dans les paliers qu’il a publiés, choisis pour le contraste : titres magenta, liens et tags bleu-vert. Tout le texte est à 7:1 ou plus, sauf les grands titres ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
+* //Flexoki 2 (Auto)// : claire ou sombre selon le réglage de votre système, et qui change dès que ce réglage change (TiddlyWiki 5.4 ou plus récent).
+
+Elles ne sont liées à aucun thème. Les palettes //Flexoki Light// et //Flexoki Dark// de TiddlyWiki restent telles quelles.
+
 !! Flyleaf
 
 * //Flyleaf (Light)// et //Flyleaf (Dark)// : des gris à peine teintés de vert, le vert profond des jeunes feuilles pour les titres, les boutons et les liens vers vos notes, du bleu pour les autres sites, le rose des fleurs de pommier pour les citations, un jaune primevère pour le texte surligné. Tout le texte est à 7:1 ou plus ; Lc 85 au moins pour le texte courant, Lc 75 pour les liens et le code.
